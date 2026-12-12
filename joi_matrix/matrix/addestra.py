@@ -68,8 +68,9 @@ class Rete:
             if f'W{k + 1}' in p:
                 h = np.maximum(h, 0)
             k += 1
-        nm = int(p['n_muscoli'])
-        return 1 / (1 + np.exp(-np.clip(h, -30, 30)))           # attivazioni in [0, 1]
+        if 'mu_y' in p:                                          # uscita lineare normalizzata
+            return np.clip(h * p['sd_y'] + p['mu_y'], 0, 1)
+        return 1 / (1 + np.exp(-np.clip(h, -30, 30)))           # versione precedente (sigmoide)
 
 
 def _lavoro(arg):
@@ -92,11 +93,18 @@ def _lavoro(arg):
     return X, Y, met
 
 
-def addestra_rete(X, Y, n_muscoli, epoche=60, nascosti=(1024, 1024, 512), seme=0, Xv=None, Yv=None):
+def addestra_rete(X, Y, n_muscoli, epoche=60, nascosti=(1024, 1024, 512), seme=0, Xv=None, Yv=None, forza=None):
+    """uscita lineare sulle attivazioni normalizzate per muscolo (media e deviazione del maestro).
+    Con una sigmoide le attivazioni piccole (1-3%, il caso più comune) avevano gradiente ~100 volte
+    minore e la rete le sbagliava. L'errore è pesato con la forza massima del muscolo: sbagliare
+    l'1% su un muscolo da 3000 N conta più che su uno da 20 N."""
     import torch
     torch.manual_seed(seme); torch.set_num_threads(4)
     mu = X.mean(0); sd = X.std(0) + 1e-3
-    Xt = torch.tensor((X - mu) / sd); Yt = torch.tensor(Y)
+    mu_y = Y.mean(0); sd_y = Y.std(0) + 1e-3
+    w = np.ones(Y.shape[1]) if forza is None else forza / forza.mean()
+    w_t = torch.tensor((w * sd_y) ** 2 / np.mean((w * sd_y) ** 2), dtype=torch.float32)
+    Xt = torch.tensor((X - mu) / sd); Yt = torch.tensor((Y - mu_y) / sd_y, dtype=torch.float32)
     dims = [X.shape[1], *nascosti, Y.shape[1]]
     strati = []
     for i in range(len(dims) - 1):
@@ -111,21 +119,20 @@ def addestra_rete(X, Y, n_muscoli, epoche=60, nascosti=(1024, 1024, 512), seme=0
         perm = torch.randperm(n)
         for i in range(0, n, 256):
             b = perm[i:i + 256]
-            out = torch.sigmoid(net(Xt[b]))
-            loss = ((out - Yt[b]) ** 2).mean()
+            loss = (((net(Xt[b]) - Yt[b]) ** 2) * w_t).mean()
             opt.zero_grad(); loss.backward(); opt.step()
         sched.step()
     def r2(Xa, Ya):
         with torch.no_grad():
-            h = net(torch.tensor((Xa - mu) / sd))
-            out = torch.sigmoid(h).numpy()
+            h = net(torch.tensor((Xa - mu) / sd)).numpy()
+            out = np.clip(h * sd_y + mu_y, 0, 1)
         e = ((out - Ya) ** 2).sum(); v = ((Ya - Ya.mean(0)) ** 2).sum()
         return dict(r2=round(float(1 - e / max(v, 1e-12)), 4),
                     errore_medio_attivazione=round(float(np.abs(out - Ya).mean()), 4))
     err = dict(addestramento=r2(X, Y))
     if Xv is not None:
         err['convalida'] = r2(Xv, Yv)
-    pesi = dict(mu=mu, sd=sd, n_muscoli=np.array(n_muscoli))
+    pesi = dict(mu=mu, sd=sd, mu_y=mu_y, sd_y=sd_y, n_muscoli=np.array(n_muscoli))
     k = 0
     for s in net:
         if isinstance(s, torch.nn.Linear):
@@ -148,6 +155,7 @@ def main():
     import cmc as C
     m = C.modello_cmc(xml, **LIMITI)
     nm = len(C.CMC(m).muscoli)
+    forza = np.abs(m.actuator_gainprm[C.CMC(m).muscoli, 2])   # forza massima di ogni muscolo
     rapporto_limiti = LIMITI
     tr, te = episodi_addestramento(), episodi_test()
     rapporto = dict(episodi_addestramento=len(tr), episodi_test=len(te), durata_episodio_s=DURATA,
@@ -169,7 +177,7 @@ def main():
         np.savez_compressed(os.path.join(out, 'dati_test_maestro.npz'), X=Xv, Y=Yv)
         print('maestro sul test', rapporto['maestro_test'], flush=True)
         # 2. clonazione del comportamento
-        pesi, err = addestra_rete(X, Y, nm, Xv=Xv, Yv=Yv)
+        pesi, err = addestra_rete(X, Y, nm, Xv=Xv, Yv=Yv, forza=forza)
         rapporto['giri'] = [dict(giro=0, campioni=len(X), r2=err)]
         print('clonazione', err, flush=True)
         # 3. DAgger
@@ -178,7 +186,7 @@ def main():
             X = np.concatenate([X] + [r[0] for r in ris]); Y = np.concatenate([Y] + [r[1] for r in ris])
             prova = riassunto([r[2] for r in ris])
             np.savez_compressed(os.path.join(out, 'dati_dagger.npz'), X=X, Y=Y)
-            pesi, err = addestra_rete(X, Y, nm, seme=giro, Xv=Xv, Yv=Yv)
+            pesi, err = addestra_rete(X, Y, nm, seme=giro, Xv=Xv, Yv=Yv, forza=forza)
             np.savez_compressed(os.path.join(out, f'rete_giro{giro}.npz'), **pesi)
             rapporto['giri'].append(dict(giro=giro, beta=beta, campioni=len(X), r2=err,
                                          prova_in_anello_su_addestramento=prova))
