@@ -75,7 +75,10 @@ class CMC:
         self.trk = np.array([i for i in range(m.nv) if i not in self.dip])   # dof inseguiti
         nm, nr, ns = len(self.muscoli), len(self.residui), len(self.riserve)
         # pesi della funzione obiettivo (diagonale): muscoli, residui, riserve
-        self.W = np.concatenate([np.full(nm, w_mus), np.full(nr, w_res), np.full(ns, w_ris)])
+        # residui: i momenti pesano 10 volte le forze (riducono l'incoerenza della base libera
+        # senza far lavorare inutilmente i muscoli)
+        w_r = np.array([w_res] * 3 + [10 * w_res] * 3)[:nr]
+        self.W = np.concatenate([np.full(nm, w_mus), w_r, np.full(ns, w_ris)])
         self.w_trk = w_trk
         self.R = np.zeros((m.nu, m.nv))
         self.ultimo = {}

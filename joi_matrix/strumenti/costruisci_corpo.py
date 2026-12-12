@@ -153,12 +153,19 @@ w.add_light(name='spot', pos=[1.2, -2.2, 3.2], dir=[-0.35, 0.6, -0.75], castshad
 w.add_light(name='riempimento', pos=[-2, -1, 2.5], dir=[1, 0.5, -1], castshadow=False,
             diffuse=[0.15, 0.15, 0.18])
 spec.visual.quality.shadowsize = 8192
-spec.visual.headlight.diffuse = [0.28, 0.28, 0.28]; spec.visual.headlight.ambient = [0.18, 0.18, 0.18]
+spec.visual.headlight.diffuse = [0.2, 0.2, 0.2]; spec.visual.headlight.ambient = [0.14, 0.14, 0.14]
 spec.visual.headlight.specular = [0.05, 0.05, 0.05]
 spec.add_texture(name='pelle_tex', type=mujoco.mjtTexture.mjTEXTURE_2D,
-                 file=os.path.abspath(os.path.join(PELLE, 'pelle_joi.png')))
+                 file=os.path.abspath(os.path.join(PELLE, 'pelle_joi.png')),
+                 colorspace=mujoco.mjtColorSpace.mjCOLORSPACE_LINEAR)   # già pronta per lo schermo
 mp = spec.add_material(name='pelle', specular=0.12, shininess=0.3)
 mp.textures[mujoco.mjtTextureRole.mjTEXROLE_RGB] = 'pelle_tex'
+if os.path.exists(os.path.join(PELLE, 'capelli_joi.png')):
+    spec.add_texture(name='capelli_tex', type=mujoco.mjtTexture.mjTEXTURE_2D,
+                     file=os.path.abspath(os.path.join(PELLE, 'capelli_joi.png')),
+                     colorspace=mujoco.mjtColorSpace.mjCOLORSPACE_LINEAR)
+    mc = spec.add_material(name='capelli', specular=0.35, shininess=0.6)
+    mc.textures[mujoco.mjtTextureRole.mjTEXROLE_RGB] = 'capelli_tex'
 # ossa (mesh visive) nel gruppo 1: si vedono solo se richiesto; pavimento MyoSuite nascosto
 for g in spec.geoms:
     if g.type == mujoco.mjtGeom.mjGEOM_MESH:
@@ -270,65 +277,81 @@ def corpo_myo(osso):
     return 'head'                                # testa, mandibola, occhi, muscoli mimici
 
 PESI = json.load(open(os.path.join(MPFB, 'rigs/standard/weights.default.json')))['weights']
-orig = GIUNTI['vertici_originali']; idx_skin = {}
-for i, v in enumerate(orig):
-    idx_skin.setdefault(v, []).append(i)
-nv = len(orig)
-W = {}                                         # corpo -> array pesi per vertice
-for osso, lista in PESI.items():
-    c = corpo_myo(osso)
-    for vi, peso in lista:
-        for i in idx_skin.get(vi, ()):
-            W.setdefault(c, np.zeros(nv))[i] += peso
-tot = sum(W.values()); orfani = np.where(tot <= 1e-9)[0]
-if len(orfani):
-    W.setdefault('torso', np.zeros(nv))[orfani] = 1.0; tot = sum(W.values())
-for c in W:
-    W[c] = W[c] / tot
-
-# vertici e facce della pelle (triangoli)
-Vp, Fp, UVp = [], [], []
-for riga in open(os.path.join(PELLE, 'pelle_joi.obj')):
-    if riga.startswith('v '):
-        Vp.append([float(x) for x in riga.split()[1:4]])
-    elif riga.startswith('vt '):
-        UVp.append([float(x) for x in riga.split()[1:3]])
-    elif riga.startswith('f '):
-        ii = [int(t.split('/')[0]) - 1 for t in riga.split()[1:]]
-        for k in range(1, len(ii) - 1):
-            Fp.append([ii[0], ii[k], ii[k + 1]])
-Vp = np.array(Vp); Fp = np.array(Fp)
-
-# posa di legame: ogni vertice va dove lo porta la media pesata delle trasformazioni
-# dei suoi corpi; la posa di legame di ciascun corpo è T_b espressa nel telaio della mesh.
 TR = {}
-for c in W:
-    R, c_m, c_s = trasformazione(*ALLINEA[c])
-    if c in CENTRO:
-        c_m, c_s = CENTRO[c]
-    if c in DRITTO:
-        R = np.eye(3); c_m, c_s = DRITTO[c]
-    TR[c] = (R, c_m, c_s)
-skin = spec.add_skin(name='pelle_joi', material='pelle', inflate=0.0)
-skin.vert = Vp.reshape(-1).tolist()
-skin.face = Fp.reshape(-1).tolist()
-UVp = np.array(UVp); UVp[:, 1] = 1 - UVp[:, 1]     # MuJoCo: origine della texture in alto
-skin.texcoord = UVp.reshape(-1).tolist()
-nomi_c, bpos, bquat, vid, vw = [], [], [], [], []
-for c, pesi in W.items():
-    sel = np.where(pesi > 1e-4)[0]
-    if not len(sel):
-        continue
-    R, c_m, c_s = TR[c]
-    xb, Xb = d1.xpos[m1.body(c).id], d1.xmat[m1.body(c).id].reshape(3, 3)
-    pos_m = R.T @ (xb - c_s) + c_m               # origine del corpo nel telaio della mesh
-    rot_m = R.T @ Xb
-    q = np.zeros(4); mujoco.mju_mat2Quat(q, rot_m.reshape(-1))
-    nomi_c.append(c); bpos.extend(pos_m.tolist()); bquat.extend(q.tolist())
-    vid.append(sel.tolist()); vw.append(pesi[sel].tolist())
-skin.bodyname = nomi_c
-skin.bindpos = bpos; skin.bindquat = bquat
-skin.vertid = vid; skin.vertweight = vw
+
+
+def leggi_obj_pelle(path):
+    V_, F_, UV_ = [], [], []
+    for riga in open(path):
+        if riga.startswith('v '):
+            V_.append([float(x) for x in riga.split()[1:4]])
+        elif riga.startswith('vt '):
+            UV_.append([float(x) for x in riga.split()[1:3]])
+        elif riga.startswith('f '):
+            ii = [int(t.split('/')[0]) - 1 for t in riga.split()[1:]]
+            for k in range(1, len(ii) - 1):
+                F_.append([ii[0], ii[k], ii[k + 1]])
+    return np.array(V_), np.array(F_), np.array(UV_)
+
+
+def aggiungi_pelle(nome, obj, materiale, orig):
+    """skin MuJoCo: ogni vertice segue i corpi MyoSuite con i pesi MakeHuman del vertice
+    della base mesh a cui è legato (orig)."""
+    idx_skin = {}
+    for i, v in enumerate(orig):
+        idx_skin.setdefault(v, []).append(i)
+    nv = len(orig)
+    W = {}                                         # corpo -> array pesi per vertice
+    for osso, lista in PESI.items():
+        c = corpo_myo(osso)
+        for vi, peso in lista:
+            for i in idx_skin.get(vi, ()):
+                W.setdefault(c, np.zeros(nv))[i] += peso
+    tot = sum(W.values()); orfani = np.where(tot <= 1e-9)[0]
+    if len(orfani):
+        W.setdefault('torso', np.zeros(nv))[orfani] = 1.0; tot = sum(W.values())
+    for c in W:
+        W[c] = W[c] / tot
+    Vp, Fp, UVp = leggi_obj_pelle(obj)
+    # posa di legame: ogni vertice va dove lo porta la media pesata delle trasformazioni
+    # dei suoi corpi; la posa di legame di ciascun corpo è T_b espressa nel telaio della mesh.
+    for c in W:
+        if c in TR:
+            continue
+        R, c_m, c_s = trasformazione(*ALLINEA[c])
+        if c in CENTRO:
+            c_m, c_s = CENTRO[c]
+        if c in DRITTO:
+            R = np.eye(3); c_m, c_s = DRITTO[c]
+        TR[c] = (R, c_m, c_s)
+    skin = spec.add_skin(name=nome, material=materiale, inflate=0.0)
+    skin.vert = Vp.reshape(-1).tolist()
+    skin.face = Fp.reshape(-1).tolist()
+    UVp = UVp.copy(); UVp[:, 1] = 1 - UVp[:, 1]     # MuJoCo: origine della texture in alto
+    skin.texcoord = UVp.reshape(-1).tolist()
+    nomi_c, bpos, bquat, vid, vw = [], [], [], [], []
+    for c, pesi in W.items():
+        sel = np.where(pesi > 1e-4)[0]
+        if not len(sel):
+            continue
+        R, c_m, c_s = TR[c]
+        xb, Xb = d1.xpos[m1.body(c).id], d1.xmat[m1.body(c).id].reshape(3, 3)
+        pos_m = R.T @ (xb - c_s) + c_m               # origine del corpo nel telaio della mesh
+        rot_m = R.T @ Xb
+        q = np.zeros(4); mujoco.mju_mat2Quat(q, rot_m.reshape(-1))
+        nomi_c.append(c); bpos.extend(pos_m.tolist()); bquat.extend(q.tolist())
+        vid.append(sel.tolist()); vw.append(pesi[sel].tolist())
+    skin.bodyname = nomi_c
+    skin.bindpos = bpos; skin.bindquat = bquat
+    skin.vertid = vid; skin.vertweight = vw
+    return Vp, Fp
+
+
+Vp, Fp = aggiungi_pelle('pelle_joi', os.path.join(PELLE, 'pelle_joi.obj'), 'pelle', GIUNTI['vertici_originali'])
+CAPELLI = os.path.exists(os.path.join(PELLE, 'capelli_joi.obj'))
+if CAPELLI:                                        # capelli di Blender: seconda pelle legata alla testa
+    aggiungi_pelle('capelli_joi', os.path.join(PELLE, 'capelli_joi.obj'), 'capelli',
+                   json.load(open(os.path.join(PELLE, 'capelli_joi.json')))['vertici_originali'])
 
 # --------------------------------------------------------------------------------------
 # 4b. Contatti esclusi e posa "in piedi" coerente con i vincoli
@@ -395,6 +418,25 @@ EQUILIBRIO = dict(inclinazione_gradi=round(float(np.degrees(ris.x[0])), 2),
 print('equilibrio della posa in piedi:', EQUILIBRIO)
 spec.add_key(name='in_piedi', qpos=dk.qpos.copy())
 
+# calibrazione della lunghezza di riposo dei tendini (come lo "scaling" dei tendini in OpenSim):
+# nel modello MyoSuite composto 44 muscoli sono già tesi in piedi (l'obliquo esterno EO1 al
+# 226% della forza massima solo di tensione passiva), e il busto deve lottare contro sé stesso.
+# Si sposta l'intervallo di lunghezza (= tendine più lungo) finché la fibra è a lunghezza
+# ottimale 1,0 in piedi; ossa, percorsi, inserzioni, forze massime e fibre restano invariati.
+CALIBRATI = []
+for a in spec.actuators:
+    if a.gaintype != mujoco.mjtGain.mjGAIN_MUSCLE:
+        continue
+    k = mk.actuator(a.name).id
+    lr = np.array(a.lengthrange); g = np.array(a.gainprm)
+    L0 = (lr[1] - lr[0]) / (g[1] - g[0])
+    ln = g[0] + (dk.actuator_length[k] - lr[0]) / L0
+    F = g[2] if g[2] > 0 else -g[2] * mk.actuator_acc0[k]
+    if -dk.actuator_force[k] > 0.05 * F and ln > 1.0:
+        a.lengthrange = lr + (ln - 1.0) * L0
+        CALIBRATI.append((a.name, round(float(ln), 2)))
+print('tendini calibrati:', len(CALIBRATI))
+
 # --------------------------------------------------------------------------------------
 # 5. Salvataggio: XML, mesh delle ossa, metadati
 # --------------------------------------------------------------------------------------
@@ -419,8 +461,10 @@ mf = mujoco.MjModel.from_xml_path(os.path.join(OUT, 'joi_corpo.xml'))
 for f in ('pelle_joi.obj', 'pelle_joi.mtl', 'pelle_joi.png'):
     pass
 shutil.copy(os.path.join(PELLE, 'pelle_joi.png'), os.path.join(OUT, 'mesh', 'pelle_joi.png'))
-for f in ('pelle_joi.obj', 'pelle_joi.mtl', 'pelle_joi.png'):
-    shutil.copy(os.path.join(PELLE, f), os.path.join(OUT, f))
+for f in ('pelle_joi.obj', 'pelle_joi.mtl', 'pelle_joi.png', 'capelli_joi.obj', 'capelli_joi.mtl',
+          'capelli_joi.png', 'capelli_joi.json', 'giunti_pelle.json'):
+    if os.path.exists(os.path.join(PELLE, f)):
+        shutil.copy(os.path.join(PELLE, f), os.path.join(OUT, f))
 info = dict(altezza_m=GIUNTI['altezza_m'], massa_kg=round(float(mf.body_subtreemass[0]), 2),
             scala_scheletro=round(S, 4), fattore_massa=round(K, 4),
             fattore_forza_sup=round(SUP, 3), fattore_forza_inf=round(INF, 3),
@@ -428,7 +472,7 @@ info = dict(altezza_m=GIUNTI['altezza_m'], massa_kg=round(float(mf.body_subtreem
             muscoli=int(mf.nu), articolazioni=int(mf.njnt), segmenti=int(mf.nbody - 1),
             forza_muscolare_totale_N=round(float(mf.actuator_gainprm[:, 2].sum()), 1),
             forza_originale_N=round(float(m0.actuator_gainprm[:, 2].sum()), 1),
-            posa_in_piedi=EQUILIBRIO, vertici_pelle=int(len(Vp)), triangoli_pelle=int(len(Fp)),
+            posa_in_piedi=EQUILIBRIO, tendini_calibrati=CALIBRATI, vertici_pelle=int(len(Vp)), triangoli_pelle=int(len(Fp)),
             fonti={'scheletro_muscoli': 'MyoSuite myo_sim myofullbody (Apache-2.0)',
                    'pelle_pesi': 'MakeHuman/MPFB2 (CC0)'})
 json.dump(info, open(os.path.join(OUT, 'joi_corpo_info.json'), 'w'), indent=1, ensure_ascii=False)

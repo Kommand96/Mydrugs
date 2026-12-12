@@ -191,64 +191,90 @@ for g, f in Fm:
                 p = w1 * P[0] + w2 * P[1] + w3 * P[2]
                 k_ = int(np.argmax([w1, w2, w3]))
                 img[py, px] = colore(p, ossa[k_], g, pd[k_])
-# --- 6. capelli 3D: guscio sulla calotta + chignon ----------------------------
+# --- 6. forma completa per Blender (anatomia esterna invariata) -----------------
+# tutta la base mesh deformata (corpo + aiuti per occhi, ciglia, capelli, calzamaglia), con le
+# UV originali di MakeHuman: Blender la usa per materiali, capelli e ciglia senza toccarne la forma
+N_BASE = len(orig)
+with open(os.path.join(OUT, 'forma_joi.obj'), 'w') as o:
+    o.write('# Joi: forma completa da MakeHuman/MPFB2 (CC0), metri, z in alto\n')
+    for x, y, z in P3:
+        o.write(f'v {x:.6f} {y:.6f} {z:.6f}\n')
+    for u, v in VT:
+        o.write(f'vt {u:.6f} {v:.6f}\n')
+    g_prec = None
+    for g, f in F:
+        if g.startswith('joint-') or g in ('helper-genital', 'helper-tongue', 'helper-upper-teeth', 'helper-lower-teeth', 'helper-skirt'):
+            continue
+        if g != g_prec:
+            o.write(f'g {g}\n'); g_prec = g
+        o.write('f ' + ' '.join(f'{a_ + 1}/{b_ + 1}' for a_, b_ in f) + '\n')
+json.dump({'n_base': N_BASE, 'eye_uv': EYE_UV, 'centro_occhio': {k: v.tolist() for k, v in CENTRO_OCCHIO.items()},
+           'giunti': {k: v.round(5).tolist() for k, v in G.items()}, 'altezza_m': altezza,
+           'osso_dominante': [str(x) for x in dom], 'peso_dominante': dom_w.round(3).tolist()},
+          open(os.path.join(OUT, 'forma_joi.json'), 'w'))
+
+# --- 7. capelli 3D: guscio sulla calotta + chignon (solo senza Blender) ------------
+SENZA_CAPELLI = os.environ.get('JOI_SENZA_CAPELLI') == '1'
 HAIR_UV = (0.935, 0.955)                 # zona libera in alto a destra dell'atlante
-corpo_f = [f for g, f in Fm if g == 'body']
-N = np.zeros_like(Vm)
-for f in corpo_f:
-    for k in range(1, len(f) - 1):
-        a_, b_, c_ = Vm[f[0]], Vm[f[k]], Vm[f[k + 1]]
-        n = np.cross(b_ - a_, c_ - a_)
-        for t in (f[0], f[k], f[k + 1]):
-            N[t] += n
-N /= np.linalg.norm(N, axis=1, keepdims=True) + 1e-12
-in_corpo = np.zeros(len(Vm), bool)
-for f in corpo_f:
-    in_corpo[f] = True
-def soglia_capelli(p):
-    return z_testa - 0.075 - 0.9 * max(0.0, p[1] - (y_testa - 0.02))
-cuoio = [i for i in range(len(Vm)) if in_corpo[i] and
-         (colore(Vm[i], dom[orig[i]], 'body', dom_w[orig[i]]) == CAPELLI).all()]
-cuoio_set = set(cuoio)
-nuovi_v, nuovi_uv, nuovi_o, mappa = [], [], [], {}
-for i in cuoio:
-    prof = np.clip((Vm[i][2] - soglia_capelli(Vm[i])) / 0.025, 0.12, 1.0)
-    mappa[i] = len(Vm) + len(nuovi_v)
-    nuovi_v.append(Vm[i] + N[i] * 0.011 * prof)
-    nuovi_uv.append([HAIR_UV[0] + Vm[i][0] * 0.35, HAIR_UV[1] + (Vm[i][1] - y_testa) * 0.25])
-    nuovi_o.append(orig[i])
-facce_capelli = [[mappa[i] for i in f] for f in corpo_f if all(i in cuoio_set for i in f)]
-# chignon: ellissoide dietro e sopra la nuca, legato all'osso della testa
-testa_i = [i for i in cuoio]
-y_dietro = max(Vm[i][1] for i in testa_i)
-centro = np.array([0.0, y_dietro + 0.018, z_testa - 0.065]); raggi = np.array([0.046, 0.040, 0.042])
-ancora = min(testa_i, key=lambda i: np.linalg.norm(Vm[i] - centro))
-nl, nm = 14, 22; base = len(Vm) + len(nuovi_v)
-for a_ in range(nl + 1):
-    th = np.pi * a_ / nl
-    for b_ in range(nm):
-        ph = 2 * np.pi * b_ / nm
-        d_ = np.array([np.sin(th) * np.cos(ph), np.sin(th) * np.sin(ph), np.cos(th)])
-        nuovi_v.append(centro + raggi * d_)
-        nuovi_uv.append([HAIR_UV[0] + 0.04 * np.cos(ph) * np.sin(th), HAIR_UV[1] + 0.03 * np.cos(th)])
-        nuovi_o.append(orig[ancora])
-for a_ in range(nl):
-    for b_ in range(nm):
-        i0 = base + a_ * nm + b_; i1 = base + a_ * nm + (b_ + 1) % nm
-        facce_capelli.append([i0, i0 + nm, i1 + nm, i1])
-Vm = np.vstack([Vm, np.array(nuovi_v)]); UV = np.vstack([UV, np.array(nuovi_uv)])
-orig = orig + nuovi_o
-Fm = Fm + [('capelli', f) for f in facce_capelli]
-# texture dei capelli: base castano scuro con ciocche sottili
-rng = np.random.default_rng(64)
-u0, u1 = int((HAIR_UV[0] - 0.06) * T), int((HAIR_UV[0] + 0.06) * T)
-r0, r1 = int((1 - HAIR_UV[1] - 0.045) * T), int((1 - HAIR_UV[1] + 0.045) * T)
-blocco = np.tile(CAPELLI, (r1 - r0, u1 - u0, 1)).astype(float)
-ciocche = rng.normal(0, 1, u1 - u0); ciocche = np.convolve(ciocche, np.ones(3) / 3, 'same')
-blocco *= (1 + 0.18 * ciocche)[None, :, None]
-blocco *= (1 + 0.05 * rng.normal(0, 1, (r1 - r0, u1 - u0)))[..., None]
-img[r0:r1, u0:u1] = np.clip(blocco, 0, 255).astype(np.uint8)
-print('capelli: vertici', len(nuovi_v), 'facce', len(facce_capelli))
+if SENZA_CAPELLI:
+    cuoio = []
+else:
+    corpo_f = [f for g, f in Fm if g == 'body']
+    N = np.zeros_like(Vm)
+    for f in corpo_f:
+        for k in range(1, len(f) - 1):
+            a_, b_, c_ = Vm[f[0]], Vm[f[k]], Vm[f[k + 1]]
+            n = np.cross(b_ - a_, c_ - a_)
+            for t in (f[0], f[k], f[k + 1]):
+                N[t] += n
+    N /= np.linalg.norm(N, axis=1, keepdims=True) + 1e-12
+    in_corpo = np.zeros(len(Vm), bool)
+    for f in corpo_f:
+        in_corpo[f] = True
+    def soglia_capelli(p):
+        return z_testa - 0.075 - 0.9 * max(0.0, p[1] - (y_testa - 0.02))
+    cuoio = [i for i in range(len(Vm)) if in_corpo[i] and
+             (colore(Vm[i], dom[orig[i]], 'body', dom_w[orig[i]]) == CAPELLI).all()]
+    cuoio_set = set(cuoio)
+    nuovi_v, nuovi_uv, nuovi_o, mappa = [], [], [], {}
+    for i in cuoio:
+        prof = np.clip((Vm[i][2] - soglia_capelli(Vm[i])) / 0.025, 0.12, 1.0)
+        mappa[i] = len(Vm) + len(nuovi_v)
+        nuovi_v.append(Vm[i] + N[i] * 0.011 * prof)
+        nuovi_uv.append([HAIR_UV[0] + Vm[i][0] * 0.35, HAIR_UV[1] + (Vm[i][1] - y_testa) * 0.25])
+        nuovi_o.append(orig[i])
+    facce_capelli = [[mappa[i] for i in f] for f in corpo_f if all(i in cuoio_set for i in f)]
+    # chignon: ellissoide dietro e sopra la nuca, legato all'osso della testa
+    testa_i = [i for i in cuoio]
+    y_dietro = max(Vm[i][1] for i in testa_i)
+    centro = np.array([0.0, y_dietro + 0.018, z_testa - 0.065]); raggi = np.array([0.046, 0.040, 0.042])
+    ancora = min(testa_i, key=lambda i: np.linalg.norm(Vm[i] - centro))
+    nl, nm = 14, 22; base = len(Vm) + len(nuovi_v)
+    for a_ in range(nl + 1):
+        th = np.pi * a_ / nl
+        for b_ in range(nm):
+            ph = 2 * np.pi * b_ / nm
+            d_ = np.array([np.sin(th) * np.cos(ph), np.sin(th) * np.sin(ph), np.cos(th)])
+            nuovi_v.append(centro + raggi * d_)
+            nuovi_uv.append([HAIR_UV[0] + 0.04 * np.cos(ph) * np.sin(th), HAIR_UV[1] + 0.03 * np.cos(th)])
+            nuovi_o.append(orig[ancora])
+    for a_ in range(nl):
+        for b_ in range(nm):
+            i0 = base + a_ * nm + b_; i1 = base + a_ * nm + (b_ + 1) % nm
+            facce_capelli.append([i0, i0 + nm, i1 + nm, i1])
+    Vm = np.vstack([Vm, np.array(nuovi_v)]); UV = np.vstack([UV, np.array(nuovi_uv)])
+    orig = orig + nuovi_o
+    Fm = Fm + [('capelli', f) for f in facce_capelli]
+    # texture dei capelli: base castano scuro con ciocche sottili
+    rng = np.random.default_rng(64)
+    u0, u1 = int((HAIR_UV[0] - 0.06) * T), int((HAIR_UV[0] + 0.06) * T)
+    r0, r1 = int((1 - HAIR_UV[1] - 0.045) * T), int((1 - HAIR_UV[1] + 0.045) * T)
+    blocco = np.tile(CAPELLI, (r1 - r0, u1 - u0, 1)).astype(float)
+    ciocche = rng.normal(0, 1, u1 - u0); ciocche = np.convolve(ciocche, np.ones(3) / 3, 'same')
+    blocco *= (1 + 0.18 * ciocche)[None, :, None]
+    blocco *= (1 + 0.05 * rng.normal(0, 1, (r1 - r0, u1 - u0)))[..., None]
+    img[r0:r1, u0:u1] = np.clip(blocco, 0, 255).astype(np.uint8)
+    print('capelli: vertici', len(nuovi_v), 'facce', len(facce_capelli))
 
 Image.fromarray(img).save(os.path.join(OUT, 'pelle_joi.png'))
 
