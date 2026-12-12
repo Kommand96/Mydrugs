@@ -1,4 +1,4 @@
-# Joi MATRIX — il mondo cognitivo e il corpo di Joi (passo 1)
+# Joi MATRIX — il mondo cognitivo e il corpo di Joi (passo 2: aspetto in Blender e controllo muscolare CMC)
 
 MATRIX unisce le proposte C (corpo e mondo), B (immaginazione fisica), D (causalità) e J
 (stato interno) del piano di Joi.
@@ -22,11 +22,12 @@ Isaac Sim e Omniverse sono proprietari e richiedono una GPU RTX.
 | `strumenti/aspetto_blender.py` | aspetto esterno rifatto in Blender: materiali, trucco, occhi, capelli, sopracciglia, ciglia, abiti; cottura delle texture; render Cycles |
 | `strumenti/costruisci_corpo.py` | riscala lo scheletro, applica i geni C5, calibra i tendini, lega pelle e capelli alle ossa |
 | `strumenti/foto_corpo.py` | foto del corpo con il rendering software di MuJoCo |
+| `strumenti/video_cmc.py` | video del corpo mosso dal CMC con i soli muscoli |
 | `matrix/cmc.py` | **Computed Muscle Control** (come in OpenSim) per MuJoCo |
 | `matrix/movimenti.py` | movimenti di riferimento con cinematica inversa (piedi fermi, baricentro sull'appoggio) |
 | `matrix/dati_cmc.py`, `matrix/addestra.py` | dati del maestro CMC, rete motoria, DAgger, test cieco |
-| `risultati/` | rete motoria addestrata (`rete_motoria_joi.npz`) e rapporto con tutte le misure |
-| `immagini/` | render Blender e viste MuJoCo |
+| `risultati/` | rapporto dell'addestramento con tutte le misure e la rete ottenuta (**non ancora capace di stare in piedi da sola**, vedi sotto) |
+| `immagini/` | render Blender, viste MuJoCo e video `joi_cmc_movimenti.mp4` |
 
 ## Il corpo
 
@@ -61,25 +62,69 @@ Per MuJoCo tutto viene cotto in una texture 4096² della pelle e in una mesh dei
 `matrix/cmc.py` riproduce il CMC di OpenSim (Thelen, Anderson & Delp 2003; Thelen & Anderson 2006). Ogni 10 ms:
 1. calcola le accelerazioni desiderate: q̈* = q̈_rif + kv (q̇_rif − q̇) + kp (q_rif − q), con kp = 100 e kv = 20;
 2. linearizza in modo esatto la dinamica diretta, con i vincoli attivi di MuJoCo: S = M⁻¹ − M⁻¹Jᵀ(JM⁻¹Jᵀ+R)⁻¹JM⁻¹. La verifica sulle derivate numeriche dà errore relativo 0,000 su tre ordini di grandezza;
-3. risolve l'ottimizzazione statica con OSQP: minimo sforzo Σa², errori di accelerazione pesati con l'inerzia, attuatori residui sulla base libera e di riserva sulle articolazioni (come OpenSim); contatti e finecorsa devono restare in compressione, con un vincolo morbido;
+3. risolve l'ottimizzazione statica con OSQP: minimo sforzo muscolare Σa² (peso 5), errori di accelerazione pesati con l'inerzia, attuatori residui sulla base libera e di riserva sulle articolazioni (come OpenSim); contatti e finecorsa devono restare in compressione, con un vincolo morbido;
 4. impone i **limiti di attivazione raggiungibile** nell'intervallo, dati dalla dinamica di attivazione (come OpenSim), e inverte la dinamica per ottenere le eccitazioni.
 
 I punti 3 e 4 sono stati decisivi. Senza i limiti di attivazione, l'ottimo chiedeva a qualche muscolo di passare da 0 a 1 in 5 ms e il corpo divergeva. Con un vincolo di contatto rigido, il problema a volte non aveva soluzione e il risolutore restituiva valori senza senso.
 
-**Qualità del maestro CMC** (residuo in % del peso corporeo; linee guida OpenSim, Hicks et al. 2015: forze residue sotto il 5% del peso):
+### Solo muscoli
 
-| Movimento | Errore RMS | Residuo F medio | Momento residuo medio | Attivazione media |
-|---|---|---|---|---|
-| in piedi | 0,03° | 2,8% | 1,7 N·m | 3% |
-| squat (46° di ginocchio) | 0,16° | 3,9% | 1,1 N·m | 5% |
-| inchino | 0,09° | 2,3% | 1,1 N·m | 9% |
-| braccia avanti, curl, saluto | 0,29–0,35° | 2,0–2,3% | 1,4–1,8 N·m | 4–6% |
-| torsione del busto | 0,46° | 2,0% | 9,0 N·m | 8% |
-| dondolo laterale | 0,12° | **7,1%** | 3,4 N·m | 5% |
+OpenSim tollera residui fino al 5% del peso corporeo. Il maestro di Joi invece lavora **con i soli muscoli**: residui e riserve sono limitati a 0,01 N e 0,01 N·m, cioè di fatto spenti. Per arrivarci sono servite tre correzioni, tutte misurate:
 
-Il dondolo laterale supera la soglia: lo spostamento laterale del peso richiede forze di attrito che il modello di contatto linearizzato non attribuisce bene ai piedi. È il punto debole dichiarato. OpenSim lo correggerebbe prima con l'RRA (riduzione dei residui), che qui non è ancora implementata.
+1. **Peso dello sforzo muscolare da 0,02 a 5.** Con un peso piccolo, l'ottimizzatore correggeva errori di accelerazione minimi con la co-contrazione massima di antagonisti: decine di muscoli al 100%, dorsali e addominali insieme, deltoide e grande rotondo, tibiale anteriore. Con forze così grandi la linearizzazione smette di essere precisa e il corpo cadeva in 2–5 s. Con peso 5, stando in piedi l'attivazione media è il 3% e l'errore 0,24° per 6 s.
+2. **Riserve da 0,5 N·m a 0,01 N·m.** Con 0,5 N·m il maestro si appoggiava alle riserve di dita e polsi, dove i muscoli danno solo 0,4–3 N·m. La prova: un allievo «perfetto», che copia esattamente le sue attivazioni senza riserve, cadeva nello squat.
+3. **Movimenti del tronco più lenti.** Senza residui, il CMC non insegue il dondolo laterale a 2,5 s, l'inchino profondo a 2,1 s e la torsione a 2,1 s: cade in 2–4 s. Ora sono: dondolo 3 cm in 5 s, inchino 0,4 rad in 5 s, torsione 0,35 rad in 4 s. Il dondolo lento (5–10 s) è seguito con 0,3°.
 
-@@ADDESTRAMENTO@@
+**Qualità del maestro CMC a soli muscoli** (40 episodi di 4 s, nessun residuo):
+
+| Movimento | Errore RMS | Cadute |
+|---|---|---|
+| in piedi con spinta sul torace (40–90 N) | 0,7–2,1° | 0 su 8 |
+| squat (fino a 0,8 rad) | 0,4–2,0° | 0 su 4 |
+| inchino | 0,4–3,3° | 0 su 4 |
+| braccia avanti, braccia laterali, curl | 0,5–1,6° | 0 su 12 |
+| saluto | 1,8–2,0° | 0 su 4 |
+| dondolo laterale | 0,3–0,7° | 0 su 4 |
+| torsione del busto | 0,4–4,4° | 0 su 4 |
+
+Sul test cieco (17 episodi mai visti) il maestro cade **2 volte**:
+- nello squat composto con le braccia avanti;
+- in una spinta da 89 N a 58°.
+
+Le altre 15 prove sono riuscite: parametri nuovi 0,4–2,0°, inchino più curl, dondolo più saluto, cinque spinte fino a 110 N.
+
+Il CMC è lento: un secondo di movimento richiede circa 8 s di calcolo su un core.
+
+## La rete motoria (allievo): stato onesto
+
+Obiettivo: una rete che riceve la propriocezione (posizioni, velocità, attivazioni dei 416 muscoli) e l'intenzione (il prossimo punto del movimento), e risponde con le attivazioni dei 416 muscoli. Deve sostituire il CMC, che è troppo lento per il tempo reale; la rete calcola in 0,44 ms.
+
+Addestramento (`matrix/addestra.py`, 58 min su 4 core):
+- 80 dimostrazioni del maestro, metà con rumore DART (σ = 0,005);
+- clonazione del comportamento;
+- 4 giri di DAgger (β = 0,5 → 0,25 → 0 → 0), per un totale di 68.531 campioni;
+- rete 927 → 1024 → 1024 → 512 → 416.
+
+| | R² attivazioni (convalida) | Errore medio di attivazione | Cadute in anello chiuso |
+|---|---|---|---|
+| clonazione | 0,87 | 0,0095 | — |
+| DAgger 1 (metà maestro) | 0,90 | 0,0092 | 29 su 40 |
+| DAgger 2–4 | 0,92 | 0,0093 | 39–40 su 40 |
+| **test cieco, rete da sola** | — | — | **17 su 17** (dopo 1,5–2,2 s) |
+
+**La rete da sola non sta ancora in piedi.** Imita bene il maestro sui dati (R² 0,92), ma in anello chiuso gli errori si sommano e il corpo cade in circa 2 s. La misura che lo spiega: il maestro regge un rumore indipendente di σ = 0,005 sulle attivazioni, mentre l'errore della rete è circa 0,009–0,015 ed è sistematico, non casuale. In piedi le attivazioni medie sono del 3%, quindi un errore dell'1% vale circa il 30%.
+
+Due tentativi non sono bastati:
+- un'uscita lineare normalizzata per muscolo, con errore pesato per la forza massima: la sigmoide schiacciava i valori piccoli;
+- più giri di DAgger.
+
+Il corpo quindi, per ora, si muove con il CMC, che funziona con i soli muscoli ma non in tempo reale. Il video `immagini/joi_cmc_movimenti.mp4` mostra squat, braccia avanti, inchino, saluto e torsione.
+
+Prossime leve, in ordine di promessa:
+1. molti più dati (10 volte, circa 10 ore di calcolo);
+2. uscita in sinergie muscolari (Bizzi e Ting: poche decine di componenti invece di 416 muscoli indipendenti);
+3. riflessi spinali analitici (stiramento e velocità del muscolo) che diano al corpo una stabilità propria;
+4. rifinitura con apprendimento per rinforzo partendo dalla rete clonata, come nelle sfide MyoSuite.
 
 ## Ricostruire
 
@@ -95,7 +140,8 @@ cp blender/{pelle_joi.png,capelli_joi.*} pelle/
 python strumenti/costruisci_corpo.py myo_sim/myo_sim/models/myofullbody.xml pelle mpfb2/src/mpfb/data corpo [fenotipo.json]
 MUJOCO_GL=osmesa python strumenti/foto_corpo.py corpo/joi_corpo.xml foto.png
 python matrix/cmc.py corpo/joi_corpo.xml 2.0          # prova del CMC: stare in piedi 2 s
-python matrix/addestra.py corpo/joi_corpo.xml risultati 4   # dimostrazioni, DAgger, test cieco
+OMP_NUM_THREADS=1 python matrix/addestra.py corpo/joi_corpo.xml risultati 4   # dimostrazioni, DAgger, test cieco (~1 h)
+MUJOCO_GL=osmesa python strumenti/video_cmc.py corpo/joi_corpo.xml video.mp4 squat,saluto
 ```
 
 Per vedere il corpo in movimento: `python -m mujoco.viewer --mjcf corpo/joi_corpo.xml` (serve uno schermo).
