@@ -33,7 +33,7 @@ def spinta_casuale(rng, t0, durata=0.12, forza=(40, 90)):
     return spinta
 
 
-def esegui(m, cmc, rif, durata, politica=None, beta=0.0, spinta=None, rng=None, raccogli=True):
+def esegui(m, cmc, rif, durata, politica=None, beta=0.0, spinta=None, rng=None, raccogli=True, rumore=0.0):
     """Anello chiuso. Ad ogni passo di controllo il maestro CMC calcola la sua risposta
     (l'etichetta); il corpo esegue quella del maestro (politica=None), quella dell'allievo
     (DAgger) o un misto (con probabilità beta il maestro). Restituisce (X, Y, metriche)."""
@@ -54,12 +54,22 @@ def esegui(m, cmc, rif, durata, politica=None, beta=0.0, spinta=None, rng=None, 
         qr, qdr, qddr = rif(tf)
         ctrl_maestro = cmc.passo(d, qr, qdr, qddr)
         x = osservazione(m, d, rif, tf)
+        nm = len(cmc.muscoli)
+        # etichetta: attivazioni desiderate dal CMC (il maestro lavora quasi solo con i muscoli)
+        y = cmc.ultimo['a']
         if raccogli:
-            X.append(x); Y.append(ctrl_maestro.astype(np.float32))
+            X.append(x); Y.append(y.astype(np.float32))
         if politica is None or rng.random() < beta:
-            ctrl = ctrl_maestro
+            ctrl = ctrl_maestro.copy()
+            if rumore > 0:                                  # DART: il maestro esegue con un po' di rumore
+                a = np.clip(cmc.ultimo['a'] + rng.normal(0, rumore, nm), 0, 1)
+                ctrl[cmc.muscoli] = cmc.eccitazione(d.act[m.actuator_actadr[cmc.muscoli]], a)
         else:
-            ctrl = politica(x)
+            out = politica(x)
+            ctrl = np.zeros(m.nu)
+            # dall'attivazione voluta all'eccitazione: la stessa inversione fisiologica del CMC
+            ctrl[cmc.muscoli] = cmc.eccitazione(d.act[m.actuator_actadr[cmc.muscoli]], np.clip(out[:nm], 0, 1))
+            # l'allievo usa SOLO i muscoli: residui e riserve restano a zero
         d.ctrl[:] = ctrl
         for _ in range(passi):
             if spinta is not None:

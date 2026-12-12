@@ -428,7 +428,9 @@ def attaccatura(P_):
     dxy_ = P_[:, :2] - centro_t[:2]
     av = -dxy_[:, 1] / (np.linalg.norm(dxy_, axis=1) + 1e-9)          # 1 davanti, -1 dietro
     return z_occhi + 0.016 + 0.060 * np.maximum(av, 0) ** 1.6 - 0.075 * np.maximum(-av, 0) ** 1.2
-ok = radici[:, 2] > attaccatura(radici)
+# attaccatura irregolare e rada ai bordi (come quella vera), non una linea netta
+margine = radici[:, 2] - attaccatura(radici)
+ok = margine > rng.normal(0.0, 0.0035, len(radici)) + 0.006 * rng.random(len(radici)) ** 3
 radici, normali = radici[ok], normali[ok]
 NC = len(radici)
 # maschera del cuoio capelluto sulla pelle: vicino alle radici
@@ -437,7 +439,7 @@ kd = KDTree(NC)
 for k, r in enumerate(radici):
     kd.insert(Vector(r), k)
 kd.balance()
-cuoio = np.array([np.clip((0.009 - kd.find(Vector(v))[2]) / 0.004, 0, 1) if attr['testa'][i] > 0.5 else 0.0
+cuoio = np.array([0.85 * np.clip((0.007 - kd.find(Vector(v))[2]) / 0.007, 0, 1) ** 1.5 if attr['testa'][i] > 0.5 else 0.0
                   for i, v in enumerate(Vp)], np.float32)
 a = pelle.data.attributes.new('cuoio', 'FLOAT', 'POINT'); a.data.foreach_set('value', cuoio)
 # punto dell'elastico: dietro e in alto sulla calotta
@@ -587,7 +589,7 @@ def ciglia():
 
 
 pc, rc = ciglia()
-crea_curve('Ciglia', pc, rc, materiale_capelli('Ciglia_Joi', 0.95, 0.2, 0.25, 0.0))
+crea_curve('Ciglia', pc, rc, materiale_capelli('Ciglia_Joi', 1.0, 0.1, 0.55, 0.0))
 print('sopracciglia', len(ps), 'ciglia', len(pc))
 
 # --------------------------------------------------------------------------------------

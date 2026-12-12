@@ -19,9 +19,11 @@ import osqp
 
 
 DITA = __import__('re').compile(r'^(cmc_|mp_flexion|ip_flexion|mcp\d|pm\d|md\d)')
+# arto superiore distale al cingolo scapolare: spalla (gleno-omerale), gomito, avambraccio, polso, dita
+BRACCIA = __import__('re').compile(r'^(elv_angle|shoulder_elv|shoulder1_r2|shoulder_rot|elbow_flexion|pro_sup|deviation|flexion_[rl]$|cmc_|mp_flexion|ip_flexion|mcp\d|pm\d|md\d)')
 
 
-def modello_cmc(xml, forza_residua=100.0, coppia_residua=50.0, coppia_riserva=10.0, blocca_dita=False):
+def modello_cmc(xml, forza_residua=100.0, coppia_residua=50.0, coppia_riserva=10.0, blocca_dita=False, riserva_braccia=None):
     """Corpo di Joi + attuatori residui (base libera) e di riserva (ogni articolazione
     indipendente). L'anatomia non cambia: sono gli strumenti numerici di OpenSim."""
     spec = mujoco.MjSpec.from_file(xml)
@@ -45,7 +47,9 @@ def modello_cmc(xml, forza_residua=100.0, coppia_residua=50.0, coppia_riserva=10
         if int(m0.jnt_type[j]) in (int(mujoco.mjtJoint.mjJNT_HINGE), int(mujoco.mjtJoint.mjJNT_SLIDE)) \
                 and m0.jnt_dofadr[j] not in dip and m0.jnt_dofadr[j] not in bloc:
             spec.add_actuator(name=f'riserva_{m0.joint(j).name}', target=m0.joint(j).name,
-                              trntype=mujoco.mjtTrn.mjTRN_JOINT, gear=[coppia_riserva, 0, 0, 0, 0, 0],
+                              trntype=mujoco.mjtTrn.mjTRN_JOINT,
+                              gear=[riserva_braccia if riserva_braccia is not None and BRACCIA.match(m0.joint(j).name)
+                                    else coppia_riserva, 0, 0, 0, 0, 0],
                               ctrlrange=[-1, 1], ctrllimited=True)
     spec.option.jacobian = mujoco.mjtJacobian.mjJAC_DENSE
     m = spec.compile()
@@ -63,7 +67,7 @@ def dipendenti(m):
 
 
 class CMC:
-    def __init__(self, m, kp=100.0, kv=20.0, dt_ctrl=0.01, w_trk=1.0, w_res=1.0, w_ris=0.3, w_mus=0.02):
+    def __init__(self, m, kp=100.0, kv=20.0, dt_ctrl=0.01, w_trk=1.0, w_res=1.0, w_ris=0.3, w_mus=5.0, w_base=1.0):
         self.m = m
         self.dl = mujoco.MjData(m)                         # copia per la linearizzazione
         self.kp, self.kv, self.dt = kp, kv, dt_ctrl
@@ -75,11 +79,16 @@ class CMC:
         self.trk = np.array([i for i in range(m.nv) if i not in self.dip])   # dof inseguiti
         nm, nr, ns = len(self.muscoli), len(self.residui), len(self.riserve)
         # pesi della funzione obiettivo (diagonale): muscoli, residui, riserve
+        # w_mus: con un peso piccolo (0,02) e residui quasi nulli l'ottimizzatore corregge errori
+        # di accelerazione minimi con la co-contrazione massima di antagonisti (decine di muscoli
+        # al 100%): le forze enormi rendono imprecisa la linearizzazione e il corpo cade in 2-5 s.
+        # Con w_mus = 5 l'attivazione media in piedi è il 3% e il controllo resta stabile.
         # residui: i momenti pesano 10 volte le forze (riducono l'incoerenza della base libera
         # senza far lavorare inutilmente i muscoli)
         w_r = np.array([w_res] * 3 + [10 * w_res] * 3)[:nr]
         self.W = np.concatenate([np.full(nm, w_mus), w_r, np.full(ns, w_ris)])
         self.w_trk = w_trk
+        self.w_base = w_base   # priorità all'equilibrio: peso extra sulle righe della base libera
         self.R = np.zeros((m.nu, m.nv))
         self.ultimo = {}
 
@@ -164,6 +173,7 @@ class CMC:
         Mfull = np.zeros((m.nv, m.nv)); mujoco.mj_fullM(m, dl, Mfull)
         wq = np.sqrt(np.diag(Mfull))[self.trk]
         wq = np.maximum(wq, 0.1 * np.median(wq))   # le dita leggere non spariscono dal costo
+        wq = wq * np.where(self.trk < 6, self.w_base, 1.0)
         A = (S @ B)[self.trk] * wq[:, None]
         y = (qdd_star - qdd0 - S @ (tau_b - tau_0))[self.trk] * wq
         # 3. min xᵀ diag(W) x + w_trk ‖A x − y‖², con limiti

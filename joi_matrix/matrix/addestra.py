@@ -15,10 +15,15 @@ from multiprocessing import Pool
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 os.environ.setdefault('OMP_NUM_THREADS', '1')
 
-BASE = {'squat': (0.8, 3.0), 'inchino': (0.6, 3.0), 'braccia_avanti': (1.4, 3.0),
+# movimenti del tronco più lenti che con i residui: il maestro a soli muscoli non insegue
+# dondolo a 2,5 s, inchino profondo a 2,1 s e torsione a 2,1 s (cade in 2-4 s)
+BASE = {'squat': (0.8, 3.0), 'inchino': (0.5, 4.0), 'braccia_avanti': (1.4, 3.0),
         'braccia_laterali': (1.4, 3.0), 'curl': (1.6, 2.0), 'saluto': (0.4, 0.8),
-        'dondolo': (0.05, 2.5), 'torsione': (0.4, 3.0)}
+        'dondolo': (0.04, 5.0), 'torsione': (0.35, 4.0)}
 DURATA = 4.0
+# maestro a soli muscoli: residui e riserve quasi nulli (1 N, 0,5 N·m), come raccomanda OpenSim
+LIMITI = dict(forza_residua=1.0, coppia_residua=0.5, coppia_riserva=0.5)
+RUMORE_DART = 0.02
 
 
 def episodi_addestramento():
@@ -62,19 +67,15 @@ class Rete:
                 h = np.maximum(h, 0)
             k += 1
         nm = int(p['n_muscoli'])
-        out = np.empty_like(h)
-        out[:nm] = 1 / (1 + np.exp(-np.clip(h[:nm], -30, 30)))                   # eccitazioni in [0, 1]
-        out[nm:] = np.tanh(h[nm:])                               # residui e riserve in [-1, 1]
-        if p.get('solo_muscoli', 0):
-            out[nm:] = 0.0
-        return out
+        return 1 / (1 + np.exp(-np.clip(h, -30, 30)))           # attivazioni in [0, 1]
 
 
 def _lavoro(arg):
     import mujoco
     import cmc as C, movimenti as M, dati_cmc as D
-    xml, ep, pesi, beta, seme = arg
-    m = C.modello_cmc(xml)
+    xml, ep, pesi, beta, seme = arg[:5]
+    rumore = arg[5] if len(arg) > 5 else 0.0
+    m = C.modello_cmc(xml, **LIMITI)
     cin = M.Cinematica(m)
     rif = D.riferimento(m, cin, ep['nome'], ep['p'], DURATA, combina=ep.get('combina'))
     rng = np.random.default_rng(seme)
@@ -83,13 +84,13 @@ def _lavoro(arg):
         r2 = np.random.default_rng(ep['spinta']['seme'])
         sp = D.spinta_casuale(r2, t0=1.0, forza=ep['spinta']['forza'])
     pol = None if pesi is None else Rete(pesi)
-    X, Y, met = D.esegui(m, C.CMC(m), rif, DURATA, politica=pol, beta=beta, spinta=sp, rng=rng)
+    X, Y, met = D.esegui(m, C.CMC(m), rif, DURATA, politica=pol, beta=beta, spinta=sp, rng=rng, rumore=rumore)
     if sp is not None:
         met['spinta'] = sp.descrizione
     return X, Y, met
 
 
-def addestra_rete(X, Y, n_muscoli, epoche=40, nascosti=(512, 512, 512), seme=0):
+def addestra_rete(X, Y, n_muscoli, epoche=60, nascosti=(1024, 1024, 512), seme=0, Xv=None, Yv=None):
     import torch
     torch.manual_seed(seme); torch.set_num_threads(4)
     mu = X.mean(0); sd = X.std(0) + 1e-3
@@ -101,23 +102,27 @@ def addestra_rete(X, Y, n_muscoli, epoche=40, nascosti=(512, 512, 512), seme=0):
         if i < len(dims) - 2:
             strati.append(torch.nn.ReLU())
     net = torch.nn.Sequential(*strati)
-    opt = torch.optim.Adam(net.parameters(), lr=1e-3)
+    opt = torch.optim.AdamW(net.parameters(), lr=1e-3, weight_decay=1e-5)
     sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, epoche)
     n = len(Xt)
     for ep in range(epoche):
         perm = torch.randperm(n)
         for i in range(0, n, 256):
             b = perm[i:i + 256]
-            h = net(Xt[b])
-            out = torch.cat([torch.sigmoid(h[:, :n_muscoli]), torch.tanh(h[:, n_muscoli:])], 1)
-            # i muscoli contano come in CMC; residui e riserve un po' di più (sono pochi)
-            loss = ((out - Yt[b]) ** 2)[:, :n_muscoli].mean() + 0.5 * ((out - Yt[b]) ** 2)[:, n_muscoli:].mean()
+            out = torch.sigmoid(net(Xt[b]))
+            loss = ((out - Yt[b]) ** 2).mean()
             opt.zero_grad(); loss.backward(); opt.step()
         sched.step()
-    with torch.no_grad():
-        h = net(Xt)
-        out = torch.cat([torch.sigmoid(h[:, :n_muscoli]), torch.tanh(h[:, n_muscoli:])], 1)
-        err = float(((out - Yt) ** 2).mean())
+    def r2(Xa, Ya):
+        with torch.no_grad():
+            h = net(torch.tensor((Xa - mu) / sd))
+            out = torch.sigmoid(h).numpy()
+        e = ((out - Ya) ** 2).sum(); v = ((Ya - Ya.mean(0)) ** 2).sum()
+        return dict(r2=round(float(1 - e / max(v, 1e-12)), 4),
+                    errore_medio_attivazione=round(float(np.abs(out - Ya).mean()), 4))
+    err = dict(addestramento=r2(X, Y))
+    if Xv is not None:
+        err['convalida'] = r2(Xv, Yv)
     pesi = dict(mu=mu, sd=sd, n_muscoli=np.array(n_muscoli))
     k = 0
     for s in net:
@@ -139,34 +144,46 @@ def main():
     proc = int(sys.argv[3]) if len(sys.argv) > 3 else 4
     os.makedirs(out, exist_ok=True)
     import cmc as C
-    m = C.modello_cmc(xml)
+    m = C.modello_cmc(xml, **LIMITI)
     nm = len(C.CMC(m).muscoli)
+    rapporto_limiti = LIMITI
     tr, te = episodi_addestramento(), episodi_test()
-    rapporto = dict(episodi_addestramento=len(tr), episodi_test=len(te), durata_episodio_s=DURATA)
+    rapporto = dict(episodi_addestramento=len(tr), episodi_test=len(te), durata_episodio_s=DURATA,
+                    limiti_maestro=LIMITI, rumore_dart=RUMORE_DART,
+                    peso_sforzo_muscolare=float(C.CMC(m).W[0]))
     t0 = time.time()
     with Pool(proc) as pool:
         # 1. dimostrazioni del maestro
-        ris = pool.map(_lavoro, [(xml, e, None, 1.0, i) for i, e in enumerate(tr)])
+        ris = pool.map(_lavoro, [(xml, e, None, 1.0, i) for i, e in enumerate(tr)]
+                       + [(xml, e, None, 1.0, 500 + i, RUMORE_DART) for i, e in enumerate(tr)])
         X = np.concatenate([r[0] for r in ris]); Y = np.concatenate([r[1] for r in ris])
+        np.savez_compressed(os.path.join(out, 'dati_dimostrazioni.npz'), X=X, Y=Y)
         rapporto['maestro_addestramento'] = riassunto([r[2] for r in ris])
         print('dimostrazioni', X.shape, rapporto['maestro_addestramento'], f'{time.time() - t0:.0f}s', flush=True)
         ris_te = pool.map(_lavoro, [(xml, e, None, 1.0, i) for i, e in enumerate(te)])
         rapporto['maestro_test'] = riassunto([r[2] for r in ris_te])
+        rapporto['maestro_test_dettaglio'] = [dict(nome=e['nome'] + ('+' + e['combina'][0] if 'combina' in e else ''), **r[2]) for e, r in zip(te, ris_te)]
+        Xv = np.concatenate([r[0] for r in ris_te]); Yv = np.concatenate([r[1] for r in ris_te])
+        np.savez_compressed(os.path.join(out, 'dati_test_maestro.npz'), X=Xv, Y=Yv)
         print('maestro sul test', rapporto['maestro_test'], flush=True)
         # 2. clonazione del comportamento
-        pesi, err = addestra_rete(X, Y, nm)
-        rapporto['giri'] = [dict(giro=0, campioni=len(X), errore_addestramento=err)]
+        pesi, err = addestra_rete(X, Y, nm, Xv=Xv, Yv=Yv)
+        rapporto['giri'] = [dict(giro=0, campioni=len(X), r2=err)]
+        print('clonazione', err, flush=True)
         # 3. DAgger
-        for giro, beta in enumerate((0.5, 0.2, 0.0), 1):
+        for giro, beta in enumerate((0.5, 0.25, 0.0, 0.0), 1):
             ris = pool.map(_lavoro, [(xml, e, pesi, beta, 1000 * giro + i) for i, e in enumerate(tr)])
             X = np.concatenate([X] + [r[0] for r in ris]); Y = np.concatenate([Y] + [r[1] for r in ris])
             prova = riassunto([r[2] for r in ris])
-            pesi, err = addestra_rete(X, Y, nm, seme=giro)
-            rapporto['giri'].append(dict(giro=giro, beta=beta, campioni=len(X), errore_addestramento=err,
+            np.savez_compressed(os.path.join(out, 'dati_dagger.npz'), X=X, Y=Y)
+            pesi, err = addestra_rete(X, Y, nm, seme=giro, Xv=Xv, Yv=Yv)
+            np.savez_compressed(os.path.join(out, f'rete_giro{giro}.npz'), **pesi)
+            rapporto['giri'].append(dict(giro=giro, beta=beta, campioni=len(X), r2=err,
                                          prova_in_anello_su_addestramento=prova))
-            print('DAgger', giro, len(X), prova, f'{time.time() - t0:.0f}s', flush=True)
+            print('DAgger', giro, len(X), prova, err, f'{time.time() - t0:.0f}s', flush=True)
+            json.dump(rapporto, open(os.path.join(out, 'rapporto_parziale.json'), 'w'), indent=1, default=float)
         # 4. test cieco: la rete da sola
-        for nome_v, extra in (('rete', {}), ('rete_solo_muscoli', dict(solo_muscoli=np.array(1)))):
+        for nome_v, extra in (('rete', {}),):
             pv = {**pesi, **extra}
             ris = pool.map(_lavoro, [(xml, e, pv, 0.0, 5000 + i) for i, e in enumerate(te)])
             met = [r[2] for r in ris]
