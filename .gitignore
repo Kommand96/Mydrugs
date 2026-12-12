@@ -23,3 +23,6 @@ firebase.json
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+joi_matrix/risultati/dati_*.npz
+joi_matrix/risultati/rete_giro*.npz
+joi_matrix/risultati/rapporto_parziale.json
