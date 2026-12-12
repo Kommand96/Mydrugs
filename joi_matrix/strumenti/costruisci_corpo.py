@@ -358,6 +358,41 @@ for _ in range(20):                # appoggio: i piedi toccano il pavimento senz
     if abs(dz) < 1e-4:
         break
     dk.qpos[2] -= dz
+# equilibrio: il baricentro deve cadere a metà dell'appoggio e i piedi devono essere piatti.
+# Si inclina tutto il corpo attorno alle caviglie (θ), si compensa con la caviglia (δ) e si
+# regola l'altezza (dz); tre incognite, minimizzate con Nelder–Mead.
+from scipy.optimize import minimize
+pav = mk.geom('floor').id
+tall = [g for g in range(mk.ngeom) if mk.geom_contype[g] and 'calcn' in mk.body(mk.geom_bodyid[g]).name]
+punte = [g for g in range(mk.ngeom) if mk.geom_contype[g] and 'toes' in mk.body(mk.geom_bodyid[g]).name]
+qbase = dk.qpos.copy()
+mujoco.mj_forward(mk, dk)
+perno = (dk.xpos[mk.body('talus_r').id] + dk.xpos[mk.body('talus_l').id]) / 2
+def posa(v):
+    th, de, dz = v
+    q2 = qbase.copy()
+    rq = np.zeros(4); mujoco.mju_axisAngle2Quat(rq, np.array([1.0, 0, 0]), th)
+    nuovo = np.zeros(4); mujoco.mju_mulQuat(nuovo, rq, q2[3:7]); q2[3:7] = nuovo
+    Rm_ = np.zeros(9); mujoco.mju_quat2Mat(Rm_, rq)
+    q2[:3] = Rm_.reshape(3, 3) @ (q2[:3] - perno) + perno + [0, 0, dz]
+    for l in 'rl':
+        q2[mk.jnt_qposadr[mk.joint(f'ankle_angle_{l}').id]] += de
+    return q2
+def costo(v):
+    dk.qpos[:] = posa(v); mujoco.mj_forward(mk, dk)
+    dt = np.mean([mujoco.mj_geomDistance(mk, dk, g, pav, 0.3, None) for g in tall])
+    dp = np.mean([mujoco.mj_geomDistance(mk, dk, g, pav, 0.3, None) for g in punte])
+    y_mid = np.mean([dk.geom_xpos[g][1] for g in tall + punte])
+    return (dk.subtree_com[0][1] - y_mid) ** 2 * 100 + (dt - dp) ** 2 * 1e4 + (min(dt, dp) - 0.0005) ** 2 * 1e4
+ris = minimize(costo, [0.0, 0.0, 0.0], method='Nelder-Mead',
+               options=dict(xatol=1e-5, fatol=1e-10, maxiter=600))
+dk.qpos[:] = posa(ris.x); mujoco.mj_forward(mk, dk)
+EQUILIBRIO = dict(inclinazione_gradi=round(float(np.degrees(ris.x[0])), 2),
+                  caviglia_gradi=round(float(np.degrees(ris.x[1])), 2),
+                  baricentro_y=round(float(dk.subtree_com[0][1]), 4),
+                  appoggio_y=[round(float(min(dk.geom_xpos[g][1] for g in punte)), 4),
+                              round(float(max(dk.geom_xpos[g][1] for g in tall)), 4)])
+print('equilibrio della posa in piedi:', EQUILIBRIO)
 spec.add_key(name='in_piedi', qpos=dk.qpos.copy())
 
 # --------------------------------------------------------------------------------------
@@ -393,7 +428,7 @@ info = dict(altezza_m=GIUNTI['altezza_m'], massa_kg=round(float(mf.body_subtreem
             muscoli=int(mf.nu), articolazioni=int(mf.njnt), segmenti=int(mf.nbody - 1),
             forza_muscolare_totale_N=round(float(mf.actuator_gainprm[:, 2].sum()), 1),
             forza_originale_N=round(float(m0.actuator_gainprm[:, 2].sum()), 1),
-            vertici_pelle=int(len(Vp)), triangoli_pelle=int(len(Fp)),
+            posa_in_piedi=EQUILIBRIO, vertici_pelle=int(len(Vp)), triangoli_pelle=int(len(Fp)),
             fonti={'scheletro_muscoli': 'MyoSuite myo_sim myofullbody (Apache-2.0)',
                    'pelle_pesi': 'MakeHuman/MPFB2 (CC0)'})
 json.dump(info, open(os.path.join(OUT, 'joi_corpo_info.json'), 'w'), indent=1, ensure_ascii=False)

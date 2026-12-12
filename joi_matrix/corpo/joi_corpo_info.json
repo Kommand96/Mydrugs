@@ -18,6 +18,15 @@
  "segmenti": 103,
  "forza_muscolare_totale_N": 84259.8,
  "forza_originale_N": 142030.7,
+ "posa_in_piedi": {
+  "inclinazione_gradi": 5.27,
+  "caviglia_gradi": 6.01,
+  "baricentro_y": 0.0783,
+  "appoggio_y": [
+   -0.0045,
+   0.1311
+  ]
+ },
  "vertici_pelle": 15319,
  "triangoli_pelle": 28180,
  "fonti": {
