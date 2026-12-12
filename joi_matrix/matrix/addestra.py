@@ -17,13 +17,15 @@ os.environ.setdefault('OMP_NUM_THREADS', '1')
 
 # movimenti del tronco più lenti che con i residui: il maestro a soli muscoli non insegue
 # dondolo a 2,5 s, inchino profondo a 2,1 s e torsione a 2,1 s (cade in 2-4 s)
-BASE = {'squat': (0.8, 3.0), 'inchino': (0.5, 4.0), 'braccia_avanti': (1.4, 3.0),
+BASE = {'squat': (0.8, 3.0), 'inchino': (0.4, 5.0), 'braccia_avanti': (1.4, 3.0),
         'braccia_laterali': (1.4, 3.0), 'curl': (1.6, 2.0), 'saluto': (0.4, 0.8),
-        'dondolo': (0.04, 5.0), 'torsione': (0.35, 4.0)}
+        'dondolo': (0.03, 5.0), 'torsione': (0.35, 4.0)}
 DURATA = 4.0
-# maestro a soli muscoli: residui e riserve quasi nulli (1 N, 0,5 N·m), come raccomanda OpenSim
-LIMITI = dict(forza_residua=1.0, coppia_residua=0.5, coppia_riserva=0.5)
-RUMORE_DART = 0.02
+# maestro a soli muscoli: residui e riserve praticamente nulli (0,01 N e 0,01 N·m). Con 1 N e
+# 0,5 N·m il maestro si appoggiava alle riserve di dita e polsi (i muscoli lì danno 0,4-3 N·m) e un
+# allievo perfetto, che copia le sue attivazioni senza riserve, cadeva nello squat
+LIMITI = dict(forza_residua=0.01, coppia_residua=0.01, coppia_riserva=0.01)
+RUMORE_DART = 0.005   # 0,02 faceva cadere il maestro: l'attivazione media in piedi è il 3%
 
 
 def episodi_addestramento():
