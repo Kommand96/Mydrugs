@@ -144,6 +144,14 @@ class CMC:
         u = (a_obj - act * e) / (1 - e)
         return np.clip(u, 0.0, 1.0)
 
+    def attivazione_da_eccitazione(self, act, u):
+        """inversa di eccitazione(): l'attivazione a metà intervallo prodotta dall'eccitazione u."""
+        m = self.m
+        tau_a = m.actuator_dynprm[self.muscoli, 0]; tau_d = m.actuator_dynprm[self.muscoli, 1]
+        tau = np.where(u > act, tau_a * (0.5 + 1.5 * act), tau_d / (0.5 + 1.5 * act))
+        e = np.exp(-0.5 * self.dt / np.maximum(tau, 1e-4))
+        return act * e + u * (1 - e)
+
     # -- passo di controllo -----------------------------------------------------------------
     def passo(self, d, q_rif, qd_rif, qdd_rif):
         m, dl = self.m, self.dl
