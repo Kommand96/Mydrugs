@@ -154,6 +154,46 @@ Prossime leve, in ordine di promessa:
 2. rifinitura con apprendimento per rinforzo partendo dalla rete clonata, come nelle sfide MyoSuite (molte ore di calcolo, esito incerto);
 3. uscita in sinergie muscolari.
 
+### Terzo tentativo: lo stesso metodo con più dati e più calcolo
+
+Scopo: capire se al metodo del secondo tentativo mancavano soltanto dati. Lo script è `matrix/addestra_grande.py`: circa 6 ore e mezza in locale su 4 core, con dati salvati a frammenti su disco e ripresa automatica dopo le interruzioni.
+
+Dati:
+- i 229.000 campioni del secondo tentativo;
+- 44 nuove dimostrazioni del maestro: 8 movimenti con ampiezze e velocità nuove e 12 spinte (0 cadute, errore 0,84°);
+- 6 giri di DAgger su 128 episodi ciascuno (β = 0,5 → 0,3 → 0,15 → 0 → 0 → 0), con 2 stati di correzione per passo;
+- in totale **1.050.190 campioni**, 4,6 volte quelli del secondo tentativo.
+
+Nei giri con β > 0 il maestro guida a caso una parte dei passi; dal giro 4 controlla solo la rete. Gli episodi durano 4 s.
+
+| | Quota del maestro | Episodi completati | Mediana della caduta | Coseno della correzione | R² |
+|---|---|---|---|---|---|
+| clonazione | — | — | — | 0,872 | 0,870 |
+| DAgger 1 | 0,5 | 59/128 | — | 0,881 | 0,881 |
+| DAgger 2 | 0,3 | 43/128 | — | 0,884 | 0,889 |
+| DAgger 3 | 0,15 | 28/128 | — | 0,890 | 0,895 |
+| DAgger 4 | **0** | 15/128 | 2,66 s | 0,893 | 0,900 |
+| DAgger 5 | **0** | 26/128 | 2,85 s | 0,895 | 0,904 |
+| DAgger 6 | **0** | 25/128 | 3,03 s | 0,898 | 0,907 |
+| **modello finale** (50 epoche da capo) | — | — | — | **0,901** | **0,913** |
+
+**Test cieco**: 17 episodi mai visti, la rete da sola, con soli muscoli e riflessi.
+
+| | Completati | Durata media | Quali |
+|---|---|---|---|
+| maestro CMC | 15/17 | — | — |
+| rete del primo tentativo | 0/17 | cade dopo 1,5–2,2 s | — |
+| **modello finale** (`risultati/rete_motoria_joi.npz`) | **2/17** | 3,13 s | inchino, curl |
+| rete dell'ultimo giro di DAgger | 3/17 | 3,17 s | curl, dondolo, una spinta |
+
+**Conclusione onesta.** Con 4,6 volte i dati:
+- la rete regge circa un secondo in più: cade a circa 3 s invece che a circa 2 s, come nel primo tentativo e negli episodi di DAgger del secondo;
+- per la prima volta completa qualche episodio;
+- da sola **cade ancora nella grande maggioranza dei casi**;
+- movimenti composti e spinte la fanno cadere quasi sempre.
+
+Le misure per passo migliorano in modo regolare (coseno da 0,872 a 0,901), ma tra il giro 5 e il giro 6 gli episodi completati non crescono più. Più dati dello stesso tipo danno quindi guadagni sempre più piccoli: la strada per zero cadute resta una delle leve elencate sopra, non la quantità di dati.
+
 ## Ricostruire
 
 ```bash
@@ -169,6 +209,7 @@ python strumenti/costruisci_corpo.py myo_sim/myo_sim/models/myofullbody.xml pell
 MUJOCO_GL=osmesa python strumenti/foto_corpo.py corpo/joi_corpo.xml foto.png
 python matrix/cmc.py corpo/joi_corpo.xml 2.0          # prova del CMC: stare in piedi 2 s
 OMP_NUM_THREADS=1 python matrix/addestra.py corpo/joi_corpo.xml risultati 4   # dimostrazioni, DAgger, test cieco (~1 h)
+OMP_NUM_THREADS=1 python matrix/addestra_grande.py corpo/joi_corpo.xml risultati_v8 4 risultati_v7/dati_dagger.npz   # terzo tentativo (~6 h, riprende da solo)
 MUJOCO_GL=osmesa python strumenti/video_cmc.py corpo/joi_corpo.xml video.mp4 squat,saluto
 ```
 
