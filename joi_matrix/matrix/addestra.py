@@ -110,9 +110,12 @@ def _lavoro(arg):
     return X, Y, met
 
 
-def matrice_accelerazioni(xml):
-    """A0: dalle attivazioni alle accelerazioni articolari pesate (come nel costo del CMC), nella
-    posa in piedi. Serve a misurare l'errore della rete dove conta."""
+def matrice_accelerazioni(xml, pesi='uniforme'):
+    """A0: dalle attivazioni alle accelerazioni articolari nella posa in piedi. Serve a misurare
+    l'errore della rete dove conta. pesi='inerzia' pesa come il costo del CMC (√M_ii): per la rete
+    però sbagliare l'accelerazione del polso costava 3600 volte meno che quella del tronco, e la
+    rete ne approfittava con un errore costante che faceva derivare il polso e poi tutto il braccio.
+    pesi='uniforme': ogni accelerazione angolare conta uguale (conta l'angolo, non la massa)."""
     import mujoco
     import cmc as C
     m = C.modello_cmc(xml, **LIMITI); cm = C.CMC(m)
@@ -122,6 +125,8 @@ def matrice_accelerazioni(xml):
     mujoco.mju_sparse2dense(R, d.actuator_moment, d.moment_rownnz, d.moment_rowadr, d.moment_colind)
     Mf = np.zeros((m.nv, m.nv)); mujoco.mj_fullM(m, d, Mf)
     wq = np.sqrt(np.diag(Mf))[cm.trk]; wq = np.maximum(wq, 0.1 * np.median(wq))
+    if pesi == 'uniforme':
+        wq = np.ones(len(cm.trk))
     return ((S @ (R[cm.muscoli].T * g[None, :]))[cm.trk] * wq[:, None]).astype(np.float32)
 
 
