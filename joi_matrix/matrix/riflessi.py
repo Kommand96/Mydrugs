@@ -55,3 +55,21 @@ class Riflessi:
         s = self.k_l * (l - self.l_ref) / self.L0 + self.k_v * (v - self.v_ref) / self.L0
         self.ultimo = np.clip(s, 0.0, 1.0)
         return self.ultimo
+
+
+def guadagni_per_distretto(m, muscoli, k_l=3.0, k_v=0.1, k_l_braccia=None, k_v_braccia=None):
+    """guadagni per muscolo: i muscoli che agiscono solo su spalla, gomito, avambraccio, polso e dita
+    (articolazioni leggere e smorzate) possono avere riflessi molto più forti: lì il ritardo spinale
+    non destabilizza come nell'equilibrio del corpo intero, e come nell'uomo (Matthews) sono i più vivaci."""
+    import cmc as C
+    d = mujoco.MjData(m); mujoco.mj_resetDataKeyframe(m, d, 0); mujoco.mj_forward(m, d)
+    R = np.zeros((m.nu, m.nv))
+    mujoco.mju_sparse2dense(R, d.actuator_moment, d.moment_rownnz, d.moment_rowadr, d.moment_colind)
+    braccia = np.zeros(m.nv, bool)
+    for j in range(m.njnt):
+        if C.BRACCIA.match(m.joint(j).name):
+            braccia[m.jnt_dofadr[j]] = True
+    distale = np.array([np.all(braccia[np.abs(R[i]) > 1e-6]) and np.any(np.abs(R[i]) > 1e-6) for i in muscoli])
+    kl = np.where(distale, k_l if k_l_braccia is None else k_l_braccia, k_l)
+    kv = np.where(distale, k_v if k_v_braccia is None else k_v_braccia, k_v)
+    return kl, kv, distale
