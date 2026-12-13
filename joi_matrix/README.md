@@ -120,11 +120,39 @@ Due tentativi non sono bastati:
 
 Il corpo quindi, per ora, si muove con il CMC, che funziona con i soli muscoli ma non in tempo reale. Il video `immagini/joi_cmc_movimenti.mp4` mostra squat, braccia avanti, inchino, saluto e torsione.
 
+### Secondo tentativo: misura sulle accelerazioni, riflessi spinali, dati di correzione
+
+**1. Errore misurato sulle accelerazioni articolari**, cioè quello che il corpo sente:
+- sulle traiettorie del maestro, l'errore della rete è grande quanto il rumore casuale che il maestro tollera (σ = 0,005);
+- il difetto vero era la **correzione**. Spingendo lo stato di 1° e 10°/s, la rete rispondeva con l'intensità giusta ma in una direzione scorrelata da quella del maestro (coseno ≈ 0).
+
+**3. Riflessi spinali da stiramento** (`matrix/riflessi.py`, ritardo di 20 ms):
+- stabilizzano le articolazioni, ma non l'equilibrio del corpo intero, come nell'uomo, dove serve anche il sistema vestibolare;
+- con guadagni alti e ritardo fisiologico il corpo diventa instabile;
+- tenuti a guadagno moderato (3 e 0,1), non disturbano il maestro: 0,34° in piedi.
+
+**4. Più dati, e di correzione.** I dati diventano 229.000 campioni:
+- 84 episodi;
+- per ogni passo, 2 stati spinti fuori traiettoria con la risposta del maestro;
+- esecuzioni con rumore correlato nel tempo;
+- tre giri di DAgger.
+
+Risultato: **la direzione della correzione ora è giusta** (coseno 0,88 su dati mai visti, ampiezza 97%), ma la rete da sola **cade ancora sempre** (84 su 84).
+
+La causa residua, misurata, sta nelle articolazioni leggere:
+- un errore costante di circa 0,1 N·m sul polso (1–2% della forza dei suoi muscoli) lo fa derivare di decine di gradi in mezzo secondo;
+- poi la deriva passa a gomito e spalla, e il corpo cade;
+- bloccare dita e polso sposta la deriva più su;
+- pesare le accelerazioni in modo uniforme, o dare riflessi forti al braccio distale, non basta.
+
+Il quarto giro di DAgger si è interrotto per mancanza di memoria; i tre precedenti non mostravano miglioramenti.
+
+**Conclusione.** L'imitazione supervisionata del CMC, su un corpo con 416 muscoli e articolazioni da 0,002 kg·m², chiede una precisione che la rete non raggiunge. Il maestro invece ci arriva, perché corregge 100 volte al secondo con il modello esatto. Il 90% del suo tempo va nell'ottimizzatore OSQP: circa 43 ms per passo di controllo.
+
 Prossime leve, in ordine di promessa:
-1. molti più dati (10 volte, circa 10 ore di calcolo);
-2. uscita in sinergie muscolari (Bizzi e Ting: poche decine di componenti invece di 416 muscoli indipendenti);
-3. riflessi spinali analitici (stiramento e velocità del muscolo) che diano al corpo una stabilità propria;
-4. rifinitura con apprendimento per rinforzo partendo dalla rete clonata, come nelle sfide MyoSuite.
+1. **CMC veloce**: un risolutore dedicato per il problema a vincoli semplici, con partenza a caldo dalla soluzione precedente o dalla rete. Porterebbe il maestro vicino al tempo reale: il corpo si muoverebbe con lui, solo muscoli, senza imitazione;
+2. rifinitura con apprendimento per rinforzo partendo dalla rete clonata, come nelle sfide MyoSuite (molte ore di calcolo, esito incerto);
+3. uscita in sinergie muscolari.
 
 ## Ricostruire
 
