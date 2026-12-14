@@ -5,74 +5,18 @@
 #   pelle_joi.png         texture dipinta per regioni (pelle, abbigliamento sportivo,
 #                         labbra, iridi, capelli raccolti)
 #   giunti_pelle.json     centri articolari della mesh e indice originale di ogni vertice
-import sys, os, gzip, json
+import sys, os, json
 import numpy as np
 from PIL import Image
 
 DATA, OUT = sys.argv[1], sys.argv[2]
 os.makedirs(OUT, exist_ok=True)
 
-# --- 1. base mesh ------------------------------------------------------------
-V, VT, F = [], [], []
-gruppo = None
-for riga in open(os.path.join(DATA, '3dobjs/base.obj')):
-    if riga.startswith('v '):
-        V.append([float(x) for x in riga.split()[1:4]])
-    elif riga.startswith('vt '):
-        VT.append([float(x) for x in riga.split()[1:3]])
-    elif riga.startswith('g '):
-        gruppo = riga.split(None, 1)[1].strip()
-    elif riga.startswith('f '):
-        idx = []
-        for t in riga.split()[1:]:
-            p = t.split('/')
-            idx.append((int(p[0]) - 1, int(p[1]) - 1))
-        F.append((gruppo, idx))
-V = np.array(V); VT = np.array(VT)
-
-# --- 2. modificatori "macro" di MakeHuman ------------------------------------
-# Donna adulta giovane (25 anni), muscolatura e peso medi, etnia mista (1/3 ciascuna,
-# i valori predefiniti di MakeHuman). Nessun bersaglio dei genitali.
-def bersaglio(nome, peso):
-    with gzip.open(os.path.join(DATA, 'targets', nome + '.target.gz'), 'rt') as f:
-        for riga in f:
-            if riga.startswith('#') or not riga.strip():
-                continue
-            i, dx, dy, dz = riga.split()
-            V[int(i)] += peso * np.array([float(dx), float(dy), float(dz)])
-
-def esiste(nome):
-    return os.path.exists(os.path.join(DATA, 'targets', nome + '.target.gz'))
-
-# Estetica attuale, ma sana: fisico atletico e tonico (muscolatura 0,7 sulla scala
-# MakeHuman), peso un po' sotto la media senza magrezza (0,35), statura sopra la media
-# (circa 1,68 m), proporzioni "ideali" di MakeHuman. Le combinazioni seguono l'interpolazione
-# dei modificatori macro di MakeHuman.
-MUSCOLI = {'averagemuscle': 0.6, 'maxmuscle': 0.4}
-PESO = {'minweight': 0.3, 'averageweight': 0.7}
-for mu, a in MUSCOLI.items():
-    for pe, b in PESO.items():
-        bersaglio(f'macrodetails/universal-female-young-{mu}-{pe}', a * b)
-        if esiste(f'macrodetails/height/female-young-{mu}-{pe}-maxheight'):
-            bersaglio(f'macrodetails/height/female-young-{mu}-{pe}-maxheight', 0.125 * a * b)
-        if esiste(f'macrodetails/proportions/female-young-{mu}-{pe}-idealproportions'):
-            bersaglio(f'macrodetails/proportions/female-young-{mu}-{pe}-idealproportions', a * b)
-for etnia in ('african', 'asian', 'caucasian'):
-    bersaglio(f'macrodetails/{etnia}-female-young', 1 / 3)
-# viso: ritocchi lievi (zigomi, mento più sottile, viso meno pieno, labbro superiore,
-# occhi appena più grandi, naso più fine, bocca un po' più stretta; punta del seno
-# attenuata sotto il top)
-VISO = [('cheek/l-cheek-bones-incr', 0.35), ('cheek/r-cheek-bones-incr', 0.35),
-        ('chin/chin-width-decr', 0.25), ('head/head-fat-decr', 0.3),
-        ('mouth/mouth-scale-horiz-decr', 0.1), ('breast/breast-point-decr', 0.8),
-        ('eyes/l-eye-scale-incr', 0.12), ('eyes/r-eye-scale-incr', 0.12),
-        ('nose/nose-scale-horiz-decr', 0.2), ('nose/nose-point-width-decr', 0.25),
-        ('neck/neck-scale-horiz-decr', 0.15)]
-for nome, peso in VISO:
-    if esiste(nome):
-        bersaglio(nome, peso)
-    else:
-        print('bersaglio assente:', nome)
+# --- 1-2. base mesh, modificatori macro, tratti scelti, simmetria (forma_base.py) ---
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import forma_base
+V, VT, F, (asim_prima, asim_dopo) = forma_base.forma(DATA)
+print(f'asimmetria media: {asim_prima:.3f} mm -> {asim_dopo:.4f} mm')
 
 # --- 3. centri articolari dai joint cubes -------------------------------------
 gruppi = json.load(open(os.path.join(DATA, 'mesh_metadata/basemesh_vertex_groups.json')))
@@ -115,6 +59,18 @@ for g, f in Fm:
             UV[i] = [EYE_UV[0] + (Vm[i][0] - c[0]) * 100 * EYE_UV[2],
                      EYE_UV[1] + (Vm[i][2] - c[2]) * 100 * EYE_UV[2]]
 altezza = float(Vm[:, 2].max())
+
+# proporzioni del viso misurate sulla forma finale
+import proporzioni_viso
+PROPORZIONI = proporzioni_viso.misura(P3, VT, F, DATA)
+MAPPA_VISO = PROPORZIONI.pop('_mappa')
+PROPORZIONI['asimmetria_mm'] = {'prima': round(asim_prima, 3), 'dopo': round(asim_dopo, 5)}
+json.dump(PROPORZIONI, open(os.path.join(OUT, 'proporzioni_viso.json'), 'w'), indent=1, ensure_ascii=False)
+for k, v in PROPORZIONI['rapporti'].items():
+    print(f'  {k:38s} {v["misura"]:.3f}  (rif. {v["riferimento"]}, {v["scarto_%"]:+.1f}%)')
+if os.environ.get('JOI_SOLO_FORMA') == '1':
+    np.savez(os.path.join(OUT, 'forma_prova.npz'), Y=MAPPA_VISO[0], E=MAPPA_VISO[1], xs=MAPPA_VISO[2], zs=MAPPA_VISO[3])
+    sys.exit(0)
 
 # --- 5. regioni per la texture -------------------------------------------------
 # osso dominante di ogni vertice (pesi di skinning MakeHuman, CC0)

@@ -132,3 +132,14 @@ def calibra(bersaglio_ITA=None, bersaglio_a=None, fotoni=30000, iterazioni=8):
       'JACQ98', 'calibrato', 'Jacques 1998 stima 1,3-6,3% per la pelle chiara: vedi limiti')
     m0 = k
     return m0, s0, d
+
+
+def carica_calibrazione(file=None):
+    """riprende i parametri calibrati da calibra_ottica.py (risultati/parametri.json)."""
+    global SCALA_SANGUE
+    import json, os
+    f = file or os.path.join(os.path.dirname(__file__), 'risultati', 'parametri.json')
+    d = json.load(open(f))
+    pg.FORZA_ALLELI = d['gene.pigmentazione.forza_alleli']['valore']
+    pg.IRIDE_MARRONE = d['iride.melanina_stroma_marrone']['valore']
+    SCALA_SANGUE = d['pelle.sangue.scala']['valore']
