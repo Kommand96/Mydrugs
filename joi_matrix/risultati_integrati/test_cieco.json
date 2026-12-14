@@ -1,0 +1,3128 @@
+{
+ "maestro_veloce_100Hz": {
+  "episodi": {
+   "3": {
+    "nome": "braccia_laterali",
+    "gruppo": "parametri nuovi",
+    "caduta": false,
+    "durata": 3.999999999999781,
+    "errore_rms_gradi": 0.7571062310817357,
+    "ms_per_10ms": {
+     "maestro": 7.86505462750597,
+     "rete": 0.0,
+     "riflessi": 0.6937241224937907,
+     "fisica": 4.799470579999934,
+     "totale": 13.51095445249996
+    },
+    "tempo_reale": 0.7401401607234106,
+    "passi": {
+     "maestro": 400,
+     "rete": 0,
+     "ripeti": 0
+    },
+    "iterazioni_medie": 6.169950738916256
+   },
+   "2": {
+    "nome": "braccia_avanti",
+    "gruppo": "parametri nuovi",
+    "caduta": false,
+    "durata": 3.999999999999781,
+    "errore_rms_gradi": 1.2903497763679348,
+    "ms_per_10ms": {
+     "maestro": 11.653225732501369,
+     "rete": 0.0,
+     "riflessi": 0.7423321274950467,
+     "fisica": 4.95147106749755,
+     "totale": 17.504231072500147
+    },
+    "tempo_reale": 0.5712904473542059,
+    "passi": {
+     "maestro": 400,
+     "rete": 0,
+     "ripeti": 0
+    },
+    "iterazioni_medie": 8.795566502463053
+   },
+   "0": {
+    "nome": "squat",
+    "gruppo": "parametri nuovi",
+    "caduta": false,
+    "durata": 3.999999999999781,
+    "errore_rms_gradi": 0.6695524570754009,
+    "ms_per_10ms": {
+     "maestro": 10.038708050001333,
+     "rete": 0.0,
+     "riflessi": 0.6999657699924455,
+     "fisica": 4.80862291499534,
+     "totale": 15.699028644999657
+    },
+    "tempo_reale": 0.6369820850785649,
+    "passi": {
+     "maestro": 400,
+     "rete": 0,
+     "ripeti": 0
+    },
+    "iterazioni_medie": 8.155172413793103
+   },
+   "1": {
+    "nome": "inchino",
+    "gruppo": "parametri nuovi",
+    "caduta": false,
+    "durata": 3.999999999999781,
+    "errore_rms_gradi": 0.7071766925231044,
+    "ms_per_10ms": {
+     "maestro": 11.436497380006472,
+     "rete": 0.0,
+     "riflessi": 0.7097167649959601,
+     "fisica": 4.730015884996419,
+     "totale": 17.033904274999827
+    },
+    "tempo_reale": 0.5870644708668883,
+    "passi": {
+     "maestro": 400,
+     "rete": 0,
+     "ripeti": 0
+    },
+    "iterazioni_medie": 8.820197044334975
+   },
+   "4": {
+    "nome": "curl",
+    "gruppo": "parametri nuovi",
+    "caduta": false,
+    "durata": 3.999999999999781,
+    "errore_rms_gradi": 0.9182282775483164,
+    "ms_per_10ms": {
+     "maestro": 9.642245334998734,
+     "rete": 0.0,
+     "riflessi": 0.7152448699991965,
+     "fisica": 4.805224702496957,
+     "totale": 15.32172721749987
+    },
+    "tempo_reale": 0.6526679308438801,
+    "passi": {
+     "maestro": 400,
+     "rete": 0,
+     "ripeti": 0
+    },
+    "iterazioni_medie": 7.027093596059113
+   },
+   "6": {
+    "nome": "dondolo",
+    "gruppo": "parametri nuovi",
+    "caduta": false,
+    "durata": 3.999999999999781,
+    "errore_rms_gradi": 0.6437703043663533,
+    "ms_per_10ms": {
+     "maestro": 9.207725354999639,
+     "rete": 0.0,
+     "riflessi": 0.7225204449991907,
+     "fisica": 4.938359160000232,
+     "totale": 15.027148375000365
+    },
+    "tempo_reale": 0.6654622520821258,
+    "passi": {
+     "maestro": 400,
+     "rete": 0,
+     "ripeti": 0
+    },
+    "iterazioni_medie": 6.088669950738916
+   },
+   "5": {
+    "nome": "saluto",
+    "gruppo": "parametri nuovi",
+    "caduta": false,
+    "durata": 3.999999999999781,
+    "errore_rms_gradi": 2.1250222395976914,
+    "ms_per_10ms": {
+     "maestro": 15.877982797496202,
+     "rete": 0.0,
+     "riflessi": 0.7485968474946958,
+     "fisica": 4.930160032502613,
+     "totale": 21.71293169500018
+    },
+    "tempo_reale": 0.4605550342288735,
+    "passi": {
+     "maestro": 400,
+     "rete": 0,
+     "ripeti": 0
+    },
+    "iterazioni_medie": 12.189655172413794
+   },
+   "7": {
+    "nome": "torsione",
+    "gruppo": "parametri nuovi",
+    "caduta": false,
+    "durata": 3.999999999999781,
+    "errore_rms_gradi": 0.8319885734728479,
+    "ms_per_10ms": {
+     "maestro": 18.371492379995402,
+     "rete": 0.0,
+     "riflessi": 0.7601165750008931,
+     "fisica": 5.152080062502478,
+     "totale": 24.448586784999975
+    },
+    "tempo_reale": 0.40902159654215,
+    "passi": {
+     "maestro": 400,
+     "rete": 0,
+     "ripeti": 0
+    },
+    "iterazioni_medie": 13.60344827586207
+   },
+   "8": {
+    "nome": "squat+braccia_avanti",
+    "gruppo": "composti",
+    "caduta": false,
+    "durata": 3.999999999999781,
+    "errore_rms_gradi": 5.224749415495461,
+    "ms_per_10ms": {
+     "maestro": 13.746660212506185,
+     "rete": 0.0,
+     "riflessi": 0.7325261374955971,
+     "fisica": 5.085674180009505,
+     "totale": 19.731266974999926
+    },
+    "tempo_reale": 0.5068098268940501,
+    "passi": {
+     "maestro": 400,
+     "rete": 0,
+     "ripeti": 0
+    },
+    "iterazioni_medie": 12.33743842364532
+   },
+   "9": {
+    "nome": "inchino+curl",
+    "gruppo": "composti",
+    "caduta": false,
+    "durata": 3.999999999999781,
+    "errore_rms_gradi": 0.9853073413730494,
+    "ms_per_10ms": {
+     "maestro": 12.729417677504102,
+     "rete": 0.0,
+     "riflessi": 0.6977257774963164,
+     "fisica": 4.836298822501135,
+     "totale": 18.415901329999542
+    },
+    "tempo_reale": 0.5430089910239679,
+    "passi": {
+     "maestro": 400,
+     "rete": 0,
+     "ripeti": 0
+    },
+    "iterazioni_medie": 9.53448275862069
+   },
+   "11": {
+    "nome": "fermo",
+    "gruppo": "spinte",
+    "caduta": false,
+    "durata": 3.999999999999781,
+    "errore_rms_gradi": 1.105385688621146,
+    "ms_per_10ms": {
+     "maestro": 14.400688889998037,
+     "rete": 0.0,
+     "riflessi": 0.707549502504321,
+     "fisica": 4.9572965750007825,
+     "totale": 20.217641415000003
+    },
+    "tempo_reale": 0.4946175369685178,
+    "passi": {
+     "maestro": 400,
+     "rete": 0,
+     "ripeti": 0
+    },
+    "iterazioni_medie": 11.002463054187192
+   },
+   "10": {
+    "nome": "dondolo+saluto",
+    "gruppo": "composti",
+    "caduta": false,
+    "durata": 3.999999999999781,
+    "errore_rms_gradi": 2.5035532917095047,
+    "ms_per_10ms": {
+     "maestro": 16.551814829996374,
+     "rete": 0.0,
+     "riflessi": 0.7480011775066941,
+     "fisica": 5.007499945008931,
+     "totale": 22.46858389500005
+    },
+    "tempo_reale": 0.445065877170181,
+    "passi": {
+     "maestro": 400,
+     "rete": 0,
+     "ripeti": 0
+    },
+    "iterazioni_medie": 12.864532019704434
+   },
+   "12": {
+    "nome": "fermo",
+    "gruppo": "spinte",
+    "caduta": false,
+    "durata": 3.999999999999781,
+    "errore_rms_gradi": 1.2914699464459845,
+    "ms_per_10ms": {
+     "maestro": 14.762409145001243,
+     "rete": 0.0,
+     "riflessi": 0.7149889125014397,
+     "fisica": 5.043312679995324,
+     "totale": 20.669588847500222
+    },
+    "tempo_reale": 0.48380256006927774,
+    "passi": {
+     "maestro": 400,
+     "rete": 0,
+     "ripeti": 0
+    },
+    "iterazioni_medie": 11.620689655172415
+   },
+   "13": {
+    "nome": "fermo",
+    "gruppo": "spinte",
+    "caduta": false,
+    "durata": 3.999999999999781,
+    "errore_rms_gradi": 3.8951769006222,
+    "ms_per_10ms": {
+     "maestro": 13.957897040003786,
+     "rete": 0.0,
+     "riflessi": 0.7851680749996603,
+     "fisica": 5.091145902494532,
+     "totale": 19.98982361000003
+    },
+    "tempo_reale": 0.5002545392645406,
+    "passi": {
+     "maestro": 400,
+     "rete": 0,
+     "ripeti": 0
+    },
+    "iterazioni_medie": 12.014778325123153
+   },
+   "14": {
+    "nome": "fermo",
+    "gruppo": "spinte",
+    "caduta": false,
+    "durata": 3.999999999999781,
+    "errore_rms_gradi": 0.9374375274710687,
+    "ms_per_10ms": {
+     "maestro": 14.06190567499209,
+     "rete": 0.0,
+     "riflessi": 0.7650289075002092,
+     "fisica": 5.197470259995498,
+     "totale": 20.179907854999897
+    },
+    "tempo_reale": 0.4955424014744616,
+    "passi": {
+     "maestro": 400,
+     "rete": 0,
+     "ripeti": 0
+    },
+    "iterazioni_medie": 10.435960591133005
+   },
+   "15": {
+    "nome": "fermo",
+    "gruppo": "spinte",
+    "caduta": false,
+    "durata": 3.999999999999781,
+    "errore_rms_gradi": 1.509732827542799,
+    "ms_per_10ms": {
+     "maestro": 13.651216562499826,
+     "rete": 0.0,
+     "riflessi": 0.7436899224973104,
+     "fisica": 4.9769567300057815,
+     "totale": 19.52860397749987
+    },
+    "tempo_reale": 0.5120693732906677,
+    "passi": {
+     "maestro": 400,
+     "rete": 0,
+     "ripeti": 0
+    },
+    "iterazioni_medie": 10.748768472906404
+   },
+   "16": {
+    "nome": "fermo",
+    "gruppo": "spinte",
+    "caduta": true,
+    "durata": 3.319999999999856,
+    "errore_rms_gradi": 8.045959380902861,
+    "ms_per_10ms": {
+     "maestro": 14.245595825312067,
+     "rete": 0.0,
+     "riflessi": 0.7430323524084975,
+     "fisica": 4.960946695784668,
+     "totale": 20.10615527108435
+    },
+    "tempo_reale": 0.49736013002851376,
+    "passi": {
+     "maestro": 332,
+     "rete": 0,
+     "ripeti": 0
+    },
+    "iterazioni_medie": 13.606508875739644
+   }
+  },
+  "totale": {
+   "episodi": 17,
+   "cadute": 1,
+   "errore_mediano_gradi": 1.105385688621146,
+   "durata_media_s": 3.9599999999997855,
+   "parametri nuovi": "0/8 cadute",
+   "composti": "0/3 cadute",
+   "spinte": "1/6 cadute"
+  }
+ },
+ "maestro_50Hz_rete": {
+  "episodi": {
+   "0": {
+    "nome": "squat",
+    "gruppo": "parametri nuovi",
+    "caduta": false,
+    "durata": 3.999999999999781,
+    "errore_rms_gradi": 4.953165654720201,
+    "ms_per_10ms": {
+     "maestro": 7.494674457498149,
+     "rete": 0.7077510549964927,
+     "riflessi": 0.7200714900017147,
+     "fisica": 4.932204807498124,
+     "totale": 14.00419195249981
+    },
+    "tempo_reale": 0.7140719031786019,
+    "passi": {
+     "maestro": 200,
+     "rete": 200,
+     "ripeti": 0
+    },
+    "iterazioni_medie": 13.237864077669903
+   },
+   "1": {
+    "nome": "inchino",
+    "gruppo": "parametri nuovi",
+    "caduta": false,
+    "durata": 3.999999999999781,
+    "errore_rms_gradi": 5.14322459491938,
+    "ms_per_10ms": {
+     "maestro": 8.808182935001696,
+     "rete": 0.6863533249952525,
+     "riflessi": 0.7095385725057213,
+     "fisica": 4.840794054996422,
+     "totale": 15.1912891850003
+    },
+    "tempo_reale": 0.6582719793046848,
+    "passi": {
+     "maestro": 200,
+     "rete": 200,
+     "ripeti": 0
+    },
+    "iterazioni_medie": 14.815533980582524
+   },
+   "2": {
+    "nome": "braccia_avanti",
+    "gruppo": "parametri nuovi",
+    "caduta": false,
+    "durata": 3.999999999999781,
+    "errore_rms_gradi": 6.577141368654332,
+    "ms_per_10ms": {
+     "maestro": 9.992271820002543,
+     "rete": 0.7053045674996383,
+     "riflessi": 0.7178867075026574,
+     "fisica": 5.162622680001618,
+     "totale": 16.72648407749989
+    },
+    "tempo_reale": 0.597854274315293,
+    "passi": {
+     "maestro": 200,
+     "rete": 200,
+     "ripeti": 0
+    },
+    "iterazioni_medie": 19.135922330097088
+   },
+   "3": {
+    "nome": "braccia_laterali",
+    "gruppo": "parametri nuovi",
+    "caduta": false,
+    "durata": 3.999999999999781,
+    "errore_rms_gradi": 5.17478024173357,
+    "ms_per_10ms": {
+     "maestro": 7.168990245000373,
+     "rete": 0.69145863249787,
+     "riflessi": 0.6876123600000028,
+     "fisica": 4.8399588650079295,
+     "totale": 13.537694357499959
+    },
+    "tempo_reale": 0.7386782221493975,
+    "passi": {
+     "maestro": 200,
+     "rete": 200,
+     "ripeti": 0
+    },
+    "iterazioni_medie": 11.815533980582524
+   },
+   "4": {
+    "nome": "curl",
+    "gruppo": "parametri nuovi",
+    "caduta": false,
+    "durata": 3.999999999999781,
+    "errore_rms_gradi": 7.584679939909823,
+    "ms_per_10ms": {
+     "maestro": 8.791795659996069,
+     "rete": 0.7194500675029758,
+     "riflessi": 0.7339875675012308,
+     "fisica": 5.09429772500539,
+     "totale": 15.493966792499805
+    },
+    "tempo_reale": 0.6454125101675524,
+    "passi": {
+     "maestro": 200,
+     "rete": 200,
+     "ripeti": 0
+    },
+    "iterazioni_medie": 13.092233009708737
+   },
+   "5": {
+    "nome": "saluto",
+    "gruppo": "parametri nuovi",
+    "caduta": true,
+    "durata": 2.639999999999931,
+    "errore_rms_gradi": 12.000745837492596,
+    "ms_per_10ms": {
+     "maestro": 11.107254723481047,
+     "rete": 0.7176107310606243,
+     "riflessi": 0.7503353939420887,
+     "fisica": 5.185192405295166,
+     "totale": 17.915930992423704
+    },
+    "tempo_reale": 0.5581624535296996,
+    "passi": {
+     "maestro": 132,
+     "rete": 132,
+     "ripeti": 0
+    },
+    "iterazioni_medie": 21.782608695652176
+   },
+   "6": {
+    "nome": "dondolo",
+    "gruppo": "parametri nuovi",
+    "caduta": false,
+    "durata": 3.999999999999781,
+    "errore_rms_gradi": 7.13350763777888,
+    "ms_per_10ms": {
+     "maestro": 7.902615605004826,
+     "rete": 0.699635014993305,
+     "riflessi": 0.780637490001368,
+     "fisica": 5.129958659990734,
+     "totale": 14.666770034999672
+    },
+    "tempo_reale": 0.6818133765059897,
+    "passi": {
+     "maestro": 200,
+     "rete": 200,
+     "ripeti": 0
+    },
+    "iterazioni_medie": 12.650485436893204
+   },
+   "7": {
+    "nome": "torsione",
+    "gruppo": "parametri nuovi",
+    "caduta": false,
+    "durata": 3.999999999999781,
+    "errore_rms_gradi": 5.600002487555438,
+    "ms_per_10ms": {
+     "maestro": 9.33021333249826,
+     "rete": 0.7563328925033375,
+     "riflessi": 0.7905567824997206,
+     "fisica": 5.375709597500418,
+     "totale": 16.4161155124998
+    },
+    "tempo_reale": 0.6091575069866957,
+    "passi": {
+     "maestro": 200,
+     "rete": 200,
+     "ripeti": 0
+    },
+    "iterazioni_medie": 14.660194174757281
+   },
+   "8": {
+    "nome": "squat+braccia_avanti",
+    "gruppo": "composti",
+    "caduta": true,
+    "durata": 3.729999999999811,
+    "errore_rms_gradi": 9.205895331421551,
+    "ms_per_10ms": {
+     "maestro": 8.66896731099221,
+     "rete": 0.6914829812316916,
+     "riflessi": 0.7155978284198201,
+     "fisica": 4.951364064347715,
+     "totale": 15.176723152815285
+    },
+    "tempo_reale": 0.6589037633031475,
+    "passi": {
+     "maestro": 187,
+     "rete": 186,
+     "ripeti": 0
+    },
+    "iterazioni_medie": 18.94300518134715
+   },
+   "9": {
+    "nome": "inchino+curl",
+    "gruppo": "composti",
+    "caduta": false,
+    "durata": 3.999999999999781,
+    "errore_rms_gradi": 7.01343252634185,
+    "ms_per_10ms": {
+     "maestro": 7.7465261125013285,
+     "rete": 0.6944157325017386,
+     "riflessi": 0.7905815699967889,
+     "fisica": 5.403858239996566,
+     "totale": 14.796466097499774
+    },
+    "tempo_reale": 0.6758370501514376,
+    "passi": {
+     "maestro": 200,
+     "rete": 200,
+     "ripeti": 0
+    },
+    "iterazioni_medie": 11.611650485436893
+   },
+   "10": {
+    "nome": "dondolo+saluto",
+    "gruppo": "composti",
+    "caduta": true,
+    "durata": 3.129999999999877,
+    "errore_rms_gradi": 10.38277828450459,
+    "ms_per_10ms": {
+     "maestro": 11.545848597442921,
+     "rete": 0.7119393418562799,
+     "riflessi": 0.8359398338667849,
+     "fisica": 5.62066096805478,
+     "totale": 18.875733437699743
+    },
+    "tempo_reale": 0.529780738481261,
+    "passi": {
+     "maestro": 157,
+     "rete": 156,
+     "ripeti": 0
+    },
+    "iterazioni_medie": 20.742331288343557
+   },
+   "11": {
+    "nome": "fermo",
+    "gruppo": "spinte",
+    "caduta": false,
+    "durata": 3.999999999999781,
+    "errore_rms_gradi": 3.4537633650706216,
+    "ms_per_10ms": {
+     "maestro": 8.045359052500203,
+     "rete": 0.7661698075031609,
+     "riflessi": 0.8554725924977902,
+     "fisica": 5.882776724995438,
+     "totale": 15.71060120750019
+    },
+    "tempo_reale": 0.6365128786558488,
+    "passi": {
+     "maestro": 200,
+     "rete": 200,
+     "ripeti": 0
+    },
+    "iterazioni_medie": 11.354368932038835
+   },
+   "12": {
+    "nome": "fermo",
+    "gruppo": "spinte",
+    "caduta": true,
+    "durata": 3.8599999999997965,
+    "errore_rms_gradi": 7.964004168932788,
+    "ms_per_10ms": {
+     "maestro": 9.193487038861594,
+     "rete": 0.7001796787575812,
+     "riflessi": 0.7337655258982244,
+     "fisica": 5.165207634709925,
+     "totale": 15.942857272020985
+    },
+    "tempo_reale": 0.62724013828748,
+    "passi": {
+     "maestro": 193,
+     "rete": 193,
+     "ripeti": 0
+    },
+    "iterazioni_medie": 17.829145728643216
+   },
+   "13": {
+    "nome": "fermo",
+    "gruppo": "spinte",
+    "caduta": true,
+    "durata": 2.909999999999901,
+    "errore_rms_gradi": 7.1778313633237305,
+    "ms_per_10ms": {
+     "maestro": 8.842366134023461,
+     "rete": 0.6893439072215481,
+     "riflessi": 0.7437138831595228,
+     "fisica": 5.1990582680455475,
+     "totale": 15.635855680412591
+    },
+    "tempo_reale": 0.6395556600415057,
+    "passi": {
+     "maestro": 146,
+     "rete": 145,
+     "ripeti": 0
+    },
+    "iterazioni_medie": 17.651315789473685
+   },
+   "14": {
+    "nome": "fermo",
+    "gruppo": "spinte",
+    "caduta": true,
+    "durata": 3.229999999999866,
+    "errore_rms_gradi": 7.042369464015698,
+    "ms_per_10ms": {
+     "maestro": 8.196070188851559,
+     "rete": 0.6901775325099682,
+     "riflessi": 0.742576374606543,
+     "fisica": 5.031548467495555,
+     "totale": 14.80597478328156
+    },
+    "tempo_reale": 0.6754030144162939,
+    "passi": {
+     "maestro": 162,
+     "rete": 161,
+     "ripeti": 0
+    },
+    "iterazioni_medie": 17.208333333333332
+   },
+   "15": {
+    "nome": "fermo",
+    "gruppo": "spinte",
+    "caduta": false,
+    "durata": 3.999999999999781,
+    "errore_rms_gradi": 3.9040763267493075,
+    "ms_per_10ms": {
+     "maestro": 6.973193529998412,
+     "rete": 0.6967829625051536,
+     "riflessi": 0.7249295374964504,
+     "fisica": 4.978061147501194,
+     "totale": 13.517954299999815
+    },
+    "tempo_reale": 0.7397569024182998,
+    "passi": {
+     "maestro": 200,
+     "rete": 200,
+     "ripeti": 0
+    },
+    "iterazioni_medie": 10.606796116504855
+   },
+   "16": {
+    "nome": "fermo",
+    "gruppo": "spinte",
+    "caduta": true,
+    "durata": 3.109999999999879,
+    "errore_rms_gradi": 9.614627490907028,
+    "ms_per_10ms": {
+     "maestro": 8.02880747267137,
+     "rete": 0.6530919774905111,
+     "riflessi": 0.6617770932477508,
+     "fisica": 4.703357414798626,
+     "totale": 14.186170884244394
+    },
+    "tempo_reale": 0.7049118526484348,
+    "passi": {
+     "maestro": 156,
+     "rete": 155,
+     "ripeti": 0
+    },
+    "iterazioni_medie": 17.246913580246915
+   }
+  },
+  "totale": {
+   "episodi": 17,
+   "cadute": 7,
+   "errore_mediano_gradi": 7.042369464015698,
+   "durata_media_s": 3.682941176470404,
+   "parametri nuovi": "1/8 cadute",
+   "composti": "2/3 cadute",
+   "spinte": "4/6 cadute"
+  }
+ },
+ "maestro_50Hz_ripeti": {
+  "episodi": {
+   "2": {
+    "nome": "braccia_avanti",
+    "gruppo": "parametri nuovi",
+    "caduta": true,
+    "durata": 2.3799999999999595,
+    "errore_rms_gradi": 14.769491871148231,
+    "ms_per_10ms": {
+     "maestro": 12.431434848744587,
+     "rete": 0.0,
+     "riflessi": 0.7655900252061923,
+     "fisica": 5.333771764707835,
+     "totale": 18.693802214285533
+    },
+    "tempo_reale": 0.534936653622993,
+    "passi": {
+     "maestro": 119,
+     "rete": 0,
+     "ripeti": 119
+    },
+    "iterazioni_medie": 25.264
+   },
+   "0": {
+    "nome": "squat",
+    "gruppo": "parametri nuovi",
+    "caduta": true,
+    "durata": 3.09999999999988,
+    "errore_rms_gradi": 13.012489011906784,
+    "ms_per_10ms": {
+     "maestro": 11.250502535481687,
+     "rete": 0.0,
+     "riflessi": 0.7423246903264895,
+     "fisica": 5.134103216130003,
+     "totale": 17.281199270967356
+    },
+    "tempo_reale": 0.5786635431488909,
+    "passi": {
+     "maestro": 155,
+     "rete": 0,
+     "ripeti": 155
+    },
+    "iterazioni_medie": 24.577639751552795
+   },
+   "1": {
+    "nome": "inchino",
+    "gruppo": "parametri nuovi",
+    "caduta": true,
+    "durata": 2.809999999999912,
+    "errore_rms_gradi": 11.608594111617206,
+    "ms_per_10ms": {
+     "maestro": 11.970647274015926,
+     "rete": 0.0,
+     "riflessi": 0.7956125515934169,
+     "fisica": 5.618586754447528,
+     "totale": 18.551425238433776
+    },
+    "tempo_reale": 0.5390421421251547,
+    "passi": {
+     "maestro": 141,
+     "rete": 0,
+     "ripeti": 140
+    },
+    "iterazioni_medie": 23.523809523809526
+   },
+   "3": {
+    "nome": "braccia_laterali",
+    "gruppo": "parametri nuovi",
+    "caduta": true,
+    "durata": 2.939999999999898,
+    "errore_rms_gradi": 17.929692921102262,
+    "ms_per_10ms": {
+     "maestro": 11.496871217694942,
+     "rete": 0.0,
+     "riflessi": 0.7362364353665645,
+     "fisica": 5.172409479592827,
+     "totale": 17.56851531972813
+    },
+    "tempo_reale": 0.5692000614742184,
+    "passi": {
+     "maestro": 147,
+     "rete": 0,
+     "ripeti": 147
+    },
+    "iterazioni_medie": 25.61437908496732
+   },
+   "5": {
+    "nome": "saluto",
+    "gruppo": "parametri nuovi",
+    "caduta": true,
+    "durata": 2.5599999999999397,
+    "errore_rms_gradi": 15.871708009715913,
+    "ms_per_10ms": {
+     "maestro": 10.769995996096071,
+     "rete": 0.0,
+     "riflessi": 0.6718352695260776,
+     "fisica": 4.9190166328081375,
+     "totale": 16.500602816406307
+    },
+    "tempo_reale": 0.6060384648527596,
+    "passi": {
+     "maestro": 128,
+     "rete": 0,
+     "ripeti": 128
+    },
+    "iterazioni_medie": 25.28358208955224
+   },
+   "4": {
+    "nome": "curl",
+    "gruppo": "parametri nuovi",
+    "caduta": true,
+    "durata": 3.3699999999998504,
+    "errore_rms_gradi": 18.133524458812282,
+    "ms_per_10ms": {
+     "maestro": 11.865543581600262,
+     "rete": 0.0,
+     "riflessi": 0.7075279703313601,
+     "fisica": 5.024996869436727,
+     "totale": 17.75687492878362
+    },
+    "tempo_reale": 0.5631621577617891,
+    "passi": {
+     "maestro": 169,
+     "rete": 0,
+     "ripeti": 168
+    },
+    "iterazioni_medie": 26.10857142857143
+   },
+   "6": {
+    "nome": "dondolo",
+    "gruppo": "parametri nuovi",
+    "caduta": true,
+    "durata": 3.409999999999846,
+    "errore_rms_gradi": 14.990644392436899,
+    "ms_per_10ms": {
+     "maestro": 11.551816290322884,
+     "rete": 0.0,
+     "riflessi": 0.7116341348932019,
+     "fisica": 5.118096803515424,
+     "totale": 17.533741246334344
+    },
+    "tempo_reale": 0.5703289366204506,
+    "passi": {
+     "maestro": 171,
+     "rete": 0,
+     "ripeti": 170
+    },
+    "iterazioni_medie": 25.74576271186441
+   },
+   "7": {
+    "nome": "torsione",
+    "gruppo": "parametri nuovi",
+    "caduta": true,
+    "durata": 2.3999999999999573,
+    "errore_rms_gradi": 14.96857586557886,
+    "ms_per_10ms": {
+     "maestro": 12.37730648333771,
+     "rete": 0.0,
+     "riflessi": 0.7675530583251581,
+     "fisica": 5.273724670846984,
+     "totale": 18.578738758333202
+    },
+    "tempo_reale": 0.5382496696937867,
+    "passi": {
+     "maestro": 120,
+     "rete": 0,
+     "ripeti": 120
+    },
+    "iterazioni_medie": 26.1984126984127
+   },
+   "8": {
+    "nome": "squat+braccia_avanti",
+    "gruppo": "composti",
+    "caduta": true,
+    "durata": 1.9000000000000015,
+    "errore_rms_gradi": 11.736521781436736,
+    "ms_per_10ms": {
+     "maestro": 11.360643015787948,
+     "rete": 0.0,
+     "riflessi": 0.7965000105298857,
+     "fisica": 5.429509415788695,
+     "totale": 17.748934605262882
+    },
+    "tempo_reale": 0.5634140990656881,
+    "passi": {
+     "maestro": 95,
+     "rete": 0,
+     "ripeti": 95
+    },
+    "iterazioni_medie": 23.96039603960396
+   },
+   "11": {
+    "nome": "fermo",
+    "gruppo": "spinte",
+    "caduta": true,
+    "durata": 2.439999999999953,
+    "errore_rms_gradi": 15.601686260602618,
+    "ms_per_10ms": {
+     "maestro": 11.894108368845782,
+     "rete": 0.0,
+     "riflessi": 0.7951029631152644,
+     "fisica": 5.541353217210122,
+     "totale": 18.384358586065893
+    },
+    "tempo_reale": 0.5439406522226632,
+    "passi": {
+     "maestro": 122,
+     "rete": 0,
+     "ripeti": 122
+    },
+    "iterazioni_medie": 23.9296875
+   },
+   "10": {
+    "nome": "dondolo+saluto",
+    "gruppo": "composti",
+    "caduta": true,
+    "durata": 2.1899999999999804,
+    "errore_rms_gradi": 15.252379824768196,
+    "ms_per_10ms": {
+     "maestro": 12.792583780813995,
+     "rete": 0.0,
+     "riflessi": 0.8152321095914811,
+     "fisica": 5.562700196345277,
+     "totale": 19.337177091323586
+    },
+    "tempo_reale": 0.5171385643712654,
+    "passi": {
+     "maestro": 110,
+     "rete": 0,
+     "ripeti": 109
+    },
+    "iterazioni_medie": 25.21551724137931
+   },
+   "9": {
+    "nome": "inchino+curl",
+    "gruppo": "composti",
+    "caduta": true,
+    "durata": 2.8499999999999077,
+    "errore_rms_gradi": 14.091675726857199,
+    "ms_per_10ms": {
+     "maestro": 14.172821736846934,
+     "rete": 0.0,
+     "riflessi": 0.8718269473687095,
+     "fisica": 5.889187291217911,
+     "totale": 21.119153821053004
+    },
+    "tempo_reale": 0.4735038195531926,
+    "passi": {
+     "maestro": 143,
+     "rete": 0,
+     "ripeti": 142
+    },
+    "iterazioni_medie": 25.523489932885905
+   },
+   "12": {
+    "nome": "fermo",
+    "gruppo": "spinte",
+    "caduta": true,
+    "durata": 2.149999999999985,
+    "errore_rms_gradi": 15.451314959843673,
+    "ms_per_10ms": {
+     "maestro": 11.688124716272076,
+     "rete": 0.0,
+     "riflessi": 0.7933365395263874,
+     "fisica": 5.6058446697618844,
+     "totale": 18.24319066976767
+    },
+    "tempo_reale": 0.5481497278089541,
+    "passi": {
+     "maestro": 108,
+     "rete": 0,
+     "ripeti": 107
+    },
+    "iterazioni_medie": 23.105263157894736
+   },
+   "13": {
+    "nome": "fermo",
+    "gruppo": "spinte",
+    "caduta": true,
+    "durata": 2.2699999999999716,
+    "errore_rms_gradi": 16.637953301791946,
+    "ms_per_10ms": {
+     "maestro": 10.721517497797667,
+     "rete": 0.0,
+     "riflessi": 0.7207598634376342,
+     "fisica": 5.111667277545603,
+     "totale": 16.71576872246731
+    },
+    "tempo_reale": 0.598237518479136,
+    "passi": {
+     "maestro": 114,
+     "rete": 0,
+     "ripeti": 113
+    },
+    "iterazioni_medie": 23.666666666666668
+   },
+   "15": {
+    "nome": "fermo",
+    "gruppo": "spinte",
+    "caduta": true,
+    "durata": 2.129999999999987,
+    "errore_rms_gradi": 14.943612631316919,
+    "ms_per_10ms": {
+     "maestro": 10.749050347414313,
+     "rete": 0.0,
+     "riflessi": 0.7362301079743881,
+     "fisica": 5.135279075124507,
+     "totale": 16.77162759154937
+    },
+    "tempo_reale": 0.5962450540601465,
+    "passi": {
+     "maestro": 107,
+     "rete": 0,
+     "ripeti": 106
+    },
+    "iterazioni_medie": 23.292035398230087
+   },
+   "14": {
+    "nome": "fermo",
+    "gruppo": "spinte",
+    "caduta": true,
+    "durata": 2.509999999999945,
+    "errore_rms_gradi": 15.597483302775021,
+    "ms_per_10ms": {
+     "maestro": 12.416094988050888,
+     "rete": 0.0,
+     "riflessi": 0.8182987808747685,
+     "fisica": 5.588078509965698,
+     "totale": 18.98449682071676
+    },
+    "tempo_reale": 0.5267455911229387,
+    "passi": {
+     "maestro": 126,
+     "rete": 0,
+     "ripeti": 125
+    },
+    "iterazioni_medie": 24.204545454545453
+   },
+   "16": {
+    "nome": "fermo",
+    "gruppo": "spinte",
+    "caduta": true,
+    "durata": 2.7599999999999176,
+    "errore_rms_gradi": 15.615898041630949,
+    "ms_per_10ms": {
+     "maestro": 11.51906194928148,
+     "rete": 0.0,
+     "riflessi": 0.7792252608736079,
+     "fisica": 5.218822898553009,
+     "totale": 17.680457945652467
+    },
+    "tempo_reale": 0.5655962097101082,
+    "passi": {
+     "maestro": 138,
+     "rete": 0,
+     "ripeti": 138
+    },
+    "iterazioni_medie": 24.680555555555557
+   }
+  },
+  "totale": {
+   "episodi": 17,
+   "cadute": 17,
+   "errore_mediano_gradi": 15.252379824768196,
+   "durata_media_s": 2.598235294117582,
+   "parametri nuovi": "8/8 cadute",
+   "composti": "3/3 cadute",
+   "spinte": "6/6 cadute"
+  }
+ },
+ "maestro_33Hz_rete": {
+  "episodi": {
+   "0": {
+    "nome": "squat",
+    "gruppo": "parametri nuovi",
+    "caduta": true,
+    "durata": 3.819999999999801,
+    "errore_rms_gradi": 8.397536608670356,
+    "ms_per_10ms": {
+     "maestro": 6.220544785338599,
+     "rete": 0.9425302774921036,
+     "riflessi": 0.7541337303663239,
+     "fisica": 5.080229431938155,
+     "totale": 13.150596136125406
+    },
+    "tempo_reale": 0.7604218011478167,
+    "passi": {
+     "maestro": 128,
+     "rete": 254,
+     "ripeti": 0
+    },
+    "iterazioni_medie": 17.208955223880597
+   },
+   "2": {
+    "nome": "braccia_avanti",
+    "gruppo": "parametri nuovi",
+    "caduta": false,
+    "durata": 3.999999999999781,
+    "errore_rms_gradi": 5.094056655409642,
+    "ms_per_10ms": {
+     "maestro": 6.786163057495855,
+     "rete": 0.8721183675061184,
+     "riflessi": 0.6856614075041989,
+     "fisica": 4.813636540003472,
+     "totale": 13.297956444999954
+    },
+    "tempo_reale": 0.7519952438827554,
+    "passi": {
+     "maestro": 134,
+     "rete": 266,
+     "ripeti": 0
+    },
+    "iterazioni_medie": 18.07857142857143
+   },
+   "1": {
+    "nome": "inchino",
+    "gruppo": "parametri nuovi",
+    "caduta": false,
+    "durata": 3.999999999999781,
+    "errore_rms_gradi": 5.53587352408315,
+    "ms_per_10ms": {
+     "maestro": 4.951126655003577,
+     "rete": 0.9365263325008755,
+     "riflessi": 0.7134163700004592,
+     "fisica": 4.975557077497683,
+     "totale": 11.725220220000097
+    },
+    "tempo_reale": 0.8528624462799145,
+    "passi": {
+     "maestro": 134,
+     "rete": 266,
+     "ripeti": 0
+    },
+    "iterazioni_medie": 11.371428571428572
+   },
+   "3": {
+    "nome": "braccia_laterali",
+    "gruppo": "parametri nuovi",
+    "caduta": false,
+    "durata": 3.999999999999781,
+    "errore_rms_gradi": 8.735871910717007,
+    "ms_per_10ms": {
+     "maestro": 6.6815206924979975,
+     "rete": 0.975428107496441,
+     "riflessi": 0.7459378624997726,
+     "fisica": 5.160606462499118,
+     "totale": 13.711381942499656
+    },
+    "tempo_reale": 0.7293210882707676,
+    "passi": {
+     "maestro": 134,
+     "rete": 266,
+     "ripeti": 0
+    },
+    "iterazioni_medie": 18.035714285714285
+   },
+   "4": {
+    "nome": "curl",
+    "gruppo": "parametri nuovi",
+    "caduta": false,
+    "durata": 3.999999999999781,
+    "errore_rms_gradi": 7.988063698468524,
+    "ms_per_10ms": {
+     "maestro": 4.867308264995245,
+     "rete": 0.8527376824980593,
+     "riflessi": 0.6518652700066241,
+     "fisica": 4.711891062500513,
+     "totale": 11.218372892500383
+    },
+    "tempo_reale": 0.8913948658887172,
+    "passi": {
+     "maestro": 134,
+     "rete": 266,
+     "ripeti": 0
+    },
+    "iterazioni_medie": 11.714285714285714
+   },
+   "5": {
+    "nome": "saluto",
+    "gruppo": "parametri nuovi",
+    "caduta": true,
+    "durata": 2.73999999999992,
+    "errore_rms_gradi": 11.932988492275259,
+    "ms_per_10ms": {
+     "maestro": 7.0984649270092195,
+     "rete": 0.847076211677804,
+     "riflessi": 0.6946267299223893,
+     "fisica": 4.80442102554353,
+     "totale": 13.58395703649657
+    },
+    "tempo_reale": 0.7361625167933463,
+    "passi": {
+     "maestro": 92,
+     "rete": 182,
+     "ripeti": 0
+    },
+    "iterazioni_medie": 22.224489795918366
+   },
+   "6": {
+    "nome": "dondolo",
+    "gruppo": "parametri nuovi",
+    "caduta": false,
+    "durata": 3.999999999999781,
+    "errore_rms_gradi": 8.24045267606396,
+    "ms_per_10ms": {
+     "maestro": 5.448509840001634,
+     "rete": 0.9042386299978489,
+     "riflessi": 0.7244298325065301,
+     "fisica": 4.963093445002755,
+     "totale": 12.20273319499995
+    },
+    "tempo_reale": 0.8194885391821468,
+    "passi": {
+     "maestro": 134,
+     "rete": 266,
+     "ripeti": 0
+    },
+    "iterazioni_medie": 13.628571428571428
+   },
+   "7": {
+    "nome": "torsione",
+    "gruppo": "parametri nuovi",
+    "caduta": false,
+    "durata": 3.999999999999781,
+    "errore_rms_gradi": 6.593593518514428,
+    "ms_per_10ms": {
+     "maestro": 7.338926475002268,
+     "rete": 0.8920784649978941,
+     "riflessi": 0.730108837502712,
+     "fisica": 4.9904928575006124,
+     "totale": 14.110544865000065
+    },
+    "tempo_reale": 0.7086898554005593,
+    "passi": {
+     "maestro": 134,
+     "rete": 266,
+     "ripeti": 0
+    },
+    "iterazioni_medie": 17.685714285714287
+   },
+   "8": {
+    "nome": "squat+braccia_avanti",
+    "gruppo": "composti",
+    "caduta": true,
+    "durata": 3.2899999999998593,
+    "errore_rms_gradi": 11.331248966000823,
+    "ms_per_10ms": {
+     "maestro": 6.701856382975818,
+     "rete": 0.908484954401789,
+     "riflessi": 0.7711782158039403,
+     "fisica": 5.043904805473101,
+     "totale": 13.571541030395673
+    },
+    "tempo_reale": 0.7368359995083369,
+    "passi": {
+     "maestro": 110,
+     "rete": 219,
+     "ripeti": 0
+    },
+    "iterazioni_medie": 21.71551724137931
+   },
+   "11": {
+    "nome": "fermo",
+    "gruppo": "spinte",
+    "caduta": true,
+    "durata": 3.229999999999866,
+    "errore_rms_gradi": 9.829347892750178,
+    "ms_per_10ms": {
+     "maestro": 6.3959827089839045,
+     "rete": 0.8978646532561002,
+     "riflessi": 0.7304684303345866,
+     "fisica": 5.011984761604929,
+     "totale": 13.187176631578637
+    },
+    "tempo_reale": 0.7583124333114282,
+    "passi": {
+     "maestro": 108,
+     "rete": 215,
+     "ripeti": 0
+    },
+    "iterazioni_medie": 17.359649122807017
+   },
+   "9": {
+    "nome": "inchino+curl",
+    "gruppo": "composti",
+    "caduta": true,
+    "durata": 3.6499999999998196,
+    "errore_rms_gradi": 12.35025154726614,
+    "ms_per_10ms": {
+     "maestro": 7.439864443834529,
+     "rete": 0.9082183424640153,
+     "riflessi": 0.7413624931583923,
+     "fisica": 5.220236632880038,
+     "totale": 14.476478131507053
+    },
+    "tempo_reale": 0.6907757473301253,
+    "passi": {
+     "maestro": 122,
+     "rete": 243,
+     "ripeti": 0
+    },
+    "iterazioni_medie": 20.265625
+   },
+   "10": {
+    "nome": "dondolo+saluto",
+    "gruppo": "composti",
+    "caduta": true,
+    "durata": 3.1699999999998725,
+    "errore_rms_gradi": 10.710337702983969,
+    "ms_per_10ms": {
+     "maestro": 8.127595353313607,
+     "rete": 0.9525280189338061,
+     "riflessi": 0.8015570851644143,
+     "fisica": 5.337100271296265,
+     "totale": 15.372608873816894
+    },
+    "tempo_reale": 0.6505076712796818,
+    "passi": {
+     "maestro": 106,
+     "rete": 211,
+     "ripeti": 0
+    },
+    "iterazioni_medie": 22.25
+   },
+   "13": {
+    "nome": "fermo",
+    "gruppo": "spinte",
+    "caduta": true,
+    "durata": 2.809999999999912,
+    "errore_rms_gradi": 7.755200245331433,
+    "ms_per_10ms": {
+     "maestro": 6.205335708185808,
+     "rete": 0.8790723131637945,
+     "riflessi": 0.7374134804325994,
+     "fisica": 4.948739839867932,
+     "totale": 12.91505924910987
+    },
+    "tempo_reale": 0.7742899050725779,
+    "passi": {
+     "maestro": 94,
+     "rete": 187,
+     "ripeti": 0
+    },
+    "iterazioni_medie": 18.46
+   },
+   "12": {
+    "nome": "fermo",
+    "gruppo": "spinte",
+    "caduta": false,
+    "durata": 3.999999999999781,
+    "errore_rms_gradi": 5.1000973267989975,
+    "ms_per_10ms": {
+     "maestro": 5.2946150475008835,
+     "rete": 0.8427795124981685,
+     "riflessi": 0.623467627498826,
+     "fisica": 4.363619252500257,
+     "totale": 11.257234237500029
+    },
+    "tempo_reale": 0.8883176621383663,
+    "passi": {
+     "maestro": 134,
+     "rete": 266,
+     "ripeti": 0
+    },
+    "iterazioni_medie": 16.357142857142858
+   },
+   "14": {
+    "nome": "fermo",
+    "gruppo": "spinte",
+    "caduta": true,
+    "durata": 3.229999999999866,
+    "errore_rms_gradi": 7.744918191402816,
+    "ms_per_10ms": {
+     "maestro": 5.736044752319159,
+     "rete": 0.8709051238396507,
+     "riflessi": 0.686637526312259,
+     "fisica": 4.979459780182619,
+     "totale": 12.418082343653001
+    },
+    "tempo_reale": 0.8052773144245653,
+    "passi": {
+     "maestro": 108,
+     "rete": 215,
+     "ripeti": 0
+    },
+    "iterazioni_medie": 17.67543859649123
+   },
+   "15": {
+    "nome": "fermo",
+    "gruppo": "spinte",
+    "caduta": true,
+    "durata": 3.109999999999879,
+    "errore_rms_gradi": 9.846672368081993,
+    "ms_per_10ms": {
+     "maestro": 6.5060877009645965,
+     "rete": 0.8892429871329116,
+     "riflessi": 0.7086011575579637,
+     "fisica": 5.055489501607153,
+     "totale": 13.314215045016487
+    },
+    "tempo_reale": 0.7510769479228895,
+    "passi": {
+     "maestro": 104,
+     "rete": 207,
+     "ripeti": 0
+    },
+    "iterazioni_medie": 17.663636363636364
+   },
+   "16": {
+    "nome": "fermo",
+    "gruppo": "spinte",
+    "caduta": true,
+    "durata": 2.82999999999991,
+    "errore_rms_gradi": 9.579877416754579,
+    "ms_per_10ms": {
+     "maestro": 6.099489346283901,
+     "rete": 0.8499315158989426,
+     "riflessi": 0.6698425865712709,
+     "fisica": 4.719882547699728,
+     "totale": 12.478859826855237
+    },
+    "tempo_reale": 0.8013552631210277,
+    "passi": {
+     "maestro": 95,
+     "rete": 188,
+     "ripeti": 0
+    },
+    "iterazioni_medie": 18.198019801980198
+   }
+  },
+  "totale": {
+   "episodi": 17,
+   "cadute": 10,
+   "errore_mediano_gradi": 8.397536608670356,
+   "durata_media_s": 3.5223529411763046,
+   "parametri nuovi": "2/8 cadute",
+   "composti": "3/3 cadute",
+   "spinte": "5/6 cadute"
+  }
+ },
+ "maestro_33Hz_ripeti": {
+  "episodi": {
+   "0": {
+    "nome": "squat",
+    "gruppo": "parametri nuovi",
+    "caduta": true,
+    "durata": 1.7100000000000013,
+    "errore_rms_gradi": 15.374734266608412,
+    "ms_per_10ms": {
+     "maestro": 7.619955929821601,
+     "rete": 0.0,
+     "riflessi": 0.7179536783666786,
+     "fisica": 4.900250842097167,
+     "totale": 13.394649532164673
+    },
+    "tempo_reale": 0.7465667523429355,
+    "passi": {
+     "maestro": 57,
+     "rete": 0,
+     "ripeti": 114
+    },
+    "iterazioni_medie": 24.841269841269842
+   },
+   "2": {
+    "nome": "braccia_avanti",
+    "gruppo": "parametri nuovi",
+    "caduta": true,
+    "durata": 1.7100000000000013,
+    "errore_rms_gradi": 17.237476661303177,
+    "ms_per_10ms": {
+     "maestro": 7.377880590637267,
+     "rete": 0.0,
+     "riflessi": 0.709540678374582,
+     "fisica": 4.923751912277415,
+     "totale": 13.157155818713331
+    },
+    "tempo_reale": 0.7600426823080616,
+    "passi": {
+     "maestro": 57,
+     "rete": 0,
+     "ripeti": 114
+    },
+    "iterazioni_medie": 24.77777777777778
+   },
+   "1": {
+    "nome": "inchino",
+    "gruppo": "parametri nuovi",
+    "caduta": true,
+    "durata": 1.9600000000000015,
+    "errore_rms_gradi": 16.685036288323488,
+    "ms_per_10ms": {
+     "maestro": 8.148580581631654,
+     "rete": 0.0,
+     "riflessi": 0.7360760459124897,
+     "fisica": 5.249763183657047,
+     "totale": 14.292044464285453
+    },
+    "tempo_reale": 0.6996899586332179,
+    "passi": {
+     "maestro": 66,
+     "rete": 0,
+     "ripeti": 130
+    },
+    "iterazioni_medie": 24.40277777777778
+   },
+   "3": {
+    "nome": "braccia_laterali",
+    "gruppo": "parametri nuovi",
+    "caduta": true,
+    "durata": 1.7300000000000013,
+    "errore_rms_gradi": 17.01491084840712,
+    "ms_per_10ms": {
+     "maestro": 7.26698826589473,
+     "rete": 0.0,
+     "riflessi": 0.7450980577947236,
+     "fisica": 5.048276855490195,
+     "totale": 13.214512294797519
+    },
+    "tempo_reale": 0.7567437811486198,
+    "passi": {
+     "maestro": 58,
+     "rete": 0,
+     "ripeti": 115
+    },
+    "iterazioni_medie": 24.5625
+   },
+   "4": {
+    "nome": "curl",
+    "gruppo": "parametri nuovi",
+    "caduta": true,
+    "durata": 1.8000000000000014,
+    "errore_rms_gradi": 16.65002110459223,
+    "ms_per_10ms": {
+     "maestro": 7.359485294441331,
+     "rete": 0.0,
+     "riflessi": 0.6364271166653958,
+     "fisica": 4.676760527777585,
+     "totale": 12.809572883333608
+    },
+    "tempo_reale": 0.7806661542174359,
+    "passi": {
+     "maestro": 60,
+     "rete": 0,
+     "ripeti": 120
+    },
+    "iterazioni_medie": 25.12121212121212
+   },
+   "5": {
+    "nome": "saluto",
+    "gruppo": "parametri nuovi",
+    "caduta": true,
+    "durata": 1.7000000000000013,
+    "errore_rms_gradi": 17.70694705537186,
+    "ms_per_10ms": {
+     "maestro": 7.73658926470275,
+     "rete": 0.0,
+     "riflessi": 0.7111731823536448,
+     "fisica": 5.245717882360837,
+     "totale": 13.837814399999736
+    },
+    "tempo_reale": 0.7226574740011104,
+    "passi": {
+     "maestro": 57,
+     "rete": 0,
+     "ripeti": 113
+    },
+    "iterazioni_medie": 24.571428571428573
+   },
+   "6": {
+    "nome": "dondolo",
+    "gruppo": "parametri nuovi",
+    "caduta": true,
+    "durata": 1.8000000000000014,
+    "errore_rms_gradi": 18.309858813378522,
+    "ms_per_10ms": {
+     "maestro": 7.03470286111446,
+     "rete": 0.0,
+     "riflessi": 0.702382622221699,
+     "fisica": 4.854608455553312,
+     "totale": 12.734996211111138
+    },
+    "tempo_reale": 0.7852377679763355,
+    "passi": {
+     "maestro": 60,
+     "rete": 0,
+     "ripeti": 120
+    },
+    "iterazioni_medie": 24.924242424242426
+   },
+   "7": {
+    "nome": "torsione",
+    "gruppo": "parametri nuovi",
+    "caduta": true,
+    "durata": 2.0599999999999947,
+    "errore_rms_gradi": 18.87009133303682,
+    "ms_per_10ms": {
+     "maestro": 7.723880694172594,
+     "rete": 0.0,
+     "riflessi": 0.7181191650539245,
+     "fisica": 5.1296414417376,
+     "totale": 13.72148381067931
+    },
+    "tempo_reale": 0.7287841561433093,
+    "passi": {
+     "maestro": 69,
+     "rete": 0,
+     "ripeti": 137
+    },
+    "iterazioni_medie": 25.68
+   },
+   "8": {
+    "nome": "squat+braccia_avanti",
+    "gruppo": "composti",
+    "caduta": true,
+    "durata": 1.470000000000001,
+    "errore_rms_gradi": 13.512369660617727,
+    "ms_per_10ms": {
+     "maestro": 7.385530040811831,
+     "rete": 0.0,
+     "riflessi": 0.7147125442127178,
+     "fisica": 4.9893793401165905,
+     "totale": 13.243650931972173
+    },
+    "tempo_reale": 0.7550787959729813,
+    "passi": {
+     "maestro": 49,
+     "rete": 0,
+     "ripeti": 98
+    },
+    "iterazioni_medie": 23.87272727272727
+   },
+   "11": {
+    "nome": "fermo",
+    "gruppo": "spinte",
+    "caduta": true,
+    "durata": 1.6700000000000013,
+    "errore_rms_gradi": 16.592750674758065,
+    "ms_per_10ms": {
+     "maestro": 7.378017257485612,
+     "rete": 0.0,
+     "riflessi": 0.7317686586901403,
+     "fisica": 5.211812784425969,
+     "totale": 13.46263639520875
+    },
+    "tempo_reale": 0.7427965597851935,
+    "passi": {
+     "maestro": 56,
+     "rete": 0,
+     "ripeti": 111
+    },
+    "iterazioni_medie": 23.516129032258064
+   },
+   "9": {
+    "nome": "inchino+curl",
+    "gruppo": "composti",
+    "caduta": true,
+    "durata": 1.9000000000000015,
+    "errore_rms_gradi": 18.551357320731555,
+    "ms_per_10ms": {
+     "maestro": 7.723860968426858,
+     "rete": 0.0,
+     "riflessi": 0.6805240210353173,
+     "fisica": 4.839008594718794,
+     "totale": 13.384039436842661
+    },
+    "tempo_reale": 0.7471585874495176,
+    "passi": {
+     "maestro": 64,
+     "rete": 0,
+     "ripeti": 126
+    },
+    "iterazioni_medie": 25.34285714285714
+   },
+   "10": {
+    "nome": "dondolo+saluto",
+    "gruppo": "composti",
+    "caduta": true,
+    "durata": 1.8000000000000014,
+    "errore_rms_gradi": 15.625666694588995,
+    "ms_per_10ms": {
+     "maestro": 7.554824911110497,
+     "rete": 0.0,
+     "riflessi": 0.6602356277779917,
+     "fisica": 4.760675000010098,
+     "totale": 13.113227494444699
+    },
+    "tempo_reale": 0.7625887680387159,
+    "passi": {
+     "maestro": 60,
+     "rete": 0,
+     "ripeti": 120
+    },
+    "iterazioni_medie": 25.045454545454547
+   },
+   "12": {
+    "nome": "fermo",
+    "gruppo": "spinte",
+    "caduta": true,
+    "durata": 1.6600000000000013,
+    "errore_rms_gradi": 16.39087807486174,
+    "ms_per_10ms": {
+     "maestro": 7.160391704815083,
+     "rete": 0.0,
+     "riflessi": 0.6909095180803724,
+     "fisica": 5.0103826747052,
+     "totale": 13.00867512048237
+    },
+    "tempo_reale": 0.7687177908113669,
+    "passi": {
+     "maestro": 56,
+     "rete": 0,
+     "ripeti": 110
+    },
+    "iterazioni_medie": 23.532258064516128
+   },
+   "13": {
+    "nome": "fermo",
+    "gruppo": "spinte",
+    "caduta": true,
+    "durata": 1.7700000000000014,
+    "errore_rms_gradi": 15.706374775488738,
+    "ms_per_10ms": {
+     "maestro": 7.196106355928802,
+     "rete": 0.0,
+     "riflessi": 0.6969363107330891,
+     "fisica": 4.991359960459411,
+     "totale": 13.027845079096103
+    },
+    "tempo_reale": 0.7675866529949418,
+    "passi": {
+     "maestro": 59,
+     "rete": 0,
+     "ripeti": 118
+    },
+    "iterazioni_medie": 23.83076923076923
+   },
+   "14": {
+    "nome": "fermo",
+    "gruppo": "spinte",
+    "caduta": true,
+    "durata": 1.7700000000000014,
+    "errore_rms_gradi": 15.965718580276242,
+    "ms_per_10ms": {
+     "maestro": 7.944835361582838,
+     "rete": 0.0,
+     "riflessi": 0.8323318587529063,
+     "fisica": 5.551278225993883,
+     "totale": 14.50111053672333
+    },
+    "tempo_reale": 0.6896023566385143,
+    "passi": {
+     "maestro": 59,
+     "rete": 0,
+     "ripeti": 118
+    },
+    "iterazioni_medie": 23.83076923076923
+   },
+   "15": {
+    "nome": "fermo",
+    "gruppo": "spinte",
+    "caduta": true,
+    "durata": 1.6600000000000013,
+    "errore_rms_gradi": 17.501744675891516,
+    "ms_per_10ms": {
+     "maestro": 8.284686632527407,
+     "rete": 0.0,
+     "riflessi": 0.7819543855418257,
+     "fisica": 5.585327469891882,
+     "totale": 14.810651337348558
+    },
+    "tempo_reale": 0.6751897517688933,
+    "passi": {
+     "maestro": 56,
+     "rete": 0,
+     "ripeti": 110
+    },
+    "iterazioni_medie": 23.532258064516128
+   },
+   "16": {
+    "nome": "fermo",
+    "gruppo": "spinte",
+    "caduta": true,
+    "durata": 1.6500000000000012,
+    "errore_rms_gradi": 15.443128651324686,
+    "ms_per_10ms": {
+     "maestro": 7.488480224234688,
+     "rete": 0.0,
+     "riflessi": 0.6954921030352456,
+     "fisica": 5.049274775749589,
+     "totale": 13.383072145454593
+    },
+    "tempo_reale": 0.7472125900028407,
+    "passi": {
+     "maestro": 55,
+     "rete": 0,
+     "ripeti": 110
+    },
+    "iterazioni_medie": 23.42622950819672
+   }
+  },
+  "totale": {
+   "episodi": 17,
+   "cadute": 17,
+   "errore_mediano_gradi": 16.65002110459223,
+   "durata_media_s": 1.7541176470588247,
+   "parametri nuovi": "8/8 cadute",
+   "composti": "3/3 cadute",
+   "spinte": "6/6 cadute"
+  }
+ },
+ "parallelo_predizione_esatta": {
+  "episodi": {
+   "2": {
+    "nome": "braccia_avanti",
+    "gruppo": "parametri nuovi",
+    "caduta": false,
+    "durata": 3.999999999999781,
+    "errore_rms_gradi": 1.273925685204609,
+    "ms_per_10ms": {
+     "predizione": 17.239563575004695,
+     "fisica": 4.984131677500727,
+     "attesa_maestro": 0.0027015049994361107,
+     "maestro": 11.83014556750038,
+     "totale": 22.36796334750011
+    },
+    "tempo_reale": 0.4470679714842085
+   },
+   "0": {
+    "nome": "squat",
+    "gruppo": "parametri nuovi",
+    "caduta": false,
+    "durata": 3.999999999999781,
+    "errore_rms_gradi": 0.6727413805807798,
+    "ms_per_10ms": {
+     "predizione": 15.809470575002251,
+     "fisica": 4.961466227501319,
+     "attesa_maestro": 0.0024998749910309925,
+     "maestro": 10.525217895003038,
+     "totale": 20.913177487499865
+    },
+    "tempo_reale": 0.47816741410898256
+   },
+   "3": {
+    "nome": "braccia_laterali",
+    "gruppo": "parametri nuovi",
+    "caduta": false,
+    "durata": 3.999999999999781,
+    "errore_rms_gradi": 0.7533260763897037,
+    "ms_per_10ms": {
+     "predizione": 14.065760807505967,
+     "fisica": 5.08769905999884,
+     "attesa_maestro": 0.00266871499491117,
+     "maestro": 8.544094682505374,
+     "totale": 19.302485457500325
+    },
+    "tempo_reale": 0.518067998135148
+   },
+   "1": {
+    "nome": "inchino",
+    "gruppo": "parametri nuovi",
+    "caduta": false,
+    "durata": 3.999999999999781,
+    "errore_rms_gradi": 0.7019850527822156,
+    "ms_per_10ms": {
+     "predizione": 17.90847841499101,
+     "fisica": 5.093070422502137,
+     "attesa_maestro": 0.0029705325005124905,
+     "maestro": 12.390110264994973,
+     "totale": 23.149923905000378
+    },
+    "tempo_reale": 0.4319668626573758
+   },
+   "4": {
+    "nome": "curl",
+    "gruppo": "parametri nuovi",
+    "caduta": false,
+    "durata": 3.999999999999781,
+    "errore_rms_gradi": 0.8808024199726326,
+    "ms_per_10ms": {
+     "predizione": 14.842169037497115,
+     "fisica": 5.042852322495719,
+     "attesa_maestro": 0.0025380125123319885,
+     "maestro": 9.481556544983505,
+     "totale": 20.030993987500096
+    },
+    "tempo_reale": 0.499226349238599
+   },
+   "6": {
+    "nome": "dondolo",
+    "gruppo": "parametri nuovi",
+    "caduta": false,
+    "durata": 3.999999999999781,
+    "errore_rms_gradi": 0.6417395318885419,
+    "ms_per_10ms": {
+     "predizione": 14.590031189994761,
+     "fisica": 4.9090196350084625,
+     "attesa_maestro": 0.003162147490911593,
+     "maestro": 9.280522835008469,
+     "totale": 19.641018672499513
+    },
+    "tempo_reale": 0.5091385618405607
+   },
+   "5": {
+    "nome": "saluto",
+    "gruppo": "parametri nuovi",
+    "caduta": false,
+    "durata": 3.999999999999781,
+    "errore_rms_gradi": 2.017944603009126,
+    "ms_per_10ms": {
+     "predizione": 20.387714532488417,
+     "fisica": 4.975574125016919,
+     "attesa_maestro": 0.002543764984466179,
+     "maestro": 15.051437454991401,
+     "totale": 25.521386699999766
+    },
+    "tempo_reale": 0.3918282387061708
+   },
+   "7": {
+    "nome": "torsione",
+    "gruppo": "parametri nuovi",
+    "caduta": false,
+    "durata": 3.999999999999781,
+    "errore_rms_gradi": 0.8135387149773302,
+    "ms_per_10ms": {
+     "predizione": 24.886622107508174,
+     "fisica": 5.103106887498825,
+     "attesa_maestro": 0.0029947724999601633,
+     "maestro": 19.36027550750282,
+     "totale": 30.14284682250036
+    },
+    "tempo_reale": 0.3317536680886897
+   },
+   "8": {
+    "nome": "squat+braccia_avanti",
+    "gruppo": "composti",
+    "caduta": true,
+    "durata": 3.8399999999997987,
+    "errore_rms_gradi": 7.621869585193352,
+    "ms_per_10ms": {
+     "predizione": 18.47014986197948,
+     "fisica": 4.675509296885612,
+     "attesa_maestro": 0.002526611956691719,
+     "maestro": 13.49334241925959,
+     "totale": 23.288447190104478
+    },
+    "tempo_reale": 0.4293974569609395
+   },
+   "11": {
+    "nome": "fermo",
+    "gruppo": "spinte",
+    "caduta": false,
+    "durata": 3.999999999999781,
+    "errore_rms_gradi": 1.0863419731206236,
+    "ms_per_10ms": {
+     "predizione": 18.255199712501735,
+     "fisica": 4.775981350011307,
+     "attesa_maestro": 0.002645719980591821,
+     "maestro": 13.135770240005513,
+     "totale": 23.17398615749994
+    },
+    "tempo_reale": 0.4315183383659543
+   },
+   "9": {
+    "nome": "inchino+curl",
+    "gruppo": "composti",
+    "caduta": false,
+    "durata": 3.999999999999781,
+    "errore_rms_gradi": 0.940865626124033,
+    "ms_per_10ms": {
+     "predizione": 17.424883617508158,
+     "fisica": 4.751986737493326,
+     "attesa_maestro": 0.002684132499553016,
+     "maestro": 12.375190882510196,
+     "totale": 22.315092182499257
+    },
+    "tempo_reale": 0.44812720997149
+   },
+   "10": {
+    "nome": "dondolo+saluto",
+    "gruppo": "composti",
+    "caduta": false,
+    "durata": 3.999999999999781,
+    "errore_rms_gradi": 2.483358110848467,
+    "ms_per_10ms": {
+     "predizione": 21.150912937500834,
+     "fisica": 4.924049427505679,
+     "attesa_maestro": 0.002575337500729802,
+     "maestro": 15.89886958748707,
+     "totale": 26.222485652499472
+    },
+    "tempo_reale": 0.3813521011135274
+   },
+   "12": {
+    "nome": "fermo",
+    "gruppo": "spinte",
+    "caduta": false,
+    "durata": 3.999999999999781,
+    "errore_rms_gradi": 1.2458229373978231,
+    "ms_per_10ms": {
+     "predizione": 20.20217064999997,
+     "fisica": 4.757714417496572,
+     "attesa_maestro": 0.002396717512738178,
+     "maestro": 15.115883359995905,
+     "totale": 25.10603369000023
+    },
+    "tempo_reale": 0.3983106261815865
+   },
+   "13": {
+    "nome": "fermo",
+    "gruppo": "spinte",
+    "caduta": true,
+    "durata": 3.7399999999998097,
+    "errore_rms_gradi": 7.617092699793239,
+    "ms_per_10ms": {
+     "predizione": 19.792582823518213,
+     "fisica": 4.873393417118614,
+     "attesa_maestro": 0.0026362513296059762,
+     "maestro": 14.66860203742634,
+     "totale": 24.80860514973279
+    },
+    "tempo_reale": 0.4030859429478125
+   },
+   "14": {
+    "nome": "fermo",
+    "gruppo": "spinte",
+    "caduta": false,
+    "durata": 3.999999999999781,
+    "errore_rms_gradi": 1.0701556656308187,
+    "ms_per_10ms": {
+     "predizione": 17.716410437514014,
+     "fisica": 4.70412885249516,
+     "attesa_maestro": 0.0027119249978113658,
+     "maestro": 12.740689884999483,
+     "totale": 22.559930062499234
+    },
+    "tempo_reale": 0.44326378549474016
+   },
+   "15": {
+    "nome": "fermo",
+    "gruppo": "spinte",
+    "caduta": false,
+    "durata": 3.999999999999781,
+    "errore_rms_gradi": 1.2317461276513397,
+    "ms_per_10ms": {
+     "predizione": 17.989572967502454,
+     "fisica": 4.964543779993846,
+     "attesa_maestro": 0.002640850010493523,
+     "maestro": 12.692033187488505,
+     "totale": 23.099583759999405
+    },
+    "tempo_reale": 0.43290823349451807
+   },
+   "16": {
+    "nome": "fermo",
+    "gruppo": "spinte",
+    "caduta": true,
+    "durata": 3.1899999999998703,
+    "errore_rms_gradi": 7.980139676467857,
+    "ms_per_10ms": {
+     "predizione": 18.93936238559241,
+     "fisica": 4.814537902808542,
+     "attesa_maestro": 0.0026361191306601872,
+     "maestro": 13.892936520378242,
+     "totale": 23.914917956112603
+    },
+    "tempo_reale": 0.4181490406260842
+   }
+  },
+  "totale": {
+   "episodi": 17,
+   "cadute": 3,
+   "errore_mediano_gradi": 1.0863419731206236,
+   "durata_media_s": 3.9276470588233185,
+   "parametri nuovi": "0/8 cadute",
+   "composti": "1/3 cadute",
+   "spinte": "2/6 cadute"
+  }
+ },
+ "parallelo_predizione_5ms": {
+  "episodi": {
+   "0": {
+    "nome": "squat",
+    "gruppo": "parametri nuovi",
+    "caduta": false,
+    "durata": 3.999999999999781,
+    "errore_rms_gradi": 0.703151110871836,
+    "ms_per_10ms": {
+     "predizione": 15.35918479750876,
+     "fisica": 5.055938329987839,
+     "attesa_maestro": 0.0026809100029367983,
+     "maestro": 12.556474162506674,
+     "totale": 20.5599021799992
+    },
+    "tempo_reale": 0.4863836370645801
+   },
+   "2": {
+    "nome": "braccia_avanti",
+    "gruppo": "parametri nuovi",
+    "caduta": false,
+    "durata": 3.999999999999781,
+    "errore_rms_gradi": 1.4421899759857648,
+    "ms_per_10ms": {
+     "predizione": 17.323085527503963,
+     "fisica": 5.180373330011889,
+     "attesa_maestro": 0.0026870349722685205,
+     "maestro": 14.39712050250364,
+     "totale": 22.656978732500193
+    },
+    "tempo_reale": 0.4413651139485579
+   },
+   "1": {
+    "nome": "inchino",
+    "gruppo": "parametri nuovi",
+    "caduta": false,
+    "durata": 3.999999999999781,
+    "errore_rms_gradi": 0.6997065142754697,
+    "ms_per_10ms": {
+     "predizione": 16.843161782508105,
+     "fisica": 5.220888595007409,
+     "attesa_maestro": 0.0026219949813821586,
+     "maestro": 13.954700702507807,
+     "totale": 22.21931286749964
+    },
+    "tempo_reale": 0.45005892214727655
+   },
+   "3": {
+    "nome": "braccia_laterali",
+    "gruppo": "parametri nuovi",
+    "caduta": false,
+    "durata": 3.999999999999781,
+    "errore_rms_gradi": 4.26363228586645,
+    "ms_per_10ms": {
+     "predizione": 19.850579187510675,
+     "fisica": 5.1781551974988815,
+     "attesa_maestro": 0.0028233575073954853,
+     "maestro": 16.917691732493267,
+     "totale": 25.177538607500765
+    },
+    "tempo_reale": 0.3971794128049058
+   },
+   "4": {
+    "nome": "curl",
+    "gruppo": "parametri nuovi",
+    "caduta": false,
+    "durata": 3.999999999999781,
+    "errore_rms_gradi": 0.9028729893282252,
+    "ms_per_10ms": {
+     "predizione": 17.92715821249999,
+     "fisica": 5.126340837507541,
+     "attesa_maestro": 0.0029442999948514625,
+     "maestro": 15.060544527491402,
+     "totale": 23.196831122500043
+    },
+    "tempo_reale": 0.43109336560632117
+   },
+   "6": {
+    "nome": "dondolo",
+    "gruppo": "parametri nuovi",
+    "caduta": false,
+    "durata": 3.999999999999781,
+    "errore_rms_gradi": 0.6465061274499394,
+    "ms_per_10ms": {
+     "predizione": 15.666677569994363,
+     "fisica": 4.917579639994756,
+     "attesa_maestro": 0.002602997502663129,
+     "maestro": 12.944703824998669,
+     "totale": 20.725134859999343
+    },
+    "tempo_reale": 0.4825059073222512
+   },
+   "5": {
+    "nome": "saluto",
+    "gruppo": "parametri nuovi",
+    "caduta": false,
+    "durata": 3.999999999999781,
+    "errore_rms_gradi": 2.4399259701259806,
+    "ms_per_10ms": {
+     "predizione": 21.076976264996574,
+     "fisica": 5.208276964993956,
+     "attesa_maestro": 0.0026446625088283326,
+     "maestro": 18.137103597492796,
+     "totale": 26.435432844999696
+    },
+    "tempo_reale": 0.37828016884132526
+   },
+   "7": {
+    "nome": "torsione",
+    "gruppo": "parametri nuovi",
+    "caduta": false,
+    "durata": 3.999999999999781,
+    "errore_rms_gradi": 2.528059783569266,
+    "ms_per_10ms": {
+     "predizione": 22.08107218251257,
+     "fisica": 5.380934759992897,
+     "attesa_maestro": 0.002973634985892204,
+     "maestro": 19.170191524997335,
+     "totale": 27.61384651999947
+    },
+    "tempo_reale": 0.3621371616141
+   },
+   "8": {
+    "nome": "squat+braccia_avanti",
+    "gruppo": "composti",
+    "caduta": true,
+    "durata": 3.9799999999997833,
+    "errore_rms_gradi": 6.749101220304852,
+    "ms_per_10ms": {
+     "predizione": 18.010315866801953,
+     "fisica": 5.0044212864577275,
+     "attesa_maestro": 0.0027428015011683603,
+     "maestro": 15.26034352512845,
+     "totale": 23.16585442713632
+    },
+    "tempo_reale": 0.4316698109043658
+   },
+   "9": {
+    "nome": "inchino+curl",
+    "gruppo": "composti",
+    "caduta": false,
+    "durata": 3.999999999999781,
+    "errore_rms_gradi": 0.9470336894709098,
+    "ms_per_10ms": {
+     "predizione": 16.225802012507984,
+     "fisica": 5.050423577507672,
+     "attesa_maestro": 0.0026158474781823315,
+     "maestro": 13.442947797504985,
+     "totale": 21.422464610000134
+    },
+    "tempo_reale": 0.46679969751622047
+   },
+   "11": {
+    "nome": "fermo",
+    "gruppo": "spinte",
+    "caduta": false,
+    "durata": 3.999999999999781,
+    "errore_rms_gradi": 1.0038242634845769,
+    "ms_per_10ms": {
+     "predizione": 17.35611253751472,
+     "fisica": 5.004594919989813,
+     "attesa_maestro": 0.002515455004186151,
+     "maestro": 14.631388877511426,
+     "totale": 22.504154414999675
+    },
+    "tempo_reale": 0.4443623970752133
+   },
+   "10": {
+    "nome": "dondolo+saluto",
+    "gruppo": "composti",
+    "caduta": false,
+    "durata": 3.999999999999781,
+    "errore_rms_gradi": 2.4344994088271363,
+    "ms_per_10ms": {
+     "predizione": 18.586493762519467,
+     "fisica": 5.016205614977025,
+     "attesa_maestro": 0.002742185004080966,
+     "maestro": 15.779585310009452,
+     "totale": 23.74736469250024
+    },
+    "tempo_reale": 0.4210993568965631
+   },
+   "12": {
+    "nome": "fermo",
+    "gruppo": "spinte",
+    "caduta": false,
+    "durata": 3.999999999999781,
+    "errore_rms_gradi": 1.2776916679885109,
+    "ms_per_10ms": {
+     "predizione": 20.37357029248824,
+     "fisica": 5.1464579699973,
+     "attesa_maestro": 0.0026270075034062756,
+     "maestro": 17.538538484991477,
+     "totale": 25.665687197499665
+    },
+    "tempo_reale": 0.3896252581530018
+   },
+   "13": {
+    "nome": "fermo",
+    "gruppo": "spinte",
+    "caduta": true,
+    "durata": 3.619999999999823,
+    "errore_rms_gradi": 7.679252926272629,
+    "ms_per_10ms": {
+     "predizione": 18.598071080115403,
+     "fisica": 5.13981636739379,
+     "attesa_maestro": 0.0029334337178117485,
+     "maestro": 15.761137127060842,
+     "totale": 23.886460419889872
+    },
+    "tempo_reale": 0.4186472095159466
+   },
+   "14": {
+    "nome": "fermo",
+    "gruppo": "spinte",
+    "caduta": false,
+    "durata": 3.999999999999781,
+    "errore_rms_gradi": 1.2141348645905765,
+    "ms_per_10ms": {
+     "predizione": 19.214667757498773,
+     "fisica": 5.308292994997146,
+     "attesa_maestro": 0.002642812495423641,
+     "maestro": 16.25204354500056,
+     "totale": 24.673105809999925
+    },
+    "tempo_reale": 0.40529960342272897
+   },
+   "15": {
+    "nome": "fermo",
+    "gruppo": "spinte",
+    "caduta": false,
+    "durata": 3.999999999999781,
+    "errore_rms_gradi": 1.264174431924896,
+    "ms_per_10ms": {
+     "predizione": 19.08093004000989,
+     "fisica": 5.0409118674815545,
+     "attesa_maestro": 0.0025880575105929893,
+     "maestro": 16.242236134985433,
+     "totale": 24.271161787499977
+    },
+    "tempo_reale": 0.4120115916803848
+   },
+   "16": {
+    "nome": "fermo",
+    "gruppo": "spinte",
+    "caduta": true,
+    "durata": 3.1799999999998714,
+    "errore_rms_gradi": 8.911972212570639,
+    "ms_per_10ms": {
+     "predizione": 18.98144917611505,
+     "fisica": 5.073584594343491,
+     "attesa_maestro": 0.0030213584852058577,
+     "maestro": 16.138660977976944,
+     "totale": 24.210753490566194
+    },
+    "tempo_reale": 0.4130396025838905
+   }
+  },
+  "totale": {
+   "episodi": 17,
+   "cadute": 3,
+   "errore_mediano_gradi": 1.2776916679885109,
+   "durata_media_s": 3.9282352941174357,
+   "parametri nuovi": "0/8 cadute",
+   "composti": "1/3 cadute",
+   "spinte": "2/6 cadute"
+  }
+ },
+ "maestro_veloce_100Hz_4iter": {
+  "episodi": {
+   "3": {
+    "nome": "braccia_laterali",
+    "gruppo": "parametri nuovi",
+    "caduta": true,
+    "durata": 1.5200000000000011,
+    "errore_rms_gradi": 24.254327794166073,
+    "ms_per_10ms": {
+     "maestro": 7.172679697380079,
+     "rete": 0.0,
+     "riflessi": 0.7448839013208224,
+     "fisica": 5.410583559209595,
+     "totale": 13.48229054605099
+    },
+    "tempo_reale": 0.741713729269025,
+    "passi": {
+     "maestro": 152,
+     "rete": 0,
+     "ripeti": 0
+    },
+    "iterazioni_medie": 4.0
+   },
+   "2": {
+    "nome": "braccia_avanti",
+    "gruppo": "parametri nuovi",
+    "caduta": true,
+    "durata": 1.430000000000001,
+    "errore_rms_gradi": 27.679634082700915,
+    "ms_per_10ms": {
+     "maestro": 7.19669114684169,
+     "rete": 0.0,
+     "riflessi": 0.7575928181875344,
+     "fisica": 5.583702034998607,
+     "totale": 13.695045391607898
+    },
+    "tempo_reale": 0.7301910810845387,
+    "passi": {
+     "maestro": 143,
+     "rete": 0,
+     "ripeti": 0
+    },
+    "iterazioni_medie": 4.0
+   },
+   "0": {
+    "nome": "squat",
+    "gruppo": "parametri nuovi",
+    "caduta": true,
+    "durata": 1.270000000000001,
+    "errore_rms_gradi": 27.44122555748772,
+    "ms_per_10ms": {
+     "maestro": 7.3527492204555625,
+     "rete": 0.0,
+     "riflessi": 0.7845637716826335,
+     "fisica": 5.812673409423937,
+     "totale": 14.102995653545117
+    },
+    "tempo_reale": 0.7090692109435819,
+    "passi": {
+     "maestro": 127,
+     "rete": 0,
+     "ripeti": 0
+    },
+    "iterazioni_medie": 4.0
+   },
+   "1": {
+    "nome": "inchino",
+    "gruppo": "parametri nuovi",
+    "caduta": true,
+    "durata": 1.490000000000001,
+    "errore_rms_gradi": 24.58618874761061,
+    "ms_per_10ms": {
+     "maestro": 7.159452147633473,
+     "rete": 0.0,
+     "riflessi": 0.7495953355682037,
+     "fisica": 5.228828610738094,
+     "totale": 13.28648275838892
+    },
+    "tempo_reale": 0.7526446375498531,
+    "passi": {
+     "maestro": 149,
+     "rete": 0,
+     "ripeti": 0
+    },
+    "iterazioni_medie": 4.0
+   },
+   "4": {
+    "nome": "curl",
+    "gruppo": "parametri nuovi",
+    "caduta": true,
+    "durata": 1.6000000000000012,
+    "errore_rms_gradi": 27.724872535060204,
+    "ms_per_10ms": {
+     "maestro": 6.6836198187502305,
+     "rete": 0.0,
+     "riflessi": 0.6787737437520036,
+     "fisica": 5.106840399994894,
+     "totale": 12.602919900001552
+    },
+    "tempo_reale": 0.7934669171386838,
+    "passi": {
+     "maestro": 160,
+     "rete": 0,
+     "ripeti": 0
+    },
+    "iterazioni_medie": 4.0
+   },
+   "5": {
+    "nome": "saluto",
+    "gruppo": "parametri nuovi",
+    "caduta": true,
+    "durata": 1.5900000000000012,
+    "errore_rms_gradi": 25.701902157217308,
+    "ms_per_10ms": {
+     "maestro": 6.833172597475966,
+     "rete": 0.0,
+     "riflessi": 0.6837368113103492,
+     "fisica": 5.281431710697672,
+     "totale": 12.944359861634691
+    },
+    "tempo_reale": 0.772537236826877,
+    "passi": {
+     "maestro": 159,
+     "rete": 0,
+     "ripeti": 0
+    },
+    "iterazioni_medie": 4.0
+   },
+   "6": {
+    "nome": "dondolo",
+    "gruppo": "parametri nuovi",
+    "caduta": true,
+    "durata": 1.2300000000000009,
+    "errore_rms_gradi": 23.64657016963066,
+    "ms_per_10ms": {
+     "maestro": 6.862642894299743,
+     "rete": 0.0,
+     "riflessi": 0.7195367886337837,
+     "fisica": 5.288614934947762,
+     "totale": 13.013427886178066
+    },
+    "tempo_reale": 0.7684370396074723,
+    "passi": {
+     "maestro": 123,
+     "rete": 0,
+     "ripeti": 0
+    },
+    "iterazioni_medie": 4.0
+   },
+   "7": {
+    "nome": "torsione",
+    "gruppo": "parametri nuovi",
+    "caduta": true,
+    "durata": 1.9500000000000015,
+    "errore_rms_gradi": 30.63380090257117,
+    "ms_per_10ms": {
+     "maestro": 7.14171765127433,
+     "rete": 0.0,
+     "riflessi": 0.6817254205065509,
+     "fisica": 5.443155292302365,
+     "totale": 13.41579093846238
+    },
+    "tempo_reale": 0.7453902677724737,
+    "passi": {
+     "maestro": 195,
+     "rete": 0,
+     "ripeti": 0
+    },
+    "iterazioni_medie": 4.0
+   },
+   "11": {
+    "nome": "fermo",
+    "gruppo": "spinte",
+    "caduta": true,
+    "durata": 1.350000000000001,
+    "errore_rms_gradi": 25.73563518035087,
+    "ms_per_10ms": {
+     "maestro": 6.776022281475754,
+     "rete": 0.0,
+     "riflessi": 0.6858200148228746,
+     "fisica": 5.181755459286958,
+     "totale": 12.786717214812935
+    },
+    "tempo_reale": 0.7820615590384195,
+    "passi": {
+     "maestro": 135,
+     "rete": 0,
+     "ripeti": 0
+    },
+    "iterazioni_medie": 4.0
+   },
+   "8": {
+    "nome": "squat+braccia_avanti",
+    "gruppo": "composti",
+    "caduta": true,
+    "durata": 1.5100000000000011,
+    "errore_rms_gradi": 26.104375735524115,
+    "ms_per_10ms": {
+     "maestro": 6.9042060065942295,
+     "rete": 0.0,
+     "riflessi": 0.7241646755321066,
+     "fisica": 5.302833602622771,
+     "totale": 13.073412960262877
+    },
+    "tempo_reale": 0.7649112003418977,
+    "passi": {
+     "maestro": 151,
+     "rete": 0,
+     "ripeti": 0
+    },
+    "iterazioni_medie": 4.0
+   },
+   "9": {
+    "nome": "inchino+curl",
+    "gruppo": "composti",
+    "caduta": true,
+    "durata": 1.8400000000000014,
+    "errore_rms_gradi": 28.38221535573793,
+    "ms_per_10ms": {
+     "maestro": 7.433378206532444,
+     "rete": 0.0,
+     "riflessi": 0.7381966086753614,
+     "fisica": 5.616973891305762,
+     "totale": 13.943620972826386
+    },
+    "tempo_reale": 0.7171738259013355,
+    "passi": {
+     "maestro": 184,
+     "rete": 0,
+     "ripeti": 0
+    },
+    "iterazioni_medie": 4.0
+   },
+   "10": {
+    "nome": "dondolo+saluto",
+    "gruppo": "composti",
+    "caduta": true,
+    "durata": 1.7400000000000013,
+    "errore_rms_gradi": 27.457970499617073,
+    "ms_per_10ms": {
+     "maestro": 7.098695494239015,
+     "rete": 0.0,
+     "riflessi": 0.7123525459864423,
+     "fisica": 5.343184310345089,
+     "totale": 13.30423635057553
+    },
+    "tempo_reale": 0.7516402848305839,
+    "passi": {
+     "maestro": 174,
+     "rete": 0,
+     "ripeti": 0
+    },
+    "iterazioni_medie": 4.0
+   },
+   "12": {
+    "nome": "fermo",
+    "gruppo": "spinte",
+    "caduta": true,
+    "durata": 1.360000000000001,
+    "errore_rms_gradi": 26.064154478102083,
+    "ms_per_10ms": {
+     "maestro": 7.140763904397532,
+     "rete": 0.0,
+     "riflessi": 0.7317898015009954,
+     "fisica": 5.387596102931478,
+     "totale": 13.414965036762329
+    },
+    "tempo_reale": 0.7454361582453648,
+    "passi": {
+     "maestro": 136,
+     "rete": 0,
+     "ripeti": 0
+    },
+    "iterazioni_medie": 4.0
+   },
+   "13": {
+    "nome": "fermo",
+    "gruppo": "spinte",
+    "caduta": true,
+    "durata": 1.330000000000001,
+    "errore_rms_gradi": 25.796374466367983,
+    "ms_per_10ms": {
+     "maestro": 7.143660473680473,
+     "rete": 0.0,
+     "riflessi": 0.7416098646728669,
+     "fisica": 5.442731586463607,
+     "totale": 13.472660879699133
+    },
+    "tempo_reale": 0.7422438736707309,
+    "passi": {
+     "maestro": 133,
+     "rete": 0,
+     "ripeti": 0
+    },
+    "iterazioni_medie": 4.0
+   },
+   "14": {
+    "nome": "fermo",
+    "gruppo": "spinte",
+    "caduta": true,
+    "durata": 1.350000000000001,
+    "errore_rms_gradi": 25.925190190142793,
+    "ms_per_10ms": {
+     "maestro": 7.040185518531803,
+     "rete": 0.0,
+     "riflessi": 0.7372068073790514,
+     "fisica": 5.318115325924198,
+     "totale": 13.247335970370639
+    },
+    "tempo_reale": 0.7548687541681044,
+    "passi": {
+     "maestro": 135,
+     "rete": 0,
+     "ripeti": 0
+    },
+    "iterazioni_medie": 4.0
+   },
+   "15": {
+    "nome": "fermo",
+    "gruppo": "spinte",
+    "caduta": true,
+    "durata": 1.350000000000001,
+    "errore_rms_gradi": 25.493915639305794,
+    "ms_per_10ms": {
+     "maestro": 7.8165392222150265,
+     "rete": 0.0,
+     "riflessi": 0.8363990814662733,
+     "fisica": 5.9047643407413695,
+     "totale": 14.715460888890918
+    },
+    "tempo_reale": 0.6795573767960783,
+    "passi": {
+     "maestro": 135,
+     "rete": 0,
+     "ripeti": 0
+    },
+    "iterazioni_medie": 4.0
+   },
+   "16": {
+    "nome": "fermo",
+    "gruppo": "spinte",
+    "caduta": true,
+    "durata": 1.350000000000001,
+    "errore_rms_gradi": 25.641613729960945,
+    "ms_per_10ms": {
+     "maestro": 6.711459503727652,
+     "rete": 0.0,
+     "riflessi": 0.6971693851887216,
+     "fisica": 5.218630533279254,
+     "totale": 12.769187674072143
+    },
+    "tempo_reale": 0.7831351731406546,
+    "passi": {
+     "maestro": 135,
+     "rete": 0,
+     "ripeti": 0
+    },
+    "iterazioni_medie": 4.0
+   }
+  },
+  "totale": {
+   "episodi": 17,
+   "cadute": 17,
+   "errore_mediano_gradi": 25.925190190142793,
+   "durata_media_s": 1.4858823529411775,
+   "parametri nuovi": "8/8 cadute",
+   "composti": "3/3 cadute",
+   "spinte": "6/6 cadute"
+  }
+ },
+ "maestro_veloce_100Hz_6iter": {
+  "episodi": {
+   "0": {
+    "nome": "squat",
+    "gruppo": "parametri nuovi",
+    "caduta": true,
+    "durata": 2.019999999999999,
+    "errore_rms_gradi": 23.358368822043143,
+    "ms_per_10ms": {
+     "maestro": 7.837179861395937,
+     "rete": 0.0,
+     "riflessi": 0.658714069285821,
+     "fisica": 4.791617198022079,
+     "totale": 13.425396455445345
+    },
+    "tempo_reale": 0.7448569607003298,
+    "passi": {
+     "maestro": 202,
+     "rete": 0,
+     "ripeti": 0
+    },
+    "iterazioni_medie": 5.850961538461538
+   },
+   "2": {
+    "nome": "braccia_avanti",
+    "gruppo": "parametri nuovi",
+    "caduta": true,
+    "durata": 2.139999999999986,
+    "errore_rms_gradi": 23.354427266163764,
+    "ms_per_10ms": {
+     "maestro": 7.913743761672411,
+     "rete": 0.0,
+     "riflessi": 0.6663221074887018,
+     "fisica": 5.095053976657535,
+     "totale": 13.819258939252547
+    },
+    "tempo_reale": 0.723627804063774,
+    "passi": {
+     "maestro": 214,
+     "rete": 0,
+     "ripeti": 0
+    },
+    "iterazioni_medie": 5.995454545454545
+   },
+   "3": {
+    "nome": "braccia_laterali",
+    "gruppo": "parametri nuovi",
+    "caduta": true,
+    "durata": 1.6400000000000012,
+    "errore_rms_gradi": 21.840071871172402,
+    "ms_per_10ms": {
+     "maestro": 8.442621097551305,
+     "rete": 0.0,
+     "riflessi": 0.7288686646455883,
+     "fisica": 5.120569487832943,
+     "totale": 14.441092298780616
+    },
+    "tempo_reale": 0.692468394571814,
+    "passi": {
+     "maestro": 164,
+     "rete": 0,
+     "ripeti": 0
+    },
+    "iterazioni_medie": 5.9941176470588236
+   },
+   "1": {
+    "nome": "inchino",
+    "gruppo": "parametri nuovi",
+    "caduta": true,
+    "durata": 2.109999999999989,
+    "errore_rms_gradi": 23.119150109209876,
+    "ms_per_10ms": {
+     "maestro": 9.00045864927659,
+     "rete": 0.0,
+     "riflessi": 0.7146404549987319,
+     "fisica": 5.396224066353429,
+     "totale": 15.273602658768114
+    },
+    "tempo_reale": 0.6547243779619539,
+    "passi": {
+     "maestro": 211,
+     "rete": 0,
+     "ripeti": 0
+    },
+    "iterazioni_medie": 5.88479262672811
+   },
+   "4": {
+    "nome": "curl",
+    "gruppo": "parametri nuovi",
+    "caduta": true,
+    "durata": 1.6800000000000013,
+    "errore_rms_gradi": 28.27844891444966,
+    "ms_per_10ms": {
+     "maestro": 7.455325642838705,
+     "rete": 0.0,
+     "riflessi": 0.6267027857342371,
+     "fisica": 4.6654642678650555,
+     "totale": 12.87952406547566
+    },
+    "tempo_reale": 0.7764262055929226,
+    "passi": {
+     "maestro": 168,
+     "rete": 0,
+     "ripeti": 0
+    },
+    "iterazioni_medie": 5.994252873563219
+   },
+   "5": {
+    "nome": "saluto",
+    "gruppo": "parametri nuovi",
+    "caduta": true,
+    "durata": 1.8500000000000014,
+    "errore_rms_gradi": 23.752389942902333,
+    "ms_per_10ms": {
+     "maestro": 8.443131648638538,
+     "rete": 0.0,
+     "riflessi": 0.72087006487768,
+     "fisica": 5.2731273243438945,
+     "totale": 14.57687517297165
+    },
+    "tempo_reale": 0.6860180855868161,
+    "passi": {
+     "maestro": 185,
+     "rete": 0,
+     "ripeti": 0
+    },
+    "iterazioni_medie": 5.984293193717278
+   },
+   "6": {
+    "nome": "dondolo",
+    "gruppo": "parametri nuovi",
+    "caduta": true,
+    "durata": 1.9200000000000015,
+    "errore_rms_gradi": 25.865394861746346,
+    "ms_per_10ms": {
+     "maestro": 8.757720203121266,
+     "rete": 0.0,
+     "riflessi": 0.7197803541719358,
+     "fisica": 5.389844802107764,
+     "totale": 15.023354651042098
+    },
+    "tempo_reale": 0.6656302957812653,
+    "passi": {
+     "maestro": 192,
+     "rete": 0,
+     "ripeti": 0
+    },
+    "iterazioni_medie": 5.974747474747475
+   },
+   "7": {
+    "nome": "torsione",
+    "gruppo": "parametri nuovi",
+    "caduta": true,
+    "durata": 1.7900000000000014,
+    "errore_rms_gradi": 25.63006308542354,
+    "ms_per_10ms": {
+     "maestro": 8.452647681541896,
+     "rete": 0.0,
+     "riflessi": 0.7226555419099021,
+     "fisica": 5.2531176424506345,
+     "totale": 14.579517117316902
+    },
+    "tempo_reale": 0.685893772717784,
+    "passi": {
+     "maestro": 179,
+     "rete": 0,
+     "ripeti": 0
+    },
+    "iterazioni_medie": 5.994594594594594
+   },
+   "8": {
+    "nome": "squat+braccia_avanti",
+    "gruppo": "composti",
+    "caduta": true,
+    "durata": 1.6100000000000012,
+    "errore_rms_gradi": 24.43759006274396,
+    "ms_per_10ms": {
+     "maestro": 8.404650161506504,
+     "rete": 0.0,
+     "riflessi": 0.6961020621053892,
+     "fisica": 5.208335583857259,
+     "totale": 14.456532329192742
+    },
+    "tempo_reale": 0.6917288165853259,
+    "passi": {
+     "maestro": 161,
+     "rete": 0,
+     "ripeti": 0
+    },
+    "iterazioni_medie": 5.994011976047904
+   },
+   "11": {
+    "nome": "fermo",
+    "gruppo": "spinte",
+    "caduta": true,
+    "durata": 2.6799999999999264,
+    "errore_rms_gradi": 25.142715003990997,
+    "ms_per_10ms": {
+     "maestro": 7.163011608204826,
+     "rete": 0.0,
+     "riflessi": 0.6223797537274292,
+     "fisica": 4.554056354495787,
+     "totale": 12.47189721641801
+    },
+    "tempo_reale": 0.8018026308648531,
+    "passi": {
+     "maestro": 268,
+     "rete": 0,
+     "ripeti": 0
+    },
+    "iterazioni_medie": 5.821167883211679
+   },
+   "9": {
+    "nome": "inchino+curl",
+    "gruppo": "composti",
+    "caduta": true,
+    "durata": 1.9200000000000015,
+    "errore_rms_gradi": 24.918828122553034,
+    "ms_per_10ms": {
+     "maestro": 8.601074994793123,
+     "rete": 0.0,
+     "riflessi": 0.8851967968913262,
+     "fisica": 5.052960604165453,
+     "totale": 14.69138968229089
+    },
+    "tempo_reale": 0.6806708021674814,
+    "passi": {
+     "maestro": 192,
+     "rete": 0,
+     "ripeti": 0
+    },
+    "iterazioni_medie": 5.9646464646464645
+   },
+   "10": {
+    "nome": "dondolo+saluto",
+    "gruppo": "composti",
+    "caduta": true,
+    "durata": 1.7500000000000013,
+    "errore_rms_gradi": 25.84939803778832,
+    "ms_per_10ms": {
+     "maestro": 8.5988346114157,
+     "rete": 0.0,
+     "riflessi": 0.7358200457045834,
+     "fisica": 5.274014057158638,
+     "totale": 14.760392325715657
+    },
+    "tempo_reale": 0.6774887671906885,
+    "passi": {
+     "maestro": 175,
+     "rete": 0,
+     "ripeti": 0
+    },
+    "iterazioni_medie": 5.994475138121547
+   },
+   "12": {
+    "nome": "fermo",
+    "gruppo": "spinte",
+    "caduta": true,
+    "durata": 2.2899999999999694,
+    "errore_rms_gradi": 23.584052939739767,
+    "ms_per_10ms": {
+     "maestro": 8.219675995646131,
+     "rete": 0.0,
+     "riflessi": 0.7218474541264881,
+     "fisica": 4.988940991260314,
+     "totale": 14.077880275107614
+    },
+    "tempo_reale": 0.7103342125789999,
+    "passi": {
+     "maestro": 229,
+     "rete": 0,
+     "ripeti": 0
+    },
+    "iterazioni_medie": 5.791489361702127
+   },
+   "13": {
+    "nome": "fermo",
+    "gruppo": "spinte",
+    "caduta": true,
+    "durata": 2.029999999999998,
+    "errore_rms_gradi": 22.412696291993953,
+    "ms_per_10ms": {
+     "maestro": 8.9551545369445,
+     "rete": 0.0,
+     "riflessi": 0.7628278620610092,
+     "fisica": 5.523402906412785,
+     "totale": 15.399093955666507
+    },
+    "tempo_reale": 0.6493888555255054,
+    "passi": {
+     "maestro": 203,
+     "rete": 0,
+     "ripeti": 0
+    },
+    "iterazioni_medie": 5.76555023923445
+   },
+   "14": {
+    "nome": "fermo",
+    "gruppo": "spinte",
+    "caduta": true,
+    "durata": 2.0000000000000013,
+    "errore_rms_gradi": 22.796009952259336,
+    "ms_per_10ms": {
+     "maestro": 9.356610500019542,
+     "rete": 0.0,
+     "riflessi": 0.7859007499973814,
+     "fisica": 5.580874889992629,
+     "totale": 15.903713840000364
+    },
+    "tempo_reale": 0.6287839494979099,
+    "passi": {
+     "maestro": 200,
+     "rete": 0,
+     "ripeti": 0
+    },
+    "iterazioni_medie": 5.762135922330097
+   },
+   "15": {
+    "nome": "fermo",
+    "gruppo": "spinte",
+    "caduta": true,
+    "durata": 2.6799999999999264,
+    "errore_rms_gradi": 22.755861079028918,
+    "ms_per_10ms": {
+     "maestro": 8.394468626890367,
+     "rete": 0.0,
+     "riflessi": 0.7150589253712238,
+     "fisica": 5.222632350739278,
+     "totale": 14.484124208954553
+    },
+    "tempo_reale": 0.6904110911875277,
+    "passi": {
+     "maestro": 268,
+     "rete": 0,
+     "ripeti": 0
+    },
+    "iterazioni_medie": 5.821167883211679
+   },
+   "16": {
+    "nome": "fermo",
+    "gruppo": "spinte",
+    "caduta": true,
+    "durata": 2.1699999999999826,
+    "errore_rms_gradi": 22.07472367916175,
+    "ms_per_10ms": {
+     "maestro": 7.866496967737207,
+     "rete": 0.0,
+     "riflessi": 0.6700917649773921,
+     "fisica": 4.886996668186596,
+     "totale": 13.565616161289118
+    },
+    "tempo_reale": 0.7371578173158128,
+    "passi": {
+     "maestro": 217,
+     "rete": 0,
+     "ripeti": 0
+    },
+    "iterazioni_medie": 5.780269058295964
+   }
+  },
+  "totale": {
+   "episodi": 17,
+   "cadute": 17,
+   "errore_mediano_gradi": 23.584052939739767,
+   "durata_media_s": 2.0164705882352814,
+   "parametri nuovi": "8/8 cadute",
+   "composti": "3/3 cadute",
+   "spinte": "6/6 cadute"
+  }
+ }
+}

@@ -194,6 +194,57 @@ Nei giri con β > 0 il maestro guida a caso una parte dei passi; dal giro 4 cont
 
 Le misure per passo migliorano in modo regolare (coseno da 0,872 a 0,901), ma tra il giro 5 e il giro 6 gli episodi completati non crescono più. Più dati dello stesso tipo danno quindi guadagni sempre più piccoli: la strada per zero cadute resta una delle leve elencate sopra, non la quantità di dati.
 
+## Il maestro dentro Joi: sistema motorio integrato
+
+Idea: invece di imitare il maestro, Joi lo usa come parte di sé. Il sistema (`matrix/motore_joi.py`) ha tre livelli, come il sistema nervoso:
+
+| Livello | Chi | Frequenza |
+|---|---|---|
+| midollo spinale | riflessi da stiramento | 500 Hz, ritardo di 20 ms |
+| abitudine | la rete motoria del terzo tentativo | quando il maestro non interviene |
+| correzione | il maestro CMC veloce | 100 Hz, oppure 50 o 33 Hz |
+
+### Il maestro veloce (`matrix/cmc_veloce.py`)
+
+Risolve lo stesso problema del CMC in modo esatto, ma passando per il **duale**:
+- il duale ha 77 + n_contatti variabili invece di 493;
+- per ogni valore del duale le attivazioni si calcolano in forma chiusa;
+- il metodo è Newton proiettato, con ricerca del passo esatta (la funzione è quadratica a tratti) e partenza a caldo dal passo precedente;
+- si ferma quando lo scarto di dualità garantisce la precisione.
+
+Sui 618 problemi veri registrati dal maestro:
+- **5,9 ms invece di 44 ms** (OSQP);
+- stessa soluzione, con scarto relativo ≤ 1e-5.
+
+Anche guadagno e bias dei muscoli sono calcolati in forma vettoriale: identici a MuJoCo, 0,2 ms invece di 2,5.
+
+### Test cieco (17 episodi mai visti, soli muscoli e riflessi)
+
+I tempi sono misurati su un core, in Python, a macchina ferma.
+
+| Configurazione | Cadute | Errore mediano | Parametri nuovi | Composti | Spinte | Rispetto al tempo reale |
+|---|---|---|---|---|---|---|
+| maestro originale (OSQP), 100 Hz | 2/17 | — | 0/8 | 1/3 | 1/6 | 0,15× |
+| **maestro veloce, 100 Hz** | **1/17** | **1,1°** | 0/8 | 0/3 | 1/6 | **0,61×** |
+| maestro veloce, 6 iterazioni al massimo | 17/17 | 24° | 8/8 | 3/3 | 6/6 | — |
+| maestro 50 Hz + rete nei passi in mezzo | 7/17 | 7,0° | 1/8 | 2/3 | 4/6 | 0,73× |
+| maestro 50 Hz + comando ripetuto | 17/17 | 15° | 8/8 | 3/3 | 6/6 | — |
+| maestro 33 Hz + rete | 10/17 | 8,4° | 2/8 | 3/3 | 5/6 | — |
+| maestro in parallelo, modello interno esatto | 3/17 | 1,1° | 0/8 | 1/3 | 2/6 | 0,53× |
+| maestro in parallelo, modello interno da 5 ms | 3/17 | 1,3° | 0/8 | 1/3 | 2/6 | 0,55× |
+
+Cosa dicono le misure:
+1. **Il maestro integrato tiene in piedi Joi.** Cade una volta su 17, in una spinta da 89 N. Va un po' meglio del maestro originale, perché la soluzione esatta è più precisa di OSQP. Il calcolo è 4 volte più veloce, ma resta sotto il tempo reale: 16,5 ms per 10 ms (maestro 10,8, fisica 4,9, riflessi 0,7).
+2. **Gli serve la soluzione esatta.** Con 4 o 6 iterazioni al massimo il corpo cade sempre.
+3. **La rete serve come "abitudine".** Con il maestro a 50 Hz, ripetere il suo comando fa cadere sempre (17/17); con la rete nei passi in mezzo le cadute scendono a 7/17. La rete però non basta a sostituirlo per metà del tempo.
+4. **Lavorare in parallelo non conviene, in Python.** Il maestro, su uno stato vecchio di 10 ms, ha bisogno di un modello interno che predica il corpo (senza, cade in 2,6 s). Il modello interno costa però quanto la fisica e sta sul percorso critico.
+
+Per arrivare al tempo reale il passo del maestro deve scendere da circa 10,8 a circa 4,4 ms. Le strade sono:
+- il risolutore duale compilato (C o WebAssembly, senza il sovraccarico di Python);
+- la linearizzazione riusata per due passi.
+
+Sono stime da misurare, non risultati.
+
 ## Ricostruire
 
 ```bash
@@ -209,6 +260,7 @@ python strumenti/costruisci_corpo.py myo_sim/myo_sim/models/myofullbody.xml pell
 MUJOCO_GL=osmesa python strumenti/foto_corpo.py corpo/joi_corpo.xml foto.png
 python matrix/cmc.py corpo/joi_corpo.xml 2.0          # prova del CMC: stare in piedi 2 s
 OMP_NUM_THREADS=1 python matrix/addestra.py corpo/joi_corpo.xml risultati 4   # dimostrazioni, DAgger, test cieco (~1 h)
+OMP_NUM_THREADS=1 python matrix/prova_integrata.py corpo/joi_corpo.xml risultati/rete_motoria_joi.npz risultati_integrati/test_cieco.json 4   # sistema motorio integrato (~1 h)
 OMP_NUM_THREADS=1 python matrix/addestra_grande.py corpo/joi_corpo.xml risultati_v8 4 risultati_v7/dati_dagger.npz   # terzo tentativo (~6 h, riprende da solo)
 MUJOCO_GL=osmesa python strumenti/video_cmc.py corpo/joi_corpo.xml video.mp4 squat,saluto
 ```
