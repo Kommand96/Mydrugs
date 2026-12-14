@@ -27,6 +27,7 @@ Isaac Sim e Omniverse sono proprietari e richiedono una GPU RTX.
 | `strumenti/esporta_pagina.py`, `esporta_fili.py`, `confronta_pagina.py` | dati per la versione nella pagina e confronto con Cycles |
 | `biologia/` | dal genotipo al colore: pigmenti, ottica Monte Carlo di pelle e occhio, occhio e pelle funzionali |
 | `pagina/aspetto.html` | pelle, occhi e capelli di Joi nel browser (WebGL2) |
+| `joi65/` | **Joi 6.5**: la 6.4 con dentro corpo, aspetto, biologia e modello fisico, in un solo file (vedi sotto) |
 | `strumenti/foto_corpo.py` | foto del corpo con il rendering software di MuJoCo |
 | `strumenti/video_cmc.py` | video del corpo mosso dal CMC con i soli muscoli |
 | `matrix/cmc.py` | **Computed Muscle Control** (come in OpenSim) per MuJoCo |
@@ -501,6 +502,32 @@ richiede circa 7 minuti. Su una GPU vera non è stato misurato.
 Sono i render Cycles a 128 campioni con denoiser. La pagina è in `immagini/joi_pagina_ritratto.jpg`;
 il corpo in MuJoCo è in `immagini/joi_corpo_viste.png`.
 
+
+## Joi 6.5: tutto dentro la pagina di Joi (`joi65/`)
+
+La 6.5 è la Joi 6.4 completa con dentro il corpo, in un solo file HTML. I dettagli sono in [`joi65/README_6_5.md`](joi65/README_6_5.md). Il pulsante «🧍 Corpo» apre quattro schede:
+
+- **Aspetto.** `pagina/aspetto.html` in un iframe.
+- **Corpo in movimento.** Il corpo **completo** `joi_cmc.mjb`, lo stesso del test cieco, simulato in WebAssembly in un Web Worker con il maestro CMC e i riflessi. Pelle e capelli sono deformati sulla GPU come `mjv_updateActiveSkin`.
+- **Biologia.**
+- **Modello fisico.** Il corpo MuJoCo sorgente e quello compilato, da scaricare.
+
+Joi accetta anche movimenti a parole («fai uno squat», «inchinati», «ti do una spinta») e domande sul corpo.
+
+| Strumento | Cosa fa |
+|---|---|
+| `motore_c/joi_pagina.c`, `compila_wasm_pagina.sh` | il motore per la pagina: un solo file JS con il `.wasm` dentro. Il ciclo è quello del test cieco, a passi di 10 ms (`joi_avvia`/`joi_passo` in `joi_motore.c`; `joi_prova` è la stessa sequenza e dà risultati identici) |
+| `strumenti/esporta_pagina_corpo.py` | le due skin del corpo completo, con ossa e pesi, per la deformazione nella pagina |
+| `joi65/corpo.html`, `worker_motore.js`, `joi65.js`, `joi65.css` | visore del corpo, worker, integrazione nella 6.4 (schede, dialogo, stato interno, biologia) |
+| `strumenti/assemble65.py` | la pagina unica: 6.4 + blocchi di dati (base64, gzip) |
+| `joi65/prove/` | prove: test cieco del modulo della pagina, prova di fumo e regressione nel browser |
+
+**Test cieco del modulo della pagina** (17 episodi, node 22):
+- 2/17 cadute, gli stessi episodi del nativo;
+- 14 episodi identici al nativo, 3 con scarti di 0,02–0,27° dovuti all'arrotondamento;
+- **0,82×** il tempo reale (mediana).
+
+**Nel browser** (Chromium): lo squat chiesto a parole dà lo stesso errore del nativo (0,6741°), a 0,89× il tempo reale.
 
 ## Ricostruire
 
