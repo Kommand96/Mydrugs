@@ -281,6 +281,227 @@ Per il tempo reale nel browser restano due strade, entrambe da misurare:
 1. il maestro in un thread WebAssembly (SharedArrayBuffer) parallelo alla fisica, con il modello interno: in Python, 3/17 cadute invece di 1/17;
 2. un maestro più leggero, per esempio la linearizzazione riusata per due passi.
 
+## Biologia e aspetto: pelle, occhi e capelli dal genotipo (`biologia/`, `strumenti/`)
+
+Pelle e occhi di Joi seguono la stessa strada del DNA: si parte dalle molecole e si arriva al colore
+che il renderer usa. Ogni numero passa dal registro delle fonti (`biologia/registro.py`,
+`biologia/risultati/fonti.csv`). Ogni parametro porta un tipo:
+- *misurato*: valore riportato da misure pubblicate;
+- *stimato*: dedotto da misure vicine;
+- *ipotesi*: scelta di modello non ancora misurabile;
+- *calibrato*: scelto dal codice per far coincidere un'uscita con un bersaglio dichiarato.
+
+Le prove di validazione usano bersagli diversi da quelli di calibrazione.
+
+### Dalle molecole al colore
+
+| Passo | Modulo | Cosa fa |
+|---|---|---|
+| Genotipo → pigmenti | `pigmenti.py` | Fa da SNP a melanina di pelle, iride e capelli (HERC2 A/A: occhi marrone scuro). Usa gli spettri di eumelanina, feomelanina ed emoglobina (Prahl) |
+| Trasporto della luce | `luce_mc.py` | Monte Carlo in tessuti a strati (come MCML) |
+| Pelle | `ottica_pelle.py` | Sei strati, dallo strato corneo all'ipoderma. Calcola spettro, CIELAB, ITA, albedo e profilo di diffusione per canale |
+| Iride e sclera | `ottica_occhio_esterno.py` | Stroma che diffonde sopra l'epitelio pigmentato, che assorbe tutto. Il colore nasce dalla diffusione: non c'è pigmento blu |
+| Calibrazione e validazione | `calibra_ottica.py` | Scrive `ottica.json` per il renderer e `validazione_ottica.json` |
+| Occhio funzionale | `occhio/` | Ottica di Navarro, fotorecettori e fototrasduzione, retina, pupilla |
+| Pelle funzionale | `pelle/` | Meccanica a elementi finiti, calore e sudore, barriera, recettori, ricambio, molecole |
+
+Prove superate:
+
+| Prove | Superate | Non superate |
+|---|---|---|
+| Ottica | 14 su 14 | — |
+| Occhio | 19 su 21 | aberrazione cromatica longitudinale (1,35 D contro 2,1 D); riproducibilità della risposta al fotone singolo |
+| Pelle | 18 su 19 | tempi del dolore da calore a 50 °C |
+
+Colori che ne risultano:
+
+| Regione | Lab | Albedo sRGB lineare |
+|---|---|---|
+| Viso | (64,1; 10,0; 14,3), ITA 44,6° | (0,469; 0,298; 0,225) |
+| Labbra | (50,7; 23,0; 12,2) | — |
+| Iride | (28,1; 3,4; 11,4) | (0,075; 0,051; 0,030) |
+| Sclera | (87,6; −2,2; 5,6) | — |
+
+### Forma del viso (`strumenti/forma_base.py`, `proporzioni_viso.py`, `ottimizza_viso.py`)
+
+**Forma di partenza.** Le macro e i bersagli di MakeHuman/MPFB2 (CC0) danno la forma di partenza: viso
+simmetrico, occhi grandi, zigomi alti, naso piccolo un po' all'insù, labbra piene, mento armonioso,
+seno e glutei medio-grandi. La simmetria è esatta: si specchia la mesh con `hm08.mirror` e
+l'asimmetria passa da 0,001 a 0 mm.
+
+**Come si misura.** I punti del viso (pupille, canti, ali del naso, labbra, profilo) si trovano su una
+mappa di profondità frontale con passo di 0,25 mm.
+
+**Ottimizzazione.** L'ottimizzatore (Powell) muove 12 bersagli verso i canoni. Il vincolo è una
+distanza interpupillare di almeno 58 mm. L'obiettivo scende da 0,729 a 0,169. Canoni raggiunti:
+
+| Rapporto | Misura | Canone |
+|---|---|---|
+| Larghezza bocca / naso | 1,597 | 1,618 |
+| Subnasale-menton / subnasale-stomion | 3,01 | 3 |
+| Terzi del viso | 62,5 / 62,5 / 61,0 mm | uguali |
+| Labbro inferiore / superiore | 1,53 | 1,618 |
+
+Canoni non raggiunti, dichiarati:
+
+| Rapporto | Misura | Canone | Motivo |
+|---|---|---|---|
+| Lunghezza / larghezza del viso | 1,30 | 1,618 | Un viso a 1,618 sarebbe molto allungato |
+| Occhio / distanza intercantale | 0,74 | 1 | Il bulbo di MakeHuman non permette di più senza deformare le palpebre |
+| Zigomi / mandibola | 1,43 | 1,25 | — |
+
+I canoni sono ipotesi estetiche, non criteri validati.
+
+### Pelle in Cycles: diffusione tarata sul Monte Carlo (`biologia/profilo_sss.py`, `strumenti/verifica_sss_cycles.py`)
+
+1. **Profilo di riferimento.** Il Monte Carlo dà il profilo radiale di riflettanza per canale. Da qui
+   si ricava la funzione di riga (LSF) e la sua distanza media dal bordo, E|x|. Per il viso
+   E|x| = (0,58; 0,26; 0,15) mm.
+2. **Prova del bordo d'ombra in Cycles.** Una lastra di pelle con il random walk (`RANDOM_WALK_SKIN`)
+   viene illuminata dal sole a metà. Si cercano colore di base e raggio che rendono lo stesso albedo
+   e la stessa E|x|. Bastano tre iterazioni.
+3. **Risultato per il viso.** Base (0,478; 0,321; 0,250), raggio (2,42; 0,85; 0,46) mm. Albedo entro
+   lo 0,05%, E|x| entro lo 0,16%.
+4. **Risultato per le labbra.** E|x| entro il 2,7%.
+
+È una **calibrazione** con verifica di convergenza, non una validazione indipendente.
+
+**Mesh saldata.** La mesh della pelle ha i vertici sdoppiati lungo le cuciture UV. Prima del render
+si saldano (14.677 → 13.524 vertici): le fessure facevano uscire la diffusione e lasciavano righe
+chiare sul viso.
+
+**Suddivisione al render.** Anche saldata, la mesh di MakeHuman ha poche facce piatte con normali
+smussate: il random walk vede le facce e lascia righe chiare lungo gli spigoli. Al render la pelle si
+suddivide (Catmull-Clark, 2 livelli); la texture per MuJoCo è cotta prima, sulla mesh originale. La
+superficie suddivisa si ritira fino a circa 1,5 mm sul bordo delle palpebre, quindi le radici di
+capelli, sopracciglia e ciglia si riappoggiano sul punto più vicino (spostamento mediano tra 0,2 e
+0,5 mm).
+
+**Rugosità.** Alfa GGX vicina alla pendenza di Beckmann misurata sui visi (Weyrich et al. 2006):
+viso 0,55, labbra 0,45. Sopra c'è un sottile film di sebo, debole (peso 0,12).
+
+### Occhio anatomico (`strumenti/blender_occhio.py`)
+
+- **Cornea.** Modello di Navarro: R 7,72 mm, Q −0,26. Un solo volume con l'umor acqueo di indice
+  1,3374. Il potere è 43,7 D contro 42,8 D (2%) della cornea completa.
+- **Iride.** Diametro visibile 11,7 mm, in rilievo. Il colore è normalizzato esattamente all'albedo
+  Monte Carlo. La struttura (collaretto, cripte, solchi, trabecole) è procedurale, cioè un'ipotesi
+  di forma.
+- **Pupilla.** Viene dalla luminanza della scena con la formula di Watson e Yellott (2012):
+  60 cd/m² danno una pupilla d'entrata di 3,09 mm.
+- **Verifica in Cycles sotto cielo bianco** (`verifica_iride_cycles.py`):
+
+  | | Lab |
+  |---|---|
+  | Iride senza cornea | (27,4; 2,9; 9,9) |
+  | Monte Carlo | (28,1; 3,3; 11,4) |
+  | Iride con cornea | (29,3; 2,0; 6,2) |
+
+  Con la cornea il colore si sposta verso il bianco: è il riflesso del cielo sul film lacrimale.
+
+Limiti dichiarati:
+- **Sclera.** Prende il raggio del guscio di MakeHuman (15,6 mm, non anatomico) perché le palpebre vi
+  appoggiano.
+- **Illuminazione dell'iride.** È calcolata senza la rifrazione della cornea: i raggi d'ombra la
+  attraversano.
+
+### Capelli, sopracciglia, ciglia (`strumenti/blender_capelli.py`)
+
+**Taglio e piega.** Caschetto ondulato con frangia, tagliato netto:
+- 1600 guide pettinate dal vortice e 81.434 fili figli;
+- onde a S con lunghezza d'onda 68 mm e ampiezza 7,5 mm;
+- frangia a 3 mm sopra il picco delle sopracciglia, con lati a tendina;
+- guardia del viso: davanti alla fronte nessun filo scende sotto la linea della frangia.
+
+**Colore.** Principled Hair con melanina 0,62 e rossore 0,28. La melanina dei capelli è un'ipotesi.
+
+**Sopracciglia e ciglia.**
+- Sopracciglia arcuate.
+- Ciglia radicate sul bordo libero delle palpebre (trovato sulla mappa di profondità), a ciuffetti
+  che convergono in punta, con curvatura e ventaglio individuali. Sono circa 140 sopra e 70 sotto
+  per occhio.
+
+### Versione nella pagina (`pagina/aspetto.html`, WebGL2)
+
+La stessa testa, le stesse luci e la stessa camera del ritratto Cycles, calcolate nel browser. Si
+apre con un server locale:
+
+```bash
+cd pagina && python3 -m http.server
+```
+
+Poi si visita `localhost:8000/aspetto.html`.
+
+**Pelle.**
+- **Colore.** Texture cotta da Cycles, moltiplicata per il rapporto albedo MC / base Cycles (viso e
+  labbra).
+- **Luce.** Luci ad area con l'integrale esatto del coseno sul rettangolo (formula di Lambert), ombre
+  morbide PCSS, speculare GGX a due strati.
+- **Diffusione sotto la pelle.** Separabile in spazio schermo con la LSF Monte Carlo per canale.
+  Il prodotto L(x)·L(y) conserva le marginali, quindi riproduce esattamente la risposta al bordo
+  lungo gli assi dello schermo. Non è il profilo radiale esatto.
+
+**Occhio.** Il frammento del bulbo MakeHuman lancia il raggio nell'occhio anatomico:
+1. intersezione con la cornea conica o con la sclera;
+2. riflesso a specchio delle luci sul film lacrimale (Fresnel);
+3. rifrazione nell'umor acqueo;
+4. marcia del raggio fino all'iride in rilievo o al fondo della pupilla.
+
+**Fili.** Gli 81.434 capelli, le sopracciglia e le ciglia di Blender, come segmenti di un pixel con
+copertura pari a diametro / impronta del pixel. Il modello è Kajiya-Kay a due lobi: le sue costanti
+sono **adattate** alla radianza di un campione spesso di capelli di Cycles sotto 9 direzioni del sole
+(`strumenti/esporta_fili.py`). L'errore relativo medio dell'adattamento è 24% (massimo 78%): il modello è
+più semplice di quello di Cycles.
+
+**Mancano:** la luce indiretta (le ombre sono più scure), la diffusione multipla nella massa dei
+capelli oltre quella assorbita dai coefficienti, la diffusione sotto la sclera.
+
+**Confronto con Cycles** (`strumenti/confronta_pagina.py`, stessa camera, 1000×1250):
+
+| Misura | Valore |
+|---|---|
+| ΔE2000 sulla pelle visibile (538 mila pixel) | media 4,3, mediana 3,4, 95° percentile 9,5 |
+| Lab medio della pelle | Cycles (60,6; 8,8; 13,2), pagina (56,2; 9,2; 13,2) |
+| SSIM della luminanza | 0,95 sulla pelle, 0,78 sull'immagine intera |
+
+La tinta della pelle coincide; la pagina è più scura di 4 punti di L*. Le due cause si separano
+rendendo in Cycles la sola luce diretta:
+
+| Causa | Peso | Come si è misurato |
+|---|---|---|
+| Luce indiretta che manca | 7% | Cycles con la sola luce diretta contro Cycles completo |
+| Resto | la pagina è dal 6 al 10% sotto la sola luce diretta di Cycles, in modo uniforme dalle ombre alle luci | — |
+
+La formula delle luci ad area coincide con Cycles entro lo 0,14% (piano lambertiano bianco davanti
+alla luce chiave). Lo scarto che resta viene quindi dal modello lambertiano della pagina. La causa
+probabile, non dimostrata, è che la pelle vera (e il random walk) riflette relativamente di più quando
+la luce arriva obliqua.
+
+Una prima versione delle ombre morbide era più scura del 34% nelle ombre: il filtro largo faceva ombra
+al viso stesso. È stata corretta con il bias del piano del ricevitore.
+
+Le differenze visibili:
+- i capelli della pagina sono più scuri e senza il bagliore caldo del controluce, che in Cycles nasce
+  dalla diffusione multipla e dalla trasmissione nella massa;
+- sotto la mandibola c'è una linea d'ombra netta, perché la pagina non suddivide la mesh.
+
+Nel renderer software del browser (SwiftShader, senza GPU) una resa 1000×1250 con supersampling 2×
+richiede circa 7 minuti. Su una GPU vera non è stato misurato.
+
+![Cycles a sinistra, pagina WebGL2 a destra](immagini/confronto_cycles_pagina.jpg)
+
+### Immagini
+
+- `immagini/joi_blender_ritratto.jpg`
+- `immagini/joi_blender_occhio.jpg`
+- `immagini/joi_blender_profilo.jpg`
+- `immagini/joi_blender_figura.jpg`
+- `immagini/joi_blender_retro.jpg`
+
+Sono i render Cycles a 128 campioni con denoiser. La pagina è in `immagini/joi_pagina_ritratto.jpg`;
+il corpo in MuJoCo è in `immagini/joi_corpo_viste.png`.
+
+
 ## Ricostruire
 
 ```bash

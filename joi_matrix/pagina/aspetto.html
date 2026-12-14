@@ -166,10 +166,15 @@ float ombra(vec3 p, vec3 n, int i) {
   float L = 2.0 * length(uLx[i]);                       // lato della luce
   float ang = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) * 6.2831853;
   mat2 R = mat2(cos(ang), sin(ang), -sin(ang), cos(ang));
+  // bias del piano del ricevitore: a distanza r sulla mappa la superficie inclinata di theta rispetto
+  // alla luce si avvicina alla luce di r*tan(theta); senza questo il filtro largo fa ombra al viso stesso
+  vec3 Ld = normalize(uLc[i] - p);
+  float ct = max(abs(dot(n, Ld)), 0.08), tt = min(sqrt(1.0 - ct * ct) / ct, 4.0);
   float cerca = 0.03 / W, somma = 0.0, nb = 0.0;
   for (int k = 0; k < 16; k++) {
-    float zb = prof_lin(leggi_ombra(i, s.xy + R * POISSON[k] * cerca));
-    if (zb < zr - 0.0008) { somma += zb; nb += 1.0; }
+    vec2 o = R * POISSON[k] * cerca;
+    float zb = prof_lin(leggi_ombra(i, s.xy + o));
+    if (zb < zr - 0.0008 - length(o) * W * tt) { somma += zb; nb += 1.0; }
   }
   if (nb < 0.5) return 1.0;
   float zb = somma / nb;
@@ -178,7 +183,7 @@ float ombra(vec3 p, vec3 n, int i) {
   for (int k = 0; k < 16; k++) {
     for (int j = 0; j < 2; j++) {
       vec2 o = R * POISSON[k] * pen * (j == 0 ? 1.0 : 0.5);
-      lit += prof_lin(leggi_ombra(i, s.xy + o)) < zr - 0.0008 ? 0.0 : 1.0;
+      lit += prof_lin(leggi_ombra(i, s.xy + o)) < zr - 0.0008 - length(o) * W * tt ? 0.0 : 1.0;
     }
   }
   return lit / 32.0;
@@ -582,7 +587,7 @@ void main() {
     gl.uniform3fv(U.uLe, luci.flatMap(l => l.Le));
     gl.uniformMatrix4fv(U.uLm, false, ombre.flatMap(o => o.VP));
     gl.uniform1f(U.uLnear, LNEAR); gl.uniform1f(U.uLfar, LFAR); gl.uniform1f(U.uLtan, Math.tan(LFOV / 2));
-    gl.uniform1fv(U.uLvero, [1, 1, 1]);
+    gl.uniform1fv(U.uLvero, Q.get('ombre') === '0' ? [0, 0, 0] : [1, 1, 1]);
     gl.uniform3fv(U.uMondo, mondo);
     ombre.forEach((o, i) => { gl.activeTexture(gl.TEXTURE5 + i); gl.bindTexture(gl.TEXTURE_2D, o.t); gl.uniform1i(U['uSh' + i], 5 + i); });
   }
