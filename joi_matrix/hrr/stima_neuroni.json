@@ -1,0 +1,15 @@
+{
+ "d_per_associazione_99": 44.64432340606254,
+ "associazioni_simboliche": 8302893,
+ "hrr_componenti": 370677040.2979328,
+ "bit_totali": 1800000000.0,
+ "hopfield_neuroni": 114208.04814403215,
+ "hopfield_sinapsi": 13043478260.869564,
+ "gardner_neuroni": 30000.0,
+ "gardner_sinapsi": 900000000.0,
+ "corteccia_1000_sinapsi_0p5bit_neuroni": 3600000.0,
+ "hrr_per_numero_8bit": 65536,
+ "hrr_per_numero_16bit": 4294967296,
+ "numeri_corpo_float": 16750000.0,
+ "hrr_corpo_8bit": 1097728000000.0
+}
