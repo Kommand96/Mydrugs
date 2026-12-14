@@ -296,9 +296,10 @@ def colore_pelle(nt, per_cottura=False):
     bordo = matematica(nt, 'MULTIPLY', tess, matematica(nt, 'SUBTRACT', 1.0, liscio_tra(nt, tess, 0.6, 0.98)))
     col_t = mix(nt, matematica(nt, 'MULTIPLY', bordo, 1.5, True), col_t, srgb((84, 96, 78)))
     col = mix(nt, tess, col, col_t)
-    # rugosità: pelle 0,40 (viso 0,36), labbra 0,24, unghie 0,12, tessuto 0,72
-    rug = mix_f(nt, f_viso, 0.40, 0.36)
-    rug = mix_f(nt, f_lab, rug, 0.24)
+    # rugosità: alfa GGX = rugosità², vicina alla pendenza di Beckmann m ~0,25-0,45 misurata sul
+    # viso (Weyrich et al. 2006): pelle 0,58, viso 0,55, labbra 0,45; unghie 0,12, tessuto 0,72
+    rug = mix_f(nt, f_viso, 0.58, 0.55)
+    rug = mix_f(nt, f_lab, rug, 0.45)
     rug = mix_f(nt, f_un, rug, 0.12)
     rug = mix_f(nt, tess, rug, 0.72)
     rug = mix_f(nt, cu, rug, 0.5)
@@ -352,7 +353,7 @@ def materiale_pelle(per_cottura=False):
     bs.inputs['IOR'].default_value = 1.4
     # film sottile di sebo e acqua: secondo lobo speculare stretto, debole (pelle luminosa)
     link(nt, matematica(nt, 'MULTIPLY', matematica(nt, 'SUBTRACT', 1.0, tess), 0.12), bs.inputs['Coat Weight'])
-    bs.inputs['Coat Roughness'].default_value = 0.22; bs.inputs['Coat IOR'].default_value = 1.45
+    bs.inputs['Coat Roughness'].default_value = 0.30; bs.inputs['Coat IOR'].default_value = 1.45
     link(nt, tess, bs.inputs['Sheen Weight']); bs.inputs['Sheen Roughness'].default_value = 0.4
     # microrilievo: pori fini e uniformi, righe verticali sottili sulle labbra, trama del tessuto
     rip = nodo(nt, 'ShaderNodeAttribute', attribute_name='riposo').outputs[1]
@@ -649,9 +650,9 @@ def ciglia():
             B = B[np.argsort(B[:, 0])]
             x0, x1 = B[:, 0].min(), B[:, 0].max()
             # ciuffetti di 3-5 ciglia che convergono in punta (come le ciglia vere)
-            for _ in range(58 if sopra else 24):
+            for _ in range(34 if sopra else 22):
                 u_c = rng.uniform(0.05, 0.96)
-                n_c = rng.integers(3, 6)
+                n_c = rng.integers(3, 6) if sopra else rng.integers(2, 5)
                 lat = 2 * u_c - 1 if sx > 0 else 1 - 2 * u_c        # -1 canto interno, +1 esterno
                 if sopra:
                     Lc = rng.uniform(0.0075, 0.0100) * (0.6 + 0.4 * np.exp(-((lat - 0.35) / 0.7) ** 2))
@@ -666,11 +667,13 @@ def ciglia():
                     fuori = np.array([b[0] - c[0], 0, 0]); fuori /= np.linalg.norm(fuori) + 1e-9
                     avanti = np.array([0, -1.0, 0]); ver = np.array([0, 0, 1.0 if sopra else -1.0])
                     L = Lc * rng.uniform(0.85, 1.1)
-                    apri = 0.35 * max(0.0, lat) ** 1.5                  # verso l'esterno si aprono a ventaglio
+                    apri = 0.35 * max(0.0, lat) ** 1.5 + rng.normal(0, 0.12)   # ventaglio verso l'esterno, ciglio per ciglio
+                    curva = rng.uniform(0.9, 1.9)                             # curvatura individuale
+                    lato_ = np.array([1.0, 0, 0]) * rng.normal(0, 0.10)
                     pts = [b]
                     for s_ in np.linspace(0, 1, 8)[1:]:
                         # escono in avanti dal bordo e si incurvano verso l'alto (o il basso)
-                        d = avanti * (0.8 - 0.7 * s_) + ver * (0.15 + 1.4 * s_ ** 2) + fuori * apri
+                        d = avanti * (0.8 - 0.7 * s_) + ver * (0.15 + curva * s_ ** 2) + fuori * apri + lato_
                         pts.append(pts[-1] + d / np.linalg.norm(d) * L / 7)
                     punte.append(np.array(pts))
                 media = np.mean([q[-1] for q in punte], 0)
@@ -843,6 +846,17 @@ print('capelli MuJoCo: vertici', len(Vc), 'facce', len(Fc))
 # posa (dalla simulazione MuJoCo) e render Cycles
 # --------------------------------------------------------------------------------------
 TESTA_OGGETTI = ['Capelli', 'Sopracciglia', 'Ciglia'] + [o.name for o in OCCHI.values()]
+# La mesh della pelle (pelle_joi.obj) ha i vertici sdoppiati lungo le cuciture delle UV: per Cycles
+# sono fessure (la diffusione random walk ne esce, le normali si spezzano: righe chiare sul viso).
+# Si saldano i vertici coincidenti; le UV restano per angolo di faccia, gli attributi coincidono.
+n_prima = len(pelle.data.vertices)
+bm = bmesh.new(); bm.from_mesh(pelle.data)
+bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-7)
+bm.to_mesh(pelle.data); bm.free(); pelle.data.update()
+from scipy.spatial import cKDTree
+CO_SALD = np.array([v.co[:] for v in pelle.data.vertices])
+DA_SALD = cKDTree(Vp).query(CO_SALD)[1]                  # vertice originale per ogni vertice saldato
+print('pelle: vertici', n_prima, '->', len(CO_SALD), '(cuciture UV saldate)')
 if POSA:
     Vposa = np.load(POSA)[:len(Vp)]
     A0 = Vp[indice_testa]; A1 = Vposa[indice_testa]
@@ -855,7 +869,7 @@ if POSA:
         for j in range(3):
             M4[i][j] = R[i, j]
         M4[i][3] = (c1 - R @ c0)[i]
-    pelle.data.vertices.foreach_set('co', Vposa.astype(np.float32).reshape(-1))
+    pelle.data.vertices.foreach_set('co', Vposa[DA_SALD].astype(np.float32).reshape(-1))
     pelle.data.update()
     for nome in TESTA_OGGETTI:
         ob = scena.objects[nome]
@@ -893,6 +907,10 @@ scena.camera = cam
 scena.cycles.samples = CAMPIONI
 scena.cycles.use_adaptive_sampling = True
 scena.cycles.use_denoising = os.environ.get('JOI_DENOISE', '1') == '1'
+try:
+    scena.cycles.denoising_input_passes = 'RGB_ALBEDO_NORMAL'; scena.cycles.denoising_prefilter = 'ACCURATE'
+except Exception:
+    pass
 scena.cycles.max_bounces = 16; scena.cycles.transmission_bounces = 16; scena.cycles.transparent_max_bounces = 32
 scena.render.film_transparent = False
 scena.view_settings.view_transform = os.environ.get('JOI_VISTA', 'Standard')

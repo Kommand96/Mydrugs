@@ -1,8 +1,8 @@
 {
- "altezza_m": 1.6891,
- "massa_kg": 58.9,
+ "altezza_m": 1.6923,
+ "massa_kg": 59.12,
  "scala_scheletro": 0.9426,
- "fattore_massa": 0.6941,
+ "fattore_massa": 0.6967,
  "fattore_forza_sup": 0.585,
  "fattore_forza_inf": 0.743,
  "geni_C5": {

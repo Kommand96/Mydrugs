@@ -21,6 +21,12 @@ Isaac Sim e Omniverse sono proprietari e richiedono una GPU RTX.
 | `strumenti/costruisci_pelle.py` | forma del corpo da MakeHuman/MPFB2 (anatomia esterna) |
 | `strumenti/aspetto_blender.py` | aspetto esterno rifatto in Blender: materiali, trucco, occhi, capelli, sopracciglia, ciglia, abiti; cottura delle texture; render Cycles |
 | `strumenti/costruisci_corpo.py` | riscala lo scheletro, applica i geni C5, calibra i tendini, lega pelle e capelli alle ossa |
+| `strumenti/forma_base.py`, `proporzioni_viso.py`, `ottimizza_viso.py` | forma del viso e del corpo dai bersagli MakeHuman, misura delle proporzioni, ottimizzazione verso i canoni |
+| `strumenti/blender_occhio.py`, `blender_capelli.py` | occhio anatomico (cornea di Navarro, iride, pupilla) e caschetto con frangia per Blender |
+| `strumenti/verifica_sss_cycles.py`, `verifica_iride_cycles.py` | taratura della pelle di Cycles sul Monte Carlo e verifica del colore dell'iride |
+| `strumenti/esporta_pagina.py`, `esporta_fili.py`, `confronta_pagina.py` | dati per la versione nella pagina e confronto con Cycles |
+| `biologia/` | dal genotipo al colore: pigmenti, ottica Monte Carlo di pelle e occhio, occhio e pelle funzionali |
+| `pagina/aspetto.html` | pelle, occhi e capelli di Joi nel browser (WebGL2) |
 | `strumenti/foto_corpo.py` | foto del corpo con il rendering software di MuJoCo |
 | `strumenti/video_cmc.py` | video del corpo mosso dal CMC con i soli muscoli |
 | `matrix/cmc.py` | **Computed Muscle Control** (come in OpenSim) per MuJoCo |
@@ -33,10 +39,10 @@ Isaac Sim e Omniverse sono proprietari e richiedono una GPU RTX.
 
 | | |
 |---|---|
-| Statura | 1,69 m |
-| Massa | 58,9 kg (IMC 20,5) |
+| Statura | 1,69 m (1,692) |
+| Massa | 59,1 kg (IMC 20,6) |
 | Segmenti / articolazioni / muscoli | 103 / 123 / 416 |
-| Pelle | 14.677 vertici + capelli (calotta e coda, 824 vertici) come seconda pelle legata alla testa |
+| Pelle | 14.677 vertici + capelli (calotta e 1600 nastri, 89.760 vertici) come seconda pelle legata alla testa |
 
 **Anatomia interna** (invariata rispetto alla versione precedente, approvata):
 - scheletro e muscoli MyoSuite `myofullbody` (Apache-2.0), riscalati da uomo (84 kg, 1,75 m) a donna: geometria × 0,943, massa ≈ × s³, inerzie × s⁵;
@@ -47,15 +53,10 @@ Isaac Sim e Omniverse sono proprietari e richiedono una GPU RTX.
 1. *Posa in piedi in equilibrio*: il baricentro ora cade a metà del piede (prima era dietro i talloni). Il corpo si inclina di 5,3° sulle caviglie, compensati da 6° di dorsiflessione.
 2. *Calibrazione dei tendini* (come lo scaling dei tendini in OpenSim): nel modello MyoSuite composto 44 muscoli sono già tesi in piedi. L'obliquo esterno arriva al 226% della forza massima solo di tensione passiva, il retto dell'addome tira il busto in avanti con 46 N·m e gli erettori devono lavorare al 70% per stare dritti. Si allunga il tendine finché la fibra è a lunghezza ottimale in piedi; ossa, percorsi, inserzioni, forze massime e fibre non cambiano. Risultato: in piedi l'attivazione media scende dal 13% al 2,7%, un valore realistico.
 
-**Aspetto esterno, rifatto in Blender** (`aspetto_blender.py`, Blender 5.3 come modulo Python). La forma resta quella MakeHuman: stessi vertici, stesse UV, stesso legame con lo scheletro. Gli elementi rifatti:
-- pelle fisica: subsurface scattering, pori, variazioni di tono;
-- trucco naturale "clean girl": incarnato luminoso, blush leggero, labbra nude rosate lucide, palpebre appena ombreggiate, unghie nude;
-- occhi: iride nocciola procedurale con anello limbare e cornea lucida;
-- sopracciglia folte pettinate verso l'alto (≈ 1.500 fibre) e ciglia (≈ 210 fibre);
-- capelli: coda di cavallo alta e liscia, castano scuro, ≈ 24.000 ciocche aderenti al cranio, attaccatura irregolare come quella vera;
-- abbigliamento sportivo coordinato verde salvia: top con scollo a U e leggings a vita alta.
-
-Per MuJoCo tutto viene cotto in una texture 4096² della pelle e in una mesh dei capelli con texture a ciocche. Nella pagina le fibre vere non si possono usare: i capelli diventano calotta più coda.
+**Aspetto esterno**: forma del viso misurata, pelle, occhi e capelli dal genotipo, in Blender e nella
+pagina; vedi [Biologia e aspetto](#biologia-e-aspetto-pelle-occhi-e-capelli-dal-genotipo-biologia-strumenti).
+Per MuJoCo tutto viene cotto in una texture 4096² della pelle e in una mesh dei capelli (calotta e un
+nastro per ciascuna delle 1600 guide).
 
 ## Il controllo motorio: Computed Muscle Control
 
@@ -267,6 +268,7 @@ Accorgimenti di velocità (il risultato non cambia):
 |---|---|---|---|---|---|---|---|
 | Python (maestro veloce) | 1/17 | — | 10,8 ms | 4,9 ms | 0,7 ms | 16,5 ms | 0,61× |
 | **C nativo** | **1/17** | uguali al Python (±0,1°) | **3,8 ms** | 4,2 ms | 0,4 ms | **8,5 ms** | **1,19×** (min 0,98×) |
+| C nativo, corpo con la nuova forma (dicembre) | 2/17 | episodio 8 ora cade (prima: errore 5,2°, in piedi) | 4,4 ms | 5,0 ms | 0,6 ms | 9,9 ms | 1,01× (min 0,95×), con altri calcoli in parallelo |
 | **WebAssembly** (node 22) | **1/17** | uguali | 6,8 ms | 5,9 ms | 0,6 ms | 13,3 ms | **0,76×** (0,61–0,84×) |
 
 Dettaglio per episodio in `risultati_c/`.
@@ -288,9 +290,16 @@ git clone --depth 1 https://github.com/MyoHub/myo_sim
 git clone --depth 1 https://github.com/makehumancommunity/mpfb2
 (cd myo_sim && python -m myo_sim.build.compose --generate)
 JOI_SENZA_CAPELLI=1 python strumenti/costruisci_pelle.py mpfb2/src/mpfb/data pelle
-python strumenti/aspetto_blender.py pelle mpfb2/src/mpfb/data blender - 128   # (Python con bpy)
+python strumenti/ottimizza_viso.py mpfb2/src/mpfb/data       # facoltativo: rifà strumenti/viso_joi.json
+python -m biologia.calibra_ottica biologia/risultati            # colori dal genotipo (Monte Carlo)
+python -m biologia.profilo_sss                                 # profili di diffusione per canale
+python strumenti/verifica_sss_cycles.py biologia/risultati/profilo_sss.json biologia/risultati/sss_cycles.json   # taratura della pelle di Cycles (Python con bpy)
+python strumenti/aspetto_blender.py pelle mpfb2/src/mpfb/data blender - 128   # (Python con bpy; legge pelle/proporzioni_viso.json)
 cp blender/{pelle_joi.png,capelli_joi.*} pelle/
 python strumenti/costruisci_corpo.py myo_sim/myo_sim/models/myofullbody.xml pelle mpfb2/src/mpfb/data corpo [fenotipo.json]
+python strumenti/esporta_pagina.py pelle blender pagina          # testa, texture, parametri ottici per la pagina
+python strumenti/esporta_fili.py blender/joi_aspetto.blend pagina   # fili e taratura dei capelli (Python con bpy)
+(cd pagina && python3 -m http.server)                            # poi localhost:8000/aspetto.html
 MUJOCO_GL=osmesa python strumenti/foto_corpo.py corpo/joi_corpo.xml foto.png
 python matrix/cmc.py corpo/joi_corpo.xml 2.0          # prova del CMC: stare in piedi 2 s
 OMP_NUM_THREADS=1 python matrix/addestra.py corpo/joi_corpo.xml risultati 4   # dimostrazioni, DAgger, test cieco (~1 h)

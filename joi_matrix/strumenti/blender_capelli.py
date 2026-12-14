@@ -168,7 +168,22 @@ def genera(chioma, radici, normali, n_guide, figli, punti=28, rng=None):
         crespo = rng.normal(0, 0.0004, (punti, 3)) * liscio(0.3, 1.0, s)[:, None]
         crespo = np.cumsum(crespo, 0) * 0.25
         C = guide[j] + o[None, :] * racc[:, None] + crespo
-        # lunghezza: taglio netto, ±1 mm
+        # lunghezza: taglio netto anche per i figli (una radice più bassa della guida la porterebbe
+        # oltre la linea: ciuffi della frangia sulle sopracciglia), ±1,5 mm
+        # guardia del viso: davanti alla fronte nessun filo scende sotto la linea della frangia
+        rum = abs(rng.normal(0, 0.0015))
+        fr_i = bool(fr[j]) or chioma.e_frangia(radici[i])
+        lim = np.full(punti, chioma.taglio(radici[i], fr_i) - rum)
+        davanti = (np.abs(C[:, 0]) < 1.25 * chioma.x_frangia) & (C[:, 1] < chioma.c[1] - 0.5 * chioma.ab[1])
+        for k_ in np.nonzero(davanti)[0]:
+            lim[k_] = max(lim[k_], chioma.taglio(C[k_], True) - rum)
+        sotto = np.nonzero(C[:, 2] < lim)[0]
+        if len(sotto) and sotto[0] >= 3:
+            k = sotto[0]; a_, b_ = C[k - 1], C[k]
+            t_ = np.clip((a_[2] - lim[k]) / (a_[2] - b_[2] + 1e-12), 0, 1)
+            C = ricampiona(np.vstack([C[:k], a_ + t_ * (b_ - a_)]), punti)
+        elif len(sotto):
+            continue
         C = chioma.collisione(C)
         curve.append(C)
     curve = np.array(curve)
