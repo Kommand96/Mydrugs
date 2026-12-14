@@ -668,7 +668,9 @@ def ciglia():
                     avanti = np.array([0, -1.0, 0]); ver = np.array([0, 0, 1.0 if sopra else -1.0])
                     L = Lc * rng.uniform(0.85, 1.1)
                     apri = 0.35 * max(0.0, lat) ** 1.5 + rng.normal(0, 0.12)   # ventaglio verso l'esterno, ciglio per ciglio
-                    curva = rng.uniform(0.9, 1.9)                             # curvatura individuale
+                    curva = rng.uniform(0.9, 1.9) if sopra else rng.uniform(0.2, 0.6)   # curvatura individuale
+                    if not sopra:
+                        apri += 0.25 + 0.35 * max(0.0, lat)                   # le inferiori puntano in fuori
                     lato_ = np.array([1.0, 0, 0]) * rng.normal(0, 0.10)
                     pts = [b]
                     for s_ in np.linspace(0, 1, 8)[1:]:
@@ -678,7 +680,7 @@ def ciglia():
                     punte.append(np.array(pts))
                 media = np.mean([q[-1] for q in punte], 0)
                 for q in punte:
-                    w_ = np.linspace(0, 1, 8) ** 2 * 0.55
+                    w_ = np.linspace(0, 1, 8) ** 2 * (0.55 if sopra else 0.2)
                     q = q + w_[:, None] * (media - q[-1])
                     pos.append(q); rag.append(np.linspace(0.000045, 0.000008, 8))
     return np.array(pos), np.array(rag)
@@ -857,6 +859,31 @@ from scipy.spatial import cKDTree
 CO_SALD = np.array([v.co[:] for v in pelle.data.vertices])
 DA_SALD = cKDTree(Vp).query(CO_SALD)[1]                  # vertice originale per ogni vertice saldato
 print('pelle: vertici', n_prima, '->', len(CO_SALD), '(cuciture UV saldate)')
+# Suddivisione Catmull-Clark (2 livelli) solo nel render: sulla mesh a pochi poligoni con normali
+# smussate il random walk di Cycles vede le facce piatte e lascia righe chiare lungo gli spigoli.
+# Dopo la cottura: la texture per MuJoCo resta sulla mesh originale.
+sud = pelle.modifiers.new('suddivisione', 'SUBSURF'); sud.levels = 0; sud.render_levels = 2
+sud.uv_smooth = 'PRESERVE_BOUNDARIES'
+# La superficie suddivisa si ritira un poco (fino a ~1,5 mm sul bordo delle palpebre): le radici di
+# capelli, sopracciglia e ciglia si riappoggiano sul punto più vicino della pelle suddivisa (senza i
+# bulbi MakeHuman nascosti), traslando tutto il filo.
+sud.levels = 2
+_ev = pelle.evaluated_get(bpy.context.evaluated_depsgraph_get()); _me = _ev.to_mesh()
+_Vs = [v.co[:] for v in _me.vertices]
+_Fs = [p_.vertices[:] for p_ in _me.polygons if p_.material_index == 0]
+BVH_SUD = BVHTree.FromPolygons(_Vs, _Fs)
+_ev.to_mesh_clear(); sud.levels = 0
+for _nome in ('Capelli', 'Sopracciglia', 'Ciglia'):
+    _hc = scena.objects[_nome].data; _n = len(_hc.curves); _m = len(_hc.points) // _n
+    _P = np.zeros(_n * _m * 3, np.float32); _hc.position_data.foreach_get('vector', _P); _P = _P.reshape(_n, _m, 3)
+    _spost = []
+    for _i in range(_n):
+        _loc, _nor, _idx, _d = BVH_SUD.find_nearest(Vector(_P[_i, 0].tolist()))
+        if _loc is not None and _d < 0.004:
+            _q = np.array(_loc) + np.array(_nor) * 0.0001
+            _spost.append(np.linalg.norm(_q - _P[_i, 0])); _P[_i] += _q - _P[_i, 0]
+    _hc.position_data.foreach_set('vector', _P.reshape(-1)); _hc.update_tag()
+    print(f'{_nome}: radici riappoggiate sulla pelle suddivisa, spostamento mediano {np.median(_spost) * 1000:.2f} mm, max {np.max(_spost) * 1000:.2f} mm')
 if POSA:
     Vposa = np.load(POSA)[:len(Vp)]
     A0 = Vp[indice_testa]; A1 = Vposa[indice_testa]
