@@ -202,6 +202,10 @@ struct JoiMotore {
   int *jnz, *jnz_n;
   Evento* ev;
   double t_maestro, t_riflessi, t_fisica;
+  // episodio in corso (joi_avvia / joi_passo)
+  const JoiEpisodio* ep;
+  double *rq, *rqd, *rqdd, *rctrl, *ru, *rerr, somma_err2, t_inizio;
+  int passi, caduta;
 };
 
 static void prepara_spazio(JoiMotore* s, int K) {
@@ -262,7 +266,8 @@ void joi_motore_libera(JoiMotore* s) {
                s->ultimo_a, s->Minv, s->X, s->Hc, s->HJM, s->StT, s->DfT, s->f0, s->GT, s->r, s->reg,
                s->z, s->c, s->cd, s->xq, s->Gx, s->grad, s->dir, s->Hf, s->Hr, s->HL, s->dL, s->W2, s->lo,
                s->hi, s->wq, s->tmp, s->dtau, s->qddst, s->e, s->Mf, s->gm, s->bm, s->att, s->uni,
-               s->libero, s->libero_prec, s->Lm, s->Lidx, s->Lprec, s->riga_ok, s->jnz, s->jnz_n, s->ev};
+               s->libero, s->libero_prec, s->Lm, s->Lidx, s->Lprec, s->riga_ok, s->jnz, s->jnz_n, s->ev,
+               s->rq, s->rqd, s->rqdd, s->rctrl, s->ru, s->rerr};
   for (size_t i = 0; i < sizeof(v) / sizeof(v[0]); i++) free(v[i]);
   free(s);
 }
@@ -700,67 +705,85 @@ static void inizializza(JoiMotore* s, const JoiEpisodio* e, double* ctrl) {
   free(q); free(qd); free(qdd);
 }
 
-JoiEsito joi_prova(JoiMotore* s, const JoiEpisodio* e) {
+// un episodio a passi di 10 ms: joi_avvia, poi joi_passo finché restituisce 0, poi joi_esito.
+// joi_prova è esattamente questa sequenza (stesse operazioni nello stesso ordine).
+int joi_avvia(JoiMotore* s, const JoiEpisodio* e) {
   const mjModel* m = s->m;
-  const JoiParametri* p = s->p;
   mjData* d = s->d;
-  int nv = m->nv, nm = p->nmus;
-  double *q = NUOVO(double, m->nq), *qd = NUOVO(double, nv), *qdd = NUOVO(double, nv);
-  double *ctrl = NUOVO(double, m->nu), *u = NUOVO(double, nm), *err = NUOVO(double, nv);
-  JoiEsito r;
-  memset(&r, 0, sizeof(r));
+  int nv = m->nv;
+  if (!s->rq) {
+    s->rq = NUOVO(double, m->nq); s->rqd = NUOVO(double, nv); s->rqdd = NUOVO(double, nv);
+    s->rctrl = NUOVO(double, m->nu); s->ru = NUOVO(double, s->p->nmus); s->rerr = NUOVO(double, nv);
+  }
+  s->ep = e; s->caduta = 0; s->somma_err2 = 0; s->passi = 0;
+  memset(s->rctrl, 0, sizeof(double) * m->nu);
   mj_resetData(m, d);
-  joi_riferimento(e, 0.0, q, qd, NULL);
-  memcpy(d->qpos, q, sizeof(double) * m->nq);
-  memcpy(d->qvel, qd, sizeof(double) * nv);
+  joi_riferimento(e, 0.0, s->rq, s->rqd, NULL);
+  memcpy(d->qpos, s->rq, sizeof(double) * m->nq);
+  memcpy(d->qvel, s->rqd, sizeof(double) * nv);
   mj_forward(m, d);
   s->lam_valido = 0; s->passi_qp = 0; s->iterazioni_qp = 0; s->scarto_max = 0; s->ha_rif = 0;
   s->t_maestro = s->t_riflessi = s->t_fisica = 0;
-  inizializza(s, e, ctrl);
+  inizializza(s, e, s->rctrl);
   riflessi_azzera(s); riflessi_osserva(s, d);
-  double somma_err2 = 0;
-  int passi = 0;
-  double t_inizio = joi_orologio();
-  while (d->time < p->durata - 1e-9) {
-    // comando: riflesso del momento, poi il maestro
-    double t0 = joi_orologio();
-    joi_riferimento(e, d->time, q, qd, NULL);
-    riflessi_riferimento(s, q, qd);
-    const double* r0 = riflessi_eccitazione(s);
-    for (int j = 0; j < nm; j++) u[j] = r0[j];          // il riflesso del momento, da togliere
-    double t1 = joi_orologio();
-    s->t_riflessi += t1 - t0;
-    joi_riferimento(e, d->time + p->dt, q, qd, qdd);
-    maestro_passo(s, d, q, qd, qdd, ctrl);
-    for (int j = 0; j < nm; j++) u[j] = limita(ctrl[p->mus[j]] - u[j], 0.0, 1.0);
-    double t2 = joi_orologio();
-    s->t_maestro += t2 - t1;
-    // 10 ms di fisica: il midollo aggiunge il riflesso ad ogni passo
-    memset(d->ctrl, 0, sizeof(double) * m->nu);
-    for (int k = 0; k < p->passi_fisica; k++) {
-      if (e->spinta) {
-        int attiva = e->t0 <= d->time && d->time < e->t0 + e->dur;
-        for (int c = 0; c < 3; c++) d->xfrc_applied[6 * p->torso + c] = attiva ? e->f[c] : 0.0;
-      }
-      const double* rf = riflessi_eccitazione(s);
-      for (int j = 0; j < nm; j++) d->ctrl[p->mus[j]] = limita(u[j] + rf[j], 0.0, 1.0);
-      mj_step(m, d);
-      riflessi_osserva(s, d);
+  s->t_inizio = joi_orologio();
+  return 1;
+}
+
+int joi_passo(JoiMotore* s) {
+  const mjModel* m = s->m;
+  const JoiParametri* p = s->p;
+  const JoiEpisodio* e = s->ep;
+  mjData* d = s->d;
+  int nm = p->nmus;
+  double *q = s->rq, *qd = s->rqd, *qdd = s->rqdd, *ctrl = s->rctrl, *u = s->ru, *err = s->rerr;
+  if (s->caduta || !(d->time < p->durata - 1e-9)) return 0;
+  // comando: riflesso del momento, poi il maestro
+  double t0 = joi_orologio();
+  joi_riferimento(e, d->time, q, qd, NULL);
+  riflessi_riferimento(s, q, qd);
+  const double* r0 = riflessi_eccitazione(s);
+  for (int j = 0; j < nm; j++) u[j] = r0[j];          // il riflesso del momento, da togliere
+  double t1 = joi_orologio();
+  s->t_riflessi += t1 - t0;
+  joi_riferimento(e, d->time + p->dt, q, qd, qdd);
+  maestro_passo(s, d, q, qd, qdd, ctrl);
+  for (int j = 0; j < nm; j++) u[j] = limita(ctrl[p->mus[j]] - u[j], 0.0, 1.0);
+  double t2 = joi_orologio();
+  s->t_maestro += t2 - t1;
+  // 10 ms di fisica: il midollo aggiunge il riflesso ad ogni passo
+  memset(d->ctrl, 0, sizeof(double) * m->nu);
+  for (int k = 0; k < p->passi_fisica; k++) {
+    if (e->spinta) {
+      int attiva = e->t0 <= d->time && d->time < e->t0 + e->dur;
+      for (int c = 0; c < 3; c++) d->xfrc_applied[6 * p->torso + c] = attiva ? e->f[c] : 0.0;
     }
-    s->t_fisica += joi_orologio() - t2;
-    passi++;
-    joi_riferimento(e, d->time, q, NULL, NULL);
-    mj_differentiatePos(m, err, 1.0, d->qpos, q);
-    double se = 0;
-    for (int rr = 6; rr < p->ntrk; rr++) se += err[p->trk[rr]] * err[p->trk[rr]];
-    somma_err2 += se / (p->ntrk - 6);
-    int nan = 0;
-    for (int i = 0; i < m->nq; i++) if (isnan(d->qpos[i])) nan = 1;
-    if (d->xpos[3 * p->pelvi + 2] < p->h_caduta || nan) { r.caduta = 1; break; }
+    const double* rf = riflessi_eccitazione(s);
+    for (int j = 0; j < nm; j++) d->ctrl[p->mus[j]] = limita(u[j] + rf[j], 0.0, 1.0);
+    mj_step(m, d);
+    riflessi_osserva(s, d);
   }
-  double parete = joi_orologio() - t_inizio;
-  r.durata = d->time;
-  r.errore_rms_gradi = sqrt(somma_err2 / passi) * 180.0 / M_PI;
+  s->t_fisica += joi_orologio() - t2;
+  s->passi++;
+  joi_riferimento(e, d->time, q, NULL, NULL);
+  mj_differentiatePos(m, err, 1.0, d->qpos, q);
+  double se = 0;
+  for (int rr = 6; rr < p->ntrk; rr++) se += err[p->trk[rr]] * err[p->trk[rr]];
+  s->somma_err2 += se / (p->ntrk - 6);
+  int nan = 0;
+  for (int i = 0; i < m->nq; i++) if (isnan(d->qpos[i])) nan = 1;
+  if (d->xpos[3 * p->pelvi + 2] < p->h_caduta || nan) { s->caduta = 1; return 0; }
+  return d->time < p->durata - 1e-9;
+}
+
+JoiEsito joi_esito(const JoiMotore* s) {
+  JoiEsito r;
+  memset(&r, 0, sizeof(r));
+  int passi = s->passi > 0 ? s->passi : 1;
+  double parete = joi_orologio() - s->t_inizio;
+  r.caduta = s->caduta;
+  r.durata = s->d->time;
+  r.errore_rms_gradi = sqrt(s->somma_err2 / passi) * 180.0 / M_PI;
   r.ms_maestro = 1e3 * s->t_maestro / passi;
   r.ms_riflessi = 1e3 * s->t_riflessi / passi;
   r.ms_fisica = 1e3 * s->t_fisica / passi;
@@ -768,7 +791,14 @@ JoiEsito joi_prova(JoiMotore* s, const JoiEpisodio* e) {
   r.tempo_reale = 10.0 / r.ms_totale;
   r.iterazioni_medie = (double)s->iterazioni_qp / (s->passi_qp ? s->passi_qp : 1);
   r.scarto_max = s->scarto_max;
-  r.passi = passi;
-  free(q); free(qd); free(qdd); free(ctrl); free(u); free(err);
+  r.passi = s->passi;
   return r;
+}
+
+mjData* joi_dati(JoiMotore* s) { return s->d; }
+
+JoiEsito joi_prova(JoiMotore* s, const JoiEpisodio* e) {
+  joi_avvia(s, e);
+  while (joi_passo(s)) {}
+  return joi_esito(s);
 }

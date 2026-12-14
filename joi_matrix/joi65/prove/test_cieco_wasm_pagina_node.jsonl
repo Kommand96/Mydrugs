@@ -1,0 +1,18 @@
+corpi 104
+{"i":0,"caduta":false,"durata":4,"errore_rms_gradi":0.6741,"ms_totale":13.482,"tempo_reale":0.742,"iterazioni_medie":8.33}
+{"i":1,"caduta":false,"durata":4,"errore_rms_gradi":0.7098,"ms_totale":12.05,"tempo_reale":0.83,"iterazioni_medie":8.62}
+{"i":2,"caduta":false,"durata":4,"errore_rms_gradi":1.3001,"ms_totale":11.501,"tempo_reale":0.869,"iterazioni_medie":8.9}
+{"i":3,"caduta":false,"durata":4,"errore_rms_gradi":0.7598,"ms_totale":10.478,"tempo_reale":0.954,"iterazioni_medie":6.23}
+{"i":4,"caduta":false,"durata":4,"errore_rms_gradi":0.9207,"ms_totale":10.981,"tempo_reale":0.911,"iterazioni_medie":7}
+{"i":5,"caduta":false,"durata":4,"errore_rms_gradi":2.2046,"ms_totale":13.22,"tempo_reale":0.756,"iterazioni_medie":13.01}
+{"i":6,"caduta":false,"durata":4,"errore_rms_gradi":0.6441,"ms_totale":11.22,"tempo_reale":0.891,"iterazioni_medie":5.97}
+{"i":7,"caduta":false,"durata":4,"errore_rms_gradi":0.8329,"ms_totale":13.229,"tempo_reale":0.756,"iterazioni_medie":13.91}
+{"i":8,"caduta":true,"durata":4,"errore_rms_gradi":6.6729,"ms_totale":11.958,"tempo_reale":0.836,"iterazioni_medie":12.6}
+{"i":9,"caduta":false,"durata":4,"errore_rms_gradi":0.9887,"ms_totale":11.81,"tempo_reale":0.847,"iterazioni_medie":9.15}
+{"i":10,"caduta":false,"durata":4,"errore_rms_gradi":2.5063,"ms_totale":13.057,"tempo_reale":0.766,"iterazioni_medie":12.35}
+{"i":11,"caduta":false,"durata":4,"errore_rms_gradi":1.0376,"ms_totale":12.187,"tempo_reale":0.821,"iterazioni_medie":11.13}
+{"i":12,"caduta":false,"durata":4,"errore_rms_gradi":1.7865,"ms_totale":12.439,"tempo_reale":0.804,"iterazioni_medie":11.48}
+{"i":13,"caduta":false,"durata":4,"errore_rms_gradi":2.6623,"ms_totale":12.184,"tempo_reale":0.821,"iterazioni_medie":11.26}
+{"i":14,"caduta":false,"durata":4,"errore_rms_gradi":1.0476,"ms_totale":12.081,"tempo_reale":0.828,"iterazioni_medie":10.94}
+{"i":15,"caduta":false,"durata":4,"errore_rms_gradi":1.1597,"ms_totale":12.149,"tempo_reale":0.823,"iterazioni_medie":10.13}
+{"i":16,"caduta":true,"durata":3.34,"errore_rms_gradi":7.7459,"ms_totale":12.443,"tempo_reale":0.804,"iterazioni_medie":13.71}

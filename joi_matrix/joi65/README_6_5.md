@@ -1,0 +1,130 @@
+# Joi 6.5 — il corpo: aspetto, 416 muscoli in movimento, biologia
+
+Pagina: `Joi_6_5_corpo_aspetto_movimento_gpl-3.0.html`. Si apre direttamente nel browser, come le versioni precedenti.
+
+È la **Joi 6.4 completa** (il mondo, il dialogo in sette lingue, il sonno, il genoma, la personalità), con dentro tutto il lavoro MATRIX sul corpo:
+
+1. **Aspetto.** Viso, pelle, occhi e capelli in WebGL2. È la versione per il browser della resa di Cycles, tarata e misurata contro Cycles.
+2. **Corpo in movimento.** Il corpo di Joi in MuJoCo 3.17: 103 segmenti, 123 articolazioni, 416 muscoli.
+   - Lo muovono il maestro CMC e i riflessi spinali, in WebAssembly dentro un Web Worker.
+   - La simulazione usa il **modello fisico completo e attuale**: `joi_cmc.mjb`, 134 MB, compilato da `corpo/joi_corpo.xml` con mesh, texture e skin. È lo stesso file del test cieco.
+3. **Biologia.** Dal genotipo ai pigmenti e al colore di pelle, iride e sclera. Ci sono le validazioni di ottica, occhio e pelle (anche quelle fallite), le molecole e le proporzioni del viso.
+4. **Modello fisico.** Il corpo MuJoCo sorgente (`corpo/`: XML, mesh, texture, giunti) e il corpo compilato del test cieco, scaricabili dalla pagina. Servono per il lavoro futuro.
+5. **Il corpo a parole.** Puoi chiederle:
+   - movimenti: «fai uno squat», «inchinati», «salutami con la mano», «apri le braccia», «piega le braccia», «dondola», «ruota il busto», «stai in piedi», «ti do una spinta da destra»;
+   - domande sul corpo: «quanto sei alta?», «quanto pesi?», «quanti muscoli hai?», «di che colore sono i tuoi occhi?», «che capelli hai?».
+
+   Quando un movimento finisce, Joi scrive nella conversazione com'è andato: se è caduta, l'errore e la velocità.
+
+Si apre con il pulsante **🧍 Corpo** in alto. I dati del corpo sono in blocchi compressi dentro la pagina e si leggono solo quando servono, quindi l'avvio della parte 6.4 non rallenta.
+
+---
+
+## 1. Aspetto (scheda «Aspetto»)
+
+È `pagina/aspetto.html` del repository MATRIX dentro un iframe: stesso codice, dati presi dalla pagina madre.
+
+- **Pelle.** Il colore di base viene dalla cottura di Cycles. La diffusione sottocutanea è separabile sullo schermo e usa la funzione di riga Monte Carlo per canale (rosso 0,75 mm, verde 0,43 mm, blu 0,24 mm di distanza media). La luce viene da luci ad area esatte (Lambert per poligoni), con ombre PCSS e GGX a due strati.
+- **Occhio.** Il raggio è calcolato nel frammento: cornea di Navarro (R 7,72 mm, Q −0,26, n 1,3374), rifrazione, iride in rilievo, riflessi delle luci.
+- **Capelli, sopracciglia, ciglia.** 81.434 fili della scena Blender. Il modello Kajiya-Kay a due lobi è adattato alla radianza di Cycles sotto 9 direzioni del sole.
+- **Misura contro Cycles** (stessa scena, stessa camera):
+  - ΔE2000 sulla pelle: media 4,25, mediana 3,45, 95° percentile 9,5;
+  - SSIM della luminanza sulla pelle: 0,95.
+  - La pagina resta più scura del 6–10% in modo uniforme. La causa non è dimostrata.
+
+## 2. Corpo in movimento (scheda «Corpo in movimento»)
+
+### Come funziona
+
+- **Worker.** Un Web Worker carica MuJoCo 3.17 compilato in WebAssembly insieme al motore di Joi (`motore_c/joi_pagina.c` + `joi_motore.c`). Gira in un solo file JavaScript, con il `.wasm` dentro.
+- **Ciclo.** È quello del test cieco:
+  - ogni 10 ms il maestro CMC risolve il problema delle eccitazioni dei muscoli (risolutore duale esatto);
+  - in mezzo, 5 passi di fisica da 2 ms con i riflessi da stiramento (500 Hz, 20 ms di ritardo).
+- **Modello.** È il **corpo completo** `joi_cmc.mjb`: 166.345 vertici di mesh, 2 skin, 9 texture, attuatori del CMC (residui e riserve quasi nulli). La pagina mostra nel pannello cosa ha caricato.
+- **Pelle e capelli.** Sono le due skin di MuJoCo (14.677 + 89.760 vertici), deformate sulla scheda video con la formula di `mjv_updateActiveSkin` (fino a 7 ossa per vertice, nessun troncamento).
+  - La resa del corpo intero è **semplificata**: diffusione «avvolta», un'ombra, GGX. **Non è tarata su Cycles**; la resa tarata è quella della scheda Aspetto.
+- **Movimenti.** Sono gli 11 movimenti del test cieco, composti inclusi, più «in piedi». Le spinte sul torace sono di 90 N per 0,12 s, come nel test, nelle quattro direzioni.
+- **Cosa mostra.** Durante il movimento: tempo simulato contro tempo reale, attivazione media e i cinque muscoli più attivi. Alla fine: caduta sì o no, errore di inseguimento, millisecondi di maestro, riflessi e fisica, iterazioni del risolutore.
+
+### Misure
+
+**Test cieco** con il motore della pagina: stesso file WebAssembly, eseguito in node 22, 17 episodi.
+
+| | Cadute | Errori di inseguimento | Rispetto al tempo reale |
+|---|---|---|---|
+| C nativo (riferimento) | 2/17 (episodi 8 e 16) | — | 1,01× |
+| **WebAssembly della pagina** | **2/17 (gli stessi)** | 14 episodi identici al nativo; 3 diversi di 0,02–0,27° (episodi 8, 12, 16) | **0,82×** mediana (0,74–0,95×) |
+
+**Lettura onesta**
+- Le piccole differenze in 3 episodi vengono dall'aritmetica in virgola mobile: il nativo usa FMA e l'ottimizzazione «fast-math», e quegli episodi sono quasi caotici (due sono le cadute).
+- Le cadute sono le stesse.
+- Nel browser va un po' più lento del reale: il movimento si vede a circa 0,8× la velocità vera. La pagina lo scrive.
+- **Non c'è la rete motoria.** Il terzo tentativo completava 2 episodi su 17 da sola, quindi il corpo è guidato dal maestro CMC e dai riflessi, come nel test cieco del C.
+- Il dialogo **avvia** i movimenti che esistono già. Joi non inventa movimenti nuovi.
+
+## 3. Biologia (scheda «Biologia»)
+
+- **Dati.** I risultati di `biologia/` del repository MATRIX:
+  - genotipo: HERC2, OCA2, SLC24A5, SLC45A2, TYR, MC1R, IRF4, KITLG;
+  - colori calcolati di pelle (viso, corpo, labbra, palmo, orecchio), stati del viso (rossore, pallore, cianosi, freddo), iride (A/A di Joi, A/G, G/G) e sclera;
+  - spettri di riflettanza;
+  - validazioni di ottica (14/14), occhio (19/21) e pelle (18/19), con le prove non superate in chiaro;
+  - molecole della melanogenesi;
+  - proporzioni del viso.
+- **Verifiche e validazioni.** Le **verifiche** controllano un calcolo contro un risultato noto. Le **validazioni** sono confronti con dati che non sono serviti a costruire il modello. La pagina le distingue.
+
+## 4. Modello fisico (scheda «Modello fisico»)
+
+- `joi_corpo_mujoco.tar.gz`: la cartella `corpo/` intera.
+  - `joi_corpo.xml` (11 MB);
+  - ossa `mesh/`;
+  - pelle e capelli (OBJ, PNG);
+  - `giunti_pelle.json`;
+  - `joi_corpo_info.json`.
+
+  Si apre con `python -m mujoco.viewer --mjcf corpo/joi_corpo.xml`.
+- `joi_cmc.mjb.gz`: il corpo compilato con gli attuatori del maestro. È quello che la pagina simula.
+
+## 5. Cosa non cambia
+
+La parte 6.4 è identica: il codice del mondo, del dialogo, delle lingue, del sonno, del genoma e della personalità non è stato toccato.
+
+Le uniche modifiche sono:
+- la risposta passa prima per il riconoscitore del corpo, che risponde solo a movimenti e domande sul corpo;
+- una riga in più nello stato interno;
+- il titolo e la nota.
+
+La misura di regressione è nella sezione 7.
+
+## 6. Dimensioni
+
+- La pagina pesa circa 376 MB: 252 MB della 6.4, più circa 120 MB di corpo e aspetto in base64.
+- Il blocco più grande è il corpo completo compilato: 134 MB, 37 MB compressi.
+- Corpo e aspetto si decomprimono solo quando si apre il pannello.
+
+## 7. Prove nel browser
+
+Le prove sono in `joi65/prove/`, con Chromium e la pagina aperta da file://.
+
+PROVE_QUI
+
+## Ricostruire
+
+```
+# 1) MuJoCo e il motore in WebAssembly (Emscripten)
+(cd motore_c && EMSDK=/percorso/emsdk ./compila_wasm.sh && EMSDK=/percorso/emsdk ./compila_wasm_pagina.sh)
+# 2) corpo del test cieco (joi_cmc.mjb, parametri, episodi) e skin per la pagina
+python strumenti/esporta_motore_c.py corpo/joi_corpo.xml motore_c/dati
+python strumenti/esporta_pagina_corpo.py motore_c/dati/joi_cmc.mjb /tmp/pagina_corpo
+# 3) la pagina unica
+python3 strumenti/assemble65.py Joi_6_4_mondo_dialogo_sonno_gpl-3.0.html . /tmp/pagina_corpo Joi_6_5_corpo_aspetto_movimento_gpl-3.0.html
+```
+
+## Licenze
+
+- Joi è GPL-3.0.
+- MuJoCo e MyoSuite (MyoBody) sono Apache-2.0, compatibile con la GPL-3.0.
+- La forma del corpo viene da MakeHuman/MPFB2 (CC0).
+- Gli spettri dell'emoglobina vengono da Prahl (uso libero con citazione).
+- Le fonti dei parametri biologici sono in `biologia/risultati/fonti.csv`.
+- Le licenze della parte 6.4 restano quelle del README della 6.4.

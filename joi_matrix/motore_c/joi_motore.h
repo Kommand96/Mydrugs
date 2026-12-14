@@ -55,6 +55,13 @@ void joi_motore_libera(JoiMotore* s);
 // un episodio completo in anello chiuso (come motore_joi.prova con ogni=1)
 JoiEsito joi_prova(JoiMotore* s, const JoiEpisodio* e);
 
+// lo stesso episodio a passi di 10 ms (per la pagina): joi_avvia, poi joi_passo finché restituisce 0
+// (fine dell'episodio o caduta), joi_esito per le misure. L'episodio deve restare valido fino alla fine.
+int joi_avvia(JoiMotore* s, const JoiEpisodio* e);
+int joi_passo(JoiMotore* s);
+JoiEsito joi_esito(const JoiMotore* s);
+mjData* joi_dati(JoiMotore* s);
+
 double joi_orologio(void);   // secondi, monotono
 
 #endif
