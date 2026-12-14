@@ -1,0 +1,718 @@
+{
+ "R": {
+  "sn_dirette": 87.1,
+  "sn_giuste": 75.7,
+  "sn_giuste_ver": 77.1,
+  "qu_giuste": 75,
+  "qu_nessun_materiale": 0,
+  "conv_ok": 0
+ },
+ "out": {
+  "tag": "6.5_cieca",
+  "sn": [
+   {
+    "q": "i gatti possono volare?",
+    "a": "n",
+    "t": "No, i gatti non possono volare.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "dev"
+   },
+   {
+    "q": "le farfalle possono volare?",
+    "a": "s",
+    "t": "Sì, le farfalle possono volare. Hanno le ali.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "ver"
+   },
+   {
+    "q": "i leoni possono nuotare?",
+    "a": "s",
+    "t": "No, i leoni non possono nuotare.",
+    "diretta": true,
+    "giusta": false,
+    "parte": "dev"
+   },
+   {
+    "q": "un cavallo può parlare?",
+    "a": "n",
+    "t": "No, un cavallo non può parlare.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "ver"
+   },
+   {
+    "q": "i topi possono volare?",
+    "a": "n",
+    "t": "No, i topi non possono volare.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "dev"
+   },
+   {
+    "q": "le galline possono volare?",
+    "a": "s",
+    "t": "Sì, le galline possono volare.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "ver"
+   },
+   {
+    "q": "le lumache possono correre veloci?",
+    "a": "n",
+    "t": "No, le lumache non possono correre veloci.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "dev"
+   },
+   {
+    "q": "un lupo può ululare?",
+    "a": "s",
+    "t": "Probabilmente no: un lupo non può ululare.",
+    "diretta": true,
+    "giusta": false,
+    "parte": "ver"
+   },
+   {
+    "q": "un albero può camminare?",
+    "a": "n",
+    "t": "Probabilmente no: un albero non può camminare.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "dev"
+   },
+   {
+    "q": "una sedia può pensare?",
+    "a": "n",
+    "t": "Probabilmente no: una sedia non può pensare.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "ver"
+   },
+   {
+    "q": "i neonati possono guidare?",
+    "a": "n",
+    "t": "Non ne sono sicura. Direi di sì, ma potrei sbagliarmi.",
+    "diretta": false,
+    "giusta": false,
+    "parte": "dev"
+   },
+   {
+    "q": "le zanzare possono pungere?",
+    "a": "s",
+    "t": "Non ne sono sicura. Direi di sì, ma potrei sbagliarmi.",
+    "diretta": false,
+    "giusta": false,
+    "parte": "ver"
+   },
+   {
+    "q": "un treno può volare?",
+    "a": "n",
+    "t": "No, un treno non può volare.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "dev"
+   },
+   {
+    "q": "un elicottero può volare?",
+    "a": "s",
+    "t": "Sì, un elicottero può volare.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "ver"
+   },
+   {
+    "q": "una nave può galleggiare?",
+    "a": "s",
+    "t": "Probabilmente no: una nave non può galleggiare.",
+    "diretta": true,
+    "giusta": false,
+    "parte": "dev"
+   },
+   {
+    "q": "i coccodrilli possono nuotare?",
+    "a": "s",
+    "t": "Non ne sono sicura. Direi di no, ma potrei sbagliarmi.",
+    "diretta": false,
+    "giusta": false,
+    "parte": "ver"
+   },
+   {
+    "q": "il sangue è rosso?",
+    "a": "s",
+    "t": "Sì, il sangue è rosso.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "dev"
+   },
+   {
+    "q": "il carbone è bianco?",
+    "a": "n",
+    "t": "No, il carbone non è bianco. È nero.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "ver"
+   },
+   {
+    "q": "la lava è calda?",
+    "a": "s",
+    "t": "Sì, la lava è calda.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "dev"
+   },
+   {
+    "q": "la neve è calda?",
+    "a": "n",
+    "t": "No, la neve non è calda. È supercongelata.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "ver"
+   },
+   {
+    "q": "il cioccolato è dolce?",
+    "a": "s",
+    "t": "No, il cioccolato non è dolce.",
+    "diretta": true,
+    "giusta": false,
+    "parte": "dev"
+   },
+   {
+    "q": "una montagna è piccola?",
+    "a": "n",
+    "t": "No, una montagna non è piccola. È grande.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "ver"
+   },
+   {
+    "q": "il diamante è duro?",
+    "a": "s",
+    "t": "Non ne sono sicura. Direi di sì, ma potrei sbagliarmi.",
+    "diretta": false,
+    "giusta": false,
+    "parte": "dev"
+   },
+   {
+    "q": "il burro è duro?",
+    "a": "n",
+    "t": "No, il burro non è duro. È morbido.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "ver"
+   },
+   {
+    "q": "l'oceano è salato?",
+    "a": "s",
+    "t": "Probabilmente no: l'oceano non è salato.",
+    "diretta": true,
+    "giusta": false,
+    "parte": "dev"
+   },
+   {
+    "q": "la sabbia è bagnata?",
+    "a": "n",
+    "t": "No, la sabbia non è bagnata. È secca.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "ver"
+   },
+   {
+    "q": "il caffè è amaro?",
+    "a": "s",
+    "t": "Sì, il caffè è amaro.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "dev"
+   },
+   {
+    "q": "il cielo è azzurro?",
+    "a": "s",
+    "t": "Sì, il cielo è azzurro.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "ver"
+   },
+   {
+    "q": "una banana è gialla?",
+    "a": "s",
+    "t": "Sì, una banana è gialla.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "dev"
+   },
+   {
+    "q": "la notte è buia?",
+    "a": "s",
+    "t": "Sì, la notte è buia.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "ver"
+   },
+   {
+    "q": "il leone è un animale?",
+    "a": "s",
+    "t": "Sì, il leone è un animale.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "dev"
+   },
+   {
+    "q": "il delfino è un pesce?",
+    "a": "n",
+    "t": "Probabilmente no: il delfino non è un pesce.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "ver"
+   },
+   {
+    "q": "il pinguino è un uccello?",
+    "a": "s",
+    "t": "Sì, il pinguino è un uccello.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "dev"
+   },
+   {
+    "q": "la tigre è un mammifero?",
+    "a": "s",
+    "t": "Sì, la tigre è un mammifero.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "ver"
+   },
+   {
+    "q": "il pomodoro è un animale?",
+    "a": "n",
+    "t": "No, il pomodoro non è un animale.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "dev"
+   },
+   {
+    "q": "la quercia è un albero?",
+    "a": "s",
+    "t": "Sì, la quercia è un albero. Più precisamente è un legno.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "ver"
+   },
+   {
+    "q": "il coltello è un animale?",
+    "a": "n",
+    "t": "No, il coltello non è un animale.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "dev"
+   },
+   {
+    "q": "la farfalla è un insetto?",
+    "a": "s",
+    "t": "Sì, la farfalla è un insetto. Più precisamente è un lepidottero.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "ver"
+   },
+   {
+    "q": "il lupo è un uccello?",
+    "a": "n",
+    "t": "No, il lupo non è un uccello.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "dev"
+   },
+   {
+    "q": "la chitarra è uno strumento musicale?",
+    "a": "s",
+    "t": "Sì, la chitarra è uno strumento musicale. Più precisamente è uno strumento a corda.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "ver"
+   },
+   {
+    "q": "Parigi è una città?",
+    "a": "s",
+    "t": "Sì, parigi è una città.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "dev"
+   },
+   {
+    "q": "la Francia è una città?",
+    "a": "n",
+    "t": "No, la francia non è una città.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "ver"
+   },
+   {
+    "q": "gli uccelli hanno le piume?",
+    "a": "s",
+    "t": "Sì, gli uccelli hanno le piume.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "dev"
+   },
+   {
+    "q": "i cani hanno le branchie?",
+    "a": "n",
+    "t": "Probabilmente no: i cani non hanno le branchie.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "ver"
+   },
+   {
+    "q": "le macchine hanno il volante?",
+    "a": "s",
+    "t": "Sì, le macchine hanno il volante.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "dev"
+   },
+   {
+    "q": "i pesci hanno le ali?",
+    "a": "n",
+    "t": "No, i pesci non hanno le ali.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "ver"
+   },
+   {
+    "q": "le persone hanno due gambe?",
+    "a": "s",
+    "t": "Probabilmente sì: le persone hanno due gambe.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "dev"
+   },
+   {
+    "q": "i tavoli hanno le gambe?",
+    "a": "s",
+    "t": "Sì, i tavoli hanno le gambe.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "ver"
+   },
+   {
+    "q": "le giraffe hanno il collo lungo?",
+    "a": "s",
+    "t": "Probabilmente sì: le giraffe hanno il collo lungo.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "dev"
+   },
+   {
+    "q": "le lumache hanno il guscio?",
+    "a": "s",
+    "t": "Non ne sono sicura. Direi di no, ma potrei sbagliarmi.",
+    "diretta": false,
+    "giusta": false,
+    "parte": "ver"
+   },
+   {
+    "q": "gli orsi vivono nella foresta?",
+    "a": "s",
+    "t": "Sì, gli orsi vivono nella foresta.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "dev"
+   },
+   {
+    "q": "i delfini vivono nel deserto?",
+    "a": "n",
+    "t": "Probabilmente no: i delfini non vivono nel deserto.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "ver"
+   },
+   {
+    "q": "le mucche vivono nella fattoria?",
+    "a": "s",
+    "t": "Sì, le mucche vivono nella fattoria.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "dev"
+   },
+   {
+    "q": "i pesci vivono nel cielo?",
+    "a": "n",
+    "t": "No, i pesci non vivono nel cielo.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "ver"
+   },
+   {
+    "q": "le forbici servono a tagliare?",
+    "a": "s",
+    "t": "Sì, le forbici servono a tagliare.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "dev"
+   },
+   {
+    "q": "la scopa serve a mangiare?",
+    "a": "n",
+    "t": "No, la scopa non serve a mangiare.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "ver"
+   },
+   {
+    "q": "il forno serve a cucinare?",
+    "a": "s",
+    "t": "Sì, il forno serve a cucinare.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "dev"
+   },
+   {
+    "q": "il pettine serve a pettinarsi?",
+    "a": "s",
+    "t": "Lo sterno presenta una forma simile a una cravatta, con le sue tre regioni (manubrio, corpo e processo xifoideo) che creano questa particolare conformazione. La struttura anatomica del corpo dello sterno presenta tre regioni distinte - manubrio, corpo e processo xifoideo - che si coordinano per conferire efficacia protettiva agli organi vitali. Il dolore al centro del petto vicino alle costole potrebbe essere legato allo sterno, che è un osso lungo e piatto situato nella parte centrale del torace e collegato alle costole tramite cartilagine.",
+    "diretta": false,
+    "giusta": false,
+    "parte": "ver"
+   },
+   {
+    "q": "le scarpe servono a volare?",
+    "a": "n",
+    "t": "No, le scarpe non servono a volare.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "dev"
+   },
+   {
+    "q": "il sapone serve a lavarsi?",
+    "a": "s",
+    "t": "Sì, il sapone serve a lavarsi.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "ver"
+   },
+   {
+    "q": "il vino è fatto con l'uva?",
+    "a": "s",
+    "t": "Probabilmente no: il vino non è fatto con l'uva.",
+    "diretta": true,
+    "giusta": false,
+    "parte": "dev"
+   },
+   {
+    "q": "il formaggio è fatto con il latte?",
+    "a": "s",
+    "t": "Sì, il formaggio è fatto con il latte.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "ver"
+   },
+   {
+    "q": "le case sono fatte di formaggio?",
+    "a": "n",
+    "t": "Probabilmente no: le case non sono fatte di formaggio.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "dev"
+   },
+   {
+    "q": "le piante hanno bisogno di acqua?",
+    "a": "s",
+    "t": "Non ne sono sicura. Direi di sì, ma potrei sbagliarmi.",
+    "diretta": false,
+    "giusta": false,
+    "parte": "ver"
+   },
+   {
+    "q": "le pietre hanno bisogno di mangiare?",
+    "a": "n",
+    "t": "Probabilmente sì: le pietre hanno bisogno di mangiare.",
+    "diretta": true,
+    "giusta": false,
+    "parte": "dev"
+   },
+   {
+    "q": "il fuoco ha bisogno di ossigeno?",
+    "a": "s",
+    "t": "Sì, il fuoco ha bisogno di ossigeno.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "ver"
+   },
+   {
+    "q": "se un gatto avesse le ali potrebbe volare?",
+    "a": "s",
+    "t": "Sì, in quel caso potrebbe volare.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "dev"
+   },
+   {
+    "q": "se metto il burro al sole si scioglie?",
+    "a": "s",
+    "t": "Non ne sono sicura. Direi di sì, ma potrei sbagliarmi.",
+    "diretta": false,
+    "giusta": false,
+    "parte": "ver"
+   },
+   {
+    "q": "se lascio cadere un uovo si rompe?",
+    "a": "s",
+    "t": "No, in quel caso non rompere.",
+    "diretta": true,
+    "giusta": false,
+    "parte": "dev"
+   },
+   {
+    "q": "se metto un pezzo di legno nell'acqua galleggia?",
+    "a": "s",
+    "t": "Non ne sono sicura. Direi di sì, ma potrei sbagliarmi.",
+    "diretta": false,
+    "giusta": false,
+    "parte": "ver"
+   }
+  ],
+  "qu": [
+   {
+    "q": "dove vivono i delfini?",
+    "t": "Vivono nell'oceano, nell'acqua o nel mare.",
+    "giusta": true,
+    "nomat": false,
+    "parte": "dev"
+   },
+   {
+    "q": "a cosa serve una matita?",
+    "t": "Serve a scrivere la carta e a fare l'appunto.",
+    "giusta": true,
+    "nomat": false,
+    "parte": "ver"
+   },
+   {
+    "q": "di che colore è il sangue?",
+    "t": "È rosso.",
+    "giusta": true,
+    "nomat": false,
+    "parte": "dev"
+   },
+   {
+    "q": "che cos'è un gatto?",
+    "t": "Un gatto è un mammifero: più precisamente un felino.",
+    "giusta": true,
+    "nomat": false,
+    "parte": "ver"
+   },
+   {
+    "q": "quante zampe ha un gatto?",
+    "t": "Ne ha quattro.",
+    "giusta": true,
+    "nomat": false,
+    "parte": "dev"
+   },
+   {
+    "q": "che cos'è una quercia?",
+    "t": "Una quercia è un legno.",
+    "giusta": false,
+    "nomat": false,
+    "parte": "ver"
+   },
+   {
+    "q": "a cosa servono le forbici?",
+    "t": "Servono a tagliare.",
+    "giusta": true,
+    "nomat": false,
+    "parte": "dev"
+   },
+   {
+    "q": "di che colore è il carbone?",
+    "t": "Il carbone viene utilizzato come fonte di carbonio nella produzione di disolfuro di carbonio attraverso la reazione tra vapori di zolfo e carbone caldo. La correlazione tra temperatura di carbonizzazione e composizione chimica del carbone di legno è strettamente legata alle proprietà fisiche del prodotto finale. I carbonai dovevano vivere isolati nelle loro capanne durante il processo di produzione del carbone principalmente per ragioni tecniche e di controllo della qualità del prodotto. La ragione tecnica principale che ha determinato l'inclusione del camino centrale nei sistemi tradizionali di produzione del carbone di legna era legata alla gestione del flusso d'aria durante il processo di carbonizzazione.",
+    "giusta": false,
+    "nomat": false,
+    "parte": "ver"
+   },
+   {
+    "q": "che animale miagola?",
+    "t": "Gli skunk più grandi, come lo skunk dal naso di maiale che può pesare fino a 8,2 kg, hanno zampe più robuste e unghie anteriori più lunghe rispetto alle specie più piccole come lo skunk macchiato di soli 0,50 kg. Le dimensioni variabili degli skunk, che vanno da circa 0,50 kg negli skunk macchiati fino a 8,2 kg negli skunk dal naso di maiale, e le diverse colorazioni del pelo (che includono tonalità nere e bianche, ma anche marroni, grigie e crema) rappresentano certamente adattamenti evolutivi interessanti. Lo spray degli skunk rappresenta una delle difese chimiche più efficaci nel regno animale. Gli skunk non hanno stretti rapporti evolutivi con i porcospini del Vecchio Mondo, ma piuttosto con i porcospini puzzola del Vecchio Mondo.",
+    "giusta": false,
+    "nomat": false,
+    "parte": "dev"
+   },
+   {
+    "q": "dove vivono le scimmie?",
+    "t": "Vivono nel circo, nella gabbia zoo o nella sudamerica.",
+    "giusta": true,
+    "nomat": false,
+    "parte": "ver"
+   },
+   {
+    "q": "che cos'è una banana?",
+    "t": "Una banana è una frutta.",
+    "giusta": true,
+    "nomat": false,
+    "parte": "dev"
+   },
+   {
+    "q": "di cosa è fatto il pane?",
+    "t": "È fatto di farina e di conquibus.",
+    "giusta": true,
+    "nomat": false,
+    "parte": "ver"
+   },
+   {
+    "q": "cosa fanno gli uccelli?",
+    "t": "Sanno cantare, pigolare e volare.",
+    "giusta": true,
+    "nomat": false,
+    "parte": "dev"
+   },
+   {
+    "q": "quante ruote ha un'auto?",
+    "t": "Ne ha quattro.",
+    "giusta": true,
+    "nomat": false,
+    "parte": "ver"
+   },
+   {
+    "q": "con cosa si taglia?",
+    "t": "Con il coltello o con la tagliaunghie.",
+    "giusta": true,
+    "nomat": false,
+    "parte": "dev"
+   },
+   {
+    "q": "perché i pesci nuotano?",
+    "t": "Perché hanno gli ossa.",
+    "giusta": false,
+    "nomat": false,
+    "parte": "ver"
+   },
+   {
+    "q": "che cos'è la luna?",
+    "t": "La luna è un satellite.",
+    "giusta": true,
+    "nomat": false,
+    "parte": "dev"
+   },
+   {
+    "q": "a cosa serve un letto?",
+    "t": "Serve ad avere il sesso e a restare.",
+    "giusta": false,
+    "nomat": false,
+    "parte": "ver"
+   },
+   {
+    "q": "di che colore è il limone?",
+    "t": "È giallo.",
+    "giusta": true,
+    "nomat": false,
+    "parte": "dev"
+   },
+   {
+    "q": "che animale nuota?",
+    "t": "Il delfino o il rospo.",
+    "giusta": true,
+    "nomat": false,
+    "parte": "ver"
+   }
+  ],
+  "conv": []
+ }
+}

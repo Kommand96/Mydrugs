@@ -106,7 +106,31 @@ La misura di regressione è nella sezione 7.
 
 Le prove sono in `joi65/prove/`, con Chromium e la pagina aperta da file://.
 
-PROVE_QUI
+**Prova di fumo** (`fumo65.js`, `fumo65.log`)
+- La pagina è pronta in 28 s, come la 6.4 (20–25 s).
+- Domande e comandi:
+  - il saluto col nome e «i cani possono volare?» rispondono come nella 6.4;
+  - «quanto sei alta?», «di che colore sono i tuoi occhi?» e «quanti muscoli hai?» rispondono dal corpo.
+- **Aspetto:** resa completa in 198 s con SwiftShader, cioè la scheda video emulata sulla CPU; su una scheda vera è molto più veloce, ma non l'ho misurato.
+- **Corpo:** «fai uno squat» apre il pannello e avvia il movimento.
+  - Esito nel browser: in piedi, **errore 0,6741°, identico al C nativo**, 0,89× il tempo reale (maestro 5,3 ms, fisica 5,3 ms, riflessi 0,6 ms per 10 ms).
+  - Alla fine Joi lo scrive nella conversazione.
+- **Biologia:** 7 tabelle e gli spettri.
+- **Modello fisico:** il download del corpo MuJoCo funziona (19,8 MB compressi).
+- Nessun errore JavaScript; solo avvisi di prestazioni di WebGL.
+
+**Regressione della 6.4** (`misura64.js`: le stesse domande e conversazioni della 6.4, nella pagina 6.5)
+
+| | 6.4 | 6.5 |
+|---|---|---|
+| Sì/no dirette | 97,9% | 97,9% |
+| Sì/no giuste (verifica) | 89,0% (90,4%) | 89,0% (90,4%) |
+| Aperte giuste | 80,0% | 80,0% |
+| Turni di conversazione giusti | 100% | 100% |
+| **Misura alla cieca**: sì/no giuste, aperte giuste | 75,7%, 75,0% | 75,7%, 75,0% |
+
+- Sono 283 risposte in tutto. Una sola ha un testo diverso: «tu cosa ti piace fare?», dove la seconda delle cose che piacciono a Joi è estratta a caso. È giusta in entrambe le versioni.
+- Il riconoscitore del corpo non intercetta nessuna delle 1097 frasi degli insiemi di prova della 6.4 (domande, conversazioni, sette lingue). Intercetta invece i comandi veri, anche nella forma «puoi fare un inchino?». Non scatta su frasi come «gli uccelli possono piegare le ali?» o «cosa significa squat?».
 
 ## Ricostruire
 
