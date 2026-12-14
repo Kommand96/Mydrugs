@@ -245,6 +245,40 @@ Per arrivare al tempo reale il passo del maestro deve scendere da circa 10,8 a c
 
 Sono stime da misurare, non risultati.
 
+## Il sistema motorio in C nativo e in WebAssembly (`motore_c/`)
+
+Riflessi, maestro veloce e ciclo motorio sono tradotti in C (`motore_c/joi_motore.c`): stesse formule e stesso ordine delle operazioni del Python, usando l'API C di MuJoCo 3.17.0. Lo stesso codice si compila:
+- in nativo con `make`;
+- in WebAssembly con `compila_wasm.sh` (Emscripten 7.0.5, MuJoCo compilato come libreria statica, SIMD a 128 bit). Il modulo è `motore_c/wasm/prova_wasm.wasm`, 1,3 MB.
+
+Il Python esporta il corpo compilato (`joi_cmc.mjb`, 128 MB, fuori dal repository), i parametri del maestro e i 17 episodi del test cieco con `strumenti/esporta_motore_c.py`.
+
+Accorgimenti di velocità (il risultato non cambia):
+- B costruita dai bracci di leva sparsi dei muscoli;
+- di M⁻¹ solo le 77 righe inseguite;
+- righe di J sparse;
+- sensibilità ottenuta con la fattorizzazione L⁻¹X;
+- nel risolutore duale la matrice di Newton è tenuta solo per le 77 accelerazioni e aggiornata per rango 1 sulle attivazioni che cambiano; le righe dei contatti si calcolano solo quando entrano in gioco; Cholesky riusa la parte già fattorizzata;
+- cicli vettorializzati (SIMD).
+
+**Test cieco** (17 episodi, un core, 4 s ciascuno):
+
+| | Cadute | Errori | Maestro | Fisica | Riflessi | Totale per 10 ms | Rispetto al tempo reale |
+|---|---|---|---|---|---|---|---|
+| Python (maestro veloce) | 1/17 | — | 10,8 ms | 4,9 ms | 0,7 ms | 16,5 ms | 0,61× |
+| **C nativo** | **1/17** | uguali al Python (±0,1°) | **3,8 ms** | 4,2 ms | 0,4 ms | **8,5 ms** | **1,19×** (min 0,98×) |
+| **WebAssembly** (node 22) | **1/17** | uguali | 6,8 ms | 5,9 ms | 0,6 ms | 13,3 ms | **0,76×** (0,61–0,84×) |
+
+Dettaglio per episodio in `risultati_c/`.
+
+- In C nativo il corpo di Joi si muove più veloce del tempo reale, con il maestro esatto a 100 Hz.
+- In WebAssembly la fisica di MuJoCo rallenta poco (1,4×), il maestro di più (1,8×). Mancano circa 3,3 ms per passo.
+- La fisica è quasi tutta anatomia (cinematica e avvolgimento di 424 tendini su 1870 superfici, 0,9 ms per passo da 2 ms) e non si riduce senza cambiare il corpo.
+
+Per il tempo reale nel browser restano due strade, entrambe da misurare:
+1. il maestro in un thread WebAssembly (SharedArrayBuffer) parallelo alla fisica, con il modello interno: in Python, 3/17 cadute invece di 1/17;
+2. un maestro più leggero, per esempio la linearizzazione riusata per due passi.
+
 ## Ricostruire
 
 ```bash
@@ -260,6 +294,9 @@ python strumenti/costruisci_corpo.py myo_sim/myo_sim/models/myofullbody.xml pell
 MUJOCO_GL=osmesa python strumenti/foto_corpo.py corpo/joi_corpo.xml foto.png
 python matrix/cmc.py corpo/joi_corpo.xml 2.0          # prova del CMC: stare in piedi 2 s
 OMP_NUM_THREADS=1 python matrix/addestra.py corpo/joi_corpo.xml risultati 4   # dimostrazioni, DAgger, test cieco (~1 h)
+python strumenti/esporta_motore_c.py corpo/joi_corpo.xml motore_c/dati   # corpo, parametri, episodi per il C
+(cd motore_c && make && ./prova_nativa dati)                              # test cieco in C nativo
+(cd motore_c && EMSDK=/percorso/emsdk ./compila_wasm.sh && node wasm/prova_wasm.js dati)   # in WebAssembly
 OMP_NUM_THREADS=1 python matrix/prova_integrata.py corpo/joi_corpo.xml risultati/rete_motoria_joi.npz risultati_integrati/test_cieco.json 4   # sistema motorio integrato (~1 h)
 OMP_NUM_THREADS=1 python matrix/addestra_grande.py corpo/joi_corpo.xml risultati_v8 4 risultati_v7/dati_dagger.npz   # terzo tentativo (~6 h, riprende da solo)
 MUJOCO_GL=osmesa python strumenti/video_cmc.py corpo/joi_corpo.xml video.mp4 squat,saluto
