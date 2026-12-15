@@ -195,6 +195,43 @@ Le domande sulla memoria non intercettano nessuna delle 1302 frasi di prova dell
 - il testo citato di un episodio viene dal registro dei turni, non dalle tracce;
 - le domande sulla memoria sono solo in italiano.
 
+## 9. Ablazione degli anelli auto-riferiti
+
+Script: `prove/ablazione65.js`, `prove/analizza_ablazione.py`; dati in `prove/ablazione/`, riassunto in `prove/riassunto_ablazione65.json`.
+
+**Domanda.** Quanto contano gli anelli con cui Joi si riferisce a se stessa?
+
+**Metodo.**
+- Si spegne un anello alla volta, riscrivendo una riga del codice, e si confronta il comportamento con Joi intatta.
+- Il caso della pagina ha un seme fisso: due prove «base» coincidono in tutte le 120 risposte, quindi ogni differenza viene dall'ablazione.
+- Ogni configurazione parte da una Joi appena nata e riceve 120 messaggi in una conversazione: 30 domande sì/no, 30 aperte e 60 frasi libere (Common Voice, frasi mai viste).
+- Il controllo non spegne nulla: somma soltanto 1e-6 allo stato del Brain a ogni passo.
+
+| anello spento | risposte diverse (su 120) | primo turno diverso | domande giuste sì/no, aperte | frasi libere con parole in comune / «non ho materiale» |
+|---|---|---|---|---|
+| nessuno (base, ripetuta) | 0 | — | 73,3%, 80,0% | 40,0% / 36,7% |
+| **controllo: disturbo di 1e-6** | **10** (tutte libere) | 81 | 73,3%, 80,0% | 33,3% / 38,3% |
+| modello di sé (C-14) | 17 (libere) | 5 | uguali | 35,0% / 35,0% |
+| sorpresa (errore di previsione → salienza) | 17 (libere) | 11 | uguali | 41,7% / 36,7% |
+| cancello Φ | 16 (libere) | 5 | uguali | 40,0% / 36,7% |
+| auto-percezione (secondo passo e valenze) | 16 (libere) | 11 | uguali | 36,7% / 33,3% |
+| memoria HRR nel Brain | 19 (libere) | 11 | uguali | 38,3% / 35,0% |
+| omeostasi (guadagni, soglia Φ) | 8 (libere) | 43 | uguali | 40,0% / 38,3% |
+| continuità d'identità | 0 | — | uguali | uguali |
+| sonno | 0 | — | uguali | uguali |
+| tutti insieme | 17 (libere) | 5 | uguali | 45,0% / 31,7% |
+
+**Cosa dicono le misure.**
+- **Le domande non cambiano mai.** Mondo, dialogo, sì/no e aperte non dipendono dagli anelli su di sé.
+- **Gli anelli sono causalmente attivi, ma soltanto nel ramo del recupero.** Lì però anche il disturbo di 1e-6 cambia 10 risposte su 60: il ramo è caotico. Le ablazioni cambiano un po' di più (16–19) e prima (dal turno 5–11, contro l'81 del controllo).
+- **Nessuna ablazione peggiora o migliora le risposte in modo misurabile.** La pertinenza grezza (parole in comune) va da 33% a 45%, cioè 20–27 frasi su 60, e lo scarto sta dentro quello del controllo.
+- **Continuità d'identità e sonno non hanno effetti nella sessione.**
+  - La continuità entra nella scelta del registro solo sotto 0,3, ma resta intorno a 0,97.
+  - Il sonno cambia genoma e personalità, ma la personalità non entra nelle risposte di questa prova.
+- **L'errore di auto-predizione (`WpredSelf`) non entra in nessun calcolo:** si vede solo nello stato interno.
+
+**Conclusione.** Gli anelli auto-riferiti girano e cambiano lo stato e le scelte di Joi, ma il loro effetto sul comportamento è una deviazione del ramo del recupero non distinguibile dal caos. Joi ha l'auto-riferimento, ma questo non orienta il suo comportamento in modo misurabile.
+
 ## Ricostruire
 
 ```
