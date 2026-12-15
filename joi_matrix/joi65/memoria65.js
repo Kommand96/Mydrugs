@@ -154,17 +154,26 @@
     this._scrivi(s, p, o, yNuovo, w);
     const rec = e || (G[o] = { tracce: [], nTot: 0 });
     if (rec.tracce[rec.tracce.length - 1] !== kA) rec.tracce.push(kA);
-    Object.assign(rec, { w, sonno: this.nSonni, turno: this.turno, forma: o, yAtt: yNuovo, nAtt: n + 1, nTot: (rec.nTot || 0) + 1,
+    const nPer = rec.nPer || {}; nPer[kA] = n + 1;
+    Object.assign(rec, { w, sonno: this.nSonni, turno: this.turno, forma: o, yAtt: yNuovo, nAtt: n + 1, nTot: (rec.nTot || 0) + 1, nPer,
       classe: 'risultato della previsione' });
     this._forseChiudi();
     return yNuovo;
   };
-  // valore di un risultato: media (Kalman fra le tracce), varianza e quante volte e' stato scritto
+  // valore di un risultato: ogni traccia in cui e' stato scritto ne tiene la media di n_k risultati (lettura z_k = a_k / κ_k);
+  // fra le tracce la media e' pesata con n_k (una media vera di tutti i risultati, non un filtro che segue l'ultimo valore:
+  // le tracce si chiudono ogni pochi turni). Varianza della lettura approssimata con v / Σ n_k.
   P.valoreRisultato = function (s, o) {
-    const e = (this.indice[pulisci(s).trim() + '|' + RISULTATO] || {})[pulisci(o).trim()];
+    s = pulisci(s).trim(); o = pulisci(o).trim();
+    const e = (this.indice[s + '|' + RISULTATO] || {})[o];
     if (!e) return { noto: false, media: 0, varianza: 1, n: 0 };
-    const v = this.valoreFatto(s, RISULTATO, o);
-    return { noto: true, media: v.media, varianza: v.varianza, n: e.nTot || 0 };
+    let sz = 0, sn = 0;
+    const h = this._fatto(s, RISULTATO, o);
+    for (const k of e.tracce) {
+      const nk = (e.nPer && e.nPer[k]) || 1, z = this.W._hrr_ampiezza(k, h) / this.kappa(k);
+      sz += nk * z; sn += nk;
+    }
+    return { noto: true, media: sn ? sz / sn : 0, varianza: this.cfg.vRegistrato / Math.max(sn, 1), n: e.nTot || 0 };
   };
   // l'episodio di un turno: ogni parola di contenuto e' un fatto (ep:t, contiene, parola) = 1
   P.scriviEpisodio = function (testo, stato) {
