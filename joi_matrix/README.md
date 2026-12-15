@@ -529,6 +529,16 @@ Prova cieca su frasi italiane vere, 1000 turni:
 
 Dettagli in [`hrr/README.md`](hrr/README.md).
 
+**Il sé come modello di predizione** (`joi65/previsione65.js`, `joi65/previsione65.py`, `joi65/vendor/`), al posto di `WpredSelf`:
+- dopo ogni risposta Joi prevede come reagirà l'utente: approvazione o correzione, parole riprese, lunghezza, sorpresa;
+- gnomon-forecast 1.4.0 (Python, Apache-2.0), dentro la pagina con Pyodide in WebAssembly, registra la previsione, la valuta contro i valori reali e la confronta con due riferimenti;
+- i risultati vanno nella memoria HRR (relazione `risultato_previsione`, peso 4) e spostano lo stile delle risposte;
+- con un utente simulato, sull'esito il sé sbaglia circa il 20% in meno del riferimento migliore (+0,01 con reazioni casuali);
+- lo stile si sposta nella direzione giusta in 3 ripetizioni su 3, con un effetto piccolo;
+- la regressione della 6.4 è identica.
+
+Dettagli nella sezione 10 di [`joi65/README_6_5.md`](joi65/README_6_5.md).
+
 | Strumento | Cosa fa |
 |---|---|
 | `motore_c/joi_pagina.c`, `compila_wasm_pagina.sh` | il motore per la pagina: un solo file JS con il `.wasm` dentro. Il ciclo è quello del test cieco, a passi di 10 ms (`joi_avvia`/`joi_passo` in `joi_motore.c`; `joi_prova` è la stessa sequenza e dà risultati identici) |

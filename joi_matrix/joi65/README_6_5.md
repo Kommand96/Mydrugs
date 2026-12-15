@@ -22,6 +22,12 @@ Pagina: `Joi_6_5_corpo_aspetto_movimento_gpl-3.0.html`. Si apre direttamente nel
    - il ricordo entra anche nel Brain, al posto di `Wassoc`, che non veniva mai scritto.
 
    Puoi chiederle «cosa mi piace?», «dove vivo?», «cosa ricordi di me?», «cosa sai di te?», «abbiamo parlato di …?», «com'è fatta la tua memoria?».
+7. **Il sé come modello di predizione** (sezione 10), al posto di `WpredSelf`:
+   - dopo ogni risposta Joi prevede come reagirai;
+   - **gnomon-forecast**, un pacchetto Python che gira nella pagina con Pyodide (Python in WebAssembly), registra la previsione e la valuta contro ciò che succede davvero e contro due previsioni di riferimento;
+   - i risultati vanno nella memoria olografica con peso alto, classificati come «risultato della previsione», e spostano lo stile delle risposte.
+
+   Chiedile «come vanno le tue previsioni?».
 
 Si apre con il pulsante **🧍 Corpo** in alto. I dati del corpo sono in blocchi compressi dentro la pagina e si leggono solo quando servono, quindi l'avvio della parte 6.4 non rallenta.
 
@@ -111,7 +117,7 @@ La misura di regressione è nella sezione 7.
 
 ## 6. Dimensioni
 
-- La pagina pesa circa 376 MB: 252 MB della 6.4, più circa 120 MB di corpo e aspetto in base64.
+- La pagina pesa circa 384 MB: 252 MB della 6.4, più circa 120 MB di corpo e aspetto in base64 e 8 MB di Pyodide e gnomon.
 - Il blocco più grande è il corpo completo compilato: 134 MB, 37 MB compressi.
 - Corpo e aspetto si decomprimono solo quando si apre il pannello.
 
@@ -228,9 +234,84 @@ Script: `prove/ablazione65.js`, `prove/analizza_ablazione.py`; dati in `prove/ab
 - **Continuità d'identità e sonno non hanno effetti nella sessione.**
   - La continuità entra nella scelta del registro solo sotto 0,3, ma resta intorno a 0,97.
   - Il sonno cambia genoma e personalità, ma la personalità non entra nelle risposte di questa prova.
-- **L'errore di auto-predizione (`WpredSelf`) non entra in nessun calcolo:** si vede solo nello stato interno.
+- **L'errore di auto-predizione (`WpredSelf`) non entra in nessun calcolo:** si vede solo nello stato interno. (Per questo `WpredSelf` è stato tolto e sostituito dal sé predittore della sezione 10.)
 
 **Conclusione.** Gli anelli auto-riferiti girano e cambiano lo stato e le scelte di Joi, ma il loro effetto sul comportamento è una deviazione del ramo del recupero non distinguibile dal caos. Joi ha l'auto-riferimento, ma questo non orienta il suo comportamento in modo misurabile.
+
+## 10. Il sé come modello di predizione (al posto di `WpredSelf`)
+
+File: `previsione65.js` (pagina), `previsione65.py` (gira dentro Pyodide), `vendor/` (Pyodide 0.29.3, sqlite3, gnomon-forecast 1.4.0; vedi `vendor/NOTICE.md`), `memoria65.js` (`scriviRisultato`, `valoreRisultato`).
+
+**Prima.** `WpredSelf` era una matrice d × d che prevedeva lo stato successivo del Brain dal precedente. Il suo errore si vedeva solo nella diagnostica e non influenzava nulla (sezione 9). Ora è tolto dal Brain e dal salvataggio.
+
+**Ora, a ogni turno:**
+1. **Previsione.** Dopo la risposta, e dopo essersi «sentita parlare», Joi legge il proprio stato: lo stato del Brain, il registro, la lunghezza e la forma della risposta, il tipo di risposta. Con una lettura lineare di questo stato prevede quattro grandezze del messaggio successivo:
+   - **esito**: +1 se l'utente approva («sì», «esatto», «grazie»…), −1 se corregge o contesta («no», «non è vero», «non ha senso»…, e le correzioni riconosciute dal dialogo della 6.4), 0 altrimenti;
+   - **eco**: quota delle parole di contenuto della risposta che l'utente riprende;
+   - **coinvolgimento**: log(1 + numero di parole) del messaggio;
+   - **sorpresa**: l'errore di previsione dell'ingresso del Brain sul messaggio.
+2. **Analisi con gnomon.** La previsione va a gnomon-forecast (Apache-2.0), che gira nella pagina dentro Pyodide: CPython 3.13 compilato in WebAssembly, con sqlite3.
+   - Gnomon registra la previsione nel suo registro SQLite a sola aggiunta come esecuzione del fornitore `joi_se`.
+   - Sulla stessa richiesta registra anche due suoi riferimenti: ultimo valore e media storica.
+3. **Valutazione con i valori reali.** Al messaggio successivo gnomon aggiunge i valori reali (`append_actual`), valuta ogni esecuzione (`evaluate`, errore assoluto) e confronta le tre previsioni sulla stessa origine (`compare`).
+4. **Apprendimento nei neuroni.** L'errore aggiorna la lettura lineare con la regola delta normalizzata. Il suo errore medio, in scala 0–1, è il nuovo `predErrSelf` del Brain.
+5. **Memoria HRR.** I risultati vanno nella memoria olografica come fatti della relazione `risultato_previsione` (classe «risultato della previsione»), con peso 4 (un fatto raccontato pesa 1):
+   - `(previsione:<serie>, vantaggio)`: di quanto il sé sbaglia meno del riferimento di gnomon con l'errore cumulato più basso, in unità della scala della serie;
+   - `(stile:<tratto>, accoglienza)`: per registro, lunghezza (breve ≤ 9 parole, media ≤ 12, lunga) e forma (domanda o affermazione). Vale solo per le risposte del ramo di recupero, le uniche in cui lo stile è una scelta;
+   - `(ramo:<tipo>, accoglienza)`: per recupero, risposta diretta e conferma.
+
+   Nella traccia attiva il valore è la media dei risultati: l'osservazione vecchia si toglie in modo esatto e si scrive la nuova media. Fra le tracce la lettura è la media pesata con il numero di risultati scritti in ciascuna (`prove/prova_risultati_hrr.js`: su 300 turni, con 65 tracce e 3 sonni, la media letta sbaglia di 0,005–0,027).
+6. **Stile.** Fra le frasi già pertinenti, ogni frase candidata vale il prodotto, sui suoi tre tratti, di 1 + 0,3 × l'accoglienza media letta dalla memoria. Contano solo i tratti con almeno 3 risultati.
+
+L'**accoglienza** è una regola scritta a mano, non tarata: vale l'esito esplicito, se c'è; altrimenti +0,5 se l'utente riprende parole della risposta e −0,25 se non ne riprende nessuna.
+
+**Costi** (Pyodide in Node, 200 turni):
+
+| | |
+|---|---|
+| peso aggiunto alla pagina | 6,4 MB |
+| avvio | 1,8 s in Node, circa 3 s nella pagina, in parallelo all'avvio |
+| tempo per turno | 19 ms per registrare, 15 ms per valutare |
+| memoria WebAssembly | circa 25 MB |
+| registro SQLite | 2,1 MB dopo 200 turni; oltre 6 MB ricomincia, i totali restano |
+
+Nessuna richiesta esce dalla pagina: i file di Pyodide si servono da un indirizzo fittizio intercettato. Se Pyodide non parte entro 3 minuti è un errore visibile nella diagnostica, e il sé predittore continua senza gnomon.
+
+**Prove nel browser** (`prove/fumo_previsione65.js`, `.json`, `fumo_previsione.png`):
+- 16 turni con approvazioni e correzioni, la domanda «come vanno le tue previsioni?», un sonno e una ricarica della pagina;
+- ogni previsione è registrata e valutata da gnomon, e i risultati sono nella memoria HRR con peso 4;
+- dopo la ricarica il registro e i totali di gnomon ripartono da dove erano;
+- `WpredSelf` non c'è più né nel Brain né nel salvataggio; nessun errore JavaScript.
+
+**Prova del ciclo con un utente simulato** (`prove/prova_ciclo_previsione65.js`, `prove/analizza_ciclo.py`, dati in `prove/ciclo/`). Sono dati sintetici, non conversazioni vere.
+- 160 turni; ogni messaggio è una frase di Common Voice preceduta da una reazione alla risposta precedente.
+- L'utente «reattivo» approva le risposte brevi e contesta le lunghe.
+- Il caso della pagina ha un seme fisso. Ogni ripetizione usa frasi e semi diversi.
+
+| | brevi, 2ª metà | lunghe, 2ª metà | accoglienza, 2ª metà | abilità del sé sull'esito (gnomon) |
+|---|---|---|---|---|
+| ripetizione 0, stile acceso / spento | 43% / 26% | 11% / 13% | 0,17 / 0,11 | +0,20 / +0,18 |
+| ripetizione 1, stile acceso / spento | 46% / 42% | 28% / 32% | 0,23 / 0,17 | +0,18 / +0,19 |
+| ripetizione 2, stile acceso / spento | 38% / 31% | 19% / 28% | 0,13 / −0,02 | +0,22 / +0,20 |
+| **media della differenza (acceso − spento)** | **+9,5 punti** | **−5,1 punti** | **+0,095** | |
+| utente casuale (reazioni indipendenti dalla risposta) | | | | **+0,01** |
+
+L'abilità è 1 − MAE(sé) / MAE(riferimento migliore), misurata da gnomon.
+
+**Cosa dicono le misure.**
+- **Il sé impara davvero a prevedere.** Sull'esito sbaglia circa il 20% in meno del miglior riferimento di gnomon quando le reazioni dipendono dalla risposta, e nulla in più quando sono casuali (+0,01). Su eco e sorpresa l'abilità è vicina a zero. Sul **coinvolgimento** il sé è **peggiore** della media storica (−0,34 … −0,50): non sa prevedere quanto scriverà l'utente.
+- **Lo stile si sposta nella direzione giusta in tutte e tre le ripetizioni:** più risposte brevi, meno lunghe, accoglienza più alta. L'effetto però è **piccolo**: circa +10 punti di brevi su 40–50 risposte recuperate per metà conversazione. Con tre ripetizioni è coerente ma non ancora statisticamente solido.
+- Il moltiplicatore agisce solo fra le frasi già pertinenti del ramo di recupero, cioè circa un terzo dei turni. Nelle frasi del corpus il registro è quasi sempre «naturale», quindi la leva vera sono lunghezza e forma.
+
+**Regressione** (`prove/misura64_6.5p*.json`):
+- tutte le domande sì/no e aperte e le conversazioni della 6.4 danno le stesse risposte di prima, anche nell'insieme cieco;
+- l'unica differenza è la scelta casuale in «tu cosa ti piace fare?».
+
+**Limiti:**
+- l'accoglienza è una regola scritta a mano, e le sue reazioni riconosciute sono poche;
+- le prove del ciclo usano un utente simulato; con persone vere l'effetto non è misurato;
+- la lettura lineare dello stato è un modello molto semplice;
+- l'ordine dei turni crea un legame diretto: l'esito di una risposta è letto dal messaggio dopo, che può non riferirsi a quella risposta.
 
 ## Ricostruire
 
@@ -251,4 +332,5 @@ python3 strumenti/assemble65.py Joi_6_4_mondo_dialogo_sonno_gpl-3.0.html . /tmp/
 - La forma del corpo viene da MakeHuman/MPFB2 (CC0).
 - Gli spettri dell'emoglobina vengono da Prahl (uso libero con citazione).
 - Le fonti dei parametri biologici sono in `biologia/risultati/fonti.csv`.
+- Il sé predittore usa gnomon-forecast 1.4.0 (Apache-2.0), Pyodide 0.29.3 (MPL-2.0), CPython 3.13 (PSF) e SQLite (pubblico dominio), tutti compatibili con la GPL-3.0; dettagli in `vendor/NOTICE.md`.
 - Le licenze della parte 6.4 restano quelle del README della 6.4.
