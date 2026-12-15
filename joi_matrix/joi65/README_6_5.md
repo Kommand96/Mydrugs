@@ -145,6 +145,56 @@ Le prove sono in `joi65/prove/`, con Chromium e la pagina aperta da file://.
 - Sono 283 risposte in tutto. Una sola ha un testo diverso: «tu cosa ti piace fare?», dove la seconda delle cose che piacciono a Joi è estratta a caso. È giusta in entrambe le versioni.
 - Il riconoscitore del corpo non intercetta nessuna delle 1097 frasi degli insiemi di prova della 6.4 (domande, conversazioni, sette lingue). Intercetta invece i comandi veri, anche nella forma «puoi fare un inchino?». Non scatta su frasi come «gli uccelli possono piegare le ali?» o «cosa significa squat?».
 
+## 8. Memoria associativa olografica (HRR + filtro di Kalman completo)
+
+Codice: `hrr/joi_hrr.c` (C, in WebAssembly: `hrr/wasm/joi_hrr.js`, 49 KB) e `joi65/memoria65.js`. Dettagli e misure in [`hrr/README.md`](../hrr/README.md).
+
+- **Cosa ricorda.**
+  - Alla nascita, i dati di Joi su di sé: altezza, massa, muscoli, occhi, capelli, corpo.
+  - A ogni turno:
+    - i fatti che racconti (memoria relazionale e dialogo della 6.4: gusti, dove vivi o lavori, cosa studi…);
+    - l'episodio, cioè quali parole sono state dette e quando.
+- **Dove.** Su tracce da 1024 neuroni: ogni fatto è la convoluzione circolare dei suoi simboli e si sparge su tutti i neuroni della traccia.
+- **Come scrive.** Con un filtro di Kalman esatto a covarianza piena 1024 × 1024: un aggiornamento di Cholesky per fatto, circa 1,4 ms. Una correzione («non mi piace più la pizza», «ora abito a Milano») toglie in modo esatto l'osservazione vecchia.
+- **Neurogenesi.** Quando la traccia attiva si riempie, cioè quando il rumore di lettura supera 0,17, se ne apre un'altra. Di quella chiusa restano 1024 numeri.
+- **Come ricorda.** Con l'inferenza bayesiana: lo slegamento in frequenza dà l'ampiezza di ogni candidato, e il rapporto fra «registrato» e «mai scritto» dà la probabilità a posteriori. Fra le tracce, un filtro di Kalman segue il valore di un fatto nel tempo. Le percentuali nelle risposte sono queste probabilità.
+- **Nel Brain.** Il termine a lungo termine della memoria (prima `Wassoc`, mai scritto: era sempre zero) è lo stato che il Brain aveva negli episodi che il messaggio richiama. Quando nulla viene richiamato vale zero, come prima.
+- **Nel sonno.**
+  1. oblio della traccia attiva;
+  2. scelta del rumore per evidenza marginale;
+  3. fattorizzazione di Cholesky esatta (circa 0,5 s).
+
+  Il registro del sonno lo riporta.
+- **Salvataggio.** Con il resto dello stato, in IndexedDB: circa 8 MB per la traccia attiva, 4 KB per ogni traccia chiusa.
+
+**Prova cieca** su frasi italiane mai viste (Common Voice, CC0), 1000 turni, con parametri fissati prima su un altro insieme:
+
+| | Kalman completo (Joi 6.5) | HRR classica, stessa lettura |
+|---|---|---|
+| episodi: precisione, richiamo | 0,995, 1,000 | 0,882, 0,970 |
+| «ne abbiamo parlato?»: parola detta, mai detta | 100%, 100% | 97,8%, 84,7% |
+| fatti con correzioni | 100% | 99,1% |
+
+Una sola traccia, senza neurogenesi, crolla: 0% e 19%.
+
+**Nel browser** (`prove/fumo_memoria65.js`, `.json`, `fumo_memoria.png`):
+- 20 turni con gusti, residenza cambiata, «non mi piace più la pizza», episodi, «cosa sai di te?», un sonno e una ricarica della pagina;
+- tutte le risposte sono giuste, prima e dopo la ricarica;
+- nessun errore JavaScript; scrittura di 3–9 ms per turno.
+
+**Regressione** (`prove/misura64_6.5m*.json`): numeri identici alla 6.4 e alla 6.5 senza memoria:
+- sì/no dirette 97,9%, giuste 89,0%; aperte 80%; conversazioni 100%;
+- insieme cieco 75,7% e 75,0%;
+- l'unica risposta diversa è la scelta casuale in «tu cosa ti piace fare?».
+
+Le domande sulla memoria non intercettano nessuna delle 1302 frasi di prova della 6.4.
+
+**Limiti:**
+- un fatto mai scritto si legge con lo stesso rumore dell'HRR classica, per questo le tracce restano poco cariche (circa 36 fatti);
+- la radice delle parole è grezza;
+- il testo citato di un episodio viene dal registro dei turni, non dalle tracce;
+- le domande sulla memoria sono solo in italiano.
+
 ## Ricostruire
 
 ```
