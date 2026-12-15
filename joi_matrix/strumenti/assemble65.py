@@ -7,6 +7,9 @@
 #  - nel dialogo: movimenti a parole («fai uno squat», «inchinati», «ti do una spinta») e domande sul corpo;
 #  - memoria associativa in tracce HRR da 1024 neuroni con il filtro di Kalman completo (hrr/joi_hrr.c in WebAssembly,
 #    joi65/memoria65.js): scritta a ogni turno, letta con l'inferenza bayesiana, consolidata nel sonno; al posto di Wassoc nel Brain.
+#  - il sé come modello di predizione al posto di WpredSelf (joi65/previsione65.js): previsione di come sarà accolta la risposta,
+#    analizzata e valutata da gnomon-forecast (Python) in Pyodide (WebAssembly; joi65/previsione65.py, joi65/vendor), risultati
+#    nella memoria HRR (relazione «risultato_previsione», peso alto) e nello stile della risposta.
 # uso: python3 strumenti/assemble65.py Joi_6_4_....html cartella_joi_matrix cartella_dati_pagina_corpo uscita.html
 #      (cartella_dati_pagina_corpo = uscita di esporta_pagina_corpo.py)
 import sys, os, io, json, gzip, base64, tarfile
@@ -118,6 +121,16 @@ rep_a("""    immagine('dati/pelle.png', true), immagine('dati/iride.png', true),
 blocco('j65_aspetto_html', asp.encode('utf-8'))
 blocco('j65_corpo_html', rb(R('joi65', 'corpo.html')))
 blocco('j65_hrr_js', rb(R('hrr', 'wasm', 'joi_hrr.js')))
+# il sé predittore: Pyodide (CPython in WebAssembly), sqlite3, gnomon-forecast e il modulo di Joi
+PY = R('joi65', 'vendor', 'pyodide-0.29.3')
+blocco('j65_pyodide_js', rb(os.path.join(PY, 'pyodide.js')), gz=True)
+blocco('j65_pyodide_asm_js', rb(os.path.join(PY, 'pyodide.asm.js')), gz=True)
+blocco('j65_pyodide_wasm', rb(os.path.join(PY, 'pyodide.asm.wasm')), gz=True)
+blocco('j65_pyodide_stdlib', rb(os.path.join(PY, 'python_stdlib.zip')))
+blocco('j65_pyodide_lock', rb(os.path.join(PY, 'pyodide-lock.json')), gz=True)
+blocco('j65_whl_sqlite3', rb(os.path.join(PY, 'sqlite3-1.0.0-cp313-cp313-pyodide_2025_0_wasm32.whl')))
+blocco('j65_whl_gnomon', rb(R('joi65', 'vendor', 'gnomon_forecast-1.4.0-py3-none-any.whl')))
+blocco('j65_previsione_py', rb(R('joi65', 'previsione65.py')))
 
 # ---------------------------------------------------------------- testo della pagina
 print('modifiche alla pagina…')
@@ -131,20 +144,23 @@ rep(" * - Nessuno script, font o risorsa e' caricato da reti esterne: il file e'
     " *   MuJoCo 3.17 (MyoSuite MyoBody, Apache-2.0; forma MakeHuman/MPFB2, CC0) con 416 muscoli, mosso dal maestro CMC e dai riflessi\n"
     " *   spinali in WebAssembly in un Web Worker; biologia dal genotipo ai pigmenti; il dialogo accetta movimenti a parole.\n"
     " * - Nessuno script, font o risorsa e' caricato da reti esterne: il file e' autonomo.")
-J65 = rd(R('joi65', 'memoria65.js')) + '\n' + rd(R('joi65', 'joi65.js'))
+J65 = rd(R('joi65', 'memoria65.js')) + '\n' + rd(R('joi65', 'joi65.js')) + '\n' + rd(R('joi65', 'previsione65.js'))
 rep("function renderDiag(d) {", J65 + "\nfunction renderDiag(d) {")
 rep("    ['sonno (6.4: consolidamento automatico)', sonnoLine()],",
     "    ['sonno (6.4: consolidamento automatico)', sonnoLine()],\n    ['corpo (6.5: MuJoCo + CMC in WebAssembly)', corpoLine()],\n"
-    "    ['memoria HRR (6.5: tracce olografiche, Kalman completo, lettura bayesiana)', memoriaLine()],")
+    "    ['memoria HRR (6.5: tracce olografiche, Kalman completo, lettura bayesiana)', memoriaLine()],\n"
+    "    ['il sé predittore (6.5: previsione → gnomon in WebAssembly → memoria HRR e stile)', J65P.linea()],")
 rep("try { dlg = joiDialogo().risposta(text, { rispondiDiretto",
-    "try { dlg = joiCorpo65(text) || joiMemoria65Risposta(text) || joiDialogo().risposta(text, { rispondiDiretto")
+    "try { dlg = joiCorpo65(text) || joiMemoria65Risposta(text) || J65P.rispondi(text) || joiDialogo().risposta(text, { rispondiDiretto")
 rep("const PERSONA_NOTE = `Joi 6.4: ",
     "const PERSONA_NOTE = `Joi 6.5: Joi ha un corpo. Il pulsante «🧍 Corpo» in alto apre il suo aspetto (viso, pelle, occhi e capelli calcolati dalla fisica della luce), "
     "il corpo in movimento (416 muscoli simulati con MuJoCo, guidati da un controllore e dai riflessi spinali) e la biologia (dal genotipo al colore). "
     "Puoi chiederle a parole di muoversi: «fai uno squat», «inchinati», «salutami con la mano», «apri le braccia», «ti do una spinta». "
     "Joi ricorda in una memoria associativa olografica: ogni turno e ogni fatto che le racconti si spargono su tracce da 1024 neuroni, scritti con un filtro "
     "di Kalman completo e richiamati con l'inferenza bayesiana (con la probabilità di avere ragione). Chiedile «cosa mi piace?», «dove vivo?», "
-    "«cosa ricordi di me?», «abbiamo parlato di …?», «com'è fatta la tua memoria?». Nel sonno la memoria si consolida.\\n\\nJoi 6.4: ")
+    "«cosa ricordi di me?», «abbiamo parlato di …?», «com'è fatta la tua memoria?». Nel sonno la memoria si consolida. Dopo ogni risposta Joi prevede come reagirai (se le darai ragione, quante sue parole riprenderai, "
+    "quanto scriverai); gnomon, un programma di previsione in Python che gira nella pagina in WebAssembly, confronta la previsione con ciò che succede "
+    "davvero, e Joi tiene i risultati nella memoria e li usa per scegliere lo stile. Chiedile «come vanno le tue previsioni?».\\n\\nJoi 6.4: ")
 # i blocchi di dati prima dei lessici della 6.4
 rep('<script type="application/json" id="kg64ml_en">', ''.join(blocchi) + '<script type="application/json" id="kg64ml_en">')
 
@@ -160,19 +176,21 @@ assert "j65Testo('j65_worker_js')" in h and "f.srcdoc = j65Testo(" in h
 
 # memoria HRR: avvio, turni, cervello, sonno, salvataggio
 rep("  renderPersonalityEditor();\n",
-    "  joiMemoria65Avvio(saved && saved.genome && !genomeMigrated ? saved.memoria65 : null);   // 6.5: in parallelo, non blocca l'avvio\n  renderPersonalityEditor();\n")
-rep("    sonno: sonnoStato,", "    sonno: sonnoStato,\n    memoria65: joiMemoria65 ? joiMemoria65.serializza() : j65MemoriaSalvata,   // 6.5: memoria associativa HRR (tracce, fattorizzazione, indice dei simboli)")
+    "  joiMemoria65Avvio(saved && saved.genome && !genomeMigrated ? saved.memoria65 : null);   // 6.5: in parallelo, non blocca l'avvio\n"
+    "  J65P.avvia(saved && saved.genome && !genomeMigrated ? saved.previsione65 : null);   // 6.5: il sé predittore e gnomon (Pyodide), in parallelo\n  renderPersonalityEditor();\n")
+rep("    sonno: sonnoStato,", "    sonno: sonnoStato,\n    previsione65: J65P.serializza(),   // 6.5: il sé predittore (lettura V) e il registro di gnomon (SQLite)\n    memoria65: joiMemoria65 ? joiMemoria65.serializza() : j65MemoriaSalvata,   // 6.5: memoria associativa HRR (tracce, fattorizzazione, indice dei simboli)")
 rep("if (LS) { try { LS.setItem(STORE_KEY, JSON.stringify(payload)); } catch (ignored) {} }",
-    "if (LS) { try { LS.setItem(STORE_KEY, JSON.stringify(Object.assign({}, payload, { memoria65: null }))); } catch (ignored) {} }")
+    "if (LS) { try { LS.setItem(STORE_KEY, JSON.stringify(Object.assign({}, payload, { memoria65: null, previsione65: null }))); } catch (ignored) {} }")
 rep("  const diag = brain.step(vec, reward);\n",
     "  brain.memory.lungo = j65RicordoBrain(text);   // 6.5: il ricordo associativo entra nel termine a lungo termine\n"
     "  const diag = brain.step(vec, reward);\n  brain.memory.lungo = null;\n  const j65Stato = brain.s.slice();\n")
 rep("  sonnoDopoTurno();   // 6.4: il sistema decide se e' ora di dormire",
+    "  J65P.prevedi(respText, respRegister, smKind);   // 6.5: il sé prevede come sarà accolta la risposta; gnomon registra\n"
     "  j65MemoriaDopoTurno(text, obs && obs.facts, j65Stato);   // 6.5: il turno e i fatti nella memoria HRR\n  sonnoDopoTurno();   // 6.4: il sistema decide se e' ora di dormire")
 rep("  const diag = brain.step(textEmbed(text, brain.inputDim), Math.tanh((text.match(/[!?]/g) || []).length * 0.3));\n",
     "  brain.memory.lungo = j65RicordoBrain(text);\n"
     "  const diag = brain.step(textEmbed(text, brain.inputDim), Math.tanh((text.match(/[!?]/g) || []).length * 0.3));\n"
-    "  brain.memory.lungo = null;\n  j65MemoriaDopoTurno(text, [], brain.s.slice());\n")
+    "  brain.memory.lungo = null;\n  J65P.osserva(text, diag, 0);\n  j65MemoriaDopoTurno(text, [], brain.s.slice());\n")
 rep("    this.Wassoc = Array.from({ length: dVal }, () => zeros(dKey));",
     "    // 6.5: il termine a lungo termine non e' piu' Wassoc (mai scritto: era sempre zero) ma il ricordo della memoria HRR,\n"
     "    // messo qui dalla pagina prima di ogni passo sul messaggio dell'utente (null = nessun ricordo)\n    this.lungo = null;")
@@ -187,6 +205,37 @@ rep("Math.sqrt(this.memory.Wassoc.reduce((s, row) => s + row.reduce((a, x) => a 
 rep("    const T1 = currentPersonality().tratti();",
     "    if (typeof joiMemoria65 !== 'undefined' && joiMemoria65) { try { lines.push(...joiMemoria65.sonno()); } catch (e) { console.warn('memoria HRR', e); } }\n"
     "    const T1 = currentPersonality().tratti();")
+
+# il sé predittore nel turno: valutazione all'inizio, stile nella scelta, previsione alla fine
+rep("  const kbIntent = (lastUserIntent === 'domanda' || lastUserIntent === 'richiesta') && !dlg && !mondoR;",
+    "  J65P.osserva(text, diag, dlg && dlg.feedbackPrecedente);   // 6.5: la previsione del turno prima incontra i valori reali (gnomon, HRR)\n"
+    "  const kbIntent = (lastUserIntent === 'domanda' || lastUserIntent === 'richiesta') && !dlg && !mondoR;")
+rep("const regBoost = (preferredRegisters.includes(m.register) ? 1.35 : 1.0) * prior;",
+    "const regBoost = (preferredRegisters.includes(m.register) ? 1.35 : 1.0) * prior * J65P.fattoreStile(m.register);   // 6.5: stile dai risultati delle previsioni (memoria HRR)")
+rep("  input.focus();\n  sonnoDopoTurno();\n}",
+    "  input.focus();\n  J65P.prevedi(respText, 'naturale', 'estero');   // 6.5: il sé predittore\n  sonnoDopoTurno();\n}")
+# WpredSelf tolto: il sé come modello di predizione (previsione65.js) ne prende il posto
+rep("    this.WpredSelf = Array.from({ length: this.d }, () => Array.from({ length: this.d }, () => randn() * predScale));\n",
+    "    // 6.5: WpredSelf (previsione lineare dello stato successivo, usata solo nella diagnostica) e' tolto: il se' di Joi e' ora un\n"
+    "    // modello di predizione di come sara' accolta la sua risposta (previsione65.js), valutato da gnomon; predErrSelf e' il suo errore.\n")
+rep("""    // --- predizione dello stato-di-se', fatta PRIMA di calcolarlo per
+    // davvero: "mi aspettavo Z" confrontato con "e' diventato Y" ---
+    const predictedSelf = matVec(this.WpredSelf, sPrev);
+    const predErrSelf = norm(sFinal.map((v, i) => v - predictedSelf[i]));
+    for (let i = 0; i < this.d; i++) {
+      const e = sFinal[i] - predictedSelf[i];
+      for (let j = 0; j < this.d; j++) this.WpredSelf[i][j] += predLr * e * sPrev[j];
+    }
+""", "")
+rep("    this.predErrIn = predErrIn; this.predErrSelf = predErrSelf;", "    this.predErrIn = predErrIn;")
+rep("      predErrIn, predErrSelf, attnTemp,", "      predErrIn, predErrSelf: this.predErrSelf, attnTemp,")
+rep("      WpredIn: brain.WpredIn, WpredSelf: brain.WpredSelf,", "      WpredIn: brain.WpredIn,")
+rep("  if ('WpredSelf' in sb) brain.WpredSelf = sb.WpredSelf;\n", "")
+rep("    ['errore auto-predizione', d ? d.predErrSelf.toFixed(3) : '—'],",
+    "    ['errore del sé predittore (6.5: media degli errori assoluti nelle quattro serie, scala 0–1)', d && isFinite(d.predErrSelf) ? d.predErrSelf.toFixed(3) : '—'],")
+import re as _re
+_resto = [m.start() for m in _re.finditer('WpredSelf', h)]
+print('  WpredSelf rimasto solo nei commenti:', [h[i - 30:i + 20].replace('\n', ' ') for i in _resto])
 
 print('scrittura…')
 open(DST, 'w', encoding='utf-8').write(h)

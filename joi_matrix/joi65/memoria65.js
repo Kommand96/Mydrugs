@@ -28,7 +28,9 @@
     prioreEpisodio: 0.002,         // probabilita' a priori che una parola qualsiasi sia in un episodio dato (tarata sull'insieme A)
     qProcesso: 1.0,                // rumore di processo del valore di un fatto fra due tracce successive
     maxParole: 8, guadagnoBrain: 0.5, maxEpisodiBrain: 5,
+    pesoRisultato: 4,              // 6.5: peso dei «risultati della previsione» (un fatto raccontato pesa 1)
   };
+  const RISULTATO = 'risultato_previsione';
   const MONOVALORE = new Set(['nome', 'luogo_residenza', 'luogo_lavoro']);
   const STOP = new Set(('a ad al allo ai agli alla alle con col coi da dal dallo dai dagli dalla dalle di del dello dei degli della delle in nel nello ' +
     'nei negli nella nelle su sul sullo sui sugli sulla sulle per tra fra il lo la i gli le un uno una e ed o od ma se che chi cui non piu più ' +
@@ -129,6 +131,40 @@
     rec.w = w; rec.sonno = this.nSonni; rec.turno = this.turno; rec.forma = forma;
     // relazioni a un solo valore (nome, dove vivi, dove lavori): gli altri valori smettono di essere veri
     if (y > 0 && MONOVALORE.has(p)) for (const o2 of Object.keys(G)) if (o2 !== o && this.valoreFatto(s, p, o2).vero > 0.5) this.scriviFatto(s, p, o2, 0, w);
+  };
+  // 6.5: un «risultato della previsione» (il sé predittore, valutato da gnomon): fatto (soggetto, risultato_previsione,
+  // oggetto) con valore y in [-1, 1] e peso alto (cfg.pesoRisultato: la precisione dell'osservazione nel filtro di Kalman e'
+  // w / r). Nella traccia attiva il valore e' la media dei risultati: l'osservazione vecchia si toglie in modo esatto e si
+  // scrive la nuova media; fra le tracce il filtro di Kalman 1-D di valoreFatto segue il valore nel tempo.
+  P.scriviRisultato = function (s, o, y, w) {
+    const p = RISULTATO;
+    s = pulisci(s).trim(); o = pulisci(o).trim();
+    if (!s || !o || !isFinite(y)) return null;
+    y = Math.max(-1, Math.min(1, y)); w = w || this.cfg.pesoRisultato;
+    const g = s + '|' + p, kA = this.kAttiva();
+    const G = this.indice[g] || (this.indice[g] = {});
+    const e = G[o];
+    let n = 0, media = 0;
+    if (e && e.tracce[e.tracce.length - 1] === kA && isFinite(e.yAtt)) {
+      const h = this._fatto(s, p, o), wEff = e.w * Math.pow(this.cfg.oblio, this.nSonni - e.sonno);
+      const tolto = this.cfg.hebb ? (this.W._hrr_rimuovi_hebb(h, e.yAtt, wEff), 0) : this.W._hrr_rimuovi(h, e.yAtt, wEff);
+      if (tolto === 0) { this.nFatti--; this.tracce[kA].nFatti--; n = e.nAtt; media = e.yAtt; }
+    }
+    const yNuovo = (n * media + y) / (n + 1);
+    this._scrivi(s, p, o, yNuovo, w);
+    const rec = e || (G[o] = { tracce: [], nTot: 0 });
+    if (rec.tracce[rec.tracce.length - 1] !== kA) rec.tracce.push(kA);
+    Object.assign(rec, { w, sonno: this.nSonni, turno: this.turno, forma: o, yAtt: yNuovo, nAtt: n + 1, nTot: (rec.nTot || 0) + 1,
+      classe: 'risultato della previsione' });
+    this._forseChiudi();
+    return yNuovo;
+  };
+  // valore di un risultato: media (Kalman fra le tracce), varianza e quante volte e' stato scritto
+  P.valoreRisultato = function (s, o) {
+    const e = (this.indice[pulisci(s).trim() + '|' + RISULTATO] || {})[pulisci(o).trim()];
+    if (!e) return { noto: false, media: 0, varianza: 1, n: 0 };
+    const v = this.valoreFatto(s, RISULTATO, o);
+    return { noto: true, media: v.media, varianza: v.varianza, n: e.nTot || 0 };
   };
   // l'episodio di un turno: ogni parola di contenuto e' un fatto (ep:t, contiene, parola) = 1
   P.scriviEpisodio = function (testo, stato) {
