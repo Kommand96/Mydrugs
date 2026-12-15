@@ -31,7 +31,7 @@ async function ask(pg, q) {
   for (const q of conv) {
     const r = await ask(pg, q);
     r.se = await pg.evaluate(() => { const s = J65P.stato(); return s.ultimo ? { previsti: s.ultimo.previsti, reali: s.ultimo.reali, accoglienza: s.ultimo.accoglienza, registro: s.ultimo.registro, ramo: s.ultimo.ramo,
-      gnomon: s.ultimo.valutazione && Object.fromEntries(Object.entries(s.ultimo.valutazione).map(([k, v]) => [k, { errori: v.errori, abilita: +v.abilita.toFixed(3), stato: v.stato_valutazione }])), hrr: s.ultimo.hrr } : null; });
+      gnomon: s.ultimo.valutazione && Object.fromEntries(Object.entries(s.ultimo.valutazione).map(([k, v]) => [k, { errori: v.errori, vantaggio: +v.vantaggio.toFixed(3), stato: v.stato_valutazione }])), hrr: s.ultimo.hrr } : null; });
     r.predErrSelf = await pg.evaluate(() => brain.predErrSelf);
     log.turni.push(r);
   }

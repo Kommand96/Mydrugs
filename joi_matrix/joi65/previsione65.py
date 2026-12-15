@@ -104,8 +104,9 @@ class Previsore:
 
     # ------------------------------------------------------------------ 2. valutazione con i valori reali
     def osserva(self, js):
-        """js: {"reali": {serie: y}} -> per serie: reale, punti, errori di gnomon, abilità del turno e cumulata"""
+        """js: {"reali": {serie: y}, "scale": {serie: ampiezza}} -> per serie: reale, punti, errori di gnomon, vantaggio, abilità"""
         d = json.loads(js)
+        scale = d.get('scale', {})
         out = {}
         for serie, y in d['reali'].items():
             att = self.attese.pop(serie, None)
@@ -122,13 +123,16 @@ class Previsore:
                 tot['n'] += 1
                 for f, e in err.items():
                     tot['err'][f] = tot['err'].get(f, 0.0) + e
-                migliore = min(err[f] for f in RIFERIMENTI)
-                somma_rif = min(tot['err'][f] for f in RIFERIMENTI)
+                # il riferimento con l'errore cumulato più basso (fino a questo turno compreso)
+                rif = min(RIFERIMENTI, key=lambda f: tot['err'][f])
+                somma_rif = tot['err'][rif]
                 out[serie] = {
                     'reale': y, 'punti': att['punti'], 'errori': err,
                     'stato_valutazione': valutazioni['joi_se']['status'],
-                    # abilità nel turno in [-1, 1]: > 0 se il sé ha sbagliato meno del riferimento migliore
-                    'abilita': (migliore - err['joi_se']) / (migliore + err['joi_se'] + 1e-9),
+                    # vantaggio nel turno, in unità della scala della serie: (errore del riferimento - errore del sé) / scala;
+                    # la sua media è la differenza fra gli errori assoluti medi (la metrica di gnomon), > 0 se il sé sbaglia meno
+                    'riferimento': rif,
+                    'vantaggio': max(-1.0, min(1.0, (err[rif] - err['joi_se']) / float(scale.get(serie, 1.0) or 1.0))),
                     # abilità cumulata (skill score sull'errore assoluto medio): 1 - MAE(Joi) / MAE(riferimento migliore)
                     'abilita_cumulata': 1 - tot['err']['joi_se'] / somma_rif if somma_rif > 0 else 0.0,
                     'n': tot['n'],

@@ -15,11 +15,15 @@
 //  3. APPRENDIMENTO NEI NEURONI. L'errore aggiorna la lettura V (regola delta normalizzata, NLMS): il sé impara a prevedere.
 //  4. MEMORIA HRR. I risultati finali vanno nella memoria associativa olografica come fatti della relazione
 //     «risultato_previsione» (classe «risultato della previsione»), con peso alto (4 contro 1 di un fatto raccontato):
-//       (previsione:<serie>, risultato_previsione, abilita)   = abilità del sé rispetto al riferimento migliore di gnomon;
-//       (stile:<registro>,  risultato_previsione, accoglienza) = come è stata accolta una risposta in quel registro;
-//       (ramo:<gruppo>,     risultato_previsione, accoglienza) = idem per il tipo di risposta.
-//  5. STILE. Nella scelta fra le frasi già pertinenti, ogni registro vale 1 + 0,3 × (accoglienza media letta dalla memoria
-//     HRR), dopo almeno 3 risultati: lo stile di Joi si sposta verso ciò che è stato accolto meglio.
+//       (previsione:<serie>, risultato_previsione, vantaggio)  = di quanto il sé sbaglia meno del riferimento di gnomon con
+//                                                               l'errore cumulato più basso (errore assoluto, in unità della scala);
+//       (stile:<tratto>,    risultato_previsione, accoglienza) = come è stata accolta una risposta con quel tratto di stile:
+//                           registro (conversazionale, naturale, aforisma), lunghezza (breve ≤ 6 parole, media ≤ 14, lunga),
+//                           forma (domanda, affermazione);
+//       (ramo:<gruppo>,     risultato_previsione, accoglienza) = idem per il tipo di risposta (recupero, diretta, conferma).
+//  5. STILE. Nella scelta fra le frasi già pertinenti, ogni frase candidata vale il prodotto, sui suoi tre tratti, di
+//     1 + 0,3 × (accoglienza media letta dalla memoria HRR), per i tratti con almeno 3 risultati: lo stile di Joi si sposta
+//     verso ciò che è stato accolto meglio.
 // L'accoglienza è una regola scritta a mano (non tarata): l'esito esplicito se c'è; altrimenti +0,5 se l'utente riprende
 // parole della risposta, −0,25 se non ne riprende nessuna.
 const J65P = (function () {
@@ -31,6 +35,14 @@ const J65P = (function () {
     'knowledge-abstain': 'diretta', calc: 'diretta', command: 'diretta', derived: 'diretta', ack: 'conferma', estero: 'diretta' };
   const NOMI_GRUPPI = ['recupero', 'diretta', 'conferma'];
   const CFG = { mu: 0.05, guadagnoStile: 0.3, minRisultati: 3 };
+  const LUNGHEZZE = ['breve', 'media', 'lunga'];
+  // i tratti di stile di una frase: registro, lunghezza, forma
+  function tratti(testo, registro) {
+    const n = String(testo || '').split(/\s+/).filter(Boolean).length;
+    return { registro: REGISTRI.includes(registro) ? registro : 'naturale', lunghezza: n <= 6 ? 'breve' : n <= 14 ? 'media' : 'lunga',
+      forma: /[?？]\s*$/.test(String(testo || '').trim()) ? 'domanda' : 'affermazione' };
+  }
+  const chiaviStile = t => ['registro:' + t.registro, 'lunghezza:' + t.lunghezza, 'forma:' + t.forma];
   const clip = (x, a, b) => Math.max(a, Math.min(b, x));
 
   // ------------------------------------------------------------ misure del turno dopo
@@ -58,16 +70,20 @@ const J65P = (function () {
 
   // ------------------------------------------------------------ il sé come modello di predizione (nei neuroni)
   function SePredittore(d) {
-    this.d = d; this.n = d + REGISTRI.length + NOMI_GRUPPI.length + 1;
+    this.d = d; this.n = d + REGISTRI.length + NOMI_GRUPPI.length + LUNGHEZZE.length + 2;
     // ogni serie parte prevedendo il suo valore neutro (il peso del termine costante)
     this.V = SERIE.map(s => { const v = new Array(this.n).fill(0); v[this.n - 1] = NEUTRI[s]; return v; });
     this.turni = 0; this.errMedio = SERIE.map(() => 0);
   }
-  SePredittore.prototype.caratteristiche = function (stato, registro, ramo) {
+  // x = [stato del Brain, registro, gruppo del ramo, lunghezza, domanda, 1]
+  SePredittore.prototype.caratteristiche = function (stato, t, ramo) {
     const x = new Array(this.n).fill(0);
     for (let i = 0; i < this.d; i++) x[i] = stato[i] || 0;
-    const r = REGISTRI.indexOf(registro); if (r >= 0) x[this.d + r] = 1;
-    const g = NOMI_GRUPPI.indexOf(GRUPPI[ramo] || 'recupero'); x[this.d + REGISTRI.length + g] = 1;
+    let o = this.d;
+    const r = REGISTRI.indexOf(t.registro); if (r >= 0) x[o + r] = 1; o += REGISTRI.length;
+    x[o + NOMI_GRUPPI.indexOf(GRUPPI[ramo] || 'recupero')] = 1; o += NOMI_GRUPPI.length;
+    x[o + LUNGHEZZE.indexOf(t.lunghezza)] = 1; o += LUNGHEZZE.length;
+    x[o] = t.forma === 'domanda' ? 1 : 0;
     x[this.n - 1] = 1;
     return x;
   };
@@ -170,22 +186,22 @@ const J65P = (function () {
     const err = s.impara(a.x, a.previsti, reali);
     let valutazione = null;
     if (previsore && a.gnomon) {
-      try { valutazione = JSON.parse(previsore.osserva(JSON.stringify({ reali }))); }
+      try { valutazione = JSON.parse(previsore.osserva(JSON.stringify({ reali, scale: Object.fromEntries(SERIE.map(k => [k, LIMITI[k][1] - LIMITI[k][0]])) }))); }
       catch (e) { console.warn('gnomon: valutazione non riuscita', e); }
     }
     const acc = accoglienza(reali), hrr = [];
     const M = typeof joiMemoria65 !== 'undefined' ? joiMemoria65 : null;
     if (M) {
       try {
-        hrr.push(['stile:' + a.registro, 'accoglienza', M.scriviRisultato('stile:' + a.registro, 'accoglienza', acc)]);
+        for (const c of chiaviStile(a.tratti)) hrr.push(['stile:' + c, 'accoglienza', M.scriviRisultato('stile:' + c, 'accoglienza', acc)]);
         hrr.push(['ramo:' + (GRUPPI[a.ramo] || 'recupero'), 'accoglienza', M.scriviRisultato('ramo:' + (GRUPPI[a.ramo] || 'recupero'), 'accoglienza', acc)]);
-        if (valutazione) for (const k of SERIE) if (valutazione[k]) hrr.push(['previsione:' + k, 'abilita', M.scriviRisultato('previsione:' + k, 'abilita', valutazione[k].abilita)]);
+        if (valutazione) for (const k of SERIE) if (valutazione[k]) hrr.push(['previsione:' + k, 'vantaggio', M.scriviRisultato('previsione:' + k, 'vantaggio', valutazione[k].vantaggio)]);
       } catch (e) { console.warn('memoria HRR: risultato della previsione', e); }
     }
     // l'errore del sé (media degli errori assoluti, ciascuno nella scala della sua serie) prende il posto di predErrSelf
     const erroreSe = SERIE.reduce((t, k) => t + (isFinite(err[k]) ? Math.abs(err[k]) / (LIMITI[k][1] - LIMITI[k][0]) : 0), 0) / SERIE.length;
     if (typeof brain !== 'undefined' && brain) brain.predErrSelf = erroreSe;
-    ultimo = { turno: s.turni, registro: a.registro, ramo: a.ramo, previsti: a.previsti, reali, errori: err, erroreSe, accoglienza: acc, valutazione, hrr };
+    ultimo = { turno: s.turni, registro: a.registro, tratti: a.tratti, ramo: a.ramo, previsti: a.previsti, reali, errori: err, erroreSe, accoglienza: acc, valutazione, hrr };
     storico.push(ultimo); if (storico.length > 200) storico.shift();
     return ultimo;
   }
@@ -193,23 +209,27 @@ const J65P = (function () {
   function prevedi(risposta, registro, ramo) {
     const s = assicura();
     if (!s) return null;
-    const x = s.caratteristiche(brain.s, registro, ramo), previsti = s.prevedi(x);
+    const t = tratti(risposta, registro), x = s.caratteristiche(brain.s, t, ramo), previsti = s.prevedi(x);
     let g = null;
     if (previsore) {
       try { g = JSON.parse(previsore.prevedi(JSON.stringify({ punti: previsti, neutri: NEUTRI }))); }
       catch (e) { console.warn('gnomon: previsione non registrata', e); }
     }
-    attesa = { x, previsti, risposta, registro, ramo, gnomon: g };
+    attesa = { x, previsti, risposta, registro: t.registro, tratti: t, ramo, gnomon: g };
     return attesa;
   }
-  // moltiplicatore di stile per un registro, dalla memoria HRR
-  function fattoreStile(registro) {
+  // moltiplicatore di stile, dalla memoria HRR: per un tratto («registro:naturale») o per una frase candidata (tutti i suoi tratti)
+  function fattoreTratto(c) {
     const M = typeof joiMemoria65 !== 'undefined' ? joiMemoria65 : null;
     if (!M || !M.valoreRisultato) return 1;
     try {
-      const v = M.valoreRisultato('stile:' + registro, 'accoglienza');
+      const v = M.valoreRisultato('stile:' + c, 'accoglienza');
       return v.noto && v.n >= CFG.minRisultati ? 1 + CFG.guadagnoStile * clip(v.media, -1, 1) : 1;
     } catch (e) { return 1; }
+  }
+  function fattoreStile(registro, testo) {
+    if (!CFG.guadagnoStile) return 1;
+    return chiaviStile(tratti(testo || '', registro)).reduce((f, c) => f * fattoreTratto(c), 1);
   }
   function serializza() {
     let gn = salvatoGnomon && salvatoGnomon.gnomon || null;
@@ -227,8 +247,9 @@ const J65P = (function () {
     const ab = R ? SERIE.filter(k => R.serie[k]).map(k => k + ' ' + (R.serie[k].abilita >= 0 ? '+' : '') + R.serie[k].abilita.toFixed(2)).join(', ') : '—';
     return st + ' · ' + se.turni + ' previsioni valutate · abilità rispetto al riferimento migliore: ' + ab
       + (u ? ' · ultimo turno: previsto eco ' + u.previsti.eco.toFixed(2) + ' / reale ' + u.reali.eco.toFixed(2) + ', esito ' + u.previsti.esito.toFixed(2) + ' / ' + u.reali.esito
-        + ', accoglienza ' + u.accoglienza.toFixed(2) + ' (' + u.registro + ')' : '')
-      + ' · stile: ' + REGISTRI.map(r => r + ' ×' + fattoreStile(r).toFixed(2)).join(', ');
+        + ', accoglienza ' + u.accoglienza.toFixed(2) + ' (' + chiaviStile(u.tratti).join(', ') + ')' : '')
+      + ' · stile: ' + [...REGISTRI.map(r => 'registro:' + r), ...LUNGHEZZE.map(l => 'lunghezza:' + l), 'forma:domanda', 'forma:affermazione']
+        .map(c => c.split(':')[1] + ' ×' + fattoreTratto(c).toFixed(2)).join(', ');
   }
   // dialogo: «come vanno le tue previsioni?»
   const RE_DOM = /^(?:come vanno|come stanno andando|quanto sono buone|quanto sono precise) le tue previsioni$|^(?:sai|riesci a) prevedere (?:cosa|come) (?:ti )?(?:dirò|rispondo|risponderò|reagisco|reagirò)$|^come funziona il tuo s[eé] predittore$/;
@@ -242,7 +263,7 @@ const J65P = (function () {
       + 'Finora ho ' + se.turni + ' previsioni valutate' + (ab.length ? '; la mia abilità rispetto al riferimento migliore (0% = come lui, più alto = meglio) è: ' + ab.join(', ') : '') + '. '
       + 'Ogni risultato lo metto nella mia memoria olografica, e uso come sono state accolte le mie risposte per scegliere lo stile.' };
   }
-  return { avvia, osserva, prevedi, fattoreStile, serializza, riassunto, linea, rispondi, misure, esito, accoglienza, SePredittore, SERIE, CFG,
+  return { avvia, osserva, prevedi, fattoreStile, fattoreTratto, tratti, serializza, riassunto, linea, rispondi, misure, esito, accoglienza, SePredittore, SERIE, CFG,
     stato: () => ({ pronto: !!previsore, errore: errore ? String(errore.message || errore) : null, msAvvio, turni: se ? se.turni : 0, ultimo, storico,
-      attesa: attesa ? { registro: attesa.registro, ramo: attesa.ramo, previsti: attesa.previsti, gnomon: !!attesa.gnomon } : null }) };
+      attesa: attesa ? { registro: attesa.registro, tratti: attesa.tratti, ramo: attesa.ramo, previsti: attesa.previsti, gnomon: !!attesa.gnomon } : null }) };
 })();

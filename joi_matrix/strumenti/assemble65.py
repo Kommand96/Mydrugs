@@ -211,7 +211,7 @@ rep("  const kbIntent = (lastUserIntent === 'domanda' || lastUserIntent === 'ric
     "  J65P.osserva(text, diag, dlg && dlg.feedbackPrecedente);   // 6.5: la previsione del turno prima incontra i valori reali (gnomon, HRR)\n"
     "  const kbIntent = (lastUserIntent === 'domanda' || lastUserIntent === 'richiesta') && !dlg && !mondoR;")
 rep("const regBoost = (preferredRegisters.includes(m.register) ? 1.35 : 1.0) * prior;",
-    "const regBoost = (preferredRegisters.includes(m.register) ? 1.35 : 1.0) * prior * J65P.fattoreStile(m.register);   // 6.5: stile dai risultati delle previsioni (memoria HRR)")
+    "const regBoost = (preferredRegisters.includes(m.register) ? 1.35 : 1.0) * prior * J65P.fattoreStile(m.register, m.text);   // 6.5: stile dai risultati delle previsioni (memoria HRR)")
 rep("  input.focus();\n  sonnoDopoTurno();\n}",
     "  input.focus();\n  J65P.prevedi(respText, 'naturale', 'estero');   // 6.5: il sé predittore\n  sonnoDopoTurno();\n}")
 # WpredSelf tolto: il sé come modello di predizione (previsione65.js) ne prende il posto

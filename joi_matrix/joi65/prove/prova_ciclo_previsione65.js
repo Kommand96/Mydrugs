@@ -1,10 +1,11 @@
 // Prova del ciclo del sé predittore con un utente simulato (dati sintetici, non persone vere).
 // Ogni messaggio dell'utente è una frase libera di Common Voice (righe dispari, CC0), preceduta da una reazione alla risposta
 // precedente di Joi. Configurazioni:
-//   reattivo        la reazione dipende dal registro della risposta di Joi: aforisma -> «Sì, esatto.» (+1),
-//                   conversazionale -> «No, non è vero.» (-1), naturale -> nessuna reazione (0);
+//   reattivo        la reazione dipende dalla lunghezza della risposta di Joi: breve (≤ 6 parole) -> «Sì, esatto.» (+1),
+//                   lunga (> 14 parole) -> «No, non è vero.» (-1), media -> nessuna reazione (0);
 //   senza_stile     lo stesso utente, ma il moltiplicatore di stile è spento (J65P.CFG.guadagnoStile = 0): controllo causale;
-//   casuale         reazioni con le stesse frequenze, ma estratte a caso (indipendenti dal registro): controllo dell'abilità.
+//   casuale         reazioni +1 / −1 / 0 con probabilità 0,3 / 0,3 / 0,4, estratte a caso (indipendenti dalla risposta):
+//                   controllo dell'abilità del sé predittore.
 // Math.random della pagina ha un seme fisso; le reazioni casuali usano un altro generatore con seme fisso.
 // Uso: node prova_ciclo_previsione65.js pagina.html cv_it.txt configurazione turni uscita.json
 const { chromium } = require('playwright'); const fs = require('fs');
@@ -16,7 +17,7 @@ const SEME = `(() => { let a = 20261215; Math.random = function () { a |= 0; a =
   t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; })();`;
 let b = 777; const rnd = () => { b = (b * 1103515245 + 12345) % 2147483648; return b / 2147483648; };
 const REAZ = { 1: 'Sì, esatto. ', '-1': 'No, non è vero. ', 0: '' };
-const perRegistro = { aforisma: 1, conversazionale: -1, naturale: 0 };
+const perLunghezza = { breve: 1, lunga: -1, media: 0 };
 (async () => {
   const browser = await chromium.launch();
   const ctx = await browser.newContext();
@@ -31,7 +32,7 @@ const perRegistro = { aforisma: 1, conversazionale: -1, naturale: 0 };
     const att = await pg.evaluate(() => J65P.stato().attesa);
     let reaz = 0;
     if (att) {
-      const atteso = perRegistro[att.registro] || 0;
+      const atteso = perLunghezza[att.tratti.lunghezza] || 0;
       reaz = CONF === 'casuale' ? (() => { const u = rnd(); return u < 0.3 ? 1 : u < 0.6 ? -1 : 0; })() : atteso;
     }
     const q = REAZ[reaz] + frasi[i];
@@ -41,9 +42,9 @@ const perRegistro = { aforisma: 1, conversazionale: -1, naturale: 0 };
     const r = await pg.evaluate(() => {
       const s = J65P.stato(), u = s.ultimo, a = s.attesa;
       return { risposta: document.querySelectorAll('#chat .msg.ai')[document.querySelectorAll('#chat .msg.ai').length - 1].firstChild.textContent,
-        ramo: typeof lastSmKind !== 'undefined' ? lastSmKind : null, registro: a ? a.registro : null, previsti: a ? a.previsti : null,
-        osservato: u ? { reali: u.reali, accoglienza: u.accoglienza, registro: u.registro, abilita: u.valutazione && u.valutazione.esito ? u.valutazione.esito.abilita : null } : null,
-        stile: Object.fromEntries(['conversazionale', 'naturale', 'aforisma'].map(x => [x, +J65P.fattoreStile(x).toFixed(3)])) };
+        ramo: typeof lastSmKind !== 'undefined' ? lastSmKind : null, registro: a ? a.registro : null, lunghezza: a ? a.tratti.lunghezza : null, previsti: a ? a.previsti : null,
+        osservato: u ? { reali: u.reali, accoglienza: u.accoglienza, registro: u.registro, vantaggio: u.valutazione && u.valutazione.esito ? u.valutazione.esito.vantaggio : null } : null,
+        stile: Object.fromEntries(['registro:conversazionale', 'registro:naturale', 'registro:aforisma', 'lunghezza:breve', 'lunghezza:media', 'lunghezza:lunga', 'forma:domanda', 'forma:affermazione'].map(x => [x, +J65P.fattoreTratto(x).toFixed(3)])) };
     });
     turni.push(Object.assign({ i, q, reazione: reaz }, r));
   }
@@ -56,7 +57,9 @@ const perRegistro = { aforisma: 1, conversazionale: -1, naturale: 0 };
   });
   await browser.close();
   // riassunto: registri scelti fra le risposte recuperate, nella prima e nella seconda metà
-  const metà = (a, b) => { const r = turni.slice(a, b).filter(t => t.ramo === 'retrieved'); const c = {}; for (const t of r) c[t.registro] = (c[t.registro] || 0) + 1; return { n: r.length, registri: c }; };
+  const metà = (a, b) => { const r = turni.slice(a, b).filter(t => t.ramo === 'retrieved'); const c = {}, g = {};
+    for (const t of r) { c[t.lunghezza] = (c[t.lunghezza] || 0) + 1; g[t.registro] = (g[t.registro] || 0) + 1; }
+    return { n: r.length, lunghezze: c, registri: g, accoglienza_media: +(turni.slice(a, b).filter(t => t.osservato).reduce((x, t) => x + t.osservato.accoglienza, 0) / Math.max(1, turni.slice(a, b).filter(t => t.osservato).length)).toFixed(3) }; };
   const ris = { conf: CONF, turni: N, errori, prima_meta: metà(0, N / 2), seconda_meta: metà(N / 2, N), totale: metà(0, N),
     stile_finale: turni[turni.length - 1].stile, gnomon: fine.riassunto, hrr: fine.hrr, linea: fine.linea, dettaglio: turni };
   fs.writeFileSync(OUT, JSON.stringify(ris, null, 1));
