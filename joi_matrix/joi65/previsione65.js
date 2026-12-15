@@ -18,8 +18,9 @@
 //       (previsione:<serie>, risultato_previsione, vantaggio)  = di quanto il sé sbaglia meno del riferimento di gnomon con
 //                                                               l'errore cumulato più basso (errore assoluto, in unità della scala);
 //       (stile:<tratto>,    risultato_previsione, accoglienza) = come è stata accolta una risposta con quel tratto di stile:
-//                           registro (conversazionale, naturale, aforisma), lunghezza (breve ≤ 6 parole, media ≤ 14, lunga),
-//                           forma (domanda, affermazione);
+//                           registro (conversazionale, naturale, aforisma), lunghezza (breve ≤ 9 parole, media ≤ 12, lunga),
+//                           forma (domanda, affermazione); solo per le risposte del ramo di recupero, le uniche in cui
+//                           lo stile è una scelta;
 //       (ramo:<gruppo>,     risultato_previsione, accoglienza) = idem per il tipo di risposta (recupero, diretta, conferma).
 //  5. STILE. Nella scelta fra le frasi già pertinenti, ogni frase candidata vale il prodotto, sui suoi tre tratti, di
 //     1 + 0,3 × (accoglienza media letta dalla memoria HRR), per i tratti con almeno 3 risultati: lo stile di Joi si sposta
@@ -39,15 +40,16 @@ const J65P = (function () {
   // i tratti di stile di una frase: registro, lunghezza, forma
   function tratti(testo, registro) {
     const n = String(testo || '').split(/\s+/).filter(Boolean).length;
-    return { registro: REGISTRI.includes(registro) ? registro : 'naturale', lunghezza: n <= 6 ? 'breve' : n <= 14 ? 'media' : 'lunga',
+    // soglie di lunghezza: terzili delle risposte recuperate in una prova di 160 turni (9 e 12 parole)
+    return { registro: REGISTRI.includes(registro) ? registro : 'naturale', lunghezza: n <= 9 ? 'breve' : n <= 12 ? 'media' : 'lunga',
       forma: /[?？]\s*$/.test(String(testo || '').trim()) ? 'domanda' : 'affermazione' };
   }
   const chiaviStile = t => ['registro:' + t.registro, 'lunghezza:' + t.lunghezza, 'forma:' + t.forma];
   const clip = (x, a, b) => Math.max(a, Math.min(b, x));
 
   // ------------------------------------------------------------ misure del turno dopo
-  const POS = /^(?:s[iì]+|esatto|esattamente|giusto|vero|certo|certamente|perfetto|ottimo|bene|brava|bravo|bello|bellissimo|interessante|hai ragione|d'accordo|sono d'accordo|grazie|mi piace|che bello|wow|ok(?:ay)?|sicuro|proprio cos[iì])\b/;
-  const NEG = /^(?:no+\b|non [eè] vero|non [eè] cos[iì]|sbagliato|sbagli|hai sbagliato|non hai capito|ma che dici|che dici|non c'entra|non ha senso|non capisco|cosa\?|eh\?|boh\b|ma cosa|non mi hai risposto|non hai risposto|non mi piace come)/;
+  const POS = /^(?:s[iì]+|esatto|esattamente|giusto|vero|certo|certamente|perfetto|ottimo|bene|brava|bravo|bello|bellissimo|interessante|hai ragione|d'accordo|sono d'accordo|grazie|mi piace|che bello|wow|ok(?:ay)?|sicuro|proprio cos[iì])(?![\p{L}\p{N}])/u;   // \b di JS non vede le lettere accentate («sì»)
+  const NEG = /^(?:no+(?![\p{L}\p{N}])|non [eè] vero|non [eè] cos[iì]|sbagliato|sbagli|hai sbagliato|non hai capito|ma che dici|che dici|non c'entra|non ha senso|non capisco|cosa\?|eh\?|boh(?![\p{L}\p{N}])|ma cosa|non mi hai risposto|non hai risposto|non mi piace come)/u;
   function esito(testo, feedback) {
     if (feedback && feedback < 0) return -1;
     const t = String(testo || '').toLowerCase().replace(/[’`´]/g, "'").trim();
@@ -193,7 +195,8 @@ const J65P = (function () {
     const M = typeof joiMemoria65 !== 'undefined' ? joiMemoria65 : null;
     if (M) {
       try {
-        for (const c of chiaviStile(a.tratti)) hrr.push(['stile:' + c, 'accoglienza', M.scriviRisultato('stile:' + c, 'accoglienza', acc)]);
+        // lo stile impara solo dalle risposte in cui l'ha scelto (il ramo di recupero); le altre hanno il testo fissato dal ramo
+        if (a.ramo === 'retrieved') for (const c of chiaviStile(a.tratti)) hrr.push(['stile:' + c, 'accoglienza', M.scriviRisultato('stile:' + c, 'accoglienza', acc)]);
         hrr.push(['ramo:' + (GRUPPI[a.ramo] || 'recupero'), 'accoglienza', M.scriviRisultato('ramo:' + (GRUPPI[a.ramo] || 'recupero'), 'accoglienza', acc)]);
         if (valutazione) for (const k of SERIE) if (valutazione[k]) hrr.push(['previsione:' + k, 'vantaggio', M.scriviRisultato('previsione:' + k, 'vantaggio', valutazione[k].vantaggio)]);
       } catch (e) { console.warn('memoria HRR: risultato della previsione', e); }
