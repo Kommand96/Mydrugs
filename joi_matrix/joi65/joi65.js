@@ -215,3 +215,47 @@ function j65Biologia(v) {
   p.querySelector('#j65Chiudi').addEventListener('click', j65Chiudi);
   p.querySelectorAll('button[data-f]').forEach(b => b.addEventListener('click', () => Joi65.scarica(b.dataset.f, b.dataset.n)));
 })();
+
+// ---------------------------------------------------------------- Joi 6.5: memoria associativa HRR (memoria65.js + joi_hrr in WebAssembly)
+// I dati di Joi su di se' entrano nella memoria alla nascita; i fatti dell'utente e ogni turno entrano a ogni messaggio.
+const J65_FATTI_JOI = [['altezza', '1,69 m'], ['massa', '59 kg'], ['muscoli', '416'], ['articolazioni', '123'], ['segmenti del corpo', '103'],
+  ['occhi', 'marrone scuro'], ['capelli', 'castani, ondulati, a caschetto con la frangia'], ['corpo simulato con', 'MuJoCo 3.17, il maestro CMC e i riflessi spinali']];
+let joiMemoria65 = null, j65MemoriaErrore = null, j65MemoriaSalvata = null;
+// non blocca l'avvio: il blocco del modulo sta in fondo al documento, si aspetta che sia letto. Fino ad allora il salvataggio
+// della pagina conserva lo stato salvato in precedenza (j65MemoriaSalvata) invece di perderlo.
+async function joiMemoria65Avvio(salvato) {
+  j65MemoriaSalvata = salvato || null;
+  try {
+    if (!document.getElementById('j65_hrr_js'))
+      await new Promise(r => document.readyState !== 'loading' ? r() : document.addEventListener('DOMContentLoaded', r, { once: true }));
+    const fabbrica = new Function(j65Testo('j65_hrr_js') + '\nreturn JoiHRRWasm;')();
+    const W = await fabbrica();
+    const m = new Memoria65.Memoria(W);
+    let ok = false;
+    if (salvato) { try { ok = m.ripristina(salvato); } catch (e) { console.warn('memoria HRR: salvataggio non leggibile', e); ok = false; } }
+    if (ok) joiMemoria65 = m;
+    else { const m2 = new Memoria65.Memoria(W); m2.nascita(J65_FATTI_JOI); joiMemoria65 = m2; }
+    j65MemoriaSalvata = null;
+    if (typeof renderDiag === 'function') renderDiag(null);
+  } catch (e) { j65MemoriaErrore = e; joiMemoria65 = null; console.warn('memoria HRR non disponibile', e); }
+}
+function j65RicordoBrain(text) {
+  if (!joiMemoria65) return null;
+  try { return joiMemoria65.ricordoPerBrain(text, brain.d); } catch (e) { console.warn('memoria HRR', e); return null; }
+}
+function joiMemoria65Risposta(text) {
+  if (!joiMemoria65) return null;
+  try { return joiMemoria65.rispondi(text); } catch (e) { console.warn('memoria HRR', e); return null; }
+}
+function j65MemoriaDopoTurno(text, fatti, stato) {
+  if (!joiMemoria65) return;
+  try { joiMemoria65.dopoTurno(text, fatti, typeof dialogo64 !== 'undefined' ? dialogo64 : null, stato); } catch (e) { console.warn('memoria HRR', e); }
+}
+function memoriaLine() {
+  if (!joiMemoria65) return j65MemoriaErrore ? 'non disponibile (' + (j65MemoriaErrore.message || j65MemoriaErrore) + ')' : 'si avvia…';
+  const s = joiMemoria65.statistiche(), r = joiMemoria65.ultimoRicordo;
+  return s.tracce + ' tracce × 1024 neuroni (' + s.chiuse + ' chiuse) · ' + s.fatti + ' osservazioni, ' + s.episodi + ' turni, ' + s.relazioni + ' fatti'
+    + ' · rumore di lettura della traccia attiva ' + Math.sqrt(s.rumoreAttiva).toFixed(3) + ' (si chiude a ' + Math.sqrt(joiMemoria65.cfg.rumoreChiusura).toFixed(2) + ')'
+    + ' · r = ' + s.r + ' · ultima scrittura ' + s.ultimaScrittura.fatti + ' fatti in ' + s.ultimaScrittura.ms.toFixed(1) + ' ms'
+    + (r ? ' · il messaggio ha richiamato i turni ' + r.turni.join(', ') + ' (familiarità ' + r.familiarita.toFixed(2) + ')' : '');
+}

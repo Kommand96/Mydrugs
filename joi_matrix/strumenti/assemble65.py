@@ -4,7 +4,9 @@
 #    spinali in WebAssembly (motore_c/joi_pagina.c + joi_motore.c), in un Web Worker; pelle e capelli deformati sulla GPU;
 #  - Biologia: dal genotipo ai pigmenti e al colore, validazioni di ottica, occhio e pelle, molecole;
 #  - Modello fisico: il corpo MuJoCo sorgente (corpo/) e il corpo compilato del test cieco, da scaricare;
-#  - nel dialogo: movimenti a parole («fai uno squat», «inchinati», «ti do una spinta») e domande sul corpo.
+#  - nel dialogo: movimenti a parole («fai uno squat», «inchinati», «ti do una spinta») e domande sul corpo;
+#  - memoria associativa in tracce HRR da 1024 neuroni con il filtro di Kalman completo (hrr/joi_hrr.c in WebAssembly,
+#    joi65/memoria65.js): scritta a ogni turno, letta con l'inferenza bayesiana, consolidata nel sonno; al posto di Wassoc nel Brain.
 # uso: python3 strumenti/assemble65.py Joi_6_4_....html cartella_joi_matrix cartella_dati_pagina_corpo uscita.html
 #      (cartella_dati_pagina_corpo = uscita di esporta_pagina_corpo.py)
 import sys, os, io, json, gzip, base64, tarfile
@@ -115,6 +117,7 @@ rep_a("""    immagine('dati/pelle.png', true), immagine('dati/iride.png', true),
       """    immagine(J.url('j65_tex_pelle'), true), immagine(J.url('j65_tex_iride'), true), immagine(J.url('j65_tex_sclera'), true)]);""")
 blocco('j65_aspetto_html', asp.encode('utf-8'))
 blocco('j65_corpo_html', rb(R('joi65', 'corpo.html')))
+blocco('j65_hrr_js', rb(R('hrr', 'wasm', 'joi_hrr.js')))
 
 # ---------------------------------------------------------------- testo della pagina
 print('modifiche alla pagina…')
@@ -128,16 +131,20 @@ rep(" * - Nessuno script, font o risorsa e' caricato da reti esterne: il file e'
     " *   MuJoCo 3.17 (MyoSuite MyoBody, Apache-2.0; forma MakeHuman/MPFB2, CC0) con 416 muscoli, mosso dal maestro CMC e dai riflessi\n"
     " *   spinali in WebAssembly in un Web Worker; biologia dal genotipo ai pigmenti; il dialogo accetta movimenti a parole.\n"
     " * - Nessuno script, font o risorsa e' caricato da reti esterne: il file e' autonomo.")
-J65 = rd(R('joi65', 'joi65.js'))
+J65 = rd(R('joi65', 'memoria65.js')) + '\n' + rd(R('joi65', 'joi65.js'))
 rep("function renderDiag(d) {", J65 + "\nfunction renderDiag(d) {")
 rep("    ['sonno (6.4: consolidamento automatico)', sonnoLine()],",
-    "    ['sonno (6.4: consolidamento automatico)', sonnoLine()],\n    ['corpo (6.5: MuJoCo + CMC in WebAssembly)', corpoLine()],")
+    "    ['sonno (6.4: consolidamento automatico)', sonnoLine()],\n    ['corpo (6.5: MuJoCo + CMC in WebAssembly)', corpoLine()],\n"
+    "    ['memoria HRR (6.5: tracce olografiche, Kalman completo, lettura bayesiana)', memoriaLine()],")
 rep("try { dlg = joiDialogo().risposta(text, { rispondiDiretto",
-    "try { dlg = joiCorpo65(text) || joiDialogo().risposta(text, { rispondiDiretto")
+    "try { dlg = joiCorpo65(text) || joiMemoria65Risposta(text) || joiDialogo().risposta(text, { rispondiDiretto")
 rep("const PERSONA_NOTE = `Joi 6.4: ",
     "const PERSONA_NOTE = `Joi 6.5: Joi ha un corpo. Il pulsante «🧍 Corpo» in alto apre il suo aspetto (viso, pelle, occhi e capelli calcolati dalla fisica della luce), "
     "il corpo in movimento (416 muscoli simulati con MuJoCo, guidati da un controllore e dai riflessi spinali) e la biologia (dal genotipo al colore). "
-    "Puoi chiederle a parole di muoversi: «fai uno squat», «inchinati», «salutami con la mano», «apri le braccia», «ti do una spinta».\\n\\nJoi 6.4: ")
+    "Puoi chiederle a parole di muoversi: «fai uno squat», «inchinati», «salutami con la mano», «apri le braccia», «ti do una spinta». "
+    "Joi ricorda in una memoria associativa olografica: ogni turno e ogni fatto che le racconti si spargono su tracce da 1024 neuroni, scritti con un filtro "
+    "di Kalman completo e richiamati con l'inferenza bayesiana (con la probabilità di avere ragione). Chiedile «cosa mi piace?», «dove vivo?», "
+    "«cosa ricordi di me?», «abbiamo parlato di …?», «com'è fatta la tua memoria?». Nel sonno la memoria si consolida.\\n\\nJoi 6.4: ")
 # i blocchi di dati prima dei lessici della 6.4
 rep('<script type="application/json" id="kg64ml_en">', ''.join(blocchi) + '<script type="application/json" id="kg64ml_en">')
 
@@ -150,6 +157,36 @@ h = h.replace("wURL = URL.createObjectURL(new Blob([js, '\\n', el('j65_worker_js
 h = h.replace("const Joi65 = (function () {",
               "function j65Testo(id) { return new TextDecoder().decode(Uint8Array.from(atob(document.getElementById(id).textContent.trim()), c => c.charCodeAt(0))); }\nconst Joi65 = (function () {", 1)
 assert "j65Testo('j65_worker_js')" in h and "f.srcdoc = j65Testo(" in h
+
+# memoria HRR: avvio, turni, cervello, sonno, salvataggio
+rep("  renderPersonalityEditor();\n",
+    "  joiMemoria65Avvio(saved && saved.genome && !genomeMigrated ? saved.memoria65 : null);   // 6.5: in parallelo, non blocca l'avvio\n  renderPersonalityEditor();\n")
+rep("    sonno: sonnoStato,", "    sonno: sonnoStato,\n    memoria65: joiMemoria65 ? joiMemoria65.serializza() : j65MemoriaSalvata,   // 6.5: memoria associativa HRR (tracce, fattorizzazione, indice dei simboli)")
+rep("if (LS) { try { LS.setItem(STORE_KEY, JSON.stringify(payload)); } catch (ignored) {} }",
+    "if (LS) { try { LS.setItem(STORE_KEY, JSON.stringify(Object.assign({}, payload, { memoria65: null }))); } catch (ignored) {} }")
+rep("  const diag = brain.step(vec, reward);\n",
+    "  brain.memory.lungo = j65RicordoBrain(text);   // 6.5: il ricordo associativo entra nel termine a lungo termine\n"
+    "  const diag = brain.step(vec, reward);\n  brain.memory.lungo = null;\n  const j65Stato = brain.s.slice();\n")
+rep("  sonnoDopoTurno();   // 6.4: il sistema decide se e' ora di dormire",
+    "  j65MemoriaDopoTurno(text, obs && obs.facts, j65Stato);   // 6.5: il turno e i fatti nella memoria HRR\n  sonnoDopoTurno();   // 6.4: il sistema decide se e' ora di dormire")
+rep("  const diag = brain.step(textEmbed(text, brain.inputDim), Math.tanh((text.match(/[!?]/g) || []).length * 0.3));\n",
+    "  brain.memory.lungo = j65RicordoBrain(text);\n"
+    "  const diag = brain.step(textEmbed(text, brain.inputDim), Math.tanh((text.match(/[!?]/g) || []).length * 0.3));\n"
+    "  brain.memory.lungo = null;\n  j65MemoriaDopoTurno(text, [], brain.s.slice());\n")
+rep("    this.Wassoc = Array.from({ length: dVal }, () => zeros(dKey));",
+    "    // 6.5: il termine a lungo termine non e' piu' Wassoc (mai scritto: era sempre zero) ma il ricordo della memoria HRR,\n"
+    "    // messo qui dalla pagina prima di ogni passo sul messaggio dell'utente (null = nessun ricordo)\n    this.lungo = null;")
+rep("      const lt = matVec(this.Wassoc, query);\n      return { out: lt, w: [] };",
+    "      return { out: this.lungo ? this.lungo.slice() : zeros(this.dVal), w: [] };")
+rep("    const longTerm = matVec(this.Wassoc, query);\n    return { out: shortTerm.map((x, j) => x + longTerm[j]), w };",
+    "    const longTerm = this.lungo;\n    return { out: longTerm ? shortTerm.map((x, j) => x + longTerm[j]) : shortTerm, w };")
+rep("ages: brain.memory.ages, salience: brain.memory.salience, Wassoc: brain.memory.Wassoc,",
+    "ages: brain.memory.ages, salience: brain.memory.salience,")
+rep("Math.sqrt(this.memory.Wassoc.reduce((s, row) => s + row.reduce((a, x) => a + x * x, 0), 0))) - 0.5);",
+    "(typeof joiMemoria65 !== 'undefined' && joiMemoria65 ? joiMemoria65.statistiche().fatti : 0) / 1024) - 0.5);   // 6.5: carico della memoria HRR")
+rep("    const T1 = currentPersonality().tratti();",
+    "    if (typeof joiMemoria65 !== 'undefined' && joiMemoria65) { try { lines.push(...joiMemoria65.sonno()); } catch (e) { console.warn('memoria HRR', e); } }\n"
+    "    const T1 = currentPersonality().tratti();")
 
 print('scrittura…')
 open(DST, 'w', encoding='utf-8').write(h)

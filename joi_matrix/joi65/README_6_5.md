@@ -15,6 +15,13 @@ Pagina: `Joi_6_5_corpo_aspetto_movimento_gpl-3.0.html`. Si apre direttamente nel
    - domande sul corpo: «quanto sei alta?», «quanto pesi?», «quanti muscoli hai?», «di che colore sono i tuoi occhi?», «che capelli hai?».
 
    Quando un movimento finisce, Joi scrive nella conversazione com'è andato: se è caduta, l'errore e la velocità.
+6. **Memoria associativa olografica** (sezione 8). Ogni turno e ogni fatto che racconti si spargono su tracce da 1024 neuroni (HRR), scritte con un **filtro di Kalman completo** (covarianza 1024 × 1024, in C compilato in WebAssembly) e lette con l'**inferenza bayesiana**:
+   - le risposte dicono anche la probabilità di avere ragione;
+   - quando una traccia è troppo piena se ne apre una nuova (neurogenesi);
+   - nel sonno la memoria si consolida;
+   - il ricordo entra anche nel Brain, al posto di `Wassoc`, che non veniva mai scritto.
+
+   Puoi chiederle «cosa mi piace?», «dove vivo?», «cosa ricordi di me?», «cosa sai di te?», «abbiamo parlato di …?», «com'è fatta la tua memoria?».
 
 Si apre con il pulsante **🧍 Corpo** in alto. I dati del corpo sono in blocchi compressi dentro la pagina e si leggono solo quando servono, quindi l'avvio della parte 6.4 non rallenta.
 
@@ -87,11 +94,17 @@ Si apre con il pulsante **🧍 Corpo** in alto. I dati del corpo sono in blocchi
 
 ## 5. Cosa non cambia
 
-La parte 6.4 è identica: il codice del mondo, del dialogo, delle lingue, del sonno, del genoma e della personalità non è stato toccato.
+La parte 6.4 è identica: il codice del mondo, del dialogo, delle lingue, del genoma e della personalità non è stato toccato.
 
 Le uniche modifiche sono:
-- la risposta passa prima per il riconoscitore del corpo, che risponde solo a movimenti e domande sul corpo;
-- una riga in più nello stato interno;
+- la risposta passa prima per il riconoscitore del corpo, che risponde solo a movimenti e domande sul corpo, e poi per le domande sulla memoria (sezione 8);
+- la memoria HRR:
+  - si scrive dopo ogni turno;
+  - entra nel termine a lungo termine della memoria del Brain, al posto di `Wassoc`, che valeva sempre zero;
+  - il gene C6 (ippocampo) nel sonno segue il suo carico invece della norma di `Wassoc`, che era sempre zero;
+  - nel sonno si consolida;
+  - si salva con il resto dello stato;
+- due righe in più nello stato interno;
 - il titolo e la nota.
 
 La misura di regressione è nella sezione 7.

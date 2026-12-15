@@ -28,6 +28,7 @@ Isaac Sim e Omniverse sono proprietari e richiedono una GPU RTX.
 | `biologia/` | dal genotipo al colore: pigmenti, ottica Monte Carlo di pelle e occhio, occhio e pelle funzionali |
 | `pagina/aspetto.html` | pelle, occhi e capelli di Joi nel browser (WebGL2) |
 | `joi65/` | **Joi 6.5**: la 6.4 con dentro corpo, aspetto, biologia e modello fisico, in un solo file (vedi sotto) |
+| `hrr/` | memoria associativa di Joi 6.5: tracce olografiche (HRR) con il filtro di Kalman completo in C/WebAssembly, lettura bayesiana, misure (vedi [`hrr/README.md`](hrr/README.md)) |
 | `strumenti/foto_corpo.py` | foto del corpo con il rendering software di MuJoCo |
 | `strumenti/video_cmc.py` | video del corpo mosso dal CMC con i soli muscoli |
 | `matrix/cmc.py` | **Computed Muscle Control** (come in OpenSim) per MuJoCo |
@@ -514,6 +515,20 @@ La 6.5 è la Joi 6.4 completa con dentro il corpo, in un solo file HTML. I detta
 
 Joi accetta anche movimenti a parole («fai uno squat», «inchinati», «ti do una spinta») e domande sul corpo.
 
+**Memoria associativa olografica** (`hrr/`, `joi65/memoria65.js`):
+- ogni turno e ogni fatto raccontato si spargono su tracce da 1024 neuroni, scritte con un filtro di Kalman a covarianza piena in WebAssembly e lette con l'inferenza bayesiana;
+- una traccia piena si chiude e se ne apre un'altra (neurogenesi);
+- il ricordo entra nel Brain al posto di `Wassoc`, che era sempre zero;
+- nel sonno: oblio, scelta del rumore per evidenza marginale, fattorizzazione esatta.
+
+Prova cieca su frasi italiane vere, 1000 turni:
+- precisione 0,995 e richiamo 1,000 sugli episodi;
+- «ne abbiamo parlato?» giusto al 100% sia per le parole dette sia per quelle mai dette;
+- fatti con correzioni giusti al 100%;
+- l'HRR classica con la stessa lettura fa 0,882, 0,970, 97,8%, 84,7% e 99,1%.
+
+Dettagli in [`hrr/README.md`](hrr/README.md).
+
 | Strumento | Cosa fa |
 |---|---|
 | `motore_c/joi_pagina.c`, `compila_wasm_pagina.sh` | il motore per la pagina: un solo file JS con il `.wasm` dentro. Il ciclo è quello del test cieco, a passi di 10 ms (`joi_avvia`/`joi_passo` in `joi_motore.c`; `joi_prova` è la stessa sequenza e dà risultati identici) |
@@ -554,6 +569,7 @@ OMP_NUM_THREADS=1 python matrix/addestra.py corpo/joi_corpo.xml risultati 4   # 
 python strumenti/esporta_motore_c.py corpo/joi_corpo.xml motore_c/dati   # corpo, parametri, episodi per il C
 (cd motore_c && make && ./prova_nativa dati)                              # test cieco in C nativo
 (cd motore_c && EMSDK=/percorso/emsdk ./compila_wasm.sh && node wasm/prova_wasm.js dati)   # in WebAssembly
+(cd hrr && EMSDK=/percorso/emsdk ./compila_wasm_hrr.sh && node tempi_wasm.js)              # memoria HRR in WebAssembly
 OMP_NUM_THREADS=1 python matrix/prova_integrata.py corpo/joi_corpo.xml risultati/rete_motoria_joi.npz risultati_integrati/test_cieco.json 4   # sistema motorio integrato (~1 h)
 OMP_NUM_THREADS=1 python matrix/addestra_grande.py corpo/joi_corpo.xml risultati_v8 4 risultati_v7/dati_dagger.npz   # terzo tentativo (~6 h, riprende da solo)
 MUJOCO_GL=osmesa python strumenti/video_cmc.py corpo/joi_corpo.xml video.mp4 squat,saluto
