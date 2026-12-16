@@ -1,4 +1,4 @@
-// Prova nel browser del sé predittore di Joi 6.5: gnomon in Pyodide, previsioni, valutazioni, memoria HRR, stile, salvataggio.
+// Prova nel browser del sé predittore di Joi 6.5: gnomon (in JavaScript), previsioni, valutazioni, memoria HRR, stile, salvataggio.
 // Uso: node fumo_previsione65.js pagina.html cartella_uscita
 const { chromium } = require('playwright'); const fs = require('fs');
 const F = process.argv[2], OUT = process.argv[3];
@@ -27,7 +27,8 @@ async function ask(pg, q) {
   log.avvio = await pg.evaluate(() => J65P.stato());
   const conv = ['Ciao', 'Mi piace la montagna', 'Sì, esatto!', 'Oggi ho camminato molto in montagna', 'No, non è vero', 'Che cosa pensi del mare?',
     'Interessante, grazie', 'Il mare d\'inverno è bellissimo', 'Ma che dici?', 'Raccontami qualcosa', 'Bello!', 'Le stelle di notte mi fanno pensare',
-    'Hai ragione', 'Il tempo passa in fretta', 'Non ha senso', 'Come vanno le tue previsioni?'];
+    'Hai ragione', 'Il tempo passa in fretta', 'Non ha senso', 'Oggi sono molto felice, ho superato l\'esame', 'Sono un po\' triste e stanca',
+    'Thank you so much, that is wonderful', 'Come vanno le tue previsioni?'];
   for (const q of conv) {
     const r = await ask(pg, q);
     r.se = await pg.evaluate(() => { const s = J65P.stato(); return s.ultimo ? { previsti: s.ultimo.previsti, reali: s.ultimo.reali, accoglienza: s.ultimo.accoglienza, registro: s.ultimo.registro, ramo: s.ultimo.ramo,
@@ -47,6 +48,7 @@ async function ask(pg, q) {
   });
   log.stile = await pg.evaluate(() => Object.fromEntries(['conversazionale', 'naturale', 'aforisma'].map(r => [r, J65P.fattoreStile(r)])));
   log.WpredSelf = await pg.evaluate(() => ({ nelBrain: 'WpredSelf' in brain, nelSalvataggio: JSON.stringify(serializeAll()).includes('WpredSelf') }));
+  log.byte_salvataggio_previsione = await pg.evaluate(() => JSON.stringify(J65P.serializza()).length);
   log.sonno = await pg.evaluate(() => { const r = sonno('prova'); return r ? r.lines.filter(l => /memoria HRR/.test(l)) : null; });
   await pg.evaluate(() => saveAll()); await pg.waitForTimeout(3000);
   await pg.evaluate(() => saveInFlight);
@@ -60,7 +62,7 @@ async function ask(pg, q) {
   await pg.screenshot({ path: OUT + '/fumo_previsione.png', fullPage: false });
   await browser.close();
   fs.writeFileSync(OUT + '/fumo_previsione65.json', JSON.stringify(log, null, 1));
-  for (const r of log.turni) console.log((r.dopoRicarica ? '[ricarica] ' : '') + r.q + ' -> ' + r.t.slice(0, 90) + '  (' + r.ms + ' ms)' + (r.se ? ' | acc ' + r.se.accoglienza + ' ' + r.se.registro + ' gnomon ' + (r.se.gnomon ? 'sì' : 'no') : ''));
+  for (const r of log.turni) console.log((r.dopoRicarica ? '[ricarica] ' : '') + r.q + ' -> ' + r.t.slice(0, 90) + '  (' + r.ms + ' ms)' + (r.se ? ' | acc ' + r.se.accoglienza.toFixed(2) + ' emo ' + r.se.reali.emozione.toFixed(2) + ' esito ' + r.se.reali.esito + ' ' + r.se.registro + ' gnomon ' + (r.se.gnomon ? 'sì' : 'no') : ''));
   console.log('linea:', log.linea);
   console.log('hrr:', JSON.stringify(log.hrr.risultati));
   console.log('stile:', JSON.stringify(log.stile), 'WpredSelf:', JSON.stringify(log.WpredSelf));

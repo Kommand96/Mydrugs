@@ -7,11 +7,13 @@
 //       esito           reazione esplicita dell'utente alla risposta: +1 approva, −1 corregge o contesta, 0 nessuna;
 //       eco             quota delle parole di contenuto della risposta che l'utente riprende nel messaggio dopo (0–1);
 //       coinvolgimento  log(1 + parole) del messaggio dopo;
-//       sorpresa        l'errore di previsione dell'ingresso del Brain sul messaggio dopo (predErrIn).
-//  2. ANALISI E VALUTAZIONE CON GNOMON. La previsione va a gnomon-forecast 1.4.0 (Python, Apache-2.0) che gira nella pagina
-//     dentro Pyodide (CPython 3.13 in WebAssembly): gnomon la registra nel suo registro SQLite a sola aggiunta come
-//     esecuzione del fornitore «joi_se», insieme a due riferimenti (ultimo valore, media storica) sulla stessa richiesta;
-//     al messaggio dopo aggiunge i valori reali, valuta ogni esecuzione (errore assoluto) e le confronta (joi65/previsione65.py).
+//       sorpresa        l'errore di previsione dell'ingresso del Brain sul messaggio dopo (predErrIn);
+//       emozione        valenza emotiva del messaggio dopo (−1 … +1) letta col lessico del dialogo della 6.4.
+//  2. ANALISI E VALUTAZIONE CON GNOMON. La previsione va a gnomon-forecast 1.4.0 (Apache-2.0), nella parte che serve qui
+//     riscritta in JavaScript (gnomon65.js; prima girava il Python vero dentro Pyodide, ora c'è una prova di parità che dà
+//     gli stessi numeri bit per bit): gnomon la registra nel suo registro a sola aggiunta come esecuzione del fornitore
+//     «joi_se», insieme a due riferimenti (ultimo valore, media storica) sulla stessa richiesta; al messaggio dopo aggiunge
+//     i valori reali, valuta ogni esecuzione (errore assoluto) e le confronta (adattatore di riferimento: previsione65.py).
 //  3. APPRENDIMENTO NEI NEURONI. L'errore aggiorna la lettura V (regola delta normalizzata, NLMS): il sé impara a prevedere.
 //  4. MEMORIA HRR. I risultati finali vanno nella memoria associativa olografica come fatti della relazione
 //     «risultato_previsione» (classe «risultato della previsione»), con peso alto (4 contro 1 di un fatto raccontato):
@@ -25,12 +27,13 @@
 //  5. STILE. Nella scelta fra le frasi già pertinenti, ogni frase candidata vale il prodotto, sui suoi tre tratti, di
 //     1 + 0,3 × (accoglienza media letta dalla memoria HRR), per i tratti con almeno 3 risultati: lo stile di Joi si sposta
 //     verso ciò che è stato accolto meglio.
-// L'accoglienza è una regola scritta a mano (non tarata): l'esito esplicito se c'è; altrimenti +0,5 se l'utente riprende
-// parole della risposta, −0,25 se non ne riprende nessuna.
+// L'accoglienza è una regola scritta a mano (non tarata): se c'è una reazione esplicita, esito + 0,3 × emozione; altrimenti
+// 0,6 × emozione + 0,4 se l'utente riprende parole della risposta (−0,2 se non ne riprende nessuna). La reazione esplicita
+// usa le espressioni del dialogo della 6.4 per lingua (correzione, grazie, complimento) e, in italiano, quelle di questo file.
 const J65P = (function () {
-  const SERIE = ['esito', 'eco', 'coinvolgimento', 'sorpresa'];
-  const NEUTRI = { esito: 0, eco: 0, coinvolgimento: 1.5, sorpresa: 1 };
-  const LIMITI = { esito: [-1, 1], eco: [0, 1], coinvolgimento: [0, 6], sorpresa: [0, 10] };
+  const SERIE = ['esito', 'eco', 'coinvolgimento', 'sorpresa', 'emozione'];
+  const NEUTRI = { esito: 0, eco: 0, coinvolgimento: 1.5, sorpresa: 1, emozione: 0 };
+  const LIMITI = { esito: [-1, 1], eco: [0, 1], coinvolgimento: [0, 6], sorpresa: [0, 10], emozione: [-1, 1] };
   const REGISTRI = ['conversazionale', 'naturale', 'aforisma'];
   const GRUPPI = { retrieved: 'recupero', nomaterial: 'recupero', stub: 'recupero', dialogo: 'diretta', mondo: 'diretta', knowledge: 'diretta',
     'knowledge-abstain': 'diretta', calc: 'diretta', command: 'diretta', derived: 'diretta', ack: 'conferma', estero: 'diretta' };
@@ -50,25 +53,46 @@ const J65P = (function () {
   // ------------------------------------------------------------ misure del turno dopo
   const POS = /^(?:s[iì]+|esatto|esattamente|giusto|vero|certo|certamente|perfetto|ottimo|bene|brava|bravo|bello|bellissimo|interessante|hai ragione|d'accordo|sono d'accordo|grazie|mi piace|che bello|wow|ok(?:ay)?|sicuro|proprio cos[iì])(?![\p{L}\p{N}])/u;   // \b di JS non vede le lettere accentate («sì»)
   const NEG = /^(?:no+(?![\p{L}\p{N}])|non [eè] vero|non [eè] cos[iì]|sbagliato|sbagli|hai sbagliato|non hai capito|ma che dici|che dici|non c'entra|non ha senso|non capisco|cosa\?|eh\?|boh(?![\p{L}\p{N}])|ma cosa|non mi hai risposto|non hai risposto|non mi piace come)/u;
-  function esito(testo, feedback) {
+  // il lessico del dialogo della 6.4 (dialogo64.js), per lingua: correzione, grazie, complimento, gioia, tristezza
+  const senzaPunt = t => String(t || '').toLowerCase().replace(/[’`´]/g, "'").replace(/[?!.;:,«»"()¿¡„“”]/g, ' ').replace(/\s+/g, ' ').trim();
+  function lessico(lingua) {
+    const D = typeof Dialogo64 !== 'undefined' ? Dialogo64 : null;
+    return D && D.LINGUE ? D.LINGUE[lingua || 'it'] || D.LINGUE.it : null;
+  }
+  function esito(testo, feedback, lingua) {
     if (feedback && feedback < 0) return -1;
-    const t = String(testo || '').toLowerCase().replace(/[’`´]/g, "'").trim();
-    if (NEG.test(t)) return -1;
-    if (POS.test(t)) return 1;
+    const L = lessico(lingua), t = senzaPunt(testo);
+    if (L && L.correzione && L.correzione.test(t)) return -1;
+    if (!lingua || lingua === 'it') {
+      const u = String(testo || '').toLowerCase().replace(/[’`´]/g, "'").trim();
+      if (NEG.test(u)) return -1;
+      if (POS.test(u)) return 1;
+    }
+    if (L && ((L.grazie && L.grazie.test(t)) || (L.complimento && L.complimento.test(t)))) return 1;
     return 0;
   }
-  function misure(testo, rispostaPrec, diag, feedback) {
+  // valenza emotiva del messaggio in [-1, 1], come la legge il dialogo della 6.4: eventi raccontati (gioia +1, tristezza −1)
+  // più, in italiano, il lessico emotivo (0,6 · tanh(1,2 · (positive − negative − rabbia)))
+  function emozione(testo, lingua) {
+    const L = lessico(lingua);
+    if (!L || typeof joiDialogo !== 'function') return 0;
+    try { const v = joiDialogo().emozione(senzaPunt(testo), L); return isFinite(v) ? clip(v, -1, 1) : 0; } catch (e) { return 0; }
+  }
+  function misure(testo, rispostaPrec, diag, feedback, lingua) {
     const pc = Memoria65.paroleContenuto;
     const r = pc(rispostaPrec || ''), u = new Set(pc(testo));
     const parole = String(testo || '').split(/\s+/).filter(Boolean).length;
     return {
-      esito: esito(testo, feedback),
+      esito: esito(testo, feedback, lingua),
       eco: r.length ? r.filter(w => u.has(w)).length / r.length : 0,
       coinvolgimento: Math.log(1 + parole),
       sorpresa: diag && isFinite(diag.predErrIn) ? diag.predErrIn : NEUTRI.sorpresa,
+      emozione: emozione(testo, lingua),
     };
   }
-  const accoglienza = m => clip(m.esito !== 0 ? m.esito : (m.eco > 0 ? 0.5 : -0.25), -1, 1);
+  // accoglienza (regola scritta a mano, non tarata): la reazione esplicita domina e l'emozione la sfuma; senza reazione esplicita
+  // contano l'emozione del messaggio e se l'utente riprende parole della risposta
+  const accoglienza = m => clip(m.esito !== 0 ? m.esito + 0.3 * (m.emozione || 0) : 0.6 * (m.emozione || 0) + (m.eco > 0 ? 0.4 : -0.2), -1, 1);
 
   // ------------------------------------------------------------ il sé come modello di predizione (nei neuroni)
   function SePredittore(d) {
@@ -109,53 +133,37 @@ const J65P = (function () {
   };
   SePredittore.prototype.serializza = function () { return { d: this.d, V: this.V, turni: this.turni, errMedio: this.errMedio }; };
   SePredittore.prototype.ripristina = function (s) {
-    if (!s || s.d !== this.d || !Array.isArray(s.V) || s.V.length !== SERIE.length || s.V[0].length !== this.n) return false;
-    this.V = s.V; this.turni = s.turni || 0; this.errMedio = s.errMedio || this.errMedio; return true;
+    if (!s || s.d !== this.d || !Array.isArray(s.V) || !s.V.length || s.V.length > SERIE.length || s.V[0].length !== this.n) return false;
+    // un salvataggio con meno serie (prima di «emozione»): le serie nuove partono dal loro valore neutro
+    this.V = s.V.concat(this.V.slice(s.V.length));
+    if (Array.isArray(s.errMedio)) s.errMedio = s.errMedio.concat(this.errMedio.slice(s.errMedio.length)); this.turni = s.turni || 0; this.errMedio = s.errMedio || this.errMedio; return true;
   };
 
-  // ------------------------------------------------------------ gnomon in Pyodide (WebAssembly)
-  const BASE = 'https://joi.locale/pyodide/';   // indirizzo fittizio: nessuna richiesta esce dalla pagina
-  let py = null, previsore = null, errore = null, avvio = null, msAvvio = 0;
-  async function avviaGnomon(salvato) {
-    const t0 = performance.now();
-    const testo = async id => new TextDecoder().decode(await Joi65.bin(id));
-    // pyodide.asm.js definisce _createPyodideModule; pyodide.js definisce loadPyodide
-    (0, eval)(await testo('j65_pyodide_asm_js') + '\n//# sourceURL=pyodide.asm.js');
-    (0, eval)(await testo('j65_pyodide_js') + '\n//# sourceURL=pyodide.js');
-    const file = { 'pyodide.asm.wasm': [await Joi65.bin('j65_pyodide_wasm'), 'application/wasm'],
-      'python_stdlib.zip': [await Joi65.bin('j65_pyodide_stdlib'), 'application/zip'] };
-    const fetchVero = window.fetch;
-    window.fetch = function (u, o) {
-      const s = typeof u === 'string' ? u : u instanceof URL ? u.href : (u && u.url) || String(u || '');   // Pyodide passa anche oggetti URL
-      if (s.startsWith(BASE)) {
-        const f = file[s.slice(BASE.length)];
-        return Promise.resolve(f ? new Response(f[0], { status: 200, headers: { 'Content-Type': f[1] } }) : new Response('', { status: 404 }));
-      }
-      return fetchVero.call(this, u, o);
-    };
+  // ------------------------------------------------------------ gnomon (gnomon65.js: il sottoinsieme di gnomon-forecast 1.4.0 riscritto in JS)
+  let previsore = null, errore = null, msAvvio = 0;
+  // salvataggi della versione con Pyodide (versione 1): il registro SQLite non si legge più, ma orologio, storie e totali
+  // cumulati hanno la stessa forma e si conservano
+  function daPyodide(g) {
     try {
-      // se l'istanza WebAssembly non parte, loadPyodide non risponde piu': dopo 3 minuti e' un errore visibile
-      py = await Promise.race([
-        loadPyodide({ indexURL: BASE, lockFileContents: await testo('j65_pyodide_lock'), packageBaseUrl: BASE,
-          stdLibURL: BASE + 'python_stdlib.zip', stdout: () => {}, stderr: m => console.warn('pyodide', m) }),
-        new Promise((_, no) => setTimeout(() => no(new Error('Pyodide non si è avviato in 3 minuti')), 180000))]);
-    } finally { window.fetch = fetchVero; }
-    const site = py.runPython('import sysconfig; sysconfig.get_paths()["purelib"]');
-    py.unpackArchive(new Uint8Array(await Joi65.bin('j65_whl_sqlite3')), 'zip', { extractDir: site });
-    py.unpackArchive(new Uint8Array(await Joi65.bin('j65_whl_gnomon')), 'zip', { extractDir: site });
-    py.FS.writeFile(site + '/previsione65.py', await testo('j65_previsione_py'));
-    const mod = py.pyimport('previsione65');
-    previsore = mod.avvia();
-    if (salvato && salvato.gnomon) {
-      try { previsore.importa(salvato.gnomon.stato, salvato.gnomon.db || null); }
-      catch (e) { console.warn('gnomon: registro salvato non leggibile, ne apro uno nuovo', e); previsore = mod.avvia(); }
+      const s = typeof g.stato === 'string' ? JSON.parse(g.stato) : g.stato;
+      return new Gnomon65.Previsore({ orologio: s.orologio || 0, storie: s.storie || {}, totali: s.totali || {} });
+    } catch (e) { return null; }
+  }
+  function avviaGnomon(salvato) {
+    const t0 = performance.now();
+    previsore = null;
+    const g = salvato && salvato.gnomon;
+    if (g) {
+      try { previsore = salvato.versione === 2 ? Gnomon65.Previsore.importa(g) : daPyodide(g); }
+      catch (e) { console.warn('gnomon: registro salvato non leggibile, ne apro uno nuovo', e); }
     }
+    if (!previsore) previsore = new Gnomon65.Previsore();
     msAvvio = Math.round(performance.now() - t0);
     return previsore;
   }
 
   // ------------------------------------------------------------ stato della pagina
-  let se = null, attesa = null, ultimo = null, salvatoGnomon = null, seSalvato = null;
+  let se = null, attesa = null, ultimo = null, seSalvato = null;
   const storico = [];   // ultimi risultati (per la diagnostica e le misure)
   function assicura() {
     const d = typeof brain !== 'undefined' && brain ? brain.d : 0;
@@ -167,28 +175,21 @@ const J65P = (function () {
     return se;
   }
   function avvia(salvato) {
-    salvatoGnomon = salvato || null;
-    seSalvato = salvato && salvato.se || null; se = null;
-    avvio = (async () => {
-      if (!document.getElementById('j65_pyodide_wasm'))
-        await new Promise(r => document.readyState !== 'loading' ? r() : document.addEventListener('DOMContentLoaded', r, { once: true }));
-      try { await avviaGnomon(salvato); salvatoGnomon = null; }
-      catch (e) { errore = e; console.warn('gnomon/pyodide non disponibile', e); }
-      if (typeof renderDiag === 'function') try { renderDiag(null); } catch (e) {}
-    })();
-    return avvio;
+    seSalvato = salvato && salvato.se || null; se = null; errore = null;
+    try { avviaGnomon(salvato); } catch (e) { errore = e; previsore = null; console.warn('gnomon non disponibile', e); }
+    return Promise.resolve(previsore);
   }
 
   // inizio del turno dopo: valori reali, valutazione di gnomon, apprendimento, memoria HRR
-  function osserva(testo, diag, feedback) {
+  function osserva(testo, diag, feedback, lingua) {
     const s = assicura();
     if (!s || !attesa) return null;
     const a = attesa; attesa = null;
-    const reali = misure(testo, a.risposta, diag, feedback);
+    const reali = misure(testo, a.risposta, diag, feedback, lingua);
     const err = s.impara(a.x, a.previsti, reali);
     let valutazione = null;
     if (previsore && a.gnomon) {
-      try { valutazione = JSON.parse(previsore.osserva(JSON.stringify({ reali, scale: Object.fromEntries(SERIE.map(k => [k, LIMITI[k][1] - LIMITI[k][0]])) }))); }
+      try { valutazione = previsore.osserva({ reali, scale: Object.fromEntries(SERIE.map(k => [k, LIMITI[k][1] - LIMITI[k][0]])) }); }
       catch (e) { console.warn('gnomon: valutazione non riuscita', e); }
     }
     const acc = accoglienza(reali), hrr = [];
@@ -215,7 +216,7 @@ const J65P = (function () {
     const t = tratti(risposta, registro), x = s.caratteristiche(brain.s, t, ramo), previsti = s.prevedi(x);
     let g = null;
     if (previsore) {
-      try { g = JSON.parse(previsore.prevedi(JSON.stringify({ punti: previsti, neutri: NEUTRI }))); }
+      try { g = previsore.prevedi({ punti: Object.assign({}, previsti), neutri: NEUTRI }); }
       catch (e) { console.warn('gnomon: previsione non registrata', e); }
     }
     attesa = { x, previsti, risposta, registro: t.registro, tratti: t, ramo, gnomon: g };
@@ -235,21 +236,18 @@ const J65P = (function () {
     return chiaviStile(tratti(testo || '', registro)).reduce((f, c) => f * fattoreTratto(c), 1);
   }
   function serializza() {
-    let gn = salvatoGnomon && salvatoGnomon.gnomon || null;
-    if (previsore) {
-      try { const r = previsore.esporta(); const st = r.get(0), db = r.get(1); gn = { stato: st, db: db.toJs() }; r.destroy(); if (db.destroy) db.destroy(); }
-      catch (e) { console.warn('gnomon: salvataggio', e); }
-    }
-    return { versione: 1, se: se ? se.serializza() : seSalvato, gnomon: gn };
+    let gn = null;
+    if (previsore) try { gn = previsore.esporta(); } catch (e) { console.warn('gnomon: salvataggio', e); }
+    return { versione: 2, se: se ? se.serializza() : seSalvato, gnomon: gn };
   }
-  function riassunto() { return previsore ? JSON.parse(previsore.riassunto()) : null; }
+  function riassunto() { return previsore ? previsore.riassunto() : null; }
   function linea() {
-    const st = errore ? 'gnomon non disponibile (' + (errore.message || errore) + ')' : previsore ? 'gnomon 1.4.0 in Pyodide (WebAssembly), avviato in ' + msAvvio + ' ms' : 'gnomon si avvia…';
+    const st = errore ? 'gnomon non disponibile (' + (errore.message || errore) + ')' : previsore ? 'gnomon 1.4.0 (in JavaScript, parità bit per bit col Python), avviato in ' + msAvvio + ' ms' : 'gnomon non avviato';
     if (!se || !se.turni) return st + ' · nessuna previsione valutata ancora';
     const R = riassunto(), u = ultimo;
     const ab = R ? SERIE.filter(k => R.serie[k]).map(k => k + ' ' + (R.serie[k].abilita >= 0 ? '+' : '') + R.serie[k].abilita.toFixed(2)).join(', ') : '—';
     return st + ' · ' + se.turni + ' previsioni valutate · abilità rispetto al riferimento migliore: ' + ab
-      + (u ? ' · ultimo turno: previsto eco ' + u.previsti.eco.toFixed(2) + ' / reale ' + u.reali.eco.toFixed(2) + ', esito ' + u.previsti.esito.toFixed(2) + ' / ' + u.reali.esito
+      + (u ? ' · ultimo turno: previsto eco ' + u.previsti.eco.toFixed(2) + ' / reale ' + u.reali.eco.toFixed(2) + ', esito ' + u.previsti.esito.toFixed(2) + ' / ' + u.reali.esito + ', emozione ' + u.previsti.emozione.toFixed(2) + ' / ' + u.reali.emozione.toFixed(2)
         + ', accoglienza ' + u.accoglienza.toFixed(2) + ' (' + chiaviStile(u.tratti).join(', ') + ')' : '')
       + ' · stile: ' + [...REGISTRI.map(r => 'registro:' + r), ...LUNGHEZZE.map(l => 'lunghezza:' + l), 'forma:domanda', 'forma:affermazione']
         .map(c => c.split(':')[1] + ' ×' + fattoreTratto(c).toFixed(2)).join(', ');
@@ -260,13 +258,13 @@ const J65P = (function () {
     const t = String(testo || '').toLowerCase().replace(/[?!.;:,«»"()]/g, ' ').replace(/\s+/g, ' ').trim();
     if (!RE_DOM.test(t)) return null;
     const R = riassunto();
-    if (!se || !se.turni) return { atto: 'previsione', testo: 'Dopo ogni mia risposta provo a prevedere come reagirai: se mi darai ragione o mi correggerai, quante mie parole riprenderai, quanto scriverai e quanto mi sorprenderai. Non ho ancora previsioni valutate.' };
+    if (!se || !se.turni) return { atto: 'previsione', testo: 'Dopo ogni mia risposta provo a prevedere come reagirai: se mi darai ragione o mi correggerai, quante mie parole riprenderai, quanto scriverai, quanto mi sorprenderai e con che umore mi risponderai. Non ho ancora previsioni valutate.' };
     const ab = R ? SERIE.filter(k => R.serie[k]).map(k => k + ' ' + Math.round(100 * R.serie[k].abilita) + '%') : [];
     return { atto: 'previsione', testo: 'Dopo ogni risposta prevedo come reagirai, e gnomon confronta la mia previsione con quello che succede davvero e con due previsioni di riferimento. '
       + 'Finora ho ' + se.turni + ' previsioni valutate' + (ab.length ? '; la mia abilità rispetto al riferimento migliore (0% = come lui, più alto = meglio) è: ' + ab.join(', ') : '') + '. '
       + 'Ogni risultato lo metto nella mia memoria olografica, e uso come sono state accolte le mie risposte per scegliere lo stile.' };
   }
-  return { avvia, osserva, prevedi, fattoreStile, fattoreTratto, tratti, serializza, riassunto, linea, rispondi, misure, esito, accoglienza, SePredittore, SERIE, CFG,
+  return { avvia, osserva, prevedi, fattoreStile, fattoreTratto, tratti, serializza, riassunto, linea, rispondi, misure, esito, emozione, accoglienza, SePredittore, SERIE, CFG,
     stato: () => ({ pronto: !!previsore, errore: errore ? String(errore.message || errore) : null, msAvvio, turni: se ? se.turni : 0, ultimo, storico,
       attesa: attesa ? { registro: attesa.registro, tratti: attesa.tratti, ramo: attesa.ramo, previsti: attesa.previsti, gnomon: !!attesa.gnomon } : null }) };
 })();

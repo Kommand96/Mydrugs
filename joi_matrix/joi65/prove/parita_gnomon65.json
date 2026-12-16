@@ -1,0 +1,56 @@
+{
+ "turni": 400,
+ "semi": [
+  {
+   "seme": 1,
+   "passi": 783,
+   "valutazioni": 1660,
+   "valori_confrontati": 26009,
+   "differenze": 0,
+   "prime": [],
+   "ms_python": 19160,
+   "ms_js": 498
+  },
+  {
+   "seme": 2,
+   "passi": 773,
+   "valutazioni": 1626,
+   "valori_confrontati": 25471,
+   "differenze": 0,
+   "prime": [],
+   "ms_python": 18879,
+   "ms_js": 409
+  },
+  {
+   "seme": 3,
+   "passi": 772,
+   "valutazioni": 1617,
+   "valori_confrontati": 25344,
+   "differenze": 0,
+   "prime": [],
+   "ms_python": 19595,
+   "ms_js": 369
+  },
+  {
+   "seme": 4,
+   "passi": 777,
+   "valutazioni": 1636,
+   "valori_confrontati": 25625,
+   "differenze": 0,
+   "prime": [],
+   "ms_python": 19439,
+   "ms_js": 403
+  },
+  {
+   "seme": 5,
+   "passi": 779,
+   "valutazioni": 1639,
+   "valori_confrontati": 25702,
+   "differenze": 0,
+   "prime": [],
+   "ms_python": 20263,
+   "ms_js": 353
+  }
+ ],
+ "ok": true
+}

@@ -1,8 +1,9 @@
 """Joi 6.5 — il sé come modello di predizione, analizzato e valutato con gnomon-forecast.
 
-Gira dentro la pagina con Pyodide (CPython 3.13 compilato in WebAssembly); si prova anche con il Python di sistema.
-Licenze: questo file GPL-3.0; gnomon-forecast 1.4.0 Apache-2.0 (TensorLink-AI); Pyodide MPL-2.0; CPython PSF; SQLite di
-pubblico dominio.
+È l'adattatore di riferimento: fino al commit 70b8412 girava dentro la pagina con Pyodide (CPython 3.13 in WebAssembly);
+ora la pagina usa gnomon65.js, la stessa cosa riscritta in JavaScript, e questo file serve alla prova di parità
+(prove/parita_gnomon65.js), che lo esegue con il gnomon vero nel Python di sistema e confronta ogni numero.
+Licenze: questo file GPL-3.0; gnomon-forecast 1.4.0 Apache-2.0 (TensorLink-AI); CPython PSF; SQLite di pubblico dominio.
 
 A ogni risposta Joi fa una previsione su ciò che la sua risposta provocherà al turno dopo: un punto per ogni serie (esito,
 eco, coinvolgimento, sorpresa). La previsione la calcola il «sé» di Joi, cioè una lettura lineare dello stato del suo

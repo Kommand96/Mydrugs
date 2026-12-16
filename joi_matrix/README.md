@@ -529,9 +529,9 @@ Prova cieca su frasi italiane vere, 1000 turni:
 
 Dettagli in [`hrr/README.md`](hrr/README.md).
 
-**Il sé come modello di predizione** (`joi65/previsione65.js`, `joi65/previsione65.py`, `joi65/vendor/`), al posto di `WpredSelf`:
-- dopo ogni risposta Joi prevede come reagirà l'utente: approvazione o correzione, parole riprese, lunghezza, sorpresa;
-- gnomon-forecast 1.4.0 (Python, Apache-2.0), dentro la pagina con Pyodide in WebAssembly, registra la previsione, la valuta contro i valori reali e la confronta con due riferimenti;
+**Il sé come modello di predizione** (`joi65/previsione65.js`, `joi65/gnomon65.js`, `joi65/previsione65.py`, `joi65/vendor/`), al posto di `WpredSelf`:
+- dopo ogni risposta Joi prevede come reagirà l'utente: approvazione o correzione, parole riprese, lunghezza, sorpresa, emozione (col lessico emotivo del dialogo della 6.4);
+- gnomon-forecast 1.4.0 (Apache-2.0), nella parte che serve riscritto in JavaScript, registra la previsione, la valuta contro i valori reali e la confronta con due riferimenti. Una prova di parità contro il gnomon vero in Python dà gli stessi numeri bit per bit (0 differenze su circa 128 000). Prima girava il Python vero dentro Pyodide: 6,4 MB e 3 s di avvio, contro 13 KB e meno di 1 ms;
 - i risultati vanno nella memoria HRR (relazione `risultato_previsione`, peso 4) e spostano lo stile delle risposte;
 - con un utente simulato, sull'esito il sé sbaglia circa il 20% in meno del riferimento migliore (+0,01 con reazioni casuali);
 - lo stile si sposta nella direzione giusta in 3 ripetizioni su 3, con un effetto piccolo;
