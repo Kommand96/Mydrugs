@@ -1,0 +1,785 @@
+{
+ "SN": [
+  [
+   "i cani possono volare?",
+   "n"
+  ],
+  [
+   "gli uccelli possono volare?",
+   "s"
+  ],
+  [
+   "i pesci possono respirare sott'acqua?",
+   "s"
+  ],
+  [
+   "un gatto può parlare?",
+   "n"
+  ],
+  [
+   "i cavalli possono correre?",
+   "s"
+  ],
+  [
+   "le mucche possono volare?",
+   "n"
+  ],
+  [
+   "i serpenti possono camminare?",
+   "n"
+  ],
+  [
+   "le api possono pungere?",
+   "s"
+  ],
+  [
+   "un pesce può camminare?",
+   "n"
+  ],
+  [
+   "le rane possono saltare?",
+   "s"
+  ],
+  [
+   "i delfini possono nuotare?",
+   "s"
+  ],
+  [
+   "un elefante può volare?",
+   "n"
+  ],
+  [
+   "i pinguini possono volare?",
+   "n"
+  ],
+  [
+   "le aquile possono volare?",
+   "s"
+  ],
+  [
+   "un cane può abbaiare?",
+   "s"
+  ],
+  [
+   "un gatto può miagolare?",
+   "s"
+  ],
+  [
+   "le piante possono camminare?",
+   "n"
+  ],
+  [
+   "un sasso può pensare?",
+   "n"
+  ],
+  [
+   "una persona può volare senza aiuto?",
+   "n"
+  ],
+  [
+   "gli esseri umani possono parlare?",
+   "s"
+  ],
+  [
+   "i bambini possono imparare?",
+   "s"
+  ],
+  [
+   "le scimmie possono arrampicarsi?",
+   "s"
+  ],
+  [
+   "un tavolo può mangiare?",
+   "n"
+  ],
+  [
+   "le tartarughe possono nuotare?",
+   "s"
+  ],
+  [
+   "le galline possono deporre uova?",
+   "s"
+  ],
+  [
+   "i gatti possono vedere al buio?",
+   "s"
+  ],
+  [
+   "un'auto può volare?",
+   "n"
+  ],
+  [
+   "un aereo può volare?",
+   "s"
+  ],
+  [
+   "una barca può galleggiare?",
+   "s"
+  ],
+  [
+   "un sasso può galleggiare sull'acqua?",
+   "n"
+  ],
+  [
+   "il fuoco può bruciare la carta?",
+   "s"
+  ],
+  [
+   "l'acqua può spegnere il fuoco?",
+   "s"
+  ],
+  [
+   "le formiche possono parlare?",
+   "n"
+  ],
+  [
+   "i pappagalli possono parlare?",
+   "s"
+  ],
+  [
+   "un libro può leggere?",
+   "n"
+  ],
+  [
+   "le balene possono respirare sott'acqua?",
+   "n"
+  ],
+  [
+   "il ghiaccio è freddo?",
+   "s"
+  ],
+  [
+   "il fuoco è freddo?",
+   "n"
+  ],
+  [
+   "il sole è caldo?",
+   "s"
+  ],
+  [
+   "la neve è bianca?",
+   "s"
+  ],
+  [
+   "l'erba è blu?",
+   "n"
+  ],
+  [
+   "il cielo è verde?",
+   "n"
+  ],
+  [
+   "il miele è dolce?",
+   "s"
+  ],
+  [
+   "il limone è dolce?",
+   "n"
+  ],
+  [
+   "l'acqua è bagnata?",
+   "s"
+  ],
+  [
+   "il sale è dolce?",
+   "n"
+  ],
+  [
+   "lo zucchero è dolce?",
+   "s"
+  ],
+  [
+   "il ferro è morbido?",
+   "n"
+  ],
+  [
+   "una piuma è pesante?",
+   "n"
+  ],
+  [
+   "un elefante è piccolo?",
+   "n"
+  ],
+  [
+   "una formica è grande?",
+   "n"
+  ],
+  [
+   "il latte è bianco?",
+   "s"
+  ],
+  [
+   "il carbone è nero?",
+   "s"
+  ],
+  [
+   "il vetro è trasparente?",
+   "s"
+  ],
+  [
+   "una pietra è dura?",
+   "s"
+  ],
+  [
+   "il cotone è morbido?",
+   "s"
+  ],
+  [
+   "il deserto è umido?",
+   "n"
+  ],
+  [
+   "il mare è salato?",
+   "s"
+  ],
+  [
+   "la notte è luminosa?",
+   "n"
+  ],
+  [
+   "il ghiaccio è caldo?",
+   "n"
+  ],
+  [
+   "il cane è un animale?",
+   "s"
+  ],
+  [
+   "il cane è un mammifero?",
+   "s"
+  ],
+  [
+   "la balena è un pesce?",
+   "n"
+  ],
+  [
+   "la balena è un mammifero?",
+   "s"
+  ],
+  [
+   "il gatto è un uccello?",
+   "n"
+  ],
+  [
+   "l'aquila è un uccello?",
+   "s"
+  ],
+  [
+   "la mela è un frutto?",
+   "s"
+  ],
+  [
+   "la carota è un frutto?",
+   "n"
+  ],
+  [
+   "la rosa è un fiore?",
+   "s"
+  ],
+  [
+   "il pino è un albero?",
+   "s"
+  ],
+  [
+   "il serpente è un rettile?",
+   "s"
+  ],
+  [
+   "la rana è un mammifero?",
+   "n"
+  ],
+  [
+   "il martello è un attrezzo?",
+   "s"
+  ],
+  [
+   "la sedia è un mobile?",
+   "s"
+  ],
+  [
+   "il pane è un cibo?",
+   "s"
+  ],
+  [
+   "il sasso è un animale?",
+   "n"
+  ],
+  [
+   "la mucca è un animale?",
+   "s"
+  ],
+  [
+   "il pipistrello è un uccello?",
+   "n"
+  ],
+  [
+   "il ragno è un insetto?",
+   "n"
+  ],
+  [
+   "l'ape è un insetto?",
+   "s"
+  ],
+  [
+   "il violino è uno strumento musicale?",
+   "s"
+  ],
+  [
+   "la bicicletta è un veicolo?",
+   "s"
+  ],
+  [
+   "il tavolo è un animale?",
+   "n"
+  ],
+  [
+   "Roma è una città?",
+   "s"
+  ],
+  [
+   "l'Italia è un paese?",
+   "s"
+  ],
+  [
+   "il sole è una stella?",
+   "s"
+  ],
+  [
+   "la luna è una stella?",
+   "n"
+  ],
+  [
+   "le auto hanno le ruote?",
+   "s"
+  ],
+  [
+   "i pesci hanno le gambe?",
+   "n"
+  ],
+  [
+   "gli uccelli hanno le ali?",
+   "s"
+  ],
+  [
+   "i cani hanno le ali?",
+   "n"
+  ],
+  [
+   "le persone hanno il cuore?",
+   "s"
+  ],
+  [
+   "gli alberi hanno le foglie?",
+   "s"
+  ],
+  [
+   "i gatti hanno la coda?",
+   "s"
+  ],
+  [
+   "i serpenti hanno le zampe?",
+   "n"
+  ],
+  [
+   "una casa ha le finestre?",
+   "s"
+  ],
+  [
+   "un libro ha le pagine?",
+   "s"
+  ],
+  [
+   "le biciclette hanno le ali?",
+   "n"
+  ],
+  [
+   "i pesci hanno le pinne?",
+   "s"
+  ],
+  [
+   "le mucche hanno le corna?",
+   "s"
+  ],
+  [
+   "una sedia ha le gambe?",
+   "s"
+  ],
+  [
+   "le persone hanno le branchie?",
+   "n"
+  ],
+  [
+   "gli elefanti hanno la proboscide?",
+   "s"
+  ],
+  [
+   "i pesci vivono nell'acqua?",
+   "s"
+  ],
+  [
+   "le mucche vivono nel mare?",
+   "n"
+  ],
+  [
+   "i pinguini vivono al polo sud?",
+   "s"
+  ],
+  [
+   "i cammelli vivono nel deserto?",
+   "s"
+  ],
+  [
+   "le balene vivono nel deserto?",
+   "n"
+  ],
+  [
+   "gli orsi polari vivono ai tropici?",
+   "n"
+  ],
+  [
+   "le scimmie vivono nella foresta?",
+   "s"
+  ],
+  [
+   "i libri si trovano in biblioteca?",
+   "s"
+  ],
+  [
+   "il letto si trova in camera da letto?",
+   "s"
+  ],
+  [
+   "i pesci vivono sugli alberi?",
+   "n"
+  ],
+  [
+   "il coltello serve a tagliare?",
+   "s"
+  ],
+  [
+   "il martello serve per bere?",
+   "n"
+  ],
+  [
+   "l'ombrello serve a ripararsi dalla pioggia?",
+   "s"
+  ],
+  [
+   "la penna serve a scrivere?",
+   "s"
+  ],
+  [
+   "il letto serve per dormire?",
+   "s"
+  ],
+  [
+   "le forbici servono a tagliare?",
+   "s"
+  ],
+  [
+   "il frigorifero serve a riscaldare il cibo?",
+   "n"
+  ],
+  [
+   "la chiave serve ad aprire le porte?",
+   "s"
+  ],
+  [
+   "gli occhiali servono a vedere meglio?",
+   "s"
+  ],
+  [
+   "il cucchiaio serve a scrivere?",
+   "n"
+  ],
+  [
+   "il telefono serve a comunicare?",
+   "s"
+  ],
+  [
+   "la sedia serve per sedersi?",
+   "s"
+  ],
+  [
+   "le finestre sono fatte di vetro?",
+   "s"
+  ],
+  [
+   "il ghiaccio è fatto di acqua?",
+   "s"
+  ],
+  [
+   "il pane è fatto con la farina?",
+   "s"
+  ],
+  [
+   "le scarpe sono fatte di acqua?",
+   "n"
+  ],
+  [
+   "il ghiaccio si scioglie al caldo?",
+   "s"
+  ],
+  [
+   "l'acqua bolle a cento gradi?",
+   "s"
+  ],
+  [
+   "il ferro galleggia sull'acqua?",
+   "n"
+  ],
+  [
+   "le piante hanno bisogno di luce?",
+   "s"
+  ],
+  [
+   "gli animali hanno bisogno di mangiare?",
+   "s"
+  ],
+  [
+   "i sassi hanno bisogno di acqua?",
+   "n"
+  ],
+  [
+   "le persone hanno bisogno di dormire?",
+   "s"
+  ],
+  [
+   "il sole sorge a est?",
+   "s"
+  ],
+  [
+   "la terra è piatta?",
+   "n"
+  ],
+  [
+   "la luna gira intorno alla terra?",
+   "s"
+  ],
+  [
+   "di notte il sole splende in cielo?",
+   "n"
+  ],
+  [
+   "se un cane avesse le ali potrebbe volare?",
+   "s"
+  ],
+  [
+   "se un pesce fosse fuori dall'acqua potrebbe respirare?",
+   "n"
+  ],
+  [
+   "se lascio cadere un bicchiere di vetro si può rompere?",
+   "s"
+  ],
+  [
+   "se metto il ghiaccio al sole si scioglie?",
+   "s"
+  ],
+  [
+   "se metto una pietra nell'acqua galleggia?",
+   "n"
+  ],
+  [
+   "se non mangio per giorni ho fame?",
+   "s"
+  ]
+ ],
+ "QU": [
+  [
+   "dove vivono i pesci?",
+   []
+  ],
+  [
+   "a cosa serve una penna?",
+   []
+  ],
+  [
+   "di che colore è l'erba?",
+   []
+  ],
+  [
+   "cosa mangiano le mucche?",
+   []
+  ],
+  [
+   "quante zampe ha un cane?",
+   []
+  ],
+  [
+   "che cos'è un cane?",
+   []
+  ],
+  [
+   "che cos'è una mela?",
+   []
+  ],
+  [
+   "a cosa serve un coltello?",
+   []
+  ],
+  [
+   "di che colore è il cielo?",
+   []
+  ],
+  [
+   "dove vivono i cammelli?",
+   []
+  ],
+  [
+   "cosa fanno le api?",
+   []
+  ],
+  [
+   "quante ruote ha una bicicletta?",
+   []
+  ],
+  [
+   "che cos'è il sole?",
+   []
+  ],
+  [
+   "a cosa serve il frigorifero?",
+   []
+  ],
+  [
+   "con cosa si scrive?",
+   []
+  ],
+  [
+   "cosa si usa per tagliare la carta?",
+   []
+  ],
+  [
+   "di che colore è la neve?",
+   []
+  ],
+  [
+   "dove si dorme?",
+   []
+  ],
+  [
+   "che cos'è una rosa?",
+   []
+  ],
+  [
+   "dove vivono le balene?",
+   []
+  ],
+  [
+   "cosa bevono le piante?",
+   []
+  ],
+  [
+   "di cosa è fatto il ghiaccio?",
+   []
+  ],
+  [
+   "quante zampe ha un ragno?",
+   []
+  ],
+  [
+   "che animale abbaia?",
+   []
+  ],
+  [
+   "cosa si usa per aprire una porta?",
+   []
+  ],
+  [
+   "che cos'è un martello?",
+   []
+  ],
+  [
+   "perché il ghiaccio si scioglie?",
+   []
+  ],
+  [
+   "perché gli uccelli volano?",
+   []
+  ],
+  [
+   "cosa succede se lasci cadere un bicchiere?",
+   []
+  ],
+  [
+   "perché di notte è buio?",
+   []
+  ]
+ ],
+ "CONV": [
+  [
+   [
+    "ciao",
+    "saluto"
+   ],
+   [
+    "come stai?",
+    "stato+domanda"
+   ],
+   [
+    "bene, grazie",
+    "riconosce"
+   ],
+   [
+    "mi chiamo Luca",
+    "nome"
+   ],
+   [
+    "come mi chiamo?",
+    "ricorda:Luca"
+   ],
+   [
+    "oggi sono un po' triste",
+    "empatia"
+   ],
+   [
+    "ho litigato con un amico",
+    "empatia+domanda"
+   ],
+   [
+    "grazie per avermi ascoltato",
+    "ringraziamento"
+   ],
+   [
+    "ciao, a domani",
+    "congedo"
+   ]
+  ],
+  [
+   [
+    "buongiorno Joi",
+    "saluto"
+   ],
+   [
+    "mi piace camminare in montagna",
+    "interesse"
+   ],
+   [
+    "tu cosa ti piace fare?",
+    "su_joi"
+   ],
+   [
+    "i cani possono volare?",
+    "sn:n"
+   ],
+   [
+    "non era quella la domanda",
+    "correzione"
+   ],
+   [
+    "sei simpatica",
+    "complimento"
+   ],
+   [
+    "oggi ho superato un esame!",
+    "gioia"
+   ],
+   [
+    "buonanotte",
+    "congedo"
+   ]
+  ]
+ ],
+ "nota": "ricostruite da misura64_6.5.json (le parole accettate delle domande aperte non sono salvate: il confronto si fa sul testo delle risposte)"
+}

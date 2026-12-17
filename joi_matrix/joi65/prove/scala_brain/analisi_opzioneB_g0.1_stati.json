@@ -1,0 +1,36 @@
+[
+ {
+  "d": 512,
+  "m": 1024,
+  "d0": 29,
+  "omeostasi": "corretta:0.1",
+  "g_se": 0.1,
+  "primo_nan": -1,
+  "ms_passo_utente": 42.599998474121094,
+  "ms_passo_risposta": 42.5,
+  "ms_p95": 58.599998474121094,
+  "salvataggio_MB": 33.76683,
+  "ms_json": 116,
+  "convergenza": 0.7975,
+  "anomalie": 0,
+  "recGain": 0.1309969086226597,
+  "norma_s": 8.336556526523033,
+  "valori_non_finiti": 0,
+  "auc_k": [
+   0.9147,
+   0.526,
+   0.5105,
+   0.5107,
+   0.5084
+  ],
+  "capacita": 0.9406,
+  "auc0_con_n_frasi": {
+   "50": 0.6284,
+   "100": 0.691,
+   "300": 0.8135,
+   "1000": 0.9083
+  },
+  "riconoscimento": 0.88,
+  "dim_effettiva": 110.09
+ }
+]

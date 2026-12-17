@@ -342,6 +342,82 @@ L'abilità è 1 − MAE(sé) / MAE(riferimento migliore), misurata da gnomon.
 - la lettura lineare dello stato è un modello molto semplice;
 - l'ordine dei turni crea un legame diretto: l'esito di una risposta è letto dal messaggio dopo, che può non riferirsi a quella risposta.
 
+## 11. Joi 6.5.1: il Brain a 512 neuroni
+
+Pagina: `Joi_6_5_1_brain512_corpo_gpl-3.0.html`, prodotta dalla 6.5 con `strumenti/brain651.py`. Tutto il resto della 6.5
+è uguale.
+
+**Perché.** La prova di scala (`prove/scala_brain65.js`, `prove/analizza_scala_brain65.py`, risultati in `prove/scala_brain/`)
+ha usato frasi di Common Voice 21.0 it (dev, CC0): letture lineari addestrate sulle righe pari, provate alla cieca sulle
+righe dispari. Ha mostrato che il Brain della 6.5 (16..40 neuroni dal genoma, ingresso da 16) quasi non conteneva le frasi:
+- AUC 0,53–0,56 nel riconoscere dallo stato le parole del messaggio (0,5 = a caso);
+- 1–2% delle frasi ripetute riconosciute;
+- 4–7 dimensioni usate.
+
+Ingrandirlo così com'era non serviva:
+- **ingresso troppo debole:** i pesi d'ingresso avevano varianza 1/m, e la frase spingeva ogni neurone 0,03–0,4 contro circa 1
+  della ricorrenza;
+- **NaN da 512 neuroni in su:** il predittore dell'ingresso aveva un passo fisso, che diverge quando 0,02·‖s‖² > 2;
+- **il modello di sé cancellava la frase:** lo stato tenuto era l'uscita di 25 iterazioni di attenzione sugli stati passati.
+  A d = 512, con i primi due difetti corretti, l'AUC era 0,94 prima del modello di sé e 0,66 dopo.
+
+**Cosa cambia** (solo nella classe `Brain`, più l'ingresso e il ripristino):
+
+| | 6.5 | 6.5.1 |
+|---|---|---|
+| neuroni | 16..40 dal genoma (RUNX2, C1) | 512 per tutti |
+| ingresso (`textEmbed`) | 16 | 1024 |
+| pesi d'ingresso | varianza 1/m | varianza 1 |
+| predittore dell'ingresso | passo fisso 0,02 | NLMS 0,1 / (1 + ‖s‖²) (0,02 per ‖s‖² = 4) |
+| punto fisso dell'omeostasi, tolleranza del modello di sé | tarati per 16..40 | × √(d / 28) |
+| stato tenuto | uscita del modello di sé | sNew + 0,25 · (uscita − sNew) (opzione B) |
+
+**Scelta delle dimensioni** (correzioni 1 e 2, ingresso 1024, stato prima del modello di sé, insieme cieco):
+
+| d | AUC frase | AUC con 300 frasi | riconoscimento | dimensioni usate | ms per turno | salvataggio |
+|---|---|---|---|---|---|---|
+| 40 | 0,778 | 0,692 | 100% | 32 | 12 | 2 MB |
+| 128 | 0,887 | 0,777 | 100% | 73 | 23 | 7 MB |
+| **512** | **0,941** | **0,869** | **100%** | **122** | **91** | **34 MB** |
+| 1024 | 0,941 | 0,876 | 100% | 139 | 181 | 79 MB |
+| 2048 | 0,938 | 0,897 | 100% | 158 | 433 | 204 MB |
+
+- La qualità satura a 512.
+- Con l'ingresso a 4096 si guadagnano 0,01 punti a 2,4 volte il costo; con 256 se ne perdono 0,03.
+
+**Peso del modello di sé** (d = 512, insieme cieco, seme 1):
+
+| g | AUC frase | riconoscimento | convergenza del sé |
+|---|---|---|---|
+| 0 | 0,906 | 93% | 51% |
+| 0,1 | 0,915 | 88% | 80% |
+| **0,25** | **0,910** | **83%** | **86%** |
+| 0,5 | 0,897 | 70% | 75% |
+| 1 (6.5) | 0,664 | 0% | 22% |
+
+g = 0,25 è stato scelto guardando questo insieme. Per questo la conferma è su una conversazione nuova (seme 2), con la pagina
+6.5.1 vera:
+
+| | AUC frase | AUC con 300 frasi | riconoscimento | dimensioni usate | ms per passo |
+|---|---|---|---|---|---|
+| 6.5 (29 neuroni, ingresso 16) | 0,560 | 0,511 | 1% | 4,7 | 2,2 |
+| **6.5.1** | **0,892** | **0,751** | **71%** | **100** | 33,8 |
+
+**Prove della pagina 6.5.1:**
+- **prova di fumo** (`prove/fumo651.log`): dialogo, domande sul corpo, squat (in piedi, 0,67°), aspetto, biologia, nessun errore;
+- **regressione misura64** (`prove/misura64_6.5.1*.json`): con le domande ricostruite dalle risposte salvate della 6.5
+  (`prove/domande64*_ricostruite.json`), 0 risposte diverse su 146 sì/no, 30 aperte e 17 turni di conversazione, e 0 su 90
+  nell'insieme cieco; l'unica differenza è la frase casuale di «tu cosa ti piace fare?»;
+- **migrazione** (`prove/prova_migrazione651.js` → `prova_migrazione651.json`): un salvataggio della 6.5 apre la 6.5.1 con
+  il Brain ricreato a 512 neuroni; il nome e i gusti restano; dopo una ricarica il Brain a 512 neuroni è ripristinato.
+  Un turno ha richiesto circa 0,8 s, salvataggio compreso.
+
+**Limiti:**
+- **Nessuna memoria dei turni passati.** Lo stato non ricorda i messaggi passati a nessuna dimensione (AUC circa 0,5 per k ≥ 1),
+  perché l'omeostasi tiene il guadagno ricorrente vicino al minimo (0,1–0,4). È un difetto separato, non corretto qui.
+- **Salvataggio.** Passa da 0,4 a 34 MB per il solo Brain (Win, Wrec, WpredIn, memoria KV da 300 stati); va in IndexedDB.
+- **Prove sintetiche.** Le misure usano frasi di Common Voice, non conversazioni di persone vere.
+
 ## Ricostruire
 
 ```
@@ -352,6 +428,8 @@ python strumenti/esporta_motore_c.py corpo/joi_corpo.xml motore_c/dati
 python strumenti/esporta_pagina_corpo.py motore_c/dati/joi_cmc.mjb /tmp/pagina_corpo
 # 3) la pagina unica
 python3 strumenti/assemble65.py Joi_6_4_mondo_dialogo_sonno_gpl-3.0.html . /tmp/pagina_corpo Joi_6_5_corpo_aspetto_movimento_gpl-3.0.html
+# 4) Joi 6.5.1: il Brain a 512 neuroni
+python3 strumenti/brain651.py Joi_6_5_corpo_aspetto_movimento_gpl-3.0.html Joi_6_5_1_brain512_corpo_gpl-3.0.html
 ```
 
 ## Licenze
