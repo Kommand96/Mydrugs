@@ -1,6 +1,6 @@
 # Stato del progetto Joi (MATRIX) — per riprendere nella prossima chat
 
-Aggiornato il 16/12/2026, commit `6fb70f6` sul branch `claude/wizardly-volta-3v2388`.
+Aggiornato il 17/12/2026 (Joi 6.5.1) sul branch `claude/wizardly-volta-3v2388`; la 6.5 era al commit `6fb70f6`.
 
 ## Regole di lavoro
 - Rispondere in italiano.
@@ -26,6 +26,25 @@ Aggiornato il 16/12/2026, commit `6fb70f6` sul branch `claude/wizardly-volta-3v2
    - Risultati nella memoria HRR: relazione `risultato_previsione`, peso 4, classe «risultato della previsione».
    - Stile: moltiplicatore 1 + 0,3·accoglienza sui tratti registro, lunghezza e forma.
    - Accoglienza (regola a mano): se c'è una reazione esplicita, esito + 0,3·emozione; altrimenti 0,6·emozione + 0,4 se c'è eco (−0,2 se no). Usa `Dialogo64.LINGUE` ed `emozione`.
+
+## Joi 6.5.1 (17/12/2026): il Brain a 512 neuroni
+- **Pagina:** `Joi_6_5_1_brain512_corpo_gpl-3.0.html`, prodotta dalla 6.5 (sul repository Hugging Face Markiriaky/JoiAI) con
+  `python3 strumenti/brain651.py <pagina 6.5> <uscita>`. Non è nel repository.
+- **Cosa cambia:**
+  - 512 neuroni, ingresso 1024;
+  - pesi d'ingresso a varianza 1;
+  - predittore dell'ingresso NLMS;
+  - omeostasi e tolleranza del sé × √(d/28);
+  - opzione B: lo stato tenuto è sNew + 0,25 · (uscita del modello di sé − sNew).
+- **Misure:** prova di scala e conferma cieca in `joi65/prove/scala_brain/` e nella sezione 11 del README:
+  - AUC sulla frase 0,892 contro 0,560;
+  - riconoscimento 71% contro 1%.
+- **Prove:** regressione misura64 identica, fumo senza errori, migrazione dei salvataggi della 6.5 riuscita.
+- **Punti aperti:**
+  - il sé predittore peggiora (esito +0,16 contro +0,25, sorpresa −0,19 contro −0,01): rimedio proposto, una vista
+    compressa dello stato per il sé;
+  - nessuna memoria dei turni passati (l'omeostasi tiene il guadagno ricorrente basso);
+  - la rete LCN e la HRR non sono state ingrandite (HRR già al tetto; LCN da riaddestrare con lcn61.py, assente).
 
 ## Ultime misure
 - Prova di fumo: 19 turni, sonno e ricarica, nessun errore.

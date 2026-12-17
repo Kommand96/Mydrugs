@@ -412,6 +412,26 @@ g = 0,25 è stato scelto guardando questo insieme. Per questo la conferma è su 
   il Brain ricreato a 512 neuroni; il nome e i gusti restano; dopo una ricarica il Brain a 512 neuroni è ripristinato.
   Un turno ha richiesto circa 0,8 s, salvataggio compreso.
 
+**Il sé predittore con il Brain grande** (`prove/prova_ciclo_previsione65.js`, 160 turni, 3 ripetizioni, stesse frasi per le
+due pagine; `prove/scala_brain/ciclo_se_65_651.json`). Abilità misurata da gnomon (> 0: il sé sbaglia meno del miglior
+riferimento):
+
+| | esito | eco | coinvolgimento | sorpresa | emozione |
+|---|---|---|---|---|---|
+| 6.5, utente reattivo | **+0,247** | +0,072 | −0,537 | **−0,009** | +0,079 |
+| 6.5.1, utente reattivo | +0,156 | **+0,116** | −0,692 | −0,188 | **+0,100** |
+| 6.5, utente casuale | +0,012 | +0,072 | −0,523 | −0,008 | +0,077 |
+| 6.5.1, utente casuale | +0,010 | +0,029 | −0,709 | −0,094 | +0,088 |
+
+- **Peggiora.** Con 512 neuroni la lettura lineare V · x del sé ha circa 530 pesi per serie invece di circa 47 e impara più
+  lentamente in 160 turni: l'esito, il coinvolgimento e la sorpresa sono previsti peggio.
+- **Sorpresa.** È l'errore del predittore dell'ingresso, che ora lavora su 1024 dimensioni con la NLMS: ha cambiato scala ed
+  è meno prevedibile.
+- **Migliora un poco:** eco ed emozione.
+- **Accoglienza media nella seconda metà:** 0,475 contro 0,505.
+- **Rimedio possibile, non ancora fatto:** dare al sé una vista compressa dello stato (per esempio una proiezione fissa a
+  32 dimensioni).
+
 **Limiti:**
 - **Nessuna memoria dei turni passati.** Lo stato non ricorda i messaggi passati a nessuna dimensione (AUC circa 0,5 per k ≥ 1),
   perché l'omeostasi tiene il guadagno ricorrente vicino al minimo (0,1–0,4). È un difetto separato, non corretto qui.
