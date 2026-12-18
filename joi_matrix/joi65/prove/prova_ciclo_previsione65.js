@@ -29,6 +29,8 @@ const perLunghezza = { breve: 1, lunga: -1, media: 0 };
   await pg.goto('file://' + F, { timeout: 600000 });
   await pg.waitForFunction("document.getElementById('btnSend') && !document.getElementById('btnSend').disabled && typeof J65P !== 'undefined' && (J65P.stato().pronto || J65P.stato().errore)", null, { timeout: 600000 });
   if (CONF === 'senza_stile') await pg.evaluate(() => { J65P.CFG.guadagnoStile = 0; });
+  // 6.5.2: VISTA=k sceglie la dimensione della vista compressa dello stato letta dal sé (solo pagine 6.5.2)
+  if (process.env.VISTA) await pg.evaluate(k => { J65P.CFG.vista = k; }, +process.env.VISTA);
   const turni = [];
   for (let i = 0; i < N; i++) {
     const att = await pg.evaluate(() => J65P.stato().attesa);

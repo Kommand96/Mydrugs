@@ -38,7 +38,9 @@ const J65P = (function () {
   const GRUPPI = { retrieved: 'recupero', nomaterial: 'recupero', stub: 'recupero', dialogo: 'diretta', mondo: 'diretta', knowledge: 'diretta',
     'knowledge-abstain': 'diretta', calc: 'diretta', command: 'diretta', derived: 'diretta', ack: 'conferma', estero: 'diretta' };
   const NOMI_GRUPPI = ['recupero', 'diretta', 'conferma'];
-  const CFG = { mu: 0.05, guadagnoStile: 0.3, minRisultati: 3 };
+  // vista: dimensione della vista compressa dello stato del Brain letta dal sé (6.5.2). Con 512 neuroni la lettura V · x aveva
+  // circa 530 pesi per serie e imparava troppo lentamente nei turni di una conversazione (prova del ciclo, 6.5.1)
+  const CFG = { mu: 0.05, guadagnoStile: 0.3, minRisultati: 3, vista: 8 };
   const LUNGHEZZE = ['breve', 'media', 'lunga'];
   // i tratti di stile di una frase: registro, lunghezza, forma
   function tratti(testo, registro) {
@@ -95,17 +97,34 @@ const J65P = (function () {
   const accoglienza = m => clip(m.esito !== 0 ? m.esito + 0.3 * (m.emozione || 0) : 0.6 * (m.emozione || 0) + (m.eco > 0 ? 0.4 : -0.2), -1, 1);
 
   // ------------------------------------------------------------ il sé come modello di predizione (nei neuroni)
-  function SePredittore(d) {
-    this.d = d; this.n = d + REGISTRI.length + NOMI_GRUPPI.length + LUNGHEZZE.length + 2;
+  // 6.5.2: vista compressa dello stato. Proiezione casuale fissa P (k × d), elementi ±1/√d da un generatore a contatore con seme
+  // fisso: la stessa a ogni ricarica, la norma dello stato si conserva in media (lemma di Johnson-Lindenstrauss).
+  function proiezione(k, d) {
+    const P = [];
+    for (let i = 0; i < k; i++) {
+      const r = new Float64Array(d);
+      for (let j = 0; j < d; j++) {
+        let h = (Math.imul(65201 ^ i, 0x9E3779B1) + Math.imul(j + 1, 0x85EBCA77)) >>> 0;
+        h ^= h >>> 16; h = Math.imul(h, 0x85EBCA6B) >>> 0; h ^= h >>> 13; h = Math.imul(h, 0xC2B2AE35) >>> 0; h ^= h >>> 16;
+        r[j] = (h & 1 ? 1 : -1) / Math.sqrt(d);
+      }
+      P.push(r);
+    }
+    return P;
+  }
+  function SePredittore(d, k) {
+    this.d = d; this.k = k && k < d ? k : d; this.P = this.k < d ? proiezione(this.k, d) : null;
+    this.n = this.k + REGISTRI.length + NOMI_GRUPPI.length + LUNGHEZZE.length + 2;
     // ogni serie parte prevedendo il suo valore neutro (il peso del termine costante)
     this.V = SERIE.map(s => { const v = new Array(this.n).fill(0); v[this.n - 1] = NEUTRI[s]; return v; });
     this.turni = 0; this.errMedio = SERIE.map(() => 0);
   }
-  // x = [stato del Brain, registro, gruppo del ramo, lunghezza, domanda, 1]
+  // x = [vista dello stato del Brain (P · s, o s stesso se k = d), registro, gruppo del ramo, lunghezza, domanda, 1]
   SePredittore.prototype.caratteristiche = function (stato, t, ramo) {
     const x = new Array(this.n).fill(0);
-    for (let i = 0; i < this.d; i++) x[i] = stato[i] || 0;
-    let o = this.d;
+    if (this.P) for (let i = 0; i < this.k; i++) { let v = 0; const r = this.P[i]; for (let j = 0; j < this.d; j++) v += r[j] * (stato[j] || 0); x[i] = v; }
+    else for (let i = 0; i < this.d; i++) x[i] = stato[i] || 0;
+    let o = this.k;
     const r = REGISTRI.indexOf(t.registro); if (r >= 0) x[o + r] = 1; o += REGISTRI.length;
     x[o + NOMI_GRUPPI.indexOf(GRUPPI[ramo] || 'recupero')] = 1; o += NOMI_GRUPPI.length;
     x[o + LUNGHEZZE.indexOf(t.lunghezza)] = 1; o += LUNGHEZZE.length;
@@ -131,9 +150,9 @@ const J65P = (function () {
     this.turni++;
     return err;
   };
-  SePredittore.prototype.serializza = function () { return { d: this.d, V: this.V, turni: this.turni, errMedio: this.errMedio }; };
+  SePredittore.prototype.serializza = function () { return { d: this.d, k: this.k, V: this.V, turni: this.turni, errMedio: this.errMedio }; };
   SePredittore.prototype.ripristina = function (s) {
-    if (!s || s.d !== this.d || !Array.isArray(s.V) || !s.V.length || s.V.length > SERIE.length || s.V[0].length !== this.n) return false;
+    if (!s || s.d !== this.d || (s.k || s.d) !== this.k || !Array.isArray(s.V) || !s.V.length || s.V.length > SERIE.length || s.V[0].length !== this.n) return false;
     // un salvataggio con meno serie (prima di «emozione»): le serie nuove partono dal loro valore neutro
     this.V = s.V.concat(this.V.slice(s.V.length));
     if (Array.isArray(s.errMedio)) s.errMedio = s.errMedio.concat(this.errMedio.slice(s.errMedio.length)); this.turni = s.turni || 0; this.errMedio = s.errMedio || this.errMedio; return true;
@@ -168,8 +187,8 @@ const J65P = (function () {
   function assicura() {
     const d = typeof brain !== 'undefined' && brain ? brain.d : 0;
     if (!d) return null;
-    if (!se || se.d !== d) {
-      se = new SePredittore(d); attesa = null;
+    if (!se || se.d !== d || se.k !== Math.min(CFG.vista || d, d)) {
+      se = new SePredittore(d, CFG.vista); attesa = null;
       if (seSalvato) { if (!se.ripristina(seSalvato)) console.warn('sé predittore: la dimensione del Brain è cambiata, riparte'); seSalvato = null; }
     }
     return se;
