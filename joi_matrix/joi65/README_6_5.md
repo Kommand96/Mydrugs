@@ -438,6 +438,100 @@ riferimento):
 - **Salvataggio.** Passa da 0,4 a 34 MB per il solo Brain (Win, Wrec, WpredIn, memoria KV da 300 stati); va in IndexedDB.
 - **Prove sintetiche.** Le misure usano frasi di Common Voice, non conversazioni di persone vere.
 
+## 12. Joi 6.5.2: il sé con la vista compressa; la rete a impulsi LCN riaddestrata a popolazioni
+
+### Il sé predittore con la vista compressa
+
+- **Cosa cambia.** Il sé predittore (`previsione65.js`) non legge più i 512 numeri dello stato del Brain. Legge k
+  combinazioni fisse dello stato: x_i = P_i · s, con P una proiezione casuale a segni ±1/√512 generata da un seme fisso (65201).
+  P non si salva: si rigenera uguale a ogni apertura. Le altre caratteristiche restano quelle della 6.5: registro, gruppo,
+  lunghezza, forma e termine costante. `J65P.CFG.vista` vale 8; un salvataggio con un'altra vista riparte da zero.
+- **Pagina:** `Joi_6_5_2_vista_brain512_corpo_gpl-3.0.html` (sha256 c807df3f…a3bc924522a0be19ebac3), prodotta dalla 6.5.1 con
+  `python3 strumenti/se652.py <pagina 6.5.1> <previsione65.js della 6.5.1> joi65/previsione65.js <uscita>`.
+
+**Scelta di k** (`prove/vista/selezione_vista.json`). Stesso ciclo della sezione 11: 160 turni, utente reattivo, ripetizioni
+0–2, stesse frasi.
+
+| k | esito | eco | coinvolgimento | sorpresa | emozione |
+|---|---|---|---|---|---|
+| 512 (6.5.1) | +0,156 | +0,116 | −0,692 | −0,188 | +0,100 |
+| 64 | +0,257 | +0,145 | −0,653 | −0,146 | +0,105 |
+| 32 | +0,312 | +0,152 | −0,655 | −0,115 | +0,108 |
+| 16 | +0,344 | +0,160 | −0,645 | −0,092 | +0,103 |
+| **8 (scelto)** | +0,374 | +0,161 | −0,651 | −0,079 | +0,102 |
+| 4 | +0,380 | +0,158 | −0,640 | −0,069 | +0,100 |
+| 1 (controllo, quasi senza stato) | +0,391 | +0,153 | −0,645 | −0,069 | +0,099 |
+
+- **Più la vista è piccola, meglio va,** fino a k = 1.
+- **Lo stato non aggiunge informazione.** In questo ciclo lo stato del Brain non dà al sé informazione utile oltre allo
+  stile della risposta. Il guadagno della vista compressa viene dal **togliere rumore**: meno pesi da imparare in 160 turni.
+- **Perché k = 8 e non k = 1.** È stato scelto prima della conferma: costa circa 0,02 sull'esito e lascia al sé un po' di
+  stato per le situazioni che il ciclo non prova (persone vere, conversazioni lunghe). È una scelta di prudenza, non un
+  risultato misurato.
+
+**Conferma cieca** (`prove/vista/conferma_vista.json`): ripetizioni nuove 3–5, guardate solo dopo la scelta di k = 8.
+
+| | esito | eco | coinvolgimento | sorpresa | emozione |
+|---|---|---|---|---|---|
+| 6.5, reattivo | +0,259 | +0,079 | **−0,627** | −0,091 | +0,103 |
+| 6.5.1, reattivo | +0,182 | +0,099 | −0,873 | −0,074 | +0,091 |
+| **6.5.2 (k = 8), reattivo** | **+0,359** | **+0,107** | −0,786 | **−0,020** | **+0,112** |
+| k = 1, reattivo (controllo) | +0,398 | +0,116 | −0,835 | −0,012 | +0,117 |
+| 6.5, casuale | +0,017 | +0,034 | −0,569 | −0,056 | +0,104 |
+| 6.5.1, casuale | +0,018 | +0,050 | −0,740 | −0,142 | +0,088 |
+| 6.5.2 (k = 8), casuale | +0,020 | +0,064 | −0,688 | −0,047 | +0,113 |
+
+- **Validato contro la 6.5.1:** migliore su tutte e cinque le serie.
+- **Contro la 6.5:** migliore su esito (+0,10), eco, sorpresa ed emozione; **peggiore sul coinvolgimento** (−0,79 contro
+  −0,63). Il coinvolgimento peggiora anche con k = 1, quindi dipende dalle risposte del Brain a 512 neuroni, non dalla vista.
+  In tutte le versioni il coinvolgimento resta previsto peggio della media storica.
+- **Utente casuale:** l'esito resta intorno a 0 per tutte, come deve, perché non c'è niente da prevedere.
+- **Il controllo k = 1 è ancora un po' meglio di k = 8** sull'esito (+0,04). Lo stato, compresso o no, qui non serve.
+- **Accoglienza media nella seconda metà:** uguale tra 6.5.1 e 6.5.2 (0,491). Il sé non cambia le risposte scelte nel ciclo.
+
+**Prove della pagina 6.5.2:**
+- **fumo** (`prove/vista/fumo_previsione652.*`): 18 turni; vista salvata k = 8 su d = 512; dopo la ricarica il sé riprende;
+  nessun errore;
+- **regressione misura64** (`prove/misura64_6.5.2*.json`): risposte identiche alla 6.5.1, normale e cieca (cambia solo l'etichetta).
+
+### La rete a impulsi LCN riaddestrata, con m neuroni per level crossing
+
+- **Cosa si è provato.** La 6.1.2 indicava come limite «100 neuroni e un solo livello di contesto». Qui si prova il primo
+  dei due: popolazioni di m neuroni per level crossing, m = 1, 2, 4, cioè 100, 200 e 400 neuroni e 7.944, 15.998 e 31.970
+  compartimenti.
+- **Rete e regole.** Ogni copia ha un proprio albero TREES (seme diverso) e riceve lo stesso insegnamento. Parametri, regole
+  (Oja, glia, Dendrify) e codice sono quelli della pagina: `lcn652/lcn_pop.js` li prende dalla pagina con sostituzioni
+  verificate.
+- **Addestramento.** Da zero, una frase alla volta come nel browser (la 6.1.2 usava gruppi di 256 frasi in PyTorch), sulle
+  prime 20.480 frasi del corpus di addestramento della pagina (`lcn652/addestra.js`).
+- **Lettura.** Quella Sage della 6.1.2 (`lcn652/valuta.py`): massima verosimiglianza sulle 1.000 frasi di sviluppo, con
+  ridge 1 verso la lettura standard. Con m > 1 la caratteristica è la media sulle copie di log(r + 0,05); il log della media
+  e il massimo vanno peggio.
+- **Scelta.** Per scegliere senza toccare il test si usa la validazione incrociata a 2 pieghe sullo sviluppo
+  (`lcn652/cv_appaiato.py`).
+- **Banco validato.** Con lo stato e la lettura salvati nella pagina, il banco riproduce la valutazione della pagina:
+  test −1,2933 / 49,78%, standard −1,2971, fit sullo sviluppo −1,2920.
+
+Log-verosimiglianza media per passaggio, validazione incrociata sullo sviluppo (4.705 passaggi). Differenza appaiata
+rispetto alla rete della pagina, ± errore standard:
+
+| rete | neuroni vivi | sinapsi > 0,01 | 5.120 frasi | 10.240 | 20.480 | differenza a 20.480 |
+|---|---|---|---|---|---|---|
+| pagina (6.1.2, 87.624 frasi a gruppi) | 77 | 1.700 | | | −1,3064 | — |
+| m = 1 | 76 | 1.500 | −1,3044 | −1,3033 | −1,3062 | +0,0003 ± 0,0025 |
+| m = 2 | 152 | 6.079 | −1,3105 | −1,3121 | −1,3069 | −0,0005 ± 0,0027 |
+| m = 4 | M4_VIVI | M4_SIN | M4_5 | M4_10 | M4_20 | M4_DIFF |
+
+- **Nessuna differenza significativa.** Tutte le differenze stanno entro circa un errore standard. Più neuroni per level
+  crossing non migliorano la previsione: le copie dello stesso level crossing ricevono lo stesso ingresso e portano
+  informazione ridondante.
+- **Il limite è il contesto.** Si conferma quello della 6.1.2: un solo livello di contesto, non il numero di neuroni.
+  Il tetto della catena di 2° ordine, circa −1,27, resta lontano.
+- **Test.** Il test di m = 1 a 20.480 frasi (−1,2831 / 49,6%) è stato guardato una volta, prima di introdurre la scelta
+  sullo sviluppo; il suo +0,010 sulla pagina non si ritrova nello sviluppo ed è rumore della divisione. M4_TEST
+- **La pagina non cambia.** Per la regola «integrare solo se migliora», la LCN della pagina resta quella della 6.1.2.
+- **Costo.** m = 2 e m = 4 costano circa 2× e 4× per frase; m = 4 richiede circa 2 h per 20.480 frasi su un core.
+
 ## Ricostruire
 
 ```
@@ -450,6 +544,8 @@ python strumenti/esporta_pagina_corpo.py motore_c/dati/joi_cmc.mjb /tmp/pagina_c
 python3 strumenti/assemble65.py Joi_6_4_mondo_dialogo_sonno_gpl-3.0.html . /tmp/pagina_corpo Joi_6_5_corpo_aspetto_movimento_gpl-3.0.html
 # 4) Joi 6.5.1: il Brain a 512 neuroni
 python3 strumenti/brain651.py Joi_6_5_corpo_aspetto_movimento_gpl-3.0.html Joi_6_5_1_brain512_corpo_gpl-3.0.html
+# 5) Joi 6.5.2: il sé con la vista compressa (previsione65.js della 6.5.1: git show d68d971:joi_matrix/joi65/previsione65.js)
+python3 strumenti/se652.py Joi_6_5_1_brain512_corpo_gpl-3.0.html previsione65_6_5_1.js joi65/previsione65.js Joi_6_5_2_vista_brain512_corpo_gpl-3.0.html
 ```
 
 ## Licenze

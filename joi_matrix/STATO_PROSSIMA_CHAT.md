@@ -46,6 +46,27 @@ Aggiornato il 17/12/2026 (Joi 6.5.1) sul branch `claude/wizardly-volta-3v2388`; 
   - nessuna memoria dei turni passati (l'omeostasi tiene il guadagno ricorrente basso);
   - la rete LCN e la HRR non sono state ingrandite (HRR già al tetto; LCN da riaddestrare con lcn61.py, assente).
 
+## Joi 6.5.2 (18/12/2026): il sé con la vista compressa; LCN riaddestrata a popolazioni
+- **Pagina:** `Joi_6_5_2_vista_brain512_corpo_gpl-3.0.html`, prodotta dalla 6.5.1 con `strumenti/se652.py`. Non è nel
+  repository; vedi README 6.5, sezione 12.
+- **Sé predittore.** Legge lo stato del Brain attraverso una proiezione casuale fissa a k = 8 dimensioni
+  (`J65P.CFG.vista`).
+  - Conferma cieca (ripetizioni 3–5): esito +0,36 contro +0,26 della 6.5 e +0,18 della 6.5.1; migliore della 6.5.1 su
+    tutte le serie.
+  - Il coinvolgimento resta peggiore che nella 6.5 (−0,79 contro −0,63).
+  - k = 1 (quasi senza stato) è ancora un po' meglio: lo stato del Brain non aiuta il sé, la vista toglie solo rumore.
+- **LCN.** Popolazioni di m = 1, 2, 4 neuroni per level crossing, riaddestrate da zero una frase alla volta su 20.480 frasi
+  (`lcn652/`).
+  - Nessuna differenza significativa rispetto alla rete della pagina (validazione incrociata sullo sviluppo, differenze
+    entro un errore standard).
+  - La LCN della pagina non cambia; il limite è il singolo livello di contesto.
+- **Prove:** misura64 identica alla 6.5.1, normale e cieca; fumo del sé con ricarica senza errori.
+- **Punti aperti:**
+  - la LCN con 2 livelli di contesto (catena di 2° ordine, tetto circa −1,27);
+  - il coinvolgimento è previsto peggio della media storica;
+  - nessuna memoria dei turni passati nel Brain;
+  - la pubblicazione su HF la fa l'utente.
+
 ## Ultime misure
 - Prova di fumo: 19 turni, sonno e ricarica, nessun errore.
 - Regressione misura64: identica, normale e cieca (unica differenza la frase casuale in «tu cosa ti piace fare?»).

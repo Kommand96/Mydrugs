@@ -8,6 +8,8 @@ import json, sys
 import numpy as np
 
 NL = 11
+import os
+AGG = os.environ.get('AGG', 'media_log')   # come unire le m copie: media dei log (predefinito), log della media, massimo
 def slot(a, b): return a * 10 + (b - 1)
 
 def prepara(F, counts, m, eps):
@@ -21,7 +23,8 @@ def prepara(F, counts, m, eps):
         for j, cc in enumerate(cand):
             v = r[cc * m:(cc + 1) * m]
             if v[0] is None: continue
-            has[j] = True; f[j] = float(np.mean([np.log(max(x, 0.0) + eps) for x in v]))
+            has[j] = True; v = [max(x, 0.0) for x in v]
+            f[j] = float(np.log(np.mean(v) + eps)) if AGG == 'log_media' else float(np.log(max(v) + eps)) if AGG == 'max' else float(np.mean([np.log(x + eps) for x in v]))
         if c not in cand: continue
         rows.append((b, cand, base, f, has, cand.index(c)))
     return rows
@@ -78,10 +81,13 @@ if __name__ == '__main__':
     for fn in sys.argv[1:]:
         R = json.load(open(fn)); m = R['m']; counts = R['counts']; eps = R.get('eps', 0.05)
         dev, test = prepara(R['dev'], counts, m, eps), prepara(R['test'], counts, m, eps)
+        # scelta senza test: validazione incrociata a 2 pieghe sullo sviluppo (10 blocchi contigui, pari / dispari)
+        B = len(dev) // 10; pieghe = [[r for i, r in enumerate(dev) if (i // B) % 2 == p] for p in (0, 1)]
+        cv = sum(ll_acc(pieghe[1 - p], adatta(pieghe[p]))[0] * len(pieghe[1 - p]) for p in (0, 1)) / len(dev)
         th = adatta(dev); ths, lam_s = standard(dev); ls, as_ = ll_acc(test, ths)
         l0, a0 = ll_acc(test, np.zeros(NL + 100))
         ld, ad = ll_acc(dev, th); lt, at = ll_acc(test, th)
         print(json.dumps({'file': fn, 'm': m, 'n_dev': len(dev), 'n_test': len(test), 'catena_test': {'ll': round(l0, 4), 'acc': round(a0, 4)},
                           'standard_test': {'ll': round(ls, 4), 'acc': round(as_, 4), 'lam': lam_s},
-                          'rete_dev': {'ll': round(ld, 4), 'acc': round(ad, 4)}, 'rete_test': {'ll': round(lt, 4), 'acc': round(at, 4)},
+                          'rete_dev': {'ll': round(ld, 4), 'acc': round(ad, 4)}, 'rete_dev_cv': round(cv, 4), 'rete_test': {'ll': round(lt, 4), 'acc': round(at, 4)},
                           'lettura': {'lamL': [round(x, 4) for x in th[:NL]], 'mu': [round(x, 4) for x in th[NL:]]}}))

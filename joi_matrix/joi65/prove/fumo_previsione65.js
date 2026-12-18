@@ -49,6 +49,7 @@ async function ask(pg, q) {
   log.stile = await pg.evaluate(() => Object.fromEntries(['conversazionale', 'naturale', 'aforisma'].map(r => [r, J65P.fattoreStile(r)])));
   log.WpredSelf = await pg.evaluate(() => ({ nelBrain: 'WpredSelf' in brain, nelSalvataggio: JSON.stringify(serializeAll()).includes('WpredSelf') }));
   log.byte_salvataggio_previsione = await pg.evaluate(() => JSON.stringify(J65P.serializza()).length);
+  log.vista = await pg.evaluate(() => (JSON.stringify(J65P.serializza()).match(/"(k|d)":\d+/g) || []).slice(0, 4));
   log.sonno = await pg.evaluate(() => { const r = sonno('prova'); return r ? r.lines.filter(l => /memoria HRR/.test(l)) : null; });
   await pg.evaluate(() => saveAll()); await pg.waitForTimeout(3000);
   await pg.evaluate(() => saveInFlight);
