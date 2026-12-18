@@ -1,0 +1,22 @@
+--- /home/user/physio/pl232/Physiolibrary/Types.mo	2026-12-18 18:03:33.209950017 +0000
++++ "/root/.openmodelica/libraries/Physiolibrary 2.3.2/Types.mo"	2026-12-18 18:37:46.839129476 +0000
+@@ -3852,6 +3852,19 @@
+     expandable connector BusConnector
+     "Empty control bus that is adapted to the signals connected to it"
+ 
++    // Joi 6.5.3: sotto-bus dei tessuti dichiarati esplicitamente. OpenModelica 1.28 non deduce
++    // LT come connettore espandibile quando prima di connetterlo si usa busConnector.LT.<segnale>.
++    TorsoBusConnector UT "Upper torso";
++    TorsoBusConnector MT "Middle torso";
++    TorsoBusConnector LT "Lower torso";
++    TissueBusConnector GITract;
++    TissueBusConnector bone;
++    TissueBusConnector brain;
++    TissueBusConnector fat;
++    TissueBusConnector otherTissue;
++    TissueBusConnector respiratoryMuscle;
++    TissueBusConnector skeletalMuscle;
++
+     annotation (
+         Icon(coordinateSystem(
+             preserveAspectRatio=true,

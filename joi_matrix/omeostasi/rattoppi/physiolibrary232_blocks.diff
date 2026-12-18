@@ -1,0 +1,11 @@
+--- /home/user/physio/pl232/Physiolibrary/Blocks.mo	2026-12-18 18:03:33.116855738 +0000
++++ "/root/.openmodelica/libraries/Physiolibrary 2.3.2/Blocks.mo"	2026-12-18 18:06:14.236518729 +0000
+@@ -667,7 +667,7 @@
+ 
+     protected
+         parameter Real a[:,:] = if enabled then Interpolation.SplineCoefficients(
+-                                                          data[:, 1],data[:, 2]*Yscale,data[:, 3]*Yscale) else zeros(1,1)
++                                                          data[:, 1],data[:, 2]*Yscale,data[:, 3]*Yscale) else zeros(max(1,size(data,1)-1),4)
+         "Cubic polynom coefficients of curve segments between interpolating points";
+ 
+     equation
