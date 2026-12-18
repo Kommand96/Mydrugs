@@ -1,0 +1,24 @@
+{
+ "tracce": 65,
+ "sonni": 3,
+ "risultati": {
+  "conversazionale": {
+   "n": 103,
+   "letta": -0.3822,
+   "esatta": -0.3666,
+   "scarto": -0.0156
+  },
+  "naturale": {
+   "n": 103,
+   "letta": 0.1669,
+   "esatta": 0.1615,
+   "scarto": 0.0054
+  },
+  "aforisma": {
+   "n": 94,
+   "letta": 0.6322,
+   "esatta": 0.6053,
+   "scarto": 0.0269
+  }
+ }
+}

@@ -1,0 +1,5 @@
+newmtl pelle
+Kd 1 1 1
+Ks 0.05 0.05 0.05
+Ns 20
+map_Kd pelle_joi.png

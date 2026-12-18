@@ -1,0 +1,37 @@
+{
+ "maestro_veloce_100Hz": {
+  "maestro": 10.8,
+  "rete": 0.0,
+  "riflessi": 0.69,
+  "fisica": 4.88,
+  "totale": 16.52
+ },
+ "maestro_50Hz_rete": {
+  "maestro": 7.42,
+  "rete": 0.67,
+  "riflessi": 0.68,
+  "fisica": 4.79,
+  "totale": 13.71
+ },
+ "parallelo_predizione_esatta": {
+  "predizione": 6.04,
+  "fisica": 5.3,
+  "attesa_maestro": 7.23,
+  "maestro": 11.99,
+  "totale": 18.73
+ },
+ "parallelo_predizione_5ms": {
+  "predizione": 3.28,
+  "fisica": 5.38,
+  "attesa_maestro": 9.42,
+  "maestro": 14.29,
+  "totale": 18.25
+ },
+ "maestro_originale_OSQP": {
+  "maestro": 61.88,
+  "rete": 0.0,
+  "riflessi": 0.75,
+  "fisica": 4.99,
+  "totale": 67.84
+ }
+}

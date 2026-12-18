@@ -1,0 +1,200 @@
+[
+ {
+  "nome": "L-tirosina",
+  "smiles": "N[C@@H](Cc1ccc(O)cc1)C(=O)O",
+  "formula": "C9H11NO3",
+  "massa": 181.19,
+  "massa_riferimento": 181.19,
+  "scarto": 0.0,
+  "ruolo": "substrato della tirosinasi",
+  "compartimento": "melanosoma",
+  "valida": true
+ },
+ {
+  "nome": "L-DOPA",
+  "smiles": "N[C@@H](Cc1ccc(O)c(O)c1)C(=O)O",
+  "formula": "C9H11NO4",
+  "massa": 197.19,
+  "massa_riferimento": 197.19,
+  "scarto": -0.0,
+  "ruolo": "intermedio della melanogenesi",
+  "compartimento": "melanosoma",
+  "valida": true
+ },
+ {
+  "nome": "dopachinone",
+  "smiles": "N[C@@H](CC1=CC(=O)C(=O)C=C1)C(=O)O",
+  "formula": "C9H9NO4",
+  "massa": 195.17,
+  "massa_riferimento": 195.17,
+  "scarto": 0.0,
+  "ruolo": "bivio eu/feo",
+  "compartimento": "melanosoma",
+  "valida": true
+ },
+ {
+  "nome": "L-cisteina",
+  "smiles": "N[C@@H](CS)C(=O)O",
+  "formula": "C3H7NO2S",
+  "massa": 121.16,
+  "massa_riferimento": 121.16,
+  "scarto": 0.0,
+  "ruolo": "devia verso la feomelanina",
+  "compartimento": "melanosoma",
+  "valida": true
+ },
+ {
+  "nome": "5-S-cisteinildopa",
+  "smiles": "N[C@@H](CSc1cc(C[C@H](N)C(=O)O)cc(O)c1O)C(=O)O",
+  "formula": "C12H16N2O6S",
+  "massa": 316.33,
+  "massa_riferimento": 316.33,
+  "scarto": 0.0,
+  "ruolo": "precursore della feomelanina",
+  "compartimento": "melanosoma",
+  "valida": true
+ },
+ {
+  "nome": "DHI (5,6-diidrossiindolo)",
+  "smiles": "Oc1cc2cc[nH]c2cc1O",
+  "formula": "C8H7NO2",
+  "massa": 149.15,
+  "massa_riferimento": 149.15,
+  "scarto": -0.0,
+  "ruolo": "unità dell'eumelanina",
+  "compartimento": "melanosoma",
+  "valida": true
+ },
+ {
+  "nome": "DHICA",
+  "smiles": "O=C(O)c1cc2cc(O)c(O)cc2[nH]1",
+  "formula": "C9H7NO4",
+  "massa": 193.16,
+  "massa_riferimento": 193.16,
+  "scarto": -0.0,
+  "ruolo": "unità dell'eumelanina",
+  "compartimento": "melanosoma",
+  "valida": true
+ },
+ {
+  "nome": "11-cis-retinale",
+  "smiles": "CC1=C(/C=C/C(C)=C/C=C\\C(C)=C/C=O)C(C)(C)CCC1",
+  "formula": "C20H28O",
+  "massa": 284.44,
+  "massa_riferimento": 284.44,
+  "scarto": 0.0,
+  "ruolo": "cromoforo dei pigmenti visivi",
+  "compartimento": "segmento esterno",
+  "valida": true
+ },
+ {
+  "nome": "tutto-trans-retinale",
+  "smiles": "CC1=C(/C=C/C(C)=C/C=C/C(C)=C/C=O)C(C)(C)CCC1",
+  "formula": "C20H28O",
+  "massa": 284.44,
+  "massa_riferimento": 284.44,
+  "scarto": 0.0,
+  "ruolo": "prodotto della fotoisomerizzazione",
+  "compartimento": "segmento esterno",
+  "valida": true
+ },
+ {
+  "nome": "cGMP",
+  "smiles": "Nc1nc2c(ncn2[C@@H]2O[C@@H]3COP(=O)(O)O[C@H]3[C@H]2O)c(=O)[nH]1",
+  "formula": "C10H12N5O7P",
+  "massa": 345.21,
+  "massa_riferimento": 345.21,
+  "scarto": -0.0,
+  "ruolo": "secondo messaggero, apre i canali CNG",
+  "compartimento": "segmento esterno",
+  "valida": true
+ },
+ {
+  "nome": "GTP",
+  "smiles": "Nc1nc2c(ncn2[C@@H]2O[C@H](COP(=O)(O)OP(=O)(O)OP(=O)(O)O)[C@@H](O)[C@H]2O)c(=O)[nH]1",
+  "formula": "C10H16N5O14P3",
+  "massa": 523.18,
+  "massa_riferimento": 523.18,
+  "scarto": 0.0,
+  "ruolo": "substrato della guanilato ciclasi",
+  "compartimento": "segmento esterno",
+  "valida": true
+ },
+ {
+  "nome": "colesterolo",
+  "smiles": "CC(C)CCC[C@@H](C)[C@H]1CC[C@H]2[C@@H]3CC=C4C[C@@H](O)CC[C@]4(C)[C@H]3CC[C@]12C",
+  "formula": "C27H46O",
+  "massa": 386.66,
+  "massa_riferimento": 386.65,
+  "scarto": 0.01,
+  "ruolo": "lipide della barriera",
+  "compartimento": "strato corneo",
+  "valida": true
+ },
+ {
+  "nome": "acido palmitico",
+  "smiles": "CCCCCCCCCCCCCCCC(=O)O",
+  "formula": "C16H32O2",
+  "massa": 256.43,
+  "massa_riferimento": 256.42,
+  "scarto": 0.01,
+  "ruolo": "acido grasso libero della barriera",
+  "compartimento": "strato corneo",
+  "valida": true
+ },
+ {
+  "nome": "ceramide NS (C24:0)",
+  "smiles": "CCCCCCCCCCCCC/C=C/[C@@H](O)[C@H](CO)NC(=O)CCCCCCCCCCCCCCCCCCCCCCC",
+  "formula": "C42H83NO3",
+  "massa": 650.13,
+  "massa_riferimento": 650.1,
+  "scarto": 0.03,
+  "ruolo": "lipide della barriera",
+  "compartimento": "strato corneo",
+  "valida": true
+ },
+ {
+  "nome": "acido pirrolidoncarbossilico",
+  "smiles": "O=C1CC[C@@H](C(=O)O)N1",
+  "formula": "C5H7NO3",
+  "massa": 129.12,
+  "massa_riferimento": 129.11,
+  "scarto": 0.0,
+  "ruolo": "NMF dalla filaggrina",
+  "compartimento": "strato corneo",
+  "valida": true
+ },
+ {
+  "nome": "acido urocanico",
+  "smiles": "O=C(O)/C=C/c1c[nH]cn1",
+  "formula": "C6H6N2O2",
+  "massa": 138.13,
+  "massa_riferimento": 138.12,
+  "scarto": 0.01,
+  "ruolo": "NMF dalla filaggrina (istidina)",
+  "compartimento": "strato corneo",
+  "valida": true
+ },
+ {
+  "nome": "acido ialuronico (disaccaride)",
+  "smiles": "CC(=O)N[C@@H]1[C@@H](O[C@@H]2O[C@H](C(=O)O)[C@@H](O)[C@H](O)[C@H]2O)[C@H](O)[C@@H](CO)O[C@H]1O",
+  "formula": "C14H23NO12",
+  "massa": 397.33,
+  "massa_riferimento": 397.33,
+  "scarto": 0.0,
+  "ruolo": "matrice del derma, lega acqua",
+  "compartimento": "derma",
+  "valida": true
+ },
+ {
+  "nome": "idrossiprolina",
+  "smiles": "O=C(O)[C@@H]1C[C@@H](O)CN1",
+  "formula": "C5H9NO3",
+  "massa": 131.13,
+  "massa_riferimento": 131.13,
+  "scarto": 0.0,
+  "ruolo": "stabilità del collagene",
+  "compartimento": "derma",
+  "valida": true
+ }
+]

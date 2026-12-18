@@ -1,0 +1,497 @@
+{
+ "episodi_addestramento": 40,
+ "episodi_test": 17,
+ "durata_episodio_s": 4.0,
+ "limiti_maestro": {
+  "forza_residua": 0.01,
+  "coppia_residua": 0.01,
+  "coppia_riserva": 0.01
+ },
+ "rumore_dart": 0.005,
+ "peso_sforzo_muscolare": 5.0,
+ "maestro_addestramento": {
+  "episodi": 80,
+  "cadute": 3,
+  "errore_rms_gradi": 3.94,
+  "residuo_F_pct_peso": 0.0,
+  "residuo_M_Nm": 0.0
+ },
+ "maestro_test": {
+  "episodi": 17,
+  "cadute": 2,
+  "errore_rms_gradi": 1.43,
+  "residuo_F_pct_peso": 0.0,
+  "residuo_M_Nm": 0.0
+ },
+ "maestro_test_dettaglio": [
+  {
+   "nome": "squat",
+   "errore_rms_gradi": 0.5239749612566375,
+   "residuo_F_medio_pct_peso": 6.8551762204348825e-06,
+   "residuo_M_medio_Nm": 4.6844492497752315e-06,
+   "caduta": false,
+   "durata": 3.999999999999781
+  },
+  {
+   "nome": "inchino",
+   "errore_rms_gradi": 0.5380625938420924,
+   "residuo_F_medio_pct_peso": 7.87585093566576e-06,
+   "residuo_M_medio_Nm": 5.132550611975489e-06,
+   "caduta": false,
+   "durata": 3.999999999999781
+  },
+  {
+   "nome": "braccia_avanti",
+   "errore_rms_gradi": 1.0655302679481222,
+   "residuo_F_medio_pct_peso": 5.6356697005660305e-06,
+   "residuo_M_medio_Nm": 3.62610350973365e-06,
+   "caduta": false,
+   "durata": 3.999999999999781
+  },
+  {
+   "nome": "braccia_laterali",
+   "errore_rms_gradi": 0.6389456418582788,
+   "residuo_F_medio_pct_peso": 3.589154142199565e-06,
+   "residuo_M_medio_Nm": 2.3595695433582886e-06,
+   "caduta": false,
+   "durata": 3.999999999999781
+  },
+  {
+   "nome": "curl",
+   "errore_rms_gradi": 0.6067322339632945,
+   "residuo_F_medio_pct_peso": 3.439764409081379e-06,
+   "residuo_M_medio_Nm": 2.259190253616705e-06,
+   "caduta": false,
+   "durata": 3.999999999999781
+  },
+  {
+   "nome": "saluto",
+   "errore_rms_gradi": 1.9812987173721612,
+   "residuo_F_medio_pct_peso": 8.58092505835801e-06,
+   "residuo_M_medio_Nm": 6.476573338908123e-06,
+   "caduta": false,
+   "durata": 3.999999999999781
+  },
+  {
+   "nome": "dondolo",
+   "errore_rms_gradi": 0.3829202358358866,
+   "residuo_F_medio_pct_peso": 3.6351117362941385e-06,
+   "residuo_M_medio_Nm": 2.8865461740323823e-06,
+   "caduta": false,
+   "durata": 3.999999999999781
+  },
+  {
+   "nome": "torsione",
+   "errore_rms_gradi": 0.7173762919639183,
+   "residuo_F_medio_pct_peso": 9.572701303666667e-06,
+   "residuo_M_medio_Nm": 9.326340102872221e-06,
+   "caduta": false,
+   "durata": 3.999999999999781
+  },
+  {
+   "nome": "squat+braccia_avanti",
+   "errore_rms_gradi": 8.116710568973234,
+   "residuo_F_medio_pct_peso": 0.00025274703615241293,
+   "residuo_M_medio_Nm": 0.00024267208819918085,
+   "caduta": true,
+   "durata": 3.5499999999998306
+  },
+  {
+   "nome": "inchino+curl",
+   "errore_rms_gradi": 0.7982177140617894,
+   "residuo_F_medio_pct_peso": 1.044604376749984e-05,
+   "residuo_M_medio_Nm": 6.81317853897811e-06,
+   "caduta": false,
+   "durata": 3.999999999999781
+  },
+  {
+   "nome": "dondolo+saluto",
+   "errore_rms_gradi": 2.4073618683218,
+   "residuo_F_medio_pct_peso": 1.3085643127075073e-05,
+   "residuo_M_medio_Nm": 1.1046520182080074e-05,
+   "caduta": false,
+   "durata": 3.999999999999781
+  },
+  {
+   "nome": "fermo",
+   "errore_rms_gradi": 0.8953813170871122,
+   "residuo_F_medio_pct_peso": 1.6052624459007305e-05,
+   "residuo_M_medio_Nm": 1.0949589125099574e-05,
+   "caduta": false,
+   "durata": 3.999999999999781,
+   "spinta": {
+    "t0": 1.0,
+    "forza_N": 89.82770134839436,
+    "direzione_gradi": 300.5933869807232
+   }
+  },
+  {
+   "nome": "fermo",
+   "errore_rms_gradi": 1.3882446880952575,
+   "residuo_F_medio_pct_peso": 2.0318764750714203e-05,
+   "residuo_M_medio_Nm": 1.4209325924584668e-05,
+   "caduta": false,
+   "durata": 3.999999999999781,
+   "spinta": {
+    "t0": 1.0,
+    "forza_N": 77.97105166707865,
+    "direzione_gradi": 339.6717020197994
+   }
+  },
+  {
+   "nome": "fermo",
+   "errore_rms_gradi": 8.028427801838964,
+   "residuo_F_medio_pct_peso": 0.00024104857098374577,
+   "residuo_M_medio_Nm": 0.00021967308030950542,
+   "caduta": true,
+   "durata": 3.5499999999998306,
+   "spinta": {
+    "t0": 1.0,
+    "forza_N": 89.29717574201136,
+    "direzione_gradi": 57.59681220154931
+   }
+  },
+  {
+   "nome": "fermo",
+   "errore_rms_gradi": 7.264380758467746,
+   "residuo_F_medio_pct_peso": 0.00020135863620347427,
+   "residuo_M_medio_Nm": 0.00017807138318494858,
+   "caduta": false,
+   "durata": 3.999999999999781,
+   "spinta": {
+    "t0": 1.0,
+    "forza_N": 71.21591113130238,
+    "direzione_gradi": 112.5659637802611
+   }
+  },
+  {
+   "nome": "fermo",
+   "errore_rms_gradi": 0.8876454556527533,
+   "residuo_F_medio_pct_peso": 1.5518421594752577e-05,
+   "residuo_M_medio_Nm": 1.0605702703268733e-05,
+   "caduta": false,
+   "durata": 3.999999999999781,
+   "spinta": {
+    "t0": 1.0,
+    "forza_N": 94.60740743136736,
+    "direzione_gradi": 301.88333245303284
+   }
+  },
+  {
+   "nome": "fermo",
+   "errore_rms_gradi": 1.405342193875834,
+   "residuo_F_medio_pct_peso": 2.500911288156442e-05,
+   "residuo_M_medio_Nm": 1.782550353269895e-05,
+   "caduta": false,
+   "durata": 3.999999999999781,
+   "spinta": {
+    "t0": 1.0,
+    "forza_N": 109.5729887740629,
+    "direzione_gradi": 229.75032009655604
+   }
+  }
+ ],
+ "giri": [
+  {
+   "giro": 0,
+   "campioni": 31843,
+   "r2": {
+    "addestramento": {
+     "r2": 0.9925,
+     "errore_medio_attivazione": 0.0054
+    },
+    "convalida": {
+     "r2": 0.865,
+     "errore_medio_attivazione": 0.0095
+    }
+   }
+  },
+  {
+   "giro": 1,
+   "beta": 0.5,
+   "campioni": 44758,
+   "r2": {
+    "addestramento": {
+     "r2": 0.9883,
+     "errore_medio_attivazione": 0.0085
+    },
+    "convalida": {
+     "r2": 0.8987,
+     "errore_medio_attivazione": 0.0092
+    }
+   },
+   "prova_in_anello_su_addestramento": {
+    "episodi": 40,
+    "cadute": 29,
+    "errore_rms_gradi": 9.7,
+    "residuo_F_pct_peso": 0.0,
+    "residuo_M_Nm": 0.0
+   }
+  },
+  {
+   "giro": 2,
+   "beta": 0.25,
+   "campioni": 54477,
+   "r2": {
+    "addestramento": {
+     "r2": 0.985,
+     "errore_medio_attivazione": 0.0117
+    },
+    "convalida": {
+     "r2": 0.9187,
+     "errore_medio_attivazione": 0.009
+    }
+   },
+   "prova_in_anello_su_addestramento": {
+    "episodi": 40,
+    "cadute": 39,
+    "errore_rms_gradi": 16.31,
+    "residuo_F_pct_peso": 0.0,
+    "residuo_M_Nm": 0.0
+   }
+  },
+  {
+   "giro": 3,
+   "beta": 0.0,
+   "campioni": 61446,
+   "r2": {
+    "addestramento": {
+     "r2": 0.9816,
+     "errore_medio_attivazione": 0.0136
+    },
+    "convalida": {
+     "r2": 0.9197,
+     "errore_medio_attivazione": 0.0093
+    }
+   },
+   "prova_in_anello_su_addestramento": {
+    "episodi": 40,
+    "cadute": 40,
+    "errore_rms_gradi": null,
+    "residuo_F_pct_peso": null,
+    "residuo_M_Nm": null
+   }
+  },
+  {
+   "giro": 4,
+   "beta": 0.0,
+   "campioni": 68531,
+   "r2": {
+    "addestramento": {
+     "r2": 0.9826,
+     "errore_medio_attivazione": 0.0146
+    },
+    "convalida": {
+     "r2": 0.924,
+     "errore_medio_attivazione": 0.0094
+    }
+   },
+   "prova_in_anello_su_addestramento": {
+    "episodi": 40,
+    "cadute": 40,
+    "errore_rms_gradi": null,
+    "residuo_F_pct_peso": null,
+    "residuo_M_Nm": null
+   }
+  }
+ ],
+ "test_rete": {
+  "totale": {
+   "episodi": 17,
+   "cadute": 17,
+   "errore_rms_gradi": null,
+   "residuo_F_pct_peso": null,
+   "residuo_M_Nm": null
+  },
+  "parametri nuovi": {
+   "episodi": 8,
+   "cadute": 8,
+   "errore_rms_gradi": null,
+   "residuo_F_pct_peso": null,
+   "residuo_M_Nm": null
+  },
+  "composti": {
+   "episodi": 3,
+   "cadute": 3,
+   "errore_rms_gradi": null,
+   "residuo_F_pct_peso": null,
+   "residuo_M_Nm": null
+  },
+  "spinte": {
+   "episodi": 6,
+   "cadute": 6,
+   "errore_rms_gradi": null,
+   "residuo_F_pct_peso": null,
+   "residuo_M_Nm": null
+  },
+  "dettaglio": [
+   {
+    "nome": "squat",
+    "errore_rms_gradi": 12.379477802188934,
+    "residuo_F_medio_pct_peso": 0.0,
+    "residuo_M_medio_Nm": 0.0,
+    "caduta": true,
+    "durata": 1.7200000000000013
+   },
+   {
+    "nome": "inchino",
+    "errore_rms_gradi": 16.243033302472817,
+    "residuo_F_medio_pct_peso": 0.0,
+    "residuo_M_medio_Nm": 0.0,
+    "caduta": true,
+    "durata": 1.9800000000000015
+   },
+   {
+    "nome": "braccia_avanti",
+    "errore_rms_gradi": 21.392972000957208,
+    "residuo_F_medio_pct_peso": 0.0,
+    "residuo_M_medio_Nm": 0.0,
+    "caduta": true,
+    "durata": 2.039999999999997
+   },
+   {
+    "nome": "braccia_laterali",
+    "errore_rms_gradi": 20.20120637206529,
+    "residuo_F_medio_pct_peso": 0.0,
+    "residuo_M_medio_Nm": 0.0,
+    "caduta": true,
+    "durata": 2.109999999999989
+   },
+   {
+    "nome": "curl",
+    "errore_rms_gradi": 22.712426449561775,
+    "residuo_F_medio_pct_peso": 0.0,
+    "residuo_M_medio_Nm": 0.0,
+    "caduta": true,
+    "durata": 1.6900000000000013
+   },
+   {
+    "nome": "saluto",
+    "errore_rms_gradi": 15.577926824974265,
+    "residuo_F_medio_pct_peso": 0.0,
+    "residuo_M_medio_Nm": 0.0,
+    "caduta": true,
+    "durata": 1.7800000000000014
+   },
+   {
+    "nome": "dondolo",
+    "errore_rms_gradi": 11.886986857498874,
+    "residuo_F_medio_pct_peso": 0.0,
+    "residuo_M_medio_Nm": 0.0,
+    "caduta": true,
+    "durata": 2.149999999999985
+   },
+   {
+    "nome": "torsione",
+    "errore_rms_gradi": 13.88446843273442,
+    "residuo_F_medio_pct_peso": 0.0,
+    "residuo_M_medio_Nm": 0.0,
+    "caduta": true,
+    "durata": 1.8200000000000014
+   },
+   {
+    "nome": "squat+braccia_avanti",
+    "errore_rms_gradi": 18.1238917387109,
+    "residuo_F_medio_pct_peso": 0.0,
+    "residuo_M_medio_Nm": 0.0,
+    "caduta": true,
+    "durata": 1.5500000000000012
+   },
+   {
+    "nome": "inchino+curl",
+    "errore_rms_gradi": 15.401525324695594,
+    "residuo_F_medio_pct_peso": 0.0,
+    "residuo_M_medio_Nm": 0.0,
+    "caduta": true,
+    "durata": 1.5200000000000011
+   },
+   {
+    "nome": "dondolo+saluto",
+    "errore_rms_gradi": 15.615768191788721,
+    "residuo_F_medio_pct_peso": 0.0,
+    "residuo_M_medio_Nm": 0.0,
+    "caduta": true,
+    "durata": 1.8400000000000014
+   },
+   {
+    "nome": "fermo",
+    "errore_rms_gradi": 14.075828846219709,
+    "residuo_F_medio_pct_peso": 0.0,
+    "residuo_M_medio_Nm": 0.0,
+    "caduta": true,
+    "durata": 1.5600000000000012,
+    "spinta": {
+     "t0": 1.0,
+     "forza_N": 89.82770134839436,
+     "direzione_gradi": 300.5933869807232
+    }
+   },
+   {
+    "nome": "fermo",
+    "errore_rms_gradi": 14.007487236686146,
+    "residuo_F_medio_pct_peso": 0.0,
+    "residuo_M_medio_Nm": 0.0,
+    "caduta": true,
+    "durata": 1.5700000000000012,
+    "spinta": {
+     "t0": 1.0,
+     "forza_N": 77.97105166707865,
+     "direzione_gradi": 339.6717020197994
+    }
+   },
+   {
+    "nome": "fermo",
+    "errore_rms_gradi": 14.211469827765779,
+    "residuo_F_medio_pct_peso": 0.0,
+    "residuo_M_medio_Nm": 0.0,
+    "caduta": true,
+    "durata": 1.6300000000000012,
+    "spinta": {
+     "t0": 1.0,
+     "forza_N": 89.29717574201136,
+     "direzione_gradi": 57.59681220154931
+    }
+   },
+   {
+    "nome": "fermo",
+    "errore_rms_gradi": 14.646746318259483,
+    "residuo_F_medio_pct_peso": 0.0,
+    "residuo_M_medio_Nm": 0.0,
+    "caduta": true,
+    "durata": 1.6800000000000013,
+    "spinta": {
+     "t0": 1.0,
+     "forza_N": 71.21591113130238,
+     "direzione_gradi": 112.5659637802611
+    }
+   },
+   {
+    "nome": "fermo",
+    "errore_rms_gradi": 14.235444340173123,
+    "residuo_F_medio_pct_peso": 0.0,
+    "residuo_M_medio_Nm": 0.0,
+    "caduta": true,
+    "durata": 1.5600000000000012,
+    "spinta": {
+     "t0": 1.0,
+     "forza_N": 94.60740743136736,
+     "direzione_gradi": 301.88333245303284
+    }
+   },
+   {
+    "nome": "fermo",
+    "errore_rms_gradi": 15.169642866441153,
+    "residuo_F_medio_pct_peso": 0.0,
+    "residuo_M_medio_Nm": 0.0,
+    "caduta": true,
+    "durata": 1.6500000000000012,
+    "spinta": {
+     "t0": 1.0,
+     "forza_N": 109.5729887740629,
+     "direzione_gradi": 229.75032009655604
+    }
+   }
+  ]
+ },
+ "tempo_s": 3502
+}

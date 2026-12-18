@@ -1,0 +1,35 @@
+[
+ {
+  "d": 512,
+  "m": 1024,
+  "d0": 29,
+  "omeostasi": "pagina",
+  "primo_nan": -1,
+  "ms_passo_utente": 33.79999923706055,
+  "ms_passo_risposta": 33.599998474121094,
+  "ms_p95": 47,
+  "salvataggio_MB": 33.753295,
+  "ms_json": 109.79999999993015,
+  "convergenza": 0.9625,
+  "anomalie": 0,
+  "recGain": 0.44354815094038713,
+  "norma_s": 9.560022054954521,
+  "valori_non_finiti": 0,
+  "auc_k": [
+   0.8921,
+   0.5174,
+   0.516,
+   0.5232,
+   0.4839
+  ],
+  "capacita": 0.8653,
+  "auc0_con_n_frasi": {
+   "50": 0.5656,
+   "100": 0.6288,
+   "300": 0.751,
+   "1000": 0.88
+  },
+  "riconoscimento": 0.71,
+  "dim_effettiva": 100.04
+ }
+]

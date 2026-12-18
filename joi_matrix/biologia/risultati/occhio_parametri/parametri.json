@@ -1,0 +1,803 @@
+{
+ "adattamento.bastoncelli.elevazione_per_sbiancamento": {
+  "valore": 20.0,
+  "unita": "log10 per frazione",
+  "intervallo": [
+   10,
+   30
+  ],
+  "fonte": "LAMB04",
+  "tipo": "stimato",
+  "nota": ""
+ },
+ "adattamento.coni.elevazione_per_sbiancamento": {
+  "valore": 3.0,
+  "unita": "log10 per frazione",
+  "intervallo": [
+   2,
+   5
+  ],
+  "fonte": "LAMB04",
+  "tipo": "stimato",
+  "nota": ""
+ },
+ "adattamento.coni.soglia_assoluta_sopra_bastoncelli": {
+  "valore": 3.0,
+  "unita": "log10",
+  "intervallo": [
+   2.5,
+   3.5
+  ],
+  "fonte": "HECHT37",
+  "tipo": "misurato",
+  "nota": ""
+ },
+ "bersaglio.bastoncelli.ampiezza_fotone": {
+  "valore": 0.7,
+  "unita": "pA",
+  "intervallo": [
+   0.5,
+   1.0
+  ],
+  "fonte": "BAYLOR84",
+  "tipo": "misurato",
+  "nota": ""
+ },
+ "bersaglio.bastoncelli.tempo_picco": {
+  "valore": 0.19,
+  "unita": "s",
+  "intervallo": [
+   0.15,
+   0.25
+  ],
+  "fonte": "BAYLOR84",
+  "tipo": "misurato",
+  "nota": ""
+ },
+ "bersaglio.coni.ampiezza_fotone": {
+  "valore": 0.025,
+  "unita": "pA",
+  "intervallo": [
+   0.01,
+   0.05
+  ],
+  "fonte": "SCHNAPF90",
+  "tipo": "stimato",
+  "nota": ""
+ },
+ "bersaglio.coni.tempo_picco": {
+  "valore": 0.05,
+  "unita": "s",
+  "intervallo": [
+   0.04,
+   0.06
+  ],
+  "fonte": "SCHNAPF90",
+  "tipo": "misurato",
+  "nota": ""
+ },
+ "fotorecettori.area_raccolta.bastoncelli": {
+  "valore": 1.0,
+  "unita": "µm^2",
+  "intervallo": [
+   0.7,
+   1.7
+  ],
+  "fonte": "SCHNEEWEIS95",
+  "tipo": "misurato",
+  "nota": ""
+ },
+ "fotorecettori.area_raccolta.coni": {
+  "valore": 0.37,
+  "unita": "µm^2",
+  "intervallo": [
+   0.2,
+   0.6
+  ],
+  "fonte": "SCHNEEWEIS95",
+  "tipo": "misurato",
+  "nota": ""
+ },
+ "fotorecettori.densita_ottica.L": {
+  "valore": 0.5,
+  "unita": "-",
+  "intervallo": [
+   0.3,
+   0.5
+  ],
+  "fonte": null,
+  "tipo": "stimato",
+  "nota": "fovea"
+ },
+ "fotorecettori.densita_ottica.M": {
+  "valore": 0.5,
+  "unita": "-",
+  "intervallo": [
+   0.3,
+   0.5
+  ],
+  "fonte": null,
+  "tipo": "stimato",
+  "nota": "fovea"
+ },
+ "fotorecettori.densita_ottica.S": {
+  "valore": 0.4,
+  "unita": "-",
+  "intervallo": [
+   0.3,
+   0.5
+  ],
+  "fonte": null,
+  "tipo": "stimato",
+  "nota": ""
+ },
+ "fotorecettori.densita_ottica.bastoncelli": {
+  "valore": 0.35,
+  "unita": "-",
+  "intervallo": [
+   0.3,
+   0.45
+  ],
+  "fonte": null,
+  "tipo": "stimato",
+  "nota": ""
+ },
+ "fotorecettori.lambda_max.L": {
+  "valore": 558.4,
+  "unita": "nm",
+  "intervallo": [
+   552,
+   564
+  ],
+  "fonte": "DARTNALL83",
+  "tipo": "misurato",
+  "nota": ""
+ },
+ "fotorecettori.lambda_max.M": {
+  "valore": 530.8,
+  "unita": "nm",
+  "intervallo": [
+   527,
+   534
+  ],
+  "fonte": "DARTNALL83",
+  "tipo": "misurato",
+  "nota": ""
+ },
+ "fotorecettori.lambda_max.S": {
+  "valore": 419.0,
+  "unita": "nm",
+  "intervallo": [
+   414,
+   424
+  ],
+  "fonte": "DARTNALL83",
+  "tipo": "misurato",
+  "nota": ""
+ },
+ "fotorecettori.lambda_max.bastoncelli": {
+  "valore": 496.3,
+  "unita": "nm",
+  "intervallo": [
+   493,
+   500
+  ],
+  "fonte": "DARTNALL83",
+  "tipo": "misurato",
+  "nota": ""
+ },
+ "fotorecettori.resa_quantica_isomerizzazione": {
+  "valore": 0.67,
+  "unita": "-",
+  "intervallo": [
+   0.6,
+   0.7
+  ],
+  "fonte": "LAMB04",
+  "tipo": "misurato",
+  "nota": ""
+ },
+ "fototrasduzione.bastoncelli.Ca_buio": {
+  "valore": 0.25,
+  "unita": "µM",
+  "intervallo": [
+   0.2,
+   0.6
+  ],
+  "fonte": "LAMB04",
+  "tipo": "stimato",
+  "nota": ""
+ },
+ "fototrasduzione.bastoncelli.Ca_min": {
+  "valore": 0.02,
+  "unita": "µM",
+  "intervallo": [
+   0.005,
+   0.05
+  ],
+  "fonte": "LAMB04",
+  "tipo": "stimato",
+  "nota": ""
+ },
+ "fototrasduzione.bastoncelli.GCAP_K": {
+  "valore": 0.1,
+  "unita": "µM",
+  "intervallo": [
+   0.05,
+   0.3
+  ],
+  "fonte": "EYE-02",
+  "tipo": "stimato",
+  "nota": ""
+ },
+ "fototrasduzione.bastoncelli.GCAP_hill": {
+  "valore": 2.5,
+  "unita": "-",
+  "intervallo": [
+   1.5,
+   4
+  ],
+  "fonte": "EYE-02",
+  "tipo": "stimato",
+  "nota": ""
+ },
+ "fototrasduzione.bastoncelli.PDE_buio": {
+  "valore": 4.0,
+  "unita": "s^-1",
+  "intervallo": [
+   1,
+   40
+  ],
+  "fonte": "EYE-02",
+  "tipo": "stimato",
+  "nota": "idrolisi spontanea del cGMP al buio"
+ },
+ "fototrasduzione.bastoncelli.PDE_per_E": {
+  "valore": 0.003,
+  "unita": "s^-1 per PDE*",
+  "intervallo": [
+   0.001,
+   0.01
+  ],
+  "fonte": "EYE-02",
+  "tipo": "stimato",
+  "nota": ""
+ },
+ "fototrasduzione.bastoncelli.cGMP_buio": {
+  "valore": 4.0,
+  "unita": "µM",
+  "intervallo": [
+   2,
+   6
+  ],
+  "fonte": "LAMB04",
+  "tipo": "stimato",
+  "nota": ""
+ },
+ "fototrasduzione.bastoncelli.cooperativita_CNG": {
+  "valore": 3.0,
+  "unita": "-",
+  "intervallo": [
+   2.5,
+   3.5
+  ],
+  "fonte": "LAMB92",
+  "tipo": "misurato",
+  "nota": ""
+ },
+ "fototrasduzione.bastoncelli.corrente_buio": {
+  "valore": 20.0,
+  "unita": "pA",
+  "intervallo": [
+   15,
+   35
+  ],
+  "fonte": "BAYLOR84+SCHNAPF90",
+  "tipo": "stimato",
+  "nota": ""
+ },
+ "fototrasduzione.bastoncelli.guadagno_R_T": {
+  "valore": 1200.0,
+  "unita": "T*/s per R*",
+  "intervallo": [
+   500,
+   3000
+  ],
+  "fonte": "LAMB92",
+  "tipo": "calibrato",
+  "nota": ""
+ },
+ "fototrasduzione.bastoncelli.legame_T_PDE": {
+  "valore": 60.0,
+  "unita": "s^-1",
+  "intervallo": [
+   20,
+   500
+  ],
+  "fonte": "EYE-02",
+  "tipo": "ipotesi",
+  "nota": ""
+ },
+ "fototrasduzione.bastoncelli.passi_fosforilazione": {
+  "valore": 6,
+  "unita": "-",
+  "intervallo": [
+   3,
+   8
+  ],
+  "fonte": "HAMER03",
+  "tipo": "ipotesi",
+  "nota": ""
+ },
+ "fototrasduzione.bastoncelli.pigmento_molecole": {
+  "valore": 100000000.0,
+  "unita": "molecole",
+  "intervallo": null,
+  "fonte": "LAMB04",
+  "tipo": "stimato",
+  "nota": ""
+ },
+ "fototrasduzione.bastoncelli.recoverina_guadagno": {
+  "valore": 1.0,
+  "unita": "-",
+  "intervallo": [
+   0,
+   4
+  ],
+  "fonte": null,
+  "tipo": "ipotesi",
+  "nota": "spegnimento di R* più rapido quando il Ca scende"
+ },
+ "fototrasduzione.bastoncelli.rigenerazione_tau": {
+  "valore": 400.0,
+  "unita": "s",
+  "intervallo": [
+   300,
+   600
+  ],
+  "fonte": "LAMB04+HECHT37",
+  "tipo": "stimato",
+  "nota": ""
+ },
+ "fototrasduzione.bastoncelli.scambio_Ca": {
+  "valore": 10.0,
+  "unita": "s^-1",
+  "intervallo": [
+   3,
+   100
+  ],
+  "fonte": "EYE-02",
+  "tipo": "stimato",
+  "nota": "scambiatore Na/Ca/K"
+ },
+ "fototrasduzione.bastoncelli.spegnimento_PDE": {
+  "valore": 5.0,
+  "unita": "s^-1",
+  "intervallo": [
+   2,
+   100
+  ],
+  "fonte": "EYE-02",
+  "tipo": "stimato",
+  "nota": "RGS9: passo che limita la risposta dei bastoncelli"
+ },
+ "fototrasduzione.bastoncelli.spegnimento_R": {
+  "valore": 16.666666666666668,
+  "unita": "s^-1",
+  "intervallo": null,
+  "fonte": "HAMER03",
+  "tipo": "stimato",
+  "nota": ""
+ },
+ "fototrasduzione.coni.Ca_buio": {
+  "valore": 0.4,
+  "unita": "µM",
+  "intervallo": [
+   0.2,
+   0.6
+  ],
+  "fonte": "LAMB04",
+  "tipo": "stimato",
+  "nota": ""
+ },
+ "fototrasduzione.coni.Ca_min": {
+  "valore": 0.02,
+  "unita": "µM",
+  "intervallo": [
+   0.005,
+   0.05
+  ],
+  "fonte": "LAMB04",
+  "tipo": "stimato",
+  "nota": ""
+ },
+ "fototrasduzione.coni.GCAP_K": {
+  "valore": 0.12,
+  "unita": "µM",
+  "intervallo": [
+   0.05,
+   0.3
+  ],
+  "fonte": "EYE-02",
+  "tipo": "stimato",
+  "nota": ""
+ },
+ "fototrasduzione.coni.GCAP_hill": {
+  "valore": 2.5,
+  "unita": "-",
+  "intervallo": [
+   1.5,
+   4
+  ],
+  "fonte": "EYE-02",
+  "tipo": "stimato",
+  "nota": ""
+ },
+ "fototrasduzione.coni.PDE_buio": {
+  "valore": 20.0,
+  "unita": "s^-1",
+  "intervallo": [
+   1,
+   40
+  ],
+  "fonte": "EYE-02",
+  "tipo": "stimato",
+  "nota": "idrolisi spontanea del cGMP al buio"
+ },
+ "fototrasduzione.coni.PDE_per_E": {
+  "valore": 0.003,
+  "unita": "s^-1 per PDE*",
+  "intervallo": [
+   0.001,
+   0.01
+  ],
+  "fonte": "EYE-02",
+  "tipo": "stimato",
+  "nota": ""
+ },
+ "fototrasduzione.coni.cGMP_buio": {
+  "valore": 4.0,
+  "unita": "µM",
+  "intervallo": [
+   2,
+   6
+  ],
+  "fonte": "LAMB04",
+  "tipo": "stimato",
+  "nota": ""
+ },
+ "fototrasduzione.coni.cooperativita_CNG": {
+  "valore": 3.0,
+  "unita": "-",
+  "intervallo": [
+   2.5,
+   3.5
+  ],
+  "fonte": "LAMB92",
+  "tipo": "misurato",
+  "nota": ""
+ },
+ "fototrasduzione.coni.corrente_buio": {
+  "valore": 30.0,
+  "unita": "pA",
+  "intervallo": [
+   15,
+   35
+  ],
+  "fonte": "BAYLOR84+SCHNAPF90",
+  "tipo": "stimato",
+  "nota": ""
+ },
+ "fototrasduzione.coni.guadagno_R_T": {
+  "valore": 1200.0,
+  "unita": "T*/s per R*",
+  "intervallo": [
+   500,
+   3000
+  ],
+  "fonte": "LAMB92",
+  "tipo": "calibrato",
+  "nota": ""
+ },
+ "fototrasduzione.coni.legame_T_PDE": {
+  "valore": 60.0,
+  "unita": "s^-1",
+  "intervallo": [
+   20,
+   500
+  ],
+  "fonte": "EYE-02",
+  "tipo": "ipotesi",
+  "nota": ""
+ },
+ "fototrasduzione.coni.passi_fosforilazione": {
+  "valore": 6,
+  "unita": "-",
+  "intervallo": [
+   3,
+   8
+  ],
+  "fonte": "HAMER03",
+  "tipo": "ipotesi",
+  "nota": ""
+ },
+ "fototrasduzione.coni.pigmento_molecole": {
+  "valore": 30000000.0,
+  "unita": "molecole",
+  "intervallo": null,
+  "fonte": "LAMB04",
+  "tipo": "stimato",
+  "nota": ""
+ },
+ "fototrasduzione.coni.recoverina_guadagno": {
+  "valore": 2.0,
+  "unita": "-",
+  "intervallo": [
+   0,
+   4
+  ],
+  "fonte": null,
+  "tipo": "ipotesi",
+  "nota": "spegnimento di R* più rapido quando il Ca scende"
+ },
+ "fototrasduzione.coni.rigenerazione_tau": {
+  "valore": 120.0,
+  "unita": "s",
+  "intervallo": [
+   60,
+   200
+  ],
+  "fonte": "LAMB04+HECHT37",
+  "tipo": "stimato",
+  "nota": ""
+ },
+ "fototrasduzione.coni.scambio_Ca": {
+  "valore": 20.0,
+  "unita": "s^-1",
+  "intervallo": [
+   3,
+   100
+  ],
+  "fonte": "EYE-02",
+  "tipo": "stimato",
+  "nota": "scambiatore Na/Ca/K"
+ },
+ "fototrasduzione.coni.spegnimento_PDE": {
+  "valore": 20.0,
+  "unita": "s^-1",
+  "intervallo": [
+   2,
+   100
+  ],
+  "fonte": "EYE-02",
+  "tipo": "stimato",
+  "nota": "RGS9: passo che limita la risposta dei bastoncelli"
+ },
+ "fototrasduzione.coni.spegnimento_R": {
+  "valore": 83.33333333333333,
+  "unita": "s^-1",
+  "intervallo": null,
+  "fonte": "HAMER03",
+  "tipo": "stimato",
+  "nota": ""
+ },
+ "joi.eta": {
+  "valore": 25.0,
+  "unita": "anni",
+  "intervallo": null,
+  "fonte": null,
+  "tipo": "ipotesi",
+  "nota": "età dichiarata del corpo di Joi"
+ },
+ "occhio.cornea.indice_589": {
+  "valore": 1.3771,
+  "unita": "-",
+  "intervallo": null,
+  "fonte": "NAVARRO85",
+  "tipo": "misurato",
+  "nota": ""
+ },
+ "occhio.cristallino.densita_400nm": {
+  "valore": 1.0,
+  "unita": "unità di densità",
+  "intervallo": [
+   0.6,
+   1.5
+  ],
+  "fonte": null,
+  "tipo": "stimato",
+  "nota": "adulta giovane"
+ },
+ "occhio.cristallino.indice_589": {
+  "valore": 1.42,
+  "unita": "-",
+  "intervallo": null,
+  "fonte": "NAVARRO85",
+  "tipo": "misurato",
+  "nota": "indice equivalente omogeneo, non a gradiente"
+ },
+ "occhio.dispersione.scala_su_acqua": {
+  "valore": {
+   "cornea": 1.5592235952334257,
+   "acqueo": 1.5592235952334257,
+   "cristallino": 1.5592235952334257,
+   "vitreo": 1.5592235952334257
+  },
+  "unita": "x",
+  "intervallo": null,
+  "fonte": "THIBOS92+ATCH05",
+  "tipo": "calibrato",
+  "nota": "scala comune 1.56 per ottenere l'aberrazione cromatica di THIBOS92 (la prova sopra resta non superata)"
+ },
+ "occhio.lunghezza_assiale": {
+  "valore": 24.0,
+  "unita": "mm",
+  "intervallo": [
+   22.0,
+   25.5
+  ],
+  "fonte": "NAVARRO85",
+  "tipo": "misurato",
+  "nota": "occhio emmetrope medio; donne in media un po' più corte (~23,3)"
+ },
+ "occhio.pigmento_maculare.densita_picco": {
+  "valore": 0.35,
+  "unita": "unità di densità a 460 nm",
+  "intervallo": [
+   0.1,
+   0.8
+  ],
+  "fonte": null,
+  "tipo": "stimato",
+  "nota": ""
+ },
+ "occhio.stiles_crawford.rho": {
+  "valore": 0.05,
+  "unita": "mm^-2 (log10)",
+  "intervallo": [
+   0.04,
+   0.07
+  ],
+  "fonte": null,
+  "tipo": "stimato",
+  "nota": "effetto Stiles-Crawford dei coni: apodizzazione della pupilla"
+ },
+ "occhio.umore_acqueo.indice_589": {
+  "valore": 1.3374,
+  "unita": "-",
+  "intervallo": null,
+  "fonte": "NAVARRO85",
+  "tipo": "misurato",
+  "nota": ""
+ },
+ "occhio.vitreo.indice_589": {
+  "valore": 1.336,
+  "unita": "-",
+  "intervallo": null,
+  "fonte": "NAVARRO85",
+  "tipo": "misurato",
+  "nota": ""
+ },
+ "pupilla.latenza": {
+  "valore": 0.24,
+  "unita": "s",
+  "intervallo": [
+   0.18,
+   0.35
+  ],
+  "fonte": "ELLIS81",
+  "tipo": "misurato",
+  "nota": ""
+ },
+ "pupilla.tau_costrizione": {
+  "valore": 0.3,
+  "unita": "s",
+  "intervallo": [
+   0.2,
+   0.5
+  ],
+  "fonte": "ELLIS81",
+  "tipo": "stimato",
+  "nota": ""
+ },
+ "pupilla.tau_dilatazione": {
+  "valore": 1.5,
+  "unita": "s",
+  "intervallo": [
+   0.8,
+   3.0
+  ],
+  "fonte": "ELLIS81",
+  "tipo": "stimato",
+  "nota": ""
+ },
+ "retina.coni.densita_fovea": {
+  "valore": 199000.0,
+  "unita": "coni/mm^2",
+  "intervallo": [
+   100000,
+   324000
+  ],
+  "fonte": "CURCIO90",
+  "tipo": "misurato",
+  "nota": ""
+ },
+ "retina.coni.diametro_segmento_interno_fovea": {
+  "valore": 2.0,
+  "unita": "µm",
+  "intervallo": [
+   1.5,
+   2.5
+  ],
+  "fonte": "CURCIO90",
+  "tipo": "stimato",
+  "nota": ""
+ },
+ "retina.coni.eccentricita_raddoppio": {
+  "valore": 1.0,
+  "unita": "gradi",
+  "intervallo": [
+   0.5,
+   2.0
+  ],
+  "fonte": "CURCIO90",
+  "tipo": "stimato",
+  "nota": "spaziatura s(e) = s0 (1 + e/e2)"
+ },
+ "retina.coni.proporzioni_LMS": {
+  "valore": [
+   0.62,
+   0.31,
+   0.07
+  ],
+  "unita": "-",
+  "intervallo": null,
+  "fonte": "CURCIO90",
+  "tipo": "stimato",
+  "nota": "S assenti nel centro della fovea (0,35°)"
+ },
+ "retina.midget.forza_surround": {
+  "valore": 0.55,
+  "unita": "integrale surround / centro",
+  "intervallo": [
+   0.4,
+   0.9
+  ],
+  "fonte": "CRONER95",
+  "tipo": "stimato",
+  "nota": ""
+ },
+ "retina.midget.raggio_centro": {
+  "valore": 0.03,
+  "unita": "gradi",
+  "intervallo": [
+   0.015,
+   0.05
+  ],
+  "fonte": "CRONER95",
+  "tipo": "stimato",
+  "nota": "vicino alla fovea"
+ },
+ "retina.midget.raggio_surround": {
+  "valore": 0.18,
+  "unita": "gradi",
+  "intervallo": [
+   0.1,
+   0.4
+  ],
+  "fonte": "CRONER95",
+  "tipo": "stimato",
+  "nota": ""
+ },
+ "retina.parasol.raggio_centro": {
+  "valore": 0.1,
+  "unita": "gradi",
+  "intervallo": [
+   0.05,
+   0.2
+  ],
+  "fonte": "CRONER95",
+  "tipo": "stimato",
+  "nota": ""
+ }
+}
