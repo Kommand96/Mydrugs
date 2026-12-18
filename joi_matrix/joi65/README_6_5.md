@@ -520,17 +520,22 @@ rispetto alla rete della pagina, ± errore standard:
 | pagina (6.1.2, 87.624 frasi a gruppi) | 77 | 1.700 | | | −1,3064 | — |
 | m = 1 | 76 | 1.500 | −1,3044 | −1,3033 | −1,3062 | +0,0003 ± 0,0025 |
 | m = 2 | 152 | 6.079 | −1,3105 | −1,3121 | −1,3069 | −0,0005 ± 0,0027 |
-| m = 4 | M4_VIVI | M4_SIN | M4_5 | M4_10 | M4_20 | M4_DIFF |
+| m = 4 | 304 | 24.325 | −1,3265 | −1,3402 | −1,3284 | **−0,022 ± 0,004** |
 
-- **Nessuna differenza significativa.** Tutte le differenze stanno entro circa un errore standard. Più neuroni per level
-  crossing non migliorano la previsione: le copie dello stesso level crossing ricevono lo stesso ingresso e portano
+- **m = 1 e m = 2: nessuna differenza significativa** dalla rete della pagina (entro un errore standard). Più neuroni per
+  level crossing non migliorano la previsione: le copie dello stesso level crossing ricevono lo stesso ingresso e portano
   informazione ridondante.
+- **m = 4 è significativamente peggio** (−0,022 ± 0,004 a 20.480 frasi; −0,034 a 10.240). Con 4 volte i neuroni
+  presinaptici i dendriti saturano: 1,25 milioni di spike dendritici in 20.480 frasi, contro 2.162 per m = 1. I parametri
+  della 6.1.2 (soglie, wbud, glia) sono tarati per 100 neuroni. Una nuova taratura (Optuna e Sage come nella 6.1.2) non è
+  stata fatta; con m = 2, meno saturo, il guadagno è comunque nullo.
 - **Il limite è il contesto.** Si conferma quello della 6.1.2: un solo livello di contesto, non il numero di neuroni.
   Il tetto della catena di 2° ordine, circa −1,27, resta lontano.
 - **Test.** Il test di m = 1 a 20.480 frasi (−1,2831 / 49,6%) è stato guardato una volta, prima di introdurre la scelta
-  sullo sviluppo; il suo +0,010 sulla pagina non si ritrova nello sviluppo ed è rumore della divisione. M4_TEST
+  sullo sviluppo; il suo +0,010 sulla pagina non si ritrova nello sviluppo ed è rumore della divisione. Visto che nessuna rete batte la pagina sullo sviluppo, il test non è stato usato per le altre.
 - **La pagina non cambia.** Per la regola «integrare solo se migliora», la LCN della pagina resta quella della 6.1.2.
 - **Costo.** m = 2 e m = 4 costano circa 2× e 4× per frase; m = 4 richiede circa 2 h per 20.480 frasi su un core.
+- **File:** stati finali, valutazioni, log e confronti appaiati (tutti i punti di controllo) in `lcn652/risultati/`.
 
 ## Ricostruire
 

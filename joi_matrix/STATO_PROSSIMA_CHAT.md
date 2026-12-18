@@ -57,8 +57,9 @@ Aggiornato il 17/12/2026 (Joi 6.5.1) sul branch `claude/wizardly-volta-3v2388`; 
   - k = 1 (quasi senza stato) è ancora un po' meglio: lo stato del Brain non aiuta il sé, la vista toglie solo rumore.
 - **LCN.** Popolazioni di m = 1, 2, 4 neuroni per level crossing, riaddestrate da zero una frase alla volta su 20.480 frasi
   (`lcn652/`).
-  - Nessuna differenza significativa rispetto alla rete della pagina (validazione incrociata sullo sviluppo, differenze
-    entro un errore standard).
+  - m = 1 e 2: nessuna differenza significativa dalla rete della pagina (validazione incrociata sullo sviluppo, entro un
+    errore standard).
+  - m = 4: significativamente peggio (−0,022 ± 0,004); i dendriti saturano con parametri tarati per 100 neuroni.
   - La LCN della pagina non cambia; il limite è il singolo livello di contesto.
 - **Prove:** misura64 identica alla 6.5.1, normale e cieca; fumo del sé con ricarica senza errori.
 - **Punti aperti:**
