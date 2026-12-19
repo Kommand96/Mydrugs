@@ -205,6 +205,43 @@ riferimenti si prendono **dopo** il riscaldamento: a t=0 Physiomodel non è a re
 saturazione arteriosa parte da 0,872 e arriva a 0,970 in dieci minuti) e un riferimento preso lì
 lascia uno scarto che non si chiude mai.
 
+### CTCS-HRRL contro il caso: un risultato negativo
+
+La regola del progetto è «misure oneste, distinguere tarato da validato». Questa è una misura, ed
+è negativa.
+
+**Protocollo.** Si addestra l'agente sei ore di tempo fisiologico (2160 decisioni, esplorazione
+0,30, apprendimento acceso). Poi si **congelano** le reti, i set point e i pesi, e si provano
+quattro politiche su quattro corpi nuovi e identici, sei ore ciascuna, misurando la stessa
+pulsione. Il corpo è deterministico e il caso ha lo stesso seme: fra i bracci cambia solo la
+politica. `prove/prova_confronto.js`.
+
+| politica | pulsione media | picco | che cosa sceglie |
+|---|---|---|---|
+| **sempre riposo** | **1,136** | 1,456 | — |
+| caso (ε = 1) | 1,343 | 2,197 | tutto in parti uguali |
+| CTCS-HRRL addestrato (ε = 0) | 2,184 | 2,898 | riposare 1012, coprirsi 663, bere 485 |
+| CTCS-HRRL non addestrato (ε = 0) | 2,225 | 2,541 | grassi 1066, correre 1058 |
+
+CTCS-HRRL addestrato **fa peggio del caso, e molto peggio del non fare niente**. L'addestramento
+serve a poco (2,22 → 2,18).
+
+**Perché, e non è colpa dell'agente.** Il corpo di Physiomodel a 22 °C con la sua dieta di riposo
+*è già* al suo equilibrio, e i set point del sé si prendono proprio lì, dopo il riscaldamento.
+Qualunque cosa Joi faccia non può che allontanarlo. Il problema è degenere: la politica ottima è
+non fare nulla, e un agente che esplora perde per definizione. Durante lo stesso addestramento la
+pulsione *cresce* (primo quarto 1,14, ultimo quarto 2,17), che è esattamente quello che ci si
+aspetta da un corpo fermo disturbato a caso.
+
+Si vede anche nelle scelte: l'agente addestrato riposa quasi metà delle volte — qualcosa ha
+imparato — ma si copre 663 volte (temperatura finale +0,91 di scarto) e beve 485 volte
+(osmolarità −1,36). Net_f, con 216 transizioni per azione, non ha ancora il segno giusto di tutto.
+
+**Che cosa manca è il mondo.** L'omeostasi ha senso quando qualcosa spinge fuori: `js/azioni.js`
+ha ora una classe `Ambiente` che fa girare la temperatura dell'aria sul giro del giorno e tiene la
+dieta di fondo al 20 %, così mangiare, bere, coprirsi e scoprirsi servono davvero. La prova con il
+mondo in movimento è in corso; il risultato va qui, qualunque sia.
+
 ## Una trappola negli strumenti
 
 `strumenti/mappa_variabili.py` leggeva il `modelDescription.xml` con un'espressione regolare in

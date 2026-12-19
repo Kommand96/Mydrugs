@@ -124,7 +124,8 @@
         const c = Object.assign({}, CANALI[n]);
         if (!corpo.mappa[c.variabile]) throw new Error('il corpo non espone ' + c.variabile);
         if (c.riposo === null) c.riposo = corpo.leggi(c.variabile);
-        if (c.max === null) c.max = c.riposo * (c.scalaMax || 4);
+        c.riposoBase = c.riposo;        // il riposo «di fabbrica»: l'ambiente puo' muovere c.riposo
+        if (c.max === null) c.max = c.riposoBase * (c.scalaMax || 4);
         if (c.pendenza === null || c.pendenza === undefined)
           c.pendenza = (c.max - c.min) / (c.tempoRampa || 30);
         canali[n] = c;
@@ -147,7 +148,9 @@
       this.comandi.riposo();
       const fr = frazioniPostura(c.postura);
       for (const k in fr) this.comandi.punta(k, fr[k]);
-      if (c.fattori) for (const k in c.fattori) this.comandi.punta(k, this.canali[k].riposo * c.fattori[k]);
+      // I fattori (un pasto, una bevuta) sono multipli del riposo DI FABBRICA, non di quello di
+      // adesso: se l'ambiente mette il corpo a digiuno, un pasto deve restare un pasto.
+      if (c.fattori) for (const k in c.fattori) this.comandi.punta(k, this.canali[k].riposoBase * c.fattori[k]);
       if (c.canali) for (const k in c.canali)
         this.comandi.punta(k, c.relativo ? this.canali[k].riposo + c.canali[k] : c.canali[k]);
     }
@@ -165,7 +168,41 @@
     }
   }
 
-  radice.JoiAzioni = { CANALI, COMPORTAMENTI, POSTURE, frazioniPostura, CorpoCheAgisce };
+  // --- l'ambiente: un mondo che non sta fermo ------------------------------------------------------
+  //
+  // Senza di questo l'omeostasi e' un problema degenere. Il corpo di Physiomodel a 22 gradi, con la
+  // sua dieta di riposo, E' GIA' al suo equilibrio: qualunque cosa Joi faccia non puo' che
+  // allontanarlo, e la politica migliore e' non fare niente. Misurato: in sei ore «sempre riposo»
+  // da' pulsione media 1,14, il caso 1,34, CTCS-HRRL addestrato 2,18 (LEGGIMI.md, «CTCS-HRRL contro
+  // il caso»). Non e' un difetto dell'agente: e' che non c'e' niente da regolare.
+  //
+  // «Giornata» mette il corpo in un mondo che si muove: la temperatura dell'aria fa il giro del
+  // giorno e la dieta di fondo scende, cosi' mangiare, bere, coprirsi e scoprirsi servono davvero.
+  // Non cambia il corpo: muove solo i valori di riposo dei canali dell'ambiente, e i comportamenti
+  // restano scarti rispetto a quelli (coprirsi e' +3 K su qualunque aria ci sia).
+  class Ambiente {
+    // ampiezza: mezza escursione del giorno in kelvin; digiuno: quanto resta della dieta di fondo.
+    constructor(agire, { periodo = 86400, ampiezza = 6, fase = 0, digiuno = 0.2, umido = 0 } = {}) {
+      this.agire = agire; this.periodo = periodo; this.ampiezza = ampiezza; this.fase = fase;
+      this.digiuno = digiuno; this.umido = umido;
+      this.cibi = ['carboidrati', 'grassi', 'proteine'];
+    }
+
+    // t e' il tempo fisiologico in secondi. Da richiamare a ogni decisione.
+    passo(t) {
+      const c = this.agire.canali;
+      const d = this.ampiezza * Math.sin(2 * Math.PI * (t - this.fase) / this.periodo);
+      c.temperaturaAria.riposo = c.temperaturaAria.riposoBase + d;
+      c.temperaturaPelle.riposo = c.temperaturaPelle.riposoBase + d;
+      if (this.umido) c.umidita.riposo = Math.min(1, Math.max(0.1,
+        c.umidita.riposoBase + this.umido * Math.sin(2 * Math.PI * (t - this.fase) / this.periodo)));
+      for (const k of this.cibi) c[k].riposo = c[k].riposoBase * this.digiuno;
+      this.agire.fai(this.agire.azione);     // i bersagli seguono l'ambiente
+      return d;
+    }
+  }
+
+  radice.JoiAzioni = { CANALI, COMPORTAMENTI, POSTURE, frazioniPostura, CorpoCheAgisce, Ambiente };
 
 })(typeof self !== 'undefined' ? self : globalThis);
 

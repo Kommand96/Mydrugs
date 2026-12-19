@@ -5,13 +5,16 @@
 //                su corpi NUOVI, identici fra loro, misurando la stessa spinta media.
 // Il corpo e' deterministico: fra i bracci cambia solo la politica.
 //
-// Uso: node prova_confronto.js <costruzione> <corpo> [ore_addestramento] [ore_prova] [decisione_s]
+// Uso: node prova_confronto.js <costruzione> <corpo> [ore_addestramento] [ore_prova] [decisione_s] [giornata]
+// giornata = 1: il mondo si muove (giro del giorno sulla temperatura dell'aria, dieta di fondo al
+// 20 per cento). Senza, il corpo e' gia' al suo equilibrio e la politica migliore e' non fare nulla.
 'use strict';
 const fs = require('fs'), path = require('path');
 const COSTR = process.argv[2], CORPO = process.argv[3];
 const ORE_ADD = parseFloat(process.argv[4] || '6');
 const ORE_PROVA = parseFloat(process.argv[5] || '1');
 const DEC = parseFloat(process.argv[6] || '10');
+const GIORNATA = process.argv[7] === '1';
 const R = '/home/user/mydrugs/joi_matrix/omeostasi/js/';
 globalThis.self = globalThis;
 require(R + 'corpo.js'); require(R + 'azioni.js'); require(R + 'ctcs_hrrl.js'); require(R + 'se_omeostatico.js');
@@ -34,7 +37,8 @@ async function nuovoCorpo() {
   const se = new globalThis.JoiSe.SeOmeostatico(corpo, { dBrain: 0, nAzioni: agire.nomi.length });
   for (let i = 0; i < 600; i++) corpo.passo(1);   // riscaldamento: dieci minuti a riposo
   se.azzeraRiferimenti();
-  return { M, corpo, agire, se };
+  const ambiente = GIORNATA ? new globalThis.JoiAzioni.Ambiente(agire, { fase: 21600 }) : null;
+  return { M, corpo, agire, se, ambiente };
 }
 
 function nuovoAgente(se, agire, eps) {
@@ -52,6 +56,7 @@ function nuovoAgente(se, agire, eps) {
   const N = Math.round(ORE_ADD * 3600 / DEC);
   let zPrima = null, azPrima = 0, t0 = Date.now(), spinte = [];
   for (let k = 0; k < N; k++) {
+    if (A.ambiente) A.ambiente.passo(A.corpo.tempo);
     const z = A.se.scarti(A.se.osserva({ sonno: A.agire.stanchezzaSonno }));
     A.se.impara(z);
     if (zPrima) agente.impara(zPrima, azPrima, z);
@@ -81,7 +86,8 @@ function nuovoAgente(se, agire, eps) {
   ];
   const M2 = Math.round(ORE_PROVA * 3600 / DEC);
   console.log('');
-  console.log(`prova su corpi nuovi, ${ORE_PROVA} h, reti e set point congelati, ${M2} decisioni per braccio`);
+  console.log(`prova su corpi nuovi, ${ORE_PROVA} h, reti e set point congelati, ${M2} decisioni per braccio` +
+    (GIORNATA ? '  [mondo in movimento]' : '  [mondo fermo]'));
   for (const b of bracci) {
     semina(777);                                  // stesso caso per tutti
     const B = await nuovoCorpo();
@@ -91,6 +97,7 @@ function nuovoAgente(se, agire, eps) {
     const conti = new Array(B.agire.nomi.length).fill(0);
     let somma = 0, n = 0, picco = 0, ok = true;
     for (let k = 0; k < M2; k++) {
+      if (B.ambiente) B.ambiente.passo(B.corpo.tempo);
       const z = B.se.scarti(B.se.osserva({ sonno: B.agire.stanchezzaSonno }));
       const s = ag.spinta(z); somma += s; n++; if (s > picco) picco = s;
       const a = iFisso >= 0 ? iFisso : ag.scegli(z).azione;
