@@ -154,11 +154,47 @@
     }
   }
 
+  // ---- le risorse del corpo nel MEMFS --------------------------------------------------------
+  //
+  // Il runtime di OpenModelica apre davvero dei file: JoiCorpo_init.bin, i jacobiani,
+  // JoiCorpo_info.json e io/input.txt. In una pagina sola non c'e' una cartella da aprire, quindi
+  // prima di creare l'FMU vanno scritti nel MEMFS di Emscripten. strumenti/impacchetta_risorse.py
+  // li mette tutti in un archivio gzip+base64 (58 MB -> 3,3 MB); qui si rimette tutto a posto.
+  //
+  // JoiCorpo_info.json da solo pesa 53 MB e non si puo' lasciar fuori: senza, il modulo cade in
+  // «memory access out of bounds» appena parte (provato). Compresso scende a 2,9 MB.
+  async function installaRisorse(M, base64) {
+    const b = base64 || radice.JoiRisorseCorpo;
+    if (!b) throw new Error('risorse del corpo non trovate: manca JoiRisorseCorpo');
+    const bin = Uint8Array.from(atob(b), (c) => c.charCodeAt(0));
+    let crudo;
+    if (typeof DecompressionStream === 'function') {
+      const flusso = new Blob([bin]).stream().pipeThrough(new DecompressionStream('gzip'));
+      crudo = new Uint8Array(await new Response(flusso).arrayBuffer());
+    } else {                                   // Node senza DecompressionStream
+      crudo = new Uint8Array(require('zlib').gunzipSync(Buffer.from(bin)));
+    }
+    const vista = new DataView(crudo.buffer, crudo.byteOffset, crudo.byteLength);
+    const nTesta = vista.getUint32(0, true);
+    const indice = JSON.parse(new TextDecoder().decode(crudo.subarray(4, 4 + nTesta)));
+    let p = 4 + nTesta;
+    const cartelle = new Set();
+    for (const f of indice) {
+      const dir = f.n.slice(0, f.n.lastIndexOf('/'));
+      if (dir && !cartelle.has(dir)) { try { M.FS.mkdir(dir); } catch (e) {} cartelle.add(dir); }
+      M.FS.writeFile(f.n, crudo.subarray(p, p + f.l));
+      p += f.l;
+    }
+    return indice.length;
+  }
+
+  radice.JoiInstallaRisorse = installaRisorse;
   radice.JoiCorpoFisiologico = Corpo;
   radice.JoiComandi = Comandi;
 
 })(typeof self !== 'undefined' ? self : globalThis);
 
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { Corpo: globalThis.JoiCorpoFisiologico, Comandi: globalThis.JoiComandi };
+  module.exports = { Corpo: globalThis.JoiCorpoFisiologico, Comandi: globalThis.JoiComandi,
+                     installaRisorse: globalThis.JoiInstallaRisorse };
 }

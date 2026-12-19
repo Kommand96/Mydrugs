@@ -1,7 +1,8 @@
 // ---- Joi 6.5.3: l'omeostasi di Joi in un Web Worker — GPL-3.0 ----
 //
-// Nello stesso Blob, prima di questo testo, stanno: joicorpo.js (il modulo WebAssembly con
-// Physiomodel), corpo.js, azioni.js, ctcs_hrrl.js, se_omeostatico.js.
+// Nello stesso Blob, prima di questo testo, stanno: joicorpo_pagina.js (il modulo WebAssembly
+// con Physiomodel e il .wasm dentro), risorse_corpo.js (le risorse dell'FMU in gzip+base64),
+// corpo.js, azioni.js, ctcs_hrrl.js, se_omeostatico.js.
 //
 // Il ciclo, a tempo reale (un secondo di pagina = un secondo di tempo fisiologico, come chiesto):
 //   * ogni passo di PASSO secondi il corpo avanza e le rampe dei comandi si muovono;
@@ -94,7 +95,10 @@ onmessage = async (e) => {
     if (m.tipo === 'avvia') {
       PASSO = m.passo || 1; DECISIONE = m.decisione || 10; RECUPERO = m.recupero || 60;
       const M = await JoiCorpoModulo(m.silenzioso === false ? {} : { print: () => {}, printErr: () => {} });
-      // le risorse dell'FMU e io/input.txt arrivano come {percorso: Uint8Array}
+      // Le risorse dell'FMU (JoiCorpo_init.bin, i jacobiani, JoiCorpo_info.json) e io/input.txt:
+      // o come archivio gzip+base64 fatto da strumenti/impacchetta_risorse.py (la pagina di Joi
+      // lo tiene in un blocco <script>), o come {percorso: Uint8Array} per le prove.
+      if (m.risorseB64 || self.JoiRisorseCorpo) await JoiInstallaRisorse(M, m.risorseB64);
       for (const p in m.file) {
         const parti = p.split('/'); let d = '';
         for (let i = 1; i < parti.length - 1; i++) { d += '/' + parti[i]; try { M.FS.mkdir(d); } catch (x) {} }

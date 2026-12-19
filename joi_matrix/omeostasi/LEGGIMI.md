@@ -155,17 +155,32 @@ un'azione e torni indietro; non è un «rewind» esatto bit per bit della traiet
 
 ### I comportamenti
 
-Corpo nuovo, dieci minuti di riscaldamento, poi trenta minuti dello stesso comportamento:
+Corpo nuovo, dieci minuti di riscaldamento, poi trenta minuti **dello stesso** comportamento
+(19 dicembre 2026, corpo5). La riga «riposare» è il confronto per tutte le altre.
 
-| comportamento | effetto misurato |
-|---|---|
-| mangiare carboidrati | glucosio 6,18 → **7,86** mmol/l; assorbimento 1,42e-5 → 4,24e-5 |
-| mangiare proteine / grassi | trascurabile in trenta minuti (sono lenti davvero) |
-| bere | acqua ×12 e sale ×2 sulle leve vere (prima non faceva nulla: vedi sopra) |
-| coprirsi / scoprirsi | flusso cutaneo 2,372e-6 contro 2,292e-6 a riposo contro 2,209e-6 |
-| dormire | stanchezza da sonno 0,50 → 0,4375 in trenta minuti (−1/8 h) |
-| camminare | FC 1,16 → **1,39** Hz, PA 13,2 → 16,3 kPa, pH 7,415 → 7,341, satO2 0,970 → 0,943 |
-| correre | FC → **1,72** Hz, PA → 20,2 kPa, pH → 7,275, satO2 → 0,872 |
+| comportamento | T (K) | pH | glucosio | osm | FC (Hz) | PA (kPa) | satO2 | altro |
+|---|---|---|---|---|---|---|---|---|
+| riposare | 310,128 | 7,414 | 6,184 | 285,79 | 1,162 | 13,16 | 0,9702 | — |
+| dormire | 310,108 | 7,417 | 6,195 | 285,97 | 1,157 | 13,19 | 0,9705 | sonno 0,500 → **0,4375** |
+| mangiare carboidrati | 310,126 | 7,412 | **7,862** | 286,35 | 1,163 | 13,16 | 0,9704 | assorbimento 1,42e-5 → **4,24e-5** |
+| mangiare proteine | 310,128 | 7,414 | 6,196 | 285,80 | 1,162 | 13,16 | 0,9702 | quasi nulla in 30 min |
+| mangiare grassi | 310,128 | 7,415 | 6,192 | 285,79 | 1,162 | 13,16 | 0,9702 | quasi nulla in 30 min |
+| bere | **311,008** | **7,514** | 6,024 | **281,40** | 1,178 | 12,75 | 0,9804 | lume GI 1,04e-3 → **1,61e-3** |
+| camminare | 310,057 | **7,345** | 6,228 | 285,74 | **1,468** | **15,54** | **0,9445** | — |
+| correre | 310,090 | **7,308** | 6,082 | 285,70 | **1,791** | 15,70 | **0,9094** | — |
+| coprirsi | 310,136 | 7,417 | 6,182 | 285,79 | 1,162 | 13,16 | 0,9710 | pelle **2,37e-6** |
+| scoprirsi | 310,119 | 7,411 | 6,186 | 285,79 | 1,163 | 13,16 | 0,9694 | pelle **2,21e-6** (riposo 2,29e-6) |
+
+Proteine e grassi sono lenti davvero: in trenta minuti non si vedono. Coprirsi e scoprirsi si
+vedono solo sul flusso cutaneo, perché a 24 °C il corpo non suda e non ha brividi.
+
+**Bere è forte.** Mezz'ora ininterrotta ad acqua ×12 (1 l/h) porta l'osmolarità da 285,8 a 281,4,
+il pH da 7,41 a 7,51 e la temperatura su di 0,9 K. La scala è tutta dell'acqua, non del sale:
+×1 → osm 286,0 pH 7,415; ×3 → 285,0 / 7,436; ×6 → 283,7 / 7,477; ×12 → 281,6 / 7,517; mentre sale
+×4 da solo lascia l'osmolarità a 285,97. Nell'anello vero l'azione dura 10 s per decisione (2,8 ml),
+quindi per arrivarci l'agente deve scegliere «bere» di continuo: la pulsione glielo impedisce, ed è
+giusto così. Resta che il verso del pH (alcalosi per diluizione) è una proprietà di Physiomodel, non
+una scelta di Joi.
 
 **Limiti dell'esercizio.** Il modello regge fino a circa 40 W di `MotionWatts` e 400 W di
 `TotalWatts`; oltre scoppia (a 60 W di MotionWatts: glucosio 139 mmol/l, osmolarità 348). I

@@ -61,11 +61,25 @@ emcc -O2 -I"$FONTI/fmi" "$RADICE/wasm/joi_corpo_glue.c" JoiCorpo.a omc_fmu_solve
   -sEXPORTED_FUNCTIONS=_malloc,_free \
   -o joicorpo.js 2> lega.log
 
+# E una seconda volta con il .wasm dentro al .js: la pagina di Joi e' un file solo.
+emcc -O2 -I"$FONTI/fmi" "$RADICE/wasm/joi_corpo_glue.c" JoiCorpo.a omc_fmu_solvers.a \
+  $( [ -f omc_fmu_zlib.a ] && echo omc_fmu_zlib.a ) \
+  $( [ -f omc_fmu_dummy_usertab.a ] && echo omc_fmu_dummy_usertab.a ) \
+  -sMODULARIZE=1 -sEXPORT_NAME=JoiCorpoModulo -sFORCE_FILESYSTEM=1 -sALLOW_MEMORY_GROWTH=1 \
+  -sSTACK_SIZE=16MB -sEXIT_RUNTIME=0 -sSINGLE_FILE=1 \
+  -sEXPORTED_RUNTIME_METHODS=ccall,cwrap,FS,UTF8ToString,HEAPF64,HEAPU32,HEAPU8 \
+  -sEXPORTED_FUNCTIONS=_malloc,_free \
+  -o joicorpo_pagina.js 2> lega_pagina.log
+
 echo "== 4. GUID e mappa delle variabili"
 python3 "$QUI/mappa_variabili.py" "$LAVORO/556.fmutmp/modelDescription.xml" "$LAVORO/corpo_variabili.json"
 
+echo "== 5. le risorse in un solo file JS per la pagina"
+python3 "$QUI/impacchetta_risorse.py" "$LAVORO" "$LAVORO/costruzione/risorse_corpo.js"
+
 echo
 echo "fatto:"
-ls -la "$LAVORO/costruzione/joicorpo.js" "$LAVORO/costruzione/joicorpo.wasm"
+ls -la "$LAVORO/costruzione/joicorpo.js" "$LAVORO/costruzione/joicorpo.wasm" \
+  "$LAVORO/costruzione/joicorpo_pagina.js" "$LAVORO/costruzione/risorse_corpo.js"
 echo "risorse da mettere nel filesystem virtuale: $LAVORO/556.fmutmp/resources (JoiCorpo_init.bin e i JoiCorpo_Jac*.bin)"
 echo "ingressi di Physiomodel: $LAVORO/io/input.txt"
