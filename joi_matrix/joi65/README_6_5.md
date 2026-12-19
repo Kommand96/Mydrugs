@@ -537,6 +537,67 @@ rispetto alla rete della pagina, ± errore standard:
 - **Costo.** m = 2 e m = 4 costano circa 2× e 4× per frase; m = 4 richiede circa 2 h per 20.480 frasi su un core.
 - **File:** stati finali, valutazioni, log e confronti appaiati (tutti i punti di controllo) in `lcn652/risultati/`.
 
+## 13. Joi 6.5.3: l'omeostasi (Physiomodel, il sé omeostatico, CTCS-HRRL)
+
+Joi ha un corpo fisiologico vero che vive mentre si parla. I dettagli di costruzione, i rattoppi e
+tutte le misure stanno in **`omeostasi/LEGGIMI.md`**; qui il riassunto.
+
+- **Pagina:** `Joi_6_5_3_omeostasi_...html`, prodotta dalla 6.5.2 con
+  `python3 strumenti/omeostasi653.py <pagina 6.5.2> <cartella del corpo> <uscita>`. Non è nel
+  repository. Pesa 6,3 MB in più della 6.5.2.
+- **Il corpo.** Physiomodel 1.0.0 intero (tutti i sistemi d'organi, derivato da HumMod, circa
+  85.000 righe di Modelica) esportato come FMU 2.0 di co-simulazione e compilato in WebAssembly
+  (10,1 MB, 1,8 MB compressi). Gira in un Web Worker a **tempo reale**: 1 s di pagina = 1 s di
+  fisiologia, come chiesto. Costa 2,18 ms di CPU per secondo fisiologico, cioè lo 0,22 % di un
+  core; l'anello intero (corpo + sé + agente) il 2,5 %.
+- **Validazione del corpo.** Contro la simulazione di riferimento di OpenModelica, dopo un'ora di
+  tempo fisiologico: temperatura 310,160625 K contro 310,160594, pH 7,4185434 contro 7,4185331,
+  osmolarità 285,974894 contro 285,974896, glucosio 6,177817 contro 6,177805, frequenza cardiaca
+  1,158215 Hz contro 1,158214. Sette cifre, senza deriva.
+- **Il sé.** Dieci variabili interocettive lette dal bus di Physiomodel (temperatura, glicemia,
+  osmolarità, pH, pressione arteriosa, saturazione, lattato muscolare, vescica, liquidi
+  extracellulari) più una interna (la stanchezza da sonno, che Physiomodel non ha). Un lettore
+  lineare NLMS — la stessa regola di `previsione65.js` — ne prevede il cambiamento a partire da
+  [vista compressa dello stato del Brain, scarti di adesso, azione, stanchezza]; la **vista è la
+  stessa proiezione casuale fissa a 8 dimensioni del sé predittore** (`prove/parita_vista.js`:
+  differenza massima 0 su 8×512 elementi). Dalla previsione il sé fa **allostasi**: sposta i set
+  point e i pesi delle pulsioni dentro bande fisiologiche dichiarate. Muove inoltre dieci guadagni
+  veri del modello (tono simpatico, baroriflesso, sudorazione, brivido, soglia del sudore,
+  adrenalina, renina, aldosterone, cronotropia simpatica e vagale), ognuno fra metà e il doppio del
+  valore di riposo e a rampa lenta: è il modo in cui «si predispone».
+- **CTCS-HRRL** (riscritto dall'articolo IEEE TNNLS, CC BY 4.0: Net_f, Net_J, residuo HJB, scelta
+  per argmin) sceglie fra dieci comportamenti: riposare, dormire, mangiare carboidrati, proteine o
+  grassi, bere, camminare, correre, coprirsi, scoprirsi. Ogni comportamento tira le leve vere di
+  Physiomodel, a rampa (un gradino su un parametro ammazza il risolutore).
+- **Misure dei comportamenti** (mezz'ora ciascuno su un corpo nuovo): mangiare carboidrati porta il
+  glucosio da 6,18 a 7,86 mmol/l; camminare porta la frequenza a 1,47 Hz e la saturazione a 0,944;
+  correre a 1,79 Hz e 0,909; dormire toglie 1/8 di stanchezza all'ora; coprirsi e scoprirsi si
+  vedono sul flusso cutaneo. Tabella intera in `omeostasi/LEGGIMI.md`.
+- **CTCS-HRRL contro il caso: risultato negativo** (protocollo congelato, `prove/prova_confronto.js`:
+  sei ore di addestramento, poi reti, set point e pesi congelati e quattro politiche su quattro corpi
+  nuovi identici, sei ore ciascuna). Pulsione media: **sempre riposo 1,136**, caso 1,343, CTCS-HRRL
+  addestrato 2,184, non addestrato 2,225. L'agente fa peggio del caso. Il motivo non è l'agente: il
+  corpo a 22 °C con la sua dieta di riposo è già al suo equilibrio e i set point si prendono lì,
+  quindi la politica ottima è non fare niente e il problema è degenere. Da qui la classe `Ambiente`
+  (giro del giorno sulla temperatura dell'aria, dieta di fondo al 20 %), perché mangiare, bere,
+  coprirsi e scoprirsi servano davvero.
+- **Prove nel browser.** Pagina autonoma da 6,3 MB (`omeostasi/strumenti/pagina_omeostasi.py`),
+  provata in Chromium (`omeostasi/prove/pagina.js`): parte in 2,7 s, nessun errore, l'anello gira nel
+  worker. L'innesto nella pagina di Joi è provato su una pagina finta che porta i nove ancoraggi veri
+  della 6.5.2 (`strumenti/omeostasi653.py`); **non** sulla pagina vera, che non è nel repository e da
+  qui non si scarica.
+- **Punti aperti:**
+  - il confronto con il mondo in movimento (`Ambiente`) è in corso;
+  - quindici segnali di setup di Physiomodel non hanno lettori: scriverli non fa niente (elenco in
+    `omeostasi/LEGGIMI.md`); fra questi `DietIntakeH2O_Rate`, per cui «bere» all'inizio era un
+    comportamento nullo;
+  - l'esercizio regge fino a circa 40 W di `MotionWatts`: oltre, il metabolismo di Physiomodel
+    scappa (a 60 W glicemia 139 mmol/l). I canali sono tagliati lì;
+  - il ripristino dello stato dell'FMU è esatto sullo stato ma la traiettoria che ne segue si separa
+    alla decima cifra (la storia di CVODE non fa parte dello stato);
+  - il corpo fisiologico non parla ancora con il corpo MuJoCo: camminare e correre muovono
+    Physiomodel, non i 416 muscoli.
+
 ## Ricostruire
 
 ```
@@ -551,6 +612,9 @@ python3 strumenti/assemble65.py Joi_6_4_mondo_dialogo_sonno_gpl-3.0.html . /tmp/
 python3 strumenti/brain651.py Joi_6_5_corpo_aspetto_movimento_gpl-3.0.html Joi_6_5_1_brain512_corpo_gpl-3.0.html
 # 5) Joi 6.5.2: il sé con la vista compressa (previsione65.js della 6.5.1: git show d68d971:joi_matrix/joi65/previsione65.js)
 python3 strumenti/se652.py Joi_6_5_1_brain512_corpo_gpl-3.0.html previsione65_6_5_1.js joi65/previsione65.js Joi_6_5_2_vista_brain512_corpo_gpl-3.0.html
+# 6) Joi 6.5.3: l'omeostasi. Prima il corpo (OpenModelica + Emscripten), poi l'innesto.
+(cd omeostasi && EMSDK=/percorso/emsdk strumenti/prepara_librerie.sh && EMSDK=/percorso/emsdk strumenti/costruisci_corpo.sh)
+python3 strumenti/omeostasi653.py Joi_6_5_2_vista_brain512_corpo_gpl-3.0.html /percorso/del/corpo Joi_6_5_3_omeostasi_gpl-3.0.html
 ```
 
 ## Licenze
@@ -561,4 +625,6 @@ python3 strumenti/se652.py Joi_6_5_1_brain512_corpo_gpl-3.0.html previsione65_6_
 - Gli spettri dell'emoglobina vengono da Prahl (uso libero con citazione).
 - Le fonti dei parametri biologici sono in `biologia/risultati/fonti.csv`.
 - `gnomon65.js` è un'opera derivata da gnomon-forecast 1.4.0 (Apache-2.0, compatibile con la GPL-3.0); la wheel originale serve solo alla prova di parità. Dettagli in `vendor/NOTICE.md`.
+- Physiomodel 1.0.0 sta sotto «Physiomodel License 1.0», che è la GPL-3.0 per chiunque non sia un partner commerciale dell'autore; Physiolibrary 2.3.2 sotto BSD 3-Clause; OpenModelica sotto OSMC-PL o GPL-3.0 a scelta; Emscripten sotto MIT/NCSA.
+- `omeostasi/js/ctcs_hrrl.js` è una riscrittura dell'algoritmo dell'articolo CTCS-HRRL (IEEE TNNLS, CC BY 4.0), non del suo codice.
 - Le licenze della parte 6.4 restano quelle del README della 6.4.

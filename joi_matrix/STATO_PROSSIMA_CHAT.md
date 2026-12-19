@@ -1,6 +1,6 @@
 # Stato del progetto Joi (MATRIX) — per riprendere nella prossima chat
 
-Aggiornato il 17/12/2026 (Joi 6.5.1) sul branch `claude/wizardly-volta-3v2388`; la 6.5 era al commit `6fb70f6`.
+Aggiornato il 19/12/2026 (Joi 6.5.3) sul branch `claude/wizardly-volta-3v2388`; la 6.5 era al commit `6fb70f6`.
 
 ## Regole di lavoro
 - Rispondere in italiano.
@@ -67,6 +67,16 @@ Aggiornato il 17/12/2026 (Joi 6.5.1) sul branch `claude/wizardly-volta-3v2388`; 
   - il coinvolgimento è previsto peggio della media storica;
   - nessuna memoria dei turni passati nel Brain;
   - la pubblicazione su HF la fa l'utente.
+
+## Joi 6.5.3 (19/12/2026): l'omeostasi — Physiomodel, il sé omeostatico, CTCS-HRRL
+- **Pagina:** `Joi_6_5_3_omeostasi_...html`, dalla 6.5.2 con `python3 strumenti/omeostasi653.py <pagina 6.5.2> <cartella del corpo> <uscita>`. Non è nel repository.
+- **Dove sta il lavoro:** cartella `omeostasi/` (modelica, wasm, js, prove, strumenti, rattoppi) con `omeostasi/LEGGIMI.md`, e la sezione 13 di `joi65/README_6_5.md`.
+- **Il corpo:** Physiomodel 1.0.0 intero in WebAssembly, in un Web Worker, a tempo reale (1 s di pagina = 1 s di fisiologia). Validato a sette cifre contro la simulazione di riferimento di OpenModelica dopo un'ora. Costa lo 0,22 % di un core; l'anello intero il 2,5 %.
+- **Il sé:** dieci variabili interocettive, previsione NLMS con la stessa vista compressa a 8 dimensioni del sé predittore (parità 0 su 8×512), allostasi sul cambiamento previsto, e dieci guadagni veri di Physiomodel che può muovere.
+- **CTCS-HRRL:** Net_f, Net_J, residuo HJB, dieci comportamenti che tirano le leve vere del modello, a rampa.
+- **Misura negativa, importante:** con protocollo congelato, sei ore di addestramento e sei di prova, la pulsione media è 1,136 per «sempre riposo», 1,343 per il caso, 2,184 per CTCS-HRRL addestrato. L'agente fa peggio del caso perché il problema è degenere: il corpo a riposo è già al suo equilibrio e i set point si prendono lì. Rimedio messo in piedi: la classe `Ambiente` (giro del giorno sulla temperatura, dieta di fondo al 20 %); il confronto nel mondo in movimento era in corso a fine sessione.
+- **Costruire il corpo:** `omeostasi/strumenti/prepara_librerie.sh` poi `costruisci_corpo.sh` (serve `EMSDK`). La cartella di lavoro usata in questa sessione era `/home/user/physio/corpo5`, fuori dal repository.
+- **Punti aperti:** il confronto nel mondo in movimento; il corpo fisiologico non parla ancora col corpo MuJoCo (camminare e correre non muovono i 416 muscoli); quindici segnali di setup di Physiomodel non hanno lettori; `strumenti/omeostasi653.py` non è mai stato eseguito sulla pagina vera (solo su una finta con i nove ancoraggi).
 
 ## Ultime misure
 - Prova di fumo: 19 turni, sonno e ricarica, nessun errore.
