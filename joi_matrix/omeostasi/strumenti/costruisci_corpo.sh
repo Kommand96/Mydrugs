@@ -26,6 +26,7 @@ cat > esporta.mos <<MOS
 loadModel(Modelica, {"4.0.0"}); getErrorString();
 loadModel(Physiolibrary, {"2.3.2"}); getErrorString();
 loadModel(Physiomodel); getErrorString();
+loadFile("$RADICE/modelica/JoiSetup.mo"); getErrorString();
 loadFile("$RADICE/modelica/JoiCorpo.mo"); getErrorString();
 setCommandLineOptions("-n=$(nproc) --fmiFilter=none"); getErrorString();
 translateModelFMU(JoiCorpo, version="2.0", fmuType="cs", platforms={"static"}); getErrorString();
@@ -39,7 +40,12 @@ python3 "$QUI/rattoppa_fmu.py" "$FONTI"
 
 echo "== 3. compilo in WebAssembly (circa 30 s su 4 fili)"
 # shellcheck disable=SC1091
-source "$EMSDK/emsdk_env.sh" >/dev/null 2>&1
+# emsdk_env.sh usa variabili non definite e comandi che tornano non-zero: con set -eu
+# si interromperebbe a meta', prima di esportare il PATH.
+set +eu
+source "$EMSDK/emsdk_env.sh" >/dev/null 2>&1 || true
+set -eu
+command -v emcmake >/dev/null || { echo "emcmake non trovato: controlla EMSDK=$EMSDK"; exit 1; }
 rm -rf costruzione && mkdir costruzione && cd costruzione
 emcmake cmake -S "$FONTI" -B . \
   -DBUILD_SHARED_LIBS=OFF -DRUNTIME_DEPENDENCIES_LEVEL=none \

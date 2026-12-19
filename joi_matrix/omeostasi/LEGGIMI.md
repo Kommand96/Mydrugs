@@ -1,35 +1,42 @@
 # Joi 6.5.3 — l'omeostasi
 
 Questa cartella costruisce **il corpo di Joi**: Physiomodel intero (tutti i sistemi d'organi,
-derivato da HumMod) compilato in WebAssembly e pilotabile dalla pagina.
+derivato da HumMod) compilato in WebAssembly e pilotabile dalla pagina, più il sé che lo legge e
+lo regola e CTCS-HRRL che ci vive dentro scegliendo comportamenti.
 
 Tre pezzi, in ordine di dipendenza:
 
-1. **il corpo** — `modelica/JoiCorpo.mo`, Physiomodel 1.0.0 chiuso e pronto, esportato come FMU 2.0
-   di co-simulazione e compilato in WebAssembly con Emscripten. Il ponte verso JavaScript e'
-   `wasm/joi_corpo_glue.c`.
-2. **il sé** — legge e prevede le variabili fisiologiche (interocezione) e muove i punti di
-   equilibrio, i pesi delle pulsioni e i parametri di Physiomodel che gli sono concessi (allostasi).
-3. **CTCS-HRRL** — sceglie i comportamenti (mangiare carboidrati, proteine, grassi; bere; dormire;
-   muoversi; coprirsi) avendo Physiomodel come sistema su cui gira.
+1. **il corpo** — `modelica/JoiCorpo.mo` + `modelica/JoiSetup.mo`, Physiomodel 1.0.0 chiuso e
+   pronto, esportato come FMU 2.0 di co-simulazione e compilato in WebAssembly con Emscripten.
+   Il ponte verso JavaScript è `wasm/joi_corpo_glue.c`, la classe è `js/corpo.js`.
+2. **il sé** — `js/se_omeostatico.js`: legge dieci variabili interocettive, ne prevede il
+   cambiamento con un lettore NLMS (la stessa regola di `previsione65`), sposta i punti di
+   equilibrio e i pesi delle pulsioni di CTCS-HRRL (allostasi) e muove dieci guadagni veri di
+   Physiomodel che gli sono concessi (predisposizione).
+3. **CTCS-HRRL** — `js/ctcs_hrrl.js` + `js/azioni.js`: sceglie fra dieci comportamenti (mangiare
+   carboidrati, proteine, grassi; bere; riposare; dormire; camminare; correre; coprirsi;
+   scoprirsi) avendo Physiomodel come sistema su cui gira.
 
-Al 6.5.3 il punto 1 è fatto e misurato; 2 e 3 sono in corso.
+L'anello intero gira in un Web Worker a tempo reale (`js/worker_omeostasi.js`): 1 s di pagina =
+1 s di fisiologia, come chiesto.
 
 ## Licenze
 
 Tutto compatibile GPL-3.0: Physiomodel sta sotto «Physiomodel License 1.0», che è la GPL-3.0 per
 chiunque non sia un partner commerciale dell'autore; Physiolibrary 2.3.2 sotto BSD 3-Clause;
-OpenModelica sotto OSMC-PL o GPL-3.0 a scelta; Emscripten sotto MIT/NCSA. Joi resta GPL-3.0.
+OpenModelica sotto OSMC-PL o GPL-3.0 a scelta; Emscripten sotto MIT/NCSA; l'articolo CTCS-HRRL
+(IEEE TNNLS) sotto CC BY 4.0, e qui c'è solo una riscrittura dell'algoritmo. Joi resta GPL-3.0.
 
 ## Come si costruisce
 
     strumenti/prepara_librerie.sh      # OpenModelica, Physiolibrary 2.3.2, Physiomodel 1.0.0 + rattoppi
+    strumenti/genera_setup.py          # scrive modelica/JoiSetup.mo dai 65 segnali di ConstantSetup
     strumenti/costruisci_corpo.sh      # FMU -> WebAssembly (circa 80 s su 4 fili)
 
 Ne escono `joicorpo.js` + `joicorpo.wasm` (circa 10 MB), la cartella `resources` con
 `JoiCorpo_init.bin` e i `JoiCorpo_Jac*.bin` (che il runtime legge all'avvio), `io/input.txt`
-(gli ingressi di Physiomodel, letti a percorso relativo) e `corpo_variabili.json` con il GUID
-e i 608 segnali di primo livello del bus.
+(gli ingressi di Physiomodel, letti a percorso relativo) e `corpo_variabili.json` con il GUID e
+7127 variabili indirizzabili: i segnali del bus, i 66 ingressi `az_*` e tutti i parametri.
 
 ## I rattoppi, e perché
 
@@ -50,35 +57,143 @@ Al modello mancavano inoltre due segnali del bus che nessun sottosistema di `Phy
 scrive (`Exercise_MusclePump_Effect` e `DialyzerActivity_UreaFlux`): li aggiunge `JoiCorpo.mo`,
 trovati appiattendo il modello e cercando i gruppi di alias senza sorgente.
 
-## `--fmiFilter=none`, non il valore predefinito
+## `JoiSetup.mo`: perché il setup originale non si può toccare
 
-Con il filtro predefinito (`internal`) l'FMU esce con **il rene in uno stato non fisiologico**:
-GFR 2,12e-5 invece di 2,25e-6 m³/s, pO2 tubulare a −17241 Pa, e in un'ora il corpo perde 1,4 K di
-temperatura e 0,23 di pH. Non è una radice diversa trovata dal risolutore (cambiando metodo non
-cambia nulla): è proprio un'altra equazione. Con `--fmiFilter=none` l'FMU coincide con la
-simulazione di riferimento di OpenModelica.
+`Physiomodel.Setup.ConstantSetup` legge i suoi 65 valori da file con `readReal(...)`: in FMI
+quelle diventano variabili con `causality="calculatedParameter"`, che **non si scrivono**. Senza
+di esse il corpo è un filmato, non un sistema su cui agire. `strumenti/genera_setup.py` rilegge
+`ConstantSetup` dal `package.mo` (dichiarazioni, valori, e i 65 `connect` verso il bus — 26 dei
+quali hanno uno spazio di troppo, `busConnector. Nome`) e ne scrive un rimpiazzo con un
+`parameter` vero per ciascun segnale. `checkModel(JoiSetup)` passa: 130 equazioni e 130 variabili.
 
-## Misure (18 dicembre 2026, un filo, node 22 su questa macchina)
+Due inciampi, risolti:
 
-Confronto con la simulazione di riferimento `omc` (DASSL, tolleranza 1e-5, stesso modello):
+* **OpenModelica piega via i parametri costanti.** Alla prima esportazione solo 27 dei 67 `az_*`
+  esistevano ancora nel `modelDescription.xml`. Serve `annotation (Evaluate=false)` su ognuno:
+  così ne restano 66 su 67, tutti `tunable`.
+* **`az_Status_Posture` resta `fixed`** perché finisce in un `integer(u)` che indicizza vettori.
+  Si aggira tenendo la postura a `SteadyState` (4) e muovendo invece i sei parametri
+  `*TorsoHydrostatics.{arty,vein}FractGz[...SteadyState]`, che per di più rendono la postura
+  continua (`js/azioni.js`, `frazioniPostura`) e non fanno scattare un evento del risolutore.
+
+## Il rene, e la lezione sulle radici
+
+Con `JoiSetup` il corpo partiva con **il rene in uno stato non fisiologico**: GFR 2,12e-5 invece
+di 2,25e-6 m³/s, pO2 tubulare a −17241 Pa invece di +2637, e in un'ora perdeva 1,4 K di
+temperatura e 0,23 di pH. Gli stessi numeri erano comparsi prima con `--fmiFilter=internal`, e
+in un primo momento era stato dato la colpa al filtro: **era sbagliato**. La causa vera è che
+`Physiomodel.Water.Kidney.Glomerulus` è un sistema quadratico
+
+    q2 = q1 + filtrate.q ;  c2 = q1·c1/q2 ;  COP2 = c2·R·T
+    filtrate_pressure = max(0, Pglom − COP2) ;  filtrate.q = −K·(filtrate_pressure − Ppelvi)
+
+con **due radici**: quella buona e una con `q2 < 0` (plasma che esce all'indietro) e perciò
+`COP2 = −27271 Pa`. Il risolutore non lineare prende l'una o l'altra a seconda del punto da cui
+parte, e il punto di partenza cambia se cambia l'insieme delle variabili esportate. La cura è
+inchiodare la radice giusta con i valori di avvio presi dalla simulazione di riferimento — sette
+`start` in `JoiCorpo.mo`, su `c1, c2, q1, q2, COP1, COP2, filtrate_pressure`. Dopo di che il
+corpo con `JoiSetup` riproduce il corpo validato a otto cifre, a t=0, a t=60 s e a t=3600 s.
+
+Morale: quando un modello Modelica grande «cambia comportamento» cambiando un'opzione del
+compilatore, prima di accusare l'opzione conviene cercare un sistema non lineare con più radici.
+
+## I segnali morti del bus
+
+Quindici dei 65 segnali di setup **nessuno li legge** in Physiomodel 1.0.0: scriverli non fa
+niente. Sono `DialyzerActivity_UltrafiltrationRate`, `DietIntakeElectrolytes_PO4`, `…_SO4`,
+`DietIntakeH2O_Rate`, `GILumenVomitus_ClLoss`, `Hemorrhage_H2ORate`, `…_PlasmaRate`,
+`…_ProteinRate`, `IVDripProteinRate`, `IVDrip_H2ORate`,
+`Kidney_NephronCount_Filtering_xNormal`, `Thorax_LungInflation`, `Transfusion_H2ORate`,
+`…_PlasmaRate`, `…_ProteinRate`.
+
+È per questo che «bere» all'inizio non faceva assolutamente nulla (risultato identico a
+«riposare» in tutte le cifre): passava per `DietIntakeH2O_Rate`. Le leve vere sono
+`water.GILumen.Normal.k` (2,3148e-8 m³/s, moltiplicato dentro il modello per la sete
+osmorecettiva) e `electrolytes.sodium.gILumen.Constant7.k`; `js/azioni.js` ora usa quelle.
+
+## Scrivere un parametro mentre il corpo gira
+
+Il `fmu_model_interface.c.inc` di OpenModelica, su `_tunable_dirty`, rifà l'iterazione degli
+eventi e rimette in piedi CVODE: scrivere un parametro durante la co-simulazione funziona. Ma un
+**gradino** può ammazzare il risolutore lo stesso: portare l'obiettivo di carboidrati da 900 a
+3600 in un colpo dà CVODE −4 a t=64 s. Per questo `js/corpo.js` ha la classe `Comandi`, che
+porta ogni canale al valore voluto con una rampa a pendenza limitata (30 s bastano).
+
+## Misure
+
+### Il corpo, contro la simulazione di riferimento `omc` (DASSL, tolleranza 1e-5)
 
 | grandezza | riferimento a t=3600 s | WebAssembly a t=3600 s |
 |---|---|---|
-| temperatura centrale | 310,160625370 K | 310,160593723 K |
-| pH arterioso | 7,418543386 | 7,418533015 |
+| temperatura centrale | 310,160625370 K | 310,160593710 K |
+| pH arterioso | 7,418543386 | 7,418533056 |
 | osmolarità del liquido extracellulare | 285,974894 mosm/l | 285,974896 mosm/l |
 | glucosio | 6,177817 mmol/l | 6,177805 mmol/l |
 | frequenza cardiaca | 1,158215 Hz (69,5/min) | 1,158214 Hz |
 
-Sette cifre di accordo dopo un'ora di tempo fisiologico; il tutto **senza deriva**: il corpo sta
-nel suo stato di riposo. A t=60 s l'accordo è lo stesso, e il risultato non cambia col passo di
-comunicazione (dt da 0,01 a 1 s danno le stesse 9 cifre) né con la tolleranza.
+Sette cifre di accordo dopo un'ora di tempo fisiologico, **senza deriva**: il corpo sta nel suo
+stato di riposo. L'accordo non cambia col passo di comunicazione (dt da 0,01 a 1 s danno le
+stesse 9 cifre) né con la tolleranza.
 
-Costo: inizializzazione 0,43 s una volta sola; **2,18 ms di CPU per secondo fisiologico**, cioè lo
-0,22 % di un core a tempo reale (1 s di pagina = 1 s di corpo, come chiesto). Un'ora di fisiologia
-in 7,9 s. Il modulo pesa 10,1 MB di WebAssembly.
+Costo: inizializzazione 0,43 s una volta sola; **2,18 ms di CPU per secondo fisiologico**, cioè
+lo 0,22 % di un core a tempo reale. Il modulo pesa 10,1 MB di WebAssembly.
 
-Lo stato del corpo si salva e si ripristina con `fmi2GetFMUstate`/`fmi2SetFMUstate`
-(`joi_salva`/`joi_ripristina`): verificato che dopo il ritorno la temperatura è identica al bit.
-Serve a due cose: tenere il corpo fra una visita e l'altra, e lasciare che CTCS-HRRL provi
-un'azione, veda dove finisce e torni indietro.
+### Salvare e ripristinare lo stato
+
+`fmi2GetFMUstate`/`fmi2SetFMUstate` (`joi_salva`/`joi_ripristina`) funzionano, anche più volte di
+seguito, ma con due avvertenze misurate:
+
+* **lo stato torna esatto**: salvato a t=60 s (T = 310,113663165041), corso fino a t=120 s e
+  ripristinato, la temperatura torna identica al bit;
+* **il seguito no**: ripartendo dallo stato ripristinato e rifacendo gli stessi 60 s si ottiene
+  310,080966373312 invece di 310,080966202958, cioè **si separa alla decima cifra**. La storia
+  interna di CVODE (passi, ordine) non fa parte dello stato FMI;
+* **il tempo non viene ripristinato**: `corpo.tempo` va risistemato a mano.
+
+Va benissimo per tenere il corpo fra una visita e l'altra e per lasciare che CTCS-HRRL provi
+un'azione e torni indietro; non è un «rewind» esatto bit per bit della traiettoria.
+
+### I comportamenti
+
+Corpo nuovo, dieci minuti di riscaldamento, poi trenta minuti dello stesso comportamento:
+
+| comportamento | effetto misurato |
+|---|---|
+| mangiare carboidrati | glucosio 6,18 → **7,86** mmol/l; assorbimento 1,42e-5 → 4,24e-5 |
+| mangiare proteine / grassi | trascurabile in trenta minuti (sono lenti davvero) |
+| bere | acqua ×12 e sale ×2 sulle leve vere (prima non faceva nulla: vedi sopra) |
+| coprirsi / scoprirsi | flusso cutaneo 2,372e-6 contro 2,292e-6 a riposo contro 2,209e-6 |
+| dormire | stanchezza da sonno 0,50 → 0,4375 in trenta minuti (−1/8 h) |
+| camminare | FC 1,16 → **1,39** Hz, PA 13,2 → 16,3 kPa, pH 7,415 → 7,341, satO2 0,970 → 0,943 |
+| correre | FC → **1,72** Hz, PA → 20,2 kPa, pH → 7,275, satO2 → 0,872 |
+
+**Limiti dell'esercizio.** Il modello regge fino a circa 40 W di `MotionWatts` e 400 W di
+`TotalWatts`; oltre scoppia (a 60 W di MotionWatts: glucosio 139 mmol/l, osmolarità 348). I
+canali di `azioni.js` sono tagliati lì. La sola frequenza di contrazione e la sola pompa
+muscolare, a riposo, non si misurano.
+
+### L'anello intero
+
+Un'ora di fisiologia, decisione ogni 10 s, esplorazione 0,30: **90,4 s di processore**, cioè il
+2,5 % di un core a tempo reale. Il corpo da solo costa lo 0,22 %: il resto è l'iterazione degli
+eventi a ogni scrittura di parametro.
+
+Errore di previsione del sé (in unità di scarto normalizzato, su 10 s): pressione 0,207,
+temperatura 0,081, pH 0,065, glicemia 0,025, osmolarità 0,023, ossigeno 0,017, sonno 0,009,
+liquidi 0,005, lattato 0,0007, vescica 0,000.
+
+**Un errore trovato e corretto nell'allostasi.** Spostare il set point in base al *livello*
+previsto fa sì che un corpo fermo ma fuori equilibrio si tiri dietro il proprio set point: la
+pulsione era passata da 3,77 a 8,57 in venti minuti su un corpo quasi immobile. Ora si usa il
+*cambiamento* previsto (`deriva − z`), e a corpo fermo lo spostamento è zero. Inoltre i
+riferimenti si prendono **dopo** il riscaldamento: a t=0 Physiomodel non è a regime (la
+saturazione arteriosa parte da 0,872 e arriva a 0,970 in dieci minuti) e un riferimento preso lì
+lascia uno scarto che non si chiude mai.
+
+## Una trappola negli strumenti
+
+`strumenti/mappa_variabili.py` leggeva il `modelDescription.xml` con un'espressione regolare in
+cui `[^/>]*` si fermava allo `/` di un'unità come `mol/s`: ogni variabile con quell'unità veniva
+saltata **e tutte le successive prendevano il riferimento sbagliato** (`busConnector.rightHeart_T`
+finiva a 743 invece di 745). Ora è un lettore a blocchi. Ogni mappa generata prima del
+19 dicembre 2026 è da rifare.

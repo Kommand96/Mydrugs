@@ -6,9 +6,14 @@ solo il GUID e, per ogni variabile che Joi legge o scrive, il suo valueReference
 
 Uso: python3 mappa_variabili.py modelDescription.xml uscita.json [--tutte]
 
-Senza --tutte salva solo i segnali di primo livello del bus (busConnector.*), che sono i
-circa 600 con cui l'interocezione e le azioni hanno a che fare, piu' il GUID; con --tutte
-salva ogni variabile reale (utile per i confronti, pesa una decina di MB).
+Senza --tutte salva il GUID e tre gruppi:
+  * i segnali di primo livello del bus (busConnector.*): i circa 600 con cui ha a che fare
+    l'interocezione del se';
+  * i 65 ingressi dell'ambiente (setup.az_*) e le due costanti di JoiCorpo (az_*): le leve
+    dei comportamenti di CTCS-HRRL;
+  * ogni parametro dell'FMU (causality="parameter"), circa 15.700, di cui 6.300 «tunable»,
+    cioe' scrivibili fra un passo e l'altro: sono le leve dell'allostasi del se'.
+Con --tutte salva ogni variabile reale (utile per i confronti, pesa una decina di MB).
 """
 import json, re, sys
 
@@ -17,18 +22,27 @@ def main(xml, uscita, tutte=False):
         testo = f.read()
     m = re.search(r'guid="([^"]*)"', testo)
     guid = m.group(1) if m else ''
-    # <ScalarVariable name=... valueReference=... [altri attributi]> <Tipo .../>
-    blocchi = re.findall(
-        r'<ScalarVariable\s+(.*?)>\s*<(Real|Integer|Boolean|String|Enumeration)([^/>]*)/?>',
-        testo, re.S)
+    # Un blocco <ScalarVariable ...> ... </ScalarVariable> per volta. Niente espressione regolare
+    # sola: le unita' contengono barre ("mol/s", "m3/s") e una regex che chiuda su / salta
+    # proprio le variabili piu' interessanti.
     var = {}
-    for testa, tipo, coda in blocchi:
+    for pezzo in testo.split('<ScalarVariable')[1:]:
+        fine = pezzo.find('</ScalarVariable>')
+        blocco = pezzo[:fine] if fine >= 0 else pezzo
+        testa = blocco.split('>', 1)[0]
+        corpo = blocco.split('>', 1)[1] if '>' in blocco else ''
+        m2 = re.search(r'<(Real|Integer|Boolean|String|Enumeration)\b', corpo)
+        tipo = m2.group(1) if m2 else None
         a = dict(re.findall(r'(\w+)="([^"]*)"', testa))
         n = a.get('name')
         if n is None or tipo != 'Real':
             continue
-        if not tutte and not (n.startswith('busConnector.') and n.count('.') == 1):
-            continue
+        if not tutte:
+            bus = n.startswith('busConnector.') and n.count('.') == 1
+            azione = n.startswith('az_') or n.startswith('setup.az_')
+            parametro = a.get('causality') == 'parameter'
+            if not (bus or azione or parametro):
+                continue
         d = {'vr': int(a['valueReference'])}
         if a.get('causality', 'local') != 'local':
             d['c'] = a['causality']
