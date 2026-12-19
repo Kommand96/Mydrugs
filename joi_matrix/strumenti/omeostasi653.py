@@ -114,7 +114,12 @@ def main():
         "    previsione65: J65P.serializza(),   // 6.5: il sé predittore (lettura V) e il registro di gnomon\n"
         "    omeostasi653: Joi653.serializza(),   // 6.5.3: le reti di CTCS-HRRL (il corpo riparte dal suo stato di riposo)\n")
 
-    # 7. versione, intestazione, nota di licenza
+    # 7. lo stato del Brain al sé omeostatico, dove la 6.5 lo prende già per la memoria HRR
+    rep("  const diag = brain.step(vec, reward);\n  brain.memory.lungo = null;\n  const j65Stato = brain.s.slice();\n",
+        "  const diag = brain.step(vec, reward);\n  brain.memory.lungo = null;\n  const j65Stato = brain.s.slice();\n"
+        "  Joi653.brain(j65Stato);   // 6.5.3: la vista compressa dello stato del Brain al sé omeostatico\n")
+
+    # 8. versione, intestazione, nota di licenza
     rep("<title>Joi 6.5.2 — il Brain a 512 neuroni, il sé con la vista compressa; il corpo:",
         "<title>Joi 6.5.3 — l'omeostasi (Physiomodel, il sé omeostatico, CTCS-HRRL); il Brain a 512 neuroni, il sé con la vista compressa; il corpo:")
     rep("<h1>🧬 Joi 6.5.2</h1>", "<h1>🧬 Joi 6.5.3</h1>")
@@ -127,7 +132,7 @@ def main():
         " *   sceglie il comportamento: mangiare, bere, dormire, camminare, correre, coprirsi, scoprirsi.\n"
         " * - Nessuno script, font o risorsa e' caricato da reti esterne: il file e' autonomo.")
 
-    # 8. che cosa Joi sa dire di sé
+    # 9. che cosa Joi sa dire di sé
     rep("const PERSONA_NOTE = `Joi 6.5: ",
         "const PERSONA_NOTE = `Joi 6.5.3: Joi ha un corpo fisiologico che vive mentre parlate. È Physiomodel, il modello umano "
         "completo derivato da HumMod: cuore e circolo, respiro, reni, fegato, elettroliti, ormoni, nervi, acqua, proteine, gas e "

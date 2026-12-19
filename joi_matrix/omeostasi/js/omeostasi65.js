@@ -64,6 +64,7 @@ const Joi653 = (function () {
         tipo: 'avvia', mappa, risorseB64: el('j653_risorse').textContent.trim(),
         passo: opz.passo || 1, decisione: opz.decisione || 10,
         eps: opz.eps === undefined ? 0.10 : opz.eps,
+        dBrain: opz.dBrain === undefined ? VISTA : opz.dBrain,
         riscaldamento: opz.riscaldamento === undefined ? 600 : opz.riscaldamento,
         pesiAgente: salvato && salvato.pesiAgente ? salvato.pesiAgente : null
       });
@@ -93,8 +94,38 @@ const Joi653 = (function () {
     if (typeof S.alCambio === 'function') S.alCambio(m);
   }
 
+  // --- la vista compressa dello stato del Brain -------------------------------------------------
+  // La stessa proiezione casuale fissa del se' predittore della 6.5.2 (previsione65.js: stesso
+  // generatore a contatore, stesso seme 65201, elementi +-1/sqrt(d)), cosi' il se' omeostatico
+  // guarda il Brain attraverso la stessa finestra dell'altro se'. 512 numeri a ogni turno sarebbero
+  // di piu' di tutto il resto dell'ingresso messo insieme; otto bastano (misurato nella 6.5.2).
+  const VISTA = 8;
+  let P = null, dP = 0;
+  function proiezione(k, d) {
+    const M = [];
+    for (let i = 0; i < k; i++) {
+      const r = new Float64Array(d);
+      for (let j = 0; j < d; j++) {
+        let h = (Math.imul(65201 ^ i, 0x9E3779B1) + Math.imul(j + 1, 0x85EBCA77)) >>> 0;
+        h ^= h >>> 16; h = Math.imul(h, 0x85EBCA6B) >>> 0; h ^= h >>> 13;
+        h = Math.imul(h, 0xC2B2AE35) >>> 0; h ^= h >>> 16;
+        r[j] = (h & 1 ? 1 : -1) / Math.sqrt(d);
+      }
+      M.push(r);
+    }
+    return M;
+  }
+
   // Lo stato del Brain: il se' omeostatico lo usa come contesto della previsione.
-  function brain(stato) { if (w && S.pronto) w.postMessage({ tipo: 'brain', stato }); }
+  function brain(stato) {
+    if (!w || !S.pronto || !stato || !stato.length) return;
+    const d = stato.length;
+    if (!P || dP !== d) { P = proiezione(VISTA, d); dP = d; }
+    const v = new Array(VISTA);
+    for (let i = 0; i < VISTA; i++) { let a = 0; const r = P[i]; for (let j = 0; j < d; j++) a += r[j] * (stato[j] || 0); v[i] = a; }
+    S.brain = v;
+    w.postMessage({ tipo: 'brain', stato: v });
+  }
   // Il se' «si predispone»: muove i guadagni veri di Physiomodel, fra meta' e il doppio.
   function predisponi(valori) { if (w && S.pronto) w.postMessage({ tipo: 'predisponi', valori }); }
   function ferma() { if (w && S.pronto) w.postMessage({ tipo: 'ferma' }); }
