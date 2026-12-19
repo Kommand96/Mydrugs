@@ -203,7 +203,13 @@ muscolare, a riposo, non si misurano.
 
 Un'ora di fisiologia, decisione ogni 10 s, esplorazione 0,30: **90,4 s di processore**, cioè il
 2,5 % di un core a tempo reale. Il corpo da solo costa lo 0,22 %: il resto è l'iterazione degli
-eventi a ogni scrittura di parametro.
+eventi a ogni scrittura di parametro; con la decisione ogni 600 s le scritture sono sessanta volte
+meno e il costo torna vicino a quello del corpo nudo.
+
+Nel browser, a macchina libera, l'anello misura un **rapporto fra tempo fisiologico e tempo reale
+di 0,999** su tre minuti di orologio (`prove/pagina.js`): il tempo reale chiesto c'è davvero. Con
+la macchina occupata al 100 % da un altro lavoro scende a 0,85, e il worker non recupera: è un
+limite da tenere presente, non un difetto dell'anello.
 
 Errore di previsione del sé (in unità di scarto normalizzato, su 10 s): pressione 0,207,
 temperatura 0,081, pH 0,065, glicemia 0,025, osmolarità 0,023, ossigeno 0,017, sonno 0,009,
@@ -271,17 +277,83 @@ scendeva a −2,44.
 corpo nuovo riscaldato allo stesso modo, si tiene il comportamento per una decisione e si confronta
 la dz/dt vera con quella che Net_f prevede):
 
-* la dz/dt vera è dell'ordine di 1e-4…1e-3 al secondo; Net_f ne prevede 1e-2. **Due ordini di
+* la dz/dt vera è dell'ordine di 1e-4…1e-3 al secondo; Net_f ne prevede 1e-2…1e-1. **Due ordini di
   grandezza di troppo**, e con il segno giusto solo a volte;
-* soprattutto, **a 10 secondi di decisione i comportamenti non si distinguono**: la pulsione vera
-  dopo l'azione è 0,7503 per «bere», 0,7514 per i grassi, 0,7519 per le proteine, 0,7521 per i
-  carboidrati, 0,7527 per «riposare». Mezzo per mille di differenza. Solo correre (1,2455) e
-  camminare (0,8901) si vedono. La scelta a un passo di CTCS-HRRL sta scegliendo nel rumore.
+* **a 10 secondi di decisione i comportamenti non si distinguono affatto.** Sulla glicemia, la
+  dz/dt vera di «mangiare carboidrati» è 1,5e-4 al secondo: *identica* a quella di «riposare». E
+  non è un caso — la rampa del pasto dura 30 s, a 10 s non è nemmeno finita. La pulsione vera dopo
+  una decisione:
+
+  | comportamento | pulsione vera dopo 10 s |
+  |---|---|
+  | dormire | 0,0156 |
+  | coprirsi | 0,0157 |
+  | riposare, mangiare carboidrati, proteine, grassi | 0,0160 |
+  | scoprirsi | 0,0164 |
+  | bere | 0,0167 |
+  | camminare, correre | 0,4953 |
+
+  Otto comportamenti su dieci stanno dentro il 7 per mille l'uno dall'altro. La scelta a un passo
+  di CTCS-HRRL sta scegliendo nel rumore: in questa prova sceglie «mangiare proteine» quando la
+  cosa migliore davvero era «dormire».
 
 Un corpo umano ha costanti di tempo da minuti a ore: chiedergli ogni dieci secondi «che cosa
 conviene fare adesso» è una domanda senza risposta misurabile. Anche una persona non decide se
-mangiare dieci volte al minuto. La prova con la decisione **ogni dieci minuti** e tre giorni di
-tempo fisiologico è l'ipotesi che esce da questa diagnosi.
+mangiare dieci volte al minuto.
+
+**Con la decisione ogni dieci minuti il segnale c'è.** Stessa diagnosi, `DEC` 600 s, 24 h di
+addestramento:
+
+| comportamento | pulsione vera dopo 600 s |
+|---|---|
+| **dormire** | **0,446** |
+| coprirsi | 0,464 |
+| mangiare grassi | 0,544 |
+| riposare / mangiare proteine | 0,546 |
+| scoprirsi | 0,627 |
+| mangiare carboidrati | 0,673 |
+| bere | 0,965 |
+| camminare | 2,875 |
+| correre | 4,338 |
+
+Dieci volte fra il primo e l'ultimo invece di sette per mille, e **l'agente sceglie «dormire», che
+è davvero la cosa migliore**. Il problema non era CTCS-HRRL: era l'intervallo di decisione.
+
+### E allora: decisione ogni dieci minuti, tre giorni di vita
+
+Stesso protocollo congelato, mondo in movimento, `DEC` 600 s, **72 ore di addestramento e 72 di
+prova** (432 decisioni per braccio):
+
+| politica | pulsione media | picco |
+|---|---|---|
+| sempre riposo | **4,629** | 6,567 |
+| **CTCS-HRRL addestrato** | 5,247 | 7,273 |
+| CTCS-HRRL non addestrato | 6,439 | 55,06 |
+| caso (ε = 1) | 10,287 | **123,0** |
+
+Qui **CTCS-HRRL batte il caso di due volte** (5,25 contro 10,29) e il picco di diciassette (7,3
+contro 123); e l'addestramento conta davvero (5,25 contro 6,44, picco 7,3 contro 55). Il verso del
+risultato si è rovesciato rispetto ai dieci secondi, e il motivo è quello della diagnosi: a dieci
+secondi non c'era niente da misurare, a dieci minuti sì.
+
+**Però perde ancora contro il non fare niente**, del 13 %. E qui va detta una cosa sul metro:
+a 72 ore, con la dieta di fondo al 20 %, **tutti** i bracci finiscono male — stanchezza da sonno
+saturata a 1, osmolarità a +5 di scarto (circa +26 mosm/l), liquidi a +3,7. Quello scenario è una
+carestia di tre giorni, non una giornata, e su un corpo che sta già cedendo «non muoversi» è
+difficile da battere qualunque cosa si faccia. Il confronto a 72 ore è in parte saturo; quello a 12
+ore (sopra) è più informativo.
+
+### Che cosa si sa, in breve
+
+- **Il corpo è validato**: sette cifre contro la simulazione di riferimento, a tempo reale, nel
+  browser. Questo è il risultato solido di questa fase.
+- **Il sé prevede il proprio corpo bene**: errore 0,02–0,2 unità di scarto per decisione.
+- **CTCS-HRRL funziona come algoritmo** — impara, evita i disastri, batte il caso di due volte —
+  **ma solo con l'intervallo di decisione giusto**, e non batte ancora «stare fermi».
+- **Il pezzo debole, misurato, è Net_f**: sbaglia la scala della dinamica di due ordini di
+  grandezza. A `dt` 600 s quell'errore viene moltiplicato per 600 dentro `spinta(z + dt·f)`, cioè
+  la previsione a un passo è peggio che inutile fuori dai dati di addestramento. È lì che va il
+  lavoro prossimo, non sul resto.
 
 ## Una trappola negli strumenti
 

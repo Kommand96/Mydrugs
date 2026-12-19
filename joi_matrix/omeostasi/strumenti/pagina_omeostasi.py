@@ -121,7 +121,7 @@ window.joiStato = S;
 g('bAvvia').onclick = () => {
   g('bAvvia').disabled = true;
   riga('accendo il corpo (modulo, risorse, dieci minuti di riscaldamento)…');
-  Joi653.avvia(null, { eps: 0.30, decisione: 10 });
+  Joi653.avvia(null, { eps: 0.30 });
 };
 g('bFerma').onclick = () => { Joi653.ferma(); g('bParti').disabled = false; g('bFerma').disabled = true; };
 g('bParti').onclick = () => { Joi653.riparti(); g('bParti').disabled = true; g('bFerma').disabled = false; };

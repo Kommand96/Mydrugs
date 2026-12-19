@@ -573,28 +573,43 @@ tutte le misure stanno in **`omeostasi/LEGGIMI.md`**; qui il riassunto.
   glucosio da 6,18 a 7,86 mmol/l; camminare porta la frequenza a 1,47 Hz e la saturazione a 0,944;
   correre a 1,79 Hz e 0,909; dormire toglie 1/8 di stanchezza all'ora; coprirsi e scoprirsi si
   vedono sul flusso cutaneo. Tabella intera in `omeostasi/LEGGIMI.md`.
-- **CTCS-HRRL contro il caso: risultato negativo** (protocollo congelato, `prove/prova_confronto.js`:
-  sei ore di addestramento, poi reti, set point e pesi congelati e quattro politiche su quattro corpi
-  nuovi identici, sei ore ciascuna). Pulsione media: **sempre riposo 1,136**, caso 1,343, CTCS-HRRL
-  addestrato 2,184, non addestrato 2,225. L'agente fa peggio del caso. Il motivo non è l'agente: il
-  corpo a 22 °C con la sua dieta di riposo è già al suo equilibrio e i set point si prendono lì,
-  quindi la politica ottima è non fare niente e il problema è degenere. Da qui la classe `Ambiente`
-  (giro del giorno sulla temperatura dell'aria, dieta di fondo al 20 %), perché mangiare, bere,
-  coprirsi e scoprirsi servano davvero.
+- **CTCS-HRRL contro il caso** (protocollo congelato, `prove/prova_confronto.js`: si addestra, poi
+  si congelano reti, set point e pesi e si provano quattro politiche su quattro corpi nuovi
+  identici, stesso seme; il corpo è deterministico, fra i bracci cambia solo la politica). Tre
+  prove, e il verso del risultato cambia con l'intervallo di decisione:
+
+  | prova | sempre riposo | caso | CTCS-HRRL addestrato | non addestrato |
+  |---|---|---|---|---|
+  | mondo fermo, decisione 10 s, 6 h + 6 h | **1,136** | 1,343 | 2,184 | 2,225 |
+  | mondo in movimento, 10 s, 12 h + 12 h | 2,747 | **2,129** | 2,710 | 2,650 (picco 10,5) |
+  | mondo in movimento, **600 s**, 72 h + 72 h | **4,629** | 10,287 (picco 123) | **5,247** (picco 7,3) | 6,439 (picco 55) |
+
+  A dieci secondi di decisione CTCS-HRRL fa peggio del caso; a dieci minuti lo batte di due volte e
+  tiene il picco diciassette volte più basso. La diagnosi (`prove/diagnosi_netf.js`, un corpo nuovo
+  per comportamento) dice perché: a 10 s la pulsione vera dopo l'azione sta dentro il 7 per mille su
+  otto comportamenti su dieci — non c'è niente da misurare — mentre a 600 s il ventaglio è dieci a
+  uno e l'agente sceglie giusto. Resta che non batte ancora «stare fermi» (−13 %), e che il pezzo
+  debole misurato è Net_f: sbaglia la scala della dinamica di due ordini di grandezza.
+  Il mondo fermo è un problema degenere (il corpo a riposo è già al suo equilibrio): da lì la classe
+  `Ambiente`, che fa girare la temperatura dell'aria sul giro del giorno e tiene la dieta di fondo al
+  20 %.
 - **Prove nel browser.** Pagina autonoma da 6,3 MB (`omeostasi/strumenti/pagina_omeostasi.py`),
   provata in Chromium (`omeostasi/prove/pagina.js`): parte in 2,7 s, nessun errore, l'anello gira nel
   worker. L'innesto nella pagina di Joi è provato su una pagina finta che porta i nove ancoraggi veri
   della 6.5.2 (`strumenti/omeostasi653.py`); **non** sulla pagina vera, che non è nel repository e da
   qui non si scarica.
 - **Punti aperti:**
-  - il confronto con il mondo in movimento (`Ambiente`) è in corso;
+  - Net_f sbaglia la scala della dinamica di due ordini di grandezza: è il collo di bottiglia;
+  - lo scenario a 72 ore satura (a dieta di fondo 20 % tutti i bracci finiscono disidratati e senza
+    sonno): serve una giornata più realistica per misurare meglio;
   - quindici segnali di setup di Physiomodel non hanno lettori: scriverli non fa niente (elenco in
     `omeostasi/LEGGIMI.md`); fra questi `DietIntakeH2O_Rate`, per cui «bere» all'inizio era un
     comportamento nullo;
   - l'esercizio regge fino a circa 40 W di `MotionWatts`: oltre, il metabolismo di Physiomodel
     scappa (a 60 W glicemia 139 mmol/l). I canali sono tagliati lì;
-  - il ripristino dello stato dell'FMU è esatto sullo stato ma la traiettoria che ne segue si separa
-    alla decima cifra (la storia di CVODE non fa parte dello stato);
+  - `fmi2SetFMUstate` non è affidabile su questo modello: dopo un passo il ripristino dello stesso
+    stato può dare `fmi2Error` (l'iterazione degli eventi manda a NaN un sistema non lineare);
+    quando riesce, lo stato torna esatto ma la traiettoria che ne segue si separa alla decima cifra;
   - il corpo fisiologico non parla ancora con il corpo MuJoCo: camminare e correre muovono
     Physiomodel, non i 416 muscoli.
 

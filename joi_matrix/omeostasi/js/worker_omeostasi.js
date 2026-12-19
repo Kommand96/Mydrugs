@@ -14,8 +14,11 @@
 'use strict';
 
 let corpo = null, agire = null, agente = null, se = null;
-let PASSO = 1, DECISIONE = 10, RECUPERO = 60;
-let corre = false, tReale0 = 0, tSim0 = 0, prossimaDecisione = 0;
+// DECISIONE = 600 s: misurato. A 10 s i comportamenti non si distinguono (la pulsione vera dopo
+// l'azione sta nel 7 per mille su otto comportamenti su dieci) e CTCS-HRRL sceglie nel rumore; a
+// 600 s il ventaglio e' dieci a uno e l'agente batte il caso di due volte. Vedi LEGGIMI.md.
+let PASSO = 1, DECISIONE = 600, RECUPERO = 60, BATTITO = 10;
+let corre = false, tReale0 = 0, tSim0 = 0, prossimaDecisione = 0, ultimoBattito = 0;
 let zPrima = null, azionePrima = 0, statoBrain = null;
 const canale = new MessageChannel();
 canale.port1.onmessage = () => ciclo();
@@ -44,6 +47,9 @@ function unPasso() {
   se.passo(PASSO);
   if (!ok) { corre = false; rapporto('errore', { messaggio: corpo.ultimoErrore }); return false; }
   if (corpo.tempo >= prossimaDecisione) { decidi(); prossimaDecisione = corpo.tempo + DECISIONE; }
+  // Fra una decisione e l'altra passano dieci minuti: un battito ogni BATTITO secondi tiene viva
+  // la pagina senza costare niente (e' solo una lettura di dieci variabili).
+  else if (BATTITO && corpo.tempo - ultimoBattito >= BATTITO) { ultimoBattito = corpo.tempo; rapporto('battito'); }
   return true;
 }
 
@@ -93,7 +99,8 @@ onmessage = async (e) => {
   const m = e.data;
   try {
     if (m.tipo === 'avvia') {
-      PASSO = m.passo || 1; DECISIONE = m.decisione || 10; RECUPERO = m.recupero || 60;
+      PASSO = m.passo || 1; DECISIONE = m.decisione || 600; RECUPERO = m.recupero || 60;
+      BATTITO = m.battito === undefined ? 10 : m.battito;
       const M = await JoiCorpoModulo(m.silenzioso === false ? {} : { print: () => {}, printErr: () => {} });
       // Le risorse dell'FMU (JoiCorpo_init.bin, i jacobiani, JoiCorpo_info.json) e io/input.txt:
       // o come archivio gzip+base64 fatto da strumenti/impacchetta_risorse.py (la pagina di Joi
@@ -124,7 +131,7 @@ onmessage = async (e) => {
                            variabili: se.variabili.map(v => v.nome),
                            mancanti: se.mancanti, regolazioni: se.regolazioni });
     } else if (m.tipo === 'parti') {
-      corre = true; tReale0 = performance.now(); tSim0 = corpo.tempo;
+      corre = true; tReale0 = performance.now(); tSim0 = corpo.tempo; ultimoBattito = corpo.tempo;
       prossimaDecisione = corpo.tempo; prossimo();
     } else if (m.tipo === 'ferma') {
       corre = false; rapporto('fermo');

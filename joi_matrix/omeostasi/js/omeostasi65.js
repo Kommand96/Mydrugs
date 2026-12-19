@@ -62,7 +62,7 @@ const Joi653 = (function () {
       const mappa = JSON.parse(await testoBlocco('j653_mappa'));
       w.postMessage({
         tipo: 'avvia', mappa, risorseB64: el('j653_risorse').textContent.trim(),
-        passo: opz.passo || 1, decisione: opz.decisione || 10,
+        passo: opz.passo || 1, decisione: opz.decisione || 600,
         eps: opz.eps === undefined ? 0.10 : opz.eps,
         dBrain: opz.dBrain === undefined ? VISTA : opz.dBrain,
         riscaldamento: opz.riscaldamento === undefined ? 600 : opz.riscaldamento,
