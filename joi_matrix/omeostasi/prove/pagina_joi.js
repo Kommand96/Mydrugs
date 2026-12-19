@@ -47,6 +47,19 @@ const pagina = process.argv[2], MIN = parseFloat(process.argv[3] || '2');
     const t = g ? g.textContent : ''; const i = t.indexOf('corpo fisiologico');
     return i < 0 ? 'RIGA ASSENTE dal pannello' : t.slice(Math.max(0, i - 70), i + 120); })()`);
   console.log('pannello di diagnostica: …' + diag.replace(/\s+/g, ' '));
+  // regressione: le risposte della 6.5 e della 6.5.2 devono essere ancora al loro posto
+  for (const d of ['quanto sei alta?', 'come vanno le tue previsioni?', 'come è fatta la tua memoria?']) {
+    const r = await p.evaluate(`(() => { const f = (typeof joiCorpo65 === 'function' && joiCorpo65(${JSON.stringify(d)}))
+      || (typeof joiMemoria65Risposta === 'function' && joiMemoria65Risposta(${JSON.stringify(d)}))
+      || (typeof J65P !== 'undefined' && J65P.rispondi(${JSON.stringify(d)})); 
+      return f ? (f.testo || String(f)).slice(0, 90) : 'NIENTE'; })()`);
+    console.log(`  «${d}» -> ${r}`);
+  }
+  const salvato = await p.evaluate(`(() => { try { const k = Object.keys(localStorage).find(x => x.toLowerCase().includes('joi'));
+      if (!k) return 'nessuna chiave joi in localStorage';
+      const o = JSON.parse(localStorage.getItem(k)); 
+      return k + ' -> ' + Object.keys(o).filter(x => /previsione65|memoria65|omeostasi653|brain|genome/.test(x)).join(', '); } catch (e) { return 'errore: ' + e.message; } })()`);
+  console.log('salvataggio: ' + salvato);
   if (s.errore) console.log('ERRORE dal worker: ' + s.errore);
   console.log(errori.length ? 'ERRORI DI PAGINA:\n' + errori.slice(0, 10).join('\n') : 'nessun errore di pagina');
   await b.close();
