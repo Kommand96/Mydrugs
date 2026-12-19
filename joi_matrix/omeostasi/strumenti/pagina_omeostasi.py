@@ -57,7 +57,8 @@ def main():
                + blocco('j653_risorse', archivio, gz=True)
                + blocco('j653_mappa', leggi(os.path.join(corpo, 'corpo_variabili.json'))))
 
-    pagina = PAGINA.replace('<!--BLOCCHI-->', blocchi)
+    pagina = (PAGINA.replace('<!--BLOCCHI-->', blocchi)
+                    .replace('/*OMEOSTASI65*/', leggi(os.path.join(RADICE, 'js', 'omeostasi65.js'))))
     open(uscita, 'w', encoding='utf-8').write(pagina)
     print(f'scritto {uscita}: {os.path.getsize(uscita)/1e6:.1f} MB')
     return 0
@@ -91,8 +92,9 @@ a tempo reale: 1 s di pagina = 1 s di fisiologia. Il sé legge e prevede, CTCS-H
  <button id="bAvvia">avvia il corpo</button>
  <button id="bParti" disabled>parti (tempo reale)</button>
  <button id="bFerma" disabled>ferma</button>
- <button id="bSalta" disabled>+1 ora subito</button>
+ <button id="bComeStai" disabled>«come stai?»</button>
 </div>
+<div class="eti" id="vLinea" style="margin-top:12px">corpo fisiologico: spento</div>
 <div class="riga" style="margin-top:14px">
  <div><div class="eti">tempo fisiologico</div><div class="grande" id="vT">—</div></div>
  <div><div class="eti">comportamento</div><div class="grande" id="vAz">—</div></div>
@@ -106,70 +108,56 @@ a tempo reale: 1 s di pagina = 1 s di fisiologia. Il sé legge e prevede, CTCS-H
 <div id="log"></div>
 <!--BLOCCHI-->
 <script>
+/*OMEOSTASI65*/
+</script>
+<script>
 'use strict';
-const el = (id) => document.getElementById(id);
-function bin(id) { const n = el(id); return Uint8Array.from(atob(n.textContent.trim()), c => c.charCodeAt(0)); }
-async function testo(id) {
-  const b = bin(id);
-  if (!el(id).dataset.gz) return new TextDecoder().decode(b);
-  const f = new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'));
-  return new TextDecoder().decode(await new Response(f).arrayBuffer());
-}
-function riga(s) { const d = el('log'); d.textContent += s + '\n'; d.scrollTop = d.scrollHeight; }
+// La pagina di prova: la stessa Joi653 che va nella pagina di Joi, piu' qualche bottone.
+const g = (id) => document.getElementById(id);
+function riga(s) { const d = g('log'); d.textContent += s + '\n'; d.scrollTop = d.scrollHeight; }
+const S = Joi653.stato;
+window.joiStato = S;
 
-let w = null, nomi = [], variabili = [], conti = [], ultimo = null;
-window.joiStato = { pronto: false, errore: null, decisioni: 0, t: 0 };
-
-el('bAvvia').onclick = async () => {
-  el('bAvvia').disabled = true;
-  riga('scompatto il modulo…');
-  const parti = await Promise.all([testo('j653_corpo_js'), testo('j653_js'), testo('j653_worker_js')]);
-  const url = URL.createObjectURL(new Blob([parti.join('\n')], { type: 'text/javascript' }));
-  w = new Worker(url);
-  w.onmessage = (e) => aggiorna(e.data);
-  const mappa = JSON.parse(await testo('j653_mappa'));
-  riga('avvio il corpo (riscaldamento di dieci minuti)…');
-  w.postMessage({ tipo: 'avvia', mappa, risorseB64: el('j653_risorse').textContent.trim(),
-                  passo: 1, decisione: 10, eps: 0.30 });
+g('bAvvia').onclick = () => {
+  g('bAvvia').disabled = true;
+  riga('accendo il corpo (modulo, risorse, dieci minuti di riscaldamento)…');
+  Joi653.avvia(null, { eps: 0.30, decisione: 10 });
 };
-el('bParti').onclick = () => { w.postMessage({ tipo: 'parti' }); el('bParti').disabled = true; el('bFerma').disabled = false; };
-el('bFerma').onclick = () => { w.postMessage({ tipo: 'ferma' }); el('bParti').disabled = false; el('bFerma').disabled = true; };
-el('bSalta').onclick = () => { w.postMessage({ tipo: 'avanza', secondi: 3600 }); };
+g('bFerma').onclick = () => { Joi653.ferma(); g('bParti').disabled = false; g('bFerma').disabled = true; };
+g('bParti').onclick = () => { Joi653.riparti(); g('bParti').disabled = true; g('bFerma').disabled = false; };
+g('bComeStai').onclick = () => riga('> come stai?\n' + Joi653.rispondi('come stai?'));
 
-function aggiorna(m) {
-  if (m.tipo === 'errore') { window.joiStato.errore = m.messaggio; riga('ERRORE: ' + m.messaggio); return; }
-  if (m.tipo === 'pronto') {
-    nomi = m.comportamenti; variabili = m.variabili; conti = nomi.map(() => 0);
-    window.joiStato.pronto = true;
-    riga('pronto. variabili: ' + variabili.join(', '));
-    if (m.mancanti && m.mancanti.length) riga('non esposte dal corpo: ' + m.mancanti.join(', '));
-    riga('regolazioni del sé: ' + m.regolazioni.join(', '));
-    riga('comportamenti: ' + nomi.join(', '));
-    el('tabAz').querySelector('tbody').innerHTML = nomi.map((n, i) => `<tr><td>${n}</td><td id="c${i}">0</td></tr>`).join('');
-    el('bParti').disabled = false; el('bSalta').disabled = false;
+let visto = false;
+S.alCambio = (m) => {
+  if (!visto && S.pronto) {
+    visto = true;
+    riga('pronto. variabili: ' + S.variabili.join(', '));
+    if (S.mancanti.length) riga('non esposte dal corpo: ' + S.mancanti.join(', '));
+    riga('regolazioni del sé: ' + S.regolazioni.join(', '));
+    riga('comportamenti: ' + S.comportamenti.join(', '));
+    g('tabAz').querySelector('tbody').innerHTML =
+      S.comportamenti.map((n, i) => `<tr><td>${n}</td><td id="c${i}">0</td></tr>`).join('');
+    g('bFerma').disabled = false; g('bComeStai').disabled = false;
   }
+  g('vT').textContent = (S.t / 60).toFixed(1) + ' min';
+  g('vAz').textContent = S.azione || '—';
+  g('vSp').textContent = S.spinta == null ? '—' : S.spinta.toFixed(3);
+  g('vJ').textContent = S.J == null ? '—' : S.J.toFixed(2);
+  g('vLinea').textContent = Joi653.linea();
   if (m.tipo === 'decisione') {
-    conti[m.indiceAzione]++; el('c' + m.indiceAzione).textContent = conti[m.indiceAzione];
-    window.joiStato.decisioni++;
-    ultimo = m;
-  }
-  window.joiStato.t = m.t;
-  el('vT').textContent = (m.t / 60).toFixed(1) + ' min';
-  el('vAz').textContent = m.azione || '—';
-  el('vSp').textContent = m.spinta == null ? '—' : m.spinta.toFixed(3);
-  el('vJ').textContent = m.J == null ? '—' : m.J.toFixed(2);
-  if (m.z && ultimo) {
-    el('tab').querySelector('tbody').innerHTML = variabili.map((n, i) => {
-      const fuori = Math.abs(m.z[i]) > 1 ? ' class="fuori"' : '';
-      return `<tr><td>${n}</td><td>${m.grezzi[i].toPrecision(6)}</td><td>${(ultimo.setPoint ? ultimo.setPoint[i] : 0).toPrecision(6)}</td>` +
-             `<td${fuori}>${m.z[i].toFixed(3)}</td><td>${(ultimo.peso ? ultimo.peso[i] : 0).toFixed(2)}</td>` +
-             `<td>${(ultimo.erroreSeMedio ? ultimo.erroreSeMedio[i] : 0).toFixed(4)}</td></tr>`;
+    const c = g('c' + m.indiceAzione); if (c) c.textContent = S.conti[m.indiceAzione];
+    g('tab').querySelector('tbody').innerHTML = S.variabili.map((n, i) => {
+      const fuori = Math.abs(S.z[i]) > 1 ? ' class="fuori"' : '';
+      return `<tr><td>${n}</td><td>${S.grezzi[i].toPrecision(6)}</td>` +
+             `<td>${S.setPoint ? S.setPoint[i].toPrecision(6) : '—'}</td>` +
+             `<td${fuori}>${S.z[i].toFixed(3)}</td><td>${S.peso ? S.peso[i].toFixed(2) : '—'}</td>` +
+             `<td>${S.erroreSeMedio ? S.erroreSeMedio[i].toFixed(4) : '—'}</td></tr>`;
     }).join('');
+    if (S.decisioni % 6 === 1)
+      riga(`t=${(S.t / 60).toFixed(1)} min  ${m.scelta}${m.esplora ? ' (a caso)' : ''}  pulsione=${S.spinta.toFixed(3)}  J=${S.J.toFixed(2)}`);
   }
-  if (m.tipo === 'decisione' && window.joiStato.decisioni % 6 === 1)
-    riga(`t=${(m.t / 60).toFixed(1)} min  ${m.scelta}${m.esplora ? ' (a caso)' : ''}  pulsione=${m.spinta.toFixed(3)}  J=${m.J.toFixed(2)}`);
-  if (m.tipo === 'avanzato') riga(`avanzato a t=${(m.t / 60).toFixed(1)} min`);
-}
+  if (S.errore) riga('ERRORE: ' + S.errore);
+};
 </script></body></html>
 '''
 
