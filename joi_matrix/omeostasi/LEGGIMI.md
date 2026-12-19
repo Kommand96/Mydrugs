@@ -140,8 +140,19 @@ lo 0,22 % di un core a tempo reale. Il modulo pesa 10,1 MB di WebAssembly.
 
 ### Salvare e ripristinare lo stato
 
-`fmi2GetFMUstate`/`fmi2SetFMUstate` (`joi_salva`/`joi_ripristina`) funzionano, anche più volte di
-seguito, ma con due avvertenze misurate:
+`fmi2GetFMUstate`/`fmi2SetFMUstate` (`joi_salva`/`joi_ripristina`) **non sono affidabili su questo
+modello**, ed è una cosa da sapere prima di appoggiarci qualcosa:
+
+* subito dopo il salvataggio il ripristino riesce, anche due volte di fila;
+* ma **dopo un passo** il ripristino di quello stesso stato può fallire con `fmi2Error` (3). Il
+  motivo, letto nel log del runtime: il ripristino fa ripartire l'iterazione degli eventi, e il
+  sistema non lineare 10987 (`gases.oxygen.tissuesO2.skinO2.O2Tissue.FCOHb`) va a NaN e non
+  converge. Non è un errore di uso: lo stato FMI non porta con sé il punto di partenza di tutti i
+  sistemi non lineari, e Physiomodel ne ha parecchi con più di una radice (vedi il glomerulo).
+* Per questo `prove/diagnosi_netf.js` **non** usa il ripristino per provare un'azione e tornare
+  indietro: istanzia un corpo nuovo per ogni comportamento. Costa 1,8 s a corpo, e funziona sempre.
+
+Quando riesce, il ripristino ha queste proprietà, misurate:
 
 * **lo stato torna esatto**: salvato a t=60 s (T = 310,113663165041), corso fino a t=120 s e
   ripristinato, la temperatura torna identica al bit;
@@ -150,8 +161,9 @@ seguito, ma con due avvertenze misurate:
   interna di CVODE (passi, ordine) non fa parte dello stato FMI;
 * **il tempo non viene ripristinato**: `corpo.tempo` va risistemato a mano.
 
-Va benissimo per tenere il corpo fra una visita e l'altra e per lasciare che CTCS-HRRL provi
-un'azione e torni indietro; non è un «rewind» esatto bit per bit della traiettoria.
+Quindi: non è un «rewind» esatto bit per bit della traiettoria, e non è nemmeno sicuro. Per tenere
+il corpo fra una visita e l'altra va ancora bene (si salva e si riparte da lì una volta sola), ma
+**non** per far provare a CTCS-HRRL un'azione e tornare indietro.
 
 ### I comportamenti
 
@@ -238,9 +250,38 @@ imparato — ma si copre 663 volte (temperatura finale +0,91 di scarto) e beve 4
 (osmolarità −1,36). Net_f, con 216 transizioni per azione, non ha ancora il segno giusto di tutto.
 
 **Che cosa manca è il mondo.** L'omeostasi ha senso quando qualcosa spinge fuori: `js/azioni.js`
-ha ora una classe `Ambiente` che fa girare la temperatura dell'aria sul giro del giorno e tiene la
-dieta di fondo al 20 %, così mangiare, bere, coprirsi e scoprirsi servono davvero. La prova con il
-mondo in movimento è in corso; il risultato va qui, qualunque sia.
+ha ora una classe `Ambiente` che fa girare la temperatura dell'aria sul giro del giorno (±6 K) e
+tiene la dieta di fondo al 20 %, così mangiare, bere, coprirsi e scoprirsi servono davvero. Stesso
+protocollo, dodici ore di addestramento e dodici di prova:
+
+| politica | pulsione media | picco | glicemia finale (z) |
+|---|---|---|---|
+| **caso (ε = 1)** | **2,129** | 3,137 | −2,09 |
+| CTCS-HRRL addestrato | 2,710 | 3,460 | −2,44 |
+| sempre riposo | 2,747 | 3,808 | −2,88 |
+| CTCS-HRRL non addestrato | 2,650 | **10,451** | −0,53 |
+
+Il mondo in movimento **non è più degenere**: «sempre riposo» da primo diventa ultimo. Ma
+**vince ancora il caso**. L'addestramento serve a una cosa sola, e si vede: il picco scende da
+10,45 a 3,46, cioè l'agente addestrato evita i disastri. Nelle scelte si vede anche l'errore:
+2192 volte su 4320 ha mangiato **proteine**, che il glucosio non lo alzano, mentre la glicemia
+scendeva a −2,44.
+
+**La diagnosi, misurata** (`prove/diagnosi_netf.js`: si addestra, poi per ogni comportamento un
+corpo nuovo riscaldato allo stesso modo, si tiene il comportamento per una decisione e si confronta
+la dz/dt vera con quella che Net_f prevede):
+
+* la dz/dt vera è dell'ordine di 1e-4…1e-3 al secondo; Net_f ne prevede 1e-2. **Due ordini di
+  grandezza di troppo**, e con il segno giusto solo a volte;
+* soprattutto, **a 10 secondi di decisione i comportamenti non si distinguono**: la pulsione vera
+  dopo l'azione è 0,7503 per «bere», 0,7514 per i grassi, 0,7519 per le proteine, 0,7521 per i
+  carboidrati, 0,7527 per «riposare». Mezzo per mille di differenza. Solo correre (1,2455) e
+  camminare (0,8901) si vedono. La scelta a un passo di CTCS-HRRL sta scegliendo nel rumore.
+
+Un corpo umano ha costanti di tempo da minuti a ore: chiedergli ogni dieci secondi «che cosa
+conviene fare adesso» è una domanda senza risposta misurabile. Anche una persona non decide se
+mangiare dieci volte al minuto. La prova con la decisione **ogni dieci minuti** e tre giorni di
+tempo fisiologico è l'ipotesi che esce da questa diagnosi.
 
 ## Una trappola negli strumenti
 
