@@ -542,9 +542,14 @@ rispetto alla rete della pagina, ± errore standard:
 Joi ha un corpo fisiologico vero che vive mentre si parla. I dettagli di costruzione, i rattoppi e
 tutte le misure stanno in **`omeostasi/LEGGIMI.md`**; qui il riassunto.
 
-- **Pagina:** `Joi_6_5_3_omeostasi_...html`, prodotta dalla 6.5.2 con
+- **Pagina:** `Joi_6_5_3_omeostasi_physiomodel_gpl-3.0.html`, **382,1 MB** (+6,3 rispetto alla
+  6.5.2), prodotta dalla 6.5.2 con
   `python3 strumenti/omeostasi653.py <pagina 6.5.2> <cartella del corpo> <uscita>`. Non è nel
-  repository. Pesa 6,3 MB in più della 6.5.2.
+  repository. Provata in Chromium headless (`omeostasi/prove/pagina_joi.js`): corpo acceso 29 s dopo
+  il caricamento, rapporto fra tempo fisiologico e tempo reale **0,999**, la riga del corpo nel
+  pannello di diagnostica, la vista compressa del Brain che arriva al worker a ogni turno, e a «come
+  stai?» Joi risponde con la propria fisiologia vera («Ho la pressione alta. Per questo cammino.»).
+  Nessun errore di pagina.
 - **Il corpo.** Physiomodel 1.0.0 intero (tutti i sistemi d'organi, derivato da HumMod, circa
   85.000 righe di Modelica) esportato come FMU 2.0 di co-simulazione e compilato in WebAssembly
   (10,1 MB, 1,8 MB compressi). Gira in un Web Worker a **tempo reale**: 1 s di pagina = 1 s di
@@ -595,9 +600,11 @@ tutte le misure stanno in **`omeostasi/LEGGIMI.md`**; qui il riassunto.
   20 %.
 - **Prove nel browser.** Pagina autonoma da 6,3 MB (`omeostasi/strumenti/pagina_omeostasi.py`),
   provata in Chromium (`omeostasi/prove/pagina.js`): parte in 2,7 s, nessun errore, l'anello gira nel
-  worker. L'innesto nella pagina di Joi è provato su una pagina finta che porta i nove ancoraggi veri
-  della 6.5.2 (`strumenti/omeostasi653.py`); **non** sulla pagina vera, che non è nel repository e da
-  qui non si scarica.
+  worker a 0,999 di tempo reale. E poi la pagina vera, come sopra. Due cose imparate innestando, che
+  valgono per chiunque metta roba in questa pagina: i blocchi di dati stanno al 73 % di un file da
+  382 MB mentre l'avvio è prima (una `getElementById` durante il parsing torna `null`: `Joi653.avvia`
+  aspetta `DOMContentLoaded`), e la catena delle risposte vuole `{atto, testo}` e non una stringa
+  (una stringa nuda dà «Cannot read properties of undefined (reading 'charAt')»).
 - **Punti aperti:**
   - Net_f sbaglia la scala della dinamica di due ordini di grandezza: è il collo di bottiglia;
   - lo scenario a 72 ore satura (a dieta di fondo 20 % tutti i bracci finiscono disidratati e senza

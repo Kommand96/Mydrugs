@@ -53,6 +53,14 @@ const Joi653 = (function () {
     if (S.acceso) return;
     salvato = salvataggio || null; opz = opzioni || {};
     S.acceso = true;
+    // Nella pagina di Joi questa viene chiamata dall'avvio, che sta PRIMA dei blocchi di dati (sono
+    // al 73 per cento di un file da 382 MB): se il parser non li ha ancora letti, getElementById
+    // torna null. Visto: «blocco j653_corpo_js assente». Si aspetta la fine del documento, e poi
+    // ancora un momento, per non rubare l'avvio alla pagina.
+    if (typeof document !== 'undefined' && document.readyState === 'loading')
+      await new Promise((r) => document.addEventListener('DOMContentLoaded', r, { once: true }));
+    const ritardo = opz.ritardo === undefined ? 1500 : opz.ritardo;
+    if (ritardo) await new Promise((r) => setTimeout(r, ritardo));
     try {
       const parti = await Promise.all([testoBlocco('j653_corpo_js'), testoBlocco('j653_js'),
                                        testoBlocco('j653_worker_js')]);
@@ -170,11 +178,14 @@ const Joi653 = (function () {
       `Le regolazioni che posso muovere da sola: ${S.regolazioni.join(', ')}.`;
   }
 
+  // La pagina si aspetta {atto, testo} come da joiCorpo65 e J65P.rispondi: una stringa nuda le fa
+  // dare «Cannot read properties of undefined (reading 'charAt')». Visto sulla pagina vera.
   function rispondi(testo) {
     const t = (testo || '').toLowerCase();
-    if (/\b(come stai|come ti senti|stai bene|che senti|come va il (tuo )?corpo)\b/.test(t)) return come();
-    if (/\b(hai (fame|sete|sonno|freddo|caldo))\b/.test(t)) return come();
-    if (/\b(com'è fatto il tuo corpo|il tuo corpo|la tua fisiologia|omeostasi|physiomodel)\b/.test(t)) return dettaglio();
+    const r = (x) => ({ atto: 'corpo_fisiologico', testo: x });
+    if (/\b(come stai|come ti senti|stai bene|che senti|come va il (tuo )?corpo)\b/.test(t)) return r(come());
+    if (/\b(hai (fame|sete|sonno|freddo|caldo))\b/.test(t)) return r(come());
+    if (/\b(com'è fatto il tuo corpo|il tuo corpo|la tua fisiologia|omeostasi|physiomodel)\b/.test(t)) return r(dettaglio());
     return null;
   }
 

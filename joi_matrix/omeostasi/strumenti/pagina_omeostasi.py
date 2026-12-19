@@ -125,7 +125,7 @@ g('bAvvia').onclick = () => {
 };
 g('bFerma').onclick = () => { Joi653.ferma(); g('bParti').disabled = false; g('bFerma').disabled = true; };
 g('bParti').onclick = () => { Joi653.riparti(); g('bParti').disabled = true; g('bFerma').disabled = false; };
-g('bComeStai').onclick = () => riga('> come stai?\n' + Joi653.rispondi('come stai?'));
+g('bComeStai').onclick = () => riga('> come stai?\n' + Joi653.come());
 
 let visto = false;
 S.alCambio = (m) => {

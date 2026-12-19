@@ -69,7 +69,7 @@ Aggiornato il 19/12/2026 (Joi 6.5.3) sul branch `claude/wizardly-volta-3v2388`; 
   - la pubblicazione su HF la fa l'utente.
 
 ## Joi 6.5.3 (19/12/2026): l'omeostasi — Physiomodel, il sé omeostatico, CTCS-HRRL
-- **Pagina:** `Joi_6_5_3_omeostasi_...html`, dalla 6.5.2 con `python3 strumenti/omeostasi653.py <pagina 6.5.2> <cartella del corpo> <uscita>`. Non è nel repository.
+- **Pagina:** `Joi_6_5_3_omeostasi_physiomodel_gpl-3.0.html`, 382,1 MB, dalla 6.5.2 con `python3 strumenti/omeostasi653.py <pagina 6.5.2> <cartella del corpo> <uscita>`. Non è nel repository; non è stata pubblicata su Hugging Face (lo fa l'utente). Provata in Chromium: corpo acceso 29 s dopo il caricamento, tempo reale 0,999, risposte dalla fisiologia vera, nessun errore.
 - **Dove sta il lavoro:** cartella `omeostasi/` (modelica, wasm, js, prove, strumenti, rattoppi) con `omeostasi/LEGGIMI.md`, e la sezione 13 di `joi65/README_6_5.md`.
 - **Il corpo:** Physiomodel 1.0.0 intero in WebAssembly, in un Web Worker, a tempo reale (1 s di pagina = 1 s di fisiologia). Validato a sette cifre contro la simulazione di riferimento di OpenModelica dopo un'ora. Costa lo 0,22 % di un core; l'anello intero il 2,5 %.
 - **Il sé:** dieci variabili interocettive, previsione NLMS con la stessa vista compressa a 8 dimensioni del sé predittore (parità 0 su 8×512), allostasi sul cambiamento previsto, e dieci guadagni veri di Physiomodel che può muovere.
@@ -80,7 +80,7 @@ Aggiornato il 19/12/2026 (Joi 6.5.3) sul branch `claude/wizardly-volta-3v2388`; 
   - mondo in movimento, **600 s**, 72 h + 72 h: riposo 4,629 · **addestrato 5,247 (picco 7,3)** · non addestrato 6,439 (picco 55) · caso 10,287 (picco 123). **Qui CTCS-HRRL batte il caso di due volte**, ma perde ancora del 13 % contro lo stare fermi.
 - **Perché:** `prove/diagnosi_netf.js` (un corpo nuovo per comportamento, niente ripristino dello stato). A 10 s la pulsione vera dopo l'azione sta dentro il 7 per mille su otto comportamenti su dieci; a 600 s il ventaglio è dieci a uno. Il valore predefinito della decisione è ora 600 s. Il collo di bottiglia misurato è Net_f: sbaglia la scala della dinamica di due ordini di grandezza.
 - **Costruire il corpo:** `omeostasi/strumenti/prepara_librerie.sh` poi `costruisci_corpo.sh` (serve `EMSDK`). La cartella di lavoro usata in questa sessione era `/home/user/physio/corpo5`, fuori dal repository.
-- **Punti aperti:** Net_f (la scala della dinamica); lo scenario a 72 ore satura (tutti i bracci finiscono disidratati e senza sonno); `fmi2SetFMUstate` non è affidabile su questo modello (dopo un passo il ripristino può dare fmi2Error); il corpo fisiologico non parla ancora col corpo MuJoCo (camminare e correre non muovono i 416 muscoli); quindici segnali di setup di Physiomodel non hanno lettori; `strumenti/omeostasi653.py` non è mai stato eseguito sulla pagina vera (solo su una finta con i nove ancoraggi).
+- **Punti aperti:** Net_f (la scala della dinamica); lo scenario a 72 ore satura (tutti i bracci finiscono disidratati e senza sonno); `fmi2SetFMUstate` non è affidabile su questo modello (dopo un passo il ripristino può dare fmi2Error); il corpo fisiologico non parla ancora col corpo MuJoCo (camminare e correre non muovono i 416 muscoli); quindici segnali di setup di Physiomodel non hanno lettori; la pagina 6.5.3 esiste solo dentro il container di quella sessione: se serve, va rifatta con `omeostasi653.py` dalla 6.5.2.
 
 ## Ultime misure
 - Prova di fumo: 19 turni, sonno e ricarica, nessun errore.

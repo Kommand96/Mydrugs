@@ -9,17 +9,20 @@
 # dove <cartella del corpo> è quella prodotta da omeostasi/strumenti/costruisci_corpo.sh e contiene
 # costruzione/joicorpo_pagina.js, 556.fmutmp/resources, io/ e corpo_variabili.json.
 #
-# ATTENZIONE, da leggere prima di fidarsi: questo script non è mai stato eseguito sulla pagina VERA.
-# La pagina di Joi non sta nel repository e su Hugging Face (Markiriaky/JoiAI) c'è solo la 6.5, che
-# da qui non si scarica (risponde 401 senza il token dell'utente). È stato provato tutto il resto:
-#   * il corpo, il worker, Joi653 e l'anello a tempo reale, in Chromium, sulla pagina autonoma di
-#     omeostasi/strumenti/pagina_omeostasi.py (omeostasi/prove/pagina.js);
-#   * l'innesto, in Chromium, su una pagina finta che porta gli otto ancoraggi veri della 6.5.2:
-#     titolo, h1, nota di licenza, i blocchi, renderDiag, la catena delle risposte, l'avvio e il
-#     salvataggio. Tutti e otto applicati, corpo acceso, «come stai?» risposto, nessun errore.
-# Resta non provato che gli ancoraggi siano scritti nella pagina vera esattamente così. Ogni
-# sostituzione è verificata: se un ancoraggio manca, o compare più di una volta, lo script si ferma
-# e dice quale, senza scrivere niente.
+# Provato sulla pagina vera, il 19 dicembre 2026: nove ancoraggi su nove applicati, pagina di
+# 382,1 MB (+6,3 rispetto alla 6.5.2), aperta in Chromium headless (omeostasi/prove/pagina_joi.js):
+# corpo acceso 29 s dopo il caricamento, rapporto fra tempo fisiologico e tempo reale 0,999, la riga
+# del corpo nel pannello di diagnostica, la vista compressa del Brain che arriva al worker a ogni
+# turno, e «come stai?» a cui Joi risponde con la propria fisiologia vera («Ho la pressione alta.
+# Per questo cammino.»). Nessun errore di pagina.
+#
+# Ogni sostituzione è verificata: se un ancoraggio manca, o compare più di una volta, lo script si
+# ferma e dice quale, senza scrivere niente. Due cose imparate facendolo, e sistemate in
+# omeostasi/js/omeostasi65.js, che valgono per chiunque innesti qualcosa in questa pagina:
+#   * i blocchi di dati stanno al 73 per cento di un file da 382 MB, mentre l'avvio è prima: una
+#     getElementById durante il parsing torna null. Joi653.avvia aspetta DOMContentLoaded.
+#   * la catena delle risposte vuole {atto, testo}, non una stringa: una stringa nuda fa dare alla
+#     pagina «Cannot read properties of undefined (reading 'charAt')».
 import sys, os, gzip, base64, json
 
 QUI = os.path.dirname(os.path.abspath(__file__))
