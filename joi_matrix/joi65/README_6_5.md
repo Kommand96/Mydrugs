@@ -620,6 +620,21 @@ tutte le misure stanno in **`omeostasi/LEGGIMI.md`**; qui il riassunto.
   - il corpo fisiologico non parla ancora con il corpo MuJoCo: camminare e correre muovono
     Physiomodel, non i 416 muscoli.
 
+## 14. Joi 6.5.4: la pragmatica (il modello Rational Speech Acts)
+
+Il modello RSA del handout di Chris Potts (Frank & Goodman 2012), intero: ascoltatore letterale, parlante con α e
+costi, ascoltatore pragmatico, prior sui referenti. Tutto in `rsa/`, raccontato in `rsa/LEGGIMI.md`; la pagina esce dalla
+6.5.3 con `strumenti/rsa654.py`.
+
+- **Il handout:** 98 verifiche su 98, due vie di calcolo indipendenti che coincidono a 1e-16; trovate e documentate
+  due incoerenze del handout (un arrotondamento a (33), due prior diversi a pagina 12).
+- **Il parlante sì/no della 6.4** ora è un gioco RSA vero: 0 scelte diverse su 500 005 credenze; risposte sul mondo
+  identiche alla 6.5.3 in 15 domande su 15 sulla pagina vera, e in 4 su 4 nelle altre lingue.
+- **Successo comunicativo** (protocollo scritto prima): con un parlante pragmatico l'ascoltatore L1 trova il referente
+  nel 75,6 % dei giochi contro il 63,6 % di L0, mai peggio. Coerenza interna, non validazione contro persone.
+- **Nella conversazione:** il gioco delle facce, le implicature scalari, i gusti con il loro grado, le spiegazioni delle
+  proprie risposte.
+
 ## Ricostruire
 
 ```

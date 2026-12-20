@@ -1,0 +1,258 @@
+{
+ "pagina": "/home/user/joi65/Joi_6_5_3_omeostasi_physiomodel_gpl-3.0.html",
+ "errori": [],
+ "caricata": 27.588,
+ "titolo": "Joi 6.5.3 — l'omeostasi (Physiomodel, il sé omeostatico, CTCS-HRRL); il Brain a 512 neuron",
+ "h1": "🧬 Joi 6.5.3",
+ "prontaDopo": 33.072,
+ "ha654": false,
+ "mondo": [
+  {
+   "q": "i cani possono volare?",
+   "testo": "No, i cani non possono volare.",
+   "p": 0.00915070381569331,
+   "enunciato": "no"
+  },
+  {
+   "q": "i gatti hanno la coda?",
+   "testo": "Probabilmente sì: i gatti hanno la coda.",
+   "p": 0.6598117147958601,
+   "enunciato": "prob_si"
+  },
+  {
+   "q": "il ghiaccio è freddo?",
+   "testo": "Sì, il ghiaccio è freddo.",
+   "p": 0.9884653321711107,
+   "enunciato": "si"
+  },
+  {
+   "q": "i pesci vivono nell'acqua?",
+   "testo": "Sì, i pesci vivono nell'acqua.",
+   "p": 0.9999797555845908,
+   "enunciato": "si"
+  },
+  {
+   "q": "le balene sono pesci?",
+   "testo": "Probabilmente no: le balene non sono pesci.",
+   "p": 0.20799942439205274,
+   "enunciato": "prob_no"
+  },
+  {
+   "q": "se un cane avesse le ali potrebbe volare?",
+   "testo": "Sì, in quel caso potrebbe volare. Avere le ali è proprio ciò che di solito permette di volare.",
+   "p": 0.9157169431494037,
+   "enunciato": "si"
+  },
+  {
+   "q": "il fuoco è caldo?",
+   "testo": "Probabilmente sì: il fuoco è caldo.",
+   "p": 0.7476397136861429,
+   "enunciato": "prob_si"
+  },
+  {
+   "q": "un pinguino è un uccello?",
+   "testo": "Sì, un pinguino è un uccello.",
+   "p": 0.9999868117128113,
+   "enunciato": "si"
+  },
+  {
+   "q": "le mucche mangiano carne?",
+   "testo": "Probabilmente no: le mucche non mangiano carne.",
+   "p": 0.2940962678667767,
+   "enunciato": "prob_no"
+  },
+  {
+   "q": "i bambini possono guidare?",
+   "testo": "Non ne sono sicura. Direi di sì, ma potrei sbagliarmi.",
+   "p": 0.5845341269497489,
+   "enunciato": "incerto"
+  },
+  {
+   "q": "le rose hanno le spine?",
+   "testo": "Non ne sono sicura. Direi di sì, ma potrei sbagliarmi.",
+   "p": 0.5301052677874688,
+   "enunciato": "incerto"
+  },
+  {
+   "q": "un pomodoro è un frutto?",
+   "testo": "Non ne sono sicura. Direi di sì, ma potrei sbagliarmi.",
+   "p": 0.5375726812433362,
+   "enunciato": "incerto"
+  },
+  {
+   "q": "i serpenti hanno le zampe?",
+   "testo": "No, i serpenti non hanno le zampe.",
+   "p": 0.02876123549115195,
+   "enunciato": "no"
+  },
+  {
+   "q": "il latte è bianco?",
+   "testo": "Probabilmente no: il latte non è bianco.",
+   "p": 0.4032791305703208,
+   "enunciato": "prob_no"
+  },
+  {
+   "q": "le formiche sono più grandi degli elefanti?",
+   "testo": "Probabilmente no: le formiche non sono più grandi degli elefanti. Sono piccoli.",
+   "p": 0.1374302508147727,
+   "enunciato": "prob_no"
+  }
+ ],
+ "lingue": [
+  {
+   "l": "en",
+   "q": "can dogs fly?",
+   "testo": "No, dogs can't fly."
+  },
+  {
+   "l": "es",
+   "q": "¿los gatos tienen cola?",
+   "testo": "Sí, los gatos tienen cola."
+  },
+  {
+   "l": "fr",
+   "q": "les poissons vivent-ils dans l'eau ?",
+   "testo": "Oui, les poissons vivent dans l'eau."
+  },
+  {
+   "l": "de",
+   "q": "können hunde fliegen?",
+   "testo": "Nein, Hunde können nicht fliegen."
+  }
+ ],
+ "chat": [
+  {
+   "f": "giochiamo alle facce",
+   "atto": null,
+   "risposta": "Non ho materiale pertinente per rispondere a questo.Risposta utile?👍👎"
+  },
+  {
+   "f": "occhiali",
+   "atto": null,
+   "risposta": "Inoltre gli occhiali funzionano con mini batterie che devono venir rimpiazzate periodicamente.Risposta utile?👍👎"
+  },
+  {
+   "f": "sì",
+   "atto": null,
+   "risposta": "Concetti fondamentali per far sì che il sentimento in questione funzioni da propulsore per una storia.Risposta utile?👍👎"
+  },
+  {
+   "f": "la seconda",
+   "atto": null,
+   "risposta": "La seconda divisa invece è interamente nera.Risposta utile?👍👎"
+  },
+  {
+   "f": "mostrami i calcoli",
+   "atto": null,
+   "risposta": "I problemi del campione sono in prosa associati ai calcoli.Risposta utile?👍👎"
+  },
+  {
+   "f": "tocca a me",
+   "atto": null,
+   "risposta": "Ora tocca a me!Risposta utile?👍👎"
+  },
+  {
+   "f": "cappello",
+   "atto": null,
+   "risposta": "Sorrideva sotto un gran cappello nero a cencio.Risposta utile?👍👎"
+  },
+  {
+   "f": "esatto",
+   "atto": null,
+   "risposta": "L'autore e l'anno esatto di pubblicazione sono sconosciuti.Risposta utile?👍👎"
+  },
+  {
+   "f": "no",
+   "atto": null,
+   "risposta": "There were no sources of creation or powers of speech, no air or water.Risposta utile?👍👎"
+  },
+  {
+   "f": "la prima",
+   "atto": null,
+   "risposta": "La prima correzione tuttavia fu sufficientemente precisa da evitare la seconda.Risposta utile?👍👎"
+  },
+  {
+   "f": "basta giocare",
+   "atto": null,
+   "risposta": "Non ho materiale pertinente per rispondere a questo.Risposta utile?👍👎"
+  },
+  {
+   "f": "cosa vuol dire alcuni?",
+   "atto": null,
+   "risposta": "Secondo Aristotele, una fallacia verbale rappresenta un errore linguistico che compromette la validità di un argomento. La differenza principale tra fallacie formali e informali nella loro struttura logica riguarda il tipo di errore che caratterizza ciascuna categoria. La principale differenza tra fallacie verbali e fallacie materiali nella classificazione aristotelica riguarda la natura stessa dell'errore argomentativo. La trasformazione di una fallacia verbale in una fallacia materiale fisica rappresenta una questione complessa che va oltre le categorie tradizionali di errori logici.Risposta utile?👍👎"
+  },
+  {
+   "f": "se dico spesso intendo sempre?",
+   "atto": null,
+   "risposta": "La pragmatica differisce dalla linguistica strutturale principalmente nel suo approccio allo studio del linguaggio. La distinzione tra pragmatica e semantica nella linguistica si basa su diversi aspetti del significato che ciascuna disciplina studia. La differenza tra pragmatica e semantica nella teoria della comunicazione è fondamentale per comprendere come il linguaggio trasmetta significato. La questione del collegamento tra semantica classica e intuizionistica rappresenta un aspetto complesso della filosofia del linguaggio contemporanea.Risposta utile?👍👎"
+  },
+  {
+   "f": "mi piace il caffè",
+   "atto": "interesse",
+   "risposta": "Bello! Da quanto tempo ti piace il caffè?Risposta utile?👍👎"
+  },
+  {
+   "f": "adoro la pizza",
+   "atto": "interesse",
+   "risposta": "¡Qué bien! ¿Qué es lo que más te gusta de la pizza?Risposta utile?👍👎"
+  },
+  {
+   "f": "quanto mi piace il caffè?",
+   "atto": null,
+   "risposta": "Il metodo brasiliano di piantagione del caffè risulta essere più efficace rispetto al tradizionale. I circuiti religiosi e commerciali del Medio Oriente medievale hanno svolto un ruolo fondamentale nella diffusione globale del caffè attraverso diverse fasi cruciali del suo percorso storico. La correlazione tra maggiore complessità del processo di lavorazione umida del caffè e qualità superiore del prodotto finale può essere spiegata attraverso diverse componenti tecniche e qualitative che giustificano i costi di produzione più elevati.Risposta utile?👍👎"
+  },
+  {
+   "f": "quanto mi piace la pizza?",
+   "atto": null,
+   "risposta": "La forma corretta della parola \"pizza\" in inglese è semplicemente \"pizza\". La questione della veridicità della leggenda della pizza Margherita è oggetto di dibattito tra studiosi e storici. La pizza argentina ha una caratteristica distintiva molto marcata: la sua crosta è notevolmente più spessa rispetto alla pizza italiana tradizionale. La documentazione del 997 d.C. da Gaeta rappresenta la più antica attestazione scritta della parola \"pizza\", dove appare nel testo latino come \"duodecim pizze\" (dodici pizze) da fornire al vescovo ogni Natale e Pasqua.Risposta utile?👍👎"
+  },
+  {
+   "f": "i gatti hanno la coda?",
+   "atto": null,
+   "risposta": "Probabilmente sì: i gatti hanno la coda.Risposta utile?👍👎"
+  },
+  {
+   "f": "perché hai detto sì?",
+   "atto": null,
+   "risposta": "Per via del correre.Risposta utile?👍👎"
+  },
+  {
+   "f": "un pomodoro è un frutto?",
+   "atto": null,
+   "risposta": "Non ne sono sicura. Direi di sì, ma potrei sbagliarmi.Risposta utile?👍👎"
+  },
+  {
+   "f": "quanto eri sicura?",
+   "atto": null,
+   "risposta": "La questione della conoscenza della sicurezza da parte degli ingegneri elettrici è più complessa di quanto possa sembrare. La percezione della sicurezza rispetto alla sicurezza sostanziale rappresenta un aspetto affascinante della psicologia umana. La questione della sufficienza della conoscenza teorica tradizionale per affrontare le problematiche di sicurezza nei sistemi ingegneristici è complessa e dipende dalla specificità del contesto applicativo. La sicurezza può essere considerata \"buona\" anche quando non vengono rigorosamente seguite le regole perché esiste una distinzione importante tra sicurezza normativa e sicurezza sostanziale.Risposta utile?👍👎"
+  },
+  {
+   "f": "cos'è l'rsa?",
+   "atto": null,
+   "risposta": "Dove d(n) = σ(n) rappresenta il numero di divisori di n. Il calcolo del numero di numeri coprimi con una potenza di un numero primo segue un principio strutturato che sfrutta le proprietà fondamentali dei numeri primi. Per i calcoli efficienti di φ(n) su numeri molto grandi, la formulazione più efficace dipende dalla forma specifica del numero n. La ragione per cui si tolgono i numeri divisibili per 2 o per 5 quando si calcola φ(20) è legata alla definizione stessa di questa funzione. φ(20) rappresenta il numero di numeri interi positivi minori di 20 che sono coprimi con 20, ovvero quelli che non hanno fattori comuni con 20 oltre al 1.Risposta utile?👍👎"
+  },
+  {
+   "f": "come stai?",
+   "atto": "corpo_fisiologico",
+   "risposta": "Ho la pressione alta. Per questo cammino.Risposta utile?👍👎"
+  },
+  {
+   "f": "quanto sei alta?",
+   "atto": "corpo",
+   "risposta": "Sono alta 1,69 metri (1,692 nel modello del corpo), con le proporzioni misurate di una donna adulta.Risposta utile?👍👎"
+  },
+  {
+   "f": "ciao, come ti chiami?",
+   "atto": null,
+   "risposta": "Non ne sono sicura. Direi di sì, ma potrei sbagliarmi.Risposta utile?👍👎"
+  }
+ ],
+ "diagnostica": "RIGA ASSENTE",
+ "salvataggio": {
+  "chiavi": [
+   "previsione65",
+   "omeostasi653"
+  ],
+  "rsa654": null
+ }
+}

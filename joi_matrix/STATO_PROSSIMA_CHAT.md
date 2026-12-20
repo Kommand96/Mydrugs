@@ -1,6 +1,6 @@
 # Stato del progetto Joi (MATRIX) — per riprendere nella prossima chat
 
-Aggiornato il 19/12/2026 (Joi 6.5.3) sul branch `claude/wizardly-volta-3v2388`; la 6.5 era al commit `6fb70f6`.
+Aggiornato il 20/12/2026 (Joi 6.5.4) sul branch `claude/wizardly-volta-3v2388`; la 6.5 era al commit `6fb70f6`.
 
 ## Regole di lavoro
 - Rispondere in italiano.
@@ -92,3 +92,17 @@ Aggiornato il 19/12/2026 (Joi 6.5.3) sul branch `claude/wizardly-volta-3v2388`; 
 - Il coinvolgimento è previsto male (peggio della media storica).
 - Ablazione del sé predittore.
 - Usare l'errore previsto dal sé stesso.
+
+## Joi 6.5.4 (20/12/2026): la pragmatica — il modello Rational Speech Acts
+- **Pagina:** `Joi_6_5_4_pragmatica_rsa_gpl-3.0.html`, 382,2 MB, dalla 6.5.3 con
+  `python3 strumenti/rsa654.py <pagina 6.5.3> <uscita>`. Non è nel repository né su Hugging Face (la pubblica l'utente).
+- **Dove sta il lavoro:** cartella `rsa/` con `rsa/LEGGIMI.md`; sezione 14 di `joi65/README_6_5.md`.
+- **Fonte:** il handout di Chris Potts «Introduction to the Rational Speech Acts model» (Ling 130a/230a, 2022), dato
+  dall'utente; solo le equazioni, il codice è nostro.
+- **Prima esisteva solo metà RSA:** il parlante S1 delle risposte sì/no in `mondo64.js`, con cinque L0 scritti a mano.
+- **Misure:** handout 98/98; parità del parlante 0 su 500 005; successo comunicativo L1 75,6 % contro L0 63,6 %;
+  scale 51/51; pagina vera senza errori, risposte sul mondo identiche alla 6.5.3.
+- **Punti aperti:**
+  - nessuna validazione contro persone: α (1 nelle scale, 3 nel parlante sì/no) non è tarato;
+  - l'ascoltatore della (4) sbaglia le espressioni d'incertezza (vedi `rsa/LEGGIMI.md`): Joi usa quello della credenza;
+  - già nella 6.5.3: «ciao, come ti chiami?» → «Non ne sono sicura»; «adoro la pizza» → risposta in spagnolo.

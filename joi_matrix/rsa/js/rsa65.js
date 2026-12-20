@@ -219,6 +219,12 @@
     const ord = ORD_RE.some((re, i) => i < quante && re.test(t)), tratto = TRATTI.some((q) => q.re.test(t));
     if (G.attesa === 'ipotesi' && tratto) return 'Adesso la parola l\'ho detta io («' + TRATTI[G.parola].k + '»): dimmi quale faccia intendo: ' + (quante > 2 ? 'la prima, la seconda o la terza' : 'la prima o la seconda') + '.';
     if (G.attesa === 'parola' && ord && t.split(' ').length <= 3) return 'Non dirmi quale: indicamela con una parola sola, cappello, occhiali o baffi, e indovino io.';
+    // una risposta breve che non è una mossa del gioco («no», «boh»): si ricorda che cosa si aspetta, invece di
+    // lasciarla al resto di Joi; le frasi lunghe («come stai?») escono dal gioco come sempre
+    if (t.split(' ').length <= 2 && !/\?/.test(t)) {
+      if (G.attesa === 'ipotesi') return 'La parola è «' + TRATTI[G.parola].k + '». Quale faccia intendo: ' + (quante > 2 ? 'la prima, la seconda o la terza' : 'la prima o la seconda') + '? (O «basta giocare».)';
+      if (G.attesa === 'parola') return 'Pensa a una faccia e dimmi una parola sola: cappello, occhiali o baffi. (O «basta giocare».)';
+    }
     return null;
   }
 
@@ -367,5 +373,9 @@
     } catch (e) { console.warn('rsa654', e); }
   }
   function _seme(n) { G.rnd = casuale(n); }
-  root.Joi654 = { rispondi, linea, serializza, avvia, SCALE, GUSTI, _stato: G, _seme };
+  // per il ramo della pagina che risponde nelle altre lingue: «adoro la pizza» è uguale in italiano, spagnolo e
+  // portoghese, e nel gioco «no» o «esatto» possono sembrare di un'altra lingua
+  const osserva = (testo) => osservaGusto(norma(testo));
+  const inGioco = () => G.attivo;
+  root.Joi654 = { rispondi, osserva, inGioco, linea, serializza, avvia, SCALE, GUSTI, _stato: G, _seme };
 })(typeof window !== 'undefined' ? window : globalThis);
