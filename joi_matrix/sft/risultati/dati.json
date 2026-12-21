@@ -1,0 +1,58 @@
+{
+ "nota": "risposte di Joi nelle conversazioni di addestramento (split train); Persona-Chat scritta da persone, Prosocial con risposte riviste da persone, il resto sintetico",
+ "estrazione": {
+  "conversazioni": {
+   "persona_chat": 4015,
+   "chronicles": 4086,
+   "soda": 5853,
+   "prosocial": 5000,
+   "personalita": 11893
+  },
+  "scarti": {
+   "turno_altro_alfabeto_o_lungo": 1,
+   "soda_scartata": 1,
+   "p3_eta_dichiarata": 548,
+   "p3_altro_alfabeto": 887,
+   "dpo_wrong_language": 228
+  },
+  "escluse": {
+   "empathetic": "CC BY-NC 4.0 (non compatibile con GPL-3.0)",
+   "prosocial": "contesti corrotti in Hannah (un carattere per turno): presi dall'originale allenai/prosocial-dialog"
+  },
+  "dpo_escluse": {
+   "dpo_wrong_language": "le risposte chiedono di scrivere solo in inglese: contrario a Joi multilingue"
+  },
+  "quote": {
+   "persona_chat": 4000,
+   "soda": 6000,
+   "chronicles": 4000,
+   "prosocial": 5000
+  }
+ },
+ "en": {
+  "risposte": 465204,
+  "umane_persona_chat": 0.134,
+  "riviste_da_persone_prosocial": 0.211,
+  "sintetiche": 0.655,
+  "per_fonte": {
+   "persona_chat": 62266,
+   "chronicles": 146507,
+   "soda": 147387,
+   "prosocial": 98355,
+   "personalita": 10689
+  }
+ },
+ "it_es_fr_de_nl_pt (ciascuna)": {
+  "risposte": 135464,
+  "umane_persona_chat": 0.262,
+  "riviste_da_persone_prosocial": 0.158,
+  "sintetiche": 0.58,
+  "per_fonte": {
+   "persona_chat": 35548,
+   "chronicles": 34548,
+   "soda": 33324,
+   "prosocial": 21355,
+   "personalita": 10689
+  }
+ }
+}

@@ -34,7 +34,12 @@ def main():
             c = C.matrice([x['u']]) @ E @ Wu + C.matrice([x['p']]) @ E @ Wp
             c = c / max(np.linalg.norm(c), 1e-6)
             s = (Rb @ c.T).ravel(); o = np.argsort(-s, kind='stable')[:5]
-            casi.append({'L': L, 'rif_r': rif_r, 'u': x['u'], 'p': x['p'], 'feat': sorted(C.caratteristiche(x['u'])), 'c': [round(float(v), 6) for v in c.ravel()],
+            g = meta.get('cancello') or {}
+            pg = None
+            if g.get('tipo') == 'rete':
+                h = np.maximum(c.ravel() @ np.array(g['W1']) + np.array(g['b1']), 0)
+                pg = float(1 / (1 + np.exp(-(h @ np.array(g['w2']) + g['b2']))))
+            casi.append({'L': L, 'pg': pg, 'rif_r': rif_r, 'u': x['u'], 'p': x['p'], 'feat': sorted(C.caratteristiche(x['u'])), 'c': [round(float(v), 6) for v in c.ravel()],
                          'top': [int(i) for i in o], 'cos': [float(s[i]) for i in o]})
     json.dump(casi, open(out, 'w'), ensure_ascii=False)
     print(len(casi), 'casi')

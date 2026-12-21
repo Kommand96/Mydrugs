@@ -114,7 +114,16 @@
   }
   function probProblematica(c) {
     const g = M.meta && M.meta.cancello;
-    if (!g || !g.w) return null;
+    if (!g) return null;
+    if (g.tipo === 'rete') {               // 192 -> 64 ReLU -> 1 (strumenti/taratura.py)
+      let z = g.b2;
+      for (let h = 0; h < g.b1.length; h++) {
+        let a = g.b1[h]; for (let j = 0; j < c.length; j++) a += c[j] * g.W1[j][h];
+        if (a > 0) z += a * g.w2[h];
+      }
+      return 1 / (1 + Math.exp(-z));
+    }
+    if (!g.w) return null;
     let z = g.b; for (let j = 0; j < c.length; j++) z += g.w[j] * c[j];
     return 1 / (1 + Math.exp(-z));
   }
