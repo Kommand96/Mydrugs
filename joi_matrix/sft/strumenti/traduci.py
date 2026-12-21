@@ -17,14 +17,15 @@ class Traduttore:
         self.tgt = spm.SentencePieceProcessor(model_file=os.path.join(d, 'target.spm'))
         self.pre = None if verso else PREFISSO.get(lingua)
 
-    def traduci(self, frasi, beam=2, batch=32):
+    def traduci(self, frasi, beam=2, batch=32, no_rip=4):
         toks = []
         for f in frasi:
             t = self.src.encode(f, out_type=str)[:200]
             if self.pre: t = [self.pre] + t
             toks.append(t + ['</s>'])
         out = self.tr.translate_batch(toks, beam_size=beam, max_batch_size=batch,
-                                      batch_type='examples', max_decoding_length=256)
+                                      batch_type='examples', max_decoding_length=256,
+                                      no_repeat_ngram_size=no_rip)   # niente cicli «Hey, hey, hey, …» (visti in de)
         return [self.tgt.decode(r.hypotheses[0]) for r in out]
 
 if __name__ == '__main__':

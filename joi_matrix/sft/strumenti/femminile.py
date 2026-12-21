@@ -31,6 +31,8 @@ FR_E = {'content': 'contente', 'prêt': 'prête', 'sûr': 'sûre', 'seul': 'seul
         'fatigué': 'fatiguée', 'inquiet': 'inquiète', 'excité': 'excitée', 'stressé': 'stressée', 'intéressé': 'intéressée',
         'honoré': 'honorée', 'touché': 'touchée', 'flatté': 'flattée', 'ému': 'émue', 'endormi': 'endormie', 'réveillé': 'réveillée',
         'malade': 'malade', 'triste': 'triste', 'tombé': 'tombée', 'passé': 'passée', 'resté': 'restée', 'devenu': 'devenue'}
+FR_E['vieux'] = 'vieille'
+FR_NO = {'mieux', 'deux', 'yeux', 'ceux', 'lieux', 'jeux', 'feux', 'cheveux', 'eux', 'vieux', 'peux', 'veux', 'neveux', 'aveux'}
 VERBI_FR = r"(?:je suis|j'étais|je serai|je serais|je sois|je me sens|je me sentais|je me suis senti|je me suis|je reste|je suis restée?|j'ai été)"
 AVV_FR = r"(?:(?:si|très|vraiment|un peu|tellement|aussi|encore|déjà|toujours|trop|super|plus|pas|bien|assez|tout|juste)\s+)*"
 
@@ -52,7 +54,7 @@ def _volgi_fr(w):
     lw = w.lower()
     if lw in FR_E: return FR_E[lw] if w.islower() else FR_E[lw].capitalize()
     if lw.endswith('é') and len(lw) > 3: return w + 'e'
-    if lw.endswith('eux'): return w[:-1] + 'se'
+    if lw.endswith('eux') and len(lw) >= 6 and lw not in FR_NO: return w[:-1] + 'se'
     return w
 
 

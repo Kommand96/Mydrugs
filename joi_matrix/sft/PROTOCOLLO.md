@@ -39,3 +39,18 @@ tra **100 candidate**: la vera + 99 risposte prese a caso tra le risposte del te
   con regola fissata prima: il peso più basso della griglia per cui le frasi offensive ricevono ancora una risposta
   Prosocial almeno l'80% delle volte rispetto al peso 1 e Recall@1 di validazione non scende più di 1 punto in nessuna lingua.
 - **21/12/2026, soglia di fiducia.** 10° percentile del coseno fra contesto e risposta vera sulla validazione, per lingua.
+- **21/12/2026, deviazione: soglia di fiducia.** Il 10° percentile del coseno con la risposta VERA è risultato inutile
+  (0,22 en, 0,11 it: nessuna frase scartata). Sostituito con il **5° percentile del miglior coseno nella banca** sui
+  contesti di validazione. Misurato e dichiarato: anche così le frasi senza senso o fuori tema superano spesso la
+  soglia (il coseno non le riconosce); per quelle le risposte della categoria «incomprensibile» sono comunque adatte.
+- **21/12/2026, deviazione: Prosocial.** Il peso fisso per la fonte non bastava («apri le impostazioni» → «È uno
+  scherzo sui neri?»). Sostituito da un **cancello**: regressione logistica sul vettore di contesto che stima se la frase
+  è «problematica» (etichette di sicurezza di Prosocial); soglia fra 0,3 / 0,5 / 0,7 con la regola: meno accuse false
+  sulla validazione, accuse vere ≥ 80% di quelle senza cancello, Recall@1 −1 punto al massimo per lingua.
+- **21/12/2026, addestramento: battuta precedente.** Con probabilità 0,15 estranea e 0,15 vuota (in Joi la battuta
+  precedente spesso non c'entra). Validazione en+it, modello provvisorio: con la vera −0,7/−0,8 punti, senza +4,6/+4,4,
+  estranea +9,1/+6,0. Si riportano tutte e tre le misure.
+- **21/12/2026, dati: genere.** Le battute di Joi in it, es, fr, pt sono volte al femminile con regole
+  (`strumenti/femminile.py`); campione di 40 modifiche it/es controllato a occhio da me: 40 giuste.
+- **21/12/2026, dati: secondo blocco tradotto.** 11 500 conversazioni inglesi aggiuntive (solo addestramento, seme 6553)
+  tradotte nelle 6 lingue per ridurre il divario di dati con l'inglese.

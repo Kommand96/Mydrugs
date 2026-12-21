@@ -69,6 +69,7 @@ def main():
     ap.add_argument('modello'); ap.add_argument('uscita')
     ap.add_argument('--soglie', default=None)
     ap.add_argument('--lingue', default=','.join(A.LINGUE))
+    ap.add_argument('--chrf_min', type=float, default=0.0)
     a = ap.parse_args()
     os.makedirs(a.uscita, exist_ok=True)
     m = A.Modello.carica(a.modello)
@@ -86,9 +87,18 @@ def main():
     for L in lingue:
         F = []; fi = {}; testi = []; fonti = []; visti = set()
         scarti = collections.Counter()
+        chrf = {}
+        pr = os.path.join(A.SFT, f'ritraduzioni_{L}.jsonl')
+        if L != 'en' and os.path.exists(pr):
+            for l in open(pr):
+                d = json.loads(l); chrf[d['en']] = d['chrf']
         for x in dati[L]:
             if not idonea(x['en_r'], vmin):
                 scarti['filtro'] += 1; continue
+            if L != 'en' and a.chrf_min > 0:
+                v = chrf.get(x['en_r'])
+                if v is None: scarti['senza_ritraduzione'] += 1; continue
+                if v < a.chrf_min: scarti['ritraduzione_lontana'] += 1; continue
             t = x['r'].strip(); k = C.normalizza(t).strip()
             if not t or k in visti: scarti['doppione'] += 1; continue
             visti.add(k)
