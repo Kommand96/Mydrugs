@@ -8,15 +8,16 @@ PREFISSO = {'pt': '>>por<<'}   # modello tc-big multi-variante: portoghese europ
 
 class Traduttore:
     def __init__(self, lingua, threads=4):
+        # 4 traduzioni in parallelo da 1 thread: tre volte più veloce di una da 4 (misurato, stesso fascio 2)
         d = os.path.join(BASE, 'en-' + lingua)
         self.lingua = lingua
         self.tr = ctranslate2.Translator(d, device='cpu', compute_type='int8',
-                                         inter_threads=1, intra_threads=threads)
+                                         inter_threads=threads, intra_threads=1)
         self.src = spm.SentencePieceProcessor(model_file=os.path.join(d, 'source.spm'))
         self.tgt = spm.SentencePieceProcessor(model_file=os.path.join(d, 'target.spm'))
         self.pre = PREFISSO.get(lingua)
 
-    def traduci(self, frasi, beam=2, batch=64):
+    def traduci(self, frasi, beam=2, batch=32):
         toks = []
         for f in frasi:
             t = self.src.encode(f, out_type=str)[:200]

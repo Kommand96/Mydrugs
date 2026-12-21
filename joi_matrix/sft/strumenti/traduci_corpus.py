@@ -23,16 +23,20 @@ def separa_emoji(s):
 ACCENTI_IT = {"e'": 'è', "E'": 'È', "cosi'": 'così', "perche'": 'perché', "piu'": 'più', "gia'": 'già', "puo'": 'può',
               "pero'": 'però', "c'e'": "c'è", "cioe'": 'cioè', "citta'": 'città', "sara'": 'sarà', "verita'": 'verità',
               "finche'": 'finché', "poiche'": 'poiché', "affinche'": 'affinché', "nessun'": "nessun'"}
+NON_ACCENTO = {"po'", "mo'", "va'", "fa'", "sta'", "da'", "di'"}
+GRAVE = {'a': 'à', 'e': 'è', 'i': 'ì', 'o': 'ò', 'u': 'ù', 'A': 'À', 'E': 'È', 'I': 'Ì', 'O': 'Ò', 'U': 'Ù'}
 def ritocca(lingua, s):
-    if lingua == 'it':
-        def acc(m):
-            w = m.group(1); r = ACCENTI_IT.get(w) or ACCENTI_IT.get(w.lower())
-            if r is None: return w
-            return r[0].upper() + r[1:] if w[0].isupper() and r[0].islower() else r
-        s = re.sub(r"\b(c'e'|[A-Za-z]+')(?=[\s.,!?;:]|$)", acc, s)
-        s = re.sub(r"\b([a-z]{2,}?)([aiou])'(?=[\s.,!?;:]|$)", lambda m: m.group(0) if m.group(0) in ("po'",) else
-                   m.group(1) + {'a': 'à', 'i': 'ì', 'o': 'ò', 'u': 'ù'}[m.group(2)], s)
-    return s
+    """OPUS-MT italiano scrive spesso gli accenti finali come apostrofo (Si', Saro', perche'): li rimette. Idempotente."""
+    if lingua != 'it': return s
+    def acc(m):
+        w = m.group(0); low = w.lower()
+        if low in NON_ACCENTO: return w
+        r = ACCENTI_IT.get(low)
+        if r is None: r = w[:-2] + GRAVE[w[-2]]
+        elif w[0].isupper(): r = r[0].upper() + r[1:]
+        return r
+    s = re.sub(r"(?<![\w'])(?:[Cc]'[eE]'|[A-Za-zàèéìòù]*[aeiouAEIOU]')(?=[\s.,!?;:)\"»]|$)", acc, s)
+    return re.sub(r"(?<=\w')([eE])'(?=[\s.,!?;:)\"»]|$)", lambda m: GRAVE[m.group(1)], s)   # dov'e' -> dov'è
 
 def proposizioni(s):
     return [p for p in FRASE.split(s) if p.strip()]

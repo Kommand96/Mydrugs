@@ -20,9 +20,10 @@ def carica_traduzioni(lingua):
     if lingua == 'en': return None
     p = os.path.join(SFT, f'traduzioni_{lingua}.jsonl')
     if not os.path.exists(p): return {}
+    from traduci_corpus import ritocca
     t = {}
     for l in open(p):
-        d = json.loads(l); t[d['en']] = d['t']
+        d = json.loads(l); t[d['en']] = ritocca(lingua, d['t'])
     return t
 
 
@@ -195,8 +196,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--lingue', default=','.join(LINGUE))
     ap.add_argument('--epoche', type=int, default=4)
-    ap.add_argument('--dim', type=int, default=192)
-    ap.add_argument('--k', type=int, default=128)
+    ap.add_argument('--dim', type=int, default=256)
+    ap.add_argument('--k', type=int, default=192)
     ap.add_argument('--lotto', type=int, default=512)
     ap.add_argument('--lr_e', type=float, default=0.08)
     ap.add_argument('--lr_w', type=float, default=1e-3)
@@ -220,7 +221,7 @@ def main():
     rid = {L: np.array([int(hashlib.md5(x['r'].encode()).hexdigest()[:12], 16) for x in tr[L]]) for L in lingue}
     VC = {L: candidati(va[L]) for L in lingue}
     m = Modello(d=a.dim, k=a.k, scala=a.scala)
-    storia = []
+    storia = []; migliore = -1.0
     for ep in range(a.epoche):
         lotti = []
         for L in lingue:
@@ -235,9 +236,13 @@ def main():
             if b % 200 == 0: print(f'  ep {ep} lotto {b}/{len(lotti)} perdita {np.mean(tl[-200:]):.3f} ({time.time()-t1:.0f}s)', flush=True)
         ris = {L: riassunto(valuta_modello(m, va[L], *VC[L]), va[L])['tutte'] for L in lingue}
         storia.append({'epoca': ep, 'perdita': float(np.mean(tl)), 'val': ris})
-        print(f'epoca {ep}: perdita {np.mean(tl):.3f}  R@1 ' + ' '.join(f'{L}:{ris[L]["R@1"]:.3f}' for L in lingue), flush=True)
-    meta = {'args': vars(a), 'storia': storia, 'D_BIT': C.D_BIT}
-    m.salva(a.out, meta)
+        media = float(np.mean([ris[L]['R@1'] for L in lingue]))
+        print(f'epoca {ep}: perdita {np.mean(tl):.3f}  R@1 ' + ' '.join(f'{L}:{ris[L]["R@1"]:.3f}' for L in lingue) + f'  media {media:.3f}', flush=True)
+        if media > migliore:   # si tiene l'epoca migliore sulla validazione (media delle lingue)
+            migliore = media
+            meta = {'args': vars(a), 'storia': storia, 'D_BIT': C.D_BIT, 'epoca_scelta': ep}
+            m.salva(a.out, meta)
+    meta = json.loads(str(np.load(a.out)['meta'])); meta['storia'] = storia
     json.dump(meta, open(a.out.replace('.npz', '_storia.json'), 'w'), indent=1)
 
 

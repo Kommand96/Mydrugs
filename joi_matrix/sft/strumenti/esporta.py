@@ -70,9 +70,9 @@ def main():
     os.makedirs(a.uscita, exist_ok=True)
     m = A.Modello.carica(a.modello)
     q, sc = quantizza(m.E, m.usate)
-    soglie = json.load(open(a.soglie)) if a.soglie else None
-    meta = {'d': int(m.d), 'k': int(m.k), 'D_BIT': C.D_BIT, 'scala': float(m.meta['args']['scala']), 'soglie': soglie,
-            'versione': '6.5.5'}
+    tar = json.load(open(a.soglie)) if a.soglie else {}
+    meta = {'d': int(m.d), 'k': int(m.k), 'D_BIT': C.D_BIT, 'scala': float(m.meta['args']['scala']), 'soglie': tar.get('soglie'),
+            'pesi_fonte': tar.get('pesi_fonte', {}), 'versione': '6.5.5'}
     n = scrivi_modello(m, q, sc, meta, os.path.join(a.uscita, 'modello.bin.gz'))
     print('modello', n, 'byte;', os.path.getsize(os.path.join(a.uscita, 'modello.bin.gz')), 'compresso')
     lingue = a.lingue.split(',')

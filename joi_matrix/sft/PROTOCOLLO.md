@@ -28,3 +28,14 @@ tra **100 candidate**: la vera + 99 risposte prese a caso tra le risposte del te
 - Fonti sintetiche (SODA, Chronicles, personalità di Hannah: generate da modelli linguistici) e umane
   (Persona-Chat; Prosocial: contesti generati da GPT-3, risposte riviste da persone) sono riportate separatamente.
 - Soglia di fiducia per l'uso nella pagina: tarata sulla validazione (non sul test).
+
+## Aggiunte (prima dell'addestramento definitivo e prima di qualsiasi numero sul test)
+- **21/12/2026, iperparametri.** Sulla validazione inglese: 256→192 dimensioni R@1 0,644 contro 0,623 di 192→128;
+  passo di E 0,04 peggiore (0,621). Scelti 256→192, passo 0,08; il numero di epoche si sceglie sulla validazione
+  multilingue (il modello salvato è quello dell'epoca migliore).
+- **21/12/2026, Prosocial e le battute.** Con il modello di prova, «Tell me a joke» riceveva prediche di Prosocial
+  (lì le «battute» sono quasi sempre offensive). Correzione con un peso per la fonte, tarato in `strumenti/taratura.py`
+  sulla validazione e su frasi scritte a mano (`prove/innocue_offensive.json`, 10 innocue + 6 offensive per lingua)
+  con regola fissata prima: il peso più basso della griglia per cui le frasi offensive ricevono ancora una risposta
+  Prosocial almeno l'80% delle volte rispetto al peso 1 e Recall@1 di validazione non scende più di 1 punto in nessuna lingua.
+- **21/12/2026, soglia di fiducia.** 10° percentile del coseno fra contesto e risposta vera sulla validazione, per lingua.
