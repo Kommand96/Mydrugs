@@ -228,7 +228,10 @@
     try {
       const cand = migliori(lingua, utente, precedente, opz.n || 6, opz.escludi);
       if (!cand.length) return null;
-      const fiducia = cand[0].cos >= soglia(lingua);
+      // zona incerta del cancello (astensione <= P < soglia): Joi non usa le risposte addestrate, torna al comportamento di prima
+      const g = M.meta.cancello || {}, pP = stato.pProblematica;
+      const incerta = g.astensione != null && pP != null && pP >= g.astensione && pP < g.soglia;
+      const fiducia = cand[0].cos >= soglia(lingua) && !incerta;
       const scala = (M.meta.scala || 20), molt = opz.moltiplicatore || (() => 1);
       // fra le candidate entro 0,05 dalla prima, probabilità ∝ exp(2·scala·Δ) × moltiplicatore (scelta più stretta che in
       // addestramento: con la scala dell'addestramento una candidata 0,07 sotto la prima veniva scelta troppo spesso)
@@ -237,7 +240,7 @@
       const tot = w.reduce((a, b) => a + b, 0);
       let r = (opz.caso ? opz.caso() : Math.random()) * tot, k = 0;
       for (; k < vicine.length - 1; k++) { r -= w[k]; if (r <= 0) break; }
-      const ris = { testo: vicine[k].testo, cos: vicine[k].cos, primo: cand[0].cos, fiducia, soglia: soglia(lingua), lingua, fonte: vicine[k].fonte, candidati: cand };
+      const ris = { testo: vicine[k].testo, cos: vicine[k].cos, primo: cand[0].cos, fiducia, incerta, soglia: soglia(lingua), lingua, fonte: vicine[k].fonte, candidati: cand };
       stato.ultimo = ris;
       return ris;
     } catch (e) { stato.errori++; console.warn('sft655', e); return null; }
@@ -248,7 +251,7 @@
     const u = stato.ultimo;
     return 'codificatore doppio ' + M.d + '→' + M.k + ' · banche pronte: ' + (Object.keys(banche).join(', ') || 'nessuna')
       + ' · risposte usate: ' + stato.usi + (Object.keys(stato.perLingua).length ? ' (' + Object.entries(stato.perLingua).map(([l, n]) => l + ' ' + n).join(', ') + ')' : '')
-      + (stato.pProblematica != null ? ' · P(frase problematica) ' + stato.pProblematica.toFixed(2) + ' (Prosocial ' + (stato.pProblematica >= M.meta.cancello.soglia ? 'ammesso' : 'escluso') + ')' : '')
+      + (stato.pProblematica != null ? ' · P(frase problematica) ' + stato.pProblematica.toFixed(2) + ' (Prosocial ' + (stato.pProblematica >= M.meta.cancello.soglia ? 'ammesso' : (M.meta.cancello.astensione != null && stato.pProblematica >= M.meta.cancello.astensione ? 'zona incerta: Joi non usa le risposte addestrate' : 'escluso')) + ')' : '')
       + (u ? ' · ultima: «' + u.testo.slice(0, 60) + (u.testo.length > 60 ? '…' : '') + '» coseno ' + u.cos.toFixed(3) + ' (soglia ' + u.soglia.toFixed(3) + ', ' + (u.fiducia ? 'sicura' : 'incerta') + ', fonte ' + u.fonte + ')' : '');
   }
 

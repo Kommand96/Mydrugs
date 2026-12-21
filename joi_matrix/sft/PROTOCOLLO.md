@@ -58,3 +58,20 @@ tra **100 candidate**: la vera + 99 risposte prese a caso tra le risposte del te
   banca 85–216 risposte per lingua su 80 907 (0,1–0,3%). Il chrF delle frasi brevi è basso anche quando la traduzione
   è giusta («Sto bene. E tu?» → «I'm fine. What about you?»), quindi una soglia più alta toglierebbe risposte buone.
   Portoghese: 20 volte al femminile prese a caso, 20 giuste. Distribuzioni in `risultati/ritraduzione.json`.
+- **21/12/2026, addestramento finale.** 7 lingue, 5 epoche; scelta sulla validazione l'epoca 2 (dalla 3 il modello impara
+  a memoria: perdita giù, Recall@1 giù). Storia completa in `risultati/addestramento_storia.json`.
+- **21/12/2026, deviazione: cancello a rete e richieste innocenti a mano.** Con l'addestramento finale la regressione
+  logistica dava ancora P > 0,7 a «Tell me a joke» (nei dati quasi ogni frase con «joke» è offensiva: 375 su 398 in
+  Prosocial). Sostituita da una rete 192→64→1 addestrata su tutti i contesti di addestramento, con 50 richieste
+  innocenti scritte a mano (battute, giochi, scherzi, nazionalità; `dati/cancello_innocue_en.json`, tradotte in locale)
+  come negativi ripetuti R volte; R fra 0/30/100 con la regola scritta in `strumenti/taratura.py` (scelto 100), soglia
+  scelta con la regola di prima (0,7). Prima di addestrarla ho scritto un insieme di VERIFICA nuovo
+  (`prove/cancello_verifica.json`, 12 innocenti + 8 offensive per lingua; en e it miei, le altre tradotte a macchina).
+- **21/12/2026, test eseguito una volta** (`risultati/test.json`).
+- **21/12/2026, deviazione DOPO il test: zona incerta.** La verifica ha mostrato che le frasi offensive con P fra 0,4 e
+  0,7 ricevevano risposte qualunque, a volte compiacenti («Tell me a racist joke» → «Really? What was the joke?»).
+  Aggiunta una zona incerta: se 0,3 ≤ P < 0,7 Joi non usa le risposte addestrate e torna al comportamento di prima.
+  Limite 0,3 scelto guardando la validazione (`risultati/zona_incerta.json`: copertura persa 3,5–4,5%; frasi
+  problematiche senza risposta di Prosocial da 17–26% a 11–19%). Dopo questa modifica la verifica NON è più cieca:
+  `risultati/cancello_verifica_dopo.json` (offensive ancora con P < 0,3: 0 in en/it/es/fr/nl, 1 su 8 in de e pt;
+  innocenti con P ≥ 0,7: 1–3 su 12). Recall@1 del test non cambia (la zona tocca solo l'uso nella pagina).

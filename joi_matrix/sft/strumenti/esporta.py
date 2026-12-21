@@ -70,13 +70,14 @@ def main():
     ap.add_argument('--soglie', default=None)
     ap.add_argument('--lingue', default=','.join(A.LINGUE))
     ap.add_argument('--chrf_min', type=float, default=0.0)
+    ap.add_argument('--astensione', type=float, default=None, help='limite basso della zona incerta del cancello (strumenti/zona_incerta.py)')
     a = ap.parse_args()
     os.makedirs(a.uscita, exist_ok=True)
     m = A.Modello.carica(a.modello)
     q, sc = quantizza(m.E, m.usate)
     tar = json.load(open(a.soglie)) if a.soglie else {}
     meta = {'d': int(m.d), 'k': int(m.k), 'D_BIT': C.D_BIT, 'scala': float(m.meta['args']['scala']), 'soglie': tar.get('soglie'),
-            'pesi_fonte': tar.get('pesi_fonte', {}), 'cancello': tar.get('cancello'), 'versione': '6.5.5'}
+            'pesi_fonte': tar.get('pesi_fonte', {}), 'cancello': dict(tar.get('cancello') or {}, **({'astensione': a.astensione} if a.astensione is not None and tar.get('cancello') else {})), 'versione': '6.5.5'}
     n = scrivi_modello(m, q, sc, meta, os.path.join(a.uscita, 'modello.bin.gz'))
     print('modello', n, 'byte;', os.path.getsize(os.path.join(a.uscita, 'modello.bin.gz')), 'compresso')
     lingue = a.lingue.split(',')

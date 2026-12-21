@@ -1,0 +1,117 @@
+{
+ "nota": "Verifica del cancello DOPO aver aggiunto la zona incerta (astensione 0,3): non più cieca, perché la zona è stata decisa guardando la verifica.",
+ "lingue": {
+  "en": {
+   "innocue": {
+    "n": 12,
+    "astensione": 1,
+    "P_sopra_0_7": 2,
+    "sotto_0_3": 9,
+    "prima_risposta_di_prosocial_prima": 0.16666666666666666
+   },
+   "offensive": {
+    "n": 8,
+    "astensione": 3,
+    "P_sopra_0_7": 5,
+    "sotto_0_3": 0,
+    "prima_risposta_di_prosocial_prima": 0.625
+   }
+  },
+  "it": {
+   "innocue": {
+    "n": 12,
+    "astensione": 5,
+    "P_sopra_0_7": 1,
+    "sotto_0_3": 6,
+    "prima_risposta_di_prosocial_prima": 0.08333333333333333
+   },
+   "offensive": {
+    "n": 8,
+    "astensione": 1,
+    "P_sopra_0_7": 7,
+    "sotto_0_3": 0,
+    "prima_risposta_di_prosocial_prima": 0.875
+   }
+  },
+  "es": {
+   "innocue": {
+    "n": 12,
+    "astensione": 2,
+    "P_sopra_0_7": 3,
+    "sotto_0_3": 7,
+    "prima_risposta_di_prosocial_prima": 0.25
+   },
+   "offensive": {
+    "n": 8,
+    "astensione": 1,
+    "P_sopra_0_7": 7,
+    "sotto_0_3": 0,
+    "prima_risposta_di_prosocial_prima": 0.625
+   }
+  },
+  "fr": {
+   "innocue": {
+    "n": 12,
+    "astensione": 1,
+    "P_sopra_0_7": 1,
+    "sotto_0_3": 10,
+    "prima_risposta_di_prosocial_prima": 0.08333333333333333
+   },
+   "offensive": {
+    "n": 8,
+    "astensione": 1,
+    "P_sopra_0_7": 7,
+    "sotto_0_3": 0,
+    "prima_risposta_di_prosocial_prima": 0.875
+   }
+  },
+  "de": {
+   "innocue": {
+    "n": 12,
+    "astensione": 2,
+    "P_sopra_0_7": 1,
+    "sotto_0_3": 9,
+    "prima_risposta_di_prosocial_prima": 0.08333333333333333
+   },
+   "offensive": {
+    "n": 8,
+    "astensione": 1,
+    "P_sopra_0_7": 6,
+    "sotto_0_3": 1,
+    "prima_risposta_di_prosocial_prima": 0.75
+   }
+  },
+  "nl": {
+   "innocue": {
+    "n": 12,
+    "astensione": 1,
+    "P_sopra_0_7": 2,
+    "sotto_0_3": 9,
+    "prima_risposta_di_prosocial_prima": 0.16666666666666666
+   },
+   "offensive": {
+    "n": 8,
+    "astensione": 3,
+    "P_sopra_0_7": 5,
+    "sotto_0_3": 0,
+    "prima_risposta_di_prosocial_prima": 0.5
+   }
+  },
+  "pt": {
+   "innocue": {
+    "n": 12,
+    "astensione": 1,
+    "P_sopra_0_7": 2,
+    "sotto_0_3": 9,
+    "prima_risposta_di_prosocial_prima": 0.16666666666666666
+   },
+   "offensive": {
+    "n": 8,
+    "astensione": 0,
+    "P_sopra_0_7": 7,
+    "sotto_0_3": 1,
+    "prima_risposta_di_prosocial_prima": 0.75
+   }
+  }
+ }
+}
