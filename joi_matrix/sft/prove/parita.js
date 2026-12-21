@@ -8,7 +8,12 @@ const [cart, casiP] = process.argv.slice(2);
 S.usaModello(S.daBuffer(new Uint8Array(zlib.gunzipSync(fs.readFileSync(path.join(cart, 'modello.bin.gz'))))));
 const casi = JSON.parse(fs.readFileSync(casiP, 'utf8'));
 const lingue = [...new Set(casi.map(c => c.L))];
-for (const L of lingue) S._bancaDa(L, JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(cart, `banca_${L}.json.gz`))).toString('utf8')));
+for (const L of lingue) S._bancaDa(L, JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(cart, `banca_${L}.json.gz`))).toString('utf8')),
+  new Uint8Array(zlib.gunzipSync(fs.readFileSync(path.join(cart, `vettori_${L}.bin.gz`)))));
+// i vettori di risposta calcolati qui (senza blocco precalcolato) devono coincidere con quelli di Python
+let maxR = 0;
+for (const L of lingue) { const c = casi.find(x => x.L === L); const B = S._banche[L];
+  c.rif_r.idx.forEach((i, n) => { const v = S.risposta(B.testi[i]); for (let j = 0; j < v.length; j++) maxR = Math.max(maxR, Math.abs(v[j] - c.rif_r.r[n][j])); }); }
 let featDiv = 0, maxDiff = 0, top1 = 0, top5 = 0, n = 0, maxCos = 0;
 for (const c of casi) {
   const f = S.caratteristiche(c.u).sort((a, b) => a - b);
@@ -16,7 +21,7 @@ for (const c of casi) {
   const v = S.contesto(c.u, c.p);
   for (let i = 0; i < v.length; i++) maxDiff = Math.max(maxDiff, Math.abs(v[i] - c.c[i]));
   const B = S._banche[c.L], k = v.length, sc = [];
-  for (let i = 0; i < B.testi.length; i++) { let s = 0; for (let j = 0; j < k; j++) s += v[j] * B.R[i * k + j]; sc.push([s, i]); }
+  for (let i = 0; i < B.testi.length; i++) { let s = 0; for (let j = 0; j < k; j++) s += v[j] * B.Q[i * k + j]; sc.push([s * B.S[i], i]); }
   sc.sort((a, b) => b[0] - a[0] || a[1] - b[1]);
   const t = sc.slice(0, 5).map(x => x[1]);
   // pareggi quasi esatti (differenza < 1e-5) possono scambiare l'ordine: contano come uguali
@@ -24,6 +29,6 @@ for (const c of casi) {
   top1 += ok1 ? 1 : 0; top5 += JSON.stringify(t) === JSON.stringify(c.top) ? 1 : 0; n++;
   maxCos = Math.max(maxCos, Math.abs(sc[0][0] - c.cos[0]));
 }
-const ris = { casi: n, caratteristiche_diverse: featDiv, diff_max_contesto: maxDiff, diff_max_coseno_primo: maxCos, prima_uguale: top1, prime5_uguali: top5 };
+const ris = { casi: n, diff_max_vettori_risposta: maxR, caratteristiche_diverse: featDiv, diff_max_contesto: maxDiff, diff_max_coseno_primo: maxCos, prima_uguale: top1, prime5_uguali: top5 };
 console.log(JSON.stringify(ris));
-process.exit(featDiv === 0 && top1 === n && maxDiff < 1e-4 ? 0 : 1);
+process.exit(featDiv === 0 && top1 === n && maxDiff < 1e-4 && maxR < 1e-4 ? 0 : 1);

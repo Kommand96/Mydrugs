@@ -52,6 +52,11 @@ def main():
         "    ['la pragmatica (6.5.4: il modello Rational Speech Acts)', Joi654.linea()],\n"
         "    ['le conversazioni (6.5.5: risposta addestrata SFT, 7 lingue)', JoiSFT.linea()],")
 
+    # 2b. la lingua del turno precedente: la battuta precedente di Joi entra nel contesto solo se era nella stessa lingua
+    rep("  lastLangInfo = langInfo;\n  if (convNow) convNow.lang = langInfo.lang;",
+        "  lingua655Prec = lastLangInfo ? lastLangInfo.lang : null;   // 6.5.5\n  lastLangInfo = langInfo;\n  if (convNow) convNow.lang = langInfo.lang;")
+    rep("async function sendMessage() {", "let lingua655Prec = null;   // 6.5.5: lingua del turno precedente\nasync function sendMessage() {")
+
     # 3. ramo italiano: la risposta addestrata si prepara dopo la pausa (la prima volta carica modello e banca)
     rep("  await new Promise(r => setTimeout(r, 150 + Math.random() * 250)); // pausa cosmetica, nessuna attesa di rete\n",
         "  await new Promise(r => setTimeout(r, 150 + Math.random() * 250)); // pausa cosmetica, nessuna attesa di rete\n"
@@ -60,9 +65,14 @@ def main():
         "  try {\n"
         "    await JoiSFT.banca('it');\n"
         "    const persS = currentPersonality(), gS = persS.gamma();\n"
-        "    sftIt = JoiSFT.scegli('it', text, lastJoiAnswer, { escludi: [lastJoiAnswer], moltiplicatore: t => persS.moltiplicatore(t, gS)\n"
+        "    sftIt = JoiSFT.scegli('it', text, lingua655Prec === 'it' ? lastJoiAnswer : '', { escludi: [lastJoiAnswer], moltiplicatore: t => persS.moltiplicatore(t, gS)\n"
         "      * Math.max(0.05, 1 + 0.4 * (valence.get(t) || 0)) * Math.max(0.25, 1 + 0.25 * (externalFeedback.get(t) || 0)) });\n"
         "  } catch (e) { console.warn('sft655', e); }\n")
+
+    # 3b. una domanda di conversazione rivolta a Joi non va alla memoria enciclopedica se la risposta addestrata è sicura
+    rep("  const kbIntent = (lastUserIntent === 'domanda' || lastUserIntent === 'richiesta') && !dlg && !mondoR;",
+        "  const sftConv = !!(sftIt && sftIt.fiducia && JoiSFT.rivoltaAJoi(text, 'it'));   // 6.5.5\n"
+        "  const kbIntent = (lastUserIntent === 'domanda' || lastUserIntent === 'richiesta') && !dlg && !mondoR && !sftConv;")
 
     # 4. dove prima c'erano la frase di riserva e il recupero per parole: la risposta addestrata, se sicura
     rep("  } else if (!diag.admit) {\n    smKind = 'stub';",
@@ -80,10 +90,10 @@ def main():
         "  // 6.5.5: la risposta addestrata nella lingua dell'utente; per le affermazioni prima della conoscenza\n"
         "  let sftX = null;\n"
         "  if (!respText && JoiSFT.LINGUE.includes(li.lang)) {\n"
-        "    try { await JoiSFT.banca(li.lang); sftX = JoiSFT.scegli(li.lang, text, lastJoiAnswer, { escludi: [lastJoiAnswer],\n"
+        "    try { await JoiSFT.banca(li.lang); sftX = JoiSFT.scegli(li.lang, text, lingua655Prec === li.lang ? lastJoiAnswer : '', { escludi: [lastJoiAnswer],\n"
         "      moltiplicatore: t => Math.max(0.05, 1 + 0.4 * (valence.get(t) || 0)) * Math.max(0.25, 1 + 0.25 * (externalFeedback.get(t) || 0)) }); }\n"
         "    catch (e) { console.warn('sft655 ' + li.lang, e); }\n"
-        "    if (sftX && sftX.fiducia && lastUserIntent !== 'domanda') { respText = sftX.testo; JoiSFT.usata(sftX); }\n"
+        "    if (sftX && sftX.fiducia && (lastUserIntent !== 'domanda' || JoiSFT.rivoltaAJoi(text, li.lang))) { respText = sftX.testo; JoiSFT.usata(sftX); }\n"
         "  }\n"
         "  const aboutJoiX = Object.entries(ML_INTENTS)")
     rep("  if (!respText) respText = composeForeignReply(text, li, lastPOSResult);",
@@ -92,13 +102,18 @@ def main():
 
     # 7. dopo l'avvio: modello e banca italiana in anticipo, a pagina ferma
     rep("  Joi654.avvia(saved ? saved.rsa654 : null);",
-        "  setTimeout(() => { JoiSFT.banca('it').catch(e => console.warn('sft655', e)); }, 5000);   // 6.5.5: modello e banca italiana\n"
+        "  { const preSFT = () => setTimeout(() => { JoiSFT.banca('it').catch(e => console.warn('sft655', e)); }, 3000);   // 6.5.5: modello e banca italiana, a pagina letta\n"
+        "    if (document.readyState === 'complete') preSFT(); else window.addEventListener('load', preSFT, { once: true }); }\n"
         "  Joi654.avvia(saved ? saved.rsa654 : null);")
 
     # 8. i dati, accanto agli altri blocchi
     dati = blocco('j655_modello', os.path.join(cart, 'modello.bin.gz'))
     for L in LINGUE:
-        dati += blocco('j655_banca_' + L, os.path.join(cart, f'banca_{L}.json.gz'))
+        pb = os.path.join(cart, f'banca_{L}.json.gz')
+        if os.path.exists(pb):
+            dati += blocco('j655_banca_' + L, pb) + blocco('j655_vett_' + L, os.path.join(cart, f'vettori_{L}.bin.gz'))
+        elif os.environ.get('JOI_PROVA_PARZIALE') == '1': print('ATTENZIONE: banca assente (solo per prova):', L)
+        else: mancanti.append('banca assente: ' + pb)
     rep('<script type="application/octet-stream" id="j653_js"', dati + '<script type="application/octet-stream" id="j653_js"')
 
     if mancanti:

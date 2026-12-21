@@ -36,7 +36,8 @@ def ritocca(lingua, s):
         elif w[0].isupper(): r = r[0].upper() + r[1:]
         return r
     s = re.sub(r"(?<![\w'])(?:[Cc]'[eE]'|[A-Za-zàèéìòù]*[aeiouAEIOU]')(?=[\s.,!?;:)\"»]|$)", acc, s)
-    return re.sub(r"(?<=\w')([eE])'(?=[\s.,!?;:)\"»]|$)", lambda m: GRAVE[m.group(1)], s)   # dov'e' -> dov'è
+    s = re.sub(r"(?<=\w')([eE])'(?=[\s.,!?;:)\"»]|$)", lambda m: GRAVE[m.group(1)], s)   # dov'e' -> dov'è
+    return re.sub(r"(?<![\w'])([eE]) '(?=\w)", lambda m: GRAVE[m.group(1)] + ' ', s)              # «E 'comprensibile» -> «È comprensibile»
 
 def proposizioni(s):
     return [p for p in FRASE.split(s) if p.strip()]
@@ -44,9 +45,11 @@ def proposizioni(s):
 def main():
     frasi = []
     visti = set()
-    for l in open(os.path.join(SFT, 'conversazioni.jsonl')):
-        for _, t in json.loads(l)['turni']:
-            if t not in visti: visti.add(t); frasi.append(t)
+    # JOI_CONV: file di conversazioni da tradurre (default il primo blocco; il secondo è conversazioni_extra_tradotte.jsonl)
+    for nome in os.environ.get('JOI_CONV', 'conversazioni.jsonl').split(','):
+        for l in open(os.path.join(SFT, nome)):
+            for _, t in json.loads(l)['turni']:
+                if t not in visti: visti.add(t); frasi.append(t)
     for lingua in sys.argv[1:]:
         dest = os.path.join(SFT, f'traduzioni_{lingua}.jsonl')
         fatte = set()

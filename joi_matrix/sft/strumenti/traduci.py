@@ -7,15 +7,15 @@ BASE = os.environ.get('JOI_MT', '/home/user/hannah/mt')
 PREFISSO = {'pt': '>>por<<'}   # modello tc-big multi-variante: portoghese europeo
 
 class Traduttore:
-    def __init__(self, lingua, threads=4):
+    def __init__(self, lingua, threads=4, verso=None):
         # 4 traduzioni in parallelo da 1 thread: tre volte più veloce di una da 4 (misurato, stesso fascio 2)
-        d = os.path.join(BASE, 'en-' + lingua)
+        d = os.path.join(BASE, verso or ('en-' + lingua))   # verso='it-en' ecc. per la ritraduzione
         self.lingua = lingua
         self.tr = ctranslate2.Translator(d, device='cpu', compute_type='int8',
                                          inter_threads=threads, intra_threads=1)
         self.src = spm.SentencePieceProcessor(model_file=os.path.join(d, 'source.spm'))
         self.tgt = spm.SentencePieceProcessor(model_file=os.path.join(d, 'target.spm'))
-        self.pre = PREFISSO.get(lingua)
+        self.pre = None if verso else PREFISSO.get(lingua)
 
     def traduci(self, frasi, beam=2, batch=32):
         toks = []

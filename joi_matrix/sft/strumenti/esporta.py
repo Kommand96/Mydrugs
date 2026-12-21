@@ -13,7 +13,10 @@ import addestra as A
 
 BIO = re.compile(r"\b(my (wife|husband|hubby|kids?|children|son|daughter|boyfriend|girlfriend|fianc[eé]e?|ex|parents|mom|mother|dad|father|brother|sister|grandma|grandpa|boss|job|coworkers?|dog|cat)\b"
                  r"|\bI (work|worked) (as|at|in|for)\b|\bI'm an? (nurse|teacher|doctor|lawyer|student|engineer|accountant|waitress|mechanic|cop|chef|writer|artist|musician)\b"
-                 r"|\bI (live|lived|grew up) in\b|\bI'm (\d+|thirty|forty|fifty|sixty|twenty)\b|\byears old\b|\bI (am|was) married\b)", re.I)
+                 r"|\bI (live|lived|grew up) in\b|\bI'm (\d+|thirty|forty|fifty|sixty|twenty)\b|\byears old\b|\bmarried\b|\bdivorced?\b|\bwidow"
+                 r"|\b(I was|I am|I'm) born\b|\bborn (a |as )?(male|female|boy|girl)\b|\bpregnant\b|\bI have (a|an|one|two|three|four|five|\d+) (kids?|children|sons?|daughters?|grandkids|grandchildren|husband|wife)\b"
+                 r"|\b(I'm|I am) an? (mom|dad|mother|father|grandma|grandpa|grandmother|grandfather|widow|widower|retiree|veteran|student|nurse|teacher|doctor|lawyer|engineer|accountant|waitress|waiter|mechanic|cop|chef|writer|artist|musician|farmer|programmer|cashier|vegan|vegetarian)\b"
+                 r"|\b(unemployed|retired)\b|\bI (study|studied) (at|in)\b|\bmy (major|degree|college|university)\b)", re.I)
 CONSENTITE = {'I', 'Joi', 'OK', 'Ok', 'TV', 'Mr', 'Mrs', 'Ms', 'Dr', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday',
               'Sunday', 'January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November',
               'December', 'Christmas', 'English', 'Italian', 'Spanish', 'French', 'German', 'Dutch', 'Portuguese', 'God', 'Internet'}
@@ -72,12 +75,13 @@ def main():
     q, sc = quantizza(m.E, m.usate)
     tar = json.load(open(a.soglie)) if a.soglie else {}
     meta = {'d': int(m.d), 'k': int(m.k), 'D_BIT': C.D_BIT, 'scala': float(m.meta['args']['scala']), 'soglie': tar.get('soglie'),
-            'pesi_fonte': tar.get('pesi_fonte', {}), 'versione': '6.5.5'}
+            'pesi_fonte': tar.get('pesi_fonte', {}), 'cancello': tar.get('cancello'), 'versione': '6.5.5'}
     n = scrivi_modello(m, q, sc, meta, os.path.join(a.uscita, 'modello.bin.gz'))
     print('modello', n, 'byte;', os.path.getsize(os.path.join(a.uscita, 'modello.bin.gz')), 'compresso')
     lingue = a.lingue.split(',')
     dati = A.coppie(lingue)
-    vmin = vocabolario_minuscolo(x['en_r'] for x in dati['en'] + [{'en_r': x['u']} for x in dati['en']])
+    conv = [json.loads(l) for l in open(os.path.join(A.SFT, 'conversazioni.jsonl'))]
+    vmin = vocabolario_minuscolo(t for c in conv for _, t in c['turni'])   # lo stesso di ritraduci.py
     rep = {}
     for L in lingue:
         F = []; fi = {}; testi = []; fonti = []; visti = set()
@@ -91,6 +95,14 @@ def main():
             f = A.fonte_breve(x['fonte'])
             if f not in fi: fi[f] = len(F); F.append(f)
             testi.append(t); fonti.append(fi[f])
+        # vettori delle risposte con i pesi quantizzati della pagina, quantizzati per riga (int8 + scala)
+        Eq = q.astype(np.float32) * sc[:, None]
+        R = np.vstack([np.asarray(C.matrice(testi[i:i + 20000]) @ Eq @ m.Wr) for i in range(0, len(testi), 20000)])
+        R /= np.maximum(np.linalg.norm(R, axis=1, keepdims=True), 1e-6)
+        rs = np.maximum(np.abs(R).max(axis=1), 1e-9) / 127.0
+        rq = np.clip(np.rint(R / rs[:, None]), -127, 127).astype(np.int8)
+        with gzip.open(os.path.join(a.uscita, f'vettori_{L}.bin.gz'), 'wb', compresslevel=6) as f:
+            f.write(struct.pack('<II', len(testi), m.k) + rs.astype('<f4').tobytes() + rq.tobytes())
         js = json.dumps({'testi': testi, 'fonti': fonti, 'F': F}, ensure_ascii=False).encode()
         with gzip.open(os.path.join(a.uscita, f'banca_{L}.json.gz'), 'wb', compresslevel=9) as f: f.write(js)
         rep[L] = {'risposte': len(testi), 'per_fonte': dict(collections.Counter(F[i] for i in fonti)), 'scarti': dict(scarti),

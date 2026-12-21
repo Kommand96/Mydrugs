@@ -25,12 +25,16 @@ def main():
         dati = A.coppie([L], parti=('val',))[L]
         sel = rnd.sample(dati, min(300, len(dati)))
         banca = json.loads(gzip.open(os.path.join(cart, f'banca_{L}.json.gz')).read())
-        Rb = C.matrice(banca['testi']) @ E @ Wr; Rb /= np.maximum(np.linalg.norm(Rb, axis=1, keepdims=True), 1e-6)
+        vb = gzip.open(os.path.join(cart, f'vettori_{L}.bin.gz')).read()
+        N, k = struct.unpack('<II', vb[:8]); rs = np.frombuffer(vb, '<f4', N, 8); rq = np.frombuffer(vb, np.int8, N * k, 8 + 4 * N).reshape(N, k)
+        Rb = rq.astype(np.float32) * rs[:, None]                     # gli stessi vettori int8 della pagina
+        Rf = C.matrice(banca['testi'][:300]) @ E @ Wr; Rf /= np.maximum(np.linalg.norm(Rf, axis=1, keepdims=True), 1e-6)
+        rif_r = {'L': L, 'r': [[round(float(v), 6) for v in row] for row in Rf[:300:30]], 'idx': list(range(0, 300, 30))}
         for x in sel + [{'u': s, 'p': strani[(i + 1) % len(strani)]} for i, s in enumerate(strani)]:
             c = C.matrice([x['u']]) @ E @ Wu + C.matrice([x['p']]) @ E @ Wp
             c = c / max(np.linalg.norm(c), 1e-6)
             s = (Rb @ c.T).ravel(); o = np.argsort(-s, kind='stable')[:5]
-            casi.append({'L': L, 'u': x['u'], 'p': x['p'], 'feat': sorted(C.caratteristiche(x['u'])), 'c': [round(float(v), 6) for v in c.ravel()],
+            casi.append({'L': L, 'rif_r': rif_r, 'u': x['u'], 'p': x['p'], 'feat': sorted(C.caratteristiche(x['u'])), 'c': [round(float(v), 6) for v in c.ravel()],
                          'top': [int(i) for i in o], 'cos': [float(s[i]) for i in o]})
     json.dump(casi, open(out, 'w'), ensure_ascii=False)
     print(len(casi), 'casi')

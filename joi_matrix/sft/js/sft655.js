@@ -84,7 +84,8 @@
   function usaModello(m) { M = m; return M; }
   async function prepara() {
     if (M) return M;
-    if (!caricando) caricando = blocco('j655_modello').then(u8 => usaModello(daBuffer(u8)));
+    // un errore non resta in memoria: alla chiamata dopo si riprova (per esempio se la pagina non era ancora letta tutta)
+    if (!caricando) caricando = blocco('j655_modello').then(u8 => usaModello(daBuffer(u8)), e => { caricando = null; throw e; });
     return caricando;
   }
   function Hvec(testo) {
@@ -111,17 +112,42 @@
     if (precedente) proietta(Hvec(precedente), M.Wp, c);
     return norma(c);
   }
+  function probProblematica(c) {
+    const g = M.meta && M.meta.cancello;
+    if (!g || !g.w) return null;
+    let z = g.b; for (let j = 0; j < c.length; j++) z += g.w[j] * c[j];
+    return 1 / (1 + Math.exp(-z));
+  }
   function risposta(testo) { return norma(proietta(Hvec(testo), M.Wr, new Float32Array(M.k))); }
 
   // peso per fonte (meta.pesi_fonte, tarato sulla validazione), trasformato in spostamento del coseno: log(peso)/scala
   function pesiFonte(F) { const p = (M.meta && M.meta.pesi_fonte) || {}, sc = M.meta.scala || 20; return Float32Array.from(F, f => Math.log(p[f] || 1) / sc); }
-  async function banca(lingua) {
-    if (banche[lingua]) return banche[lingua];
+  const inCorso = {};
+  function banca(lingua) {
+    if (banche[lingua]) return Promise.resolve(banche[lingua]);
+    if (!inCorso[lingua]) inCorso[lingua] = costruisciBanca(lingua).finally(() => { delete inCorso[lingua]; });
+    return inCorso[lingua];
+  }
+  async function costruisciBanca(lingua) {
     await prepara();
     const js = JSON.parse(new TextDecoder().decode(await blocco('j655_banca_' + lingua)));
-    const N = js.testi.length, k = M.k, R = new Float32Array(N * k);
-    for (let i = 0; i < N; i++) R.set(risposta(js.testi[i]), i * k);
-    banche[lingua] = { testi: js.testi, fonti: js.fonti, F: js.F, R, lw: pesiFonte(js.F) };
+    return bancaDa(lingua, js, await blocco('j655_vett_' + lingua));
+  }
+  // vettori delle risposte calcolati in Python con gli stessi pesi e quantizzati per riga (int8 + scala): la banca è
+  // pronta subito (calcolarli qui richiedeva da 5 a 17 secondi per lingua); senza blocco si calcolano qui
+  function bancaDa(lingua, js, vett) {
+    const N = js.testi.length, k = M.k;
+    let Q, S;
+    if (vett) {
+      const dv = new DataView(vett.buffer, vett.byteOffset, vett.byteLength);
+      if (dv.getUint32(0, true) !== N || dv.getUint32(4, true) !== k) throw new Error('vettori della banca ' + lingua + ' non coerenti');
+      S = new Float32Array(N); new Uint8Array(S.buffer).set(vett.subarray(8, 8 + 4 * N));
+      Q = new Int8Array(vett.buffer, vett.byteOffset + 8 + 4 * N, N * k);
+    } else {
+      Q = new Float32Array(N * k); S = new Float32Array(N).fill(1);
+      for (let i = 0; i < N; i++) Q.set(risposta(js.testi[i]), i * k);
+    }
+    banche[lingua] = { testi: js.testi, fonti: js.fonti, F: js.F, Q, S, lw: pesiFonte(js.F) };
     return banche[lingua];
   }
   function pronta(lingua) { return !!(M && banche[lingua]); }
@@ -130,13 +156,20 @@
   function migliori(lingua, utente, precedente, n = 6, escludi = null) {
     const B = banche[lingua];
     if (!B || !M) return [];
-    const c = contesto(utente, precedente), k = M.k, R = B.R, N = B.testi.length;
+    const c = contesto(utente, precedente), k = M.k, Q = B.Q, Sc = B.S, N = B.testi.length;
+    // cancello di Prosocial: le sue risposte (prese di distanza da frasi offensive) entrano solo se la frase dell'utente
+    // sembra problematica secondo la regressione logistica tarata in taratura.py
+    const pPro = probProblematica(c), chiuso = pPro !== null && pPro < M.meta.cancello.soglia;
+    const iPro = B.F.indexOf('prosocial');
+    stato.pProblematica = pPro;
     const top = [];   // [cos, i] in ordine decrescente, al massimo n + 8
     const lim = n + 8 + stato.recenti.length;
     for (let i = 0; i < N; i++) {
       let s = 0; const o = i * k;
-      for (let j = 0; j < k; j++) s += c[j] * R[o + j];
+      for (let j = 0; j < k; j++) s += c[j] * Q[o + j];
+      s *= Sc[i];
       s += B.lw[B.fonti[i]];   // peso della fonte (in unità di coseno; 0 se non tarato)
+      if (chiuso && B.fonti[i] === iPro) continue;
       if (top.length < lim || s > top[top.length - 1][0]) {
         let p = top.length; top.push([s, i]);
         while (p > 0 && top[p - 1][0] < s) { top[p] = top[p - 1]; p--; }
@@ -155,6 +188,28 @@
     }
     return out;
   }
+  // domanda di conversazione rivolta a Joi (seconda persona o «raccontami/dimmi») che non chiede una definizione o una
+  // spiegazione: qui la risposta addestrata, se sicura, viene prima della memoria enciclopedica
+  const TU = {
+    it: /\b(tu|ti|te|tuo|tua|tuoi|tue|fai|sei|hai|vuoi|puoi|sai|pensi|credi|ami|preferisci|stai|vai|dimmi|raccontami|parlami|racconti|dici)\b/i,
+    en: /\b(you|your|yours|yourself|u|ur|tell me|talk to me)\b/i,
+    es: /\b(tú|tu|te|ti|contigo|usted|haces|eres|estás|tienes|quieres|puedes|sabes|piensas|cuéntame|dime|háblame)\b/i,
+    fr: /\b(tu|te|toi|ton|ta|tes|vous|votre|vos|raconte-moi|dis-moi|parle-moi)\b/i,
+    de: /\b(du|dich|dir|dein|deine|deinen|deinem|deiner|erzähl mir|sag mir)\b/i,
+    nl: /\b(jij|je|jou|jouw|jullie|vertel me|zeg me)\b/i,
+    pt: /\b(tu|te|ti|contigo|você|vocês|teu|tua|teus|tuas|fazes|és|estás|tens|queres|podes|sabes|conta-me|diz-me|me conta|me diz)\b/i };
+  const SAPERE = {
+    it: /\b(cos'è|cos'e|cosa è|che cos|chi è|chi era|chi ha|quando|dove si trova|perché|come funziona|spiegami|definizione|significa)\b/i,
+    en: /\b(what (\w+ ){1,3}(is|are|was|means)|what is|what's a|what are|who is|who was|who invented|when did|when was|where is|why do|why does|how does|explain|define|meaning of)\b/i,
+    es: /\b(qué es|que es|quién es|quién fue|cuándo|dónde está|por qué|cómo funciona|explica|explícame|significa)\b/i,
+    fr: /\b(qu'est-ce|c'est quoi|qui est|qui était|quand|où se trouve|pourquoi|comment fonctionne|explique|signifie)\b/i,
+    de: /\b(was ist|was sind|wer ist|wer war|wann|wo liegt|warum|wie funktioniert|erkläre|erklär|bedeutet)\b/i,
+    nl: /\b(wat is|wat zijn|wie is|wie was|wanneer|waar ligt|waarom|hoe werkt|leg uit|betekent)\b/i,
+    pt: /\b(o que é|que é|quem é|quem foi|quando|onde fica|porque|por que|como funciona|explica|significa)\b/i };
+  function rivoltaAJoi(testo, lingua) {
+    const t = String(testo);
+    return !!(TU[lingua] && TU[lingua].test(t) && !(SAPERE[lingua] && SAPERE[lingua].test(t)));
+  }
   // soglia di fiducia tarata sulla validazione (vedi sft/risultati): sotto, la frase dell'utente è lontana da ciò che il
   // modello ha visto in addestramento, e Joi lascia la parola agli altri moduli
   function soglia(lingua) { return M && M.meta.soglie ? (M.meta.soglie[lingua] ?? M.meta.soglie.en) : 1; }
@@ -166,11 +221,14 @@
       if (!cand.length) return null;
       const fiducia = cand[0].cos >= soglia(lingua);
       const scala = (M.meta.scala || 20), molt = opz.moltiplicatore || (() => 1);
-      const w = cand.map(c => Math.exp(scala * (c.punti - cand[0].punti)) * Math.max(0.05, molt(c.testo)));
+      // fra le candidate entro 0,05 dalla prima, probabilità ∝ exp(2·scala·Δ) × moltiplicatore (scelta più stretta che in
+      // addestramento: con la scala dell'addestramento una candidata 0,07 sotto la prima veniva scelta troppo spesso)
+      const vicine = cand.filter(c => cand[0].punti - c.punti <= 0.05);
+      const w = vicine.map(c => Math.exp(2 * scala * (c.punti - cand[0].punti)) * Math.max(0.05, molt(c.testo)));
       const tot = w.reduce((a, b) => a + b, 0);
       let r = (opz.caso ? opz.caso() : Math.random()) * tot, k = 0;
-      for (; k < cand.length - 1; k++) { r -= w[k]; if (r <= 0) break; }
-      const ris = { testo: cand[k].testo, cos: cand[k].cos, primo: cand[0].cos, fiducia, soglia: soglia(lingua), lingua, fonte: cand[k].fonte, candidati: cand };
+      for (; k < vicine.length - 1; k++) { r -= w[k]; if (r <= 0) break; }
+      const ris = { testo: vicine[k].testo, cos: vicine[k].cos, primo: cand[0].cos, fiducia, soglia: soglia(lingua), lingua, fonte: vicine[k].fonte, candidati: cand };
       stato.ultimo = ris;
       return ris;
     } catch (e) { stato.errori++; console.warn('sft655', e); return null; }
@@ -181,9 +239,10 @@
     const u = stato.ultimo;
     return 'codificatore doppio ' + M.d + '→' + M.k + ' · banche pronte: ' + (Object.keys(banche).join(', ') || 'nessuna')
       + ' · risposte usate: ' + stato.usi + (Object.keys(stato.perLingua).length ? ' (' + Object.entries(stato.perLingua).map(([l, n]) => l + ' ' + n).join(', ') + ')' : '')
+      + (stato.pProblematica != null ? ' · P(frase problematica) ' + stato.pProblematica.toFixed(2) + ' (Prosocial ' + (stato.pProblematica >= M.meta.cancello.soglia ? 'ammesso' : 'escluso') + ')' : '')
       + (u ? ' · ultima: «' + u.testo.slice(0, 60) + (u.testo.length > 60 ? '…' : '') + '» coseno ' + u.cos.toFixed(3) + ' (soglia ' + u.soglia.toFixed(3) + ', ' + (u.fiducia ? 'sicura' : 'incerta') + ', fonte ' + u.fonte + ')' : '');
   }
 
-  root.JoiSFT = { LINGUE, normalizza, gettoni, fnv, caratteristiche, daBuffer, usaModello, prepara, banca, pronta, contesto, risposta, migliori, scegli, usata, soglia, linea, stato, _banche: banche,
-    _bancaDa(lingua, js) { const N = js.testi.length, k = M.k, R = new Float32Array(N * k); for (let i = 0; i < N; i++) R.set(risposta(js.testi[i]), i * k); banche[lingua] = { testi: js.testi, fonti: js.fonti, F: js.F, R, lw: pesiFonte(js.F) }; return banche[lingua]; } };
+  root.JoiSFT = { LINGUE, probProblematica, normalizza, gettoni, fnv, caratteristiche, daBuffer, usaModello, prepara, banca, pronta, contesto, risposta, migliori, scegli, usata, soglia, linea, stato, _banche: banche,
+    rivoltaAJoi, _bancaDa: bancaDa };
 })(typeof window !== 'undefined' ? window : globalThis);

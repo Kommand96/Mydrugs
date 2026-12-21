@@ -10,6 +10,7 @@ import numpy as np
 import scipy.sparse as sp
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import caratteristiche as C
+from femminile import femminile
 
 H = os.environ.get('JOI_HANNAH', '/home/user/hannah')
 SFT = os.path.join(H, 'sft')
@@ -33,20 +34,27 @@ def coppie(lingue, parti=('train', 'val', 'test'), extra_en=False):
     extra = []
     if extra_en and 'train' in parti:
         extra = [json.loads(l) for l in open(os.path.join(SFT, 'conversazioni_extra_en.jsonl'))]
+    extra_tr = []   # secondo blocco tradotto (solo addestramento); usato per una lingua solo se tradotto per intero
+    pe = os.path.join(SFT, 'conversazioni_extra_tradotte.jsonl')
+    if 'train' in parti and os.path.exists(pe):
+        extra_tr = [json.loads(l) for l in open(pe)]
     out = {}
     for L in lingue:
         tr = carica_traduzioni(L)
         lst = []
-        for c in conv + (extra if L == 'en' else []):
+        aggiunte = extra if L == 'en' else (extra_tr if tr and all(t in tr for c in extra_tr for _, t in c['turni']) else [])
+        for c in conv + aggiunte:
             if c['split'] not in parti: continue
             tt = c['turni']
             if tr is not None and not all(t in tr for _, t in tt): continue   # traduzione non ancora pronta
-            T = [(r, t if tr is None else tr[t], t) for r, t in tt]
+            # le battute di Joi nelle lingue con il genere grammaticale si volgono al femminile (femminile.py)
+            T = [(r, t if tr is None else (femminile(tr[t], L) if r == 'a' else tr[t]), t) for r, t in tt]
             for i in range(1, len(T)):
                 if T[i][0] == 'a' and T[i - 1][0] == 'u':
                     p = T[i - 2][1] if i >= 2 and T[i - 2][0] == 'a' else ''
+                    sic = c['sicurezza'][(i - 1) // 2] if 'sicurezza' in c and (i - 1) // 2 < len(c['sicurezza']) else None
                     lst.append({'u': T[i - 1][1], 'p': p, 'r': T[i][1], 'en_r': T[i][2], 'fonte': c['fonte'],
-                                'split': c['split'], 'id': c['id']})
+                                'split': c['split'], 'id': c['id'], 'sic': sic})
         out[L] = lst
     return out
 
@@ -151,8 +159,10 @@ def candidati(lst, n=100, seme=6551):
     return uniche, np.array(out)
 
 
-def valuta_modello(m, lst, uniche, cand):
+def valuta_modello(m, lst, uniche, cand, precedente='vera'):
     Xu, Xp, _ = matrici(lst)
+    if precedente == 'nessuna': Xp = C.matrice([''] * len(lst))
+    elif precedente == 'estranea': Xp = Xp[np.random.default_rng(77).permutation(len(lst))]
     c = m.codifica_contesto(Xu, Xp)
     R = m.codifica_risposta(C.matrice(uniche))
     s = np.einsum('nd,nkd->nk', c, R[cand])
@@ -205,6 +215,8 @@ def main():
     ap.add_argument('--parte_valutazione', default='val')
     ap.add_argument('--max_val', type=int, default=3000)
     ap.add_argument('--extra_en', type=int, default=1)
+    ap.add_argument('--p_estranea', type=float, default=0.15)
+    ap.add_argument('--p_vuota', type=float, default=0.15)
     ap.add_argument('--out', default=os.path.join(SFT, 'modello.npz'))
     a = ap.parse_args()
     lingue = a.lingue.split(',')
@@ -217,6 +229,11 @@ def main():
         if len(va[L]) > a.max_val: va[L] = [va[L][i] for i in sorted(g.choice(len(va[L]), a.max_val, replace=False))]
     print({L: (len(tr[L]), len(va[L])) for L in lingue}, flush=True)
     M = {L: matrici(tr[L]) for L in lingue}
+    # battuta precedente: in Joi spesso non c'entra con quella dell'utente (cambi di tema, risposte di altri moduli).
+    # In addestramento: con probabilità a.p_estranea presa da un'altra coppia, con a.p_vuota tolta (riga vuota in fondo).
+    for L in lingue:
+        Xu, Xp, Xr = M[L]
+        M[L] = (Xu, sp.vstack([Xp, sp.csr_matrix((1, C.D), dtype=np.float32)]).tocsr(), Xr)
     print('matrici pronte', round(time.time() - t0), 's', flush=True)
     rid = {L: np.array([int(hashlib.md5(x['r'].encode()).hexdigest()[:12], 16) for x in tr[L]]) for L in lingue}
     VC = {L: candidati(va[L]) for L in lingue}
@@ -232,12 +249,18 @@ def main():
         for b, (L, idx) in enumerate(lotti):
             Xu, Xp, Xr = M[L]
             rr = rid[L][idx]; dup = (rr[:, None] == rr[None, :]) & ~np.eye(len(idx), dtype=bool)
-            tl.append(m.passo(Xu[idx], Xp[idx], Xr[idx], dup, a.lr_e, a.lr_w))
+            pidx = idx.copy(); x = g.random(len(idx)); n = len(tr[L])
+            est = x < a.p_estranea; pidx[est] = g.integers(n, size=int(est.sum()))
+            pidx[(x >= a.p_estranea) & (x < a.p_estranea + a.p_vuota)] = n
+            tl.append(m.passo(Xu[idx], Xp[pidx], Xr[idx], dup, a.lr_e, a.lr_w))
             if b % 200 == 0: print(f'  ep {ep} lotto {b}/{len(lotti)} perdita {np.mean(tl[-200:]):.3f} ({time.time()-t1:.0f}s)', flush=True)
         ris = {L: riassunto(valuta_modello(m, va[L], *VC[L]), va[L])['tutte'] for L in lingue}
+        for L in lingue:   # robustezza: senza battuta precedente e con una battuta precedente estranea
+            ris[L]['R@1_senza_prec'] = riassunto(valuta_modello(m, va[L], *VC[L], 'nessuna'), va[L])['tutte']['R@1']
+            ris[L]['R@1_prec_estranea'] = riassunto(valuta_modello(m, va[L], *VC[L], 'estranea'), va[L])['tutte']['R@1']
         storia.append({'epoca': ep, 'perdita': float(np.mean(tl)), 'val': ris})
         media = float(np.mean([ris[L]['R@1'] for L in lingue]))
-        print(f'epoca {ep}: perdita {np.mean(tl):.3f}  R@1 ' + ' '.join(f'{L}:{ris[L]["R@1"]:.3f}' for L in lingue) + f'  media {media:.3f}', flush=True)
+        print(f'epoca {ep}: perdita {np.mean(tl):.3f}  R@1 ' + ' '.join(f'{L}:{ris[L]["R@1"]:.3f}/{ris[L]["R@1_senza_prec"]:.3f}/{ris[L]["R@1_prec_estranea"]:.3f}' for L in lingue) + f'  media {media:.3f}  (vera/senza/estranea)', flush=True)
         if media > migliore:   # si tiene l'epoca migliore sulla validazione (media delle lingue)
             migliore = media
             meta = {'args': vars(a), 'storia': storia, 'D_BIT': C.D_BIT, 'epoca_scelta': ep}
