@@ -54,3 +54,7 @@ tra **100 candidate**: la vera + 99 risposte prese a caso tra le risposte del te
   (`strumenti/femminile.py`); campione di 40 modifiche it/es controllato a occhio da me: 40 giuste.
 - **21/12/2026, dati: secondo blocco tradotto.** 11 500 conversazioni inglesi aggiuntive (solo addestramento, seme 6553)
   tradotte nelle 6 lingue per ridurre il divario di dati con l'inglese.
+- **21/12/2026, banca: ritraduzione.** Soglia chrF 0,2 (tarata a occhio su esempi italiani, non validata): toglie dalla
+  banca 85–216 risposte per lingua su 80 907 (0,1–0,3%). Il chrF delle frasi brevi è basso anche quando la traduzione
+  è giusta («Sto bene. E tu?» → «I'm fine. What about you?»), quindi una soglia più alta toglierebbe risposte buone.
+  Portoghese: 20 volte al femminile prese a caso, 20 giuste. Distribuzioni in `risultati/ritraduzione.json`.
