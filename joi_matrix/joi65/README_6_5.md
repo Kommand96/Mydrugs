@@ -677,7 +677,8 @@ in `psico/LEGGIMI.md`; protocollo e deviazioni in `psico/PROTOCOLLO.md`; la pagi
 - **Disagio in frasi brevi scritte a mano** (cieca): 6–8 prese su 10 per lingua, un falso allarme in tutto.
 - **Crisi** (regole scritte a mano). Prima prova indipendente insufficiente (fr 37 e de 39 su 91); regole rifatte; seconda prova su frasi nuove:
   **90–96 su 97** in ogni lingua. Troppo prudenti con chi teme di farsi male cadendo: corretto dopo, quindi tarato e non validato.
-- **Nella pagina vera:** nessun errore, risposte sul mondo identiche alla 6.5.5. La memoria della seduta non viene salvata.
+- **Nella pagina vera:** nessun errore, risposte sul mondo identiche alla 6.5.5. Pagina da 724,6 MB (494 MB compressa).
+  La memoria della seduta non viene salvata.
 - **Corretto anche nella 6.5.5:** le maiuscole accentate perse nella banca portoghese («⁇ s vezes» → «Às vezes»).
 - **Limiti:** regole non validate da clinici; lingue non inglesi tradotte a macchina, test compreso; stile da testi sintetici («Sembra che…»); i
   numeri di aiuto (controllati il 22/12/2026) vanno ricontrollati a ogni versione.
