@@ -30,7 +30,7 @@ def chiacchiere(L, parti, n, seme):
 
 FR = re.compile(r'(?<=[.!?…])\s+')
 IO = re.compile(r"\b(I|I'm|I've|me|my|myself)\b")
-PENA = re.compile(r"\b(hard|rough|tough|bad|terrible|awful|horrible|worst) (day|time|week|night|year)|difficult|struggl\w*|miss (him|her|them|my)|upset|hurt\w*|disappoint\w*|embarrass\w*|lost|terribl[ey]|awful|suffer\w*|devastat\w*|heartbr\w*|nobody|no one|pressure|regret\w*|cr(y|ied|ying)|tears|bother\w*|problems?|trouble|feel(ing)? (bad|down|low|off|horrible))\b", re.I)   # nelle chiacchiere: forse disagio, né positivi né negativi
+PENA = re.compile(r"\b((hard|rough|tough|bad|terrible|awful|horrible|worst) (day|time|week|night|year)|difficult|struggl\w*|miss (him|her|them|my)|upset|hurt\w*|disappoint\w*|embarrass\w*|lost|terribl[ey]|awful|suffer\w*|devastat\w*|heartbr\w*|nobody|no one|pressure|regret\w*|cr(y|ied|ying)|tears|bother\w*|problems?|trouble|feel(ing)? (bad|down|low|off|horrible))\b", re.I)   # nelle chiacchiere: forse disagio, né positivi né negativi
 def esempi(L, parti, n, seme):
     """(testo, disagio 1/0/-1=non usare, temi, inglese). Battute intere E frasi singole: nei dati psicologici le battute sono
     lunghe e il cancello imparava la lunghezza (sulle frasi corte scritte a mano ne perdeva 8 su 12)."""

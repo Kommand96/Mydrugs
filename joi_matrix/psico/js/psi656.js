@@ -76,9 +76,9 @@
   // domanda di sapere, senza prima persona: «che cos'è l'ansia?» resta alla conoscenza
   const IO = { it: /\b(io|mi|me|mio|mia|miei|mie|sono|ho|non riesco|devo|posso)\b|\w+(armi|ermi|irmi)\b/i, en: /\b(i|i'm|i've|me|my|myself)\b/i, es: /\b(yo|me|mí|mi|mis|soy|estoy|tengo|puedo|debo)\b/i, fr: /\b(je|me|moi|mon|ma|mes)\b|\b[jm]'/i,
     de: /\b(ich|mir|mich|mein\w*)\b/i, nl: /\b(ik|me|mij|mijn)\b/i, pt: /\b(eu|me|mim|meu|minha|meus|minhas|estou|sou|tenho|posso|devo)\b|-me\b/i };
-  const soloSapere = (t, L) => /[?？]\s*$/.test(t) && !IO[L].test(t);
+  const soloSapere = (t, L) => /[?？]\s*$/.test(t) && !IO[L].test(t) && !(AP && AP.tipo(t, L));
   // si apre l'ascolto? P(disagio) sopra la soglia della lingua, oppure sopra quella bassa con un'emozione riconosciuta o un tema «forte» in prima persona
-  function apre(t, L, P, emozione) { const m = M.meta; if (P[0] >= m.soglia_disagio[L]) return true; if (P[0] < m.soglia_seguito[L]) return false; return !!emozione || IO[L].test(t) && temiDi(P).some(k => m.forti.includes(k)); }
+  function apre(t, L, P, emozione) { const m = M.meta; if (AP && AP.tipo(t, L)) return true; if (P[0] >= m.soglia_disagio[L]) return true; if (P[0] < m.soglia_seguito[L]) return false; return !!emozione || IO[L].test(t) && temiDi(P).some(k => m.forti.includes(k)); }
   // risposta a «sei al sicuro?» dopo una crisi
   const SI = { it: /^(si|certo|ok|adesso si|ora si|per ora si|sono al sicuro|sto (meglio|bene))\b/, en: /^(yes|yeah|yep|ok|okay|for now|i'?m (safe|ok|fine|better)|i am (safe|ok))\b/, es: /^(si|claro|vale|por ahora si|estoy (a salvo|bien|mejor))\b/, fr: /^(oui|ouais|d'accord|pour l'instant oui|je suis en securite|ca va)\b/,
     de: /^(ja|okay|ok|im moment ja|ich bin (in sicherheit|sicher)|es geht)\b/, nl: /^(ja|oke|ok|nu wel|ik ben veilig|het gaat)\b/, pt: /^(sim|claro|ok|por agora sim|estou (em seguranca|bem|melhor))\b/ };
@@ -114,8 +114,8 @@
   async function ascolta(testo, L, id, opz = {}) {
     if (!S.LINGUE.includes(L)) return null;
     await prepara(); const s = seduta(id), P = teste(testo); stato.P = P[0];
-    const m = M.meta, ap = AP ? AP.tipo(testo, L) : null, aperta = !!ap || apre(testo, L, P, opz.emozione), segue = s.attiva && P[0] >= m.soglia_seguito[L];
-    if (!ap && soloSapere(testo, L) || !(aperta || segue)) { if (s.attiva && ++s.freddi >= 2) { s.attiva = false; s.turni = 0; s.utente = []; s.temi = 0; s.lutto = 0; s.rottura = false; } return null; }
+    const m = M.meta, ap = AP ? AP.tipo(testo, L) : null, aperta = apre(testo, L, P, opz.emozione), segue = s.attiva && (P[0] >= m.soglia_seguito[L] || s.lutto === 1 && IO[L].test(testo));
+    if (soloSapere(testo, L) || !(aperta || segue)) { if (s.attiva && ++s.freddi >= 2) { s.attiva = false; s.turni = 0; s.utente = []; s.temi = 0; s.lutto = 0; s.rottura = false; } return null; }
     // risposta scritta a mano: lutto (le prime due), separazione (la prima), o ascolto generico se la banca non ha niente di adatto
     const bit = (...n) => n.reduce((a, k) => { const t = m.temi.indexOf(k); return t < 0 ? a : a | 1 << t | m.implica[t]; }, 0);
     const mano = (t, come) => { s.attiva = true; s.freddi = 0; s.turni++; s.utente.push(testo); if (s.utente.length > 6) s.utente.shift(); s.recenti.push(t); s.ultima = t; stato.usi++;
