@@ -85,7 +85,7 @@
     return s;
   }
   function pesiParole(testo, l, cc, sin) {
-    const T = tavole[l], w = new Map(); for (const g of S().gettoni(testo).slice(0, 40)) { const x = senzaApo(g); if (!T.vuote.has(x)) w.set(x, T.vuoteC.has(x) ? 0.3 : 1); }
+    const T = tavole[l], w = new Map(); for (const g of S().gettoni(testo).slice(0, 40)) { const x = senzaApo(g); if (T.vuote.has(x)) continue; const p = T.vuoteC.has(x) ? 0.3 : 1; w.set(x, p); const v = T.t[x]; if (v && v[3]) for (const y of v[3].slice(0, 2)) if (!y.includes(' ') && !w.has(y) && !T.vuote.has(y)) w.set(y, 0.8 * p); }   // anche la forma base: «pipistrelli» -> pipistrello
     if (sin) for (const { v } of cc) for (const s of v[2].slice(0, 4)) for (const x of s.split(' ')) if (!w.has(x) && !T.vuote.has(x)) w.set(x, sin);
     return w;
   }
@@ -95,11 +95,17 @@
     for (let i = 0, o = 0; i < B.N; i++, o += k) { let c = 0; for (let j = 0; j < k; j++) c += qi[j] * B.V[o + j]; cos[i] = c; }
     let bm = 1e-6, bm2 = 1e-6; for (const x of b) if (x > bm) bm = x; for (const x of b2) if (x > bm2) bm2 = x;
     const g = S().gettoni(testo).slice(0, 40).map(senzaApo), vu = tavole[l].vuote, vc = tavole[l].vuoteC; 
-    for (let i = 0; i < g.length; i++) for (let n = Math.min(6, g.length - i); n > 0; n--) { const t = g.slice(i, i + n).join(' '); if (n === 1 && (vu.has(t) || t.length < 3)) continue; if (n < g.length && g.slice(i, i + n).every(x => vc.has(x))) continue; for (const a of B.titoli.get(t) || []) tit.set(a, Math.max(tit.get(a) || 0, n)); }
-    for (const { v } of cc) v[2].forEach((t, r) => { for (const a of B.titoli.get(t) || []) titSin.set(a, Math.min(titSin.has(a) ? titSin.get(a) : 9, r)); });
+    // quanto è specifico ciò che si nomina: «get» quasi niente, «tornado» tutto
+    const raro = w => { const p = B.tutto.ind.get(w), df = p ? p.length / 2 : 1; return Math.min(1, Math.log(1 + B.N / df) / 5); }, base = g.map(x => { const v = tavole[l].t[x]; return v && v[3] && !v[3][0].includes(' ') ? v[3][0] : x; });
+    for (let i = 0; i < g.length; i++) for (let n = Math.min(6, g.length - i); n > 0; n--) {
+      const o = g.slice(i, i + n); if (n === 1 && (vu.has(o[0]) || o[0].length < 3) || n < g.length && o.every(x => vc.has(x))) continue;
+      const f = Math.max(...o.map(raro)) * (1 + 0.1 * (n - 1)); for (const t of new Set([o.join(' '), base.slice(i, i + n).join(' ')])) for (const a of B.titoli.get(t) || []) tit.set(a, Math.max(tit.get(a) || 0, f));
+    }
+    const gt = S().gettoni(testo).slice(0, 40).map(senzaApo);
+    for (const { da, a: fine, v } of cc) { const f = Math.max(...gt.slice(da, fine).map(raro)); v[2].forEach((t, r) => { for (const a of B.titoli.get(t) || []) titSin.set(a, Math.max(titSin.get(a) || 0, f / (1 + 0.3 * r))); }); }
     return { cc, q, cos, b, bm, b2, bm2, tit, titSin };
   }
-  const punti = (P, c, b, bm, b2, bm2, n, r) => c + P.bm * b / (bm + P.bm0) + P.bt * b2 / (bm2 + P.bm0) + Math.max(n ? P.tit * (1 + P.titN * (n - 1)) : 0, r === undefined ? 0 : P.titSin / (1 + 0.3 * r));
+  const punti = (P, c, b, bm, b2, bm2, n, r) => c + P.bm * b / (bm + P.bm0) + P.bt * b2 / (bm2 + P.bm0) + Math.max(P.tit * (n || 0), P.titSin * (r || 0));
   function cerca(testo, l, quanti = 5, escludi = -1) {
     const B = banche[l], P = M.meta.pesi, p = parti(testo, l, P.sin), top = [];
     for (let i = 0; i < B.N; i++) {
@@ -167,5 +173,5 @@
   }
   function segna(r) { stato.usato = { inizio: r.sentences[0], titolo: r.titolo, s: r.s, domanda: r.domanda, concetti: r.concetti, tipo: r.tipo, url: r.url }; stato.usi++; stato.perLingua[r.lingua] = (stato.perLingua[r.lingua] || 0) + 1; return r; }
   function linea() { const u = stato.ultimo; return (Object.keys(banche).map(l => l + ' ' + banche[l].N).join(', ') || 'non ancora letto') + ' · risposte ' + stato.usi + (u ? ` · ultimo: «${u.titolo}» ${u.s.toFixed(2)} (soglia ${u.soglia.toFixed(2)})` : ''); }
-  root.JoiSapere = { LINGUE, chiede, rispondi, cerca, concetti, carConcetti, vettDomanda, vettFrase, tipoDomanda, componi, parole, usaParole, _parti: parti, _punti: punti, banca, prepara, daBuffer, usaModello, usaTavola, _bancaDa: bancaDa, _banche: banche, linea, stato };
+  root.JoiSapere = { LINGUE, chiede, _modello: () => M, rispondi, cerca, concetti, carConcetti, vettDomanda, vettFrase, tipoDomanda, componi, parole, usaParole, _parti: parti, _punti: punti, banca, prepara, daBuffer, usaModello, usaTavola, _bancaDa: bancaDa, _banche: banche, linea, stato };
 })(typeof window !== 'undefined' ? window : globalThis);

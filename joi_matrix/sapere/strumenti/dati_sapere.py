@@ -30,7 +30,8 @@ def concetti(testo, T, vuo, massimo=40):
     return out
 def car_concetti(testo, T, vuo):
     f = []
-    for _, _, (per, amb, _) in concetti(testo, T, vuo):
+    for _, _, v in concetti(testo, T, vuo):
+        per, amb = v[0], v[1]
         for j, p in enumerate(per):
             h = fnv('k|' + p) % D; f.append(h)
             if j == 0: f.append(h)                       # il primo perno conta doppio

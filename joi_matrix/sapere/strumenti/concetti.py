@@ -35,7 +35,8 @@ def main():
             a = amb.get(x) or next((amb[y] for y in basi if y in amb), None)
             per = [p for p, _ in P.most_common(4) if p][:3]; sin = [s for s, _ in S.most_common(9) if s and s != k][:6]
             if not per: continue
-            v = [per, a[0] if a and a[1] >= 1.0 else None, sin]
+            lem = [z for z in dict.fromkeys(chiave(y[3:]) for y in forma.get(x, ()) if y[:3] == L + '/') if z and z != k][:3]
+            v = [per, a[0] if a and a[1] >= 1.0 else None, sin] + ([lem] if lem else [])
             # due termini con la stessa chiave (accenti diversi): si tiene quello con più sinonimi
             if k not in tab or len(sin) > len(tab[k][2]): tab[k] = v
         json.dump(tab, gzip.open(os.path.join(V, f'concetti_{L}.json.gz'), 'wt', compresslevel=6), ensure_ascii=False, separators=(',', ':'))
