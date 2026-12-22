@@ -109,6 +109,7 @@ def main():
             en = x['en_r']
             if not T.idonea(en, fr) or x['fonte'] != 'cactus' and not T.brano_ok(en, fr): sca['filtro'] += 1; continue
             if L != 'en' and chrf.get(en, 0) < 0.45: sca['ritraduzione_lontana'] += 1; continue
+            if T.congedo(en): sca['congedo'] += 1; continue
             if L != 'en' and D.N.formale(L, en, x['r']): sca['forma_di_cortesia'] += 1; continue
             if D.N.col_genere(L, x['r']): sca['genere_dell_utente'] += 1; continue
             k = C.normalizza(x['r']).strip()

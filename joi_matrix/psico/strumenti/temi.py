@@ -47,6 +47,9 @@ APPESO = re.compile(r"^(Also|This|These|Those|That|They|It (is|was|can|may|will|
 def brano_ok(t, f):
     """brani di risposte lunghe (counsel-chat, MentalChat): fuori dal loro contesto devono reggersi da soli"""
     return not APPESO.search(t) and idonea(t, f, 0.035)
+# saluti e formule da posta del consulente: fuori luogo in una chat (si applica solo in esporta_psi.py)
+CONGEDO = re.compile(r"\b(all the best|my best to you|best (wishes|of luck)|(i )?wish you (well|the best|all|luck|peace|much)|good luck|take care|warm(ly|est)? (regards)?|sincerely|regards|hope this helps|thanks? (you )?(for|so much for) (reaching|your question|writing|asking|sharing your question)|great question|good question|be well|next (session|appointment|week|time we meet)|(our|this|today's|last) (session|appointment)|see you)\b", re.I)
+def congedo(t): return bool(CONGEDO.search(t)) or len(t.split()) < 4
 def temi_risposta(t):
     return temi(re.sub(r"\b(not|n't|less|feel(ing)?) alone\b|\bcaring for yourself\b|\bcommon fears?\b", ' ', t, flags=re.I))
 def parole(t): return PAR.findall(t.lower().replace('’', "'"))
