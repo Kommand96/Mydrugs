@@ -10,6 +10,7 @@ from esporta import quantizza
 HSFT = '/home/user/hannah/sft'; SEDE = os.path.join(QUI, '..')
 NEG_VIA = {'umore', 'ansia', 'autostima', 'lutto', 'trauma', 'rabbia', 'sonno', 'salute'}   # nelle chiacchiere: frasi forse di disagio, non usate come negativi
 
+SCARTATI = set(json.load(open(os.path.join(SEDE, 'dati', 'brani_scartati.json')))['brani'])
 def norma(X): return X / np.maximum(np.linalg.norm(X, axis=1, keepdims=True), 1e-6)
 def auc(p, y):
     o = np.argsort(p, kind='stable'); r = np.empty(len(p)); r[o] = np.arange(len(p)); n1 = y.sum(); n0 = len(y) - n1
@@ -111,6 +112,7 @@ def main():
             if not T.idonea(en, fr) or x['fonte'] != 'cactus' and not T.brano_ok(en, fr): sca['filtro'] += 1; continue
             if L != 'en' and chrf.get(en, 0) < 0.45: sca['ritraduzione_lontana'] += 1; continue
             if T.congedo(en): sca['congedo'] += 1; continue
+            if en in SCARTATI: sca['scartati_a_mano'] += 1; continue
             if L != 'en' and D.N.formale(L, en, x['r']): sca['forma_di_cortesia'] += 1; continue
             if D.N.col_genere(L, x['r']): sca['genere_dell_utente'] += 1; continue
             k = C.normalizza(x['r']).strip()
