@@ -68,10 +68,10 @@ class ModelloPsi:
         m.meta = json.loads(str(z['meta'])); return m
 
 def matrici(l): return [C.matrice([x[k] for x in l]) for k in 'uphr']
+P_BREVE = 0.4   # quota di lotti-riga in cui la battuta dell'utente è ridotta a una sola frase, senza precedente né storia
 
-def valuta(m, l, VC, senza=False):
+def valuta(m, l, VC):
     uniche, cand = VC; X = matrici(l)
-    if senza: X[1] = X[1] * 0; X[2] = X[2] * 0
     c = m.contesto(*X[:3]); R = m.risposta(C.matrice(uniche))
     return A.rango(np.einsum('nd,nkd->nk', c, R[cand]))
 
@@ -86,6 +86,8 @@ def main():
     TR = {L: D.coppie(L, ('train',), extra=True) for L in LL}; VA = {L: D.coppie(L, ('val',)) for L in LL}
     VC = {L: A.candidati(VA[L]) for L in LL}
     M = {L: [x if a.modo == 'B' else np.asarray(x @ m.E, np.float32) for x in matrici(TR[L])] for L in LL}
+    MB = {L: (lambda x: x if a.modo == 'B' else np.asarray(x @ m.E, np.float32))(C.matrice([x['ub'] for x in TR[L]])) for L in LL}
+    VB = {L: [dict(x, u=x['ub'], p='', h='') for x in VA[L]] for L in LL}
     rid = {L: np.array([int(hashlib.md5(x['r'].encode()).hexdigest()[:12], 16) for x in TR[L]]) for L in LL}
     print({L: (len(TR[L]), len(VA[L])) for L in LL}, f'{time.time()-t0:.0f}s', flush=True)
     b655 = {L: A.riassunto(valuta(type('Z', (), dict(contesto=lambda s, u, p, h: m655.codifica_contesto(u, p), risposta=lambda s, r: m655.codifica_risposta(r)))(), VA[L], VC[L]), VA[L])['tutte'] for m655 in [A.Modello.carica(BASE)] for L in LL}
@@ -103,14 +105,17 @@ def main():
                 z = (g.random(len(idx)) >= 0.2).astype(np.float32)
                 X[j] = sp.diags(z) @ X[j] if a.modo == 'B' else X[j] * z[:, None]
             if a.modo == 'B': X = [sp.csr_matrix(x) for x in X]
+            br = g.random(len(idx)) < P_BREVE; U = MB[L][idx]
+            if a.modo == 'B': Z = sp.diags(br.astype(np.float32)); Zn = sp.diags((~br).astype(np.float32)); X[0] = sp.csr_matrix(Zn @ X[0] + Z @ U); X[1] = sp.csr_matrix(Zn @ X[1]); X[2] = sp.csr_matrix(Zn @ X[2]); [x.eliminate_zeros() for x in X[:3]]
+            else: X[0] = np.where(br[:, None], U, X[0]); X[1] = np.where(br[:, None], 0, X[1]); X[2] = np.where(br[:, None], 0, X[2])
             dup = (rid[L][idx][:, None] == rid[L][idx][None]) & ~np.eye(len(idx), dtype=bool)
             f = 0.5 * (1 + np.cos(np.pi * k / tot)); k += 1
             pl.append(m.passo(X, dup, a.lr_w * f, a.lr_e * f))
         ris = {L: A.riassunto(valuta(m, VA[L], VC[L]), VA[L]) for L in LL}
-        sen = np.mean([(valuta(m, VA[L], VC[L], True) == 1).mean() for L in LL]); med = np.mean([r['tutte']['R@1'] for r in ris.values()])
-        storia.append({'epoca': ep, 'perdita': float(np.mean(pl)), 'val': ris, 'senza_contesto': float(sen)})
-        print(f'ep {ep} perdita {np.mean(pl):.3f} R@1 ' + ' '.join(f"{L}:{r['tutte']['R@1']:.3f}" for L, r in ris.items()) + f' media {med:.4f} senza contesto {sen:.3f} ({time.time()-t0:.0f}s)', flush=True)
-        if med > best: best = med; m.salva(a.out, {'args': vars(a), 'storia': storia, 'base655_val': b655})
+        sen = np.mean([(valuta(m, VB[L], VC[L]) == 1).mean() for L in LL]); med = np.mean([r['tutte']['R@1'] for r in ris.values()])
+        storia.append({'epoca': ep, 'perdita': float(np.mean(pl)), 'val': ris, 'frase_breve': float(sen)})
+        print(f'ep {ep} perdita {np.mean(pl):.3f} R@1 ' + ' '.join(f"{L}:{r['tutte']['R@1']:.3f}" for L, r in ris.items()) + f' media {med:.4f} frase breve {sen:.3f} ({time.time()-t0:.0f}s)', flush=True)
+        if med + sen > best: best = med + sen; m.salva(a.out, {'args': vars(a), 'storia': storia, 'base655_val': b655})
     f = json.loads(json.dumps(storia[-1])); print({L: {k: round(v['R@1'], 3) for k, v in r.items()} for L, r in f['val'].items()})
 
 if __name__ == '__main__': main()

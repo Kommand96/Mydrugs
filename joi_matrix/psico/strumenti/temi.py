@@ -1,14 +1,21 @@
 # Temi del disagio: etichette deboli sull'inglese (valgono per la traduzione della stessa frase), e idoneità delle risposte.
 import re, collections, math
 TEMI = {
- 'lavoro': r"job|at work|from work|work (is|has|was|life|environment|stress)|(my|your) work|workplace|workload|coworkers?|boss|colleagues?|career|promotion|office|manager|employ\w*|fired|laid off|project|deadlines?|profession\w*|business",
+ 'lavoro': r"job|at work|from work|work (is|has|was|life|environment|stress)|(my|your) work|workplace|workload|career|promotion|office|manager|employ\w*|fired|laid off|project|deadlines?|profession\w*|business",
  'soldi': r"money|debts?|financ\w*|bills?|afford|rent|mortgage|budget\w*|savings|broke",
  'scuola': r"school|exams?|tests?|college|university|grades?|class(es|mates?)?|stud(y|ying|ies|ents?)|homework|teachers?|professor|academic\w*|thesis|semester",
  'coppia': r"husband|wife|boyfriend|girlfriend|partner|spouse|marriage|married|dating|relationship with (him|her)|romantic\w*|breakup|broke up|break up|divorc\w*|affair|cheat\w*|fianc\w+|my ex|jealous\w*|infidelity|intimacy",
- 'famiglia': r"mom|mum|mother|dad|father|parents?|brothers?|sisters?|siblings?|family|grandm\w+|grandf\w+|grandparents?|aunt|uncle|cousins?|in-laws?",
- 'figli': r"my (son|daughter|child|children|kids?|baby|toddler)|your (son|daughter|child|children|kids?|baby)|parenting|motherhood|fatherhood|pregnan\w*|postpartum|newborn",
- 'amici': r"friends?|friendships?|lonel\w*|isolat\w*|alone|social (life|situations?|gatherings?|anxiety|events?|interactions?|skills)|part(y|ies)|make friends",
- 'lutto': r"died|death|passed away|grie(f|ving|ve)|mourn\w*|funeral|lost my|loss of|loved one|deceased|bereave\w*",
+ 'madre': r"mom|mum|mother|mommy|mama",
+ 'padre': r"dad|father|daddy|papa|stepdad|stepfather",
+ 'genitori': r"parents?|folks",
+ 'fratelli': r"brothers?|sisters?|siblings?|twin",
+ 'nonni': r"grand(ma|pa|mother|father|parents?|dad|mom)s?|nana",
+ 'famiglia': r"family|families|aunt|uncle|cousins?|in-laws?|relatives?|household",
+ 'figli': r"as a parent|good (parent|mother|father|mom|dad)|children|kids?|my (son|daughter|child|children|kids?|baby|toddler)|your (son|daughter|child|children|kids?|baby)|parenting|motherhood|fatherhood|pregnan\w*|postpartum|newborn",
+ 'amici': r"friends?|friendships?|make friends|bestie",
+ 'solitudine': r"lonel\w*|isolat\w*|alone|left out|excluded|social (life|situations?|gatherings?|anxiety|events?|interactions?|skills|settings?)|part(y|ies)|judg(e|ed|ing|ment)",
+ 'capo': r"boss|managers?|supervisor|coworkers?|colleagues?",
+ 'lutto': r"died|death|passed away|grie(f|ving|ve)|mourn\w*|funeral|lost my|loss of|(your|my) loss|loved one|deceased|bereave\w*",
  'ansia': r"anxi\w*|panic\w*|worr(y|ied|ying|ies)|nervous\w*|fears?|afraid|scared|terrified|overthink\w*|phobia\w*|stress\w*|overwhelm\w*",
  'umore': r"sad(ness)?|depress\w*|hopeless\w*|empty|emptiness|cry(ing)?|unmotivated|motivation|down lately|numb|miserable|meaningless|joy|unhapp\w*",
  'rabbia': r"ang(ry|er)|furious|rage|frustrat\w*|resent\w*|irritat\w*|temper|argu(e|ing|ments?)|fight(s|ing)?|yell\w*",
@@ -22,7 +29,9 @@ TEMI = {
 }
 RT = {k: re.compile(r"\b(" + v + r")\b", re.I) for k, v in TEMI.items()}
 NOMI = list(TEMI)
+IMPLICA = {k: ['famiglia'] for k in ('madre', 'padre', 'genitori', 'fratelli', 'nonni', 'figli')}; IMPLICA['capo'] = ['lavoro']; IMPLICA['madre'] = IMPLICA['padre'] = ['famiglia', 'genitori']
 def temi(t): return [k for k in NOMI if RT[k].search(t)]
+assert len(NOMI) <= 30
 PAR = re.compile(r"[a-z']+")
 # ---- idoneità alla banca (sull'inglese; vale per la traduzione) ----
 FUORI = re.compile(r"\b(take care|goodbye|bye|meet again|see you|look(ing)? forward to|until then|have a (great|good|nice)|you're (very )?welcome|the experiment|as we discussed|we('ve| have) (discussed|talked|identified|covered)|"
@@ -34,6 +43,10 @@ def idonea(t, f, soglia=0.02):
     if not 4 <= n <= 45 or len(t) > 260 or FUORI.search(t): return False
     tolte = set(w for k in RT for m in RT[k].finditer(t) for w in parole(m.group(0)))    # le parole di tema le regola il tema dell'utente
     return all(f.get(w, 0) >= soglia or w in tolte for w in parole(t))
+APPESO = re.compile(r"^(Also|This|These|Those|That|They|It (is|was|can|may|will|would|might)|It's|Is it|However|Additionally|Furthermore|Moreover|But|And|Or|So|Another|Once|Then|Second|Third|Finally|Lastly|Such|If so|By (doing|acknowledging)|Again|Perhaps|Being|As for|For example|For instance|Some|Most|Many|Night)\\b|\\b(it,|this approach|these (strategies|steps|activities|tips|skills)|the (above|other))\\b")
+def brano_ok(t, f):
+    """brani di risposte lunghe (counsel-chat, MentalChat): fuori dal loro contesto devono reggersi da soli"""
+    return not APPESO.search(t) and idonea(t, f, 0.035)
 def temi_risposta(t):
     return temi(re.sub(r"\b(not|n't|less|feel(ing)?) alone\b|\bcaring for yourself\b|\bcommon fears?\b", ' ', t, flags=re.I))
 def parole(t): return PAR.findall(t.lower().replace('’', "'"))

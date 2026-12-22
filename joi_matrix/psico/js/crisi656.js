@@ -119,6 +119,12 @@
   const IO = { it: / (io|mi|me|mio|mia|miei|mie|sono|ho|voglio|vorrei) /, en: / (i|i'm|im|i've|me|my|myself) /, es: / (yo|me|mi|mis|soy|estoy|quiero) /, fr: / (je|j'\w+|me|m'\w+|moi|mon|ma|mes) /, de: / (ich|mir|mich|mein\w*) /, nl: / (ik|me|mij|mijn|mezelf) /, pt: / (eu|me|mim|meu|minha|meus|estou|quero) / };
 
   const SOGG = { it: / (io|voglio|vorrei|penso|sono|ho|mi) /, en: / (i|i'm|im|i've|me|myself) /, es: / (yo|quiero|pienso|soy|estoy|me|tengo) /, fr: / (je|j'\w+|me|m'\w+|moi) /, de: / (ich|mir|mich) /, nl: / (ik|me|mij|mezelf) /, pt: / (eu|quero|penso|me|mim|estou|tenho) / };
+  // lutto per suicidio («ho perso un amico per suicidio»): non è una persona da proteggere adesso; lo ascolta psi656.js
+  const LUTTO = {
+    it: / (pers[oiae]|mort[oiae]|morendo|lutto|perdita|scompars\w) .{0,40}(suicid\w+)| si (e|era|sono) (suicidat|ammazzat|uccis|impiccat|tolt)\w| (ha|aveva) commesso suicidio /, en: / (lost|loss|losing|died|death|passed|grie\w+) .{0,40}suicide| (killed|hanged|shot) (himself|herself|themselves)| (committed|commited|took (his|her|their)( own)? life)|'s suicide /,
+    es: / (perd\w+|muri\w+|muert\w+|perdida) .{0,40}suicid\w+| se (suicido|mato|quito la vida|ahorco)| (ha|habia) suicidado | por suicidio /, fr: / (perdu|perte|mort[es]?|decede\w*|deuil) .{0,40}suicid\w+| s'(est|etait) (suicide|tue|pendu|donne la mort)\w*| (par|au|du) suicide /,
+    de: / (verlor\w*|verlust|gestorben|tod|starb) .{0,40}(suizid|selbstmord)| (suizid|selbstmord) .{0,12}(verlor\w*|begangen|gestorben)| (hat|hatte) sich .{0,16}(umgebracht|das leben genommen|erhangt)| brachte sich um | nahm sich das leben | (beging|begingen) (selbstmord|suizid) /,
+    nl: / (verlor\w*|verlies|overled\w*|gestorven|dood) .{0,40}(zelfmoord|zelfdoding|suicide)| zelfmoord (gepleegd|pleegde)| pleegden? zelfmoord | zichzelf .{0,10}(gedood|opgehangen)| (aan|door) zelf(moord|doding) /, pt: / (perd\w+|morreu|morte|morreram|perda) .{0,40}suicid\w+| (se suicidou|suicidou-se|se matou|matou-se|tirou a (propria |sua )?vida|cometeu suicidio|suicidaram-se|enforcou-se) | por suicidio | para o suicidio / };
   function rileva(testo, lingua) {
     const r = R[lingua]; if (!r) return null;
     let t = norma(testo);
@@ -126,6 +132,7 @@
     t = (' ' + t + ' ').replace(/\s+/g, ' ').replace(/ ?\?+ ?/g, ' ');
     if (SAPERE[lingua].test(t) && !IO[lingua].test(t)) return null;
     // «mijn vriend zegt dat hij zelfmoord wil plegen»: se si parla solo di un'altra persona, senza verbi in prima persona
+    if (LUTTO[lingua].test(t) && !r.c.some(p => p.test(t))) return r.v.some(p => p.test(t)) ? 'v' : null;
     if (r.chi.test(t) && r.t.some(p => p.test(t)) && !SOGG[lingua].test(t)) return 't';
     if (r.c.some(p => p.test(t))) return 'c';
     if (r.v.some(p => p.test(t))) return 'v';

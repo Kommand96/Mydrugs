@@ -6,7 +6,7 @@
  *   Traduzioni locali con OPUS-MT (Università di Helsinki), CC BY 4.0. Modifiche: selezione, taglio, filtri, traduzione.
  * Joi NON è una terapeuta: non fa diagnosi, non parla di farmaci, e per le crisi c'è prima di tutto crisi656.js.
  *   c = norm(Wu·H(utente) + Wp·H(precedente di Joi) + Wh·H(ultime due frasi dell'utente))   r = norm(Wr·H(risposta))
- *   H(testo) è quella di JoiSFT (sft655.js), stessi pesi E. Una rete piccola su H(utente) dà P(disagio) e i temi.
+ *   H(testo) è quella di JoiSFT (sft655.js), stessi pesi E. Regressioni logistiche sulle stesse caratteristiche danno P(disagio) e i temi.
  * Una risposta entra fra le candidate solo se i suoi temi sono fra quelli già toccati dall'utente e se non presuppone
  * una conversazione più avanzata di quella in corso.
  */
@@ -21,6 +21,7 @@
     const lh = new DataView(u8.buffer, u8.byteOffset, u8.byteLength).getUint32(0, true);
     const meta = JSON.parse(new TextDecoder().decode(u8.subarray(4, 4 + lh))); let o = (4 + lh + 3) & ~3; const m = { meta };
     for (const [nome, n] of meta.pesi) { const a = new Float32Array(n); new Uint8Array(a.buffer).set(u8.subarray(o, o + 4 * n)); o += 4 * n; m[nome] = a; }
+    m.T = new Int8Array(u8.buffer, u8.byteOffset + o, u8.byteLength - o);   // teste: D x (1 + temi), int8 con una scala per uscita
     return m;
   }
   const usaModello = m => (M = m);
@@ -45,12 +46,11 @@
     const c = new Float32Array(M.meta.k); piu(S.Hvec(u), M.Wu, c); if (p) piu(S.Hvec(p), M.Wp, c); if (h) piu(S.Hvec(h), M.Wh, c);
     let s = 0; for (const x of c) s += x * x; s = Math.max(Math.sqrt(s), 1e-6); return c.map(x => x / s);
   }
-  // rete delle teste: H(utente) normalizzato 256 -> 64 ReLU -> [disagio, temi…], probabilità
+  // teste lineari sulle caratteristiche con hash (le stesse di JoiSFT): [disagio, temi…], probabilità
   function teste(u) {
-    const h = S.Hvec(u); let s = 0; for (const x of h) s += x * x; s = Math.max(Math.sqrt(s), 1e-6);
-    const n1 = M.b1.length, n2 = M.b2.length, a = Float32Array.from(M.b1), z = Float32Array.from(M.b2);
-    piu(h.map(x => x / s), M.W1, a); for (let j = 0; j < n1; j++) if (a[j] > 0) for (let t = 0; t < n2; t++) z[t] += a[j] * M.W2[j * n2 + t];
-    return Array.from(z, x => 1 / (1 + Math.exp(-x)));
+    const n = M.tb.length, z = new Float64Array(n), f = S.caratteristiche(u || '');
+    for (const j of f) for (let t = 0, o = j * n; t < n; t++) z[t] += M.T[o + t];
+    const w = f.length ? 1 / Math.sqrt(f.length) : 0; return Array.from(z, (x, t) => 1 / (1 + Math.exp(-(x * w * M.ts[t] + M.tb[t]))));
   }
   function temiDi(P) { const o = []; for (let t = 0; t < M.meta.temi.length; t++) if (P[t + 1] >= M.meta.soglie_temi[t]) o.push(t); return o; }
 
@@ -105,10 +105,10 @@
   async function ascolta(testo, L, id, opz = {}) {
     if (!S.LINGUE.includes(L)) return null;
     await prepara(); const s = seduta(id), P = teste(testo); stato.P = P[0];
-    const m = M.meta, aperta = P[0] >= m.soglia_disagio, segue = s.attiva && P[0] >= m.soglia_seguito;
+    const m = M.meta, aperta = P[0] >= (opz.emozione ? m.soglia_seguito : m.soglia_disagio), segue = s.attiva && P[0] >= m.soglia_seguito;
     if (soloSapere(testo, L) || !(aperta || segue)) { if (s.attiva && ++s.freddi >= 2) { s.attiva = false; s.turni = 0; s.utente = []; s.temi = 0; } return null; }
     await banca(L);
-    let temi = s.temi; for (const t of temiDi(P)) temi |= 1 << t;
+    let temi = s.temi; for (const t of temiDi(P)) temi |= 1 << t | M.meta.implica[t];   // la madre fa parte della famiglia: «famiglia» è ammesso, «nonna» no
     const fase = s.crisi && s.crisi.passati <= 4 ? 1 : s.turni + 1;
     const cand = migliori(L, testo, s.attiva ? s.ultima : '', s.utente.slice(-2).join(' '), { temi, fase, escludi: s.recenti });
     if (!cand.length || cand[0].cos < m.soglie[L]) { stato.ultimo = { testo: cand[0] && cand[0].testo, cos: cand[0] ? cand[0].cos : 0, usata: false }; return null; }

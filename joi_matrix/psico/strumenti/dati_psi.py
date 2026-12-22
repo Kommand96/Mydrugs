@@ -1,5 +1,5 @@
 # Fase 6.5.6 — coppie dell'ambito psicologico nelle sette lingue, con la storia della conversazione.
-import json, os, sys, collections, functools
+import json, os, sys, collections, functools, re, zlib
 QUI = os.path.dirname(os.path.abspath(__file__))
 B = os.environ.get('JOI_PSICO', '/home/user/psico'); PSFT = os.path.join(B, 'sft')
 os.environ.setdefault('JOI_HANNAH', '/home/user/hannah')
@@ -20,7 +20,12 @@ def traduzioni(L, cartella=PSFT):
 
 def lingue_pronte():
     n = len({t for l in open(os.path.join(PSFT, 'conversazioni.jsonl')) for _, t in json.loads(l)['turni']})
-    return [L for L in LINGUE if L == 'en' or len(traduzioni(L)) >= n]
+    return [L for L in LINGUE if L in os.environ.get("JOI_LINGUE", ",".join(LINGUE)).split(",") and (L == "en" or len(traduzioni(L)) >= n)]
+
+def breve(t):
+    """una sola frase della battuta (scelta fissa, dipende dal testo): in chat si scrive corto, nei dati no"""
+    f = [x for x in re.split(r'(?<=[.!?])\s+', t) if len(x.split()) >= 4]
+    return f[zlib.crc32(t.encode()) % len(f)] if f else t
 
 def coppie(L, parti=('train', 'val', 'test'), extra=False):
     """lista di dict(u, p, h, r, en_u, en_r, fonte, split, id, turno, arg). h = fino a due battute precedenti dell'utente."""
@@ -34,7 +39,7 @@ def coppie(L, parti=('train', 'val', 'test'), extra=False):
         ut = []
         for i, (r, t, en) in enumerate(T):
             if r == 'a' and i and T[i - 1][0] == 'u':
-                out.append({'u': T[i - 1][1], 'p': T[i - 2][1] if i >= 2 else '', 'h': ' '.join(ut[-3:-1]), 'r': t, 'en_u': T[i - 1][2], 'en_r': en,
+                out.append({'u': T[i - 1][1], 'p': T[i - 2][1] if i >= 2 else '', 'h': ' '.join(ut[-3:-1]), 'r': t, 'ub': breve(T[i - 1][1]), 'en_u': T[i - 1][2], 'en_r': en,
                             'fonte': c['fonte'], 'split': c['split'], 'id': c['id'], 'turno': len(ut) - 1, 'arg': c.get('argomento')})
             if r == 'u': ut.append(t)
     return out
