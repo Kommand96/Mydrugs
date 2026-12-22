@@ -1,6 +1,6 @@
 # Stato del progetto Joi (MATRIX) — per riprendere nella prossima chat
 
-Aggiornato il 22/12/2026 (Joi 6.5.5) sul branch `claude/wizardly-volta-3v2388`; la 6.5 era al commit `6fb70f6`.
+Aggiornato il 22/12/2026 (Joi 6.5.6) sul branch `claude/wizardly-volta-3v2388`; la 6.5 era al commit `6fb70f6`.
 
 ## Regole di lavoro
 - Rispondere in italiano.
@@ -130,3 +130,20 @@ Aggiornato il 22/12/2026 (Joi 6.5.5) sul branch `claude/wizardly-volta-3v2388`; 
   - residui biografici di Persona-Chat e ruoli di SODA nella banca;
   - la risposta addestrata non passa per il modello RSA né per la memoria HRR;
   - niente WebAssembly (non serve: un prodotto scalare di 192 numeri per risposta).
+
+## Joi 6.5.6 (22/12/2026): l'ambito psicologico — ascolto e crisi in sette lingue
+- **Pagina:** `Joi_6_5_6_psicologia_gpl-3.0.html`, circa 725 MB, dalla 6.5.5 con
+  `python3 psico/strumenti/psi656.py <pagina 6.5.5> <cartella esportata> <uscita>`. Non è nel repository né su Hugging Face (la pubblica
+  l'utente). Nella sessione la pagina stava in `/home/user/joi65/`, dati, traduzioni e modello in `/home/user/psico/`.
+- **Dove sta il lavoro:** cartella `psico/` con `LEGGIMI.md` e `PROTOCOLLO.md`; sezione 16 di `joi65/README_6_5.md`.
+- **Scelte dell'utente:** MentalChat16K, counsel-chat e, al posto di Psy-Insight (inglese copiato da libri sotto copyright), CACTUS.
+- **Modello:** modo B (incorporamento proprio), scelto sulla validazione: 0,373 contro 0,273 del modo A.
+- **Misure:** test (una volta) Recall@1 en 0,523, altre lingue 0,325–0,383 (6.5.5: 0,133–0,216); disagio in frasi brevi 6–8 su 10; crisi, seconda prova
+  cieca 90–96 su 97 (la prima era insufficiente: fr 37, de 39 su 91). Pagina vera senza errori, mondo identico alla 6.5.5.
+- **Deviazioni dichiarate:** in fondo a `psico/PROTOCOLLO.md`.
+- **Punti aperti:**
+  - le regole di crisi non sono state viste da un clinico né provate su madrelingua;
+  - le allusioni senza parole esplicite non sono misurate;
+  - 2–4 frasi brevi di disagio su 10 non vengono riconosciute;
+  - i numeri di aiuto vanno ricontrollati a ogni versione;
+  - le due liste etichettate di crisi e quella del disagio sono consumate: per una nuova misura servono frasi nuove.

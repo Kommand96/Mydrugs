@@ -4,7 +4,9 @@
 # (italiano e altre lingue). Ordine: crisi prima di tutto; ascolto dopo il gioco/corpo/dialogo, ma al posto della frase
 # d'empatia fissa della 6.4 e prima di mondo, conoscenza e conversazione della 6.5.5.
 # Uso: python3 psi656.py <pagina 6.5.5> <cartella esportata> <uscita.html>
-import sys, os, base64
+import sys, os, base64, gzip, json, re
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from informale import maiuscole
 SEDE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 LINGUE = ['it', 'en', 'es', 'fr', 'de', 'nl', 'pt']
 rd = lambda p: open(p, encoding='utf-8').read()
@@ -35,6 +37,20 @@ function renderDiag(d) {''')
     rep("seme: brain.t | 0 });\n      if (dlg) {\n        lastDialogo = dlg;", "seme: brain.t | 0 });\n      const a656 = !dlg || dlg.atto === 'empatia' ? await JoiPsi.ascolta(text, li.lang, activeConvId, { moltiplicatore: psi656Molt(false), emozione: !!dlg }).catch(e => { console.warn('psi656', e); return null; }) : null;   // 6.5.6\n      if (a656) { lastDialogo = a656; respText = a656.testo; }\n      else if (dlg) {\n        lastDialogo = dlg;")
     # 4. banca italiana in anticipo, dopo quella della 6.5.5
     rep("JoiSFT.banca('it').catch(e => console.warn('sft655', e)); }, 3000);", "JoiSFT.banca('it').then(() => JoiPsi.banca('it')).catch(e => console.warn('sft655/psi656', e)); }, 3000);")
+    # le banche della 6.5.5 con maiuscole accentate perse («⁇ s vezes»): si corregge il testo, i vettori restano quelli
+    for L in LINGUE:
+        m = re.search(r'(<script type="application/octet-stream" id="j655_banca_' + L + r'"[^>]*>)([^<]*)(</script>)', h)
+        if not m: mal.append('banca 6.5.5 assente: ' + L); continue
+        t = gzip.decompress(base64.b64decode(m.group(2))).decode()
+        if '\u2047' not in t: continue
+        cont = [0]
+        def giro(o):
+            if isinstance(o, str): cont[0] += '\u2047' in o; return maiuscole(o)
+            if isinstance(o, list): return [giro(x) for x in o]
+            if isinstance(o, dict): return {k: giro(v) for k, v in o.items()}
+            return o
+        n = json.dumps(giro(json.loads(t)), ensure_ascii=False, separators=(',', ':'))
+        h = h[:m.start(2)] + base64.b64encode(gzip.compress(n.encode(), 9, mtime=0)).decode() + h[m.end(2):]; print('banca 6.5.5', L, 'risposte corrette', cont[0])
     # 5. dati
     dati = blocco('j656_modello', os.path.join(cart, 'modello.bin.gz'))
     for L in LINGUE: dati += blocco('j656_banca_' + L, os.path.join(cart, f'banca_{L}.json.gz')) + blocco('j656_vett_' + L, os.path.join(cart, f'vettori_{L}.bin.gz'))

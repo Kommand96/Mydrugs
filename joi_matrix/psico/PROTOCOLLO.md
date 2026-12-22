@@ -38,3 +38,14 @@ almeno 1 punto di Recall@1 medio (costa circa 85 MB di pagina).
 ## Limiti dichiarati in partenza
 Joi non è una terapeuta e non lo dice mai; niente diagnosi, niente farmaci. Le regole di crisi sono mie, non validate da
 clinici. Il test delle lingue tradotte è tradotto a macchina.
+
+## Aggiunte e deviazioni (scritte dopo; il testo sopra non è cambiato)
+- **Psy-Insight** sostituito da CACTUS per scelta dell'utente: la parte inglese viene da libri sotto copyright.
+- **Regole d'apertura** (`js/apri656.js`) aggiunte dopo aver visto che le teste lineari non aprivano su frasi brevi e chiare. Tarate su
+  `prove/disagio_verifica.json`; misurate una volta su `disagio_verifica2.json`.
+- **Frasi neutre** quotidiane aggiunte all'addestramento delle teste dopo un falso allarme («il mio gatto dorme sul divano»).
+- **Crisi:** la prima prova indipendente è andata male (fr 37/91, de 39/91). Regole rifatte, congelate al commit 92d8b22, poi una seconda prova su
+  frasi etichettate prima dell'esecuzione. Dopo la seconda prova sono state corrette ancora le cadute accidentali e le frasi mancate: quella
+  parte è tarata, non validata.
+- **Dopo la prova finale** la banca è stata riesportata con lo stesso modello per correggere errori di traduzione (maiuscole portoghesi perse, «che tu
+  abbia contattato»). La prova finale non è stata ripetuta.

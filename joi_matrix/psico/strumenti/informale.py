@@ -28,9 +28,20 @@ def cortesia_nascosta(L, en, t):
     return any(DOM_EN.search(a) and VERBO3[L].search(b) and not TU_FORTE[L].search(b) for a, b in zip(qe, qt))
 def formale(L, en, t): return bool(RF[L].search(t)) or bool(TU.search(en)) and not RI[L].search(t) or cortesia_nascosta(L, en, t)
 TRATTINO = re.compile(r"\s[-–—]\s")
+# OPUS-MT portoghese perde le maiuscole accentate: «⁇ s vezes», «⁇ ptimo». Si rimettono le parole sicure; ogni altro ⁇ si toglie.
+PERSE = [(r"s(?= )", "Às"), (r"(p?tim[oa]s?)\b", r"Ó\1"), (r"ndia\b", "Índia"), (r"leo\b", "Óleo"), (r"culos\b", "Óculos"), (r"(ltim[oa]s?)\b", r"Ú\1"),
+         (r"(nic[oa])\b", r"Ú\1"), (r"(?=(medida|noite|espera|procura|tua|praia)\b)", "À ")]
+def maiuscole(t):
+    if "⁇" not in t: return t
+    for a, b in PERSE: t = re.sub(r"(?<![^\s\"'«“(])⁇ *" + a, b, t)
+    return re.sub(r" +([.,!?])", r"\1", re.sub(r"  +", " ", re.sub(r" ?⁇ ?", " ", t))).strip()
+# «I'm glad you reached out» reso alla lettera
+CONTATTO = [(r"che tu abbia contattato\b", "che tu me ne parli"), (r"\bhayas contactado para obtener apoyo", "hayas buscado apoyo"), (r"de que hayas contactado\b", "de que me lo cuentes"),
+            (r"que tu aies contacté\b", "que tu m'en parles"), (r"por teres contactado\b", "por me teres contado")]
 def spazi(en, t):
     """OPUS-MT stacca a volte i segni: «¿ Cómo», «ont - ils», «a - t - il». I trattini si riuniscono solo se l'inglese non ne ha."""
-    t = re.sub(r"([¿¡])\s+", r"\1", t)
+    t = re.sub(r"([¿¡])\s+", r"\1", maiuscole(t))
+    for a, b in CONTATTO: t = re.sub(a, b, t)
     if not TRATTINO.search(en): t = re.sub(r"(?<=[^\W\d]) - (?=[^\W\d])", "-", t)
     return t
 SENZA_GENERE = {

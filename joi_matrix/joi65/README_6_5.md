@@ -662,6 +662,26 @@ non un generatore di testo. Tutto in `sft/`, raccontato in `sft/LEGGIMI.md`; pro
 - **Difetti noti:** risposte biografiche residue di Persona-Chat, ruoli di SODA, errori di traduzione, nessuna vera
   barzelletta, frasi senza senso spesso sopra la soglia di fiducia.
 
+## 16. Joi 6.5.6: l'ambito psicologico (ascolto e crisi in sette lingue)
+
+Joi ascolta chi racconta una difficoltà, segue il filo per più turni e, se qualcuno parla di suicidio, autolesionismo o
+violenza subita, dà prima di tutto i numeri di aiuto del suo paese. **Non è una terapeuta.** Tutto in `psico/`, raccontato
+in `psico/LEGGIMI.md`; protocollo e deviazioni in `psico/PROTOCOLLO.md`; la pagina esce dalla 6.5.5 con `psico/strumenti/psi656.py`.
+
+- **Dati:** MentalChat16K (MIT), counsel-chat (MIT dichiarata; il permesso del sito d'origine non è verificabile), CACTUS (GPL, solo i dialoghi).
+  Psy-Insight è escluso: la sua parte inglese è copiata da libri sotto copyright. L'inglese è tradotto in locale con OPUS-MT e reso col «tu».
+- **Modello:** codificatore doppio con incorporamento proprio, che legge la frase, l'ultima risposta di Joi e le due frasi precedenti;
+  teste lineari per il disagio e 27 temi; circa 6000 risposte per lingua.
+- **Test, una volta sola** (Recall@1 fra 100 candidate): it 0,356, en **0,523**, es 0,376, fr 0,363, de 0,325, nl 0,349, pt 0,383; la 6.5.5
+  sugli stessi dati 0,133–0,216.
+- **Disagio in frasi brevi scritte a mano** (cieca): 6–8 prese su 10 per lingua, un falso allarme in tutto.
+- **Crisi** (regole scritte a mano). Prima prova indipendente insufficiente (fr 37 e de 39 su 91); regole rifatte; seconda prova su frasi nuove:
+  **90–96 su 97** in ogni lingua. Troppo prudenti con chi teme di farsi male cadendo: corretto dopo, quindi tarato e non validato.
+- **Nella pagina vera:** nessun errore, risposte sul mondo identiche alla 6.5.5. La memoria della seduta non viene salvata.
+- **Corretto anche nella 6.5.5:** le maiuscole accentate perse nella banca portoghese («⁇ s vezes» → «Às vezes»).
+- **Limiti:** regole non validate da clinici; lingue non inglesi tradotte a macchina, test compreso; stile da testi sintetici («Sembra che…»); i
+  numeri di aiuto (controllati il 22/12/2026) vanno ricontrollati a ogni versione.
+
 ## Ricostruire
 
 ```
@@ -683,6 +703,8 @@ python3 strumenti/omeostasi653.py Joi_6_5_2_vista_brain512_corpo_gpl-3.0.html /p
 python3 strumenti/rsa654.py Joi_6_5_3_omeostasi_physiomodel_gpl-3.0.html Joi_6_5_4_pragmatica_rsa_gpl-3.0.html
 # 8) Joi 6.5.5: le conversazioni (dati, traduzione, addestramento ed esportazione: sft/LEGGIMI.md, «Riprodurre»)
 python3 strumenti/sft655.py Joi_6_5_4_pragmatica_rsa_gpl-3.0.html /percorso/esportato Joi_6_5_5_conversazioni_sft_gpl-3.0.html
+# 9) Joi 6.5.6: l'ambito psicologico (psico/LEGGIMI.md, «Rifare tutto»)
+python3 psico/strumenti/psi656.py Joi_6_5_5_conversazioni_sft_gpl-3.0.html /percorso/psico/esportato Joi_6_5_6_psicologia_gpl-3.0.html
 ```
 
 ## Licenze
@@ -699,4 +721,6 @@ python3 strumenti/sft655.py Joi_6_5_4_pragmatica_rsa_gpl-3.0.html /percorso/espo
   (CC BY 4.0), Persona-Chat (MIT), SODA (CC BY 4.0), Conversation Chronicles (CC BY 4.0), ProsocialDialog (CC BY 4.0);
   traduzioni con i modelli OPUS-MT dell'Università di Helsinki (CC BY 4.0) eseguiti con CTranslate2 (MIT, solo come
   strumento). Attribuzioni anche nella pagina, in testa a `sft655.js`. Empathetic Dialogues (CC BY-NC 4.0) è esclusa.
+- Dati dell'ambito psicologico (6.5.6), opere derivate (selezione, filtri, traduzione): CACTUS (GPL), MentalChat16K (MIT), counsel-chat
+  (MIT dichiarata), traduzioni OPUS-MT (CC BY 4.0). Psy-Insight ed ESConv sono esclusi.
 - Le licenze della parte 6.4 restano quelle del README della 6.4.
