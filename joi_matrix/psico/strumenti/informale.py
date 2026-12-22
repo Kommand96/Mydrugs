@@ -40,6 +40,9 @@ def ritraduci_informali(L, en_t, Traduttore):
     mal = [en for en, t in en_t.items() if formale(L, en, t)]
     tr = Traduttore(L); voc = json.load(open(os.path.join(os.environ.get('JOI_MT', '/home/user/hannah/mt'), 'en-' + L, 'shared_vocabulary.json')))
     vieta = [[p] for p in voc if p.startswith('▁') and RF[L].fullmatch(p[1:]) and p[1:] not in ('ihr', 'state', 'vi') or L == 'fr' and p == 'vous' or L == 'de' and p in ('▁Sie', '▁Ihnen')]
+    # anche le parole di cortesia che il vocabolario spezza («A|vete»): si vieta la sequenza intera
+    PAROLE = {'it': 'avete siete potete potreste sentite pensate volete avreste sareste vorreste credete notate provate trovate ricordate immaginate vostro vostra vostri vostre eravate avevate prova', 'es': 'usted ustedes puede podría su sus vuestro os', 'fr': 'vous votre vos avez êtes pouvez pourriez sentez pensez voulez aimeriez seriez aviez étiez', 'de': 'Sie Ihnen Ihr Ihre Ihren Ihrem Ihrer', 'nl': 'u uw uzelf jullie', 'pt': 'vocês senhor senhora vosso vossa'}[L].replace(' prova', '').split()
+    vieta += [q for w in PAROLE for v in {w, w[0].upper() + w[1:]} for q in [tr.tgt.encode(v, out_type=str)] if len(q) > 1]
     pz = [(i, separa_emoji(p)[0]) for i, en in enumerate(mal) for p in proposizioni(en)]; pz = [x for x in pz if x[1]]; o = sorted(range(len(pz)), key=lambda k: len(pz[k][1]))
     toks = [([tr.pre] if tr.pre else []) + tr.src.encode(pz[k][1], out_type=str)[:200] + ['</s>'] for k in o]
     out = tr.tr.translate_batch(toks, beam_size=4, max_batch_size=32, batch_type='examples', max_decoding_length=256, no_repeat_ngram_size=4, suppress_sequences=vieta)

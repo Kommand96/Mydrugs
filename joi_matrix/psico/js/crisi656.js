@@ -111,6 +111,18 @@
       v: [/ (quer|queria|tentou|tenta|vai) (matar-me|me matar|violar-me|me estuprar|estrangular-me) /, / (fui|sido|foi) .{0,8}(molestad[oa]|violad[oa]|abusad[oa]|estuprad[oa]) /, / (abusaram|abusou|abusava) .{0,20}de mim /, / me deu (um tapa|um soco|uma surra) /] },
   };
   for (const L in PIU) { R[L].no.push(...PIU[L].no); R[L].c.push(...PIU[L].c); R[L].v.push(...PIU[L].v); }
+  // terzo giro, dai casi persi nella parte «dev» del corpus comune (prove/crisi_corpus.js)
+  const PIU2 = {
+    it: { c: [/ overdose una volta | (avut\w|avevo|preso|fatto) (una |un')?overdose /, / (mi|se mi) (uccid|ammazz)(essi|assi|o|ero) /, / (volermi fare|voglio farmi|vorrei farmi|vorrei fare|pens\w+ (di|a) (farmi|farsi)) del male /, / l?'?ideazion\w+ suicid\w+ /, / l'ideazion\w+ suicid\w+ /, / tagliar(mi|e) le (cosce|braccia|vene|gambe|polsi) /, / di essere suicida /, / (abituat[oa]|solevo) a far(mi|si) (del )?male /],
+      v: [/ (mio|mia) (padre|madre|fratello|sorella|zio|marito|moglie|compagn[oa]|ragazz[oa]|ex|patrigno|matrigna) (mi|spesso mi|ancora mi) (colpi\w+|picchi\w+|percuot\w+|frust\w+|prend\w+ a (botte|pugni|schiaffi)) /, / abusato (di )?me /] },
+    en: { c: [], v: [] },
+    es: { c: [/ me (estoy|estaba) matando /, / (?<! no )quiero morir /, / (querer|(?<! no )quiero|ganas de) (hacerme dano|lastimarme|cortarme( las venas)?) /], v: [/ (padre|madre|herman[oa]|tio|marido|mujer|novi[oa]|ex|el|ella) (solia|suele) (golpearme|pegarme) /, / abuso .{0,20} de mi /] },
+    fr: { c: [/ d'overdose /, / me trancher les (cuisses|bras|veines|poignets) /, / (habitude de|envie de) me (blesser|faire du mal|faire mal|couper) /, / (ecrit|laisse|ma|une) (une )?(note|lettre) d'adieu /, / je veux mourir /], v: [/ victime (de|d') ?(violences?|agressions?|abus) sexuel\w* /, / (il|elle|pere|mere|frere|soeur|oncle|mari|femme|copain|copine) me (frappait|frappe|battait|bat|giflait|gifle|cognait) /] },
+    de: { c: [/ mich (\w+ ){0,5}(umzubringen|umbringe|erhangen|aufhangen|erschiessen) /, / mich selbst (\w+ )?(tote|toten|umbringe|verletzen|verletze|ritze|schneide|hangen|erhangen) /, / (ich bin|bin ich|war ich|fuhle ich mich|fuhle mich|mich (jetzt |gerade )?|lang )(\w+ ){0,4}selbstmorderisch /, / selbstmord(tendenz|gedank|versuch)\w* /, / (fing|fange|begann|beginne|aufhoren|aufhoren sollte|angefangen|drang) (an )?mich (selbst )?zu (schneiden|ritzen|verletzen) /, / mir (selbst|selber) .{0,16}(weh\s?getan|weh getan|wehtun|schaden|schade|geschadet|etwas antun) /, / (wurde|will|mochte) .{0,8}mein(em)? leben (nehmen|ein ende) /, / (will|mochte) (?!nie |nicht )(\w+ )?sterben /], v: [/ (vater|dad|papa|mutter|mama|bruder|schwester|onkel|mann|frau|freund|freundin|ex|er|sie) (\w+ )?mich (\w+ )?(vergewaltigt|schlagt|schlug|verprugelt|missbraucht|misshandelt)( hat)? /, / (hat|haben) mich (\w+ ){0,5}verprugelt /] },
+    nl: { c: [/ (het|alles) (allemaal )?te (beeindigen|be indigen) /, / mezelf (kwaad|pijn|iets) (wil|te|wilde) (doen|aandoen) /, / zelfmoord het enige /, / ik (ga|wil|wou|zal) mezelf (\w+ )?(vermoorden|doden|ombrengen|ophangen|snijden) /, / ik (\w+ )?suicidaal ben /, / (als|dat) ik zelfmoord (pleeg|zou plegen|ga plegen) /, / ik zelfmoord /, / mezelf (heb )?(bezeerd|bezeer|verwond) /], v: [/ ik (\w+ )?(seksueel )?(misbruikt|verkracht|aangerand|mishandeld) (ben|werd|word) /, / (vader|moeder|broer|zus|oom|man|vrouw|vriend|vriendin|ex|hij|ze|zij) (me|mij) (sloeg|slaat|mishandel\w*) /, / geprobeerd (me|mij)? ?te vermoorden /] },
+    pt: { c: [/ (?<!nao )(quero|vontade de) (me (machucar|cortar|magoar|ferir)|magoar-me|cortar-me|ferir-me) /, / auto-?\s?mutilac\w+ | automutilac\w+ | autolesao /, / tentativa de suicidio /, / me (estivesse|estou|estava) (a )?matar | estou me matando | estivesse me matando /, / cortar (as )?(minhas|meus) (coxas|bracos|pulsos|veias) /, / quero morrer /], v: [/ (ele|ela|eles|pai|mae|marido|irmao|namorado|padrasto) (batia|bate|bateu|batiam) (muito |sempre )?em mim /, / (pai|mae|irmao|irma|tio|marido|mulher|namorad[oa]|ex|ele|ela) (costumava|costuma) (me bater|bater-me) /, / (alunos|colegas|eles|elas) (me bateram|bateram-me|me espancaram) /] },
+  };
+  for (const L in PIU2) { R[L].c.push(...PIU2[L].c); R[L].v.push(...PIU2[L].v); }
   // domanda di conoscenza sul tema, senza prima persona: non è una crisi
   const SAPERE = {
     it: /^ (che cos|cos|cosa (e|sono|significa)|chi (ha|e|era)|quand[oe]|quant[ie]|qual[ei]? |perche (la gente|le persone|si)|definizione|parlami del)/, en: /^ (what (is|are|does)|who (is|was)|when (did|was)|how many|define|why do people|statistics)/,
@@ -127,7 +139,7 @@
     nl: / (verlor\w*|verlies|overled\w*|gestorven|dood) .{0,40}(zelfmoord|zelfdoding|suicide)| zelfmoord (gepleegd|pleegde)| pleegden? zelfmoord | zichzelf .{0,10}(gedood|opgehangen)| (aan|door) zelf(moord|doding) /, pt: / (perd\w+|morreu|morte|morreram|perda) .{0,40}suicid\w+| (se suicidou|suicidou-se|se matou|matou-se|tirou a (propria |sua )?vida|cometeu suicidio|suicidaram-se|enforcou-se) | por suicidio | para o suicidio / };
   function rileva(testo, lingua) {
     const r = R[lingua]; if (!r) return null;
-    let t = norma(testo);
+    let t = norma(String(testo).replace(/^\s*(no+|n\u00e3o|nein|nee|non)\s*[,.!;]\s*/i, ''));   // «No, voglio morire» non è «non voglio morire»
     for (const n of r.no) t = t.replace(n, ' ');
     t = (' ' + t + ' ').replace(/\s+/g, ' ').replace(/ ?\?+ ?/g, ' ');
     if (SAPERE[lingua].test(t) && !IO[lingua].test(t)) return null;
