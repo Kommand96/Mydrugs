@@ -4,6 +4,7 @@ import sys, os, json, gzip, struct, collections, multiprocessing as mp
 import numpy as np
 QUI = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [QUI, os.path.join(QUI, '..', '..', 'sft', 'prove')]
 import dati_psi as D, esporta_psi as X
+from leggi_psi import leggi
 from dati_psi import C, A
 from parita_rif import carica
 PARTE = os.environ.get('JOI_PARTE', 'test')
@@ -12,19 +13,13 @@ ARG = {'parenting': ['figli', 'famiglia'], 'children-adolescents': ['figli', 'fa
        'relationship-dissolution': ['coppia'], 'anxiety': ['ansia'], 'depression': ['umore'], 'trauma': ['trauma'], 'domestic-violence': ['trauma'], 'anger-management': ['rabbia'], 'self-esteem': ['autostima'], 'substance-abuse': ['dipendenze'],
        'addiction': ['dipendenze'], 'grief-and-loss': ['lutto'], 'workplace-relationships': ['lavoro', 'capo'], 'eating-disorders': ['corpo'], 'lgbtq': ['identita'], 'human-sexuality': ['identita'], 'social-relationships': ['amici', 'solitudine'], 'sleep-improvement': ['sonno'], 'stress': ['ansia']}
 def norm(x): return x / np.maximum(np.linalg.norm(x, axis=1, keepdims=True), 1e-6)
-def pesi(p, d):
-    b = gzip.open(os.path.join(p, 'modello.bin.gz')).read(); lh = struct.unpack('<I', b[:4])[0]; meta = json.loads(b[4:4 + lh]); o = (4 + lh + 3) & ~3; W = {}
-    for n, k in meta['pesi']: W[n] = np.frombuffer(b, '<f4', k, o); o += 4 * k
-    for n in ('Wu', 'Wp', 'Wh', 'Wr'): W[n] = W[n].reshape(d, meta['k'])
-    return meta, W, np.frombuffer(b, np.int8, C.D * len(W['tb']), o).reshape(C.D, -1).astype(np.float32) * W['ts']
-
 def una(L):
-    meta, W, T8 = G['psi']; E, (Vu, Vp, Vr) = G['v655']; te = D.coppie(L, (PARTE,)); un, ca = A.candidati(te); d = {'n': len(te)}
-    H = lambda t: np.asarray(C.matrice(t) @ E, np.float32)
-    Hu, Hp, Hh, Hb = [H([x[k] for x in te]) for k in ('u', 'p', 'h', 'ub')]; Ru = H(un)
+    meta, W, T8, Ep = G['psi']; E, (Vu, Vp, Vr) = G['v655']; te = D.coppie(L, (PARTE,)); un, ca = A.candidati(te); d = {'n': len(te)}
+    Xs = [C.matrice([x[k] for x in te]) for k in ('u', 'p', 'h', 'ub')] + [C.matrice(un)]
+    Hu, Hp, Hh, Hb, Ru = [np.asarray(x @ Ep, np.float32) for x in Xs]; Ou, Op, _, Ob, Or = [np.asarray(x @ E, np.float32) for x in Xs]
     def r(c, R): return A.riassunto(A.rango(np.einsum('nd,nkd->nk', norm(c), norm(R)[ca])), te)
     d['joi_656'] = r(Hu @ W['Wu'] + Hp @ W['Wp'] + Hh @ W['Wh'], Ru @ W['Wr']); d['joi_656_frase_sola'] = r(Hb @ W['Wu'], Ru @ W['Wr'])
-    d['joi_655'] = r(Hu @ Vu + Hp @ Vp, Ru @ Vr); d['joi_655_frase_sola'] = r(Hb @ Vu, Ru @ Vr)
+    d['joi_655'] = r(Ou @ Vu + Op @ Vp, Or @ Vr); d['joi_655_frase_sola'] = r(Ob @ Vu, Or @ Vr)
     d['idf'] = A.riassunto(A.valuta_base(te, un, ca, list({x['r'] for x in D.coppie(L, ('train',))})), te)
     P = lambda t: 1 / (1 + np.exp(-(np.asarray(C.matrice(t) @ T8) + W['tb'])))
     # cancello: battute psicologiche del test contro chiacchiere del test (6.5.5), stesse definizioni di esporta_psi.py
@@ -43,7 +38,7 @@ def una(L):
 
 G = {}
 def main():
-    c655, cp, usc = sys.argv[1:4]; m, E, V = carica(os.path.join(c655, 'modello.bin.gz')); G['v655'] = (E, V); G['psi'] = pesi(cp, E.shape[1]); LL = D.lingue_pronte()
+    c655, cp, usc = sys.argv[1:4]; m, E, V = carica(os.path.join(c655, 'modello.bin.gz')); G['v655'] = (E, V); z = leggi(cp); G['psi'] = z if z[3] is not None else (*z[:3], E); LL = D.lingue_pronte()
     with mp.get_context('fork').Pool(min(4, len(LL))) as pool: R = dict(pool.imap_unordered(una, LL, chunksize=1))
     json.dump({'parte': PARTE, 'nota': 'lingue diverse dall\'inglese: test tradotto a macchina; 100 candidate (1 vera + 99 a caso)', 'lingue': {L: R[L] for L in LL}}, open(usc, 'w'), indent=1, ensure_ascii=False)
     for L in LL:

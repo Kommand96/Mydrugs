@@ -126,10 +126,10 @@ def main():
         soglie[L] = float(np.quantile(mx, 0.05))
         rap.setdefault('banche', {})[L] = {'risposte': len(testi), 'fonti': dict(collections.Counter(x[3] for x in v)), 'scarti': dict(sca)}
     pesi = [('Wu', m.Wu), ('Wp', m.Wp), ('Wh', m.Wh), ('Wr', m.Wr), ('ts', ws), ('tb', b)]
-    meta = {'versione': '6.5.6', 'k': int(m.Wu.shape[1]), 'temi': T.NOMI, 'implica': [sum(1 << T.NOMI.index(j) for j in T.IMPLICA.get(k, [])) for k in T.NOMI], 'forti': [T.NOMI.index(k) for k in T.FORTI], 'soglie': soglie, 'soglie_temi': st, 'soglia_disagio': s1, 'soglia_seguito': s2, 'pesi': [[n, int(w.size)] for n, w in pesi]}
+    conE = 'E' in np.load(pm)
+    meta = {'versione': '6.5.6', 'D': C.D, 'dE': int(q.shape[1]) if conE else 0, 'k': int(m.Wu.shape[1]), 'temi': T.NOMI, 'implica': [sum(1 << T.NOMI.index(j) for j in T.IMPLICA.get(k, [])) for k in T.NOMI], 'forti': [T.NOMI.index(k) for k in T.FORTI], 'soglie': soglie, 'soglie_temi': st, 'soglia_disagio': s1, 'soglia_seguito': s2, 'pesi': [[n, int(w.size)] for n, w in pesi]}
     h = json.dumps(meta).encode(); testa = struct.pack('<I', len(h)) + h; testa += b'\0' * (-len(testa) % 4)
-    gzip.open(os.path.join(usc, 'modello.bin.gz'), 'wb', 9).write(testa + b''.join(w.astype('<f4').tobytes() for _, w in pesi) + Wq.tobytes())
-    if m.modo == 'B' or 'E' in np.load(pm): np.savez(os.path.join(usc, 'E_quantizzata.npz'), q=q, sc=sc)
+    gzip.open(os.path.join(usc, 'modello.bin.gz'), 'wb', 9).write(testa + b''.join(w.astype('<f4').tobytes() for _, w in pesi) + Wq.tobytes() + (q.tobytes() + sc.astype('<f4').tobytes() if conE else b''))
     rap.update(soglia_disagio=s1, soglia_seguito=s2, soglie=soglie); json.dump(rap, open(os.path.join(usc, 'rapporto.json'), 'w'), indent=1, ensure_ascii=False); print(json.dumps(rap, indent=1, ensure_ascii=False))
 
 if __name__ == '__main__': main()

@@ -6,7 +6,7 @@
  *   Traduzioni locali con OPUS-MT (Università di Helsinki), CC BY 4.0. Modifiche: selezione, taglio, filtri, traduzione.
  * Joi NON è una terapeuta: non fa diagnosi, non parla di farmaci, e per le crisi c'è prima di tutto crisi656.js.
  *   c = norm(Wu·H(utente) + Wp·H(precedente di Joi) + Wh·H(ultime due frasi dell'utente))   r = norm(Wr·H(risposta))
- *   H(testo) è quella di JoiSFT (sft655.js), stessi pesi E. Regressioni logistiche sulle stesse caratteristiche danno P(disagio) e i temi.
+ *   H(testo) ha le caratteristiche di JoiSFT (sft655.js); i pesi E sono propri (modo B) o quelli della 6.5.5 (modo A). Regressioni logistiche sulle stesse caratteristiche danno P(disagio) e i temi.
  * Una risposta entra fra le candidate solo se i suoi temi sono fra quelli già toccati dall'utente e se non presuppone
  * una conversazione più avanzata di quella in corso.
  */
@@ -21,7 +21,8 @@
     const lh = new DataView(u8.buffer, u8.byteOffset, u8.byteLength).getUint32(0, true);
     const meta = JSON.parse(new TextDecoder().decode(u8.subarray(4, 4 + lh))); let o = (4 + lh + 3) & ~3; const m = { meta };
     for (const [nome, n] of meta.pesi) { const a = new Float32Array(n); new Uint8Array(a.buffer).set(u8.subarray(o, o + 4 * n)); o += 4 * n; m[nome] = a; }
-    m.T = new Int8Array(u8.buffer, u8.byteOffset + o, u8.byteLength - o);   // teste: D x (1 + temi), int8 con una scala per uscita
+    const nT = meta.D * m.tb.length; m.T = new Int8Array(u8.buffer, u8.byteOffset + o, nT); o += nT;   // teste: D x (1 + temi), int8 con una scala per uscita
+    if (meta.dE) { m.E = new Int8Array(u8.buffer, u8.byteOffset + o, meta.D * meta.dE); o += meta.D * meta.dE; m.sc = new Float32Array(meta.D); new Uint8Array(m.sc.buffer).set(u8.subarray(o, o + 4 * meta.D)); }   // modo B: vettori propri
     return m;
   }
   const usaModello = m => (M = m);
@@ -41,9 +42,15 @@
     if (!inCorso[L]) inCorso[L] = (async () => { await prepara(); return bancaDa(L, JSON.parse(new TextDecoder().decode(await S.blocco('j656_banca_' + L))), await S.blocco('j656_vett_' + L)); })().finally(() => { delete inCorso[L]; });
     return inCorso[L];
   }
+  // somma dei vettori delle caratteristiche: quelli addestrati per l'ascolto se ci sono, altrimenti quelli della 6.5.5
+  function Hv(t) {
+    if (!M.E) return S.Hvec(t); const d = M.meta.dE, h = new Float32Array(d), f = S.caratteristiche(t || ''), w = f.length ? 1 / Math.sqrt(f.length) : 0;
+    for (const j of f) for (let i = 0, o = j * d, s = w * M.sc[j]; i < d; i++) h[i] += s * M.E[o + i];
+    return h;
+  }
   function piu(h, W, out) { const d = h.length, k = out.length; for (let i = 0; i < d; i++) { const x = h[i]; if (x) for (let j = 0, o = i * k; j < k; j++) out[j] += x * W[o + j]; } }
   function contesto(u, p, h) {
-    const c = new Float32Array(M.meta.k); piu(S.Hvec(u), M.Wu, c); if (p) piu(S.Hvec(p), M.Wp, c); if (h) piu(S.Hvec(h), M.Wh, c);
+    const c = new Float32Array(M.meta.k); piu(Hv(u), M.Wu, c); if (p) piu(Hv(p), M.Wp, c); if (h) piu(Hv(h), M.Wh, c);
     let s = 0; for (const x of c) s += x * x; s = Math.max(Math.sqrt(s), 1e-6); return c.map(x => x / s);
   }
   // teste lineari sulle caratteristiche con hash (le stesse di JoiSFT): [disagio, temi…], probabilità
