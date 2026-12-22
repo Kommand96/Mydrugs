@@ -19,7 +19,7 @@ def traduzioni(L, cartella=PSFT):
         for l in open(p): d = json.loads(l); t[d['en']] = ritocca(L, d['t'])
     pi = os.path.join(cartella, f'informali_{L}.json')      # risposte ritradotte col tu (informale.py)
     if os.path.exists(pi): t.update(json.load(open(pi)))
-    return t
+    return {en: N.spazi(en, x) for en, x in t.items()}
 
 def lingue_pronte():
     n = len({t for l in open(os.path.join(PSFT, 'conversazioni.jsonl')) for _, t in json.loads(l)['turni']})

@@ -13,7 +13,26 @@ I = {
  'fr': r"\b(tu|te|toi|ton|ta|tes)\b|\bt'", 'de': r"\b(du|dich|dir|dein\w*|[Dd]u)\b", 'nl': r"\b(je|jij|jou|jouw|jezelf)\b", 'pt': r"."}
 RF = {L: re.compile(r, 0 if L == 'de' else re.I) for L, r in F.items()}; RI = {L: re.compile(r, re.I) for L, r in I.items()}
 TU = re.compile(r"(?<!thank )\b(you|your|yourself|you're|you've)\b", re.I)
-def formale(L, en, t): return bool(RF[L].search(t)) or bool(TU.search(en)) and not RI[L].search(t)
+# «¿Alguna vez se ha tomado…?», «Ha mai notato…?»: cortesia senza pronome. Si guarda domanda per domanda, dove l'inglese chiede «have / do / could you».
+DOM_EN = re.compile(r"\b(have|had|do|did|are|were|can|could|would|will|might|if) you\b", re.I)
+VERBO3 = {
+ 'es': re.compile(r"\b(ha|había|habría|puede|podría|estaría|está|cree|siente|tiene|quiere|piensa|recuerda|nota|se siente|haría|diría|gustaría|sería|es|considera|considerado)\b", re.I),
+ 'it': re.compile(r"\b(ha|aveva|avrebbe|può|potrebbe|sarebbe|crede|sente|vuole|pensa|ricorda|nota|farebbe|direbbe|vorrebbe|riesce|considera)\b", re.I)}
+TU_FORTE = {
+ 'es': re.compile(r"\b(tú|tu|tus|te|ti|contigo|has|habías|habrías|eres|eras|estás|estabas|tienes|tenías|puedes|podrías|podías|sientes|sentías|crees|piensas|quieres|querías|estarías|serías|harías|dirías|notas|recuerdas|haces|vas|ves|sabes|\w+(aste|iste|ías|arte|erte|irte|ándote|éndote))\b", re.I),
+ 'it': RI['it']}
+def cortesia_nascosta(L, en, t):
+    if L not in VERBO3: return False
+    qe = [x for x in re.findall(r"[^.?!]*\?", en)]; qt = [x for x in re.findall(r"[^.?!]*\?", t)]
+    if len(qe) != len(qt): return False
+    return any(DOM_EN.search(a) and VERBO3[L].search(b) and not TU_FORTE[L].search(b) for a, b in zip(qe, qt))
+def formale(L, en, t): return bool(RF[L].search(t)) or bool(TU.search(en)) and not RI[L].search(t) or cortesia_nascosta(L, en, t)
+TRATTINO = re.compile(r"\s[-–—]\s")
+def spazi(en, t):
+    """OPUS-MT stacca a volte i segni: «¿ Cómo», «ont - ils», «a - t - il». I trattini si riuniscono solo se l'inglese non ne ha."""
+    t = re.sub(r"([¿¡])\s+", r"\1", t)
+    if not TRATTINO.search(en): t = re.sub(r"(?<=[^\W\d]) - (?=[^\W\d])", "-", t)
+    return t
 SENZA_GENERE = {
  'it': [(r"\b([Ss])ei dispost[oa] ad? ", r"te la senti di "), (r"\b([Ss])aresti (dispost|pront)[oa] ad? ", "te la sentiresti di "), (r"\b[Tt]i sei sentit[oa]\b", "ti sentivi"), (r"\b[Nn]on sei (il |l')?(sol[oa]|unic[oa])( in questo)?\b(?! (che|a)\b)", "non devi affrontarlo in solitudine")],
  'es': [(r"\bestarías dispuest[oa] a ", "te animarías a "), (r"\bestás dispuest[oa] a ", "te animas a "), (r"\bno estás sol[oa]( en esto)?\b", "no tienes que afrontarlo en soledad")],
