@@ -1,6 +1,6 @@
 const fs = require('fs'), z = require('zlib'), [c655, cp, casi] = process.argv.slice(2), g = p => { const b = z.gunzipSync(fs.readFileSync(p)); return new Uint8Array(b.buffer.slice(b.byteOffset, b.byteOffset + b.length)); };
 let src = fs.readFileSync(__dirname + '/../../sft/js/sft655.js', 'utf8').replace('root.JoiSFT = { LINGUE,', 'root.JoiSFT = { Hvec, blocco, LINGUE,'); (0, eval)(src);
-require('../js/crisi656.js'); require('../js/psi656.js');
+require('../js/crisi656.js'); require('../js/apri656.js'); require('../js/psi656.js');
 JoiSFT.usaModello(JoiSFT.daBuffer(g(c655 + '/modello.bin.gz'))); const M = JoiPsi.usaModello(JoiPsi.daBuffer(g(cp + '/modello.bin.gz')));
 for (const L of JoiSFT.LINGUE) if (fs.existsSync(`${cp}/banca_${L}.json.gz`)) JoiPsi._bancaDa(L, JSON.parse(z.gunzipSync(fs.readFileSync(`${cp}/banca_${L}.json.gz`))), g(`${cp}/vettori_${L}.bin.gz`));
 let ok = 0, dP = 0, dc = 0; const C = JSON.parse(fs.readFileSync(casi));

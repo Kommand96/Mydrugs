@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # Joi 6.5.6: l'ambito psicologico (ascolto in sette lingue) e le risposte alle crisi. GPL-3.0.
-# Innesta nella pagina della 6.5.5: js/crisi656.js, js/psi656.js, i dati j656_* e i punti d'ingresso nei due rami
+# Innesta nella pagina della 6.5.5: js/crisi656.js, js/apri656.js, js/psi656.js, i dati j656_* e i punti d'ingresso nei due rami
 # (italiano e altre lingue). Ordine: crisi prima di tutto; ascolto dopo il gioco/corpo/dialogo, ma al posto della frase
 # d'empatia fissa della 6.4 e prima di mondo, conoscenza e conversazione della 6.5.5.
 # Uso: python3 psi656.py <pagina 6.5.5> <cartella esportata> <uscita.html>
@@ -19,7 +19,7 @@ def main():
         else: h = h.replace(a, b)
     # 1. moduli e ciò che serve di JoiSFT
     rep("  root.JoiSFT = { LINGUE,", "  root.JoiSFT = { Hvec, blocco, LINGUE,")
-    rep('function renderDiag(d) {', rd(os.path.join(SEDE, 'js', 'crisi656.js')) + rd(os.path.join(SEDE, 'js', 'psi656.js')) + '''
+    rep('function renderDiag(d) {', rd(os.path.join(SEDE, 'js', 'crisi656.js')) + rd(os.path.join(SEDE, 'js', 'apri656.js')) + rd(os.path.join(SEDE, 'js', 'psi656.js')) + '''
 // 6.5.6: la voce di Joi (personalità, valenza, feedback) pesa anche le risposte d'ascolto
 function psi656Molt(it) { const p = it ? currentPersonality() : null, g = p ? p.gamma() : 0;
   return t => (p ? p.moltiplicatore(t, g) : 1) * Math.max(0.05, 1 + 0.4 * (valence.get(t) || 0)) * Math.max(0.25, 1 + 0.25 * (externalFeedback.get(t) || 0)); }

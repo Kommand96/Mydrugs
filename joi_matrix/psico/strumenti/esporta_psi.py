@@ -8,7 +8,7 @@ from dati_psi import C, A
 from addestra_psi import ModelloPsi, BASE
 from esporta import quantizza
 HSFT = '/home/user/hannah/sft'; SEDE = os.path.join(QUI, '..')
-NEG_VIA = {'umore', 'ansia', 'autostima', 'lutto', 'trauma', 'rabbia', 'sonno', 'salute'}   # nelle chiacchiere: frasi forse di disagio, non usate come negativi
+NEG_VIA = {'umore', 'ansia', 'autostima', 'lutto', 'trauma', 'rabbia', 'sonno', 'salute', 'rottura', 'solitudine'}   # nelle chiacchiere: frasi forse di disagio, non usate come negativi
 
 SCARTATI = set(json.load(open(os.path.join(SEDE, 'dati', 'brani_scartati.json')))['brani'])
 def norma(X): return X / np.maximum(np.linalg.norm(X, axis=1, keepdims=True), 1e-6)
@@ -30,6 +30,7 @@ def chiacchiere(L, parti, n, seme):
 
 FR = re.compile(r'(?<=[.!?…])\s+')
 IO = re.compile(r"\b(I|I'm|I've|me|my|myself)\b")
+PENA = re.compile(r"\b(hard|rough|tough|bad|terrible|awful|horrible|worst) (day|time|week|night|year)|difficult|struggl\w*|miss (him|her|them|my)|upset|hurt\w*|disappoint\w*|embarrass\w*|lost|terribl[ey]|awful|suffer\w*|devastat\w*|heartbr\w*|nobody|no one|pressure|regret\w*|cr(y|ied|ying)|tears|bother\w*|problems?|trouble|feel(ing)? (bad|down|low|off|horrible))\b", re.I)   # nelle chiacchiere: forse disagio, né positivi né negativi
 def esempi(L, parti, n, seme):
     """(testo, disagio 1/0/-1=non usare, temi, inglese). Battute intere E frasi singole: nei dati psicologici le battute sono
     lunghe e il cancello imparava la lunghezza (sulle frasi corte scritte a mano ne perdeva 8 su 12)."""
@@ -46,7 +47,7 @@ def esempi(L, parti, n, seme):
             if 3 <= w <= 25: out.append((t, 1 if k and IO.search(en) and '?' not in en else -1, k, en))
     for t, en in chiacchiere(L, parti, n, seme):
         for a, b in [(t, en)] + list(spezza(t, en)):
-            tm = T.temi(b); out.append((a, -1 if NEG_VIA & set(tm) else 0, tm, b))
+            tm = T.temi(b); out.append((a, -1 if NEG_VIA & set(tm) or PENA.search(b) else 0, tm, b))
     if 'train' in parti:
         inn = json.load(open(os.path.join(SEDE, '..', 'sft', 'dati', 'cancello_innocue.json')))['frasi'][L]
         dom = json.load(open(os.path.join(SEDE, 'dati', 'domande_neutre.json')))[L]
@@ -109,7 +110,7 @@ def main():
         voci = {}; sca = collections.Counter()
         for x in D.coppie(L):
             en = x['en_r']
-            if not T.idonea(en, fr) or x['fonte'] != 'cactus' and not T.brano_ok(en, fr): sca['filtro'] += 1; continue
+            if not T.idonea(en, fr, 0.03) or x['fonte'] != 'cactus' and not T.brano_ok(en, fr): sca['filtro'] += 1; continue
             if L != 'en' and chrf.get(en, 0) < 0.45: sca['ritraduzione_lontana'] += 1; continue
             if T.congedo(en): sca['congedo'] += 1; continue
             if T.concreto(en): sca['particolari_mai_detti'] += 1; continue

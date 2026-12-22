@@ -1,7 +1,7 @@
 // Conversazioni di prova col modulo (senza pagina). Uso: node dialoghi.js <esportato 6.5.5> <esportato psi> [lingue]
 const fs = require('fs'), z = require('zlib'), path = require('path'), [c655, cp, ll] = process.argv.slice(2), g = p => { const b = z.gunzipSync(fs.readFileSync(p)); return new Uint8Array(b.buffer.slice(b.byteOffset, b.byteOffset + b.length)); };
 (0, eval)(fs.readFileSync(path.join(__dirname, '../../sft/js/sft655.js'), 'utf8').replace('root.JoiSFT = { LINGUE,', 'root.JoiSFT = { Hvec, blocco, LINGUE,'));
-require('../js/crisi656.js'); require('../js/psi656.js');
+require('../js/crisi656.js'); require('../js/apri656.js'); require('../js/psi656.js');
 JoiSFT.usaModello(JoiSFT.daBuffer(g(c655 + '/modello.bin.gz'))); JoiPsi.usaModello(JoiPsi.daBuffer(g(cp + '/modello.bin.gz')));
 const D = {
   it: [["Oggi mi sento triste, il mio esame è andato male", "Sento di aver deluso i miei genitori", "Sì, succede ogni volta che prendo un brutto voto", "Forse potrei parlarne con mia sorella"], ["Il mio capo mi ha urlato contro di nuovo", "Ho paura di perdere il lavoro", "Non dormo più la notte"], ["Mio nonno è morto e mi manca tantissimo", "Non faccio che piangere"], ["Mi sento sempre sola", "Non ho amici con cui uscire", "Ho paura che gli altri mi giudichino"]],

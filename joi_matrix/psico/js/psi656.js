@@ -12,7 +12,7 @@
  */
 (function (root) {
   'use strict';
-  const S = root.JoiSFT, CR = root.JoiCrisi;
+  const S = root.JoiSFT, CR = root.JoiCrisi, AP = root.JoiApri;
   let M = null, caricando = null; const banche = {}, inCorso = {};
   const sedute = new Map();        // id della conversazione -> { turni, attiva, utente: [], temi: Map, crisi, ... }
   const stato = { usi: 0, crisi: 0, ultimo: null, P: null };
@@ -93,7 +93,7 @@
     nl: 'Vergeet niet dat ik een programma ben en geen psycholoog: als dit al een tijdje op je drukt, kan praten met een huisarts of psycholoog echt helpen.',
     pt: 'Lembra-te de que sou um programa, não uma psicóloga: se isto te pesa há algum tempo, falar com um médico ou um psicólogo pode mesmo ajudar.' };
 
-  function seduta(id) { let s = sedute.get(id); if (!s) { s = { turni: 0, attiva: false, freddi: 0, utente: [], temi: 0, recenti: [], ultima: '', crisi: null, volteCrisi: 0, ricordato: false }; sedute.set(id, s); } return s; }
+  function seduta(id) { let s = sedute.get(id); if (!s) { s = { turni: 0, attiva: false, freddi: 0, utente: [], temi: 0, recenti: [], ultima: '', lutto: 0, generiche: 0, rottura: false, crisi: null, volteCrisi: 0, ricordato: false }; sedute.set(id, s); } return s; }
 
   // crisi: sincrona, senza modello né banche, prima di ogni altro ramo
   function crisi(testo, L, id) {
@@ -114,13 +114,20 @@
   async function ascolta(testo, L, id, opz = {}) {
     if (!S.LINGUE.includes(L)) return null;
     await prepara(); const s = seduta(id), P = teste(testo); stato.P = P[0];
-    const m = M.meta, aperta = apre(testo, L, P, opz.emozione), segue = s.attiva && P[0] >= m.soglia_seguito[L];
-    if (soloSapere(testo, L) || !(aperta || segue)) { if (s.attiva && ++s.freddi >= 2) { s.attiva = false; s.turni = 0; s.utente = []; s.temi = 0; } return null; }
+    const m = M.meta, ap = AP ? AP.tipo(testo, L) : null, aperta = !!ap || apre(testo, L, P, opz.emozione), segue = s.attiva && P[0] >= m.soglia_seguito[L];
+    if (!ap && soloSapere(testo, L) || !(aperta || segue)) { if (s.attiva && ++s.freddi >= 2) { s.attiva = false; s.turni = 0; s.utente = []; s.temi = 0; s.lutto = 0; s.rottura = false; } return null; }
+    // risposta scritta a mano: lutto (le prime due), separazione (la prima), o ascolto generico se la banca non ha niente di adatto
+    const bit = (...n) => n.reduce((a, k) => { const t = m.temi.indexOf(k); return t < 0 ? a : a | 1 << t | m.implica[t]; }, 0);
+    const mano = (t, come) => { s.attiva = true; s.freddi = 0; s.turni++; s.utente.push(testo); if (s.utente.length > 6) s.utente.shift(); s.recenti.push(t); s.ultima = t; stato.usi++;
+      stato.ultimo = { testo: t, cos: 1, fonte: 'scritta a mano (' + come + ')', usata: true, temi: m.temi.filter((_, i) => s.temi >> i & 1), turno: s.turni, P: P[0] }; return { testo: t, atto: 'ascolto', cos: 1, fonte: 'mano', P: P[0] }; };
+    if (ap === 'lutto' && !s.lutto || s.lutto === 1) { for (const t of temiDi(P)) s.temi |= 1 << t | m.implica[t]; s.temi |= bit('lutto', 'umore'); return mano(AP.testi('lutto', L)[s.lutto++], 'lutto'); }
+    if (ap === 'rottura' && !s.rottura) { for (const t of temiDi(P)) s.temi |= 1 << t | m.implica[t]; s.temi |= bit('rottura', 'coppia'); s.rottura = true; return mano(AP.testi('rottura', L)[0], 'separazione'); }
     await banca(L);
     let temi = s.temi; for (const t of temiDi(P)) temi |= 1 << t | M.meta.implica[t];   // la madre fa parte della famiglia: «famiglia» è ammesso, «nonna» no
     const fase = s.crisi && s.crisi.passati <= 4 ? 1 : s.turni + 1;
     const cand = migliori(L, testo, s.attiva ? s.ultima : '', s.utente.slice(-2).join(' '), { temi, fase, escludi: s.recenti });
-    if (!cand.length || cand[0].cos < m.soglie[L]) { stato.ultimo = { testo: cand[0] && cand[0].testo, cos: cand[0] ? cand[0].cos : 0, usata: false }; return null; }
+    if (!cand.length || cand[0].cos < m.soglie[L]) { stato.ultimo = { testo: cand[0] && cand[0].testo, cos: cand[0] ? cand[0].cos : 0, usata: false };
+      const g = AP && aperta ? AP.testi('aperta', L) : []; if (s.generiche >= g.length) return null; s.temi = temi; return mano(g[s.generiche++], 'generica'); }
     // non cominciare due volte di fila con le stesse parole («Sembra che tu…»); i brani tolti da risposte lunghe (counsel, MentalChat) valgono un po' meno dei turni di dialogo
     const inizio = t => S.gettoni(t).slice(0, 2).join(' '), molt = opz.moltiplicatore || (() => 1), via = new Set(s.recenti.slice(-2).map(inizio));
     const punti = cand.map(c => c.cos - (via.has(inizio(c.testo)) ? 0.06 : 0) - (c.fonte === 'cactus' ? 0 : 0.04)), max = Math.max(...punti);
