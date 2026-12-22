@@ -2,6 +2,12 @@
  * Codificatore doppio addestrato in sft/strumenti/addestra.py (numpy, gradienti scritti a mano) su coppie
  * (battuta dell'utente [+ battuta precedente di Joi] -> risposta) da Hannah-Datasets (Persona-Chat, SODA,
  * Conversation Chronicles, personalità) e da allenai/prosocial-dialog, tradotte in locale con OPUS-MT.
+ * Attribuzioni (i dati nei blocchi j655_* ne sono opere derivate: selezione, «Hannah» -> «Joi», traduzione, filtri):
+ *   Hannah-Datasets (HannahTeam), fase 2 e fase 3 personalità, CC BY 4.0 — https://huggingface.co/datasets/HannahTeam/Hannah-Datasets
+ *   Persona-Chat (Zhang et al. 2018, ParlAI), MIT · SODA (Kim et al. 2023), CC BY 4.0 · Conversation Chronicles
+ *   (Jang et al. 2023), CC BY 4.0 · ProsocialDialog (Kim et al. 2022, allenai/prosocial-dialog), CC BY 4.0
+ *   Traduzioni: modelli OPUS-MT (Tiedemann & Thottingal 2020, Università di Helsinki), CC BY 4.0, eseguiti con CTranslate2.
+ *   Escluse: Empathetic Dialogues (CC BY-NC 4.0). Dettagli: sft/LEGGIMI.md nel repository degli strumenti.
  *   contesto c = norm(Wu·H(utente) + Wp·H(precedente))   risposta r = norm(Wr·H(risposta))
  *   H(testo) = Σ E[caratteristica] / √n   (parole, coppie di parole, n-grammi di caratteri 3-4; hash FNV-1a)
  * Le caratteristiche sono identiche a sft/strumenti/caratteristiche.py (prove/parita.js lo verifica).

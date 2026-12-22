@@ -1,6 +1,6 @@
 # Stato del progetto Joi (MATRIX) — per riprendere nella prossima chat
 
-Aggiornato il 20/12/2026 (Joi 6.5.4) sul branch `claude/wizardly-volta-3v2388`; la 6.5 era al commit `6fb70f6`.
+Aggiornato il 22/12/2026 (Joi 6.5.5) sul branch `claude/wizardly-volta-3v2388`; la 6.5 era al commit `6fb70f6`.
 
 ## Regole di lavoro
 - Rispondere in italiano.
@@ -106,3 +106,27 @@ Aggiornato il 20/12/2026 (Joi 6.5.4) sul branch `claude/wizardly-volta-3v2388`; 
   - nessuna validazione contro persone: α (1 nelle scale, 3 nel parlante sì/no) non è tarato;
   - l'ascoltatore della (4) sbaglia le espressioni d'incertezza (vedi `rsa/LEGGIMI.md`): Joi usa quello della credenza;
   - già nella 6.5.3: «ciao, come ti chiami?» → «Non ne sono sicura»; «adoro la pizza» → risposta in spagnolo.
+
+## Joi 6.5.5 (22/12/2026): le conversazioni umane — Hannah-Datasets e SFT in sette lingue
+- **Pagina:** `Joi_6_5_5_conversazioni_sft_gpl-3.0.html`, 624,9 MB, dalla 6.5.4 con
+  `python3 strumenti/sft655.py <pagina 6.5.4> <cartella esportata> <uscita>`. Non è nel repository né su Hugging Face
+  (la pubblica l'utente). Nella sessione la pagina stava in `/home/user/joi65/`; dati, traduzioni e modello in
+  `/home/user/hannah/` (fuori dal repository: si rifanno con `sft/LEGGIMI.md`, «Riprodurre»; la traduzione richiede ore).
+- **Dove sta il lavoro:** cartella `sft/` (strumenti, js/sft655.js, prove, dati, risultati) con `sft/LEGGIMI.md` e
+  `sft/PROTOCOLLO.md`; sezione 15 di `joi65/README_6_5.md`.
+- **Scelte dell'utente:** recupero addestrato (non generazione); tutti i dati compatibili; persona intera, anche romantica
+  (Hannah → Joi).
+- **Modello:** codificatore doppio, caratteristiche hash (2^18 × 256, int8 nella pagina), proiezioni 256→192, InfoNCE;
+  7 lingue insieme; epoca 2 su 5 scelta sulla validazione.
+- **Misure:** test (una volta) Recall@1 en 0,606, altre lingue 0,473–0,488, base di Joi 0,18–0,21; parità Python/JS
+  2163 casi su 2163 (cancello compreso); pagina vera senza errori, mondo identico alla 6.5.4.
+- **Deviazioni dichiarate:** soglia di fiducia (5° percentile del miglior coseno); cancello di Prosocial a rete con 50
+  richieste innocenti scritte a mano; nella pagina soglia del cancello 0,3 invece di 0,7 (scelta dopo la verifica,
+  quindi non cieca); filtri biografici della banca allargati dopo il test.
+- **Punti aperti:**
+  - nessuna misura su testo di madrelingua (test tradotto a macchina);
+  - le frasi senza senso superano spesso la soglia di fiducia;
+  - «Do you know a good joke?» riceve ancora una predica; Joi non racconta vere barzellette (dati assenti);
+  - residui biografici di Persona-Chat e ruoli di SODA nella banca;
+  - la risposta addestrata non passa per il modello RSA né per la memoria HRR;
+  - niente WebAssembly (non serve: un prodotto scalare di 192 numeri per risposta).

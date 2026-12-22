@@ -635,6 +635,33 @@ costi, ascoltatore pragmatico, prior sui referenti. Tutto in `rsa/`, raccontato 
 - **Nella conversazione:** il gioco delle facce, le implicature scalari, i gusti con il loro grado, le spiegazioni delle
   proprie risposte.
 
+## 15. Joi 6.5.5: le conversazioni umane (Hannah-Datasets, addestramento supervisionato in sette lingue)
+
+Joi ha imparato a **scegliere la risposta** a una battuta fra circa 80 000 risposte di conversazioni vere o generate,
+in ognuna delle sue sette lingue. È un codificatore doppio addestrato con InfoNCE in numpy (gradienti scritti a mano),
+non un generatore di testo. Tutto in `sft/`, raccontato in `sft/LEGGIMI.md`; protocollo e deviazioni in
+`sft/PROTOCOLLO.md`; la pagina esce dalla 6.5.4 con `strumenti/sft655.py`.
+
+- **Dati:** Hannah-Datasets (Persona-Chat, SODA, Conversation Chronicles, personalità di Hannah → Joi, anche le
+  categorie romantiche) e l'originale allenai/prosocial-dialog (in Hannah i contesti di Prosocial sono corrotti). Esclusi:
+  Empathetic Dialogues (CC BY-NC), il set RAG, «scrivimi in inglese». Scritte da persone: 13% delle risposte inglesi,
+  26% nelle altre lingue; riviste da persone (Prosocial) 21% / 16%; il resto è sintetico.
+- **Sette lingue:** l'inglese è tradotto in locale con OPUS-MT (CTranslate2) in it, es, fr, de, nl, pt; il modello è
+  addestrato su tutte insieme, con la stessa divisione per conversazione. Controllo indipendente con la ritraduzione
+  (chrF); le battute di Joi sono volte al femminile in it, es, fr, pt.
+- **Test, una volta sola** (Recall@1 fra 100 candidate; a caso 0,01): en **0,606**, it 0,474, es 0,478, fr 0,473,
+  de 0,478, nl 0,488, pt 0,483; la base di Joi (copertura di parole con IDF) 0,18–0,21. Il test delle lingue tradotte è
+  tradotto anch'esso: non è una misura su madrelingua.
+- **Cancello di Prosocial:** le prese di distanza da frasi offensive entrano solo se una piccola rete sul vettore di
+  contesto giudica la frase problematica (P ≥ 0,3); addestrata anche su richieste innocenti scritte a mano, perché nei dati
+  «joke» è quasi sempre offensivo. Verifica a mano (non cieca): offensive con presa di distanza 6–8 su 8 per lingua,
+  innocenti con presa di distanza 1–4 su 12.
+- **Nella pagina vera:** nessun errore, risposte sul mondo identiche alla 6.5.4; la banca italiana è pronta in meno di
+  0,1 s; 25 frasi di prova su 43 cambiano risposta, soprattutto quelle che prima finivano in «I'm reading you in
+  English…» o in un saggio dell'enciclopedia. Pagina da 624,9 MB.
+- **Difetti noti:** risposte biografiche residue di Persona-Chat, ruoli di SODA, errori di traduzione, nessuna vera
+  barzelletta, frasi senza senso spesso sopra la soglia di fiducia.
+
 ## Ricostruire
 
 ```
@@ -652,6 +679,10 @@ python3 strumenti/se652.py Joi_6_5_1_brain512_corpo_gpl-3.0.html previsione65_6_
 # 6) Joi 6.5.3: l'omeostasi. Prima il corpo (OpenModelica + Emscripten), poi l'innesto.
 (cd omeostasi && EMSDK=/percorso/emsdk strumenti/prepara_librerie.sh && EMSDK=/percorso/emsdk strumenti/costruisci_corpo.sh)
 python3 strumenti/omeostasi653.py Joi_6_5_2_vista_brain512_corpo_gpl-3.0.html /percorso/del/corpo Joi_6_5_3_omeostasi_gpl-3.0.html
+# 7) Joi 6.5.4: la pragmatica (RSA)
+python3 strumenti/rsa654.py Joi_6_5_3_omeostasi_physiomodel_gpl-3.0.html Joi_6_5_4_pragmatica_rsa_gpl-3.0.html
+# 8) Joi 6.5.5: le conversazioni (dati, traduzione, addestramento ed esportazione: sft/LEGGIMI.md, «Riprodurre»)
+python3 strumenti/sft655.py Joi_6_5_4_pragmatica_rsa_gpl-3.0.html /percorso/esportato Joi_6_5_5_conversazioni_sft_gpl-3.0.html
 ```
 
 ## Licenze
@@ -664,4 +695,8 @@ python3 strumenti/omeostasi653.py Joi_6_5_2_vista_brain512_corpo_gpl-3.0.html /p
 - `gnomon65.js` è un'opera derivata da gnomon-forecast 1.4.0 (Apache-2.0, compatibile con la GPL-3.0); la wheel originale serve solo alla prova di parità. Dettagli in `vendor/NOTICE.md`.
 - Physiomodel 1.0.0 sta sotto «Physiomodel License 1.0», che è la GPL-3.0 per chiunque non sia un partner commerciale dell'autore; Physiolibrary 2.3.2 sotto BSD 3-Clause; OpenModelica sotto OSMC-PL o GPL-3.0 a scelta; Emscripten sotto MIT/NCSA.
 - `omeostasi/js/ctcs_hrrl.js` è una riscrittura dell'algoritmo dell'articolo CTCS-HRRL (IEEE TNNLS, CC BY 4.0), non del suo codice.
+- Dati delle conversazioni (6.5.5), opere derivate (selezione, «Hannah» → «Joi», traduzione, filtri): Hannah-Datasets
+  (CC BY 4.0), Persona-Chat (MIT), SODA (CC BY 4.0), Conversation Chronicles (CC BY 4.0), ProsocialDialog (CC BY 4.0);
+  traduzioni con i modelli OPUS-MT dell'Università di Helsinki (CC BY 4.0) eseguiti con CTranslate2 (MIT, solo come
+  strumento). Attribuzioni anche nella pagina, in testa a `sft655.js`. Empathetic Dialogues (CC BY-NC 4.0) è esclusa.
 - Le licenze della parte 6.4 restano quelle del README della 6.4.
