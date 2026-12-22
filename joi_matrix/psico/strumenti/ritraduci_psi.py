@@ -3,7 +3,7 @@
 # Uso: python3 ritraduci_psi.py it es fr de nl pt
 import sys, os, json
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import dati_psi as D, temi as T
+import dati_psi as D, temi as T, informale as N
 from traduci import Traduttore
 from traduci_corpus import proposizioni, separa_emoji, ritocca
 from ritraduci import chrf
@@ -20,9 +20,14 @@ ris = [t for t in dict.fromkeys(t for c in conv for r, t in c['turni'] if r == '
 crisi = json.load(open(os.path.join(D.B, 'crisi_dataset_en.json')))
 print('risposte idonee', len(ris), flush=True)
 for L in sys.argv[1:]:
+    pr = os.path.join(D.PSFT, f'ritraduzioni_{L}.jsonl')
+    if os.path.exists(pr) and sum(1 for _ in open(pr)) == len(ris): print(L, 'già fatto', flush=True); continue
     pc = os.path.join(D.B, f'crisi_dataset_{L}.json')
     if not os.path.exists(pc): json.dump([ritocca(L, t) for t in a_pezzi(Traduttore(L), [x['en'] for x in crisi])], open(pc, 'w'), ensure_ascii=False)
-    tr = D.traduzioni(L); T2 = Traduttore(L, verso=f'{L}-en'); bt = a_pezzi(T2, [tr[t] for t in ris])
+    grezze = {en: ritocca(L, t) for en, t in ((d['en'], d['t']) for d in map(json.loads, open(os.path.join(D.PSFT, f'traduzioni_{L}.jsonl'))))}
+    nuove, restano = N.ritraduci_informali(L, {t: grezze[t] for t in ris}, Traduttore)
+    json.dump(nuove, open(os.path.join(D.PSFT, f'informali_{L}.json'), 'w'), ensure_ascii=False); print(L, 'formali', len(nuove), 'ancora formali', restano, flush=True)
+    D.traduzioni.cache_clear(); tr = D.traduzioni(L); T2 = Traduttore(L, verso=f'{L}-en'); bt = a_pezzi(T2, [tr[t] for t in ris])
     with open(os.path.join(D.PSFT, f'ritraduzioni_{L}.jsonl'), 'w') as f:
         for en, b in zip(ris, bt): f.write(json.dumps({'en': en, 'bt': b, 'chrf': round(chrf(b, en), 4)}, ensure_ascii=False) + '\n')
     print(L, 'fatto', flush=True)

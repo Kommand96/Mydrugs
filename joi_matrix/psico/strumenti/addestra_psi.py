@@ -2,7 +2,7 @@
 #   contesto c = norm(Wu·H(utente) + Wp·H(precedente di Joi) + Wh·H(storia dell'utente))    risposta r = norm(Wr·H(risposta))
 # --modo A: E della 6.5.5 ferma, si addestrano solo le proiezioni (nella pagina: 0,8 MB). --modo B: si addestra anche E.
 # Gradienti scritti a mano (prove/gradiente_psi.py), InfoNCE simmetrica, lotti di una lingua sola.
-import sys, os, json, time, argparse, hashlib
+import sys, os, json, time, argparse, hashlib, multiprocessing as mp
 import numpy as np, scipy.sparse as sp
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import dati_psi as D
@@ -75,6 +75,9 @@ def valuta(m, l, VC):
     c = m.contesto(*X[:3]); R = m.risposta(C.matrice(uniche))
     return A.rango(np.einsum('nd,nkd->nk', c, R[cand]))
 
+def _mat(L):
+    m, modo, TR = _m; return [x if modo == 'B' else np.asarray(x @ m.E, np.float32) for x in matrici(TR[L]) + [C.matrice([x['ub'] for x in TR[L]])]]
+
 BASE = os.path.join('/home/user/hannah', 'sft', 'modello.npz')
 def main():
     ap = argparse.ArgumentParser()
@@ -85,8 +88,9 @@ def main():
     m = ModelloPsi(BASE, a.modo)
     TR = {L: D.coppie(L, ('train',), extra=True) for L in LL}; VA = {L: D.coppie(L, ('val',)) for L in LL}
     VC = {L: A.candidati(VA[L]) for L in LL}
-    M = {L: [x if a.modo == 'B' else np.asarray(x @ m.E, np.float32) for x in matrici(TR[L])] for L in LL}
-    MB = {L: (lambda x: x if a.modo == 'B' else np.asarray(x @ m.E, np.float32))(C.matrice([x['ub'] for x in TR[L]])) for L in LL}
+    global _m; _m = (m, a.modo, TR)
+    with mp.get_context('fork').Pool(4) as pool: r = dict(zip(LL, pool.map(_mat, LL, chunksize=1)))
+    M = {L: r[L][:4] for L in LL}; MB = {L: r[L][4] for L in LL}
     VB = {L: [dict(x, u=x['ub'], p='', h='') for x in VA[L]] for L in LL}
     rid = {L: np.array([int(hashlib.md5(x['r'].encode()).hexdigest()[:12], 16) for x in TR[L]]) for L in LL}
     print({L: (len(TR[L]), len(VA[L])) for L in LL}, f'{time.time()-t0:.0f}s', flush=True)

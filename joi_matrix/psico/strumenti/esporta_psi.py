@@ -1,6 +1,6 @@
 # Fase 6.5.6 — teste (disagio, temi), banche, soglie ed esportazione per la pagina. Solo addestramento e validazione, mai il test.
 # Uso: python3 esporta_psi.py <modello_psi.npz> <cartella uscita>
-import sys, os, json, gzip, struct, collections, re
+import sys, os, json, gzip, struct, collections, re, multiprocessing as mp
 import numpy as np, scipy.sparse as sp
 QUI = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, QUI)
 import dati_psi as D, temi as T
@@ -9,7 +9,6 @@ from addestra_psi import ModelloPsi, BASE
 from esporta import quantizza
 HSFT = '/home/user/hannah/sft'; SEDE = os.path.join(QUI, '..')
 NEG_VIA = {'umore', 'ansia', 'autostima', 'lutto', 'trauma', 'rabbia', 'sonno', 'salute'}   # nelle chiacchiere: frasi forse di disagio, non usate come negativi
-PRIMA = {L: re.compile(r, re.I) for L, r in {'it': r"\b(lei|suo|sua|suoi|sue|la ringrazio|signor\w*|voi|vostr\w+)\b", 'es': r"\b(usted(es)?|su|sus|vosotros|vuestr\w+)\b", 'pt': r"\b(voc[eê]s|senhor\w*|v[oó]s)\b"}.items()}
 
 def norma(X): return X / np.maximum(np.linalg.norm(X, axis=1, keepdims=True), 1e-6)
 def auc(p, y):
@@ -53,7 +52,10 @@ def esempi(L, parti, n, seme):
         out += [(t, 0, [], None) for t in inn * 10 + dom * 20]
     return out
 
-def lineare(X, Y, P, epoche=4, lr=0.5, lotto=256, seme=0, l2=1e-6):
+def prepara(L, parti, n, seme):
+    e = esempi(L, parti, n, seme); return C.matrice([x[0] for x in e]), e
+
+def lineare(X, Y, P, epoche=3, lr=0.5, lotto=1024, seme=0, l2=1e-6):
     """n regressioni logistiche sulle caratteristiche con hash (parole, coppie, pezzi di parola). Adagrad sparso. P = pesi (0 = ignorata)."""
     g = np.random.default_rng(seme); n = Y.shape[1]; W = np.zeros((X.shape[1], n), np.float32); G = np.full_like(W, 1e-4); b = np.zeros(n, np.float32); Gb = np.full(n, 1e-2, np.float32)
     for ep in range(epoche):
@@ -71,8 +73,9 @@ def main():
     nT = len(T.NOMI)
     def pacco(parti, n, seme):
         X, Y, P, Lx = [], [], [], []
-        for L in LL:
-            e = esempi(L, parti, n, seme); X.append(C.matrice([x[0] for x in e])); y = np.zeros((len(e), 1 + nT), np.float32); p = np.ones_like(y)
+        with mp.get_context('fork').Pool(min(4, len(LL))) as pool: dati = pool.starmap(prepara, [(L, parti, n, seme) for L in LL], chunksize=1)
+        for L, (Xl, e) in zip(LL, dati):
+            X.append(Xl); y = np.zeros((len(e), 1 + nT), np.float32); p = np.ones_like(y)
             for i, x in enumerate(e):
                 y[i, 0] = max(x[1], 0); p[i, 0] = x[1] >= 0
                 for k in x[2]: y[i, 1 + T.NOMI.index(k)] = 1
@@ -106,7 +109,8 @@ def main():
             en = x['en_r']
             if not T.idonea(en, fr) or x['fonte'] != 'cactus' and not T.brano_ok(en, fr): sca['filtro'] += 1; continue
             if L != 'en' and chrf.get(en, 0) < 0.45: sca['ritraduzione_lontana'] += 1; continue
-            if L in PRIMA and PRIMA[L].search(x['r']): sca['forma_di_cortesia'] += 1; continue
+            if L != 'en' and D.N.formale(L, en, x['r']): sca['forma_di_cortesia'] += 1; continue
+            if D.N.col_genere(L, x['r']): sca['genere_dell_utente'] += 1; continue
             k = C.normalizza(x['r']).strip()
             if k in voci: voci[k][2] = min(voci[k][2], x['turno']); continue
             voci[k] = [x['r'], en, x['turno'] if x['fonte'] == 'cactus' else 0, x['fonte']]

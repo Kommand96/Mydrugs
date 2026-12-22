@@ -8,6 +8,7 @@ import caratteristiche as C
 import addestra as A
 from femminile import femminile
 from traduci_corpus import ritocca
+import informale as N
 LINGUE = ['it', 'en', 'es', 'fr', 'de', 'nl', 'pt']
 
 @functools.lru_cache(None)
@@ -16,6 +17,8 @@ def traduzioni(L, cartella=PSFT):
     p = os.path.join(cartella, f'traduzioni_{L}.jsonl'); t = {}
     if os.path.exists(p):
         for l in open(p): d = json.loads(l); t[d['en']] = ritocca(L, d['t'])
+    pi = os.path.join(cartella, f'informali_{L}.json')      # risposte ritradotte col tu (informale.py)
+    if os.path.exists(pi): t.update(json.load(open(pi)))
     return t
 
 def lingue_pronte():
@@ -35,7 +38,7 @@ def coppie(L, parti=('train', 'val', 'test'), extra=False):
     for c in righe:
         if c['split'] not in parti: continue
         if tr is not None and not all(t in tr for _, t in c['turni']): continue
-        T = [(r, t if tr is None else femminile(tr[t], L) if r == 'a' else tr[t], t) for r, t in c['turni']]
+        T = [(r, t if tr is None else N.neutra(L, femminile(tr[t], L)) if r == 'a' else tr[t], t) for r, t in c['turni']]
         ut = []
         for i, (r, t, en) in enumerate(T):
             if r == 'a' and i and T[i - 1][0] == 'u':
