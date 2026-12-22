@@ -10,6 +10,7 @@ def lingua(a):
     L, mod, cart = a; import pickle
     m = A.Modello.carica(mod); con = bool(m.meta['args']['concetti']); P = pickle.load(open(os.path.join(S.V, f'pronti_{L}.pkl'), 'rb'))['M']; V = m.a(P['Aa'] if con else P['Aa'][:2])
     scrivi(os.path.join(cart, f'vettori_{L}.bin.gz'), np.clip(np.round(V * 127), -127, 127).astype(np.int8).tobytes())
+    scrivi(os.path.join(cart, f'parole_{L}.json.gz'), gzip.open(os.path.join(S.V, f'parole_{L}.json.gz')).read())
     B = S.banca(L); scrivi(os.path.join(cart, f'banca_{L}.json.gz'), j({'a': [[b['t'], b['d'], b['f']] for b in B]}))
     scrivi(os.path.join(cart, f'concetti_{L}.json.gz'), j({'vuote': sorted(S.vuote(L)), 't': S.tavola(L)})); return L, len(B), {n: os.path.getsize(os.path.join(cart, f'{n}_{L}.{e}.gz')) for n, e in (('vettori', 'bin'), ('banca', 'json'), ('concetti', 'json'))}
 def main():

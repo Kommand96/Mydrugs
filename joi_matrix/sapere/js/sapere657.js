@@ -133,20 +133,25 @@
   const DIRE = /(?:come si dice|how do (?:you|i) say|how to say|c[oó]mo se dice|comment dit-on|comment on dit|wie sagt man|wie heißt|hoe zeg je|como se diz)\s+[«"“'‘]?(.+?)[»"”'’]?\s+(?:in|en|auf|em|in het)\s+(?:het )?([\p{L}]+)/iu;
   const SINO = /(?:sinonim[oi] di|synonyms? (?:of|for)|sin[oó]nimos? de|synonymes? de|synonyme? (?:für|von)|synoniem(?:en)? (?:van|voor))\s+[«"“'‘]?(.+?)[»"”'’]?\s*\??$/iu;
   const DICE = { it: ['«{a}» in {n} si dice «{b}»{c}.', 'Parole vicine a «{a}»: {b}.', ' (anche {x})'], en: ['“{a}” in {n} is “{b}”{c}.', 'Words close to “{a}”: {b}.', ' (also {x})'], es: ['«{a}» en {n} se dice «{b}»{c}.', 'Palabras cercanas a «{a}»: {b}.', ' (también {x})'], fr: ['« {a} » en {n} se dit « {b} »{c}.', 'Mots proches de « {a} » : {b}.', ' (aussi {x})'], de: ['„{a}“ heißt auf {n} „{b}“{c}.', 'Ähnliche Wörter wie „{a}“: {b}.', ' (auch {x})'], nl: ['‘{a}’ is in het {n} ‘{b}’{c}.', 'Woorden die lijken op ‘{a}’: {b}.', ' (ook {x})'], pt: ['«{a}» em {n} diz-se «{b}»{c}.', 'Palavras próximas de «{a}»: {b}.', ' (também {x})'] };
+  const tavParole = {};
+  async function parola(l) { return tavParole[l] || (tavParole[l] = Object.assign(Object.create(null), JSON.parse(td.decode(await S().blocco('j657_parole_' + l))))); }
+  const usaParole = (l, t) => { tavParole[l] = Object.assign(Object.create(null), t); };
   async function parole(testo, l) {
     let m = DIRE.exec(testo);
     if (m) {
       const a = Object.keys(NOMI).find(x => new RegExp('^(?:' + NOMI[x] + ')$', 'iu').test(m[2])); if (!a || a === l) return null;
-      await tavola(l); await tavola(a); const k = S().gettoni(m[1].replace(/^(?:il|lo|la|i|gli|le|un|una|uno|the|an?|el|los|las|les?|der|die|das|ein|eine|de|het|een|os?|as?|um|uma)\s+|^l'/i, '')).join(' '), v = tavole[l].t[k]; if (!v) return null;
-      const piv = v[0], T = tavole[a], ris = []; 
-      if (a === 'en') ris.push(...piv.map((p, i) => [p, i])); else for (const x in T.t) { const y = T.t[x]; if (y[0][0] === piv[0] || (piv[1] && y[0][0] === piv[1])) ris.push([x, (y[0][0] === piv[0] ? 0 : 2) - y[2].length / 6 - (piv.slice(1).some(z => y[0].includes(z)) ? 1 : 0)]); }
-      ris.sort((x, y) => x[1] - y[1]); if (!ris.length) return null; const f = (T.scritto ? x => x : x => x), alt = ris.slice(1, 3).map(x => f(x[0]));
-      return { testo: DICE[l][0].replace('{a}', m[1]).replace('{n}', m[2]).replace('{b}', f(ris[0][0])).replace('{c}', alt.length ? DICE[l][2].replace('{x}', alt.join(', ')) : ''), tipo: 'traduzione' };
+      const k = S().gettoni(m[1].replace(/^(?:il|lo|la|i|gli|le|un|una|uno|the|an?|el|los|las|les?|der|die|das|ein|eine|de|het|een|os?|as?|um|uma)\s+|^l['’]/i, '')).join(' '), T = await parola(l), v = T[k]; if (!v) return null;
+      let ris = v[a]; if (!ris && v.en && a !== 'en' && l !== 'en') { const P = await parola('en'); for (const e of v.en) { const w = P[S().gettoni(e).join(' ')]; if (w && w[a]) { ris = w[a]; break; } } }   // passando dall'inglese
+      if (!ris) return null; const alt = ris.slice(1);
+      return { testo: DICE[l][0].replace('{a}', m[1]).replace('{n}', m[2]).replace('{b}', ris[0]).replace('{c}', alt.length ? DICE[l][2].replace('{x}', alt.join(', ')) : ''), tipo: 'traduzione' };
     }
     m = SINO.exec(testo); if (!m) return null; await tavola(l); const v = tavole[l].t[S().gettoni(m[1]).join(' ')]; if (!v || v[2].length < 1) return null;
     return { testo: DICE[l][1].replace('{a}', m[1]).replace('{b}', v[2].join(', ')), tipo: 'sinonimi' };
   }
 
+  // richieste di spiegazione anche senza punto interrogativo
+  const CHIEDE = /^\s*(?:(?:joi|please|por favor|per favore|bitte|s'il te pla[iî]t|alsjeblieft)[,\s]+)*(?:spiegami|mi spieghi|parlami d|definisci|definizione|explain|describe|define|definition|tell me about|expl[ií]came|explica|expl[ií]que|h[aá]blame de|definici[oó]n|explique|parle[- ]moi d|d[eé]fini|erkl[aä]r|erz[aä]hl mir etwas [uü]ber|definier|leg .+ uit\b|vertel me over|definitie|fala[- ]me d|me fale? d|defini[cç])/i;
+  const chiede = t => CHIEDE.test(t) || DIRE.test(t) || SINO.test(t);
   // ---------- risposta ----------
   async function rispondi(testo, l, opz = {}) {
     if (!LINGUE.includes(l)) return null; stato.usato = null;
@@ -157,7 +162,7 @@
     const tipo = tipoDomanda(testo), ff = componi(r, t.i, l, tipo);
     return segna({ testo: ff.join(' '), sentences: ff, titolo: t.titolo, url: url(l, t.titolo), ambito: banche[l].A[t.i][1], s: t.s, lingua: l, tipo: 'conoscenza', domanda: tipo, concetti: r.cc.map(c => c.v[0][0]) });
   }
-  function segna(r) { stato.usato = { titolo: r.titolo, s: r.s, domanda: r.domanda, concetti: r.concetti, tipo: r.tipo, url: r.url }; stato.usi++; stato.perLingua[r.lingua] = (stato.perLingua[r.lingua] || 0) + 1; return r; }
+  function segna(r) { stato.usato = { inizio: r.sentences[0], titolo: r.titolo, s: r.s, domanda: r.domanda, concetti: r.concetti, tipo: r.tipo, url: r.url }; stato.usi++; stato.perLingua[r.lingua] = (stato.perLingua[r.lingua] || 0) + 1; return r; }
   function linea() { const u = stato.ultimo; return (Object.keys(banche).map(l => l + ' ' + banche[l].N).join(', ') || 'non ancora letto') + ' · risposte ' + stato.usi + (u ? ` · ultimo: «${u.titolo}» ${u.s.toFixed(2)} (soglia ${u.soglia.toFixed(2)})` : ''); }
-  root.JoiSapere = { LINGUE, rispondi, cerca, concetti, carConcetti, vettDomanda, vettFrase, tipoDomanda, componi, parole, _parti: parti, _punti: punti, banca, prepara, daBuffer, usaModello, usaTavola, _bancaDa: bancaDa, _banche: banche, linea, stato };
+  root.JoiSapere = { LINGUE, chiede, rispondi, cerca, concetti, carConcetti, vettDomanda, vettFrase, tipoDomanda, componi, parole, usaParole, _parti: parti, _punti: punti, banca, prepara, daBuffer, usaModello, usaTavola, _bancaDa: bancaDa, _banche: banche, linea, stato };
 })(typeof window !== 'undefined' ? window : globalThis);
