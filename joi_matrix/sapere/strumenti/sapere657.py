@@ -28,8 +28,11 @@ function mostraFonte657(testo) {
 function renderDiag(d) {''')
     rep("    ['ascolto (6.5.6: ambito psicologico e crisi, 7 lingue)', JoiPsi.linea()],", "    ['ascolto (6.5.6: ambito psicologico e crisi, 7 lingue)', JoiPsi.linea()],\n    ['conoscenze avanzate (6.5.7: Wikipedia da MixtureVitae, concetti di ConceptNet, SFT, 7 lingue)', JoiSapere.linea()],")
     # ramo italiano
+    # domande aperte: il mondo della 6.4 tiene i sì/no; se l'argomento è nominato e c'è un articolo, risponde l'articolo
+    rep("(r.tipo === 'sn' || r.fiducia >= 0.45)) { mondoR = r; lastMondo = r; } }", "(r.tipo === 'sn' || r.fiducia >= 0.45) && (r.tipo === 'sn' || !await joiSapere657(text, 'it', true))) { mondoR = r; lastMondo = r; } }")
     rep("try { const k = await joiKnowledge6(text, 'it'); if (k)", "try { const k = await joiSapere657(text, 'it') || await joiKnowledge6(text, 'it'); if (k)")
     # altre lingue
+    rep("if (r && r.testo && (r.tipo === 'sn' || r.fiducia >= 0.25)) { respText = r.testo; lastMondo = r; }", "const k657 = !r || r.tipo !== 'sn' ? await joiSapere657(text, li.lang, true) : null;   // 6.5.7: domande aperte su un argomento nominato\n        if (k657) { lastKnowledge = { kind: 'kb', ...k657 }; respText = k657.sentences.join(' '); }\n        else if (r && r.testo && (r.tipo === 'sn' || r.fiducia >= 0.25)) { respText = r.testo; lastMondo = r; }")
     rep("      const k = await joiKnowledge6(text, li.lang, lastUserIntent !== 'domanda');", "      const k = (lastUserIntent === 'domanda' || JoiSapere.chiede(text) ? await joiSapere657(text, li.lang) : null) || await joiKnowledge6(text, li.lang, lastUserIntent !== 'domanda');")
     # «explain…», «háblame de…»: richieste senza punto interrogativo, prima della conversazione
     rep("if (sftX && sftX.fiducia && (lastUserIntent !== 'domanda' ||", "if (sftX && sftX.fiducia && !JoiSapere.chiede(text) && (lastUserIntent !== 'domanda' ||")
