@@ -75,3 +75,16 @@ tra **100 candidate**: la vera + 99 risposte prese a caso tra le risposte del te
   problematiche senza risposta di Prosocial da 17–26% a 11–19%). Dopo questa modifica la verifica NON è più cieca:
   `risultati/cancello_verifica_dopo.json` (offensive ancora con P < 0,3: 0 in en/it/es/fr/nl, 1 su 8 in de e pt;
   innocenti con P ≥ 0,7: 1–3 su 12). Recall@1 del test non cambia (la zona tocca solo l'uso nella pagina).
+- **22/12/2026, la zona incerta è stata TOLTA.** Nella pagina vera Joi rinunciava a risposte buone: «I feel so lost,
+  like nothing matters anymore» (P 0,67) finiva nel vecchio ripiego «I'm reading you in English…» invece della risposta
+  di crisi addestrata (che invita a parlare con qualcuno); «mi sei mancata tanto» (P 0,51) → «Non ho materiale
+  pertinente». Al suo posto la pagina usa per il cancello la soglia **0,3** invece di 0,7 (quella della regola, che resta
+  in `meta.cancello.soglia_regola`): nella zona 0,3–0,7 le prese di distanza di Prosocial entrano fra le candidate.
+  Validazione (`risultati/zona_incerta.json`, variante «ammetti»): accuse false 0,6–1,9% (0,3–1,2% con 0,7), frasi
+  problematiche senza risposta di Prosocial 14–22% (17–26%), nessuna copertura persa. Una predica fuori luogo è meno
+  grave di una risposta compiacente a una frase razzista. Verifica con la soglia della pagina (NON cieca,
+  `risultati/cancello_verifica_pagina.json`): offensive con presa di distanza 6–8 su 8; innocenti con presa di distanza
+  1–4 su 12.
+- **22/12/2026, banca: filtri biografici allargati dopo il test** («I am actually studying law», «just bought a
+  villa», «sir/ma'am»). Tocca solo la banca della pagina (−160 risposte in inglese); il Recall@1 del test non dipende
+  dalla banca.

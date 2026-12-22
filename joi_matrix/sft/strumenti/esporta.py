@@ -16,7 +16,11 @@ BIO = re.compile(r"\b(my (wife|husband|hubby|kids?|children|son|daughter|boyfrie
                  r"|\bI (live|lived|grew up) in\b|\bI'm (\d+|thirty|forty|fifty|sixty|twenty)\b|\byears old\b|\bmarried\b|\bdivorced?\b|\bwidow"
                  r"|\b(I was|I am|I'm) born\b|\bborn (a |as )?(male|female|boy|girl)\b|\bpregnant\b|\bI have (a|an|one|two|three|four|five|\d+) (kids?|children|sons?|daughters?|grandkids|grandchildren|husband|wife)\b"
                  r"|\b(I'm|I am) an? (mom|dad|mother|father|grandma|grandpa|grandmother|grandfather|widow|widower|retiree|veteran|student|nurse|teacher|doctor|lawyer|engineer|accountant|waitress|waiter|mechanic|cop|chef|writer|artist|musician|farmer|programmer|cashier|vegan|vegetarian)\b"
-                 r"|\b(unemployed|retired)\b|\bI (study|studied) (at|in)\b|\bmy (major|degree|college|university)\b)", re.I)
+                 r"|\b(unemployed|retired)\b|\bI (study|studied) (at|in)\b|\bmy (major|degree|college|university)\b"
+                 r"|\b(I'm|I am|I)( (actually|currently|still|also|now|really|\w+ly))? (study|studying|majoring) (law|medicine|engineering|nursing|biology|chemistry|physics|history|math|psychology|economics|business|art|music|computer science|for (my|an|the) (exam|degree|test))\b"
+                 r"|\b(in|at) (law|medical|nursing|graduate|grad|high|middle) school\b"
+                 r"|\bjust (bought|moved|got married|graduated)\b|\b(I'm|I am) new (in|to) (the|this) (area|neighbou?rhood|town|city)\b"
+                 r"|\b(sir|ma'am|madam|my lord|my lady|your majesty|your highness)\b)", re.I)
 CONSENTITE = {'I', 'Joi', 'OK', 'Ok', 'TV', 'Mr', 'Mrs', 'Ms', 'Dr', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday',
               'Sunday', 'January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November',
               'December', 'Christmas', 'English', 'Italian', 'Spanish', 'French', 'German', 'Dutch', 'Portuguese', 'God', 'Internet'}
@@ -70,14 +74,14 @@ def main():
     ap.add_argument('--soglie', default=None)
     ap.add_argument('--lingue', default=','.join(A.LINGUE))
     ap.add_argument('--chrf_min', type=float, default=0.0)
-    ap.add_argument('--astensione', type=float, default=None, help='limite basso della zona incerta del cancello (strumenti/zona_incerta.py)')
+    ap.add_argument('--soglia_cancello', type=float, default=None, help='sostituisce la soglia del cancello scelta dalla regola (che resta in soglia_regola): PROTOCOLLO.md')
     a = ap.parse_args()
     os.makedirs(a.uscita, exist_ok=True)
     m = A.Modello.carica(a.modello)
     q, sc = quantizza(m.E, m.usate)
     tar = json.load(open(a.soglie)) if a.soglie else {}
     meta = {'d': int(m.d), 'k': int(m.k), 'D_BIT': C.D_BIT, 'scala': float(m.meta['args']['scala']), 'soglie': tar.get('soglie'),
-            'pesi_fonte': tar.get('pesi_fonte', {}), 'cancello': dict(tar.get('cancello') or {}, **({'astensione': a.astensione} if a.astensione is not None and tar.get('cancello') else {})), 'versione': '6.5.5'}
+            'pesi_fonte': tar.get('pesi_fonte', {}), 'cancello': dict(tar.get('cancello') or {}, **({'soglia': a.soglia_cancello, 'soglia_regola': tar['cancello']['soglia']} if a.soglia_cancello is not None and tar.get('cancello') else {})), 'versione': '6.5.5'}
     n = scrivi_modello(m, q, sc, meta, os.path.join(a.uscita, 'modello.bin.gz'))
     print('modello', n, 'byte;', os.path.getsize(os.path.join(a.uscita, 'modello.bin.gz')), 'compresso')
     lingue = a.lingue.split(',')

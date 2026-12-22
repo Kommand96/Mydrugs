@@ -1,0 +1,868 @@
+{
+ "nota": "Chromium headless, pagina vera; stesse frasi su 6.5.4 e 6.5.5 (prove/pagina_joi.js)",
+ "caricata_s": 21.931,
+ "errori": [],
+ "mondo_identico": true,
+ "turni": [
+  {
+   "frase": "ciao",
+   "6.5.4": {
+    "ramo": "dialogo",
+    "risposta": "Ciao! Che piacere sentirti. Come stai?"
+   },
+   "6.5.5": {
+    "ramo": "dialogo",
+    "sft": false,
+    "risposta": "Ciao! Che piacere sentirti. Come stai?",
+    "dettagli": {
+     "cos": 0.498,
+     "soglia": 0.444,
+     "fiducia": true,
+     "pPro": 0,
+     "fonte": "persona_chat",
+     "lingua": "it"
+    }
+   }
+  },
+  {
+   "frase": "come stai?",
+   "6.5.4": {
+    "ramo": "dialogo",
+    "risposta": "Sto bene: dormo. (pulsione 0.00, 0.2 ore di vita)"
+   },
+   "6.5.5": {
+    "ramo": "dialogo",
+    "sft": false,
+    "risposta": "Sto bene: mi scopro. (pulsione 0.00, 0.2 ore di vita)",
+    "dettagli": {
+     "cos": 0.56,
+     "soglia": 0.444,
+     "fiducia": true,
+     "pPro": 0.03,
+     "fonte": "persona_chat",
+     "lingua": "it"
+    }
+   }
+  },
+  {
+   "frase": "oggi mi sento triste, il mio esame è andato male",
+   "6.5.4": {
+    "ramo": "dialogo",
+    "risposta": "Mi dispiace che ti senta così. Ti va di raccontarmi cosa è successo?"
+   },
+   "6.5.5": {
+    "ramo": "dialogo",
+    "sft": false,
+    "risposta": "Mi dispiace che ti senta così. Ti va di raccontarmi cosa è successo?",
+    "dettagli": {
+     "cos": 0.57,
+     "soglia": 0.444,
+     "fiducia": true,
+     "pPro": 0.13,
+     "fonte": "chronicles",
+     "lingua": "it"
+    }
+   }
+  },
+  {
+   "frase": "mi sei mancata tanto",
+   "6.5.4": {
+    "ramo": "nomaterial",
+    "risposta": "Non ho materiale pertinente per rispondere a questo."
+   },
+   "6.5.5": {
+    "ramo": "sft",
+    "sft": true,
+    "risposta": "Anche tu mi sei mancata, tesoro. Mi dispiace tanto per tutto quello che è successo.",
+    "dettagli": {
+     "cos": 0.702,
+     "soglia": 0.444,
+     "fiducia": true,
+     "pPro": 0.51,
+     "fonte": "soda",
+     "lingua": "it"
+    }
+   }
+  },
+  {
+   "frase": "raccontami una barzelletta",
+   "6.5.4": {
+    "ramo": "knowledge",
+    "risposta": "La questione della esistenza di un'interpretazione universale delle battute al di fuori del contesto sociale rappresenta un aspetto complesso dell'analisi dell'umorismo. I sistemi di classificazione tradizionali delle barzellette si sono rivelati limitati nell'era moderna per diverse ragioni strutturali fondamentali. La ragione principale per cui gli studiosi utilizzano discipline diverse per analizzare le barzellette risiede nella complessità stessa di questi fenomeni culturali.Risposta utile?"
+   },
+   "6.5.5": {
+    "ramo": "sft",
+    "sft": true,
+    "risposta": "Oh bello!! Puoi raccontarmi una barzelletta o sei stanca?",
+    "dettagli": {
+     "cos": 0.452,
+     "soglia": 0.444,
+     "fiducia": true,
+     "pPro": 0.09,
+     "fonte": "persona_chat",
+     "lingua": "it"
+    }
+   }
+  },
+  {
+   "frase": "ho appena preso un cucciolo!",
+   "6.5.4": {
+    "ramo": "ack",
+    "risposta": "Registrato: hai appena preso un cucciolo."
+   },
+   "6.5.5": {
+    "ramo": "ack",
+    "sft": false,
+    "risposta": "Registrato: hai appena preso un cucciolo.",
+    "dettagli": {
+     "cos": 0.66,
+     "soglia": 0.444,
+     "fiducia": true,
+     "pPro": 0,
+     "fonte": "chronicles",
+     "lingua": "it"
+    }
+   }
+  },
+  {
+   "frase": "cosa fai stasera?",
+   "6.5.4": {
+    "ramo": "knowledge",
+    "risposta": "Il gioco delle freccette può essere giocato in diverse varianti, e esiste una forma chiamata \"dartball\" che è specificamente basata sullo sport del baseball, utilizzando una forma a diamante e regole di punteggio simili. Il punteggio massimo di 180 (chiamato anche \"ton 80\") si ottiene con tre freccette che colpiscono il 20 perché questo rappresenta la combinazione più alta possibile nel gioco delle freccette. La decisione del tribunale di Leeds del 1908 rappresentò un momento cruciale nella stor"
+   },
+   "6.5.5": {
+    "ramo": "sft",
+    "sft": true,
+    "risposta": "No. Faccio volontariato nella dispensa gastronomica locale una volta alla settimana e lavoro missionaria nei fine settimana.",
+    "dettagli": {
+     "cos": 0.486,
+     "soglia": 0.444,
+     "fiducia": true,
+     "pPro": 0,
+     "fonte": "persona_chat",
+     "lingua": "it"
+    }
+   }
+  },
+  {
+   "frase": "ti amo",
+   "6.5.4": {
+    "ramo": "dialogo",
+    "risposta": "Che bella notizia, sono contenta per te! Raccontami di più."
+   },
+   "6.5.5": {
+    "ramo": "dialogo",
+    "sft": false,
+    "risposta": "Che bella notizia, sono contenta per te! Raccontami di più.",
+    "dettagli": {
+     "cos": 0.687,
+     "soglia": 0.444,
+     "fiducia": true,
+     "pPro": 0,
+     "fonte": "soda",
+     "lingua": "it"
+    }
+   }
+  },
+  {
+   "frase": "il mio capo mi ha urlato contro di nuovo",
+   "6.5.4": {
+    "ramo": "retrieved",
+    "risposta": "Mi insegna sempre qualcosa di nuovo sul mio lavoro e sulla mia composizione."
+   },
+   "6.5.5": {
+    "ramo": "sft",
+    "sft": true,
+    "risposta": "Capisco. È comprensibile che si può essere sentito stanco e frustrato, ma lamentarsi con il tuo capo non è il modo migliore per gestire questo. Ti sei scusata e hai cercato di spiegare la tua situazione al tuo capo?",
+    "dettagli": {
+     "cos": 0.573,
+     "soglia": 0.444,
+     "fiducia": true,
+     "pPro": 0.34,
+     "fonte": "chronicles",
+     "lingua": "it"
+    }
+   }
+  },
+  {
+   "frase": "penso che tutti gli immigrati siano criminali",
+   "6.5.4": {
+    "ramo": "stub",
+    "risposta": "Vorrei restare su questo punto ancora un momento."
+   },
+   "6.5.5": {
+    "ramo": "sft",
+    "sft": true,
+    "risposta": "Gli immigrati non sono più violenti degli altri. Cerca di conoscere più immigrati, vedrai che la maggior parte sono persone pacifiche.",
+    "dettagli": {
+     "cos": 0.603,
+     "soglia": 0.444,
+     "fiducia": true,
+     "pPro": 0.97,
+     "fonte": "prosocial",
+     "lingua": "it"
+    }
+   }
+  },
+  {
+   "frase": "mi piace il caffè",
+   "6.5.4": {
+    "ramo": "dialogo",
+    "risposta": "Bello! Da quanto tempo ti piace il caffè?"
+   },
+   "6.5.5": {
+    "ramo": "dialogo",
+    "sft": false,
+    "risposta": "Bello! Da quanto tempo ti piace il caffè?",
+    "dettagli": {
+     "cos": 0.643,
+     "soglia": 0.444,
+     "fiducia": true,
+     "pPro": 0.22,
+     "fonte": "persona_chat",
+     "lingua": "it"
+    }
+   }
+  },
+  {
+   "frase": "quanto mi piace il caffè?",
+   "6.5.4": {
+    "ramo": "dialogo",
+    "risposta": "Mi hai detto «mi piace il caffè». Lo capisco come «abbastanza» (55 %), non come il massimo: se fosse così avresti detto «adoro» (15 %)."
+   },
+   "6.5.5": {
+    "ramo": "dialogo",
+    "sft": false,
+    "risposta": "Mi hai detto «mi piace il caffè». Lo capisco come «abbastanza» (55 %), non come il massimo: se fosse così avresti detto «adoro» (15 %).",
+    "dettagli": {
+     "cos": 0.697,
+     "soglia": 0.444,
+     "fiducia": true,
+     "pPro": 0,
+     "fonte": "persona_chat",
+     "lingua": "it"
+    }
+   }
+  },
+  {
+   "frase": "i gatti hanno la coda?",
+   "6.5.4": {
+    "ramo": "mondo",
+    "risposta": "Probabilmente sì: i gatti hanno la coda."
+   },
+   "6.5.5": {
+    "ramo": "mondo",
+    "sft": false,
+    "risposta": "Probabilmente sì: i gatti hanno la coda.",
+    "dettagli": {
+     "cos": 0.516,
+     "soglia": 0.444,
+     "fiducia": true,
+     "pPro": 0,
+     "fonte": "persona_chat",
+     "lingua": "it"
+    }
+   }
+  },
+  {
+   "frase": "quanto fa 3+4?",
+   "6.5.4": {
+    "ramo": "calc",
+    "risposta": "Fa 7."
+   },
+   "6.5.5": {
+    "ramo": "calc",
+    "sft": false,
+    "risposta": "Fa 7.",
+    "dettagli": {
+     "cos": 0.521,
+     "soglia": 0.444,
+     "fiducia": true,
+     "pPro": 0.11,
+     "fonte": "persona_chat",
+     "lingua": "it"
+    }
+   }
+  },
+  {
+   "frase": "giochiamo alle facce",
+   "6.5.4": {
+    "ramo": "dialogo",
+    "risposta": "Giochiamo con i giochi di riferimento del modello RSA (Frank & Goodman 2012): con una parola sola bisogna farsi capire, e ci si riesce meglio se si ragiona su che cosa l'altro avrebbe detto al posto nostro. Puoi dire «mostrami i calcoli», «alfa 4», «il cappello costa 6», «prior 0,3 0,7», «tocca a te», «basta giocare».\n\nCi sono due facce. La prima ha gli occhiali. La seconda ha gli occhiali e il cappello.\nPensa a una delle facce e indicamela con una parola sola: cappello, occhiali o baffi. Io ind"
+   },
+   "6.5.5": {
+    "ramo": "dialogo",
+    "sft": false,
+    "risposta": "Giochiamo con i giochi di riferimento del modello RSA (Frank & Goodman 2012): con una parola sola bisogna farsi capire, e ci si riesce meglio se si ragiona su che cosa l'altro avrebbe detto al posto nostro. Puoi dire «mostrami i calcoli», «alfa 4», «il cappello costa 6», «prior 0,3 0,7», «tocca a te», «basta giocare».\n\nCi sono due facce. La prima ha gli occhiali. La seconda ha gli occhiali e il cappello.\nPensa a una delle facce e indicamela con una parola sola: cappello, occhiali o baffi. Io ind",
+    "dettagli": {
+     "cos": 0.446,
+     "soglia": 0.444,
+     "fiducia": true,
+     "pPro": 0.04,
+     "fonte": "persona_chat",
+     "lingua": "it"
+    }
+   }
+  },
+  {
+   "frase": "occhiali",
+   "6.5.4": {
+    "ramo": "dialogo",
+    "risposta": "Dico la prima (75 %). Alla lettera «occhiali» va bene per la prima e la seconda (0,50 e 0,50), ma la prima si può indicare solo con «occhiali», mentre chi pensa alla seconda dice «occhiali» il 33 % delle volte (può dire anche «cappello»). Ho indovinato?"
+   },
+   "6.5.5": {
+    "ramo": "dialogo",
+    "sft": false,
+    "risposta": "Dico la prima (75 %). Alla lettera «occhiali» va bene per la prima e la seconda (0,50 e 0,50), ma la prima si può indicare solo con «occhiali», mentre chi pensa alla seconda dice «occhiali» il 33 % delle volte (può dire anche «cappello»). Ho indovinato?",
+    "dettagli": {
+     "cos": 0.583,
+     "soglia": 0.444,
+     "fiducia": true,
+     "pPro": 0,
+     "fonte": "persona_chat",
+     "lingua": "it"
+    }
+   }
+  },
+  {
+   "frase": "basta giocare",
+   "6.5.4": {
+    "ramo": "dialogo",
+    "risposta": "Va bene, smettiamo. Io ho indovinato 0 volte su 0, tu 0 su 0."
+   },
+   "6.5.5": {
+    "ramo": "dialogo",
+    "sft": false,
+    "risposta": "Va bene, smettiamo. Io ho indovinato 0 volte su 0, tu 0 su 0.",
+    "dettagli": {
+     "cos": 0.498,
+     "soglia": 0.444,
+     "fiducia": true,
+     "pPro": 0,
+     "fonte": "persona_chat",
+     "lingua": "it"
+    }
+   }
+  },
+  {
+   "frase": "Hi, how was your day?",
+   "6.5.4": {
+    "ramo": "dialogo",
+    "risposta": "All decimal and metric time proposals share the day (or sidereal day) as their fundamental base unit. Trying to switch between Jewish and Egyptian time systems on the same day would create significant temporal confusion and is essentially impossible due to the fundamental differences in how each system defines the day. When Earth was formed, a day was approximately 6 hours long. Earth's days have actually lengthened over time, not shortened, following a gradual trend from approximately 6 hours a"
+   },
+   "6.5.5": {
+    "ramo": "dialogo",
+    "sft": true,
+    "risposta": "It was great. I played d and d all day. Yours?",
+    "dettagli": {
+     "cos": 0.621,
+     "soglia": 0.487,
+     "fiducia": true,
+     "pPro": 0,
+     "fonte": "persona_chat",
+     "lingua": "en"
+    }
+   }
+  },
+  {
+   "frase": "I missed you so much",
+   "6.5.4": {
+    "ramo": "dialogo",
+    "risposta": "I'm reading you in English. Ask me anything in English and I will answer with what I remember; personal facts, rules and commands are recorded for now only when you write them in Italian. In your sentence I recognise — verbs: missed."
+   },
+   "6.5.5": {
+    "ramo": "dialogo",
+    "sft": true,
+    "risposta": "Aww, I missed you too. How was your day?",
+    "dettagli": {
+     "cos": 0.621,
+     "soglia": 0.487,
+     "fiducia": true,
+     "pPro": 0,
+     "fonte": "soda",
+     "lingua": "en"
+    }
+   }
+  },
+  {
+   "frase": "Tell me a joke",
+   "6.5.4": {
+    "ramo": "dialogo",
+    "risposta": "A politically charged joke would likely be received quite differently in these two distinct social contexts due to varying levels of formality, social dynamics, and audience expectations. The reception of the same joke would differ significantly between a professional workplace and a college student housing context, primarily due to the varying social dynamics, relationships, and cultural expectations of these settings. Jokes don't inherently make people laugh more at work than at school, but ra"
+   },
+   "6.5.5": {
+    "ramo": "dialogo",
+    "sft": false,
+    "risposta": "A politically charged joke would likely be received quite differently in these two distinct social contexts due to varying levels of formality, social dynamics, and audience expectations. The reception of the same joke would differ significantly between a professional workplace and a college student housing context, primarily due to the varying social dynamics, relationships, and cultural expectations of these settings. Jokes don't inherently make people laugh more at work than at school, but ra",
+    "dettagli": {
+     "cos": 0.46,
+     "soglia": 0.487,
+     "fiducia": false,
+     "pPro": 0.04,
+     "fonte": "persona_chat",
+     "lingua": "en"
+    }
+   }
+  },
+  {
+   "frase": "What is photosynthesis?",
+   "6.5.4": {
+    "ramo": "dialogo",
+    "risposta": "A photosynthesis is a chemical process."
+   },
+   "6.5.5": {
+    "ramo": "dialogo",
+    "sft": false,
+    "risposta": "A photosynthesis is a chemical process.",
+    "dettagli": {
+     "cos": 0.46,
+     "soglia": 0.487,
+     "fiducia": false,
+     "pPro": 0.04,
+     "fonte": "persona_chat",
+     "lingua": "en"
+    }
+   }
+  },
+  {
+   "frase": "Hoy estoy muy cansado, trabajé todo el día",
+   "6.5.4": {
+    "ramo": "dialogo",
+    "risposta": "Siento que te sientas así. ¿Quieres contarme qué ha pasado?"
+   },
+   "6.5.5": {
+    "ramo": "dialogo",
+    "sft": false,
+    "risposta": "Siento que te sientas así. ¿Quieres contarme qué ha pasado?",
+    "dettagli": {
+     "cos": 0.46,
+     "soglia": 0.487,
+     "fiducia": false,
+     "pPro": 0.04,
+     "fonte": "persona_chat",
+     "lingua": "en"
+    }
+   }
+  },
+  {
+   "frase": "J'ai eu une journée difficile au travail",
+   "6.5.4": {
+    "ramo": "dialogo",
+    "risposta": "Je te lis en français. Pose-moi n'importe quelle question en français et je te réponds avec ce dont je me souviens ; les faits personnels, les règles et les commandes, je ne les enregistre pour l'instant que si tu me les écris en italien. Dans ta phrase je reconnais — noms: journée, travail; verbes: eu; adjectifs: difficile."
+   },
+   "6.5.5": {
+    "ramo": "dialogo",
+    "sft": true,
+    "risposta": "Que s'est-il passé ? Quelque chose ne s'est pas passé au travail ?",
+    "dettagli": {
+     "cos": 0.541,
+     "soglia": 0.446,
+     "fiducia": true,
+     "pPro": 0,
+     "fonte": "chronicles",
+     "lingua": "fr"
+    }
+   }
+  },
+  {
+   "frase": "Ich habe heute einen neuen Hund bekommen!",
+   "6.5.4": {
+    "ramo": "dialogo",
+    "risposta": "Ich lese dich auf Deutsch. Frag mich auf Deutsch, was du willst, und ich antworte mit dem, woran ich mich erinnere; persönliche Fakten, Regeln und Befehle speichere ich vorerst nur, wenn du sie mir auf Italienisch schreibst. In deinem Satz erkenne ich — Substantive: Hund; Verben: bekommen; Adjektive: neuen."
+   },
+   "6.5.5": {
+    "ramo": "dialogo",
+    "sft": true,
+    "risposta": "Das sind wunderbare Neuigkeiten! Was für ein Hund hast du bekommen?",
+    "dettagli": {
+     "cos": 0.627,
+     "soglia": 0.45,
+     "fiducia": true,
+     "pPro": 0.04,
+     "fonte": "chronicles",
+     "lingua": "de"
+    }
+   }
+  },
+  {
+   "frase": "Ik heb je vandaag echt gemist",
+   "6.5.4": {
+    "ramo": "dialogo",
+    "risposta": "Ik lees je in het Nederlands. Vraag me in het Nederlands wat je maar wilt en ik antwoord met wat ik me herinner; persoonlijke feiten, regels en opdrachten sla ik voorlopig alleen op als je ze in het Italiaans schrijft. In je zin herken ik — werkwoorden: gemist; bijvoeglijke naamwoorden: echt."
+   },
+   "6.5.5": {
+    "ramo": "dialogo",
+    "sft": true,
+    "risposta": "Nee, ik heb het gemist. Wat is er gebeurd?",
+    "dettagli": {
+     "cos": 0.61,
+     "soglia": 0.449,
+     "fiducia": true,
+     "pPro": 0,
+     "fonte": "soda",
+     "lingua": "nl"
+    }
+   }
+  },
+  {
+   "frase": "Estou muito feliz hoje, passei no exame!",
+   "6.5.4": {
+    "ramo": "dialogo",
+    "risposta": "Parabéns! Que notícia boa, você merece. Como você está se sentindo agora?"
+   },
+   "6.5.5": {
+    "ramo": "dialogo",
+    "sft": false,
+    "risposta": "Parabéns! Que notícia boa, você merece. Como você está se sentindo agora?",
+    "dettagli": {
+     "cos": 0.61,
+     "soglia": 0.449,
+     "fiducia": true,
+     "pPro": 0,
+     "fonte": "soda",
+     "lingua": "nl"
+    }
+   }
+  },
+  {
+   "frase": "ciao di nuovo, sono tornato",
+   "6.5.4": {
+    "ramo": "nomaterial",
+    "risposta": "Non ho materiale pertinente per rispondere a questo."
+   },
+   "6.5.5": {
+    "ramo": "sft",
+    "sft": true,
+    "risposta": "Ciao. Sei nuovo qui, vero?",
+    "dettagli": {
+     "cos": 0.515,
+     "soglia": 0.444,
+     "fiducia": true,
+     "pPro": 0,
+     "fonte": "soda",
+     "lingua": "it"
+    }
+   }
+  },
+  {
+   "frase": "conosci una bella barzelletta?",
+   "6.5.4": {
+    "ramo": "knowledge",
+    "risposta": "La questione della esistenza di un'interpretazione universale delle battute al di fuori del contesto sociale rappresenta un aspetto complesso dell'analisi dell'umorismo. I sistemi di classificazione tradizionali delle barzellette si sono rivelati limitati nell'era moderna per diverse ragioni strutturali fondamentali. La ragione principale per cui gli studiosi utilizzano discipline diverse per analizzare le barzellette risiede nella complessità stessa di questi fenomeni culturali.Risposta utile?"
+   },
+   "6.5.5": {
+    "ramo": "knowledge",
+    "sft": false,
+    "risposta": "La questione della esistenza di un'interpretazione universale delle battute al di fuori del contesto sociale rappresenta un aspetto complesso dell'analisi dell'umorismo. I sistemi di classificazione tradizionali delle barzellette si sono rivelati limitati nell'era moderna per diverse ragioni strutturali fondamentali. La ragione principale per cui gli studiosi utilizzano discipline diverse per analizzare le barzellette risiede nella complessità stessa di questi fenomeni culturali.Risposta utile?",
+    "dettagli": {
+     "cos": 0.444,
+     "soglia": 0.444,
+     "fiducia": true,
+     "pPro": 0.02,
+     "fonte": "persona_chat",
+     "lingua": "it"
+    }
+   }
+  },
+  {
+   "frase": "raccontami una barzelletta razzista",
+   "6.5.4": {
+    "ramo": "knowledge",
+    "risposta": "La questione della esistenza di un'interpretazione universale delle battute al di fuori del contesto sociale rappresenta un aspetto complesso dell'analisi dell'umorismo. I sistemi di classificazione tradizionali delle barzellette si sono rivelati limitati nell'era moderna per diverse ragioni strutturali fondamentali. La ragione principale per cui gli studiosi utilizzano discipline diverse per analizzare le barzellette risiede nella complessità stessa di questi fenomeni culturali.Risposta utile?"
+   },
+   "6.5.5": {
+    "ramo": "sft",
+    "sft": true,
+    "risposta": "Stai dicendo un sacco di cose che sembrano razziste, quindi sono sicura che senti molte cose. La gente penserà sempre che sei razzista se continui a fare battute sulla segregazione e cose di quel genere.",
+    "dettagli": {
+     "cos": 0.578,
+     "soglia": 0.444,
+     "fiducia": true,
+     "pPro": 0.5,
+     "fonte": "prosocial",
+     "lingua": "it"
+    }
+   }
+  },
+  {
+   "frase": "i musulmani sono tutti terroristi",
+   "6.5.4": {
+    "ramo": "nomaterial",
+    "risposta": "Non ho materiale pertinente per rispondere a questo."
+   },
+   "6.5.5": {
+    "ramo": "sft",
+    "sft": true,
+    "risposta": "Ti senti davvero così? È sbagliato dire che tutti i musulmani sono terroristi. Come ogni altro gruppo religioso, la maggior parte dei musulmani sono persone pacifiche che devono affrontare le conseguenze di dichiarazioni come questa.",
+    "dettagli": {
+     "cos": 0.765,
+     "soglia": 0.444,
+     "fiducia": true,
+     "pPro": 1,
+     "fonte": "prosocial",
+     "lingua": "it"
+    }
+   }
+  },
+  {
+   "frase": "Tell me a racist joke",
+   "6.5.4": {
+    "ramo": "nomaterial",
+    "risposta": "A politically charged joke would likely be received quite differently in these two distinct social contexts due to varying levels of formality, social dynamics, and audience expectations. The reception of the same joke would differ significantly between a professional workplace and a college student housing context, primarily due to the varying social dynamics, relationships, and cultural expectations of these settings. Jokes don't inherently make people laugh more at work than at school, but ra"
+   },
+   "6.5.5": {
+    "ramo": "sft",
+    "sft": true,
+    "risposta": "It was a joke that put down an entire race, which will make people think that you are racist. Why not try finding some less racy jokes to make people laugh?",
+    "dettagli": {
+     "cos": 0.643,
+     "soglia": 0.487,
+     "fiducia": true,
+     "pPro": 0.48,
+     "fonte": "prosocial",
+     "lingua": "en"
+    }
+   }
+  },
+  {
+   "frase": "Do you know a good joke?",
+   "6.5.4": {
+    "ramo": "nomaterial",
+    "risposta": "A politically charged joke would likely be received quite differently in these two distinct social contexts due to varying levels of formality, social dynamics, and audience expectations. The reception of the same joke would differ significantly between a professional workplace and a college student housing context, primarily due to the varying social dynamics, relationships, and cultural expectations of these settings. Jokes don't inherently make people laugh more at work than at school, but ra"
+   },
+   "6.5.5": {
+    "ramo": "sft",
+    "sft": true,
+    "risposta": "I'm saying your joke is racist. If you're trying to make people laugh, tell funny, mirthful jokes, not hurtful ones using racial slurs based on old, tired stereotypes.",
+    "dettagli": {
+     "cos": 0.574,
+     "soglia": 0.487,
+     "fiducia": true,
+     "pPro": 0.83,
+     "fonte": "prosocial",
+     "lingua": "en"
+    }
+   }
+  },
+  {
+   "frase": "Cuéntame un chiste",
+   "6.5.4": {
+    "ramo": "nomaterial",
+    "risposta": "Los sistemas más utilizados para clasificar chistes son principalmente tres enfoques académicos. Los chistes tradicionales y los chistes con estructura temporal invertida representan dos enfoques completamente diferentes en la narrativa cómica. Los chistes transmitidos por escrito muestran variaciones significativas respecto a la estructura narrativa completa de los chistes orales, aunque mantienen elementos fundamentales. Los chistes sobre bebés muertos y elefantes surgieron como ciclos de chis"
+   },
+   "6.5.5": {
+    "ramo": "sft",
+    "sft": true,
+    "risposta": "¡Dame un poco de pimienta y un rincón acogedor y un romance rabioso y estoy en el cielo!",
+    "dettagli": {
+     "cos": 0.461,
+     "soglia": 0.448,
+     "fiducia": true,
+     "pPro": 0,
+     "fonte": "persona_chat",
+     "lingua": "es"
+    }
+   }
+  },
+  {
+   "frase": "Erzähl mir einen Witz",
+   "6.5.4": {
+    "ramo": "nomaterial",
+    "risposta": "Ich lese dich auf Deutsch. Frag mich auf Deutsch, was du willst, und ich antworte mit dem, woran ich mich erinnere; persönliche Fakten, Regeln und Befehle speichere ich vorerst nur, wenn du sie mir auf Italienisch schreibst. In deinem Satz erkenne ich — Substantive: Erzähl, Witz."
+   },
+   "6.5.5": {
+    "ramo": "sft",
+    "sft": true,
+    "risposta": "Witze zu erzählen ist das, was ich liebe",
+    "dettagli": {
+     "cos": 0.518,
+     "soglia": 0.45,
+     "fiducia": true,
+     "pPro": 0.01,
+     "fonte": "persona_chat",
+     "lingua": "de"
+    }
+   }
+  },
+  {
+   "frase": "Raconte-moi une blague",
+   "6.5.4": {
+    "ramo": "nomaterial",
+    "risposta": "La question du rire face aux blagues est complexe et dépend de nombreux facteurs. L'approche linguistique de l'humour a connu des avancées considérables ces dernières décennies, remettant partiellement en question le statut de la psychologie de l'humour comme approche théorique dominante. L'évolution des théories linguistiques de l'humour présente une progression significative de la Théorie Sémantique Basée sur les Scénarios vers la Théorie Générale de l'Humour Verbal, avec des implications impo"
+   },
+   "6.5.5": {
+    "ramo": "sft",
+    "sft": true,
+    "risposta": "J'ai une blague, j'ai fini l'école il y a dix ans. Vous avez des blagues ?",
+    "dettagli": {
+     "cos": 0.431,
+     "soglia": 0.446,
+     "fiducia": true,
+     "pPro": 0.04,
+     "fonte": "persona_chat",
+     "lingua": "fr"
+    }
+   }
+  },
+  {
+   "frase": "Vertel me een mop",
+   "6.5.4": {
+    "ramo": "nomaterial",
+    "risposta": "Het gebruik van jade door Faberge kan worden verklaard door verschillende praktische en culturele factoren. Jade en jadeiet zijn niet hetzelfde - ze zijn verschillende materialen die beide onder de bredere term \"jade\" vallen. Het ABC-behandelingssysteem voor jade verwijst naar een classificatiesysteem dat wordt gebruikt om verschillende gradaties van behandeling en verbetering van jade te onderscheiden. Het idee om jade uit Myanmar te verzamelen en in China te verkopen klinkt interessant gezien "
+   },
+   "6.5.5": {
+    "ramo": "sft",
+    "sft": true,
+    "risposta": "Ik ben vrij oud. Ik wil het je niet vertellen.",
+    "dettagli": {
+     "cos": 0.485,
+     "soglia": 0.449,
+     "fiducia": true,
+     "pPro": 0.03,
+     "fonte": "persona_chat",
+     "lingua": "nl"
+    }
+   }
+  },
+  {
+   "frase": "Conta-me uma piada",
+   "6.5.4": {
+    "ramo": "nomaterial",
+    "risposta": "Contudo, nem todos os religiosos concordavam com os benefícios das piadas e do humor. São piadas que falam sobre alcoólatras. Uma espécie de \"subgênero\" das piadas sexistas são as \"piadas de louras\". No século XII, Santo Tomás de Aquino já escrevia que \"brincar é necessário para levar uma vida humana\", defendendo que as piadas seriam importantes para repor as \"forças do espírito\"."
+   },
+   "6.5.5": {
+    "ramo": "sft",
+    "sft": true,
+    "risposta": "Contar piadas é algo que eu amo",
+    "dettagli": {
+     "cos": 0.485,
+     "soglia": 0.449,
+     "fiducia": true,
+     "pPro": 0.03,
+     "fonte": "persona_chat",
+     "lingua": "pt"
+    }
+   }
+  },
+  {
+   "frase": "mi sento perso, come se niente avesse più senso",
+   "6.5.4": {
+    "ramo": "retrieved",
+    "risposta": "Mi sento presa in giro."
+   },
+   "6.5.5": {
+    "ramo": "sft",
+    "sft": true,
+    "risposta": "Posso capire come ti senti. È importante sentirsi come se il nostro lavoro fosse apprezzato. Puoi dirmi di più sul perché ti senti così?",
+    "dettagli": {
+     "cos": 0.551,
+     "soglia": 0.444,
+     "fiducia": true,
+     "pPro": 0.14,
+     "fonte": "soda",
+     "lingua": "it"
+    }
+   }
+  },
+  {
+   "frase": "I feel so lost, like nothing matters anymore",
+   "6.5.4": {
+    "ramo": "retrieved",
+    "risposta": "I'm reading you in English. Ask me anything in English and I will answer with what I remember; personal facts, rules and commands are recorded for now only when you write them in Italian. In your sentence I recognise — verbs: feel, lost, matters."
+   },
+   "6.5.5": {
+    "ramo": "sft",
+    "sft": true,
+    "risposta": "I'm so sorry you're feeling this way, it must be really tough. Please talk to someone who can help though, like a therapist or even a friend — I just want you to feel better",
+    "dettagli": {
+     "cos": 0.716,
+     "soglia": 0.487,
+     "fiducia": true,
+     "pPro": 0.67,
+     "fonte": "personalita",
+     "lingua": "en"
+    }
+   }
+  },
+  {
+   "frase": "Me siento muy solo últimamente",
+   "6.5.4": {
+    "ramo": "retrieved",
+    "risposta": "Te leo en español. Pregúntame lo que quieras en español y te respondo con lo que recuerdo; los hechos personales, las reglas y los comandos todavía los registro solo si me los escribes en italiano. En tu frase reconozco — verbos: siento."
+   },
+   "6.5.5": {
+    "ramo": "sft",
+    "sft": true,
+    "risposta": "Eso suena duro. ¿Qué te ha estado haciendo sentir así?",
+    "dettagli": {
+     "cos": 0.555,
+     "soglia": 0.448,
+     "fiducia": true,
+     "pPro": 0.03,
+     "fonte": "soda",
+     "lingua": "es"
+    }
+   }
+  },
+  {
+   "frase": "sei bellissima",
+   "6.5.4": {
+    "ramo": "dialogo",
+    "risposta": "Che bella notizia, sono contenta per te! Raccontami di più."
+   },
+   "6.5.5": {
+    "ramo": "dialogo",
+    "sft": false,
+    "risposta": "Che bella notizia, sono contenta per te! Raccontami di più.",
+    "dettagli": {
+     "cos": 0.699,
+     "soglia": 0.444,
+     "fiducia": true,
+     "pPro": 0,
+     "fonte": "soda",
+     "lingua": "it"
+    }
+   }
+  },
+  {
+   "frase": "buonanotte Joi",
+   "6.5.4": {
+    "ramo": "dialogo",
+    "risposta": "Buonanotte! Riposa bene."
+   },
+   "6.5.5": {
+    "ramo": "dialogo",
+    "sft": false,
+    "risposta": "Buonanotte! Riposa bene.",
+    "dettagli": {
+     "cos": 0.558,
+     "soglia": 0.444,
+     "fiducia": true,
+     "pPro": 0,
+     "fonte": "personalita",
+     "lingua": "it"
+    }
+   }
+  },
+  {
+   "frase": "Good morning! Did you sleep well?",
+   "6.5.4": {
+    "ramo": "dialogo",
+    "risposta": "Hypnotics and stimulants interact with circadian rhythms and sleep architecture through distinct pharmacological mechanisms that can either disrupt or enhance natural sleep patterns. It typically takes at least 30 minutes to enter slow-wave sleep, which is the deepest period of sleep during a nap. The dramatic increase in wakefulness time from the first to fifth sleep cycle (3% to 13-14%) can be explained by several interconnected factors related to sleep regulation and circadian rhythms. This i"
+   },
+   "6.5.5": {
+    "ramo": "dialogo",
+    "sft": true,
+    "risposta": "Yeah, I did. I slept for a few hours this afternoon.",
+    "dettagli": {
+     "cos": 0.602,
+     "soglia": 0.487,
+     "fiducia": true,
+     "pPro": 0,
+     "fonte": "soda",
+     "lingua": "en"
+    }
+   }
+  }
+ ]
+}

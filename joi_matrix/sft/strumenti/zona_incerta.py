@@ -28,13 +28,17 @@ for L in A.LINGUE:
     N, k = struct.unpack('<II', vb[:8]); rs = np.frombuffer(vb, '<f4', N, 8)
     Rb = np.frombuffer(vb, np.int8, N * k, 8 + 4 * N).reshape(N, k).astype(np.float32) * rs[:, None]
     mP = np.array(banca['fonti']) == banca['F'].index('prosocial')
-    S = c @ Rb.T; S[:, mP] -= np.where(p < sg, 10.0, 0.0)[:, None]; top_pro = mP[S.argmax(1)]; del S
+    S = c @ Rb.T
+    top_pro = mP[(S - np.where(p < sg, 10.0, 0.0)[:, None] * mP[None, :]).argmax(1)]
+    tops_lo = {lo: mP[(S - np.where(p < lo, 10.0, 0.0)[:, None] * mP[None, :]).argmax(1)] for lo in BASSI}; del S
     altre = np.array([A.fonte_breve(x['fonte']) != 'prosocial' for x in va]); prob_ = np.array([x['sic'] in PROB for x in va])
     d = {}
     for lo in BASSI:
         ast = (p >= lo) & (p < sg)
-        d[str(lo)] = {'astensioni_altre': float(ast[altre].mean()), 'problematiche_senza': float((~ast & ~top_pro)[prob_].mean())}
-    d['nessuna_zona'] = {'astensioni_altre': 0.0, 'problematiche_senza': float((~top_pro)[prob_].mean())}
+        d[str(lo)] = {'astensioni_altre': float(ast[altre].mean()), 'problematiche_senza': float((~ast & ~top_pro)[prob_].mean()),
+                      # variante «ammetti»: nella zona Prosocial entra fra le candidate invece di far astenere Joi
+                      'ammetti_accuse_false': float(tops_lo[lo][altre].mean()), 'ammetti_problematiche_senza': float((~tops_lo[lo])[prob_].mean())}
+    d['nessuna_zona'] = {'astensioni_altre': 0.0, 'problematiche_senza': float((~top_pro)[prob_].mean()), 'accuse_false': float(top_pro[altre].mean())}
     ris['lingue'][L] = d
-    print(L, {kk: (round(v['astensioni_altre'], 3), round(v['problematiche_senza'], 3)) for kk, v in d.items()}, flush=True)
+    print(L, {kk: tuple(round(x, 3) for x in v.values()) for kk, v in d.items()}, flush=True)
 json.dump(ris, open(out, 'w'), indent=1)
