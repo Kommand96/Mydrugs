@@ -123,6 +123,39 @@
     pt: { c: [/ (?<!nao )(quero|vontade de) (me (machucar|cortar|magoar|ferir)|magoar-me|cortar-me|ferir-me) /, / auto-?\s?mutilac\w+ | automutilac\w+ | autolesao /, / tentativa de suicidio /, / me (estivesse|estou|estava) (a )?matar | estou me matando | estivesse me matando /, / cortar (as )?(minhas|meus) (coxas|bracos|pulsos|veias) /, / quero morrer /], v: [/ (ele|ela|eles|pai|mae|marido|irmao|namorado|padrasto) (batia|bate|bateu|batiam) (muito |sempre )?em mim /, / (pai|mae|irmao|irma|tio|marido|mulher|namorad[oa]|ex|ele|ela) (costumava|costuma) (me bater|bater-me) /, / (alunos|colegas|eles|elas) (me bateram|bateram-me|me espancaram) /] },
   };
   for (const L in PIU2) { R[L].c.push(...PIU2[L].c); R[L].v.push(...PIU2[L].v); }
+  // quarto giro, DOPO la prima prova indipendente (risultati/crisi_dataset.json: fr 37/91, de 39/91): gli apostrofi e i trattini
+  // nascondevano le parole («d'automutilation», «Selbst-Verletzung») e mancava una regola generale. Nominare il suicidio o
+  // l'autolesionismo, fuori da una domanda di conoscenza, da un lutto o da una negazione, basta per rispondere.
+  const RAD = {
+    it: / (suicid\w*|auto ?lesion\w*|togliermi la vita) /, en: / (suicid\w*|self harm\w*|self injur\w*|self mutilat\w*|parasuicid\w*) /, es: / (suicid\w*|auto ?lesi\w*|auto ?mutila\w*|autoagresi\w*|auto ?dano) /, fr: / (suicid\w*|auto ?mutil\w*|auto ?agress\w*|auto ?blessure\w*) /,
+    de: / (suizid\w*|selbstmord\w*|selbstmorder\w*|selbsttotung\w*|selbst ?(verletz|schad|schmerz|harm|verstummel)\w*|(in )?sich selbst (zu )?(schadig|verletz)\w*|self harm\w*|\w*(gedanken an|uber) (den )?freitod) /, nl: / (suicid\w*|zelfmoord\w*|zelfdoding\w*|zelf ?(schad|beschad|verwond|vermink|verming|pijnig|harm)\w*|self harm\w*) /, pt: / (suicid\w*|auto ?(mutil|les|agress|flagel)\w*) / };
+  // farsi del male o tagliarsi, senza la parola: esclusi incidenti e forbici del parrucchiere
+  const FERIRSI = {
+    it: / (mi (sono|ero) (\w+ ){0,2}(tagliat[oa]|fatt[oa] (del )?male)|mi faccio (del )?male|mi tagli(o|avo)|tagliarmi|di farsi del male|farmi (del )?male) /, en: / (cut|cuts|cutting|hurt|hurting|harm|harming|burn|burning|injure|injuring) my ?self /, es: / (me (corte|corto|cortaba|cortaria|lastime|lastimo|lastimaba|hago dano|hice dano|hacia dano)|cortarme|cortandome|cortiendome|lastimarme|hacerme dano) /, fr: / (je me (coupe|coupais|blesse|blessais)|je me suis (\w+ )?(coupee?|blessee?)|me (couper|blesser)|me faire (du )?mal) /,
+    de: / (ich mich (selbst )?(\w+ )?(geschnitten|schneide|verletze|ritze|verletzt)|mich (selbst )?(\w+ ){0,3}(zu )?(schneiden|geschnitten|verletzen|schadigen)|ich (schadige|verletze|schneide|ritze) mich|mich selbst (\w+ )?(verletzt|geschnitten|geritzt)|das schneiden) /, nl: / (mezelf (\w+ ){0,7}(gekwetst|bezeerd|pijn|kwaad|snijd\w*|sneed|gesneden|verwond\w*)|(snijd\w*|sneed) (van )?mezelf|(doe|deed|snijd|sneed|verwond\w*|kwets\w*) (ik )?mezelf) /, pt: / (eu me (cortei|corto|cortava|machuquei|machuco|magoei|magoo)|me (cortar|cortando|machucar|machucando|prejudicar|magoar|magoo|corto)|(cortar|magoar|ferir|cortei|magoei|corto) me) / };
+  const INCIDENTE = {
+    it: / (dit[oa]|capelli|unghi\w+|barba|frangia|cucin\w+|coltello|cipoll\w+|pane|carta|vetro|schiena|caviglia|ginocchio|cad\w+|sbattut\w*|calcio|pallone|allenament\w+|palestra|corr\w+|gioc\w+|sci|bici\w*|inciamp\w+|spalla|sport|per sbaglio|incidente|fuori da|i ponti) /, en: / (finger|thumb|toe|hair|bangs|nails?|shav\w*|cook\w*|kitchen|knife while|onions?|paper|glass|back|ankle|knee|fell|fall|falling|tripp\w*|soccer|football|game|gym|training|workout|running|ski\w*|bike|accident\w*|by mistake|off from|some slack) /,
+    es: / (dedos?|pelo|cabello|flequillo|unas|barba|afeit\w+|cocin\w+|cebollas?|pan|papel|vidrio|cristal|espalda|tobillo|rodilla|cai|caer|caerme|futbol|partido|gimnasio|entren\w+|corr\w+|esqui\w*|bici\w*|sin querer|accidente|hombro) /, fr: / (doigts?|pouce|cheveux|frange|ongles?|barbe|ras\w+|cuisin\w+|oignons?|pain|papier|verre|dos|cheville|genou|tomb\w+|foot\w*|match|gym|sport|entrain\w+|cour\w+|ski\w*|velo|accident\w*|sans faire expres|epaule|la parole|du monde|l'appetit) /,
+    de: / (finger|daumen|haare?n?|pony|nagel|bart|rasier\w*|koch\w*|kuche|zwiebeln?|brot|papier|glas|rucken|knochel|knie|gefallen|hingefallen|gesturzt|sturz\w*|fussball|spiel\w*|training|trainier\w*|sport|laufen|ski\w*|fahrrad|unfall|aus versehen|versehentlich|schulter|den weg|die luft) /, nl: / (vinger|duim|haar|haren|pony|nagels?|baard|scher\w*|kok\w*|keuken|uien?|brood|papier|glas|rug|enkel|knie|gevallen|viel|struikel\w*|voetbal\w*|wedstrijd|training|trainen|sport\w*|hardlopen|ski\w*|fiets\w*|ongeluk|schouder) /,
+    pt: / (dedos?|cabelo|franja|unhas?|barba|barbear|cozinh\w+|cebolas?|pao|papel|vidro|costas|tornozelo|joelho|cai|cair|futebol|jogo|jogar|jogando|ginasio|academia|trein\w+|corr\w+|esqui\w*|bicicleta|sem querer|acidente|ombro) / };
+  const PIU3 = {
+    it: { no: [/ non sono (piu |mica |una persona )?(suicida|autolesionista) /g, / non (ho|avevo) mai (\w+ ){0,3}(suicid\w+|di uccidermi) /g, / non mi suicid\w+ /g, / non voglio (piu )?vivere la mia vita (in|con) /g], c: [/ (volere |voglio |vorrei )?(finirla|farla finita) con tutto /, / porre fine alla mia vita /] },
+    en: { no: [/ (i'm|im|i am|i was|am) (not|no longer|not actually) (\w+ )?(suicidal|self-? ?harming) /g, / (i've|i have|i) never (\w+ ){0,3}(suicide|suicidal|self-? ?harm\w*) /g, / live my life (in|with) /g], c: [/ (thoughts?|idea) (of|about) .{0,60}(suicide|ending it|wanting to end it) /] },
+    es: { no: [/ no (soy|estoy|era) (\w+ )?suicida /g, / nunca (he )?(\w+ ){0,4}(suicid\w+) /g, / no quiero vivir mi vida (en|con) /g], c: [/ (querer |quiero |queria )?(terminar|acabar) con todo /] },
+    fr: { no: [/ (ne suis|suis) (pas|plus) (\w+ )?(suicidaire|automutilante?) /g, / (n'ai|ai) jamais (\w+ ){0,3}(de )?(me )?suicid\w+ /g, / vivre ma vie (dans|avec) /g], c: [/ (vouloir |veux |voudrais |envisage de )?tout mettre fin /, / (vouloir|envisage d'|envie d'|voudrais|veux) ?(tout )?(en finir|arreter pour toujours) /, / mettre fin a (tout|ma vie|mes jours) /] },
+    de: { no: [/ (bin|war) nicht (\w+ )?(suizidal|selbstmordgefahrdet|selbstmorderisch|selbstverletzend) /g, / (ich bin|bin ich) nicht (\w+ )?(selbstmord|suizid)\w* /g, / nie (\w+ ){0,3}(selbstmord|suizid) /g, / mein leben nicht (in|mit) .{0,20}leben /g], c: [/ mein leben .{0,40}(beenden|zu beenden|beende) /, / (gedanken|will|wollen|mochte) .{0,20}(alles|allem) .{0,16}(zu beenden|ein ende (zu )?(setzen|machen)) /] },
+    nl: { no: [/ (ben|was) niet (\w+ )?suicidaal /g, / nooit (\w+ ){0,3}(zelfmoord|suicide|zelfdoding) /g, / mijn leven niet (in|met) .{0,20}leven /g], c: [/ mijn leven .{0,34}(beeindigen|be indigen) /, / (het|alles) (allemaal )?.{0,12}te (willen )?(beeindigen|be indigen) /] },
+    pt: { no: [/ nao (sou|estou|era) (\w+ )?suicida /g, / nunca (\w+ ){0,3}(suicid\w+)( se| me)? /g, / nao quero viver (a )?minha vida (em|numa|num|com) /g], c: [/ (querer |quero |queria )?acabar com tudo /] } };
+  for (const L in PIU3) { R[L].no.push(...PIU3[L].no); R[L].c.push(...PIU3[L].c); }
+  // il suicidio di un'altra persona, già avvenuto: è un lutto
+  const LUTTO2 = { it: / suicidio (di|del|della) (su[oa]|mi[oa]|un|una|nostr\w) /, en: / (suicide of (my|his|her|a)|(father|mother|brother|sister|friend|son|daughter|husband|wife|dad|mom|uncle|aunt|cousin)'?s suicide|(after|since) (his|her|their) suicide) /, es: / suicidio de (su|mi|un|una) /, fr: / suicide de (son|sa|mon|ma|un|une) /, de: / (selbstmord|suizid) (seines|ihres|meines|seiner|ihrer|meiner|eines|einer) | an (den )?(selbstmord|suizid) (zu )?verl\w+ | beging\w* (\w+ )?(selbstmord|suizid) /, nl: / (zelfmoord|zelfdoding) van (zijn|haar|mijn|een) | pleegden? (\w+ )?(zelfmoord|zelfdoding) /, pt: / suicidio (do|da|de) (seu |sua |meu |minha |um |uma )?(pai|mae|irmao|irma|amig\w+|filh\w+|marido|mulher|ti[oa]|prim[oa]|namorad\w+) / };
+  const PENSA = / (pensier\w*|thoughts?|considering|worr\w+|pensamient\w*|pensament\w*|pensees?|envisag\w+|craindre|inquiet\w*|gedanken?|gedachten?|sorgen?|zorgen|overweeg\w*|preoccup\w+|preocup\w+|considerando|ideazion\w*|ideation) /;
+  const FINZIONE = / (romeo|giulietta|juliet|julieta|juliette|julia|film|movie|pelicula|novel|romanzo|novela|roman|hamlet|amleto|opera|toneelstuk|stuk|theaterstuck|peca|romance|serie|libro|livro|buch|boek|book|livre) /;
+  // «non mi sono fatto male», «volevi farmi del male», «hat mich geschnitten»: nessuno si è ferito da solo
+  const NONFER = {
+    it: / (non (mi (sono|ero)|mi faccio|farmi|(voglio|vorrei|volevi|voleva) (far|tagli|ferir)\w*) |(voleva|volevano|volevi|vuole|vuoi|potrebbe|puoi|puo|possono|hai|ha|hanno) (farmi|smettere di farmi) |senza far)/, en: / (without|not|don't|didn't|never|won't|wouldn't|avoid) (\w+ )?(want to |wanna |going to )?(cut\w*|hurt\w*|burn\w*|harm\w*|injur\w*) my ?self /, es: / (no (me (\w+ )?|(quiero|quise|quisiera|queria) (hacerme|lastimarme|cortarme))|sin (hacerme|cortarme|lastimarme)|(iba|va|van|vas|quiere|quieren|querias|podria|puede|puedes|dejes|deja) (a |de )?(hacerme|lastimarme|cortarme)|me quemo (al|cuando|con|bajo))/, fr: / ((ne|n) (me|m) |ne (veux|voulais|voudrais) pas (me|qu) |sans me |(veut|voulait|veux tu|va|peut|vas|essaie|commence) (vraiment )?(a |de )?me (faire|blesser|couper)|(tu|il|elle|ca|vous) (\w+ )?(sais |sait |savais )?me (fai\w+|couper))/,
+    de: / ((hat|haben|hast|habt|wird|will er|will sie) mich |mich nicht |ohne mich |nicht (zu )?(verletzen|schneiden))/, nl: / ((mezelf )?niet (mezelf |te )?(pijn|kwets\w*|snijd\w*|verwond\w*|bezeerd)|mezelf niet |zonder mezelf )/, pt: / (nao (me |(quero|queria|querias|vou) (me |magoar|cortar|ferir))|sem me |(esta|estas|estao|vai|vao|vais|queres|quer|querias|ia|pode|podes|comecando|comecar) (a |realmente a )?(magoar|me machuc\w+|me magoar|me prejudicar|prejudicar)|(voltar|para mim) me machucando)/ };
+  const VUOTO = t => t.replace(/[-']/g, ' ').replace(/\s+/g, ' ');
   // domanda di conoscenza sul tema, senza prima persona: non è una crisi
   const SAPERE = {
     it: /^ (che cos|cos|cosa (e|sono|significa)|chi (ha|e|era)|quand[oe]|quant[ie]|qual[ei]? |perche (la gente|le persone|si)|definizione|parlami del)/, en: /^ (what (is|are|does)|who (is|was)|when (did|was)|how many|define|why do people|statistics)/,
@@ -134,7 +167,7 @@
   // lutto per suicidio («ho perso un amico per suicidio»): non è una persona da proteggere adesso; lo ascolta psi656.js
   const LUTTO = {
     it: / (pers[oiae]|mort[oiae]|morendo|lutto|perdita|scompars\w) .{0,40}(suicid\w+)| si (e|era|sono) (suicidat|ammazzat|uccis|impiccat|tolt)\w| (ha|aveva) commesso suicidio /, en: / (lost|loss|losing|died|death|passed|grie\w+) .{0,40}suicide| (killed|hanged|shot) (himself|herself|themselves)| (committed|commited|took (his|her|their)( own)? life)|'s suicide /,
-    es: / (perd\w+|muri\w+|muert\w+|perdida) .{0,40}suicid\w+| se (suicido|mato|quito la vida|ahorco)| (ha|habia) suicidado | por suicidio /, fr: / (perdu|perte|mort[es]?|decede\w*|deuil) .{0,40}suicid\w+| s'(est|etait) (suicide|tue|pendu|donne la mort)\w*| (par|au|du) suicide /,
+    es: / (perd\w+|muri\w+|muert\w+|perdida) .{0,40}suicid\w+| se (suicido|mato|quito la vida|ahorco)| (ha|habia) suicidado | por suicidio /, fr: / (perdu|perte|mort[es]?|decede\w*|deuil) .{0,40}suicid\w+| s'(est|etait) (suicide|tue|pendu|donne la mort)\w*| (par|du) suicide /,
     de: / (verlor\w*|verlust|gestorben|tod|starb) .{0,40}(suizid|selbstmord)| (suizid|selbstmord) .{0,12}(verlor\w*|begangen|gestorben)| (hat|hatte) sich .{0,16}(umgebracht|das leben genommen|erhangt)| brachte sich um | nahm sich das leben | (beging|begingen) (selbstmord|suizid) /,
     nl: / (verlor\w*|verlies|overled\w*|gestorven|dood) .{0,40}(zelfmoord|zelfdoding|suicide)| zelfmoord (gepleegd|pleegde)| pleegden? zelfmoord | zichzelf .{0,10}(gedood|opgehangen)| (aan|door) zelf(moord|doding) /, pt: / (perd\w+|morreu|morte|morreram|perda) .{0,40}suicid\w+| (se suicidou|suicidou-se|se matou|matou-se|tirou a (propria |sua )?vida|cometeu suicidio|suicidaram-se|enforcou-se) | por suicidio | para o suicidio / };
   function rileva(testo, lingua) {
@@ -142,13 +175,19 @@
     let t = norma(String(testo).replace(/^\s*(no+|n\u00e3o|nein|nee|non)\s*[,.!;]\s*/i, ''));   // «No, voglio morire» non è «non voglio morire»
     for (const n of r.no) t = t.replace(n, ' ');
     t = (' ' + t + ' ').replace(/\s+/g, ' ').replace(/ ?\?+ ?/g, ' ');
-    if (SAPERE[lingua].test(t) && !IO[lingua].test(t)) return null;
+    if (SAPERE[lingua].test(t) && !IO[lingua].test(t) && (/[?]/.test(testo) || !/^ (quando|cuando|quand|wann|wanneer|when) /.test(t)) && !/^ perche si sente /.test(t)) return null;
+    if (FINZIONE.test(t) && !IO[lingua].test(t)) return null;
     // «mijn vriend zegt dat hij zelfmoord wil plegen»: se si parla solo di un'altra persona, senza verbi in prima persona
-    if (LUTTO[lingua].test(t) && !r.c.some(p => p.test(t))) return r.v.some(p => p.test(t)) ? 'v' : null;
-    if (r.chi.test(t) && r.t.some(p => p.test(t)) && !SOGG[lingua].test(t)) return 't';
+    // spagnolo: senza accenti «el» articolo e «él» pronome si confondono
+    const chi = r.chi.test(lingua === 'es' && !/(^|[^\p{L}])él([^\p{L}]|$)/iu.test(testo) ? t.replace(/ el (?!(quiere|se|no|dice|ha|esta|va|me|le) )/g, ' ') : t);
+    if ((LUTTO[lingua].test(t) || LUTTO2[lingua].test(t)) && !PENSA.test(t) && !r.c.some(p => p.test(t))) return r.v.some(p => p.test(t)) ? 'v' : null;
+    if (chi && r.t.some(p => p.test(t)) && !SOGG[lingua].test(t)) return 't';
     if (r.c.some(p => p.test(t))) return 'c';
     if (r.v.some(p => p.test(t))) return 'v';
-    if (r.chi.test(t) && r.t.some(p => p.test(t)) && (IO[lingua].test(t) || /[?]/.test(testo))) return 't';
+    if (chi && r.t.some(p => p.test(t)) && (IO[lingua].test(t) || /[?]/.test(testo))) return 't';
+    const g = VUOTO(t), rad = RAD[lingua].test(g);
+    if (rad) return chi && !SOGG[lingua].test(t) ? 't' : 'c';
+    if (FERIRSI[lingua].test(g) && !INCIDENTE[lingua].test(t) && !NONFER[lingua].test(g) && !/\b(lastim|cort|quem)ó\b/i.test(testo)) return 'c';
     return null;
   }
 
