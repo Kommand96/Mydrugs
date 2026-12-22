@@ -12,6 +12,23 @@ numeri di aiuto del suo paese.
    se non presuppone una conversazione più avanzata. Sotto la soglia di fiducia Joi risponde come nella 6.5.5.
 3. La memoria della seduta sta solo nella pagina aperta: non viene salvata né inviata.
 
+## Numeri di aiuto nelle risposte di crisi
+Controllati con una ricerca web il 22/12/2026. **Cambiano: vanno ricontrollati a ogni versione.**
+
+| paese | pericolo immediato | ascolto / suicidio | violenza |
+|---|---|---|---|
+| Italia | 112 | Telefono Amico 02 2327 2327 | 1522 |
+| Spagna | 112 | 024 | 016 |
+| Francia | 112 | 3114 | 3919 |
+| Germania | 112 | 0800 111 0 111 | 116 016 |
+| Austria, Svizzera | 112 | 142, 143 | — |
+| Paesi Bassi | 112 | 113, 0800-0113 | Veilig Thuis 0800-2000 |
+| Fiandre | 112 | 1813 | — |
+| Portogallo | 112 | 1411 | 800 202 148 |
+| Brasile | 192 (medico), 190 (polizia) | CVV 188 | 180 |
+| Regno Unito, Irlanda | 999, 112 | Samaritans 116 123 | 0808 2000 247 (solo Regno Unito) |
+| USA, Canada | 911 | 988 | 1-800-799-7233 (solo USA) |
+
 ## Dati e licenze
 | fonte | licenza | uso |
 |---|---|---|
