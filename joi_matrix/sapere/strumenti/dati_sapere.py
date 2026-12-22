@@ -15,15 +15,15 @@ def concetti(testo, T, vuo, massimo=40):
     """gettoni -> [(da, a, voce)] : espressioni più lunghe per prime, fino a 4 parole; le parole vuote da sole non contano"""
     g = gettoni(testo)[:massimo]; out = []; i = 0
     while i < len(g):
+        preso = 0
         for n in (4, 3, 2, 1):
             if i + n > len(g): continue
             k = ' '.join(g[i:i + n])
             if n == 1 and (k in vuo or len(k) < 3): break
             v = T.get(k)
             if v is None and n == 1 and "'" in k: v = T.get(k.split("'", 1)[1])       # l'entropia, d'atomo
-            if v: out.append((i, i + n, v)); i += n; break
-        else: i += 1; continue
-        if not out or out[-1][1] != i: i += 1
+            if v: out.append((i, i + n, v)); preso = n; break
+        i += preso or 1
     return out
 def car_concetti(testo, T, vuo):
     f = []

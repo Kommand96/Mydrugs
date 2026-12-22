@@ -27,7 +27,7 @@ def scegli():
     json.dump(R, gzip.open(os.path.join(V, 'scambi_en.json.gz'), 'wt'), ensure_ascii=False); print('unici', len(D), 'scienze', len(S), 'scelti', len(R))
 def traduci(L):
     from traduci import Traduttore; from traduci_corpus import ritocca
-    R = json.load(gzip.open(os.path.join(V, 'scambi_en.json.gz'), 'rt')); T = Traduttore(L); dest = os.path.join(V, f'scambi_{L}.jsonl'); n0 = sum(1 for _ in open(dest)) if os.path.exists(dest) else 0; t0 = time.time()
+    R = json.load(gzip.open(os.path.join(V, 'scambi_en.json.gz'), 'rt'))[:int(os.environ.get('JOI_NT', 10000))]; T = Traduttore(L); dest = os.path.join(V, f'scambi_{L}.jsonl'); n0 = sum(1 for _ in open(dest)) if os.path.exists(dest) else 0; t0 = time.time()
     with open(dest, 'a') as o:
         for b in range(n0, len(R), 2000):
             pz = []

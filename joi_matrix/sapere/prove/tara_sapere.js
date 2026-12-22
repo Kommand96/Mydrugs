@@ -1,0 +1,10 @@
+// Prove della ricerca col codice della pagina. Uso: node tara_sapere.js componenti <L> <va|te> <n> <uscita>
+// Per ogni domanda salva le prove di vicinanza dei candidati migliori: la griglia dei pesi (tara_sapere.py) lavora su queste.
+'use strict'; const fs = require('fs'), { apri, J } = require('./nodo.js'), [, , , L, parte, n, usc] = process.argv, D = JSON.parse(fs.readFileSync(`${process.env.JOI_VITAE || '/home/user/vitae'}/prove_${L}.json`, 'utf8'))[parte].slice(0, +n);
+const B = apri(L), SIN = [0, 0.25, 0.5], out = [];
+for (const [q, giusto, tipo] of D) {
+  const r = { q, giusto, tipo, c: {} }, pp = SIN.map(s => J._parti(q, L, s)), p = pp[0], set = new Set(giusto >= 0 ? [giusto] : []), mig = (v, k) => { const t = []; for (let i = 0; i < v.length; i++) { if (t.length < k || v[i] > v[t[t.length - 1]]) { let z = t.length; while (z > 0 && v[t[z - 1]] < v[i]) z--; t.splice(z, 0, i); if (t.length > k) t.pop(); } } return t; };
+  for (const v of [p.cos, ...pp.map(x => x.b)]) for (const i of mig(v, 25)) set.add(i); for (const i of p.tit.keys()) set.add(i); for (const i of p.titSin.keys()) set.add(i);
+  for (const i of set) r.c[i] = [+p.cos[i].toFixed(4), ...pp.map(x => +(x.b[i]).toFixed(3)), p.tit.get(i) || 0, p.titSin.has(i) ? p.titSin.get(i) : -1]; r.bm = pp.map(x => x.bm); r.tipoD = J.tipoDomanda(q); out.push(r);
+}
+fs.writeFileSync(usc, JSON.stringify(out)); console.log(L, parte, out.length);
