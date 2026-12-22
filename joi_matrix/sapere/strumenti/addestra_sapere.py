@@ -56,17 +56,21 @@ class Modello:
         z = np.load(p); m = Modello.__new__(Modello); m.E = z['E']; m.W = {n: z[n] for n in NOMI}; m.scala = float(z['scala']); m.meta = json.loads(str(z['meta'])); return m
 def prepara(arg):
     """una lingua: banca, domande di addestramento, validazione e prova, matrici rade. Salvato su disco e riletto dalle varianti."""
-    L, nd = arg; g = random.Random(657 + LINGUE.index(L)); T = S.tavola(L); vuo = S.vuote(L); B = S.banca(L); parti = [S.parte(T, b['t']) for b in B]
+    L, nd = arg; g = random.Random(657 + LINGUE.index(L)); T = S.tavola(L); vuo = S.vuote_domanda(L); B = S.banca(L); parti = [S.parte(T, b['t']) for b in B]
     tit = {S.chiave(S.Q.PAR.sub('', b['t'])) for b in B}; tr, va, te = [], [], []          # (domanda, indice articolo, tipo)
     for i, (b, p) in enumerate(zip(B, parti)):
         # un sinonimo che è anche il titolo di un altro articolo non è una domanda valida per questo; nel titolo tra parentesi l'ambiguità è inevitabile
         sin = [x for x in S.sinonimi(T, b['t']) if x not in tit]; form = S.Q.forme(L, b['t'], b['f'][0][1])
         if p == 'train':
             for q, t in S.domande_articolo(b, L, T, g, nd): tr.append((S.rovina(q, g), i, t))
-            if sin: x = g.choice(sin); tr.append((S.rovina(S.Q.chiedi(g.choice(S.Q.DEF[L]), x, S.Q.DI[L][''] + x, x), g), i, 'sin'))
+            for x in g.sample(sin, min(3, len(sin))): tr.append((S.rovina(S.Q.chiedi(g.choice(S.Q.DEF[L]), x, S.Q.DI[L][''] + x, x), g), i, 'sin'))
+            c = S.frase_corpo(b, g)
+            if c: tr.append((c, i, 'corpo'))
         else:
             z = va if p == 'val' else te; q, t = S.domande_articolo(b, L, T, g, 1)[0]; z.append((S.rovina(q, g), i, t))
             if sin: x = g.choice(sin); z.append((S.Q.chiedi(g.choice(S.Q.DEF[L]), x, S.Q.DI[L][''] + x, x), i, 'sin'))
+            c = S.frase_corpo(b, g) if g.random() < .3 else None
+            if c: z.append((c, i, 'corpo'))
     if L == 'en': R = [dict(d) for d in json.load(gzip.open(os.path.join(V, 'scambi_en.json.gz'), 'rt'))]
     else: R = [json.loads(l) for l in open(os.path.join(V, f'scambi_{L}.jsonl'))]
     H = lambda tt: csr([caratteristiche(t) for t in tt]); C = lambda tt: csr([S.car_concetti(t, T, vuo) for t in tt])
@@ -86,9 +90,9 @@ def scambi100(m, P, parte, con, seme=1):
     for i in range(len(idx)): c = g.choice(np.delete(np.arange(len(idx)), i), 99, replace=False); r.append((a[c] @ q[i] > a[i] @ q[i]).sum() == 0)
     return float(np.mean(r))
 def valida(m, P, con):
-    r = recupero(m, P, 'va', con); s = np.array([x[2] == 'sin' for x in P['va']]); return {'titolo': float((r[~s] == 1).mean()), 'sinonimo': float((r[s] == 1).mean()), 'sin@5': float((r[s] <= 5).mean()), 'umane': scambi100(m, P, 'val', con)}
+    r = recupero(m, P, 'va', con); t = np.array([x[2] for x in P['va']]); s = t == 'sin'; return {'titolo': float((r[~s & (t != 'corpo')] == 1).mean()), 'corpo': float((r[t == 'corpo'] == 1).mean()), 'sinonimo': float((r[s] == 1).mean()), 'sin@5': float((r[s] <= 5).mean()), 'umane': scambi100(m, P, 'val', con)}
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument('--prepara', type=int, default=0); ap.add_argument('--concetti', type=int, default=1); ap.add_argument('--epoche', type=int, default=5); ap.add_argument('--lotto', type=int, default=512)
+    ap = argparse.ArgumentParser(); ap.add_argument('--prepara', type=int, default=0); ap.add_argument('--concetti', type=int, default=1); ap.add_argument('--epoche', type=int, default=4); ap.add_argument('--lotto', type=int, default=512)
     ap.add_argument('--lr_w', type=float, default=1e-3); ap.add_argument('--lr_e', type=float, default=.02); ap.add_argument('--out', default='modello_sapere.npz'); ap.add_argument('--lingue', default=','.join(LINGUE)); ap.add_argument('--passi', type=int, default=0); a = ap.parse_args(); LL = a.lingue.split(',')
     if a.prepara:
         with mp.get_context('fork').Pool(3) as p: p.map(prepara, [(L, a.prepara) for L in LL], chunksize=1)
@@ -113,5 +117,5 @@ def main():
             if a.passi and k >= a.passi: print('perdita', np.mean(pl[-20:]), 's/passo', (time.time() - t0) / k); return
         v = {L: valida(m, P[L], con) for L in LL}; me = {c: float(np.mean([v[L][c] for L in LL])) for c in v[LL[0]]}; st.append({'epoca': ep, 'perdita': float(np.mean(pl)), 'val': v, 'media': me})
         print(f'ep {ep} perdita {np.mean(pl):.3f} ' + ' '.join(f'{c} {x:.3f}' for c, x in me.items()) + f' ({time.time()-t0:.0f}s)', flush=True)
-        if me['titolo'] + me['sinonimo'] + me['umane'] > best: best = me['titolo'] + me['sinonimo'] + me['umane']; m.salva(os.path.join(V, a.out), {'args': vars(a), 'storia': st})
+        if me['titolo'] + me['sinonimo'] + me['corpo'] + me['umane'] > best: best = me['titolo'] + me['sinonimo'] + me['corpo'] + me['umane']; m.salva(os.path.join(V, a.out), {'args': vars(a), 'storia': st})
 if __name__ == '__main__': main()

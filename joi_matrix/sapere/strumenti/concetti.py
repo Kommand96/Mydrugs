@@ -11,12 +11,14 @@ def main():
     voc = pickle.load(open(os.path.join(V, 'vocabolario.pkl'), 'rb'))      # {lingua: Counter dei gettoni negli articoli}
     # frequenza inglese dei perni: un perno generico («thing») dice poco
     for L in LINGUE:
-        vc = voc[L]; tab = {}; termini = set()
+        vc = voc[L]; tab = {}; termini = set(); P0 = re.compile(r'\s*\([^)]*\)\s*$')
+        tit = {chiave(P0.sub('', json.loads(l)['t'])) for l in gzip.open(os.path.join(V, f'articoli_{L}.jsonl.gz'), 'rt')}      # titoli della banca
+        vic = lambda x: any(z[:3] == L + '/' and chiave(z[3:]) in tit for z in syn.get(x, ()))
         for x in list(syn) + list(forma) + list(amb):
             if x[:3] == L + '/': termini.add(x)
         for x in termini:
             k = chiave(x[3:]); w = k.split(' ')
-            if not k or len(w) > 4 or any(vc[p] < 3 for p in w) or len(k) < 3: continue
+            if not k or len(w) > 4 or len(k) < 3 or (any(vc[p] < 3 for p in w) and not (x in syn and vic(x))): continue       # parole rare: solo se portano a un articolo
             basi = [x] if x in syn or L == 'en' and x not in forma else []
             for y in dict.fromkeys(forma.get(x, ())):
                 if y in syn or L == 'en': basi.append(y)

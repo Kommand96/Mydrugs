@@ -12,7 +12,7 @@ def lingua(a):
     scrivi(os.path.join(cart, f'vettori_{L}.bin.gz'), np.clip(np.round(V * 127), -127, 127).astype(np.int8).tobytes())
     scrivi(os.path.join(cart, f'parole_{L}.json.gz'), gzip.open(os.path.join(S.V, f'parole_{L}.json.gz')).read())
     B = S.banca(L); scrivi(os.path.join(cart, f'banca_{L}.json.gz'), j({'a': [[b['t'], b['d'], b['f']] for b in B]}))
-    scrivi(os.path.join(cart, f'concetti_{L}.json.gz'), j({'vuote': sorted(S.vuote(L)), 't': S.tavola(L)})); return L, len(B), {n: os.path.getsize(os.path.join(cart, f'{n}_{L}.{e}.gz')) for n, e in (('vettori', 'bin'), ('banca', 'json'), ('concetti', 'json'))}
+    scrivi(os.path.join(cart, f'concetti_{L}.json.gz'), j({'vuote': sorted(S.vuote(L)), 'vuoteC': sorted(S.vuote_domanda(L)), 't': S.tavola(L)})); return L, len(B), {n: os.path.getsize(os.path.join(cart, f'{n}_{L}.{e}.gz')) for n, e in (('vettori', 'bin'), ('banca', 'json'), ('concetti', 'json'))}
 def main():
     mod, cart = sys.argv[1:3]; os.makedirs(cart, exist_ok=True); m = A.Modello.carica(mod); t = json.load(open(os.path.join(QUI, '..', 'risultati', 'taratura.json')))
     sc = np.maximum(np.abs(m.E).max(1), 1e-9) / 127; E = np.clip(np.round(m.E / sc[:, None]), -127, 127).astype(np.int8)

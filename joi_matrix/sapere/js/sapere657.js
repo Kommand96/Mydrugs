@@ -39,7 +39,7 @@
       for (const n of [4, 3, 2, 1]) {
         if (i + n > g.length) continue;
         const k = g.slice(i, i + n).join(' ');
-        if (n === 1 && (T.vuote.has(k) || Array.from(k).length < 3)) break;
+        if (n === 1 && (T.vuoteC.has(k) || Array.from(k).length < 3)) break;
         let v = T.t[k]; if (!v && n === 1 && k.includes("'")) v = T.t[k.slice(k.indexOf("'") + 1)];
         if (v) { out.push({ da: i, a: i + n, k, v }); preso = n; break; }
       }
@@ -58,21 +58,24 @@
   // ---------- banca: testi, vettori, indice delle parole ----------
   const PAR = /\s*\([^)]*\)\s*$/;
   async function tavola(l) { if (!tavole[l]) usaTavola(l, JSON.parse(td.decode(await S().blocco('j657_concetti_' + l)))); return tavole[l]; }
-  function usaTavola(l, j) { tavole[l] = { t: Object.assign(Object.create(null), j.t), vuote: new Set(j.vuote) }; return tavole[l]; }
+  function usaTavola(l, j) { tavole[l] = { t: Object.assign(Object.create(null), j.t), vuote: new Set(j.vuote), vuoteC: new Set(j.vuoteC) }; return tavole[l]; }
   function banca(l) {
     if (banche[l]) return Promise.resolve(banche[l]);
     if (!inCorso[l]) inCorso[l] = (async () => { await Promise.all([prepara(), tavola(l)]); const j = JSON.parse(td.decode(await S().blocco('j657_banca_' + l))); return bancaDa(l, j, await S().blocco('j657_vett_' + l)); })().finally(() => { delete inCorso[l]; });
     return inCorso[l];
   }
   function bancaDa(l, j, u8) {
-    const B = { A: j.a, V: new Int8Array(u8.buffer, u8.byteOffset, u8.byteLength), N: j.a.length, ind: new Map(), lun: null, titoli: new Map() }, N = B.N, lun = new Float32Array(N), prov = new Map();
+    const N = j.a.length, B = { A: j.a, V: new Int8Array(u8.buffer, u8.byteOffset, u8.byteLength), N, titoli: new Map() }, g1 = [], g2 = [];
     for (let i = 0; i < N; i++) {
-      const [t, , ff] = B.A[i], nome = t.replace(PAR, ''), kt = S().gettoni(nome).join(' ');
-      if (!B.titoli.has(kt)) B.titoli.set(kt, []); B.titoli.get(kt).push(i);
-      const g = S().gettoni(t + ' ' + nome + ' ' + ff.slice(0, 3).map(x => x[1]).join(' ')), c = new Map(); lun[i] = g.length; for (const x of g) { const p = senzaApo(x); c.set(p, (c.get(p) || 0) + 1); }
-      for (const [w, n] of c) { let p = prov.get(w); if (!p) prov.set(w, p = []); p.push(i, n); }
+      const [t, , ff] = j.a[i], nome = t.replace(PAR, ''), kt = S().gettoni(nome).join(' '); if (!B.titoli.has(kt)) B.titoli.set(kt, []); B.titoli.get(kt).push(i);
+      g1.push(S().gettoni(t + ' ' + nome + ' ' + ff.slice(0, 3).map(x => x[1]).join(' '))); g2.push(S().gettoni(ff.slice(3).map(x => x[1]).join(' ')));
     }
-    let m = 0; for (const x of lun) m += x; m /= N; B.lun = lun.map(x => 1.2 * (0.25 + 0.75 * x / m)); B.ind = prov; banche[l] = B; return B;
+    B.apertura = indice(g1); B.tutto = indice(g1.map((g, i) => g.concat(g2[i]))); banche[l] = B; return B;
+  }
+  function indice(GG) {
+    const ind = new Map(), lun = new Float32Array(GG.length); let m = 0;
+    GG.forEach((g, i) => { lun[i] = g.length; m += g.length; const c = new Map(); for (const x of g) { const p = senzaApo(x); c.set(p, (c.get(p) || 0) + 1); } for (const [w, n] of c) { let p = ind.get(w); if (!p) ind.set(w, p = []); p.push(i, n); } });
+    m = m / GG.length || 1; return { ind, lun: lun.map(x => 1.2 * (0.25 + 0.75 * x / m)), N: GG.length };
   }
   const senzaApo = w => { const i = w.indexOf("'"); return i > 0 && i < 6 && i < w.length - 2 ? w.slice(i + 1) : w; };
   // BM25; le parole aggiunte dai concetti (sinonimi) pesano meno
@@ -82,25 +85,25 @@
     return s;
   }
   function pesiParole(testo, l, cc, sin) {
-    const T = tavole[l], w = new Map(); for (const g of S().gettoni(testo).slice(0, 40)) { const x = senzaApo(g); if (!T.vuote.has(x)) w.set(x, 1); }
+    const T = tavole[l], w = new Map(); for (const g of S().gettoni(testo).slice(0, 40)) { const x = senzaApo(g); if (!T.vuote.has(x)) w.set(x, T.vuoteC.has(x) ? 0.3 : 1); }
     if (sin) for (const { v } of cc) for (const s of v[2].slice(0, 4)) for (const x of s.split(' ')) if (!w.has(x) && !T.vuote.has(x)) w.set(x, sin);
     return w;
   }
-  // le quattro prove di vicinanza: vettori, parole, titolo nominato, titolo raggiunto da un sinonimo di ConceptNet
+  // le cinque prove di vicinanza: vettori, parole dell'apertura, parole di tutto l'articolo, titolo nominato, titolo raggiunto da un sinonimo di ConceptNet
   function parti(testo, l, sin) {
-    const B = banche[l], cc = concetti(testo, l), q = vettDomanda(testo, cc), k = M.k, cos = new Float32Array(B.N), b = bm25(B, pesiParole(testo, l, cc, sin)), qi = q.map(x => x / 127), tit = new Map(), titSin = new Map();
+    const B = banche[l], cc = concetti(testo, l), q = vettDomanda(testo, cc), k = M.k, cos = new Float32Array(B.N), pp = pesiParole(testo, l, cc, sin), b = bm25(B.apertura, pp), b2 = bm25(B.tutto, pp), qi = q.map(x => x / 127), tit = new Map(), titSin = new Map();
     for (let i = 0, o = 0; i < B.N; i++, o += k) { let c = 0; for (let j = 0; j < k; j++) c += qi[j] * B.V[o + j]; cos[i] = c; }
-    let bm = 1e-6; for (const x of b) if (x > bm) bm = x;
-    const g = S().gettoni(testo).slice(0, 40).map(senzaApo), vu = tavole[l].vuote; let coperti = 0;
-    for (let i = 0; i < g.length; i++) for (let n = Math.min(6, g.length - i); n > 0; n--) { const t = g.slice(i, i + n).join(' '); if (n === 1 && (vu.has(t) || t.length < 3)) continue; for (const a of B.titoli.get(t) || []) tit.set(a, Math.max(tit.get(a) || 0, n)); }
+    let bm = 1e-6, bm2 = 1e-6; for (const x of b) if (x > bm) bm = x; for (const x of b2) if (x > bm2) bm2 = x;
+    const g = S().gettoni(testo).slice(0, 40).map(senzaApo), vu = tavole[l].vuote, vc = tavole[l].vuoteC; 
+    for (let i = 0; i < g.length; i++) for (let n = Math.min(6, g.length - i); n > 0; n--) { const t = g.slice(i, i + n).join(' '); if (n === 1 && (vu.has(t) || t.length < 3)) continue; if (n < g.length && g.slice(i, i + n).every(x => vc.has(x))) continue; for (const a of B.titoli.get(t) || []) tit.set(a, Math.max(tit.get(a) || 0, n)); }
     for (const { v } of cc) v[2].forEach((t, r) => { for (const a of B.titoli.get(t) || []) titSin.set(a, Math.min(titSin.has(a) ? titSin.get(a) : 9, r)); });
-    return { cc, q, cos, b, bm, tit, titSin };
+    return { cc, q, cos, b, bm, b2, bm2, tit, titSin };
   }
-  const punti = (P, c, b, bm, n, r) => c + P.bm * b / (bm + P.bm0) + Math.max(n ? P.tit * (1 + P.titN * (n - 1)) : 0, r === undefined ? 0 : P.titSin / (1 + 0.3 * r));
+  const punti = (P, c, b, bm, b2, bm2, n, r) => c + P.bm * b / (bm + P.bm0) + P.bt * b2 / (bm2 + P.bm0) + Math.max(n ? P.tit * (1 + P.titN * (n - 1)) : 0, r === undefined ? 0 : P.titSin / (1 + 0.3 * r));
   function cerca(testo, l, quanti = 5, escludi = -1) {
     const B = banche[l], P = M.meta.pesi, p = parti(testo, l, P.sin), top = [];
     for (let i = 0; i < B.N; i++) {
-      if (i === escludi) continue; const s = punti(P, p.cos[i], p.b[i], p.bm, p.tit.get(i), p.titSin.get(i)); if (top.length >= quanti && s <= top[top.length - 1].s) continue;
+      if (i === escludi) continue; const s = punti(P, p.cos[i], p.b[i], p.bm, p.b2[i], p.bm2, p.tit.get(i), p.titSin.get(i)); if (top.length >= quanti && s <= top[top.length - 1].s) continue;
       let z = top.length; while (z > 0 && top[z - 1].s < s) z--; top.splice(z, 0, { i, s }); if (top.length > quanti) top.pop();
     }
     for (const t of top) { t.titolo = B.A[t.i][0]; t.nominato = p.tit.has(t.i) || p.titSin.has(t.i); } return { top, q: p.q, cc: p.cc };

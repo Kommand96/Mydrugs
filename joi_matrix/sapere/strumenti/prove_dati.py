@@ -24,7 +24,7 @@ def lingua(L):
     for p in ('va', 'te'):
         q = [list(x) for x in P[p]]; g.shuffle(q); w = [t for t in C[p]] if L == 'en' else [tr[t] for t in C[p] if t in tr]; g.shuffle(w)
         # metà definizioni/sezioni, metà sinonimi
-        s = [x for x in q if x[2] == 'sin'][:400]; o = [x for x in q if x[2] != 'sin'][:400]; m = [y for z in zip(o, s) for y in z] + o[len(s):] + s[len(o):]
+        s = [x for x in q if x[2] == 'sin'][:400]; o = [x for x in q if x[2] not in ('sin', 'corpo')][:400]; m = [y for z in zip(o, s) for y in z] + o[len(s):] + s[len(o):]
         R[p] = m; R['fuori_' + p] = O[p][:200] + [[x, -1, 'chat'] for x in w[:200]]
     json.dump(R, open(os.path.join(S.V, f'prove_{L}.json'), 'w'), ensure_ascii=False); print(L, {k: len(v) for k, v in R.items()}, [x[0] for x in R['fuori_va'][:3] + R['fuori_va'][-3:]], flush=True)
 if __name__ == '__main__':

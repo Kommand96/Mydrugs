@@ -6,7 +6,7 @@ F = os.path.join(S.V, 'parita.json'); G = os.path.join(S.V, 'parita_js.json')
 if sys.argv[1] == 'scrivi':
     m = A.Modello.carica(os.path.join(S.V, sys.argv[2])); sc = np.maximum(np.abs(m.E).max(1), 1e-9) / 127; m.E = (np.clip(np.round(m.E / sc[:, None]), -127, 127) * sc[:, None]).astype(np.float32); con = bool(m.meta['args']['concetti']); R = []
     for L in S.LINGUE:
-        T, vuo = S.tavola(L), S.vuote(L); D = json.load(open(os.path.join(S.V, f'prove_{L}.json'))); tt = [x[0] for x in D['va'][:40]] + [x[0] for x in D['fuori_va'][:10]]; B = S.banca(L)[:20]; fr = [b['f'][-1][1] for b in B]
+        T, vuo = S.tavola(L), S.vuote_domanda(L); D = json.load(open(os.path.join(S.V, f'prove_{L}.json'))); tt = [x[0] for x in D['va'][:40]] + [x[0] for x in D['fuori_va'][:10]]; B = S.banca(L)[:20]; fr = [b['f'][-1][1] for b in B]
         H = lambda x: A.csr([S.caratteristiche(t) for t in x]); C = lambda x: A.csr([S.car_concetti(t, T, vuo) for t in x])
         q = m.q([H(tt), C(tt) if con else None]); f = m.torre([H(fr), C(fr) if con else None], ('Wl', 'Wkl'))
         R += [{'L': L, 't': t, 'tipo': 'q', 'c': S.car_concetti(t, T, vuo), 'v': [round(float(x), 5) for x in v]} for t, v in zip(tt, q)] + [{'L': L, 't': t, 'tipo': 'f', 'c': S.car_concetti(t, T, vuo), 'v': [round(float(x), 5) for x in v]} for t, v in zip(fr, f)]

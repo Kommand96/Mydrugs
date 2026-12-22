@@ -11,6 +11,9 @@ def tavola(L): return json.load(gzip.open(os.path.join(V, f'concetti_{L}.json.gz
 # parole vuote: non portano concetti (le più frequenti della lingua, dal vocabolario della banca)
 def vuote(L, n=120):
     import pickle; c = pickle.load(open(os.path.join(V, f'vocabolario_{L}.pkl'), 'rb')); return {w for w, _ in c.most_common(n)}
+def vuote_domanda(L):
+    """parole con cui si chiede («spiegami in parole semplici»): non sono l'argomento, quindi niente concetti quando stanno da sole"""
+    q = list(Q.DEF[L]) + [x for t in Q.SEZ.values() for x in t[L][1]]; return vuote(L) | {w for x in q for w in gettoni(re.sub(r'\{\w\}', ' ', x))}
 def concetti(testo, T, vuo, massimo=40):
     """gettoni -> [(da, a, voce)] : espressioni più lunghe per prime, fino a 4 parole; le parole vuote da sole non contano"""
     g = gettoni(testo)[:massimo]; out = []; i = 0
@@ -83,4 +86,10 @@ def rovina(q, g):
     if g.random() < 0.3: q = q.lower()
     if g.random() < 0.15: q = normalizza(q)
     return q
+def frase_corpo(a, g):
+    """una frase lontana dall'apertura, senza le parole del titolo: chi chiede spesso non sa il nome della cosa"""
+    ff = [f for _, f in a['f'][3:] if len(f) > 60]
+    if not ff: return None
+    rad = {w[:5] for w in gettoni(a['t']) if len(w) > 3}; w = [x for x in gettoni(g.choice(ff)) if x[:5] not in rad]
+    n = g.randint(6, 22); i = g.randint(0, max(0, len(w) - n)); return ' '.join(w[i:i + n]) if len(w) >= 6 else None
 def testo_articolo(a): return a['t'], ' '.join(f for _, f in a['f'][:3])
