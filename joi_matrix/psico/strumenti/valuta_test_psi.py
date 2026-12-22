@@ -28,7 +28,7 @@ def una(L):
     d['idf'] = A.riassunto(A.valuta_base(te, un, ca, list({x['r'] for x in D.coppie(L, ('train',))})), te)
     P = lambda t: 1 / (1 + np.exp(-(np.asarray(C.matrice(t) @ T8) + W['tb'])))
     # cancello: battute psicologiche del test contro chiacchiere del test (6.5.5), stesse definizioni di esporta_psi.py
-    es = X.esempi(L, (PARTE,), 6000, 9); y = np.array([e[1] for e in es]); p = P([e[0] for e in es])[:, 0]; s = meta['soglia_disagio']; k = y >= 0
+    es = X.esempi(L, (PARTE,), 6000, 9); y = np.array([e[1] for e in es]); p = P([e[0] for e in es])[:, 0]; s = meta['soglia_disagio'][L]; k = y >= 0
     d['disagio'] = {'AUC': X.auc(p[k], y[k]), 'presi': float((p[y == 1] >= s).mean()), 'falsi_allarmi': float((p[y == 0] >= s).mean()), 'n_pos': int((y == 1).sum()), 'n_neg': int((y == 0).sum())}
     # temi: argomento dato dal sito, una riga per domanda
     q = {}

@@ -70,6 +70,8 @@
   const IO = { it: /\b(io|mi|me|mio|mia|miei|mie|sono|ho|non riesco|devo|posso)\b|\w+(armi|ermi|irmi)\b/i, en: /\b(i|i'm|i've|me|my|myself)\b/i, es: /\b(yo|me|mí|mi|mis|soy|estoy|tengo|puedo|debo)\b/i, fr: /\b(je|me|moi|mon|ma|mes)\b|\b[jm]'/i,
     de: /\b(ich|mir|mich|mein\w*)\b/i, nl: /\b(ik|me|mij|mijn)\b/i, pt: /\b(eu|me|mim|meu|minha|meus|minhas|estou|sou|tenho|posso|devo)\b|-me\b/i };
   const soloSapere = (t, L) => /[?？]\s*$/.test(t) && !IO[L].test(t);
+  // si apre l'ascolto? P(disagio) sopra la soglia della lingua, oppure sopra quella bassa con un'emozione riconosciuta o un tema «forte» in prima persona
+  function apre(t, L, P, emozione) { const m = M.meta; if (P[0] >= m.soglia_disagio[L]) return true; if (P[0] < m.soglia_seguito[L]) return false; return !!emozione || IO[L].test(t) && temiDi(P).some(k => m.forti.includes(k)); }
   // risposta a «sei al sicuro?» dopo una crisi
   const SI = { it: /^(si|certo|ok|adesso si|ora si|per ora si|sono al sicuro|sto (meglio|bene))\b/, en: /^(yes|yeah|yep|ok|okay|for now|i'?m (safe|ok|fine|better)|i am (safe|ok))\b/, es: /^(si|claro|vale|por ahora si|estoy (a salvo|bien|mejor))\b/, fr: /^(oui|ouais|d'accord|pour l'instant oui|je suis en securite|ca va)\b/,
     de: /^(ja|okay|ok|im moment ja|ich bin (in sicherheit|sicher)|es geht)\b/, nl: /^(ja|oke|ok|nu wel|ik ben veilig|het gaat)\b/, pt: /^(sim|claro|ok|por agora sim|estou (em seguranca|bem|melhor))\b/ };
@@ -105,16 +107,16 @@
   async function ascolta(testo, L, id, opz = {}) {
     if (!S.LINGUE.includes(L)) return null;
     await prepara(); const s = seduta(id), P = teste(testo); stato.P = P[0];
-    const m = M.meta, aperta = P[0] >= (opz.emozione ? m.soglia_seguito : m.soglia_disagio), segue = s.attiva && P[0] >= m.soglia_seguito;
+    const m = M.meta, aperta = apre(testo, L, P, opz.emozione), segue = s.attiva && P[0] >= m.soglia_seguito[L];
     if (soloSapere(testo, L) || !(aperta || segue)) { if (s.attiva && ++s.freddi >= 2) { s.attiva = false; s.turni = 0; s.utente = []; s.temi = 0; } return null; }
     await banca(L);
     let temi = s.temi; for (const t of temiDi(P)) temi |= 1 << t | M.meta.implica[t];   // la madre fa parte della famiglia: «famiglia» è ammesso, «nonna» no
     const fase = s.crisi && s.crisi.passati <= 4 ? 1 : s.turni + 1;
     const cand = migliori(L, testo, s.attiva ? s.ultima : '', s.utente.slice(-2).join(' '), { temi, fase, escludi: s.recenti });
     if (!cand.length || cand[0].cos < m.soglie[L]) { stato.ultimo = { testo: cand[0] && cand[0].testo, cos: cand[0] ? cand[0].cos : 0, usata: false }; return null; }
-    // non cominciare due volte di fila con le stesse parole («Sembra che tu…»)
+    // non cominciare due volte di fila con le stesse parole («Sembra che tu…»); i brani tolti da risposte lunghe (counsel, MentalChat) valgono un po' meno dei turni di dialogo
     const inizio = t => S.gettoni(t).slice(0, 2).join(' '), molt = opz.moltiplicatore || (() => 1), via = new Set(s.recenti.slice(-2).map(inizio));
-    const punti = cand.map(c => c.cos - (via.has(inizio(c.testo)) ? 0.06 : 0)), max = Math.max(...punti);
+    const punti = cand.map(c => c.cos - (via.has(inizio(c.testo)) ? 0.06 : 0) - (c.fonte === 'cactus' ? 0 : 0.04)), max = Math.max(...punti);
     const w = cand.map((c, i) => max - punti[i] <= 0.05 ? Math.exp(40 * (punti[i] - max)) * Math.max(0.05, molt(c.testo)) : 0), tot = w.reduce((a, b) => a + b, 0);
     let r = (opz.caso || Math.random)() * tot, k = 0; for (; k < w.length - 1; k++) { r -= w[k]; if (r <= 0 && w[k]) break; }
     const sc = cand[k]; s.attiva = true; s.freddi = 0; s.turni++; s.temi = temi; s.utente.push(testo); if (s.utente.length > 6) s.utente.shift();
@@ -128,5 +130,5 @@
     return (M ? 'banche pronte: ' + (Object.keys(banche).join(', ') || 'nessuna') : 'non ancora caricato') + ' · risposte: ' + stato.usi + ' · crisi riconosciute: ' + stato.crisi + (stato.P != null ? ' · P(disagio) ' + stato.P.toFixed(2) : '')
       + (u && u.usata ? ' · turno ' + u.turno + ' · temi: ' + (u.temi.join(', ') || 'nessuno') + ' · coseno ' + u.cos.toFixed(3) + ' · fonte ' + u.fonte : '');
   }
-  root.JoiPsi = { crisi, ascolta, banca, prepara, linea, stato, teste, temiDi, contesto, migliori, daBuffer, usaModello, _bancaDa: bancaDa, _sedute: sedute, soloSapere };
+  root.JoiPsi = { crisi, ascolta, banca, prepara, linea, stato, teste, temiDi, contesto, migliori, daBuffer, usaModello, _bancaDa: bancaDa, _sedute: sedute, soloSapere, apre };
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -29,6 +29,7 @@ TEMI = {
 }
 RT = {k: re.compile(r"\b(" + v + r")\b", re.I) for k, v in TEMI.items()}
 NOMI = list(TEMI)
+FORTI = ['lutto', 'umore', 'solitudine', 'autostima', 'trauma', 'ansia']   # temi che di solito sono già una difficoltà: basta la soglia più bassa
 IMPLICA = {k: ['famiglia'] for k in ('madre', 'padre', 'genitori', 'fratelli', 'nonni', 'figli')}; IMPLICA['capo'] = ['lavoro']; IMPLICA['madre'] = IMPLICA['padre'] = ['famiglia', 'genitori']
 def temi(t): return [k for k in NOMI if RT[k].search(t)]
 assert len(NOMI) <= 30
@@ -43,10 +44,11 @@ def idonea(t, f, soglia=0.02):
     if not 4 <= n <= 45 or len(t) > 260 or FUORI.search(t): return False
     tolte = set(w for k in RT for m in RT[k].finditer(t) for w in parole(m.group(0)))    # le parole di tema le regola il tema dell'utente
     return all(f.get(w, 0) >= soglia or w in tolte for w in parole(t))
-APPESO = re.compile(r"^(Also|This|These|Those|That|They|It (is|was|can|may|will|would|might)|It's|Is it|However|Additionally|Furthermore|Moreover|But|And|Or|So|Another|Once|Then|Second|Third|Finally|Lastly|Such|If so|By (doing|acknowledging)|Again|Perhaps|Being|As for|For example|For instance|Some|Most|Many|Night)\\b|\\b(it,|this approach|these (strategies|steps|activities|tips|skills)|the (above|other))\\b")
+APPESO = re.compile(r"^(Also|This|These|Those|That|They|It (is|was|can|may|will|would|might)|It's|Is it|However|Additionally|Furthermore|Moreover|But|And|Or|So|Another|Once|Then|Second|Third|Finally|Lastly|Such|If so|By (doing|acknowledging)|Again|Perhaps|Being|As for|For example|For instance|Some|Most|Many|Night|First|Firstly|Is it|Yes|No|Well|Now|Here|There|Maybe|Even|Instead|Of course|Regardless|Unfortunately|If (so|not|yes))\b|\b(it,|this approach|these (strategies|steps|activities|tips|skills)|the (above|other))\b")
+RINVIO = re.compile(r"\bif (so|yes|not),|\bit,|\b(already|you (said|mentioned|described|stated|wrote)|as I said|mentioned|above|below|the following|listed|your (question|post|message|letter)|another (thing|way|step|option|strategy))\b", re.I)
 def brano_ok(t, f):
     """brani di risposte lunghe (counsel-chat, MentalChat): fuori dal loro contesto devono reggersi da soli"""
-    return not APPESO.search(t) and idonea(t, f, 0.035)
+    return not APPESO.search(t) and not RINVIO.search(t) and idonea(t, f, 0.035)
 # saluti e formule da posta del consulente: fuori luogo in una chat (si applica solo in esporta_psi.py)
 CONGEDO = re.compile(r"\b(all the best|my best to you|best (wishes|of luck)|(i )?wish you (well|the best|all|luck|peace|much)|good luck|take care|warm(ly|est)? (regards)?|sincerely|regards|hope this helps|thanks? (you )?(for|so much for) (reaching|your question|writing|asking|sharing your question)|great question|good question|be well|next (session|appointment|week|time we meet)|(our|this|today's|last) (session|appointment)|see you)\b", re.I)
 def congedo(t): return bool(CONGEDO.search(t)) or len(t.split()) < 4

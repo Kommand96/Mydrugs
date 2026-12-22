@@ -88,8 +88,9 @@ def main():
     W, b = par; W[np.abs(W) < 0.02 * np.abs(W).max(0)] = 0; ws = (np.percentile(np.abs(W), 99.99, axis=0) / 127).astype(np.float32); Wq = np.clip(np.rint(W / ws), -127, 127).astype(np.int8); par = (Wq * ws, b); pv = prob(Xv, par)
     # soglia del disagio: 5% di falsi (fra i «negativi» restano frasi come «il mio capo mi ha urlato contro») allarmi sulle chiacchiere di validazione; per i turni che seguono: 20%
     neg = (Yv[:, 0] == 0) & (Pv[:, 0] > 0); pos = (Yv[:, 0] == 1) & (Pv[:, 0] > 0)
-    s1, s2 = float(np.quantile(pv[neg, 0], 0.95)), float(np.quantile(pv[neg, 0], 0.80))
-    rap['disagio_val'] = {L: {'AUC': auc(pv[(neg | pos) & (Lv == L), 0], Yv[(neg | pos) & (Lv == L), 0]), 'presi': float((pv[pos & (Lv == L), 0] >= s1).mean()), 'falsi': float((pv[neg & (Lv == L), 0] >= s1).mean())} for L in LL}
+    # una soglia per lingua: con una sola l'inglese scattava due volte più dell'italiano
+    s1 = {L: float(np.quantile(pv[neg & (Lv == L), 0], 0.95)) for L in LL}; s2 = {L: float(np.quantile(pv[neg & (Lv == L), 0], 0.80)) for L in LL}
+    rap['disagio_val'] = {L: {'AUC': auc(pv[(neg | pos) & (Lv == L), 0], Yv[(neg | pos) & (Lv == L), 0]), 'presi': float((pv[pos & (Lv == L), 0] >= s1[L]).mean()), 'falsi': float((pv[neg & (Lv == L), 0] >= s1[L]).mean())} for L in LL}
     # soglia di ogni tema: precisione >= 0,8 sulla validazione (etichette deboli), la più bassa che la garantisce
     st = []
     for k in range(nT):
@@ -125,7 +126,7 @@ def main():
         soglie[L] = float(np.quantile(mx, 0.05))
         rap.setdefault('banche', {})[L] = {'risposte': len(testi), 'fonti': dict(collections.Counter(x[3] for x in v)), 'scarti': dict(sca)}
     pesi = [('Wu', m.Wu), ('Wp', m.Wp), ('Wh', m.Wh), ('Wr', m.Wr), ('ts', ws), ('tb', b)]
-    meta = {'versione': '6.5.6', 'k': int(m.Wu.shape[1]), 'temi': T.NOMI, 'implica': [sum(1 << T.NOMI.index(j) for j in T.IMPLICA.get(k, [])) for k in T.NOMI], 'soglie': soglie, 'soglie_temi': st, 'soglia_disagio': s1, 'soglia_seguito': s2, 'pesi': [[n, int(w.size)] for n, w in pesi]}
+    meta = {'versione': '6.5.6', 'k': int(m.Wu.shape[1]), 'temi': T.NOMI, 'implica': [sum(1 << T.NOMI.index(j) for j in T.IMPLICA.get(k, [])) for k in T.NOMI], 'forti': [T.NOMI.index(k) for k in T.FORTI], 'soglie': soglie, 'soglie_temi': st, 'soglia_disagio': s1, 'soglia_seguito': s2, 'pesi': [[n, int(w.size)] for n, w in pesi]}
     h = json.dumps(meta).encode(); testa = struct.pack('<I', len(h)) + h; testa += b'\0' * (-len(testa) % 4)
     gzip.open(os.path.join(usc, 'modello.bin.gz'), 'wb', 9).write(testa + b''.join(w.astype('<f4').tobytes() for _, w in pesi) + Wq.tobytes())
     if m.modo == 'B' or 'E' in np.load(pm): np.savez(os.path.join(usc, 'E_quantizzata.npz'), q=q, sc=sc)
