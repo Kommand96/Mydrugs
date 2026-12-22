@@ -46,5 +46,7 @@ for x in set(V)|set(P):
     for k,v in P.get(x,{}).items(): c[k]+=v
     k,v=c.most_common(1)[0]; amb[x]=(k,round(v,2))
 pickle.dump((amb,dict(syn),forma),open('concetti.pkl','wb'))
+for L in ['it','en','es','fr','de','nl','pt']:   # versione piccola per lingua, usata da banca.py
+    pickle.dump(({k[3:]:v for k,v in amb.items() if k[:3]==L+'/'},{k[3:]:len(v) for k,v in syn.items() if k[:3]==L+'/'}),open(f'ambiti_{L}.pkl','wb'))
 print(collections.Counter(x[:2] for x in amb)); print(collections.Counter(v[0] for x,v in amb.items() if x[:2]=='it'))
 import random; random.seed(2); print(random.sample([(x,v) for x,v in amb.items() if x[:2]=='it'],40)); print(syn['it/cefalea'],amb.get('it/cefalea'),forma.get('it/gatti'))

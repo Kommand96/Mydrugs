@@ -4,6 +4,9 @@ ART = {'it': r"(il|lo|la|l'|i|gli|le)", 'fr': r"(le|la|l'|les)", 'es': r"(el|la|
 DI = {'it': {'il': 'del ', 'lo': 'dello ', 'la': 'della ', "l'": "dell'", 'i': 'dei ', 'gli': 'degli ', 'le': 'delle ', '': 'di '}, 'fr': {'le': 'du ', 'la': 'de la ', "l'": "de l'", 'les': 'des ', '': 'de '},
       'es': {'el': 'del ', 'la': 'de la ', 'los': 'de los ', 'las': 'de las ', '': 'de '}, 'pt': {'o': 'do ', 'a': 'da ', 'os': 'dos ', 'as': 'das ', '': 'de '},
       'de': {'die': 'der ', '': 'von '}, 'nl': {'de': 'van de ', 'het': 'van het ', '': 'van '}, 'en': {'the': 'of the ', '': 'of '}}
+IND = {'it': r"(un'|uno|una|un)", 'fr': r'(une|un)', 'es': r'(una|un)', 'pt': r'(uma|um)', 'de': r'(eine|ein)', 'nl': r'(een)', 'en': r'(an|a)'}
+DI1 = {'it': 'di ', 'fr': "d'", 'es': 'de ', 'pt': 'de ', 'nl': 'van ', 'en': 'of '}
+SCOP = re.compile(r'scop|discov|descub|découv|entdeck|ontdek|descob', re.I)
 PAR = re.compile(r'\s*\([^)]*\)\s*$')
 def forme(L, titolo, prima):
     """(X con articolo, «di X») dalla prima frase; il nome comune torna minuscolo"""
@@ -13,6 +16,11 @@ def forme(L, titolo, prima):
         # minuscolo se nel testo compare minuscolo o se è un nome comune con l'articolo
         if re.search(r'(?<![.!?] )\b' + re.escape(n[0].lower() + n[1:]), prima) or not re.search(r'\s[A-Z]', n): x = n[0].lower() + n[1:]
     a = m.group(1).lower() if m else ''
+    if not a:
+        m = re.search(r"(?:^|\b)" + IND[L] + r"\s*" + re.escape(n) + r"\b", prima[:len(n) + 90], re.I)
+        if m:
+            u = m.group(1).lower(); s = '' if u == "un'" else ' '
+            return u + s + x, ('von ' + x if L == 'de' else DI1[L] + u + s + x), x
     if L in ('it', 'fr') and a == "l'": conart = "l'" + x
     else: conart = (a + ' ' if a else '') + x
     if L == 'de' and a not in ('die', ''): gen = 'von ' + x
@@ -51,6 +59,9 @@ def tipo_sezione(L, h):
     for k, v in SEZ.items():
         if v[L][0].search(h): return k
     return None
+def domande_sezione(L, tipo, h):
+    q = SEZ[tipo][L][1]
+    return q if tipo != 'storia' or SCOP.search(h) else [x for x in q if not SCOP.search(x)]
 def chiedi(modello, a, d, x): return modello.replace('{a}', a).replace('{d}', d).replace('{x}', x)
 if __name__ == '__main__':
     print(forme('it', 'Cefalea', 'La cefalea è un dolore'), forme('fr', 'Entropie', "L'entropie est une grandeur"), forme('de', 'Reibung', 'Die Reibung ist'), forme('en', 'Black hole', 'A black hole is'), forme('it', 'Bosone di Higgs', 'Il bosone di Higgs è'), forme('pt', 'Buraco negro', 'Um buraco negro é'), forme('es', 'Agujero negro', 'Un agujero negro es'))

@@ -3,7 +3,7 @@ import os, sys, re, json, gzip, glob, pickle, collections, math, multiprocessing
 QUI = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(QUI, '..', '..', 'sft', 'strumenti'))
 from caratteristiche import gettoni
 V = os.environ.get('JOI_VITAE', '/home/user/vitae'); LINGUE = ['it', 'en', 'es', 'fr', 'de', 'nl', 'pt']
-MAX_ART, MAX_AMBITO = 40000, 6500
+MAX_ART, MAX_AMBITO = 30000, 4500
 FINE = re.compile(r"^(note|bibliografia|voci correlate|altri progetti|collegamenti esterni|fonti|see also|references|external links|further reading|notes|sources|bibliography|citations|footnotes|véase también|referencias|bibliografía|enlaces externos|notas|voir aussi|références|notes et références|bibliographie|liens externes|articles connexes|annexes|siehe auch|literatur|weblinks|einzelnachweise|quellen|zie ook|bronnen|externe links?|literatuur|bronnen, noten en/of referenties|referenties|referências|ver também|ligações externas|bibliografia|notas e referências)\b", re.I)
 MESI = r"gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre|january|february|march|april|may|june|july|august|september|october|november|december|enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre|janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre|januar|februar|märz|april|juni|juli|august|oktober|dezember|januari|februari|maart|mei|augustus|janeiro|fevereiro|março|maio|junho|julho|setembro|outubro|dezembro"
 PERSONA = re.compile(r"^[^.]{0,120}?\((?:[^)]{0,80}?)(?:\d{1,2}\.? (?:de |di |d')?(?:" + MESI + r")(?: de| del)? \d{3,4}|\bborn\b|\*\s*\d|°|\b\d{3,4}\s*[-–—]\s*(?:\w+,? )?(?:\d{1,2} \w+ )?\d{3,4}\b)", re.I)
@@ -15,6 +15,9 @@ DISC = {'matematica': r"matem|mathem|wiskund|statist|estadíst|estatíst|algebra
  'terra': r"geolog|géolog", 'diritto': r"diritto|\blaw\b|derecho|\bdroit\b|rechtswiss|rechtsgel|direito", 'societa': r"sociolog", 'ingegneria': r"ingegner|engineer|ingenier|ingénier|engenhar|\btechnik\b|\btechniek\b"}
 DISC = {k: re.compile(v, re.I) for k, v in DISC.items()}
 MESTIERE = re.compile(r"\b(matematic[oa]|fisic[oa]|chimic[oa]|biolog[oa]|medic[oa]|filosof[oa]|economista|astronom[oa]|ingegnere|professor\w*|scienziat[oa]|psicolog[oa]|linguista|giurista|avvocato|mathematician|physicist|chemist|biologist|physician|philosopher|economist|astronomer|engineer|scientist|psychologist|linguist|lawyer|jurist|theologian|matemátic[oa]|físic[oa]|químic[oa]|biólog[oa]|médic[oa]|filósof[oa]|astrónom[oa]|astrônom[oa]|ingenier[oa]|engenheir[oa]|científic[oa]|cientista|psicólog[oa]|mathématicien\w*|physicien\w*|chimiste|biologiste|médecin|philosophe|économiste|astronome|ingénieure?|scientifique|psychologue|mathematiker\w*|physiker\w*|chemiker\w*|biologe|biologin|arzt|ärztin|mediziner\w*|philosoph|philosophin|ökonom|astronom|ingenieur\w*|psychologe|jurist\w*|theologe|wiskundige|natuurkundige|scheikundige|bioloog|arts|filosoof|econoom|astronoom|psycholoog|theoloog|unternehmen|company|azienda|empresa|entreprise|bedrijf|università|university|universidad|université|universität|universiteit|universidade)\b", re.I)
+AZIENDA = re.compile(r"\b(?:società|azienda|impresa|compagnia|compañía|empresa|société|entreprise|companhia|company|corporation|manufacturer|Unternehmen|Konzern|Hersteller|bedrijf|onderneming|organizzazione|organización|organisation|organization|organização|Organisation|organisatie|associazione|asociación|association|associação|Verein|vereniging|editore|editorial|publisher|éditeur|Verlag|uitgeverij|editora|festival|premio|award|prix|Preis|prijs|prêmio|prémio)\b")
+# parola di collegamento seguita da un verbo o da punteggiatura: lì mancava un collegamento o una formula
+BUCO = re.compile(r"\b(?:di|del|della|dei|delle|dal|dalla|nel|nella|il|lo|la|gli|un|una|de|du|des|le|les|el|los|las|do|da|dos|das|os|um|uma|of|the|an|with|von|der|dem|den|des|ein|eine|einem|van|het|een|met) (?:is|are|was|è|sono|era|es|son|est|sont|ist|sind|war|zijn|wordt|é|são|foi)\b(?! \w+['’])")
 PAR = re.compile(r'\s*\([^)]*\)\s*$')
 def frasi(p):
     # frasi senza spezzare le abbreviazioni e le iniziali
@@ -22,12 +25,13 @@ def frasi(p):
     return [x.replace('\u0001', '.').strip() for x in re.split(r"(?<=[.!?])\s+(?=[A-ZÀ-Þ«\"“„¿¡0-9])", q) if x.strip()]
 def pulisci(x):
     x = re.sub(r'\{\|.*?\|\}|^[|!].*$', '', x, flags=re.S | re.M) if '|' in x else x
-    x = x.replace('\xad', ''); x = re.sub(r'\s*\([^()]{0,60}\s\)', '', x); x = re.sub(r'\([^()]{0,160}(?:\s;|;\s*\)|,\s*\)|\(\s*;|: *[,;)])[^()]{0,160}\)', '', x)
+    x = re.sub(r'^\s*\w+ Article: ', '', x.replace('\xad', '')); x = re.sub(r'\s*\([^()]{0,60}\s\)', '', x); x = re.sub(r'\([^()]{0,160}(?:\s;|;\s*\)|,\s*\)|\(\s*;|: *[,;)])[^()]{0,160}\)', '', x)
     x = re.sub(r'\[\[\s*[^\]]{0,30}\]\]|\[\d+\]', '', x); x = re.sub(r'\(\s*[,;:]?\s*\)|\(\s*[,;]\s*', lambda m: '(' if not m.group(0).endswith(')') else '', x)
     return re.sub(r'[ \t\xa0]+', ' ', x)
 def buona(f):
     n = len(f)
     if not 30 <= n <= 520 or f[0].islower() or re.search(r'\w [.,;:](\s|$)', f) or f[-1] not in '.!?»"”)' : return False
+    if BUCO.search(f): return False
     if re.search(r'\\[a-z]+|\{|\}|displaystyle|https?:|www\.|\bISBN\b|= *$', f): return False
     if re.search(r'\b(is|are|è|es|est|ist|is|é)\s*[,.;]|\(\s*[,;)]|  | ,|\bwhere\s+is\b', f): return False      # formule sparite dal testo
     return sum(c.isalpha() or c == ' ' for c in f) / n > 0.82
@@ -41,11 +45,11 @@ def sezioni(x):
         S[-1][1] += [f for f in frasi(r) if buona(f)]
     return [(h, f) for h, f in S if f]
 def leggi(L):
-    amb, syn, _ = pickle.load(open(os.path.join(V, 'concetti.pkl'), 'rb')); amb = {k[3:]: v for k, v in amb.items() if k[:3] == L + '/'}; gr = {k[3:]: len(v) for k, v in syn.items() if k[:3] == L + '/'}; del syn
+    amb, gr = pickle.load(open(os.path.join(V, f'ambiti_{L}.pkl'), 'rb'))
     A = {}; sc = collections.Counter(); voc = collections.Counter()
     for f in sorted(glob.glob(os.path.join(V, 'wiki', f'*wiki-*_{L}.jsonl.gz'))):
         for l in gzip.open(f, 'rt'):
-            d = json.loads(l); t, x = d['t'], d['x']; k = PAR.sub('', t).lower().replace(' ', '_'); ini = x[:420]
+            d = json.loads(l); t, x = d['t'], re.sub(r'^\s*\w+ Article: ', '', d['x']); k = PAR.sub('', t).lower().replace(' ', '_'); ini = x[:420]
             if ':' in t or re.match(r'^[\d\W]', t) or len(t) > 70: sc['titolo'] += 1; continue
             if DISAMB.search(ini): sc['disambigua'] += 1; continue
             if PERSONA.search(ini): sc['persona'] += 1; continue
@@ -61,6 +65,7 @@ def leggi(L):
             if area is None: sc['senza ambito'] += 1; continue
             pr = next((r for r in pulisci(x).split('\n') if len(r.strip()) > 60), ''); pf = frasi(pr)
             if not pf or not buona(pf[0]): sc['prima frase rovinata'] += 1; continue
+            if AZIENDA.search(pf[0][len(nome):len(nome) + 90]) and nome[1:] and nome[0].isupper() and k not in amb: sc['azienda/ente'] += 1; continue
             S = sezioni(x); n = sum(len(f) for _, ff in S for f in ff)
             if not S or n < 220 or S[0][0] != '': sc['corto'] += 1; continue
             if not any(g[:5] in x0 for x0 in [' '.join(gettoni(S[0][1][0]))] for g in gettoni(nome) if len(g) > 2 or len(nome) < 4): sc['prima frase persa'] += 1; continue
@@ -79,5 +84,5 @@ def leggi(L):
     print(L, 'candidati', len(A), 'tenuti', len(out), dict(C), 'scartati', dict(sc), flush=True); return L
 if __name__ == '__main__':
     LL = sys.argv[1:] or LINGUE
-    with mp.get_context('fork').Pool(min(4, len(LL))) as p: p.map(leggi, LL, chunksize=1)
+    with mp.get_context('fork').Pool(min(int(os.environ.get('JOI_PROC', 4)), len(LL))) as p: p.map(leggi, LL, chunksize=1)
     if len(LL) == 7: pickle.dump({L: pickle.load(open(os.path.join(V, f'vocabolario_{L}.pkl'), 'rb')) for L in LINGUE}, open(os.path.join(V, 'vocabolario.pkl'), 'wb'))
