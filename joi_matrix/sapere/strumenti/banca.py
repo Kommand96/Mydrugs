@@ -8,9 +8,9 @@ FINE = re.compile(r"^(note|bibliografia|voci correlate|altri progetti|collegamen
 MESI = r"gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre|january|february|march|april|may|june|july|august|september|october|november|december|enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre|janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre|januar|februar|märz|april|juni|juli|august|oktober|dezember|januari|februari|maart|mei|augustus|janeiro|fevereiro|março|maio|junho|julho|setembro|outubro|dezembro"
 PERSONA = re.compile(r"^[^.]{0,120}?\((?:[^)]{0,80}?)(?:\d{1,2}\.? (?:de |di |d')?(?:" + MESI + r")(?: de| del)? \d{3,4}|\bborn\b|\*\s*\d|°|\b\d{3,4}\s*[-–—]\s*(?:\w+,? )?(?:\d{1,2} \w+ )?\d{3,4}\b)", re.I)
 OPERA = re.compile(r"\b(album|singolo|single by|film|canzone|song|videogioco|video game|videojuego|jeu vidéo|computerspiel|videospiel|computerspel|manga|anime|band|gruppo musicale|romanzo|novel by|novela de|roman de|rivista|television|televisiv\w+|televisión|série télévisée|fernsehserie|televisieserie|comune|comuna|commune|gemeinde|gemeente|municipality|municipio|município|village|villaggio|township|località|squadra|football club|calciatore|footballer|politician|cognome|surname|apellido|nom de famille|familienname|achternaam|sobrenome|stazione|railway station|asteroid|asteroide|comics|fumett\w+|nave|ship|locomotiv\w+|autovettura|racchetta|wrestling|genere di|genus of|species of|género de|especie de|genre de|espèce de|gattung|geslacht van|soort uit|gênero de|espécie de|famiglia di|family of (?:moths|beetles|flies))\b", re.I)
-DISAMB = re.compile(r"\b(può riferirsi a|may refer to|can refer to|puede referirse a|peut désigner|peut faire référence|steht für|bezeichnet:|kan verwijzen naar|kan betrekking hebben|pode referir-se|pode se referir|may also refer)\b", re.I)
+DISAMB = re.compile(r"^[^.\n]{1,40} [–-] |\b(hac\w+ referencia a|en esta enciclopedia|può riferirsi a|may refer to|can refer to|puede referirse a|peut désigner|peut faire référence|steht für|bezeichnet:|kan verwijzen naar|kan betrekking hebben|pode referir-se|pode se referir|may also refer)\b", re.I)
 DISC = {'matematica': r"matem|mathem|wiskund|statist|estadíst|estatíst|algebra|álgebra|algèbre|geometr|géométr|meetkund|topolog|\blogica\b|\blogique\b|\blogic\b|\blógica\b|\blogik\b", 'fisica': r"fisica|física|physi[ck]|physique|natuurkund|meccanica|\bmechanics|\bmechanik\b|\bmechanica\b|mécanique|mecánica|mecânica|optic|optik|ottica|óptica|ótica|optique|termodin|thermod|elettrotec",
- 'chimica': r"chimi|chemi[es]|química|scheikund|bioch|bioqu", 'medicina': r"medicin|médecin|medizin|geneesk|anatom|farmac|pharma|neurolog|malatti|disease|enfermedad|maladie|krankheit|erkrankung|ziekte|aandoening|doença|s[iíy]n?dr[oó]m", 'biologia': r"biolog|genet|genét|génét|ecolog|écolog|ökolog|enzim|enzym|protein|proteín|protéin|eiwit|hormon|ormone",
+ 'chimica': r"chimi|chemi[es]|química|scheikund|bioch|bioqu", 'medicina': r"medicin|médecin|medizin|geneesk|anatom|farmac|pharma|neurolog|malatti|patolog|pathol|disease|disorder|disturbo|trastorno|\btrouble|störung|stoornis|transtorno|infiamm|inflam|entzünd|ontstek|enfermedad|maladie|krankheit|erkrankung|ziekte|aandoening|doença|s[iíy]n?dr[oó]m", 'biologia': r"biolog|genet|genét|génét|ecolog|écolog|ökolog|enzim|enzym|protein|proteín|protéin|eiwit|hormon|ormone",
  'informatica': r"informati[ckq]|informáti|comput|elettronic|electronic|electrónic|eletrôni|électroni|elektroni|algorit|algoritme|machine learning", 'economia': r"econom|econom|économ|ökonom|volkswirt|finan", 'filosofia': r"filosof|philosoph", 'psicologia': r"psicolog|psycholog", 'linguistica': r"linguist|lingüíst|sprachwissen|taalkund", 'astronomia': r"astronom|sterrenk",
  'terra': r"geolog|géolog", 'diritto': r"diritto|\blaw\b|derecho|\bdroit\b|rechtswiss|rechtsgel|direito", 'societa': r"sociolog", 'ingegneria': r"ingegner|engineer|ingenier|ingénier|engenhar|\btechnik\b|\btechniek\b"}
 DISC = {k: re.compile(v, re.I) for k, v in DISC.items()}
@@ -35,6 +35,10 @@ def buona(f):
     if re.search(r'\\[a-z]+|\{|\}|displaystyle|https?:|www\.|\bISBN\b|= *$', f): return False
     if re.search(r'\b(is|are|è|es|est|ist|is|é)\s*[,.;]|\(\s*[,;)]|  | ,|\bwhere\s+is\b', f): return False      # formule sparite dal testo
     return sum(c.isalpha() or c == ' ' for c in f) / n > 0.82
+def sgombra(x):
+    """toglie dalla prima frase etimologie, pronunce e parentesi rimaste a metà"""
+    p, nl, r = x.partition('\n'); q = re.sub(r'\s*\([^()]*(?:\([^()]*\)[^()]*)*\)', '', p[:900]) + p[900:] if not buona((frasi(pulisci(p)) or [''])[0] or '.') or re.search(r'\([^)]{0,30}(latin|grec|grieg|griech|Grieks|AFI|IPA|pronun|abb?rev|dal |del |du |vom |van )', p[:300], re.I) else p
+    return q + nl + r
 def sezioni(x):
     L = [r.strip() for r in pulisci(x).split('\n')]; S = [['', []]]
     for i, r in enumerate(L):
@@ -58,11 +62,14 @@ def leggi(L):
             if L in ('it', 'fr') and x[:1] == 'L' and x[1:1 + len(nome)].lower() == nome.lower(): x = "L'" + x[1:]      # «Lorologio»: apostrofo perso col grassetto
             if x[:len(nome)] != nome and len(nome.split()) in (2, 3, 4) and k not in amb and all(p[:1].isupper() for p in nome.split()) or (k not in amb and MESTIERE.search(x[:330]) and nome.split()[-1][:1].isupper()): 
                 if MESTIERE.search(x[:330]): sc['persona'] += 1; continue
-            a = amb.get(k); area = a[0] if a and a[1] >= 1.0 and a[0] != 'arti' else None; s = x[:280]
-            di = next((n for n, r in DISC.items() if r.search(s)), None) if d['c'] & 2 else None
+            a = amb.get(k); area = a[0] if a and a[1] >= 1.0 and a[0] != 'arti' else None; s = x[:280]; base = gr.get(k, 0) >= 3 and len(x) >= 2000
+            di = next((n for n, r in DISC.items() if r.search(s)), None) if d['c'] & 2 or base else None
             if par: area = di or next((n for n, r in DISC.items() if r.search(par)), None)
             elif di and (area is None or a[1] < 2): area = di
+            if area is None and base and not par: area = a[0] if a else 'generale'
+            if area is None and len(x) >= 5000: area = next((n for n, r in DISC.items() if r.search(x[:600])), None)
             if area is None: sc['senza ambito'] += 1; continue
+            x = sgombra(x)
             pr = next((r for r in pulisci(x).split('\n') if len(r.strip()) > 60), ''); pf = frasi(pr)
             if not pf or not buona(pf[0]): sc['prima frase rovinata'] += 1; continue
             if AZIENDA.search(pf[0][len(nome):len(nome) + 90]) and nome[1:] and nome[0].isupper() and k not in amb: sc['azienda/ente'] += 1; continue
