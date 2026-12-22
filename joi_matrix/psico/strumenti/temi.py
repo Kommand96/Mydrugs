@@ -1,0 +1,47 @@
+# Temi del disagio: etichette deboli sull'inglese (valgono per la traduzione della stessa frase), e idoneità delle risposte.
+import re, collections, math
+TEMI = {
+ 'lavoro': r"job|at work|from work|work (is|has|was|life|environment|stress)|(my|your) work|workplace|workload|coworkers?|boss|colleagues?|career|promotion|office|manager|employ\w*|fired|laid off|project|deadlines?|profession\w*|business",
+ 'soldi': r"money|debts?|financ\w*|bills?|afford|rent|mortgage|budget\w*|savings|broke",
+ 'scuola': r"school|exams?|tests?|college|university|grades?|class(es|mates?)?|stud(y|ying|ies|ents?)|homework|teachers?|professor|academic\w*|thesis|semester",
+ 'coppia': r"husband|wife|boyfriend|girlfriend|partner|spouse|marriage|married|dating|relationship with (him|her)|romantic\w*|breakup|broke up|break up|divorc\w*|affair|cheat\w*|fianc\w+|my ex|jealous\w*|infidelity|intimacy",
+ 'famiglia': r"mom|mum|mother|dad|father|parents?|brothers?|sisters?|siblings?|family|grandm\w+|grandf\w+|grandparents?|aunt|uncle|cousins?|in-laws?",
+ 'figli': r"my (son|daughter|child|children|kids?|baby|toddler)|your (son|daughter|child|children|kids?|baby)|parenting|motherhood|fatherhood|pregnan\w*|postpartum|newborn",
+ 'amici': r"friends?|friendships?|lonel\w*|isolat\w*|alone|social (life|situations?|gatherings?|anxiety|events?|interactions?|skills)|part(y|ies)|make friends",
+ 'lutto': r"died|death|passed away|grie(f|ving|ve)|mourn\w*|funeral|lost my|loss of|loved one|deceased|bereave\w*",
+ 'ansia': r"anxi\w*|panic\w*|worr(y|ied|ying|ies)|nervous\w*|fears?|afraid|scared|terrified|overthink\w*|phobia\w*|stress\w*|overwhelm\w*",
+ 'umore': r"sad(ness)?|depress\w*|hopeless\w*|empty|emptiness|cry(ing)?|unmotivated|motivation|down lately|numb|miserable|meaningless|joy|unhapp\w*",
+ 'rabbia': r"ang(ry|er)|furious|rage|frustrat\w*|resent\w*|irritat\w*|temper|argu(e|ing|ments?)|fight(s|ing)?|yell\w*",
+ 'sonno': r"sleep\w*|insomnia|nightmares?|bedtime|awake|tired|exhaust\w*|fatigue\w*|burn(ed|t)?[ -]?out|burnout",
+ 'autostima': r"self[- ](esteem|worth|doubt|confidence|image|critic\w*|conscious)|confiden(ce|t)|worthless\w*|failure|not good enough|good enough|insecur\w*|inadequa\w*|imposter|unattractive|ugly|stupid|incompeten\w*",
+ 'corpo': r"weight|body (image)?|eating|overeat\w*|binge\w*|diet\w*|appearance|fat|food|exercis\w*",
+ 'salute': r"cancer|illness\w*|sick|hospital\w*|pain|doctors?|caregiv\w*|caring for|hospice|chronic\w*|disease|surgery|health (issues?|problems?|condition)|treatment",
+ 'dipendenze': r"alcohol\w*|drink(ing)?|drunk|drugs?|addict\w*|smok\w*|sober|sobriety|gambl\w*|porn\w*",
+ 'identita': r"gay|lesbian|bisexual\w*|transgender|gender|sexual\w*|sex|orientation|coming out|lgbt\w*",
+ 'trauma': r"abus\w*|trauma\w*|assault\w*|rape[ds]?|raped|molest\w*|flashbacks?|violen\w*|bull(y|ied|ying)",
+}
+RT = {k: re.compile(r"\b(" + v + r")\b", re.I) for k, v in TEMI.items()}
+NOMI = list(TEMI)
+def temi(t): return [k for k in NOMI if RT[k].search(t)]
+PAR = re.compile(r"[a-z']+")
+# ---- idoneità alla banca (sull'inglese; vale per la traduzione) ----
+FUORI = re.compile(r"\b(take care|goodbye|bye|meet again|see you|look(ing)? forward to|until then|have a (great|good|nice)|you're (very )?welcome|the experiment|as we discussed|we('ve| have) (discussed|talked|identified|covered)|"
+    r"last time|(your|the|this) (counsel|therap)\w*|counsel(l?ing|l?ors?)|coming (in|here)|brings you here|under 18|my (name|own|friend|wife|husband|family|mom|life|experience)|I('m| am) (glad you're here|going to (guess|assume)|a |an |from )|I was|when I|"
+    r"I've (seen|known|been)|I have (seen|known|been)|he|she|him|her|his|hers|he's|she's|himself|herself|God|Lord|pray\w*|Jesus|bless\w*|state|insurance|county|call|hotline|website|online|click|below|above|following|first,|second,|step \d|"
+    r"write down for (me|next)|bring it|we'll (review|go over)|report back|check in|let me know how it goes|how it goes|exercise|worksheet)\b", re.I)
+def idonea(t, f, soglia=0.02):
+    n = len(t.split())
+    if not 4 <= n <= 45 or len(t) > 260 or FUORI.search(t): return False
+    tolte = set(w for k in RT for m in RT[k].finditer(t) for w in parole(m.group(0)))    # le parole di tema le regola il tema dell'utente
+    return all(f.get(w, 0) >= soglia or w in tolte for w in parole(t))
+def temi_risposta(t):
+    return temi(re.sub(r"\b(not|n't|less|feel(ing)?) alone\b|\bcaring for yourself\b|\bcommon fears?\b", ' ', t, flags=re.I))
+def parole(t): return PAR.findall(t.lower().replace('’', "'"))
+def frequenze(conv):
+    """frazione delle conversazioni CACTUS in cui compare ogni parola"""
+    df = collections.Counter(); n = 0
+    per = collections.defaultdict(set)
+    for c in conv:
+        if c['fonte'] == 'cactus': per[c['id'].rsplit('-', 1)[0]].update(w for _, t in c['turni'] for w in parole(t))
+    for s in per.values(): df.update(s)
+    return {w: k / len(per) for w, k in df.items()}
