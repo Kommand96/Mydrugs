@@ -34,5 +34,5 @@ def main():
         c = np.unique(np.concatenate([s, s2, sf, sd])); u = [((s[ok] >= x).sum() - .5 * (s[~ok] >= x).sum()) / len(s) + ((sd[dk] >= x).sum() - .5 * (sd[~dk] >= x).sum()) / len(sd) - .25 * (s2 >= x).mean() - .5 * (sf >= x).mean() for x in c]; so = float(c[int(np.argmax(u))]) - 1e-4; S[L] = round(so, 4)
         rap[L] = {'R1': m[a].round(4).tolist(), 'accettate_giuste': float((ok & (s >= so)).mean()), 'accettate_sbagliate': float((~ok & (s >= so)).mean()), 'sviluppo_giuste': float((dk & (sd >= so)).mean()), 'sviluppo_sbagliate': float((~dk & (sd >= so)).mean()), 'tolte_accettate': float((s2 >= so).mean()), 'fuori_accettate': float((sf >= so).mean())}
         print(L, 'soglia', round(so, 3), {k: np.round(v, 3).tolist() for k, v in rap[L].items()})
-    json.dump({'pesi': dict(P, tipo=.15, pos=.1), 'soglie': S, 'validazione': rap, 'R1': m.mean(0).tolist()}, open(os.path.join(QUI, '..', 'risultati', 'taratura.json'), 'w'), indent=1)
+    json.dump({'pesi': dict(P, tipo=.15, pos=.1, frase=.5), 'soglie': S, 'validazione': rap, 'R1': m.mean(0).tolist()}, open(os.path.join(QUI, '..', 'risultati', 'taratura.json'), 'w'), indent=1)
 if __name__ == '__main__': main()

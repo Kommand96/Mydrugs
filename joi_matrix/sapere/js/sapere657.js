@@ -70,7 +70,7 @@
       const [t, , ff] = j.a[i], nome = t.replace(PAR, ''), kt = S().gettoni(nome).join(' '); if (!B.titoli.has(kt)) B.titoli.set(kt, []); B.titoli.get(kt).push(i);
       g1.push(S().gettoni(t + ' ' + nome + ' ' + ff.slice(0, 3).map(x => x[1]).join(' '))); g2.push(S().gettoni(ff.slice(3).map(x => x[1]).join(' ')));
     }
-    B.apertura = indice(g1); B.tutto = indice(g1.map((g, i) => g.concat(g2[i]))); banche[l] = B; return B;
+    B.apertura = M && M.meta.pesi && !M.meta.pesi.bm && !root.JOI_TARATURA ? null : indice(g1); B.tutto = indice(g1.map((g, i) => g.concat(g2[i]))); banche[l] = B; return B;
   }
   function indice(GG) {
     const ind = new Map(), lun = new Float32Array(GG.length); let m = 0;
@@ -91,7 +91,7 @@
   }
   // le cinque prove di vicinanza: vettori, parole dell'apertura, parole di tutto l'articolo, titolo nominato, titolo raggiunto da un sinonimo di ConceptNet
   function parti(testo, l, sin) {
-    const B = banche[l], cc = concetti(testo, l), q = vettDomanda(testo, cc), k = M.k, cos = new Float32Array(B.N), pp = pesiParole(testo, l, cc, sin), b = bm25(B.apertura, pp), b2 = bm25(B.tutto, pp), qi = q.map(x => x / 127), tit = new Map(), titSin = new Map();
+    const B = banche[l], cc = concetti(testo, l), q = vettDomanda(testo, cc), k = M.k, cos = new Float32Array(B.N), pp = pesiParole(testo, l, cc, sin), b = B.apertura ? bm25(B.apertura, pp) : new Float32Array(B.N), b2 = bm25(B.tutto, pp), qi = q.map(x => x / 127), tit = new Map(), titSin = new Map();
     for (let i = 0, o = 0; i < B.N; i++, o += k) { let c = 0; for (let j = 0; j < k; j++) c += qi[j] * B.V[o + j]; cos[i] = c; }
     let bm = 1e-6, bm2 = 1e-6; for (const x of b) if (x > bm) bm = x; for (const x of b2) if (x > bm2) bm2 = x;
     const g = S().gettoni(testo).slice(0, 40).map(senzaApo), vu = tavole[l].vuote, vc = tavole[l].vuoteC; 
@@ -101,6 +101,10 @@
       const o = g.slice(i, i + n); if (n === 1 && (vu.has(o[0]) || o[0].length < 3) || n < g.length && o.every(x => vc.has(x))) continue;
       const f = Math.max(...o.map(raro)) * (1 + 0.1 * (n - 1)); for (const t of new Set([o.join(' '), base.slice(i, i + n).join(' ')])) for (const a of B.titoli.get(t) || []) tit.set(a, Math.max(tit.get(a) || 0, f));
     }
+    // omonimi: «Universo (matematica)» vale meno di «Universo», a meno che la domanda nomini l'ambito
+    for (const [a, f] of tit) { const m = /\(([^)]*)\)\s*$/.exec(B.A[a][0]); if (m && !S().gettoni(m[1]).some(x => g.includes(x))) tit.set(a, f * 0.75); }
+    // sigle e nomi in maiuscolo («DIRE», «ICE») solo se scritti così
+    for (const [a, f] of tit) { const t = B.A[a][0].replace(PAR, ''); if (t.length > 1 && t === t.toUpperCase() && t !== t.toLowerCase() && !testo.includes(t)) tit.set(a, f * 0.3); }
     const gt = S().gettoni(testo).slice(0, 40).map(senzaApo);
     for (const { da, a: fine, v } of cc) { const f = Math.max(...gt.slice(da, fine).map(raro)); v[2].forEach((t, r) => { for (const a of B.titoli.get(t) || []) titSin.set(a, Math.max(titSin.get(a) || 0, f / (1 + 0.3 * r))); }); }
     return { cc, q, cos, b, bm, b2, bm2, tit, titSin };
@@ -112,7 +116,7 @@
       if (i === escludi) continue; const s = punti(P, p.cos[i], p.b[i], p.bm, p.b2[i], p.bm2, p.tit.get(i), p.titSin.get(i)); if (top.length >= quanti && s <= top[top.length - 1].s) continue;
       let z = top.length; while (z > 0 && top[z - 1].s < s) z--; top.splice(z, 0, { i, s }); if (top.length > quanti) top.pop();
     }
-    for (const t of top) { t.titolo = B.A[t.i][0]; t.nominato = p.tit.has(t.i) || p.titSin.has(t.i); } return { top, q: p.q, cc: p.cc };
+    for (const t of top) { t.titolo = B.A[t.i][0]; t.nominato = p.tit.has(t.i) || p.titSin.has(t.i); } return { top, q: p.q, cc: p.cc, testo };
   }
 
   // ---------- che cosa si chiede ----------
@@ -128,7 +132,10 @@
   function tipoDomanda(t) { for (const k of ['sintomi', 'cura', 'uso', 'storia', 'tipi', 'proprieta', 'causa', 'funzione']) if (TIPI[k].test(t)) return k; return ''; }
 
   function componi(r, i, l, tipo) {
-    const [t, , ff] = banche[l].A[i], P = M.meta.pesi, v = ff.map(([z, f], n) => { const x = vettFrase(f, l); let c = 0; for (let j = 0; j < M.k; j++) c += x[j] * r.q[j]; return { n, f, s: c + (tipo && z === tipo ? P.tipo : 0) - P.pos * n / ff.length }; });
+    const [t, , ff] = banche[l].A[i], P = M.meta.pesi, T = tavole[l], B = banche[l], titolo = new Set(S().gettoni(t).map(senzaApo)), radice = w => w.length > 5 ? w.slice(0, 5) : w, rt = new Set([...titolo].map(radice));
+    // parole della domanda oltre al titolo («respirano», «galleggia»): la frase che le contiene, o contiene un loro sinonimo, risponde meglio
+    const chiave = []; let tot0 = 0; for (const [w, p] of pesiParole(r.testo, l, r.cc, 0.5)) { if (rt.has(radice(w)) || p <= 0.3) continue; const q = B.tutto.ind.get(w), idf = p * Math.log(1 + B.N / (q ? q.length / 2 : 1)); chiave.push([radice(w), idf]); if (p === 1) tot0 += idf; }
+    const v = ff.map(([z, f], n) => { const x = vettFrase(f, l); let c = 0; for (let j = 0; j < M.k; j++) c += x[j] * r.q[j]; if (tot0) { const h = new Set(S().gettoni(f).map(y => radice(senzaApo(y)))); let o = 0; for (const [w, p] of chiave) if (h.has(w)) o += p; c += P.frase * Math.min(1, o / tot0); } return { n, f, s: c + (tipo && z === tipo ? P.tipo : 0) - P.pos * n / ff.length }; });
     const max = tipo ? 4 : 3, sc = [v[0]]; let tot = v[0].f.length;
     // la definizione apre sempre; poi le frasi più vicine alla domanda, rimesse nell'ordine dell'articolo
     if (!tipo && v[1]) { sc.push(v[1]); tot += v[1].f.length; }

@@ -9,11 +9,22 @@ MAX_TESTO = 1500
 chiave = lambda t: ' '.join(gettoni(t))
 def tavola(L): return json.load(gzip.open(os.path.join(V, f'concetti_{L}.json.gz'), 'rt'))
 # parole vuote: non portano concetti (le più frequenti della lingua, dal vocabolario della banca)
+# frequenti ma con un argomento loro («perché bolle l'acqua?», «che cos'è il tempo?»): restano parole piene
+PIENE = set("acqua tempo numero stato sistema diritto water time number states species system agua tiempo estado derecho enfermedad sistema temps nombre droit france systeme zeit menschen deutschland tijd nederland mensen direito doenca mundo".split())
 def vuote(L, n=120):
-    import pickle; c = pickle.load(open(os.path.join(V, f'vocabolario_{L}.pkl'), 'rb')); return {w for w, _ in c.most_common(n)}
+    import pickle; c = pickle.load(open(os.path.join(V, f'vocabolario_{L}.pkl'), 'rb')); return {w for w, _ in c.most_common(n) if w not in PIENE}
+# interrogativi, pronomi e verbi generici della lingua parlata
+PARLATO = {k: set(v.split()) for k, v in {
+ 'it': "perche come chi dove quando cosa che quanto quanta quanti quante fa fai fanno fare vuol dire va vanno andare viene vengono mette mettere prende prendere noi voi tu io lui lei ci vi ti gente persona persone roba cose tanto troppo molto bene male c'e sto stai stiamo",
+ 'en': "why how what who whom whose where when which does did done doing get gets getting got go goes going make makes making mean means come comes keep keeps put take takes taking happens happening way ways people person thing things stuff really much many we you i he she us our your my them good bad would could should can't don't doesn't there's",
+ 'es': "por porque que quien donde cuando cuanto cuanta cuantos cuantas hace hacen hacer hago quiere decir va van ir viene vienen pone poner coge coger nosotros vosotros tu yo nos os me gente persona cosas cosa mucho bien mal hay pasa pasan",
+ 'fr': "pourquoi comment qui ou quand combien que quoi fait font faire veut dire va vont aller vient viennent met mettre prend prendre nous vous tu je moi on gens personne personnes chose choses truc beaucoup trop bien mal c'est y a-t-il a-t-on est-ce t-il t-on raison cause",
+ 'de': "warum wieso weshalb wie wo wann wer wen wem macht machen machst tut tun heißt heisst geht gehen kommt kommen bekommt bekommen kriegt nimmt nehmen wir ihr du ich mir mich uns leute person sache sachen ding dinge viel gut schlecht passiert groß gross",
+ 'nl': "waarom hoe wie waar wanneer wat hoeveel doet doen maakt maken heet gaat gaan komen krijgt krijgen krijg neemt nemen wij we jullie jij ik mij ons iemand persoon ding dingen spul goed slecht gebeurt groot",
+ 'pt': "por porque porque como quem onde quando quanto quanta quantos quantas faz fazem fazer quer dizer vai vao ir vem vindo poe por apanha apanhar pega pegar nos voces tu eu gente pessoa coisas coisa muito bem mal ha acontece tamanho"}.items()}
 def vuote_domanda(L):
     """parole con cui si chiede («spiegami in parole semplici»): non sono l'argomento, quindi niente concetti quando stanno da sole"""
-    q = list(Q.DEF[L]) + [x for t in Q.SEZ.values() for x in t[L][1]]; return vuote(L) | {w for x in q for w in gettoni(re.sub(r'\{\w\}', ' ', x))}
+    q = list(Q.DEF[L]) + [x for t in Q.SEZ.values() for x in t[L][1]]; return vuote(L) | PARLATO[L] | {w for x in q for w in gettoni(re.sub(r'\{\w\}', ' ', x))}
 def concetti(testo, T, vuo, massimo=40):
     """gettoni -> [(da, a, voce)] : espressioni più lunghe per prime, fino a 4 parole; le parole vuote da sole non contano"""
     g = gettoni(testo)[:massimo]; out = []; i = 0
