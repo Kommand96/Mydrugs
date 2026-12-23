@@ -14,7 +14,7 @@ def lingua(a):
     B = S.banca(L); scrivi(os.path.join(cart, f'banca_{L}.json.gz'), j({'a': [[b['t'], b['d'], b['f']] for b in B]}))
     scrivi(os.path.join(cart, f'concetti_{L}.json.gz'), j({'vuote': sorted(S.vuote(L)), 'vuoteC': sorted(S.vuote_domanda(L)), 't': S.tavola(L)})); return L, len(B), {n: os.path.getsize(os.path.join(cart, f'{n}_{L}.{e}.gz')) for n, e in (('vettori', 'bin'), ('banca', 'json'), ('concetti', 'json'))}
 def main():
-    mod, cart = sys.argv[1:3]; os.makedirs(cart, exist_ok=True); m = A.Modello.carica(mod); t = json.load(open(os.path.join(QUI, '..', 'risultati', 'taratura.json')))
+    mod, cart = sys.argv[1:3]; os.makedirs(cart, exist_ok=True); m = A.Modello.carica(mod); t = json.load(open(os.path.join(os.environ.get('JOI_RIS') or os.path.join(QUI, '..', 'risultati'), 'taratura.json')))
     sc = np.maximum(np.abs(m.E).max(1), 1e-9) / 127; E = np.clip(np.round(m.E / sc[:, None]), -127, 127).astype(np.int8)
     meta = {'d': m.E.shape[1], 'k': 192, 'concetti': bool(m.meta['args']['concetti']), 'pesi': t['pesi'], 'soglie': t['soglie']}; G = np.load(os.path.join(S.V, 'cancello.npz')); meta['cancello'] = {k: float(G[k]) for k in ('sc', 'b', 's')}; h = json.dumps(meta).encode(); b = struct.pack('<I', len(h)) + h; b += b'\0' * (-len(b) % 4)
     for x in (E, sc.astype('<f4'), *(m.W[n].astype('<f4') for n in ('Wq', 'Wk', 'Wl', 'Wkl'))): b += x.tobytes()

@@ -9,7 +9,7 @@ def recall(M, P):
 def ic(x, n=2000):
     r = np.random.default_rng(1); return [round(float(v), 4) for v in np.percentile([x[r.integers(0, len(x), len(x))].mean() for _ in range(n)], [2.5, 97.5])]
 def main():
-    con, senza = sys.argv[1:3]; tar = json.load(open(os.path.join(QUI, '..', 'risultati', 'taratura.json'))); Vc, Dc = T.carica(con, 'va'), T.carica(con, 'sviluppo'); Vs, Ds = T.carica(senza, 'va'), T.carica(senza, 'sviluppo')
+    con, senza = sys.argv[1:3]; tar = json.load(open(os.path.join(os.environ.get('JOI_RIS') or os.path.join(QUI, '..', 'risultati'), 'taratura.json'))); Vc, Dc = T.carica(con, 'va'), T.carica(con, 'sviluppo'); Vs, Ds = T.carica(senza, 'va'), T.carica(senza, 'sviluppo')
     rid = lambda V: {L: T.riduci(V[L]) for L in T.LINGUE}; Z = (0,); Q = (0, .15, .3, .5, .8)
     Tc, Ts, F = T.carica(con, 'te'), T.carica(senza, 'te'), T.carica(con, 'fuori_te')
     prove = {
@@ -31,5 +31,5 @@ def main():
         so = tar['soglie'][L]; X, I, G, t, bm, ka = Tc[L]; a, _, s = recall(Tc[L], tar['pesi']); X2 = X.copy(); X2[G] = [-9] + [0] * 8; s2 = recall((X2, I, G, t, bm, ka), tar['pesi'])[2]; sf = recall(F[L], tar['pesi'])[2]; s, s2, sf = np.where(ka < 0, -9, s), np.where(ka < 0, -9, s2), np.where(F[L][5] < 0, -9, sf); tf = F[L][3]
         m5[L] = {'risposte_giuste': float((a & (s >= so)).mean()), 'risposte_sbagliate': float((~a & (s >= so)).mean()), 'articolo_tolto_ma_risponde': float((s2 >= so).mean()), 'fuori_banca_ma_risponde': float((sf >= so).mean()), 'conversazione_risponde': float((sf[tf == 'chat'] >= so).mean()), 'opere_risponde': float((sf[tf == 'opera'] >= so).mean()), 'n_fuori': len(sf)}
     m5['media'] = {k: float(np.mean([m5[L][k] for L in T.LINGUE])) for k in ('risposte_giuste', 'risposte_sbagliate', 'articolo_tolto_ma_risponde', 'fuori_banca_ma_risponde', 'conversazione_risponde', 'opere_risponde')}; print('M5', m5['media'])
-    json.dump({'M1_M2': out, 'M5': m5}, open(os.path.join(QUI, '..', 'risultati', 'finale.json'), 'w'), indent=1, default=float)
+    json.dump({'M1_M2': out, 'M5': m5}, open(os.path.join(os.environ.get('JOI_RIS') or os.path.join(QUI, '..', 'risultati'), 'finale.json'), 'w'), indent=1, default=float)
 if __name__ == '__main__': main()

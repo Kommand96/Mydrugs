@@ -22,7 +22,7 @@ def main():
   catch (e) { console.warn('sapere657', e); }
   if (!soloSeChiesto) try { const r = await JoiPersone.rispondi(text, l, 'bassa'); if (r) { fonte658 = r; return dai(r); } } catch (e) { console.warn('persone658', e); }''')
     rep('async function joiSapere657(', '''let fonte658 = null;
-const DI_PERSONE = { it: 'risposta scritta da una persona', en: 'answer written by a person', es: 'respuesta escrita por una persona', fr: 'réponse écrite par une personne', de: 'von einem Menschen geschriebene Antwort', nl: 'antwoord geschreven door een mens', pt: 'resposta escrita por uma pessoa' };
+const DI_PERSONE = { it: 'da una raccolta di risposte di volontari', en: 'from a collection of answers by volunteers', es: 'de una colección de respuestas de voluntarios', fr: 'd’un recueil de réponses de volontaires', de: 'aus einer Sammlung von Antworten Freiwilliger', nl: 'uit een verzameling antwoorden van vrijwilligers', pt: 'de uma coleção de respostas de voluntários' };
 // 6.5.8: emozioni più sfumate; al posto di una frase generica, o quando si racconta qualcosa di bello
 async function joiEmozioni658(text, l, dlg) {
   try {

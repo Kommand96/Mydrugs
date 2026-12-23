@@ -53,8 +53,13 @@ def fatti(cart):
 def nomi(a):
     L, cart = a; T = pickle.load(open(os.path.join(W, 'tabella.pkl'), 'rb')); Z = pickle.load(open(os.path.join(W, f'nomi_{L}.pkl'), 'rb')); E = T['ent'] + T['extra']; j = LG.index(L); PR = {p for v in N.PROP.values() for p in v}; R = []
     lp = {p: (NOMIP[p].split('|')[j] if p in NOMIP else Z['lab'].get(p, p)) for p in PR}
+    fiume = re.compile(r'^(?:rio|fiume|fleuve|riviere) (.{4,})$|^(.{4,}) river$')      # «rio Danúbio» si chiama anche «Danúbio»
     for i, q in enumerate(T['ent']):
-        for k, r in Z['k'][q].items(): R.append((fnv(k), fnv('z|' + k) & 0xffff, i, r))
+        kk = dict(Z['k'][q])
+        for k in list(kk):
+            m = fiume.match(k)
+            if m and 'P2043' in T['fatti'][q]: kk.setdefault(m[1] or m[2], 1)
+        for k, r in kk.items(): R.append((fnv(k), fnv('z|' + k) & 0xffff, i, r))
     R.sort(); testo = '\n'.join((Z['lab'].get(q) or '').replace('\n', ' ') for q in E).encode()
     b = testa({'n': len(R), 'testo': len(testo), 'prop': lp, 'vuote': sorted(S.vuote_domanda(L)), 'note': json.load(open(os.path.join(V, f'note_{L}.json')))}) + allinea([np.array([x[0] for x in R], '<u4'), np.array([x[2] | x[3] << 31 for x in R], '<u4'), np.array([x[1] for x in R], '<u2')]) + testo; scrivi(os.path.join(cart, f'nomi_{L}.bin.gz'), b); print(L, len(R), os.path.getsize(os.path.join(cart, f'nomi_{L}.bin.gz')) / 1e6, 'MB', flush=True)
 def intenti(cart):

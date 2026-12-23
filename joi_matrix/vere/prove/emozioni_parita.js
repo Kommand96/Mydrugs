@@ -1,0 +1,3 @@
+'use strict'; const fs = require('fs'), path = require('path'), vm = require('vm'), S = require('../../sapere/prove/nodo.js'), { leggi } = require('./nodo.js'), F = '/home/user/vere/parita_emo.json', zlib = require('zlib');
+S.J.usaModello(S.J.daBuffer((() => { const b = zlib.gunzipSync(fs.readFileSync(path.join(process.env.JOI_SAPERE || '/home/user/vitae/esportato', 'modello.bin.gz'))), u = new Uint8Array(b.length); u.set(b); return u; })())); vm.runInThisContext(fs.readFileSync(path.join(__dirname, '../js/emozioni658.js'), 'utf8')); JoiEmozioni.usaModello(leggi('emozioni.bin.gz'));
+const d = JSON.parse(fs.readFileSync(F)); d.js = d.t.map(t => [...JoiEmozioni.probabilita(t)]); fs.writeFileSync(F, JSON.stringify(d));
