@@ -1,20 +1,59 @@
 #!/usr/bin/env python3
-# Joi 6.5.9: innesta nella pagina della 6.5.8 le correzioni e i moduli nuovi. GPL-3.0.  Uso: python3 pagina659.py <pagina 6.5.8> <uscita.html> [--solo-correzioni]
-import sys, os, re
-SEDE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); rd = lambda p: open(p, encoding='utf-8').read()
+# Joi 6.5.9: innesta nella pagina della 6.5.8 le correzioni, i moduli che cercano e leggono, e i dati j659_*. GPL-3.0.
+# Uso: python3 pagina659.py <pagina 6.5.8> <uscita.html> [cartella v659/pagina] [cartella con mini_r.wasm e mini_s.wasm]      senza cartelle: solo le correzioni
+# La pagina passa il miliardo di byte: si lavora sui byte e i blocchi si scrivono a pezzi, senza tenerne due copie in memoria.
+import sys, os, base64, gzip, json
+SEDE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); LINGUE = ['it', 'en', 'es', 'fr', 'de', 'nl', 'pt']; rd = lambda p: open(p, encoding='utf-8').read()
+MODULI = ('gettoni659.js', 'motore659.js', 'lettura659.js', 'confronti659.js', 'risposta659.js', 'cerca659.js')
+SAPERE_V = '''    try { const r = await JoiFatti.rispondi(text, l); if (r) { fonte658 = r; return dai(r); } } catch (e) { console.warn('fatti658', e); }
+  }'''
+SAPERE_N = '''    // 6.5.9: prima la lettura, se è sicura; poi il fatto preciso; poi la lettura incerta, detta come tale
+    let c659 = null; try { c659 = await JoiCerca.rispondi(text, l); if (c659 && c659.livello === 'sicura') { fonte658 = c659; return dai(c659); } } catch (e) { console.warn('cerca659', e); }
+    try { const r = await JoiFatti.rispondi(text, l); if (r) { fonte658 = r; return dai(r); } } catch (e) { console.warn('fatti658', e); }
+    if (c659 && !soloSeChiesto) { fonte658 = c659; return dai(c659); }
+  }'''
+FONTE_V = "    else d.append('👤 ' + DI_PERSONE[f.lingua]"
+FONTE_N = "    else if (f.tipo === 'brano') { const a = document.createElement('a'); a.href = f.url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Wikipedia (en): ' + f.titolo; d.append('📖 ', a, ' · CC BY-SA 4.0'); }\n" + FONTE_V
 def main():
-    h = rd(sys.argv[1]); mal = []
+    h = open(sys.argv[1], 'rb').read(); mal = []; cart = sys.argv[3] if len(sys.argv) > 3 else None; mot = sys.argv[4] if len(sys.argv) > 4 else None; R = []
     def rep(a, b):
-        nonlocal h
-        n = h.count(a)
-        if n != 1: mal.append(f'trovato {n} volte: {a[:90]!r}')
-        else: h = h.replace(a, b)
+        a, b = a.encode(), b.encode(); i = h.find(a)
+        if i < 0 or h.find(a, i + 1) >= 0: mal.append(f'trovato {0 if i < 0 else "più di una"} volta: {a[:90]!r}')
+        else: R.append((i, i + len(a), b))
     # 1. domande aperte che cominciano con una preposizione: mai da sì o no
-    rep("/* Joi 6.4 — mondo64.js:", rd(os.path.join(SEDE, 'js', 'domande659.js')) + "/* Joi 6.4 — mondo64.js:")
+    rep('/* Joi 6.4 — mondo64.js:', rd(os.path.join(SEDE, 'js', 'domande659.js')) + '/* Joi 6.4 — mondo64.js:')
     for a, b in (('const sn = this.analizzaSN(t);', 'const sn = apertaConPrep659(t) ? null : this.analizzaSN(t);'), ('const sn = EN.analizzaSN.call(this, t);', 'const sn = apertaConPrep659(t) ? null : EN.analizzaSN.call(this, t);'),
                  ('const sn = R.analizzaSN.call(this, t);', 'const sn = apertaConPrep659(t) ? null : R.analizzaSN.call(this, t);'), ('const sn = R.analizzaSN.call(this, lo, og);', 'const sn = apertaConPrep659(lo) ? null : R.analizzaSN.call(this, lo, og);')): rep(a, b)
     # 2. la fonte si mostrava solo se la risposta era identica: in italiano la prima lettera diventa maiuscola («Ferro») e il collegamento spariva
     rep('if (f && testo.includes(f.sentences[0])) {', 'if (f && testo.toLowerCase().includes(f.sentences[0].toLowerCase())) {')
+    blocchi = []
+    if cart:
+        # 3. cercare e leggere: moduli, ordine delle fonti, riga della fonte, diagnostica
+        rep('// 6.5.7: conoscenze avanzate; sotto la soglia', ''.join(rd(os.path.join(SEDE, 'js', f)) for f in MODULI) + '// 6.5.7: conoscenze avanzate; sotto la soglia')
+        rep(SAPERE_V, SAPERE_N); rep(FONTE_V, FONTE_N)
+        rep("    ['fatti precisi (6.5.8: Wikidata, 7 lingue)', JoiFatti.linea()],", "    ['cercare e leggere (6.5.9: 7 lingue; fatti di Wikidata, brani di Wikipedia inglese, trovatore e lettore addestrati)', JoiCerca.linea()],\n    ['fatti precisi (6.5.8: Wikidata, 7 lingue)', JoiFatti.linea()],")
+        rep(".then(() => JoiFatti.prepara('it'))", ".then(() => JoiFatti.prepara('it')).then(() => JoiCerca.prepara('it'))")
+        rep('<title>Joi 6.5.8 — ', '<title>Joi 6.5.9 — cerca, legge e dice quando non è sicura; ')
+        for n in ['gettoni.json', 'grafo.bin'] + [f'nomi_{L}.bin' for L in LINGUE] + ['vettori.bin', 'teste.bin', 'taratura.json', 'confronti.bin', 'trovatore.bin', 'lettore.bin']: blocchi.append(('j659_' + n.split('.')[0], os.path.join(cart, n + '.gz'), 1))
+        blocchi += [('j659_motore_r', os.path.join(mot or cart, 'mini_r.wasm'), 0), ('j659_motore_s', os.path.join(mot or cart, 'mini_s.wasm'), 0), ('j659_testi', os.path.join(cart, 'testi.bin'), 0)]
+        for i, p, z in blocchi:
+            if not os.path.exists(p): mal.append('manca ' + p)
+        rep('<script type="application/octet-stream" id="j657_modello"', '\0BLOCCHI\0<script type="application/octet-stream" id="j657_modello"')
+    R.sort()
+    if any(R[i][1] > R[i + 1][0] for i in range(len(R) - 1)): mal.append('sostituzioni sovrapposte')
     if mal: print('NIENTE SCRITTO:\n - ' + '\n - '.join(mal)); return 2
-    open(sys.argv[2], 'w', encoding='utf-8').write(h); print('scritto', sys.argv[2], len(h.encode()), 'byte'); return 0
-sys.exit(main())
+    with open(sys.argv[2], 'wb') as o:
+        p = 0; v = memoryview(h)
+        for a, b, t in R:
+            o.write(v[p:a]); p = b
+            if t.startswith(b'\0BLOCCHI\0'):
+                for i, f, z in blocchi:
+                    o.write(f'<script type="application/octet-stream" id="{i}"{" data-gz=" + chr(34) + "1" + chr(34) if z else ""}>'.encode())
+                    with open(f, 'rb') as g:
+                        while c := g.read(3 << 20): o.write(base64.b64encode(c))
+                    o.write(b'</script>\n')
+                t = t[9:]
+            o.write(t)
+        o.write(v[p:])
+    print('scritto', sys.argv[2], os.path.getsize(sys.argv[2]), 'byte'); return 0
+if __name__ == '__main__': sys.exit(main())
