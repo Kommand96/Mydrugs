@@ -5,7 +5,7 @@ import os, sys, json, gzip, random, pickle, collections, multiprocessing as mp
 import numpy as np, scipy.sparse as sp
 QUI = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [QUI, os.path.join(QUI, '..', '..', 'sft', 'strumenti'), os.path.join(QUI, '..', '..', 'sapere', 'strumenti')]
 from caratteristiche import gettoni, caratteristiche
-import intenti as N, domande_vere as Q, dati_sapere as S
+import re, modelli_mano as MM, intenti as N, domande_vere as Q, dati_sapere as S
 V, W, LG = Q.V, Q.W, Q.LG; D = 1 << 16; CL = [N.NESSUNO] + N.INT; IX = {c: i for i, c in enumerate(CL)}; H = '/home/user/hannah/sft'
 def car(t): return np.asarray(caratteristiche(t), np.int64) % D
 def lingua(L):
@@ -19,6 +19,7 @@ def lingua(L):
     for l in open(os.path.join(V, 'modelli.jsonl')):
         d = json.loads(l)
         if d['L'] == L: pos.append((d['m'], d['i'], 1.))
+    mano = [(' '.join(Q.SEGNO if 'xxqx' in w else w for w in gettoni(m.replace('X', 'xxqx') if L != 'de' else re.sub(r'\bX\b', 'xxqx', m))), i) for m, i in MM.modelli(L)]; nm = collections.Counter(i for _, i in mano); pos += [(m, i, min(1.5, 14 / nm[i])) for m, i in mano]
     for l in open(os.path.join(V, 'legate.jsonl')):
         d = json.loads(l); t = d['q'].get(L)
         if not t or d['p'] == 'test': continue
@@ -37,7 +38,7 @@ def lingua(L):
                 if r == 'u' and t and len(t) < 120: c.append(t)
     for t in s + g.sample(c, 4000):
         m = masc(t); neg.append((' '.join(m) if m else ' '.join(gettoni(t)), N.NESSUNO, 1.))
-    c = collections.Counter(w for m, i, _ in pos for w in set(m.split())); json.dump(sorted(w for w, n in c.items() if n >= 3 and w != Q.SEGNO), open(os.path.join(V, f'note_{L}.json'), 'w'))      # parole con cui si chiedono i fatti
+    c = collections.Counter(w for m, i, _ in pos for w in set(m.split())); sue = {w for m, _ in mano for w in m.split()}; json.dump(sorted(w for w, n in c.items() if (n >= 3 or w in sue) and w != Q.SEGNO), open(os.path.join(V, f'note_{L}.json'), 'w'))      # parole con cui si chiedono i fatti
     print(L, 'positivi', len(pos), 'negativi', len(neg), 'validazione', len(va['fatti']), len(va['altre']), flush=True); return L, pos, neg, va
 def csr(tt):
     F = [car(t) for t in tt]; n = np.array([len(f) for f in F]); return sp.csr_matrix((np.repeat(1 / np.sqrt(np.maximum(n, 1)), n).astype(np.float32), np.concatenate(F).astype(np.int32), np.r_[0, np.cumsum(n)]), shape=(len(F), D))
