@@ -16,9 +16,9 @@ def lingua(a):
 def main():
     mod, cart = sys.argv[1:3]; os.makedirs(cart, exist_ok=True); m = A.Modello.carica(mod); t = json.load(open(os.path.join(QUI, '..', 'risultati', 'taratura.json')))
     sc = np.maximum(np.abs(m.E).max(1), 1e-9) / 127; E = np.clip(np.round(m.E / sc[:, None]), -127, 127).astype(np.int8)
-    meta = {'d': m.E.shape[1], 'k': 192, 'concetti': bool(m.meta['args']['concetti']), 'pesi': t['pesi'], 'soglie': t['soglie']}; h = json.dumps(meta).encode(); b = struct.pack('<I', len(h)) + h; b += b'\0' * (-len(b) % 4)
+    meta = {'d': m.E.shape[1], 'k': 192, 'concetti': bool(m.meta['args']['concetti']), 'pesi': t['pesi'], 'soglie': t['soglie']}; G = np.load(os.path.join(S.V, 'cancello.npz')); meta['cancello'] = {k: float(G[k]) for k in ('sc', 'b', 's')}; h = json.dumps(meta).encode(); b = struct.pack('<I', len(h)) + h; b += b'\0' * (-len(b) % 4)
     for x in (E, sc.astype('<f4'), *(m.W[n].astype('<f4') for n in ('Wq', 'Wk', 'Wl', 'Wkl'))): b += x.tobytes()
-    scrivi(os.path.join(cart, 'modello.bin.gz'), b)
+    b += G['W'].tobytes(); scrivi(os.path.join(cart, 'modello.bin.gz'), b)
     with mp.get_context('fork').Pool(3) as p: r = p.map(lingua, [(L, mod, cart) for L in S.LINGUE], chunksize=1)
     print(r); print('totale MB', sum(os.path.getsize(os.path.join(cart, f)) for f in os.listdir(cart)) / 1e6)
 if __name__ == '__main__': main()

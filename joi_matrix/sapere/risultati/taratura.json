@@ -1,10 +1,10 @@
 {
  "pesi": {
-  "sin": 0,
-  "bm": 0,
-  "bt": 0.5,
+  "sin": 0.5,
+  "bm": 0.15,
+  "bt": 0.3,
   "bm0": 6,
-  "tit": 0.5,
+  "tit": 0.8,
   "titSin": 0.8,
   "cos": 1,
   "tipo": 0.15,
@@ -12,110 +12,110 @@
   "frase": 0.5
  },
  "soglie": {
-  "it": 1.0602,
-  "en": 1.1467,
-  "es": 1.2054,
-  "fr": 1.0844,
-  "de": 1.1782,
-  "nl": 1.184,
-  "pt": 1.1872
+  "it": 1.27,
+  "en": 1.27,
+  "es": 0.72,
+  "fr": 1.26,
+  "de": 1.23,
+  "nl": 0.62,
+  "pt": 1.22
  },
  "validazione": {
   "it": {
    "R1": [
-    0.9509,
-    0.4598,
-    0.7917
+    0.9375,
+    0.45,
+    0.8333
    ],
-   "accettate_giuste": 0.688,
-   "accettate_sbagliate": 0.064,
-   "sviluppo_giuste": 0.75,
-   "sviluppo_sbagliate": 0.125,
-   "tolte_accettate": 0.2,
-   "fuori_accettate": 0.225
+   "accettate_giuste": 0.652,
+   "accettate_sbagliate": 0.07,
+   "sviluppo_giuste": 0.7916666666666666,
+   "sviluppo_sbagliate": 0.041666666666666664,
+   "tolte_accettate": 0.194,
+   "fuori_accettate": 0.0325
   },
   "en": {
    "R1": [
-    0.932,
-    0.596,
-    0.6667
+    0.924,
+    0.612,
+    0.7917
    ],
-   "accettate_giuste": 0.644,
-   "accettate_sbagliate": 0.09,
-   "sviluppo_giuste": 0.5,
-   "sviluppo_sbagliate": 0.08333333333333333,
-   "tolte_accettate": 0.186,
-   "fuori_accettate": 0.2425
+   "accettate_giuste": 0.654,
+   "accettate_sbagliate": 0.126,
+   "sviluppo_giuste": 0.7083333333333334,
+   "sviluppo_sbagliate": 0.125,
+   "tolte_accettate": 0.252,
+   "fuori_accettate": 0.095
   },
   "es": {
    "R1": [
-    0.9511,
-    0.3988,
-    0.8333
+    0.9385,
+    0.4031,
+    0.7917
    ],
-   "accettate_giuste": 0.648,
-   "accettate_sbagliate": 0.032,
-   "sviluppo_giuste": 0.625,
-   "sviluppo_sbagliate": 0.0,
-   "tolte_accettate": 0.112,
-   "fuori_accettate": 0.1325
+   "accettate_giuste": 0.71,
+   "accettate_sbagliate": 0.11,
+   "sviluppo_giuste": 0.7083333333333334,
+   "sviluppo_sbagliate": 0.125,
+   "tolte_accettate": 0.428,
+   "fuori_accettate": 0.06
   },
   "fr": {
    "R1": [
-    0.936,
-    0.348,
-    0.625
+    0.908,
+    0.324,
+    0.6667
    ],
-   "accettate_giuste": 0.52,
-   "accettate_sbagliate": 0.094,
+   "accettate_giuste": 0.498,
+   "accettate_sbagliate": 0.106,
    "sviluppo_giuste": 0.5833333333333334,
-   "sviluppo_sbagliate": 0.125,
-   "tolte_accettate": 0.184,
-   "fuori_accettate": 0.2475
+   "sviluppo_sbagliate": 0.08333333333333333,
+   "tolte_accettate": 0.224,
+   "fuori_accettate": 0.0625
   },
   "de": {
    "R1": [
-    0.964,
-    0.38,
-    0.7917
+    0.948,
+    0.364,
+    0.75
    ],
-   "accettate_giuste": 0.534,
-   "accettate_sbagliate": 0.056,
+   "accettate_giuste": 0.542,
+   "accettate_sbagliate": 0.078,
    "sviluppo_giuste": 0.7083333333333334,
    "sviluppo_sbagliate": 0.125,
-   "tolte_accettate": 0.102,
-   "fuori_accettate": 0.23
+   "tolte_accettate": 0.144,
+   "fuori_accettate": 0.0475
   },
   "nl": {
    "R1": [
-    0.9743,
-    0.4127,
-    0.7083
+    0.9866,
+    0.4059,
+    0.75
    ],
-   "accettate_giuste": 0.662,
-   "accettate_sbagliate": 0.03,
-   "sviluppo_giuste": 0.5,
-   "sviluppo_sbagliate": 0.16666666666666666,
-   "tolte_accettate": 0.064,
-   "fuori_accettate": 0.13411078717201166
+   "accettate_giuste": 0.728,
+   "accettate_sbagliate": 0.08,
+   "sviluppo_giuste": 0.625,
+   "sviluppo_sbagliate": 0.20833333333333334,
+   "tolte_accettate": 0.32,
+   "fuori_accettate": 0.020588235294117647
   },
   "pt": {
    "R1": [
-    0.9525,
-    0.4293,
+    0.9615,
+    0.4468,
     0.8333
    ],
-   "accettate_giuste": 0.634,
+   "accettate_giuste": 0.658,
    "accettate_sbagliate": 0.054,
-   "sviluppo_giuste": 0.7916666666666666,
-   "sviluppo_sbagliate": 0.0,
-   "tolte_accettate": 0.132,
-   "fuori_accettate": 0.17114093959731544
+   "sviluppo_giuste": 0.75,
+   "sviluppo_sbagliate": 0.041666666666666664,
+   "tolte_accettate": 0.206,
+   "fuori_accettate": 0.040268456375838924
   }
  },
  "R1": [
-  0.9515426792415743,
-  0.4320943263376766,
-  0.7499999999999999
+  0.943446709943908,
+  0.4294129237077497,
+  0.7738095238095237
  ]
 }

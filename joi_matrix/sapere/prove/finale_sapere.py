@@ -5,7 +5,7 @@ import numpy as np
 QUI = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(QUI, '..', 'strumenti'))
 import tara_sapere as T
 def recall(M, P):
-    X, I, G, t, bm = M; s = T.punti(X, bm, P); o = np.argsort(-s, 1)[:, :5]; g = np.take_along_axis(G, o, 1); return g[:, 0], g.any(1), s.max(1)
+    X, I, G, t, bm, ka = M; s = T.punti(X, bm, P); o = np.argsort(-s, 1)[:, :5]; g = np.take_along_axis(G, o, 1); return g[:, 0], g.any(1), s.max(1)
 def ic(x, n=2000):
     r = np.random.default_rng(1); return [round(float(v), 4) for v in np.percentile([x[r.integers(0, len(x), len(x))].mean() for _ in range(n)], [2.5, 97.5])]
 def main():
@@ -28,8 +28,8 @@ def main():
         r['media'] = {k: float(np.mean([r[L][k] for L in T.LINGUE])) for k in ('M1_R1', 'M1_R5', 'M2_R1', 'M2_R5')}; r['ic95_insieme'] = {k: ic(np.concatenate(v).astype(float)) for k, v in tutti.items()}; r['pesi'] = P; out[nome] = r; print(nome, {k: round(v, 3) for k, v in r['media'].items()}, flush=True)
     m5 = {}
     for L in T.LINGUE:
-        so = tar['soglie'][L]; X, I, G, t, bm = Tc[L]; a, _, s = recall(Tc[L], tar['pesi']); X2 = X.copy(); X2[G] = [-9] + [0] * 8; s2 = recall((X2, I, G, t, bm), tar['pesi'])[2]; sf = recall(F[L], tar['pesi'])[2]
-        m5[L] = {'risposte_giuste': float((a & (s >= so)).mean()), 'risposte_sbagliate': float((~a & (s >= so)).mean()), 'articolo_tolto_ma_risponde': float((s2 >= so).mean()), 'fuori_banca_ma_risponde': float((sf >= so).mean()), 'n_fuori': len(sf)}
-    m5['media'] = {k: float(np.mean([m5[L][k] for L in T.LINGUE])) for k in ('risposte_giuste', 'risposte_sbagliate', 'articolo_tolto_ma_risponde', 'fuori_banca_ma_risponde')}; print('M5', m5['media'])
+        so = tar['soglie'][L]; X, I, G, t, bm, ka = Tc[L]; a, _, s = recall(Tc[L], tar['pesi']); X2 = X.copy(); X2[G] = [-9] + [0] * 8; s2 = recall((X2, I, G, t, bm, ka), tar['pesi'])[2]; sf = recall(F[L], tar['pesi'])[2]; s, s2, sf = np.where(ka < 0, -9, s), np.where(ka < 0, -9, s2), np.where(F[L][5] < 0, -9, sf); tf = F[L][3]
+        m5[L] = {'risposte_giuste': float((a & (s >= so)).mean()), 'risposte_sbagliate': float((~a & (s >= so)).mean()), 'articolo_tolto_ma_risponde': float((s2 >= so).mean()), 'fuori_banca_ma_risponde': float((sf >= so).mean()), 'conversazione_risponde': float((sf[tf == 'chat'] >= so).mean()), 'opere_risponde': float((sf[tf == 'opera'] >= so).mean()), 'n_fuori': len(sf)}
+    m5['media'] = {k: float(np.mean([m5[L][k] for L in T.LINGUE])) for k in ('risposte_giuste', 'risposte_sbagliate', 'articolo_tolto_ma_risponde', 'fuori_banca_ma_risponde', 'conversazione_risponde', 'opere_risponde')}; print('M5', m5['media'])
     json.dump({'M1_M2': out, 'M5': m5}, open(os.path.join(QUI, '..', 'risultati', 'finale.json'), 'w'), indent=1, default=float)
 if __name__ == '__main__': main()

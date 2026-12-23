@@ -20,7 +20,7 @@
     const lh = new DataView(u8.buffer, u8.byteOffset, 4).getUint32(0, true), meta = JSON.parse(td.decode(u8.subarray(4, 4 + lh))); let o = (4 + lh + 3) & ~3;
     const { d, k } = meta, E = new Int8Array(u8.buffer, u8.byteOffset + o, D * d); o += D * d;
     const cp = n => { const a = new Float32Array(n); new Uint8Array(a.buffer).set(u8.subarray(o, o + 4 * n)); o += 4 * n; return a; };
-    return { meta, d, k, E, sc: cp(D), Wq: cp(d * k), Wk: cp(d * k), Wl: cp(d * k), Wkl: cp(d * k) };
+    const m = { meta, d, k, E, sc: cp(D), Wq: cp(d * k), Wk: cp(d * k), Wl: cp(d * k), Wkl: cp(d * k) }; if (meta.cancello) m.G = new Int8Array(u8.buffer, u8.byteOffset + o, D); return m;
   }
   const usaModello = m => (M = m);
   function prepara() { if (M) return Promise.resolve(M); if (!caricando) caricando = S().blocco('j657_modello').then(u => usaModello(daBuffer(u)), e => { caricando = null; throw e; }); return caricando; }
@@ -30,6 +30,9 @@
     for (let i = 0; i < d; i++) { const x = h[i], o = i * k; for (let j = 0; j < k; j++) out[j] += x * W[o + j]; }
   }
   function norma(v) { let s = 0; for (const x of v) s += x * x; s = Math.max(Math.sqrt(s), 1e-6); for (let i = 0; i < v.length; i++) v[i] /= s; return v; }
+
+  // cancello: si chiede un sapere («perché il ghiaccio galleggia?») o si conversa («dove abiti?»)? Regressione logistica (strumenti/cancello.py)
+  function cancello(testo) { const c = M.meta.cancello; if (!c) return 9; const f = S().caratteristiche(testo); let s = 0; for (const j of f) s += M.G[j % D]; return s * c.sc / Math.sqrt(Math.max(f.length, 1)) + c.b - c.s; }
 
   // ---------- concetti (identici a dati_sapere.py) ----------
   function concetti(testo, l) {
@@ -89,6 +92,7 @@
     if (sin) for (const { v } of cc) for (const s of v[2].slice(0, 4)) for (const x of s.split(' ')) if (!w.has(x) && !T.vuote.has(x)) w.set(x, sin);
     return w;
   }
+  const OPERA = /\b(film\w*|filme|band|banda|bande|gruppo|grupo|groupe|[aá]lbum|song|canzone|canci[oó]n|chanson|lied|company|empresa|azienda|entreprise|unternehmen|bedrijf|videogioco|videojuego|video ?games?|jeu vid[eé]o|computerspiel\w*|computerspel\w*|jogos? eletr[oô]nicos?|tv|series?|s[eé]ries?|fernsehserie|televisieserie|telenovela|rivista|revista|magazine?|book|libro|livre|livro|buch|boek|novel|novela|roman|romanzo|romance|short story|gamer|rapper|cantante|singer|musici[ae]n|charity|wrestler)\b/i;
   // le cinque prove di vicinanza: vettori, parole dell'apertura, parole di tutto l'articolo, titolo nominato, titolo raggiunto da un sinonimo di ConceptNet
   function parti(testo, l, sin) {
     const B = banche[l], cc = concetti(testo, l), q = vettDomanda(testo, cc), k = M.k, cos = new Float32Array(B.N), pp = pesiParole(testo, l, cc, sin), b = B.apertura ? bm25(B.apertura, pp) : new Float32Array(B.N), b2 = bm25(B.tutto, pp), qi = q.map(x => x / 127), tit = new Map(), titSin = new Map();
@@ -102,7 +106,7 @@
       const f = Math.max(...o.map(raro)) * (1 + 0.1 * (n - 1)); for (const t of new Set([o.join(' '), base.slice(i, i + n).join(' ')])) for (const a of B.titoli.get(t) || []) tit.set(a, Math.max(tit.get(a) || 0, f));
     }
     // omonimi: «Universo (matematica)» vale meno di «Universo», a meno che la domanda nomini l'ambito
-    for (const [a, f] of tit) { const m = /\(([^)]*)\)\s*$/.exec(B.A[a][0]); if (m && !S().gettoni(m[1]).some(x => g.includes(x))) tit.set(a, f * 0.75); }
+    for (const [a, f] of tit) { const m = /\(([^)]*)\)\s*$/.exec(B.A[a][0]); if (m && !S().gettoni(m[1]).some(x => g.includes(x))) tit.set(a, f * (OPERA.test(m[1]) ? 0.25 : 0.75)); }
     // sigle e nomi in maiuscolo («DIRE», «ICE») solo se scritti così
     for (const [a, f] of tit) { const t = B.A[a][0].replace(PAR, ''); if (t.length > 1 && t === t.toUpperCase() && t !== t.toLowerCase() && !testo.includes(t)) tit.set(a, f * 0.3); }
     const gt = S().gettoni(testo).slice(0, 40).map(senzaApo);
@@ -172,6 +176,7 @@
   async function rispondi(testo, l, opz = {}) {
     if (!LINGUE.includes(l)) return null; stato.usato = null;
     const p = await parole(testo, l).catch(() => null); if (p) return segna({ ...p, lingua: l, sentences: [p.testo] });
+    await prepara(); if (!CHIEDE.test(testo) && cancello(testo) < 0) return null;      // conversazione: niente enciclopedia
     await banca(l); const r = cerca(testo, l), t = r.top[0]; if (!t) return null;
     const so = (M.meta.soglie[l] || 0); t.sicuro = t.s >= so; stato.ultimo = { lingua: l, titolo: t.titolo, s: t.s, soglia: so, altri: r.top.slice(1).map(x => x.titolo) };
     if (!t.sicuro || opz.soloNominato && !t.nominato) return null;
@@ -180,5 +185,5 @@
   }
   function segna(r) { stato.usato = { inizio: r.sentences[0], titolo: r.titolo, s: r.s, domanda: r.domanda, concetti: r.concetti, tipo: r.tipo, url: r.url }; stato.usi++; stato.perLingua[r.lingua] = (stato.perLingua[r.lingua] || 0) + 1; return r; }
   function linea() { const u = stato.ultimo; return (Object.keys(banche).map(l => l + ' ' + banche[l].N).join(', ') || 'non ancora letto') + ' · risposte ' + stato.usi + (u ? ` · ultimo: «${u.titolo}» ${u.s.toFixed(2)} (soglia ${u.soglia.toFixed(2)})` : ''); }
-  root.JoiSapere = { LINGUE, chiede, _modello: () => M, rispondi, cerca, concetti, carConcetti, vettDomanda, vettFrase, tipoDomanda, componi, parole, usaParole, _parti: parti, _punti: punti, banca, prepara, daBuffer, usaModello, usaTavola, _bancaDa: bancaDa, _banche: banche, linea, stato };
+  root.JoiSapere = { LINGUE, chiede, cancello, _modello: () => M, rispondi, cerca, concetti, carConcetti, vettDomanda, vettFrase, tipoDomanda, componi, parole, usaParole, _parti: parti, _punti: punti, banca, prepara, daBuffer, usaModello, usaTavola, _bancaDa: bancaDa, _banche: banche, linea, stato };
 })(typeof window !== 'undefined' ? window : globalThis);

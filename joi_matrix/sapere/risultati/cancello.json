@@ -1,0 +1,47 @@
+{
+ "soglia": -1.3000000000000167,
+ "validazione": {
+  "it": {
+   "domande_sul_titolo": 0.997,
+   "umane": 0.985,
+   "conversazione_passa": 0.065,
+   "sviluppo": 0.958
+  },
+  "en": {
+   "domande_sul_titolo": 0.998,
+   "umane": 0.993,
+   "conversazione_passa": 0.06,
+   "sviluppo": 0.917
+  },
+  "es": {
+   "domande_sul_titolo": 0.992,
+   "umane": 0.993,
+   "conversazione_passa": 0.062,
+   "sviluppo": 0.958
+  },
+  "fr": {
+   "domande_sul_titolo": 0.998,
+   "umane": 0.985,
+   "conversazione_passa": 0.08,
+   "sviluppo": 0.917
+  },
+  "de": {
+   "domande_sul_titolo": 0.998,
+   "umane": 0.993,
+   "conversazione_passa": 0.058,
+   "sviluppo": 1.0
+  },
+  "nl": {
+   "domande_sul_titolo": 0.998,
+   "umane": 0.997,
+   "conversazione_passa": 0.053,
+   "sviluppo": 0.958
+  },
+  "pt": {
+   "domande_sul_titolo": 1.0,
+   "umane": 0.993,
+   "conversazione_passa": 0.047,
+   "sviluppo": 0.958
+  }
+ }
+}
