@@ -3,7 +3,7 @@
 'use strict';
 const { chromium } = require('playwright'), fs = require('fs'), path = require('path');
 const [pagina, uscita, lingue] = process.argv.slice(2);
-const Q = JSON.parse(fs.readFileSync(path.join(__dirname, 'cieche.json'), 'utf8'));
+const Q = JSON.parse(fs.readFileSync(process.env.JOI_DOMANDE || path.join(__dirname, 'cieche.json'), 'utf8'));
 const LL = lingue ? lingue.split(',') : ['it', 'en', 'es', 'fr', 'de', 'nl', 'pt'];
 (async () => {
   const b = await chromium.launch({ args: ['--no-sandbox', '--js-flags=--max-old-space-size=8192'] }), p = await b.newPage(), errori = [];

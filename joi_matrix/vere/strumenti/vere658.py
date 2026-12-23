@@ -14,15 +14,14 @@ def main():
     rep('root.JoiSapere = { LINGUE, ', 'root.JoiSapere = { _tavole: tavole, LINGUE, ')
     rep('''  try { const r = await JoiSapere.rispondi(text, l, { soloNominato: soloSeChiesto }); if (r && r.testo) return Object.assign(r, { answered: true, lang: l, subject: r.ambito || r.tipo, article: r.titolo || '', title: r.titolo || r.tipo }); }
   catch (e) { console.warn('sapere657', e); }''', '''  const dai = r => Object.assign(r, { answered: true, lang: l, subject: r.ambito || r.tipo, article: r.titolo || '', title: r.titolo || r.tipo }); fonte658 = null;
-  if (!JoiSapere.diParole(text)) {   // 6.5.8: prima il fatto preciso, poi la stessa domanda a cui ha già risposto una persona
+  if (!JoiSapere.diParole(text)) {   // 6.5.8: prima il fatto preciso, poi gli articoli, e solo se tacciono le risposte dei volontari
     try { const r = await JoiFatti.rispondi(text, l); if (r) { fonte658 = r; return dai(r); } } catch (e) { console.warn('fatti658', e); }
-    try { const r = await JoiPersone.rispondi(text, l, 'alta'); if (r) { fonte658 = r; return dai(r); } } catch (e) { console.warn('persone658', e); }
   }
   try { const r = await JoiSapere.rispondi(text, l, { soloNominato: soloSeChiesto }); if (r && r.testo) return dai(r); }
   catch (e) { console.warn('sapere657', e); }
-  if (!soloSeChiesto) try { const r = await JoiPersone.rispondi(text, l, 'bassa'); if (r) { fonte658 = r; return dai(r); } } catch (e) { console.warn('persone658', e); }''')
+  if (!soloSeChiesto) try { const r = await JoiPersone.rispondi(text, l); if (r) { fonte658 = r; return dai(r); } } catch (e) { console.warn('persone658', e); }''')
     rep('async function joiSapere657(', '''let fonte658 = null;
-const DI_PERSONE = { it: 'da una raccolta di risposte di volontari', en: 'from a collection of answers by volunteers', es: 'de una colección de respuestas de voluntarios', fr: 'd’un recueil de réponses de volontaires', de: 'aus einer Sammlung von Antworten Freiwilliger', nl: 'uit een verzameling antwoorden van vrijwilligers', pt: 'de uma coleção de respostas de voluntários' };
+const DI_PERSONE = { it: 'da una raccolta di risposte di volontari, non verificate', en: 'from a collection of answers by volunteers, not verified', es: 'de una colección de respuestas de voluntarios, sin verificar', fr: 'd’un recueil de réponses de volontaires, non vérifiées', de: 'aus einer Sammlung von Antworten Freiwilliger, nicht geprüft', nl: 'uit een verzameling antwoorden van vrijwilligers, niet gecontroleerd', pt: 'de uma coleção de respostas de voluntários, não verificadas' };
 // 6.5.8: emozioni più sfumate; al posto di una frase generica, o quando si racconta qualcosa di bello
 async function joiEmozioni658(text, l, dlg) {
   try {
