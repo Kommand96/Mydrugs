@@ -4,7 +4,7 @@
 (function (root) {
   'use strict';
   const LINGUE = ['it', 'en', 'es', 'fr', 'de', 'nl', 'pt'], td = new TextDecoder(), S = () => root.JoiSFT, NIENTE = -32768;
-  const P = { ent: 7, ent2: 3, righe: 30, lungo: 600, schede: 6, totale: 16, pesoEnt: .25, pesoEnt2: .35, passo2: 1, sopraEnt: .06, giuEnt: .012, libero: 40 };
+  const P = { ent: 7, ent2: 3, righe: 30, lungo: 600, schede: 6, totale: 16, pesoEnt: .25, pesoEnt2: .35, passo2: 1, sopraEnt: .06, giuEnt: .012, libero: 40, minusc: 1.5, maiusc: .8, servizio: 1, lung: 1.6, rango: .2, rel: .3, dentro: 2, notor: 1.3 };
   let G = null, T = null, V = null, Z = null, M = null; const N = {};
   function testa(u8) { const n = new DataView(u8.buffer, u8.byteOffset, 4).getUint32(0, true); return [JSON.parse(td.decode(u8.subarray(4, 4 + n))), (4 + n + 7) & ~7]; }
   function lettore(u8, o) { const f = (C, n) => { const a = new C(n), b = n * C.BYTES_PER_ELEMENT; new Uint8Array(a.buffer).set(u8.subarray(o, o + b)); o = (o + b + 7) & ~7; f.fine = o; return a; }; f.fine = o; return f; }
@@ -15,6 +15,7 @@
     G.st = Elenco(u8.slice(r.fine, r.fine + m.S)); const c = new Uint32Array(m.M + 1); for (let f = 0; f < m.F; f++) if ((G.ko[f] & 3) === 0) c[G.x[f] + 1]++; for (let i = 0; i < m.M; i++) c[i + 1] += c[i];
     const ri = new Uint32Array(c[m.M]), q = c.slice(); G.sog = new Uint32Array(m.F); for (let s = 0; s < m.N; s++) for (let f = G.off[s]; f < G.off[s + 1]; f++) { G.sog[f] = s; if ((G.ko[f] & 3) === 0) ri[q[G.x[f]]++] = f; } G.roff = c; G.ri = ri;
     G.anno = new Int16Array(m.N).fill(NIENTE); const pr = new Map(m.dataDi.map((p, i) => [m.rel.indexOf(p), i])), fa = new Uint8Array(m.N).fill(99); for (let f = 0; f < m.F; f++) { const k = pr.get(G.p[f]); if (k !== undefined && (G.ko[f] & 3) === 2 && k < fa[G.sog[f]]) { fa[G.sog[f]] = k; G.anno[G.sog[f]] = Math.max(-32000, Math.min(32000, G.dy[G.x[f]])); } }
+    G.serv = new Uint8Array(m.M); G.qid.forEach((q, e) => { if (q === 4167410 || q === 4167836 || q === 11266439 || q === 13406463) for (let i = c[e]; i < c[e + 1]; i++) if (m.rel[G.p[ri[i]]] === 31) G.serv[G.sog[ri[i]]] = 1; });      // pagine di servizio: disambiguazioni, categorie, modelli, elenchi
     G.fu = new Set(m.fuori); G.righe = new Map(); G.byQ = null; return G;
   }
   function usaNomi(l, u8) { const [m, o] = testa(u8), r = lettore(u8, o), n = { ...m, h: r(Uint32Array, m.n), e: r(Uint32Array, m.n), c: r(Uint16Array, m.n) }; n.lab = Elenco(u8.slice(r.fine, r.fine + m.testo)); n.vu = new Set(m.vuote); N[l] = n; }
@@ -27,13 +28,13 @@
   const apo = w => { const i = w.indexOf("'"); return i > 0 && i < 6 && i < w.length - 2 ? w.slice(i + 1) : w; }, gen = w => w.replace(/'s?$/, '');
   /** entità nominate: [{ e, i, j, r (rango), n (notorietà) }], le più plausibili prima */
   function collega(testo, l, massimo = 16) {
-    const g = S().gettoni(testo).slice(0, 40), vu = N[l].vu, C = [];
+    const g = S().gettoni(testo).slice(0, 40), vu = N[l].vu, C = []; let mai = (testo.replace(/[’‘`´]/g, "'").match(/[\p{L}\p{N}\p{M}]+(?:'[\p{L}\p{N}\p{M}]+)*/gu) || []).slice(0, 40).map(w => /^(?:\p{L}{1,5}')?\p{Lu}/u.test(w)); if (mai.length !== g.length || !mai.some((x, i) => x && i)) mai = null;      // chi scrive qualche maiuscola le usa per i nomi: «nato» non è la NATO
     for (let n = Math.min(9, g.length); n > 0; n--) for (let i = 0; i + n <= g.length; i++) {
       const o = g.slice(i, i + n); if (o.every(w => vu.has(apo(w)) || vu.has(w)) || n === 1 && /^\d{1,3}$/.test(o[0])) continue;
-      const vv = new Set([o.join(' '), [apo(o[0]), ...o.slice(1)].join(' '), [...o.slice(0, -1), gen(o[n - 1])].join(' ')]); if (n === 1) vv.add(gen(apo(o[0]))); const E = new Map(); for (const k of vv) if (k.length > 1) trovaNome(k, l, (e, r) => { const x = E.get(e); if (x === undefined || r < x) E.set(e, r); }); if (E.size) C.push([i, i + n, E]);
+      const vv = new Set([o.join(' '), [apo(o[0]), ...o.slice(1)].join(' '), [...o.slice(0, -1), gen(o[n - 1])].join(' ')]); if (n === 1) vv.add(gen(apo(o[0]))); const E = new Map(); for (const k of vv) if (k.length > 1) trovaNome(k, l, (e, r) => { if (P.servizio && G.serv[e]) return; const x = E.get(e); if (x === undefined || r < x) E.set(e, r); }); if (E.size) C.push([i, i + n, E]);
     }
-    const o = new Map(); for (const [i, j, E] of C) { let m = 0; for (const e of E.keys()) m = Math.max(m, G.noto[e]); for (const [e, r] of E) { const s = 1.2 * (j - i) - .8 * r + Math.log1p(G.noto[e]) - .3 * Math.log1p(m), v = o.get(e); if (!v || s > v.s) o.set(e, { s, e, i, j, r, n: G.noto[e] }); } }
-    const L = [...o.values()]; for (const x of L) if (C.some(([a, b]) => a <= x.i && x.j <= b && b - a > x.j - x.i)) x.s -= 2; L.sort((a, b) => b.s - a.s || a.e - b.e); const c = new Map(), f = []; for (const x of L) { const k = x.i * 64 + x.j, n = c.get(k) || 0; if (n < 4) { c.set(k, n + 1); f.push(x); if (f.length >= massimo) break; } } return { g, E: f };
+    const o = new Map(); for (const [i, j, E] of C) { let m = 0; for (const e of E.keys()) m = Math.max(m, G.noto[e]); for (const [e, r] of E) { const s = P.lung * (j - i) - P.rango * r + P.notor * Math.log1p(G.noto[e]) - P.rel * Math.log1p(m), v = o.get(e); if (!v || s > v.s) o.set(e, { s, e, i, j, r, n: G.noto[e] }); } }
+    const L = [...o.values()]; if (mai) for (const x of L) { const k = mai.slice(x.i, x.j).some(Boolean); if (k) { if (x.i) x.s += P.maiusc; } else if (/^\p{Lu}/u.test(nome(x.e, l))) x.s -= P.minusc; } for (const x of L) if (C.some(([a, b]) => a <= x.i && x.j <= b && b - a > x.j - x.i)) x.s -= P.dentro; L.sort((a, b) => b.s - a.s || a.e - b.e); const c = new Map(), f = []; for (const x of L) { const k = x.i * 64 + x.j, n = c.get(k) || 0; if (n < 4) { c.set(k, n + 1); f.push(x); if (f.length >= massimo) break; } } return { g, E: f };
   }
   // ---------- schede: i fatti di un'entità in brevi righe inglesi ----------
   const MESI = 'January February March April May June July August September October November December'.split(' '), noteDi = f => { let a = 0, b = G.ni.length; while (a < b) { const m = (a + b) >> 1; if (G.ni[m] < f) a = m + 1; else b = m; } return G.nn[a]; }, numEn = x => Math.abs(x) >= 1000 || Number.isInteger(x) ? Math.round(x).toLocaleString('en-US') : String(+x.toPrecision(6));
