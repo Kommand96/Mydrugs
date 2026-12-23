@@ -18,11 +18,16 @@ def scrivi(sd, uscita, strati, teste, testa_w, testa_b=None):
     lin(tw, tb); open(uscita, 'wb').write(b); return len(b)
 class Mini:
     def __init__(s, file, fili=4, massimo=256):
-        s.l = ctypes.CDLL(os.path.join(V, 'libmini.so')); s.l.crea.restype = ctypes.c_void_p; s.l.crea.argtypes = [ctypes.c_void_p, ctypes.c_int]; s.l.corri.restype = ctypes.POINTER(ctypes.c_float); s.l.corri.argtypes = [ctypes.c_void_p, ctypes.c_void_p, ctypes.c_void_p, ctypes.c_int, ctypes.c_int]
+        s.l = ctypes.CDLL(os.path.join(V, 'libmini.so')); s.l.crea.restype = ctypes.c_void_p; s.l.crea.argtypes = [ctypes.c_void_p, ctypes.c_int]; s.l.corri.restype = ctypes.POINTER(ctypes.c_float); s.l.corri.argtypes = [ctypes.c_void_p, ctypes.c_void_p, ctypes.c_void_p, ctypes.c_int, ctypes.c_int]; s.l.nascosto.restype = ctypes.POINTER(ctypes.c_float); s.l.nascosto.argtypes = [ctypes.c_void_p]; s.d = 384
         r = np.fromfile(file, np.uint8); s.dati = np.empty(len(r) + 64, np.uint8); o = -s.dati.ctypes.data % 64; s.dati = s.dati[o:o + len(r)]; s.dati[:] = r; s.nu = int(np.frombuffer(r[:64].tobytes(), np.int32)[8]); s.c = [s.l.crea(s.dati.ctypes.data, massimo) for _ in range(fili)]; s.lib = list(s.c); s.k = threading.Semaphore(fili); s.ex = ThreadPoolExecutor(fili); s.mx = massimo
     def uno(s, ids, media=0):
         a = np.asarray(ids, np.int32)[:s.mx]; s.k.acquire(); c = s.lib.pop()
         try: p = s.l.corri(c, a.ctypes.data, None, len(a), media); return np.ctypeslib.as_array(p, (1 if media else len(a), s.nu)).copy()
+        finally: s.lib.append(c); s.k.release()
+    def medio(s, ids):
+        """vettore di ricerca e media dei gettoni"""
+        a = np.asarray(ids, np.int32)[:s.mx]; s.k.acquire(); c = s.lib.pop()
+        try: p = s.l.corri(c, a.ctypes.data, None, len(a), 1); return np.ctypeslib.as_array(p, (s.nu,)).copy(), np.ctypeslib.as_array(s.l.nascosto(c), (s.d,)).copy()
         finally: s.lib.append(c); s.k.release()
     def tanti(s, X, media=0): return list(s.ex.map(lambda x: s.uno(x, media), X))
 def da_torch(m): return {k: v.detach().float().numpy() for k, v in m.items()}

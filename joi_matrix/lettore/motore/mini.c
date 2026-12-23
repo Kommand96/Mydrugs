@@ -95,3 +95,5 @@ ESPORTA(corri) float *corri(Mini *m, const int32_t *ids, const int32_t *tipo, in
   if (media) { for (int i = 1; i < n; i++) for (int j = 0; j < d; j++) m->h[j] += m->h[(size_t)i * d + j]; for (int j = 0; j < d; j++) m->h[j] /= n; n = 1; }
   lineare(m, &m->testa, m->h, n, m->fuori); return m->fuori;
 }
+/* dopo corri(…, media = 1): la media dei gettoni prima della testa, d numeri */
+ESPORTA(nascosto) float *nascosto(Mini *m) { return m->h; }

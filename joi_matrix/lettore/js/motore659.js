@@ -5,10 +5,11 @@
 let M = {}, W = null;
 onmessage = async e => { const d = e.data; try {
   if (d.wasm) { W = await WebAssembly.compile(d.wasm); postMessage({ n: d.n }); return; }
-  if (d.pesi) { const i = await WebAssembly.instantiate(W, {}), x = i.exports, u = new Uint8Array(d.pesi), p = x.alloca_(u.length); if (!p) throw new Error('memoria'); new Uint8Array(x.memory.buffer).set(u, p); const c = x.crea(p, d.max), q = x.alloca_(4 * d.max); M[d.nome] = { x, c, q, max: d.max, nu: (new Int32Array(u.buffer, u.byteOffset, 9))[8] }; postMessage({ n: d.n }); return; }
-  const m = M[d.nome], t = performance.now(), r = d.testi.map(ids => { const n = Math.min(ids.length, m.max); new Int32Array(m.x.memory.buffer, m.q, n).set(ids.subarray ? ids.subarray(0, n) : ids.slice(0, n)); const p = m.x.corri(m.c, m.q, 0, n, d.media ? 1 : 0); return new Float32Array(m.x.memory.buffer, p, (d.media ? 1 : n) * m.nu).slice(); });
+  if (d.pesi) { const i = await WebAssembly.instantiate(W, {}), x = i.exports, u = new Uint8Array(d.pesi), p = x.alloca_(u.length); if (!p) throw new Error('memoria'); new Uint8Array(x.memory.buffer).set(u, p); const c = x.crea(p, d.max), q = x.alloca_(4 * d.max); M[d.nome] = { x, c, q, max: d.max, nu: (new Int32Array(u.buffer, u.byteOffset, 9))[8], d: (new Int32Array(u.buffer, u.byteOffset, 9))[2] }; postMessage({ n: d.n }); return; }
+  const m = M[d.nome], t = performance.now(), r = d.testi.map(ids => { const n = Math.min(ids.length, m.max); new Int32Array(m.x.memory.buffer, m.q, n).set(ids.subarray ? ids.subarray(0, n) : ids.slice(0, n)); const p = m.x.corri(m.c, m.q, 0, n, d.media ? 1 : 0); const f = new Float32Array(m.x.memory.buffer, p, (d.media ? 1 : n) * m.nu); if (!d.media) return f.slice(); const o = new Float32Array(m.nu + m.d); o.set(f); o.set(new Float32Array(m.x.memory.buffer, m.x.nascosto(m.c), m.d), m.nu); return o; });
   postMessage({ n: d.n, r, ms: performance.now() - t }, r.map(a => a.buffer));
 } catch (err) { postMessage({ n: d.n, errore: String(err && err.message || err) }); } };`;
+  /* con media = true ogni risultato è [testa…, media dei gettoni…] */
   class Motore {
     constructor(fili) { const u = URL.createObjectURL(new Blob([LAVORO], { type: 'text/javascript' })); this.w = Array.from({ length: fili }, () => { const w = new Worker(u); w.attese = new Map(); w.onmessage = e => { const f = w.attese.get(e.data.n); w.attese.delete(e.data.n); if (f) e.data.errore ? f[1](new Error(e.data.errore)) : f[0](e.data); }; w.onerror = e => { for (const f of w.attese.values()) f[1](new Error(e.message || 'worker')); w.attese.clear(); }; w.carico = 0; return w; }); this.n = 0; this.ms = 0; }
     _di(w, d) { return new Promise((si, no) => { d.n = ++this.n; w.attese.set(d.n, [si, no]); w.postMessage(d); }); }
