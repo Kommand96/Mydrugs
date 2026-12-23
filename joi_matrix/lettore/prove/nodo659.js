@@ -1,6 +1,6 @@
 /* Joi 6.5.9 — gli stessi moduli della pagina fatti girare in Node, per misure e per preparare gli esempi del lettore. GPL-3.0. */
 const fs = require('fs'), zlib = require('zlib'), path = require('path'), R = path.join(__dirname, '..', '..'), V = process.env.JOI_V659 || '/home/user/v659', D = path.join(V, 'pagina');
-require(path.join(R, 'sft/js/sft655.js')); require(path.join(R, 'lettore/js/gettoni659.js')); require(path.join(R, 'lettore/js/lettura659.js')); for (const f of ['confronti659.js', 'risposta659.js']) if (fs.existsSync(path.join(R, 'lettore/js', f))) require(path.join(R, 'lettore/js', f));
+require(path.join(R, 'sft/js/sft655.js')); require(path.join(R, 'lettore/js/gettoni659.js')); require(path.join(R, 'lettore/js/lettura659.js')); for (const f of ['confronti659.js', 'risposta659.js', 'voci659.js']) if (fs.existsSync(path.join(R, 'lettore/js', f))) require(path.join(R, 'lettore/js', f));
 const J = globalThis.JoiLettura, u8 = b => new Uint8Array(b.buffer, b.byteOffset, b.length), gz = f => u8(zlib.gunzipSync(fs.readFileSync(path.join(D, f))));
 class Motore {   // un filo solo: per andare più veloci si aprono più processi
   constructor() { this.m = {}; const r = fs.readFileSync(path.join(V, 'mini_r.wasm')); this.w = new WebAssembly.Module(WebAssembly.validate(r) ? r : fs.readFileSync(path.join(V, 'mini_s.wasm'))); }
@@ -10,6 +10,7 @@ class Motore {   // un filo solo: per andare più veloci si aprono più processi
 function carica(lingue, cosa = {}) {
   const g = JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(D, 'gettoni.json.gz')))); globalThis.JoiGettoni.usa(g.voci, Float32Array.from(g.punti)); J.usa.grafo(gz('grafo.bin.gz')); for (const l of new Set(['en', ...lingue])) J.usa.nomi(l, gz(`nomi_${l}.bin.gz`)); if (cosa.solo !== 'grafo') { J.usa.vettori(gz('vettori.bin.gz')); J.usa.teste(gz('teste.bin.gz')); } if (globalThis.JoiConfronti && fs.existsSync(path.join(D, 'confronti.bin.gz'))) globalThis.JoiConfronti.usa(gz('confronti.bin.gz')); if (cosa.solo === 'grafo') return J;
   const f = fs.openSync(path.join(D, 'testi.bin'), 'r'); J.usa.testi({ leggi: async (a, b) => { const x = Buffer.alloc(b - a); fs.readSync(f, x, 0, b - a, a); return u8(x); } });
+  if (globalThis.JoiVoci && fs.existsSync(path.join(D, 'voci.bin.gz'))) { globalThis.JoiVoci.usa(gz('voci.bin.gz')); const f2 = fs.openSync(path.join(D, 'voci_testi.bin'), 'r'); globalThis.JoiVoci.testi({ leggi: async (a, b) => { const x = Buffer.alloc(b - a); fs.readSync(f2, x, 0, b - a, a); return u8(x); } }); }
   const m = new Motore(); m.modello('trovatore', gz('trovatore.bin.gz'), 256); if (cosa.lettore) m.modello('lettore', gz('lettore.bin.gz'), 256); J.usa.motore(m); return J;
 }
 module.exports = { J, carica, gz, V, D };
