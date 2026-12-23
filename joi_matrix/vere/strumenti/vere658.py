@@ -27,7 +27,13 @@ const DI_PERSONE = { it: 'da una raccolta di risposte di volontari', en: 'from a
 async function joiEmozioni658(text, l, dlg) {
   try {
     if (!dlg) return await JoiEmozioni.rispondi(text, l, activeConvId, { solo: 'buone' });
-    if (dlg.atto === 'empatia' || dlg.fonte === 'mano' && /generica/.test((JoiPsi.stato.ultimo || {}).fonte || '')) return await JoiEmozioni.rispondi(text, l, activeConvId, {}) || dlg;
+    if (dlg.atto === 'gioia') return await JoiEmozioni.rispondi(text, l, activeConvId, { solo: 'buone' }) || dlg;
+    const u = JoiPsi.stato.ultimo || {};
+    // al primo sfogo la frase recuperata può inventare persone o fatti («tua moglie»): se l'emozione è chiara si nomina quella
+    if (dlg.atto === 'empatia' || dlg.atto === 'ascolto' && (dlg.fonte !== 'mano' ? u.turno === 1 : /generica/.test(u.fonte || ''))) {
+      const e = await JoiEmozioni.rispondi(text, l, activeConvId, {}); if (!e) return dlg;
+      const s = JoiPsi._sedute.get(activeConvId); if (s && dlg.atto === 'ascolto') s.ultima = e.testo; return e;
+    }
   } catch (e) { console.warn('emozioni658', e); }
   return dlg;
 }
@@ -42,9 +48,9 @@ async function joiSapere657(''')
   }
 ''')
     rep("SFT, 7 lingue)', JoiSapere.linea()],", "SFT, 7 lingue)', JoiSapere.linea()],\n    ['fatti precisi (6.5.8: Wikidata, 7 lingue)', JoiFatti.linea()],\n    ['risposte di persone (6.5.8: Aya e OpenAssistant, 7 lingue)', JoiPersone.linea()],\n    ['emozioni sfumate (6.5.8: GoEmotions, 7 lingue)', JoiEmozioni.linea()],")
-    rep("if (a656) dlg = a656; } catch (e) { console.warn('psi656', e); }\n    }\n", "if (a656) dlg = a656; } catch (e) { console.warn('psi656', e); }\n      dlg = await joiEmozioni658(text, 'it', dlg);   // 6.5.8\n    }\n")
+    rep("if (a656) dlg = a656; } catch (e) { console.warn('psi656', e); }\n    }\n", "if (a656) dlg = a656; } catch (e) { console.warn('psi656', e); }\n    }\n    if (!JoiSapere.diParole(text)) dlg = await joiEmozioni658(text, 'it', dlg);   // 6.5.8\n")
     # altre lingue: emozione su misura al posto della generica, oppure per una cosa bella raccontata
-    rep("      if (a656) { lastDialogo = a656; respText = a656.testo; }", "      const e658 = !JoiSapere.diParole(text) && (!dlg || dlg.atto === 'empatia') ? await joiEmozioni658(text, li.lang, a656 || dlg) : null;   // 6.5.8\n      if (e658 && e658 !== dlg) { lastDialogo = e658; respText = e658.testo; }")
+    rep("      if (a656) { lastDialogo = a656; respText = a656.testo; }", "      const e658 = !JoiSapere.diParole(text) && (!dlg || dlg.atto === 'empatia' || dlg.atto === 'gioia') ? await joiEmozioni658(text, li.lang, a656 || dlg) : null;   // 6.5.8\n      if (e658 && e658 !== dlg) { lastDialogo = e658; respText = e658.testo; }")
     # con l'ascolto della 6.5.6 pronto si caricano anche i fatti e le emozioni della lingua di partenza
     rep("JoiSFT.banca('it').then(() => JoiPsi.banca('it'))", "JoiSFT.banca('it').then(() => JoiPsi.banca('it')).then(() => JoiEmozioni.prepara()).then(() => JoiFatti.prepara('it'))")
     h = re.sub(r'<title>Joi 6\.5\.7 — ', '<title>Joi 6.5.8 — fatti precisi, risposte di persone ed emozioni più sfumate; ', h, count=1)

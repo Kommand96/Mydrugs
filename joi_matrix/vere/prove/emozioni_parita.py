@@ -4,7 +4,7 @@ import numpy as np
 QUI = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [os.path.join(QUI, '..', 'strumenti'), os.path.join(QUI, '..', '..', 'sft', 'strumenti')]
 import emozioni as M; F = '/home/user/vere/parita_emo.json'
 if sys.argv[1] == 'scrivi':
-    z = np.load(os.path.join(M.CART, 'emozioni.npz')); m = M.Modello(np.load(sys.argv[2] if len(sys.argv) > 2 else '/home/user/vitae/modello_con.npz')['E'], h=z['A'].shape[1]); m.p = {k: z[k] for k in m.p}; T = []
+    z = np.load(os.path.join(M.CART, 'emozioni.npz')); m = M.Modello(np.load(sys.argv[2] if len(sys.argv) > 2 else '/home/user/vere/modello_umane.npz')['E'], h=z['A'].shape[1]); m.p = {k: z[k] for k in m.p}; T = []
     for L in M.LG: T += [json.loads(l)['t'] for l in open(os.path.join(M.CART, L + '.jsonl'))][:60]
     json.dump({'t': T, 'p': m.prob(M.csr(T)).tolist()}, open(F, 'w'))
 else:

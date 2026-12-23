@@ -41,7 +41,7 @@ class Modello:
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--lingue', default=','.join(LG)); ap.add_argument('--epoche', type=int, default=4); ap.add_argument('--lr', type=float, default=.01); ap.add_argument('--l2', type=float, default=1e-6); ap.add_argument('--prova', action='store_true'); ap.add_argument('--out', default='emozioni.npz'); a = ap.parse_args(); LL = a.lingue.split(',')
     with mp.get_context('fork').Pool(3) as p: R = dict(p.map(leggi, LL, chunksize=1))
-    E = np.load('/home/user/vitae/modello_con.npz')['E']; g = np.random.default_rng(658); m = Modello(E); best = -1; t0 = time.time(); tot = a.epoche * sum(len(R[L]['train'][1]) // 256 for L in LL); k = 0
+    E = np.load(os.environ.get('JOI_CODIFICATORE', '/home/user/vere/modello_umane.npz'))['E']; g = np.random.default_rng(658); m = Modello(E); best = -1; t0 = time.time(); tot = a.epoche * sum(len(R[L]['train'][1]) // 256 for L in LL); k = 0
     for ep in range(a.epoche):
         B = [(L, i) for L in LL for i in np.array_split(g.permutation(len(R[L]['train'][1])), len(R[L]['train'][1]) // 256)]; g.shuffle(B)
         for L, i in B: X, Y = R[L]['train']; m.passo(X[i], Y[i], a.lr * .5 * (1 + np.cos(np.pi * k / tot)), a.l2, g); k += 1
