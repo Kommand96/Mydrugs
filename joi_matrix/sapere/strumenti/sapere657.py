@@ -16,7 +16,7 @@ def main():
     rep('function renderDiag(d) {', rd(os.path.join(SEDE, 'js', 'sapere657.js')) + '''
 // 6.5.7: conoscenze avanzate; sotto la soglia di fiducia risponde la memoria della 6.0
 async function joiSapere657(text, l, soloSeChiesto = false) {
-  try { const r = await JoiSapere.rispondi(text, l, { soloNominato: soloSeChiesto }); if (r && r.testo) return Object.assign(r, { answered: true, lang: l, subject: r.ambito || r.tipo, article: r.titolo || '' }); }
+  try { const r = await JoiSapere.rispondi(text, l, { soloNominato: soloSeChiesto }); if (r && r.testo) return Object.assign(r, { answered: true, lang: l, subject: r.ambito || r.tipo, article: r.titolo || '', title: r.titolo || r.tipo }); }
   catch (e) { console.warn('sapere657', e); }
   return null;
 }
@@ -27,6 +27,8 @@ function mostraFonte657(testo) {
 }
 function renderDiag(d) {''')
     rep("    ['ascolto (6.5.6: ambito psicologico e crisi, 7 lingue)', JoiPsi.linea()],", "    ['ascolto (6.5.6: ambito psicologico e crisi, 7 lingue)', JoiPsi.linea()],\n    ['conoscenze avanzate (6.5.7: Wikipedia da MixtureVitae, concetti di ConceptNet, SFT, 7 lingue)', JoiSapere.linea()],")
+    # pannello «ragionamento»: la spiegazione della 6.0 leggeva campi che il nuovo modulo non ha
+    rep("    else lines.push('Memoria di Joi: argomento «'", "    else if (!k.frame) lines.push(k.titolo ? 'Conoscenze avanzate (6.5.7): articolo «' + k.titolo + '»' + (k.subject ? ' (' + (JOI_SUBJECTS_IT[k.subject] || k.subject) + ')' : '') + ' · vicinanza ' + k.s.toFixed(2) + (k.domanda ? ' · si chiede: ' + k.domanda : '') + (k.concetti && k.concetti.length ? ' · concetti di ConceptNet: ' + k.concetti.join(', ') : '') + '.' : 'Parole (ConceptNet): ' + (k.subject || '') + '.');\n    else lines.push('Memoria di Joi: argomento «'")
     # ramo italiano
     # domande aperte: il mondo della 6.4 tiene i sì/no; se l'argomento è nominato e c'è un articolo, risponde l'articolo
     rep("(r.tipo === 'sn' || r.fiducia >= 0.45)) { mondoR = r; lastMondo = r; } }", "(r.tipo === 'sn' || r.fiducia >= 0.45) && (r.tipo === 'sn' || !await joiSapere657(text, 'it', true))) { mondoR = r; lastMondo = r; } }")

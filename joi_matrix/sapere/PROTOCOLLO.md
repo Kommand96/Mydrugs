@@ -38,3 +38,18 @@ banca (vanno trovati) ma le loro domande non si vedono in addestramento. I sinon
 ## Decisioni prese in anticipo
 - ConceptNet resta nel codificatore solo se migliora M2 sulla **validazione**; altrimenti resta solo dove aiuta, e si dice.
 - Il nuovo modulo va davanti alla memoria vecchia solo se M4 non peggiora in nessuna lingua.
+
+# Deviazioni e scelte fatte dopo (23/12/2026)
+Tutto ciò che segue è stato deciso guardando solo la validazione, le domande di sviluppo o i testi della banca. La prova M1–M3 e M5 è stata
+calcolata una volta sola, alla fine.
+1. **Copertura non del tutto cieca.** Prima di allargare il filtro degli articoli ho guardato se gli argomenti delle domande cieche (M4)
+   erano nella banca italiana e spagnola. Le regole nuove sono generali (termini molto collegati in ConceptNet, voce estesa), ma chi legge M4
+   deve sapere che la copertura è stata vista. Le risposte alle domande cieche no.
+2. **Voci di base fuori da MixtureVitae.** MixtureVitae contiene solo una parte di Wikipedia, soprattutto in inglese. Le voci mancanti con titolo in ConceptNet
+   vengono da `wikimedia/wikipedia` 20231101 (sette lingue) e da `legacy-datasets/wikipedia` 20220301.en, perché nella prima mancano «Water», «Heart», «Tornado». CC BY-SA 3.0, che ammette la 4.0.
+3. **StackExchange letto in parte:** le prime circa 200.000 righe di ognuna delle quattro parti (81.443 domande adatte, 24.000 scelte); 10.000 tradotte per lingua.
+4. **24 domande di sviluppo per lingua** (`prove/sviluppo.json`), scritte a mano dopo il protocollo e diverse da quelle cieche, per tarare i pesi e la soglia.
+5. **Riaddestramenti.** Modello rifatto più volte guardando la validazione: parole con cui si chiede escluse dai concetti, domande senza titolo, fino a tre sinonimi per articolo, banca corretta.
+6. **Soglia di fiducia.** Massimizza giuste − metà delle sbagliate, perché sotto la soglia risponde la memoria della 6.0, che nella prova cieca ne indovina 68 su 210.
+7. **Regole della ricerca scelte sulle domande di sviluppo:** forme base di ConceptNet, peso delle parole specifiche, omonimi con l'ambito tra parentesi, sigle, scelta delle frasi.
+8. **Precedenza.** Le domande sì/no restano al mondo della 6.4; le domande aperte su un argomento nominato vanno all'articolo.
