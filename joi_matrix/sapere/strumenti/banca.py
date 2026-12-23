@@ -35,10 +35,12 @@ def pulisci(x):
     x = re.sub(r'\{\|.*?\|\}|^[|!].*$', '', x, flags=re.S | re.M) if '|' in x else x
     x = re.sub(r'^\s*\w+ Article: ', '', x.replace('\xad', '')); x = re.sub(r'\s*\([^()]{0,60}\s\)', '', x); x = re.sub(r'\([^()]{0,160}(?:\s;|;\s*\)|,\s*\)|\(\s*;|: *[,;)])[^()]{0,160}\)', '', x)
     x = re.sub(r'\[\[\s*[^\]]{0,30}\]\]|\[\d+\]', '', x); x = re.sub(r'\(\s*[,;:]?\s*\)|\(\s*[,;]\s*', lambda m: '(' if not m.group(0).endswith(')') else '', x)
+    x = re.sub(r',? (?:de |con |mit |met |with |avec |di |do )?(?:s[ií]mbolo|symbol\w*|symbool) +(?:(?:ou|o|or|oder|of|e|y) *)?,', ',', x)      # «de símbolo  ou , com»: il simbolo si era perso
     return re.sub(r'[ \t\xa0]+', ' ', x)
+FRANCESE = False      # in francese lo spazio prima di «:» e «;» è la norma, altrove è il segno di qualcosa che manca
 def buona(f):
     n = len(f)
-    if not 30 <= n <= 520 or f[0].islower() or re.search(r'\w [.,;:](\s|$)', f) or f[-1] not in '.!?»"”)' : return False
+    if not 30 <= n <= 520 or f[0].islower() or re.search(r'\w [.,](\s|$)' if FRANCESE else r'\w [.,;:](\s|$)', f) or f[-1] not in '.!?»"”)' : return False
     if BUCO.search(f) or SENZA_N.search(f): return False
     if re.search(r'\\[a-z]+|\{|\}|displaystyle|https?:|www\.|\bISBN\b|= *$', f): return False
     if re.search(r'\b(is|are|è|es|est|ist|is|é)\s*[,.;]|\(\s*[,;)]|  | ,|\bwhere\s+is\b', f): return False      # formule sparite dal testo
@@ -57,6 +59,7 @@ def sezioni(x):
         S[-1][1] += [f for f in frasi(r) if buona(f)]
     return [(h, f) for h, f in S if f]
 def leggi(L):
+    global FRANCESE; FRANCESE = L == 'fr'
     amb, gr = pickle.load(open(os.path.join(V, f'ambiti_{L}.pkl'), 'rb'))
     A = {}; sc = collections.Counter(); voc = collections.Counter()
     for f in sorted(glob.glob(os.path.join(V, 'wiki', f'*wiki-*_{L}.jsonl.gz'))):
@@ -76,7 +79,8 @@ def leggi(L):
             di = next((n for n, r in DISC.items() if r.search(s)), None) if d['c'] & 2 or base else None
             if par: area = di or next((n for n, r in DISC.items() if r.search(par)), None)
             elif di and (area is None or a[1] < 2): area = di
-            if area is None and base and (not par or gr.get(k, 0) >= 5 and len(x) >= 4000): area = a[0] if a else 'generale'
+            omo = area is None and base and bool(par) and gr.get(k, 0) >= 5 and len(x) >= 4000      # «IJs (water)»: solo se la voce senza parentesi non c'è
+            if area is None and base and (not par or omo): area = a[0] if a else 'generale'
             if area is None and len(x) >= 5000: area = next((n for n, r in DISC.items() if r.search(x[:600])), None)
             if area is None: sc['senza ambito'] += 1; continue
             if nome.lower() not in x[:330].lower(): x = VUOTO.sub(lambda m: m.group(1) + ' ' + (nome if L == 'de' or k not in gr else nome.lower()) + ' ', x[:200], count=1) + x[200:]      # «le  ou la myoclonie»: il titolo in grassetto si era perso
@@ -93,7 +97,11 @@ def leggi(L):
             if len(S[0][1][0]) < 32: sc['corto'] += 1; continue
             imp = min(n, 6000) / 6000 + 0.35 * math.log1p(gr.get(k, 0)) + (0.3 if a and a[1] >= 1 else 0) + (0.35 if di else 0)
             v = A.get(t)
-            if v is None or v['i'] < imp: A[t] = {'t': t, 'd': area, 'i': round(imp, 3), 's': S, 'cn': k if k in gr or k in amb else None}
+            if v is None or v['i'] < imp: A[t] = {'t': t, 'd': area, 'i': round(imp, 3), 's': S, 'cn': k if k in gr or k in amb else None, 'omo': omo}
+    piene = {PAR.sub('', t).lower() for t, v in A.items() if not v['omo']}; un = {}
+    for t, v in A.items():
+        if v['omo']: b = PAR.sub('', t).lower(); un[b] = max(un.get(b, (0, '')), (v['i'], t))
+    A = {t: v for t, v in A.items() if not v.pop('omo') or PAR.sub('', t).lower() not in piene and un[PAR.sub('', t).lower()][1] == t}
     C = collections.Counter(); out = []
     for v in sorted(A.values(), key=lambda v: -v['i']):
         if C[v['d']] >= MAX_AMBITO: continue
