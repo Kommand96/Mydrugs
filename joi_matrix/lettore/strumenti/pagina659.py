@@ -4,16 +4,17 @@
 # La pagina passa il miliardo di byte: si lavora sui byte e i blocchi si scrivono a pezzi, senza tenerne due copie in memoria.
 import sys, os, base64, gzip, json
 SEDE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); LINGUE = ['it', 'en', 'es', 'fr', 'de', 'nl', 'pt']; rd = lambda p: open(p, encoding='utf-8').read()
-MODULI = ('gettoni659.js', 'motore659.js', 'lettura659.js', 'confronti659.js', 'risposta659.js', 'cerca659.js')
+MODULI = ('gettoni659.js', 'motore659.js', 'lettura659.js', 'confronti659.js', 'risposta659.js', 'voci659.js', 'cerca659.js')
 SAPERE_V = '''    try { const r = await JoiFatti.rispondi(text, l); if (r) { fonte658 = r; return dai(r); } } catch (e) { console.warn('fatti658', e); }
   }'''
 SAPERE_N = '''    // 6.5.9: prima la lettura, se è sicura; poi il fatto preciso; poi la lettura incerta, detta come tale
     let c659 = null; try { c659 = await JoiCerca.rispondi(text, l); if (c659 && c659.livello === 'sicura') { fonte658 = c659; return dai(c659); } } catch (e) { console.warn('cerca659', e); }
     try { const r = await JoiFatti.rispondi(text, l); if (r) { fonte658 = r; return dai(r); } } catch (e) { console.warn('fatti658', e); }
     if (c659 && !soloSeChiesto) { fonte658 = c659; return dai(c659); }
+    try { const r = soloSeChiesto ? null : await JoiCerca.spiega(text, l); if (r) { fonte658 = r; return dai(r); } } catch (e) { console.warn('voci659', e); }
   }'''
 FONTE_V = "    else d.append('👤 ' + DI_PERSONE[f.lingua]"
-FONTE_N = "    else if (f.tipo === 'brano') { const a = document.createElement('a'); a.href = f.url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Wikipedia (en): ' + f.titolo; d.append('📖 ', a, ' · CC BY-SA 4.0'); }\n" + FONTE_V
+FONTE_N = "    else if (f.tipo === 'brano') { const a = document.createElement('a'); a.href = f.url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Wikipedia (en): ' + f.titolo; d.append('📖 ', a, ' · CC BY-SA 4.0'); }\n    else if (f.tipo === 'voce') { const a = document.createElement('a'); a.href = f.url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Wikipedia: ' + f.titolo; d.append('📖 ', a, ' · CC BY-SA 4.0'); }\n" + FONTE_V
 def main():
     h = open(sys.argv[1], 'rb').read(); mal = []; cart = sys.argv[3] if len(sys.argv) > 3 else None; mot = sys.argv[4] if len(sys.argv) > 4 else None; R = []
     def rep(a, b):
@@ -34,8 +35,8 @@ def main():
         rep("    ['fatti precisi (6.5.8: Wikidata, 7 lingue)', JoiFatti.linea()],", "    ['cercare e leggere (6.5.9: 7 lingue; fatti di Wikidata, brani di Wikipedia inglese, trovatore e lettore addestrati)', JoiCerca.linea()],\n    ['fatti precisi (6.5.8: Wikidata, 7 lingue)', JoiFatti.linea()],")
         rep(".then(() => JoiFatti.prepara('it'))", ".then(() => JoiFatti.prepara('it')).then(() => JoiCerca.prepara('it'))")
         rep('<title>Joi 6.5.8 — ', '<title>Joi 6.5.9 — cerca, legge e dice quando non è sicura; ')
-        for n in ['gettoni.json', 'grafo.bin'] + [f'nomi_{L}.bin' for L in LINGUE] + ['vettori.bin', 'teste.bin', 'taratura.json', 'confronti.bin', 'trovatore.bin', 'lettore.bin']: blocchi.append(('j659_' + n.split('.')[0], os.path.join(cart, n + '.gz'), 1))
-        blocchi += [('j659_motore_r', os.path.join(mot or cart, 'mini_r.wasm'), 0), ('j659_motore_s', os.path.join(mot or cart, 'mini_s.wasm'), 0), ('j659_testi', os.path.join(cart, 'testi.bin'), 0)]
+        for n in ['gettoni.json', 'grafo.bin'] + [f'nomi_{L}.bin' for L in LINGUE] + ['vettori.bin', 'teste.bin', 'taratura.json', 'confronti.bin', 'voci.bin', 'trovatore.bin', 'lettore.bin']: blocchi.append(('j659_' + n.split('.')[0], os.path.join(cart, n + '.gz'), 1))
+        blocchi += [('j659_motore_r', os.path.join(mot or cart, 'mini_r.wasm'), 0), ('j659_motore_s', os.path.join(mot or cart, 'mini_s.wasm'), 0), ('j659_testi', os.path.join(cart, 'testi.bin'), 0), ('j659_voci_testi', os.path.join(cart, 'voci_testi.bin'), 0)]
         for i, p, z in blocchi:
             if not os.path.exists(p): mal.append('manca ' + p)
         rep('<script type="application/octet-stream" id="j657_modello"', '\0BLOCCHI\0<script type="application/octet-stream" id="j657_modello"')

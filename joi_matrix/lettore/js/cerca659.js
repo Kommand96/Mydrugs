@@ -1,7 +1,7 @@
 /* Joi 6.5.9 — cerca659.js: carica i dati della lettura dalla pagina e risponde alle domande sui fatti, dicendo quando non è sicura. GPL-3.0. */
 (function (root) {
   'use strict';
-  const J = root.JoiLettura, R = root.JoiRisposta, LINGUE = J.LINGUE, stato = { usi: 0, sicure: 0, incerte: 0, taciute: 0, ms: 0, ultimo: null, fili: 0 };
+  const J = root.JoiLettura, R = root.JoiRisposta, LINGUE = J.LINGUE, stato = { usi: 0, sicure: 0, incerte: 0, taciute: 0, voci: 0, ms: 0, ultimo: null, fili: 0 };
   const INCERTA = { it: x => `Non ne sono sicura, ma credo: ${x}.`, en: x => `I'm not sure, but I think: ${x}.`, es: x => `No estoy segura, pero creo que: ${x}.`, fr: x => `Je n’en suis pas sûre, mais je crois : ${x}.`, de: x => `Ich bin mir nicht sicher, aber ich glaube: ${x}.`, nl: x => `Ik weet het niet zeker, maar ik denk: ${x}.`, pt: x => `Não tenho certeza, mas acho que: ${x}.` };
   const blocco = id => root.JoiSFT.blocco(id);
   /** i testi restano nella pagina in base64: si decodifica solo il pezzo che serve, senza copiarli tutti in memoria */
@@ -9,7 +9,7 @@
   let base = null; const lingue = {}; let K = { sicura: .9, tace: .2 };
   async function caricaBase() {
     const json = async id => JSON.parse(new TextDecoder().decode(await blocco(id))), g = await json('j659_gettoni'); root.JoiGettoni.usa(g.voci, Float32Array.from(g.punti));
-    J.usa.grafo(await blocco('j659_grafo')); J.usa.nomi('en', await blocco('j659_nomi_en')); J.usa.vettori(await blocco('j659_vettori')); J.usa.teste(await blocco('j659_teste')); const t = document.getElementById('j659_testi'); if (!t || t.childNodes.length !== 1) throw new Error('testi assenti o divisi'); J.usa.testi(testiDi(t.firstChild));
+    J.usa.grafo(await blocco('j659_grafo')); J.usa.nomi('en', await blocco('j659_nomi_en')); J.usa.vettori(await blocco('j659_vettori')); J.usa.teste(await blocco('j659_teste')); const t = document.getElementById('j659_testi'); if (!t || t.childNodes.length !== 1) throw new Error('testi assenti o divisi'); J.usa.testi(testiDi(t.firstChild)); root.JoiConfronti.usa(await blocco('j659_confronti')); const v = document.getElementById('j659_voci_testi'); if (!v || v.childNodes.length !== 1) throw new Error('voci assenti o divise'); root.JoiVoci.usa(await blocco('j659_voci')); root.JoiVoci.testi(testiDi(v.firstChild));
     K = await json('j659_taratura'); R.usaTaratura(K); const f = stato.fili = Math.max(1, Math.min(4, (navigator.hardwareConcurrency || 2) - 1)), m = new root.JoiMotore.Motore(f); await m.avvia(root.JoiMotore.scegli(await blocco('j659_motore_r'), await blocco('j659_motore_s'))); await m.modello('trovatore', await blocco('j659_trovatore'), 64, 1); await m.modello('lettore', await blocco('j659_lettore'), 256); J.usa.motore(m);
   }
   async function prepara(l) {   // un errore non resta in memoria: alla domanda dopo si riprova
@@ -21,6 +21,11 @@
     const scheda = p.tipo === 'scheda', titolo = scheda ? J.nome(p.e, l) : p.t, frase = livello === 'sicura' ? maiuscola(a.t) + '.' : INCERTA[l](a.t);
     return { testo: frase, sentences: [frase], titolo, url: scheda ? 'https://www.wikidata.org/wiki/Q' + J.G.qid[p.e] : 'https://en.wikipedia.org/wiki/' + encodeURIComponent(p.t.replace(/ /g, '_')), tipo: scheda ? 'fatto' : 'brano', fiducia: r.f, livello, lingua: l, risposta: a.t, altre: r.g.slice(1, 4).map(x => x.t) };
   }
-  const n = x => x.toLocaleString('it-IT'), linea = () => (J.G && J.V ? `${n(J.G.F)} fatti, ${n(J.V.n)} brani di ${n(J.V.A)} voci · ${stato.fili} fili` : 'non ancora letti') + ` · sicure ${stato.sicure}, incerte ${stato.incerte}, taciute ${stato.taciute}` + (stato.ultimo ? ` · ultima: «${stato.ultimo.t}» (${stato.ultimo.f.toFixed(2)}, ${Math.round(stato.ms)} ms)` : '');
-  root.JoiCerca = { prepara, rispondi, linea, stato, testiDi };
+  /** «perché…?», «come funziona…?»: il passo che spiega, dalla voce nella lingua di chi chiede; null se non si chiede una spiegazione o se il passo è lontano */
+  async function spiega(testo, l) {
+    if (!LINGUE.includes(l) || !testo || testo.length > 220 || !root.JoiVoci.chiede(testo, l)) return null; await prepara(l); const r = await root.JoiVoci.spiega(testo, l); if (!r || r.s < root.JoiVoci.P.soglia) return null; stato.voci++;
+    return { testo: r.testo, sentences: [r.testo], titolo: r.titolo, url: r.url, tipo: 'voce', fiducia: r.s, lingua: l };
+  }
+  const n = x => x.toLocaleString('it-IT'), linea = () => (J.G && J.V ? `${n(J.G.F)} fatti, ${n(J.V.n)} brani di ${n(J.V.A)} voci · ${stato.fili} fili` : 'non ancora letti') + ` · sicure ${stato.sicure}, incerte ${stato.incerte}, taciute ${stato.taciute}, spiegazioni ${stato.voci}` + (stato.ultimo ? ` · ultima: «${stato.ultimo.t}» (${stato.ultimo.f.toFixed(2)}, ${Math.round(stato.ms)} ms)` : '');
+  root.JoiCerca = { prepara, rispondi, spiega, linea, stato, testiDi };
 })(typeof window !== 'undefined' ? window : globalThis);
