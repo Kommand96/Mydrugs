@@ -37,3 +37,19 @@ Apache 2.0, CC BY 4.0, CC BY-SA 4.0 (e 3.0, che ammette la 4.0) e CC0 sono compa
 - La banca di risposte umane entra solo se non peggiora le domande di sviluppo della 6.5.7.
 - L'emozione viene nominata solo per le classi con precisione di validazione di almeno il 60%.
 - La prova si calcola una volta sola, alla fine.
+
+## Deviazioni dal protocollo (scritte alla fine)
+- **Modelli di domanda scritti a mano** (`strumenti/modelli_mano.py`), aggiunti all'addestramento del classificatore: le domande umane coprivano poche proprietà. Scritti senza guardare le cieche né la prova.
+- **Regole del modulo dei fatti** (superlativi, ordinali, omonimi, parole non spiegate, lingue ufficiali di una sola parte del Paese) aggiunte guardando gli errori di **validazione**.
+  La precisione di validazione (82,1%) è quindi tarata: sulla prova scende al 70,9%. La regola dell'80% parlava della validazione ed è rispettata alla lettera, ma la prova non la conferma.
+- **Precisione solo sulle risposte confrontabili:** per i fatti che cambiano nel tempo (popolazione, capi di Stato, stagioni…) un valore diverso da quello del dataset non conta né giusto né sbagliato.
+- **Vincolo sul sinonimo nella ritaratura:** la prima taratura dei pesi perdeva 1,3 punti sul sinonimo; rifatta con un minimo di 0,4195 (un punto in meno della 6.5.7) e 500 domande per misura.
+- **Soglia della banca di risposte (0,70)** scelta guardando le domande di sviluppo, le 210 cieche della 6.5.7 (già consumate) e la validazione di StackExchange.
+- **Banca di risposte ridotta e spostata.** Il protocollo la metteva prima degli articoli. La lettura di 100 risposte a caso ne ha trovata circa una su dieci difettosa (falsa, inutile, scritta da un
+  modello, capovolta dalla traduzione); i voti dei volontari non bastano a scartarle. Secondo vaglio in `strumenti/scarti.py`; ora parla solo se Wikidata e Wikipedia tacciono, con la dicitura «non verificate».
+  Deciso prima di ogni prova finale.
+- **Aya e OASST2 non sono solo di persone:** alcune risposte vengono da modelli linguistici. Quelle riconoscibili sono tolte, le altre possono esserci ancora.
+- **Emozioni:** oltre al classificatore c'è un elenco di parole dette in prima persona («sono arrabbiato»), scritto a mano insieme alle frasi di sviluppo: tarato, non validato. Fuori da uno sfogo già
+  riconosciuto Joi parla solo per gioia, entusiasmo o parole esplicite. La prova V4 misura il classificatore, non quando Joi decide di parlare.
+- **Prova delle emozioni** fatta prima di scrivere l'elenco di parole; il classificatore non è più cambiato.
+- **`sapere/`** è stato toccato: `tara_sapere.py` accetta una quarta misura, un vincolo e un'altra cartella dei risultati; `sapere657.js` espone le tavole; `pagina_cieche.js` accetta un altro file di domande.

@@ -1,6 +1,6 @@
 # Stato del progetto Joi (MATRIX) — per riprendere nella prossima chat
 
-Aggiornato il 23/12/2026 (Joi 6.5.7) sul branch `claude/wizardly-volta-3v2388`; la 6.5 era al commit `6fb70f6`.
+Aggiornato il 23/12/2026 (Joi 6.5.8) sul branch `claude/wizardly-volta-3v2388`; la 6.5 era al commit `6fb70f6`.
 
 ## Regole di lavoro
 - Rispondere in italiano.
@@ -163,3 +163,20 @@ Aggiornato il 23/12/2026 (Joi 6.5.7) sul branch `claude/wizardly-volta-3v2388`; 
   - la somma codificatore + BM25 non è misurata sulle domande umane;
   - regole di crisi mai viste da un clinico;
   - le 210 domande cieche sono consumate.
+
+## Joi 6.5.8 (23/12/2026): fatti precisi, domande di persone vere, emozioni sfumate
+- **Pagina:** `Joi_6_5_8_domande_vere_fatti_emozioni_gpl-3.0.html`, 1.101.889.665 byte, dalla 6.5.7 con
+  `python3 vere/strumenti/vere658.py <pagina 6.5.7> <esportato> <uscita> <sapere658>`. SHA-256 `0fd77dfbca7e30353c33cf6683ae8aed80490da3e780068d89b4cb3c5a3517f4`.
+  Non è nel repository né su Hugging Face (la pubblica l'utente). Nella sessione stava in `/home/user/joi65/`, dati e modelli in `/home/user/vere/`.
+- **Dove sta il lavoro:** cartella `vere/` con `LEGGIMI.md` e `PROTOCOLLO.md`; sezione 18 di `joi65/README_6_5.md`.
+- **Misure:** cieche nella pagina, fatti 99 su 105 (6.5.7: 42), tutti i giorni 40 su 105 (39); domande umane 89 su 816 (50); precisione dei fatti 70,9% (validazione 82,1%, tarata);
+  codificatore + BM25 0,565 contro 0,520 di BM25 su StackExchange; emozioni F1 0,38–0,44.
+- **Regressione:** mondo 12/12 identico, crisi invariate, nessun errore; vecchie 210 domande 154 (145).
+- **Attenzione:** due pagine aperte insieme in Chromium superano i 16 GB della macchina: farne girare una alla volta.
+- **Punti aperti:**
+  - domande in due passi («quanti anni ha il regista di…») e omonimi: gli errori veri dei fatti;
+  - «a che temperatura fonde il ferro?» in it, de, pt: frase senza senso dal modulo del mondo della 6.4, difetto vecchio;
+  - le domande di tutti i giorni e i «perché» restano deboli;
+  - quante risposte dei volontari siano ancora sbagliate dopo il secondo vaglio non è misurato;
+  - regole di crisi mai viste da un clinico; nessuna prova con madrelingua;
+  - le cieche di `vere/prove/cieche.json` sono consumate.

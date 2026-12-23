@@ -1,0 +1,57 @@
+{
+ "it": {
+  "domande": 4942,
+  "risposte": 152,
+  "confrontabili": 132,
+  "giuste": 94,
+  "precisione": 0.7121212121212122
+ },
+ "en": {
+  "domande": 4942,
+  "risposte": 183,
+  "confrontabili": 159,
+  "giuste": 118,
+  "precisione": 0.7421383647798742
+ },
+ "es": {
+  "domande": 4942,
+  "risposte": 162,
+  "confrontabili": 140,
+  "giuste": 96,
+  "precisione": 0.6857142857142857
+ },
+ "fr": {
+  "domande": 4942,
+  "risposte": 147,
+  "confrontabili": 129,
+  "giuste": 90,
+  "precisione": 0.6976744186046512
+ },
+ "de": {
+  "domande": 4942,
+  "risposte": 145,
+  "confrontabili": 129,
+  "giuste": 94,
+  "precisione": 0.7286821705426356
+ },
+ "nl": {
+  "domande": 942,
+  "risposte": 52,
+  "confrontabili": 48,
+  "giuste": 34,
+  "precisione": 0.7083333333333334
+ },
+ "pt": {
+  "domande": 4942,
+  "risposte": 149,
+  "confrontabili": 132,
+  "giuste": 90,
+  "precisione": 0.6818181818181818
+ },
+ "insieme": {
+  "risposte": 990,
+  "confrontabili": 869,
+  "giuste": 616,
+  "precisione": 0.7088607594936709
+ }
+}

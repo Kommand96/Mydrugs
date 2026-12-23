@@ -696,6 +696,18 @@ Joi risponde con frasi di 169.273 articoli di Wikipedia nella lingua originale, 
 - **Sicurezza:** un cancello separa le domande di sapere dalla conversazione; le domande su dosi mortali ricevono i numeri di aiuto (regole tarate, non validate).
 - **Nella pagina vera:** nessun errore, mondo identico alla 6.5.6. 983,5 MB (691 MB compressa), pronta in circa 36 s.
 
+## 18. Joi 6.5.8: fatti precisi, domande di persone vere, emozioni più sfumate
+
+Tutto in `vere/`, raccontato in `vere/LEGGIMI.md`; protocollo e deviazioni in `vere/PROTOCOLLO.md`; la pagina esce dalla 6.5.7 con `vere/strumenti/vere658.py`.
+
+- **Fatti da Wikidata:** nelle domande cieche nella pagina **99 su 105**, contro 42 della 6.5.7. Sulle domande umane di prova (MKQA, Mintaka) risponde a circa 3 su 100, con precisione 70,9%
+  (82,1% in validazione, dov'era tarato).
+- **Domande umane:** codificatore riaddestrato; sommato a BM25 batte la sola ricerca per parole (0,565 contro 0,520 su StackExchange; 0,876 contro 0,840 su Aya e OASST2).
+- **Domande di tutti i giorni:** 40 su 105, contro 39. **Nessun miglioramento.**
+- **Risposte di volontari** (Aya, OpenAssistant): solo quando Wikidata e Wikipedia tacciono, segnate «non verificate».
+- **Emozioni:** classificatore di 27 emozioni più «neutro»; F1 media 0,44 in inglese e 0,38–0,40 nelle altre lingue (testo tradotto), contro 0,37 e 0,20–0,24 di un elenco di parole.
+- **Nella pagina vera:** nessun errore, mondo identico alla 6.5.7, crisi invariate; 816 domande umane: 89 giuste contro 50. 1,10 GB (780 MB compressa).
+
 ## Ricostruire
 
 ```
@@ -721,6 +733,8 @@ python3 strumenti/sft655.py Joi_6_5_4_pragmatica_rsa_gpl-3.0.html /percorso/espo
 python3 psico/strumenti/psi656.py Joi_6_5_5_conversazioni_sft_gpl-3.0.html /percorso/psico/esportato Joi_6_5_6_psicologia_gpl-3.0.html
 # 10) Joi 6.5.7: le conoscenze avanzate (sapere/LEGGIMI.md, «Rifare tutto»)
 python3 sapere/strumenti/sapere657.py Joi_6_5_6_psicologia_gpl-3.0.html /percorso/vitae/esportato Joi_6_5_7_conoscenze_mixturevitae_conceptnet_gpl-3.0.html
+# 11) Joi 6.5.8: fatti, domande umane, emozioni (vere/LEGGIMI.md, «Rifare tutto»)
+python3 vere/strumenti/vere658.py Joi_6_5_7_conoscenze_mixturevitae_conceptnet_gpl-3.0.html /percorso/vere/esportato Joi_6_5_8_domande_vere_fatti_emozioni_gpl-3.0.html /percorso/vere/sapere658
 ```
 
 ## Licenze
@@ -742,4 +756,6 @@ python3 sapere/strumenti/sapere657.py Joi_6_5_6_psicologia_gpl-3.0.html /percors
 - Dati delle conoscenze avanzate (6.5.7), opere derivate (selezione, abbreviazione): Wikipedia (CC BY-SA 4.0 e 3.0) da MixtureVitae-v1, `wikimedia/wikipedia` e
   `legacy-datasets/wikipedia`; ConceptNet 5.7 (CC BY-SA 4.0); Stack Exchange (CC BY-SA, solo addestramento); traduzioni OPUS-MT (CC BY 4.0). Fonte e
   licenza compaiono sotto ogni risposta. La CC BY-SA 4.0 è compatibile a senso unico con la GPL-3.0.
+- Dati della 6.5.8, opere derivate (selezione, abbreviazione, traduzione): Wikidata (CC0), Aya Dataset e OASST2 (Apache 2.0), GoEmotions (Apache 2.0, solo addestramento e prova), Mintaka
+  (CC BY 4.0) e MKQA (CC BY-SA 3.0), questi due solo per addestramento e prova; traduzioni OPUS-MT (CC BY 4.0).
 - Le licenze della parte 6.4 restano quelle del README della 6.4.
