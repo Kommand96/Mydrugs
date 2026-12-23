@@ -46,6 +46,15 @@ def esempi(g, veloce=False):
     # fasci di lunghezza simile: meno riempitivo; l'ordine dei fasci resta casuale
     g.shuffle(o); lu = lambda x: max(len(p[1]) for p in x[1]); o = [x for k in range(0, len(o), 512) for x in sorted(o[k:k + 512], key=lu)]; F = [o[k:k + 8] for k in range(0, len(o) - 7, 8)]; g.shuffle(F); o = [x for f in F for x in f]
     print('esempi', len(o), 'di cui SQuAD', ns, flush=True); return o
+def esempi2(g, f, veloci=0):
+    """seconda fase: schede e brani che la pagina leggerebbe davvero; se la risposta non c'è, il lettore deve impararlo"""
+    o = []
+    for x in pickle.load(open(f, 'rb')):
+        if x['p'] != 'train': continue
+        si = [p[:3] for p in x['pp'] if p[2]]; no = [p[:3] for p in x['pp'] if not p[2]]
+        if si: o.append((x['q'], g.sample(si, min(3, len(si))) + g.sample(no[:10], min(5, len(no[:10])))))
+        elif g.random() < .35 and no: o.append((x['q'], g.sample(no[:8], min(4, len(no[:8])))))
+    print('seconda fase', len(o), flush=True); return o
 def fascio(D, ee):
     X, gr = [], []
     for i, (q, pp) in enumerate(ee):
@@ -71,14 +80,19 @@ def valuta(m, D, G, L, n=120):
             _, i, a, z = b; o = X[i][1]; ok += any(a + o <= t and u <= z + o or t <= a + o and z + o <= u for t, u in zip(X[i][3], X[i][4])); tot += 1
     m.train(); return ok / max(tot, 1)
 if __name__ == '__main__':
-    P = argparse.ArgumentParser(); P.add_argument('uscita'); P.add_argument('--passi', type=int, default=6000); P.add_argument('--b', type=int, default=8); P.add_argument('--lr', type=float, default=1e-4); P.add_argument('--da'); P.add_argument('--ogni', type=int, default=2000); a = P.parse_args()
+    P = argparse.ArgumentParser(); P.add_argument('uscita'); P.add_argument('--passi', type=int, default=6000); P.add_argument('--b', type=int, default=8); P.add_argument('--lr', type=float, default=1e-4); P.add_argument('--da'); P.add_argument('--fase2'); P.add_argument('--ogni', type=int, default=500); a = P.parse_args()
     torch.manual_seed(659); g = random.Random(659); T = tok(); D = Dati(T); m = nuovo()
     if a.da: m.load_state_dict(torch.load(a.da, weights_only=True))
-    ee = esempi(g); VA = gruppi_umani('val'); g.shuffle(VA); dec = [p for n, p in m.named_parameters() if p.ndim > 1]; op = torch.optim.AdamW([{'params': dec, 'weight_decay': .01}, {'params': [p for p in m.parameters() if p.ndim <= 1], 'weight_decay': 0}], lr=a.lr, fused=True); sc = torch.optim.lr_scheduler.LambdaLR(op, lambda i: min(1, i / 300) * max(.02, 1 - i / a.passi)); t0 = time.time(); me = 0; m.train(); np_ = 0
+    ee = esempi(g)
+    if a.fase2: e2 = esempi2(g, a.fase2); ee = e2 + g.sample(ee, min(len(ee), len(e2) // 3)); g.shuffle(ee)
+    VA = gruppi_umani('val'); g.shuffle(VA); dec = [p for n, p in m.named_parameters() if p.ndim > 1]; op = torch.optim.AdamW([{'params': dec, 'weight_decay': .01}, {'params': [p for p in m.parameters() if p.ndim <= 1], 'weight_decay': 0}], lr=a.lr, fused=True); sc = torch.optim.lr_scheduler.LambdaLR(op, lambda i: min(1, i / 300) * max(.02, 1 - i / a.passi)); t0 = time.time(); me = 0; m.train(); np_ = 0; meglio = (-1, 0)
     for i in range(a.passi):
         k = i * a.b % (len(ee) - a.b); f = fascio(D, ee[k:k + a.b]); np_ += len(f[7])
         with torch.autocast('cpu', torch.bfloat16): s, e, h = m(*f[:3])
         l = perdita(s, e, h, *f[3:7]); l.backward(); nn.utils.clip_grad_norm_(m.parameters(), 1.); op.step(); sc.step(); op.zero_grad(set_to_none=True); me = .98 * me + .02 * float(l.detach()) if i else float(l.detach())
         if i in (20, 100) or i % 250 == 249: print(i + 1, 'perdita', round(me, 3), round(np_ / (time.time() - t0), 1), 'brani/s', round(time.time() - t0), 's', flush=True)
-        if i % 500 == 499: torch.save(m.state_dict(), a.uscita + '.p'); os.replace(a.uscita + ".p", a.uscita)
-        if i % a.ogni == a.ogni - 1: print('  validazione', {L: round(valuta(m, D, VA, L), 3) for L in ('en', 'it', 'de')}, flush=True)
+        if i % a.ogni == a.ogni - 1 or i == a.passi - 1:
+            v = {L: round(valuta(m, D, VA, L), 3) for L in ('en', 'it', 'de')}; p = sum(v.values()) / 3; torch.save(m.state_dict(), a.uscita + '.ultimo'); print('  validazione', v, flush=True)
+            if p > meglio[0]: meglio = (p, i + 1); os.replace(a.uscita + '.ultimo', a.uscita)                      # in <uscita> resta sempre il migliore
+            if p < .7 * meglio[0]: sys.exit(f'FERMATO: validazione {p}, migliore {meglio}')
+    print('fine; migliore', meglio, flush=True)
