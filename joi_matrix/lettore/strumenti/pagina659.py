@@ -35,8 +35,8 @@ def main():
         rep("    ['fatti precisi (6.5.8: Wikidata, 7 lingue)', JoiFatti.linea()],", "    ['cercare e leggere (6.5.9: 7 lingue; fatti di Wikidata, brani di Wikipedia inglese, trovatore e lettore addestrati)', JoiCerca.linea()],\n    ['fatti precisi (6.5.8: Wikidata, 7 lingue)', JoiFatti.linea()],")
         rep(".then(() => JoiFatti.prepara('it'))", ".then(() => JoiFatti.prepara('it')).then(() => JoiCerca.prepara('it'))")
         rep('<title>Joi 6.5.8 — ', '<title>Joi 6.5.9 — cerca, legge e dice quando non è sicura; ')
-        for n in ['gettoni.json', 'grafo.bin'] + [f'nomi_{L}.bin' for L in LINGUE] + ['vettori.bin', 'teste.bin', 'taratura.json', 'confronti.bin', 'voci.bin', 'trovatore.bin', 'lettore.bin']: blocchi.append(('j659_' + n.split('.')[0], os.path.join(cart, n + '.gz'), 1))
-        blocchi += [('j659_motore_r', os.path.join(mot or cart, 'mini_r.wasm'), 0), ('j659_motore_s', os.path.join(mot or cart, 'mini_s.wasm'), 0), ('j659_testi', os.path.join(cart, 'testi.bin'), 0), ('j659_voci_testi', os.path.join(cart, 'voci_testi.bin'), 0)]
+        for n in ['gettoni.json', 'grafo.bin'] + [f'nomi_{L}.bin' for L in LINGUE] + ['vettori.bin', 'teste.bin', 'taratura.json', 'confronti.bin'] + [f'voci_{L}.bin' for L in LINGUE] + ['trovatore.bin', 'lettore.bin']: blocchi.append(('j659_' + n.split('.')[0], os.path.join(cart, n + '.gz'), 1))
+        blocchi += [('j659_motore_r', os.path.join(mot or cart, 'mini_r.wasm'), 0), ('j659_motore_s', os.path.join(mot or cart, 'mini_s.wasm'), 0), ('j659_testi', os.path.join(cart, 'testi.bin'), 0)] + [(f'j659_vocit_{L}', os.path.join(cart, f'vocit_{L}.bin'), 0) for L in LINGUE]
         for i, p, z in blocchi:
             if not os.path.exists(p): mal.append('manca ' + p)
         rep('<script type="application/octet-stream" id="j657_modello"', '\0BLOCCHI\0<script type="application/octet-stream" id="j657_modello"')

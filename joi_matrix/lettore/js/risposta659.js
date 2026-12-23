@@ -47,13 +47,14 @@
     const r = risolvi(t, ctx); if (r) return { t: J.nome(r.e, l), e: r.e }; return { t };
   }
   const norma = t => S().normalizza(t).replace(/[^\p{L}\p{N}\s]/gu, ' ').split(/\s+/).filter(w => w && !/^(the|a|an)$/.test(w)).join(' ');
+  const nk = v => 'n' + +v.toPrecision(4);   // 8848,86 e 8849 sono lo stesso numero
   /** mette insieme le campate che dicono la stessa cosa */
   function unisci(c, pp, l) {
     let m = -1e9; for (const x of c) { x.v = x.s + x.h; if (x.v > m) m = x.v; } let Zs = 0; for (const x of c) Zs += x.w = Math.exp(x.v - m); const o = new Map(), te = new Map();
     for (const x of c.sort((a, b) => b.v - a.v)) {
       const p = pp[x.p]; let ch, d; if (x.w / Zs < 1e-4) break;
-      if (p.tipo === 'scheda') { const ff = p.sp.filter(([a, z]) => a < x.z && x.a < z); if (!ff.length) continue; const [a, z, f, rel] = ff[0]; if (ff.length > 6) continue; d = { ff: ff.map(y => [y[2], y[3]]), t: [...new Set(ff.map(y => valore(y[2], y[3], l)))].join(', ') }; const G = J.G, e = f < 0 ? -1 : rel < 0 ? G.sog[f] : (G.ko[f] & 3) === 0 ? G.x[f] : -1; if (e >= 0 && ff.length === 1) d.e = e; const k = f < 0 || rel < 0 || ff.length > 1 ? 0 : G.ko[f] & 3; ch = d.e !== undefined ? 'e' + d.e : f < 0 ? 'n' + (-f - 1) : k === 1 ? 'n' + G.qv[G.x[f]] : k === 2 && G.dp[G.x[f]] === 9 ? 'n' + G.dy[G.x[f]] : norma(ff.length === 1 ? p.b.slice(a, z) : x.x); }
-      else { d = traduci(x.x, l, p.e); ch = d.e !== undefined ? 'e' + d.e : d.n !== undefined ? 'n' + d.n : norma(x.x); }
+      if (p.tipo === 'scheda') { const ff = p.sp.filter(([a, z]) => a < x.z && x.a < z); if (!ff.length) continue; const [a, z, f, rel] = ff[0]; if (ff.length > 6) continue; d = { ff: ff.map(y => [y[2], y[3]]), t: [...new Set(ff.map(y => valore(y[2], y[3], l)))].join(', ') }; const G = J.G, e = f < 0 ? -1 : rel < 0 ? G.sog[f] : (G.ko[f] & 3) === 0 ? G.x[f] : -1; if (e >= 0 && ff.length === 1) d.e = e; const k = f < 0 || rel < 0 || ff.length > 1 ? 0 : G.ko[f] & 3; ch = d.e !== undefined ? 'e' + d.e : f < 0 ? 'n' + (-f - 1) : k === 1 ? nk(G.qv[G.x[f]]) : k === 2 && G.dp[G.x[f]] === 9 ? 'n' + G.dy[G.x[f]] : norma(ff.length === 1 ? p.b.slice(a, z) : x.x); }
+      else { d = traduci(x.x, l, p.e); ch = d.e !== undefined ? 'e' + d.e : d.n !== undefined ? nk(d.n) : norma(x.x); }
       if (!d.t || !ch) continue; const ct = norma(d.t);
       // la stessa cosa: stessa entità o stesso numero, stesse parole, oppure un'altra campata sovrapposta nello stesso brano
       let g = o.get(ch) || te.get(ct); if (!g && p.tipo !== 'scheda') for (const y of o.values()) if (y.m.p === x.p && y.m.a < x.z && x.a < y.m.z) { g = y; break; }

@@ -9,11 +9,14 @@
   let base = null; const lingue = {}; let K = { sicura: .9, tace: .2 };
   async function caricaBase() {
     const json = async id => JSON.parse(new TextDecoder().decode(await blocco(id))), g = await json('j659_gettoni'); root.JoiGettoni.usa(g.voci, Float32Array.from(g.punti));
-    J.usa.grafo(await blocco('j659_grafo')); J.usa.nomi('en', await blocco('j659_nomi_en')); J.usa.vettori(await blocco('j659_vettori')); J.usa.teste(await blocco('j659_teste')); const t = document.getElementById('j659_testi'); if (!t || t.childNodes.length !== 1) throw new Error('testi assenti o divisi'); J.usa.testi(testiDi(t.firstChild)); root.JoiConfronti.usa(await blocco('j659_confronti')); const v = document.getElementById('j659_voci_testi'); if (!v || v.childNodes.length !== 1) throw new Error('voci assenti o divise'); root.JoiVoci.usa(await blocco('j659_voci')); root.JoiVoci.testi(testiDi(v.firstChild));
+    J.usa.grafo(await blocco('j659_grafo')); J.usa.nomi('en', await blocco('j659_nomi_en')); J.usa.vettori(await blocco('j659_vettori')); J.usa.teste(await blocco('j659_teste')); const t = document.getElementById('j659_testi'); if (!t || t.childNodes.length !== 1) throw new Error('testi assenti o divisi'); J.usa.testi(testiDi(t.firstChild)); root.JoiConfronti.usa(await blocco('j659_confronti'));
     K = await json('j659_taratura'); R.usaTaratura(K); const f = stato.fili = Math.max(1, Math.min(4, (navigator.hardwareConcurrency || 2) - 1)), m = new root.JoiMotore.Motore(f); await m.avvia(root.JoiMotore.scegli(await blocco('j659_motore_r'), await blocco('j659_motore_s'))); await m.modello('trovatore', await blocco('j659_trovatore'), 64, 1); await m.modello('lettore', await blocco('j659_lettore'), 256); J.usa.motore(m);
   }
   async function prepara(l) {   // un errore non resta in memoria: alla domanda dopo si riprova
     if (!base) base = caricaBase().catch(e => { base = null; throw e; }); await base; if (l !== 'en' && !lingue[l]) lingue[l] = blocco('j659_nomi_' + l).then(u => J.usa.nomi(l, u)).catch(e => { delete lingue[l]; throw e; }); await lingue[l];
+  }
+  const voci = {}; async function preparaVoci(l) {   // indice per parole e testi delle voci comuni, solo della lingua che serve
+    await prepara(l); if (!voci[l]) voci[l] = blocco('j659_voci_' + l).then(u => { const t = document.getElementById('j659_vocit_' + l); if (!t || t.childNodes.length !== 1) throw new Error('voci assenti o divise'); root.JoiVoci.usa(l, u, testiDi(t.firstChild)); }).catch(e => { delete voci[l]; throw e; }); await voci[l];
   }
   const maiuscola = s => s.replace(/^\p{Ll}/u, c => c.toUpperCase());
   async function rispondi(testo, l) {
@@ -23,7 +26,7 @@
   }
   /** «perché…?», «come funziona…?»: il passo che spiega, dalla voce nella lingua di chi chiede; null se non si chiede una spiegazione o se il passo è lontano */
   async function spiega(testo, l) {
-    if (!LINGUE.includes(l) || !testo || testo.length > 220 || !root.JoiVoci.chiede(testo, l)) return null; await prepara(l); const r = await root.JoiVoci.spiega(testo, l); if (!r || r.s < root.JoiVoci.P.soglia) return null; stato.voci++;
+    if (!LINGUE.includes(l) || !testo || testo.length > 220 || !root.JoiVoci.chiede(testo, l)) return null; await preparaVoci(l); const r = await root.JoiVoci.spiega(testo, l); if (!r || r.s < root.JoiVoci.P.soglia) return null; stato.voci++;
     return { testo: r.testo, sentences: [r.testo], titolo: r.titolo, url: r.url, tipo: 'voce', fiducia: r.s, lingua: l };
   }
   const n = x => x.toLocaleString('it-IT'), linea = () => (J.G && J.V ? `${n(J.G.F)} fatti, ${n(J.V.n)} brani di ${n(J.V.A)} voci · ${stato.fili} fili` : 'non ancora letti') + ` · sicure ${stato.sicure}, incerte ${stato.incerte}, taciute ${stato.taciute}, spiegazioni ${stato.voci}` + (stato.ultimo ? ` · ultima: «${stato.ultimo.t}» (${stato.ultimo.f.toFixed(2)}, ${Math.round(stato.ms)} ms)` : '');
