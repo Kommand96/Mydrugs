@@ -172,6 +172,7 @@
   // richieste di spiegazione anche senza punto interrogativo
   const CHIEDE = /^\s*(?:(?:joi|please|por favor|per favore|bitte|s'il te pla[iî]t|alsjeblieft)[,\s]+)*(?:spiegami|mi spieghi|parlami d|definisci|definizione|explain|describe|define|definition|tell me about|expl[ií]came|explica|expl[ií]que|h[aá]blame de|definici[oó]n|explique|parle[- ]moi d|d[eé]fini|erkl[aä]r|erz[aä]hl mir etwas [uü]ber|definier|leg .+ uit\b|vertel me over|definitie|fala[- ]me d|me fale? d|defini[cç])/i;
   const chiede = t => CHIEDE.test(t) || DIRE.test(t) || SINO.test(t);
+  const diParole = t => DIRE.test(t) || SINO.test(t);      // «sinonimi di felice» non è uno sfogo
   // ---------- risposta ----------
   async function rispondi(testo, l, opz = {}) {
     if (!LINGUE.includes(l)) return null; stato.usato = null;
@@ -185,5 +186,5 @@
   }
   function segna(r) { stato.usato = { inizio: r.sentences[0], titolo: r.titolo, s: r.s, domanda: r.domanda, concetti: r.concetti, tipo: r.tipo, url: r.url }; stato.usi++; stato.perLingua[r.lingua] = (stato.perLingua[r.lingua] || 0) + 1; return r; }
   function linea() { const u = stato.ultimo; return (Object.keys(banche).map(l => l + ' ' + banche[l].N).join(', ') || 'non ancora letto') + ' · risposte ' + stato.usi + (u ? ` · ultimo: «${u.titolo}» ${u.s.toFixed(2)} (soglia ${u.soglia.toFixed(2)})` : ''); }
-  root.JoiSapere = { LINGUE, chiede, cancello, _modello: () => M, rispondi, cerca, concetti, carConcetti, vettDomanda, vettFrase, tipoDomanda, componi, parole, usaParole, _parti: parti, _punti: punti, banca, prepara, daBuffer, usaModello, usaTavola, _bancaDa: bancaDa, _banche: banche, linea, stato };
+  root.JoiSapere = { LINGUE, chiede, diParole, cancello, _modello: () => M, rispondi, cerca, concetti, carConcetti, vettDomanda, vettFrase, tipoDomanda, componi, parole, usaParole, _parti: parti, _punti: punti, banca, prepara, daBuffer, usaModello, usaTavola, _bancaDa: bancaDa, _banche: banche, linea, stato };
 })(typeof window !== 'undefined' ? window : globalThis);

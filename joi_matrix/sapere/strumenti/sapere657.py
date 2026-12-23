@@ -13,7 +13,7 @@ def main():
         n = h.count(a)
         if n != 1: mal.append(f'trovato {n} volte: {a[:90]!r}')
         else: h = h.replace(a, b)
-    rep('function renderDiag(d) {', rd(os.path.join(SEDE, 'js', 'sapere657.js')) + '''
+    rep('function renderDiag(d) {', rd(os.path.join(SEDE, 'js', 'crisi657.js')) + rd(os.path.join(SEDE, 'js', 'sapere657.js')) + '''
 // 6.5.7: conoscenze avanzate; sotto la soglia di fiducia risponde la memoria della 6.0
 async function joiSapere657(text, l, soloSeChiesto = false) {
   try { const r = await JoiSapere.rispondi(text, l, { soloNominato: soloSeChiesto }); if (r && r.testo) return Object.assign(r, { answered: true, lang: l, subject: r.ambito || r.tipo, article: r.titolo || '', title: r.titolo || r.tipo }); }
@@ -33,6 +33,12 @@ function renderDiag(d) {''')
     # domande aperte: il mondo della 6.4 tiene i sì/no; se l'argomento è nominato e c'è un articolo, risponde l'articolo
     rep("(r.tipo === 'sn' || r.fiducia >= 0.45)) { mondoR = r; lastMondo = r; } }", "(r.tipo === 'sn' || r.fiducia >= 0.45) && (r.tipo === 'sn' || !await joiSapere657(text, 'it', true))) { mondoR = r; lastMondo = r; } }")
     rep("try { const k = await joiKnowledge6(text, 'it'); if (k)", "try { const k = await joiSapere657(text, 'it') || await joiKnowledge6(text, 'it'); if (k)")
+    # «sinonimi di felice», «come si dice…»: domande sulle parole, non sentimenti
+    rep("    try { dlg = Joi654.rispondi(text) ||", "    try { dlg = JoiSapere.diParole(text) ? null : Joi654.rispondi(text) ||")
+    rep("    if (!dlg || dlg.atto === 'empatia') {   // 6.5.6", "    if (!JoiSapere.diParole(text) && (!dlg || dlg.atto === 'empatia')) {   // 6.5.6")
+    rep("const kbIntent = (lastUserIntent === 'domanda' || lastUserIntent === 'richiesta')", "const kbIntent = (lastUserIntent === 'domanda' || lastUserIntent === 'richiesta' || JoiSapere.chiede(text))")
+    rep("      const dlg = joiDialogo().risposta(text, { lingua: li.lang,", "      const dlg = JoiSapere.diParole(text) ? null : joiDialogo().risposta(text, { lingua: li.lang,")
+    rep("const a656 = !dlg || dlg.atto === 'empatia' ?", "const a656 = !JoiSapere.diParole(text) && (!dlg || dlg.atto === 'empatia') ?")
     # altre lingue
     rep("if (r && r.testo && (r.tipo === 'sn' || r.fiducia >= 0.25)) { respText = r.testo; lastMondo = r; }", "const k657 = !r || r.tipo !== 'sn' ? await joiSapere657(text, li.lang, true) : null;   // 6.5.7: domande aperte su un argomento nominato\n        if (k657) { lastKnowledge = { kind: 'kb', ...k657 }; respText = k657.sentences.join(' '); }\n        else if (r && r.testo && (r.tipo === 'sn' || r.fiducia >= 0.25)) { respText = r.testo; lastMondo = r; }")
     rep("      const k = await joiKnowledge6(text, li.lang, lastUserIntent !== 'domanda');", "      const k = (lastUserIntent === 'domanda' || JoiSapere.chiede(text) ? await joiSapere657(text, li.lang) : null) || await joiKnowledge6(text, li.lang, lastUserIntent !== 'domanda');")
