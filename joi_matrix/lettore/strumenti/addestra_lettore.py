@@ -52,8 +52,8 @@ def esempi2(g, f, veloci=0):
     for x in pickle.load(open(f, 'rb')):
         if x['p'] != 'train': continue
         si = [p[:3] for p in x['pp'] if p[2]]; no = [p[:3] for p in x['pp'] if not p[2]]
-        if si: o.append((x['q'], g.sample(si, min(3, len(si))) + g.sample(no[:10], min(5, len(no[:10])))))
-        elif g.random() < .35 and no: o.append((x['q'], g.sample(no[:8], min(4, len(no[:8])))))
+        if si: o.append((x['q'], g.sample(si, min(2, len(si))) + g.sample(no[:12], min(4, len(no[:12])))))
+        elif g.random() < .3 and no: o.append((x['q'], g.sample(no[:8], min(3, len(no[:8])))))
     print('seconda fase', len(o), flush=True); return o
 def fascio(D, ee):
     X, gr = [], []
@@ -79,20 +79,27 @@ def valuta(m, D, G, L, n=120):
             pp = [tuple(p) for p in x['pos']] + [(t, b, []) for t, b in x['neg'][:8]]; ids, ma, tt, va, S, E, gr, X = fascio(D, [(x['q'][L], pp)]); s, e, h = m(ids, ma, tt); b = max(((migliori(s[i].float(), e[i].float(), X[i][1], X[i][2])[0][0] + float(h[i]), i) + migliori(s[i].float(), e[i].float(), X[i][1], X[i][2])[0][1:]) for i in range(len(X)) if X[i][2])
             _, i, a, z = b; o = X[i][1]; ok += any(a + o <= t and u <= z + o or t <= a + o and z + o <= u for t, u in zip(X[i][3], X[i][4])); tot += 1
     m.train(); return ok / max(tot, 1)
+def valuta2(m, D, U):
+    """sui brani veri della pagina (validazione): la campata migliore fra tutti i brani è una di quelle giuste?"""
+    m.eval(); ok = {}
+    with torch.no_grad(), torch.autocast('cpu', torch.bfloat16):
+        for x in U:
+            ids, ma, tt, va, S, E, gr, X = fascio(D, [(x['q'], [p[:3] for p in x['pp']])]); s, e, h = m(ids, ma, tt); r = [(migliori(s[i].float(), e[i].float(), X[i][1], X[i][2])[0], i) for i in range(len(X)) if X[i][2]]; (v, a, z), i = max(r, key=lambda y: y[0][0] + float(h[y[1]])); o = X[i][1]; ok.setdefault(x['id'][:2], []).append(any(a + o <= t and u <= z + o or t <= a + o and z + o <= u for t, u in zip(X[i][3], X[i][4])))
+    m.train(); return {k: sum(v) / len(v) for k, v in ok.items()}
 if __name__ == '__main__':
     P = argparse.ArgumentParser(); P.add_argument('uscita'); P.add_argument('--passi', type=int, default=6000); P.add_argument('--b', type=int, default=8); P.add_argument('--lr', type=float, default=1e-4); P.add_argument('--da'); P.add_argument('--fase2'); P.add_argument('--ogni', type=int, default=500); a = P.parse_args()
     torch.manual_seed(659); g = random.Random(659); T = tok(); D = Dati(T); m = nuovo()
     if a.da: m.load_state_dict(torch.load(a.da, weights_only=True))
     ee = esempi(g)
     if a.fase2: e2 = esempi2(g, a.fase2); ee = e2 + g.sample(ee, min(len(ee), len(e2) // 3)); g.shuffle(ee)
-    VA = gruppi_umani('val'); g.shuffle(VA); dec = [p for n, p in m.named_parameters() if p.ndim > 1]; op = torch.optim.AdamW([{'params': dec, 'weight_decay': .01}, {'params': [p for p in m.parameters() if p.ndim <= 1], 'weight_decay': 0}], lr=a.lr, fused=True); sc = torch.optim.lr_scheduler.LambdaLR(op, lambda i: min(1, i / 300) * max(.02, 1 - i / a.passi)); t0 = time.time(); me = 0; m.train(); np_ = 0; meglio = (-1, 0)
+    VA = gruppi_umani('val'); g.shuffle(VA); U2 = [x for x in pickle.load(open(a.fase2, 'rb')) if x['p'] == 'val'] if a.fase2 else []; g.shuffle(U2); U2 = [x for k in ('mk', 'mi') for x in [y for y in U2 if y['id'][:2] == k][:120]]; dec = [p for n, p in m.named_parameters() if p.ndim > 1]; op = torch.optim.AdamW([{'params': dec, 'weight_decay': .01}, {'params': [p for p in m.parameters() if p.ndim <= 1], 'weight_decay': 0}], lr=a.lr, fused=True); sc = torch.optim.lr_scheduler.LambdaLR(op, lambda i: min(1, i / 300) * max(.02, 1 - i / a.passi)); t0 = time.time(); me = 0; m.train(); np_ = 0; meglio = (-1, 0)
     for i in range(a.passi):
         k = i * a.b % (len(ee) - a.b); f = fascio(D, ee[k:k + a.b]); np_ += len(f[7])
         with torch.autocast('cpu', torch.bfloat16): s, e, h = m(*f[:3])
         l = perdita(s, e, h, *f[3:7]); l.backward(); nn.utils.clip_grad_norm_(m.parameters(), 1.); op.step(); sc.step(); op.zero_grad(set_to_none=True); me = .98 * me + .02 * float(l.detach()) if i else float(l.detach())
         if i in (20, 100) or i % 250 == 249: print(i + 1, 'perdita', round(me, 3), round(np_ / (time.time() - t0), 1), 'brani/s', round(time.time() - t0), 's', flush=True)
         if i % a.ogni == a.ogni - 1 or i == a.passi - 1:
-            v = {L: round(valuta(m, D, VA, L), 3) for L in ('en', 'it', 'de')}; p = sum(v.values()) / 3; torch.save(m.state_dict(), a.uscita + '.ultimo'); print('  validazione', v, flush=True)
+            v = {k: round(x, 3) for k, x in valuta2(m, D, U2).items()} if U2 else {L: round(valuta(m, D, VA, L), 3) for L in ('en', 'it', 'de')}; p = sum(v.values()) / len(v); torch.save(m.state_dict(), a.uscita + '.ultimo'); print('  validazione', v, flush=True)
             if p > meglio[0]: meglio = (p, i + 1); os.replace(a.uscita + '.ultimo', a.uscita)                      # in <uscita> resta sempre il migliore
             if p < .7 * meglio[0]: sys.exit(f'FERMATO: validazione {p}, migliore {meglio}')
     print('fine; migliore', meglio, flush=True)
