@@ -1,5 +1,5 @@
-# Deposito dei testi inglesi per entità (un solo file, con indice) e brani. GPL-3.0.  Uso: python3 testi.py  -> v659/testi.bin, testi.pkl
-import os, re, json, gzip, glob, pickle, zlib
+# Deposito dei testi inglesi per entità (con indice) e brani. GPL-3.0.  Uso: python3 testi.py  -> v659/testi/NNN.bin, testi.pkl
+import os, re, json, gzip, glob, pickle, zlib, unicodedata, multiprocessing as mp
 V = os.environ.get('JOI_V659', '/home/user/v659')
 FR = re.compile(r'(?<=[.!?])\s+(?=[A-Z0-9"“(])')
 CODA = re.compile(r'\n+(?:See also|References|External links|Notes|Further reading|Bibliography|Sources|Citations|Footnotes)\s*\n', re.I)
@@ -20,18 +20,27 @@ def brani(x, lim=600):
     if b: o.append(b)
     return o
 class Testi:
-    def __init__(s): s.i = pickle.load(open(os.path.join(V, 'testi.pkl'), 'rb')); s.f = open(os.path.join(V, 'testi.bin'), 'rb')
+    """deposito dei testi: chiave = numero dell'entità di Wikidata"""
+    def __init__(s): s.i = pickle.load(open(os.path.join(V, 'testi.pkl'), 'rb')); s.f = {}
     def __contains__(s, q): return q in s.i
     def leggi(s, q):
-        a, n, t = s.i[q]; return t, zlib.decompress(os.pread(s.f.fileno(), n, a)).decode()
+        p, a, n, t = s.i[q][:4]
+        if p not in s.f: s.f[p] = open(os.path.join(V, 'testi', f'{p:03d}.bin'), 'rb')
+        return t, zlib.decompress(os.pread(s.f[p].fileno(), n, a)).decode()
+def pezzo(p):
+    k = int(os.path.basename(p)[:3]); I = {}; a = 0
+    with open(os.path.join(V, 'testi', f'{k:03d}.bin'), 'wb') as o:
+        for l in gzip.open(p, 'rt'):
+            d = json.loads(l)
+            if k >= 100 and d['q'] in GIA: continue
+            x = unicodedata.normalize('NFKC', pulisci(d['x']))[:9600]
+            if len(x) < 80: continue
+            b = zlib.compress(x.encode(), 5); o.write(b); I[d['q']] = (k, a, len(b), unicodedata.normalize('NFKC', d['t']), d['n'], d['l']); a += len(b)
+    return I
 if __name__ == '__main__':
-    I = {}; a = 0; c = 0
-    with open(os.path.join(V, 'testi.bin'), 'wb') as o:
-        for p in sorted(glob.glob(os.path.join(V, 'wiki', 'en*.jsonl.gz'))):
-            for l in gzip.open(p, 'rt'):
-                d = json.loads(l)
-                if d['q'] in I: continue
-                x = pulisci(d['x'])
-                if len(x) < 80: continue
-                b = zlib.compress(x.encode(), 6); o.write(b); I[d['q']] = (a, len(b), d['t']); a += len(b); c += len(x)
-    pickle.dump(I, open(os.path.join(V, 'testi.pkl'), 'wb'), 4); print(len(I), 'voci', a / 1e6, 'MB', c / 1e6, 'M caratteri')
+    os.makedirs(os.path.join(V, 'testi'), exist_ok=True); GIA = {}; P = sorted(glob.glob(os.path.join(V, 'voci', '*.jsonl.gz')))
+    for gruppo in ([p for p in P if int(os.path.basename(p)[:3]) < 100], [p for p in P if int(os.path.basename(p)[:3]) >= 100]):      # prima l'edizione più recente, poi solo ciò che manca
+        with mp.get_context('fork').Pool(4) as po:
+            for i in po.imap_unordered(pezzo, gruppo): GIA.update({q: x for q, x in i.items() if q not in GIA})
+        print(len(GIA), flush=True)
+    pickle.dump(GIA, open(os.path.join(V, 'testi.pkl'), 'wb'), 4)

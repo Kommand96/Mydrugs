@@ -2,7 +2,7 @@
 # Uso: python3 dati_lettore.py  -> v659/gruppi.pkl  [{id, p, f, q, pos: [(titolo, brano, [(a, b)])], neg: [(titolo, brano)]}]
 import os, sys, re, json, gzip, pickle, math, unicodedata, collections, random, multiprocessing as mp
 QUI = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [QUI, os.path.join(QUI, '..', '..', 'vere', 'strumenti'), os.path.join(QUI, '..', '..', 'sft', 'strumenti')]
-from testi import Testi, brani; from legami import LG, V, W
+from testi import Testi, brani; from legami import LG, V, W   # i collegamenti sono quelli larghi: python3 legami_larghi.py dom_tv.json leg/tv
 MESI = 'January February March April May June July August September October November December'.split(); NUM = 'zero one two three four five six seven eight nine ten eleven twelve'.split()
 def piatto(s): return ''.join((unicodedata.normalize('NFD', c)[0] if ord(c) > 127 else c) for c in s).lower().replace('’', "'")
 def modi_data(s):
@@ -52,15 +52,15 @@ if __name__ == '__main__':
     for l in gzip.open('/home/user/vere/mkqa/mkqa.jsonl.gz'): x = json.loads(l); MK[f"mk{x['example_id']}"] = x['answers']['en']
     for s in ('train', 'dev'):
         for x in json.load(open(f'/home/user/vere/mintaka/{s}.json')): MI['mi' + x['id']] = x['answer']['mention']
-    n = pickle.load(open(os.path.join(W, 'nomi_en.pkl'), 'rb')); C = {L: pickle.load(open(os.path.join(V, f'legami_{L}.pkl'), 'rb')) for L in ('en', 'it', 'de')}; J = []
+    n = pickle.load(open(os.path.join(W, 'nomi_en.pkl'), 'rb')); C = {L: pickle.load(open(os.path.join(V, f'leg/tv_{L}.pkl'), 'rb')) for L in ('en', 'it', 'de')}; J = []
     for d in X:
         a, w = alias(d, MK, MI, n['lab'], n['k'])
         if not a and not w: continue
         v = collections.Counter()
         for L in C:
-            for r, e in enumerate(C[L].get(d['id'], [])[:5]): v[e[0]] += (3 if L == 'en' else 1) / (1 + r)
-        J.append((d, a, w, [e for e, _ in v.most_common(5)]))
+            for r, e in enumerate(C[L].get(d['id'], [])[:6]): v[e[0]] += (3 if L == 'en' else 1) / (1 + r)
+        J.append((d, a, w, [e for e, _ in v.most_common(6)]))
     del n, C; print(len(J), flush=True)
-    with mp.get_context('fork').Pool(4, inizia) as p: G = p.map(uno, J, chunksize=200)
+    with mp.get_context("fork").Pool(3, inizia) as p: G = p.map(uno, J, chunksize=200)
     pickle.dump(G, open(os.path.join(V, 'gruppi.pkl'), 'wb'), 4); print(len(G), collections.Counter((g['p'], g['f'], bool(g['pos'])) for g in G)); g = random.Random(1)
     for x in g.sample([x for x in G if x['pos']], 8): t, b, sp = x['pos'][0]; print('-', x['q']['en'], '|', t, '|', [b[a:z] for a, z in sp][:3], '|', b[max(0, sp[0][0] - 80):sp[0][1] + 60])

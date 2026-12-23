@@ -72,7 +72,7 @@ class Grafo:
         r = collections.defaultdict(list); inv = s.inversi(q)
         for i in inv[:60000]: r[int(s.p[i])].append(int(i))
         for p, ii in r.items():
-            if p in FUORI and p != 131: continue
+            if p in FUORI and p != 131 or p in (26, 3373, 451) and p in per or p in (22, 25) and 40 in per or p == 40 and (22 in per or 25 in per): continue
             z = s.s[ii]; ii = [ii[j] for j in np.argsort(-s.noto[np.minimum(z, len(s.noto) - 1)], kind='stable')[:tetto]]; tot = len(r[p]); ii.sort(key=lambda i: s.anno.get(int(s.s[i]), 9999)); t = (INV.get(p) or (NOMI.get(p) or s.lab.get(-p) or str(p)) + ' of') + ': '; sp = []
             for i in ii:
                 v = s.lab.get(int(s.s[i]))

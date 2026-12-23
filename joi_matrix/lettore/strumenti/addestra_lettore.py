@@ -24,7 +24,9 @@ class Dati:
             if i is not None and j is not None and i <= j and of[j][1] >= z: st.append(o + i); en.append(o + j)
         return ids, o, len(of), st, en
 def gruppi_umani(p):
-    return [x for x in pickle.load(open(os.path.join(V, 'gruppi.pkl'), 'rb')) if x['p'] == p]
+    o = [x for x in pickle.load(open(os.path.join(V, 'gruppi.pkl'), 'rb')) if x['p'] == p]
+    for x in o: x['pos'], x['neg'] = [[y for y in x[k] if '(disambiguation)' not in y[0]] for k in ('pos', 'neg')]
+    return o
 def esempi(g, veloce=False):
     G = gruppi_umani('train'); o = []
     for L in LG:
@@ -78,4 +80,5 @@ if __name__ == '__main__':
         with torch.autocast('cpu', torch.bfloat16): s, e, h = m(*f[:3])
         l = perdita(s, e, h, *f[3:7]); l.backward(); nn.utils.clip_grad_norm_(m.parameters(), 1.); op.step(); sc.step(); op.zero_grad(set_to_none=True); me = .98 * me + .02 * float(l.detach()) if i else float(l.detach())
         if i in (20, 100) or i % 250 == 249: print(i + 1, 'perdita', round(me, 3), round(np_ / (time.time() - t0), 1), 'brani/s', round(time.time() - t0), 's', flush=True)
-        if i % a.ogni == a.ogni - 1: torch.save(m.state_dict(), a.uscita + '.p'); os.replace(a.uscita + '.p', a.uscita); print('  validazione', {L: round(valuta(m, D, VA, L), 3) for L in ('en', 'it', 'de')}, flush=True)
+        if i % 500 == 499: torch.save(m.state_dict(), a.uscita + '.p'); os.replace(a.uscita + ".p", a.uscita)
+        if i % a.ogni == a.ogni - 1: print('  validazione', {L: round(valuta(m, D, VA, L), 3) for L in ('en', 'it', 'de')}, flush=True)

@@ -5,7 +5,7 @@ import numpy as np, torch, torch.nn as nn, torch.nn.functional as F
 QUI = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, QUI)
 from addestra_lettore import tok, BASE, V, LG, gruppi_umani
 from transformers import BertModel, BertConfig; from safetensors.torch import load_file
-DIM, MP, MQ = 192, 160, 40
+DIM, MP, MQ, CODA = 192, 136, 40, 3072      # CODA: brani recenti tenuti come esempi negativi in più
 class Trovatore(nn.Module):
     def __init__(s, strati=6, da=True):
         super().__init__(); c = BertConfig.from_pretrained(BASE); c.num_hidden_layers = strati; c._attn_implementation = 'sdpa'; s.b = BertModel(c, add_pooling_layer=False); s.v = nn.Linear(c.hidden_size, DIM, bias=False)
@@ -51,16 +51,19 @@ def valuta(m, C, n=400):
         ii = [i for i, x in enumerate(G) if x['q'].get(L)]; Q = codifica(m, [C.d(G[i]['q'][L]) for i in ii]); r = np.argsort(-(Q @ W.T), 1); o[L] = (round(float(np.mean([pr[r[k, 0]] == i for k, i in enumerate(ii)])), 3), round(float(np.mean([(pr[r[k, :10]] == i).any() for k, i in enumerate(ii)])), 3))
     m.train(); return o
 if __name__ == '__main__':
-    A = argparse.ArgumentParser(); A.add_argument('uscita'); A.add_argument('--passi', type=int, default=4000); A.add_argument('--lr', type=float, default=1.5e-4); A.add_argument('--da'); A.add_argument('--duri'); A.add_argument('--b', type=int, default=24); A.add_argument('--ogni', type=int, default=1000); a = A.parse_args()
+    A = argparse.ArgumentParser(); A.add_argument('uscita'); A.add_argument('--passi', type=int, default=4000); A.add_argument('--lr', type=float, default=1.5e-4); A.add_argument('--da'); A.add_argument('--duri'); A.add_argument('--b', type=int, default=16); A.add_argument('--ogni', type=int, default=1000); a = A.parse_args()
     torch.manual_seed(660); g = random.Random(660); m = Trovatore(); C = Cod(); ini = 0
     if a.da: m.load_state_dict(torch.load(a.da, weights_only=True))
-    U, S = esempi(g, pickle.load(open(a.duri, 'rb')) if a.duri else None); T = [x['q'] for x in gruppi_umani('train')]; op = torch.optim.AdamW(m.parameters(), lr=a.lr, weight_decay=.01, fused=True); sc = torch.optim.lr_scheduler.LambdaLR(op, lambda i: min(1, i / 200) * max(.02, 1 - i / a.passi)); t0 = time.time(); me = 0; m.train()
+    U, S = esempi(g, pickle.load(open(a.duri, 'rb')) if a.duri else None); T = [x['q'] for x in gruppi_umani('train')]; op = torch.optim.AdamW(m.parameters(), lr=a.lr, weight_decay=.01, fused=True); sc = torch.optim.lr_scheduler.LambdaLR(op, lambda i: min(1, i / 200) * max(.02, 1 - i / a.passi)); t0 = time.time(); me = 0; m.train(); coda = torch.zeros(0, DIM); chi = []
     for i in range(a.passi):
         X = g.sample(U, a.b) + g.sample(S, a.b); qq, pp, nn_ = [], [], []
         for q, p, n in X: L = g.choice([l for l in q if q[l]]); qq.append(C.d(q[L])); pp.append(C.p(*g.choice(p))); nn_ += [C.p(*g.choice(n))] if n else []
         tr = [(lambda l: (C.d(q[l[0]]), C.d(q[l[1]])))(g.sample([l for l in q if q[l]], 2)) for q in g.sample(T, 32)]
         with torch.autocast('cpu', torch.bfloat16): Q = m(*impacchetta(qq + [t[0] for t in tr] + [t[1] for t in tr])); P = m(*impacchetta(pp + nn_))
-        nq = len(qq); z = Q[:nq] @ P.T * 20; y = torch.arange(nq); l = F.cross_entropy(z, y) + .3 * F.cross_entropy(z[:, :nq].T, y) + .2 * F.cross_entropy(Q[nq:nq + 32] @ Q[nq + 32:].T * 20, torch.arange(32))
+        nq = len(qq); z = Q[:nq] @ P.T * 20; z0 = z
+        if i > 300 and len(coda): v = Q[:nq] @ coda.T * 20; giu = {tuple(x) for x in pp}; z = torch.cat([z, v.masked_fill(torch.tensor([x in giu for x in chi])[None], -1e4)], 1)      # mai negativo un brano giusto di questo fascio
+        coda = torch.cat([P.detach(), coda])[:CODA]; chi = ([tuple(x) for x in pp + nn_] + chi)[:CODA]; y = torch.arange(nq); l = F.cross_entropy(z, y) + .3 * F.cross_entropy(z0[:, :nq].T, y) + .2 * F.cross_entropy(Q[nq:nq + 32] @ Q[nq + 32:].T * 20, torch.arange(32))
         l.backward(); nn.utils.clip_grad_norm_(m.parameters(), 1.); op.step(); sc.step(); op.zero_grad(set_to_none=True); me = .98 * me + .02 * float(l.detach()) if i else float(l.detach())
         if i in (10, 50) or i % 250 == 249: print(i + 1, 'perdita', round(me, 3), round(time.time() - t0), 's', flush=True)
-        if i % a.ogni == a.ogni - 1: torch.save(m.state_dict(), a.uscita + '.p'); os.replace(a.uscita + '.p', a.uscita); print('  validazione (primo, primi dieci)', valuta(m, C), flush=True)
+        if i % 500 == 499: torch.save(m.state_dict(), a.uscita + '.p'); os.replace(a.uscita + ".p", a.uscita)
+        if i % a.ogni == a.ogni - 1: print('  validazione (primo, primi dieci)', valuta(m, C), flush=True)

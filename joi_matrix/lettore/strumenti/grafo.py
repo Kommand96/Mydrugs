@@ -41,7 +41,7 @@ def pezzo(p):
                 elif isinstance(v, str) and len(v) < 90: k, x = 3, tx(v)
                 else: continue
                 g = lambda c: next(iter(q[c])) if isinstance(q.get(c), list) else q.get(c)
-                a = an(g('P580') or '') or (an(g('P585') or '')); b = an(g('P582') or ''); no = -1; o = 0
+                a = an(g('P580') or '') or (an(g('P585') or '')); b = an(g('P582') or ''); b = a if b is None and not g('P580') else b; no = -1; o = 0
                 if pr in ('P161', 'P175', 'P725') and (g('P453') or g('P4633')): z = g('P453') or g('P4633'); no, o = (int(z[1:]), 1) if re.fullmatch(r'Q\d+', z) else (tx(z[:60]), 2)
                 elif g('P1686'): no, o = int(g('P1686')[1:]), 3
                 elif g('P1545'): no, o = tx(str(g('P1545'))[:12]), 4
