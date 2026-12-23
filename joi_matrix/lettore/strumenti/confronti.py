@@ -7,6 +7,7 @@ from caratteristiche import gettoni, caratteristiche
 from schede import Grafo, V; from legami import LG
 O = {'it': {'o', 'oppure', 'od'}, 'en': {'or'}, 'es': {'o', 'u'}, 'fr': {'ou'}, 'de': {'oder'}, 'nl': {'of'}, 'pt': {'ou'}}
 D = 1 << 14
+BUONE = set('t569 t570 t577 t571 inizio t582 durata vita q1082 q2046 q2044 q2048 q2043 q4511 q2049 q2142 q2130 q1113 q2437 q2067 q1128 q2250 n166 n40 n26 n1411 n54 n527 mandato primomandato i175 i161 i57 i50 i179 i166 i1346 i54 noto'.split())      # solo grandezze che ha senso confrontare
 def quantita(G, q):
     """{nome: numero} di ciò che si può confrontare"""
     F = {}; per = collections.defaultdict(list)
@@ -30,7 +31,7 @@ def quantita(G, q):
     if m: F['mandato'] = max(m); F['primomandato'] = min(int(G.a[i]) for i in per[39] if G.a[i] > -32768)
     inv = G.inversi(q); c = collections.Counter(G.p[inv[:200000]].tolist())
     for p in (161, 175, 57, 50, 179, 166, 54, 1346, 131, 178, 176, 286, 1441, 86): F['i%d' % p] = c.get(p, 0)
-    F['noto'] = G.nota(q); return F
+    F['noto'] = G.nota(q); return {k: v for k, v in F.items() if k in BUONE}
 def confronto(L, g, E):
     """le due entità ai lati di «o»; E = [(entità, i, j, altro nome, notorietà)]"""
     for k in [k for k, w in enumerate(g) if w in O[L]][::-1]:
@@ -60,8 +61,8 @@ def dati(parti):
         if q not in C: C[q] = quantita(G, q)
         return C[q]
     for L in LG:
-        if L == 'nl': continue
-        E = pickle.load(open(os.path.join(V, f'legami_{L}.pkl'), 'rb'))
+        if L == 'nl': continue      # Mintaka non ha l'olandese
+        E = pickle.load(open(os.path.join(V, f'leg/tv_{L}.pkl'), 'rb'))
         for d in X:
             if not d['q'].get(L): continue
             g = gettoni(d['q'][L])[:40]; EE = [(int(str(e[0]).lstrip('Q')),) + tuple(e[1:]) for e in E.get(d['id'], [])]; c = confronto(L, g, EE)
@@ -86,7 +87,7 @@ def impara(R, passi=60, lr=.5, l2=2e-4):
     return {'C': list(C), 'W': W, 'B': B}
 def decide(M, r):
     if not r['d']: return 0, 0., None
-    f = np.unique(np.array(caratteristiche(' '.join(r['g'])), np.int64) % D); z = M['W'][f].sum(0) / np.sqrt(len(f)) + M['B']; q = np.exp(z - z.max()); q /= q.sum(); s = sum(q[i] * r['d'].get(k, 0) * se for i, (k, se) in enumerate(M['C'])); i = int(np.argmax([q[i] * (k in r['d']) for i, (k, se) in enumerate(M['C'])])); return (1 if s > 0 else -1), abs(float(s)), M['C'][i]
+    f = np.unique(np.array(caratteristiche(' '.join(r['g'])), np.int64) % D); z = M['W'][f].sum(0) / np.sqrt(len(f)) + M['B']; q = np.exp(z - z.max()); q /= q.sum(); s = sum(q[i] * r['d'].get(k, 0) * se for i, (k, se) in enumerate(M['C'])); u = sum(q[i] for i, (k, se) in enumerate(M['C']) if k in r['d']) + .05; s /= u; i = int(np.argmax([q[i] * (k in r['d']) for i, (k, se) in enumerate(M['C'])])); return (1 if s > 0 else -1), abs(float(s)), M['C'][i]
 if __name__ == '__main__':
     R = dati(('train', 'val')); print({k: (len(v), sum(1 for r in v if r['t']), sum(1 for r in v if r['tipo'] == 'comparative')) for k, v in R.items()}); M = impara(R['train']); pickle.dump(M, open(os.path.join(V, 'confronti.pkl'), 'wb')); o = []
     for r in R['val']: t, s, c = decide(M, r); o.append((s, r['t'] == t, r['t'], r['L'], r['tipo'], c, ' '.join(r['g'])))
