@@ -1,6 +1,6 @@
 # Stato del progetto Joi (MATRIX) — per riprendere nella prossima chat
 
-Aggiornato il 22/12/2026 (Joi 6.5.6) sul branch `claude/wizardly-volta-3v2388`; la 6.5 era al commit `6fb70f6`.
+Aggiornato il 23/12/2026 (Joi 6.5.7) sul branch `claude/wizardly-volta-3v2388`; la 6.5 era al commit `6fb70f6`.
 
 ## Regole di lavoro
 - Rispondere in italiano.
@@ -147,3 +147,19 @@ Aggiornato il 22/12/2026 (Joi 6.5.6) sul branch `claude/wizardly-volta-3v2388`; 
   - 2–4 frasi brevi di disagio su 10 non vengono riconosciute;
   - i numeri di aiuto vanno ricontrollati a ogni versione;
   - le due liste etichettate di crisi e quella del disagio sono consumate: per una nuova misura servono frasi nuove.
+
+## Joi 6.5.7 (23/12/2026): le conoscenze avanzate — MixtureVitae, ConceptNet e SFT in sette lingue
+- **Pagina:** `Joi_6_5_7_conoscenze_mixturevitae_conceptnet_gpl-3.0.html`, 983.525.049 byte, dalla 6.5.6 con
+  `python3 sapere/strumenti/sapere657.py <pagina 6.5.6> <cartella esportata> <uscita>`. SHA-256 `505c47e03584d41aa12a37d2869f0f14f220082f16f68f5a21e8a086e4f0ceff`.
+  Non è nel repository né su Hugging Face (la pubblica l'utente). Nella sessione stava in `/home/user/joi65/`, dati e modelli in `/home/user/vitae/`.
+- **Dove sta il lavoro:** cartella `sapere/` con `LEGGIMI.md` e `PROTOCOLLO.md`; sezione 17 di `joi65/README_6_5.md`.
+- **Misure:** prova finale (una volta) col titolo 0,933, con un sinonimo 0,420 (senza ConceptNet 0,113); domande umane 0,434 contro 0,520 di BM25; domande cieche nella
+  pagina 145 su 210 contro 68; mondo identico, nessun errore.
+- **Scoperte:** MixtureVitae contiene solo una parte di Wikipedia, e in `wikimedia/wikipedia` 20231101.en mancano voci di base («Water», «Heart»): prese dalla copia 20220301.
+- **Corretto:** le domande su dosi mortali non erano coperte dalle regole di crisi della 6.5.6 (`sapere/js/crisi657.js`). La 6.5.6 da sola ha ancora questo difetto.
+- **Punti aperti:**
+  - domande con parole comuni 54 su 105; le cause spesso non escono («perché il ferro arrugginisce?»);
+  - se l'articolo manca, Joi risponde comunque una volta su quattro (in spagnolo una su due);
+  - la somma codificatore + BM25 non è misurata sulle domande umane;
+  - regole di crisi mai viste da un clinico;
+  - le 210 domande cieche sono consumate.

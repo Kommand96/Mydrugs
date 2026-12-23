@@ -683,6 +683,19 @@ in `psico/LEGGIMI.md`; protocollo e deviazioni in `psico/PROTOCOLLO.md`; la pagi
 - **Limiti:** regole non validate da clinici; lingue non inglesi tradotte a macchina, test compreso; stile da testi sintetici («Sembra che…»); i
   numeri di aiuto (controllati il 22/12/2026) vanno ricontrollati a ogni versione.
 
+## 17. Joi 6.5.7: le conoscenze avanzate (MixtureVitae, ConceptNet e SFT in sette lingue)
+
+Joi risponde con frasi di 169.273 articoli di Wikipedia nella lingua originale, capisce i sinonimi con ConceptNet e mostra la fonte. Tutto in
+`sapere/`, raccontato in `sapere/LEGGIMI.md`; protocollo e deviazioni in `sapere/PROTOCOLLO.md`; la pagina esce dalla 6.5.6 con `sapere/strumenti/sapere657.py`.
+
+- **Ricerca:** codificatore doppio addestrato (InfoNCE), parole (BM25), titoli e sinonimi di ConceptNet; soglia di fiducia, poi la memoria della 6.0.
+- **Prova finale, una volta sola, fra tutti gli articoli:** domanda col titolo 0,933 (BM25 0,865); con un sinonimo **0,420** (senza ConceptNet 0,113).
+- **Domande cieche nella pagina:** **145 su 210**, contro 68 della 6.5.6; nessuna lingua peggiora.
+- **Dove non funziona:** sulle domande umane di StackExchange il codificatore da solo (0,434) perde contro BM25 (0,520); se l'articolo giusto manca, Joi risponde
+  comunque una volta su quattro; le domande con parole comuni restano deboli (54 su 105).
+- **Sicurezza:** un cancello separa le domande di sapere dalla conversazione; le domande su dosi mortali ricevono i numeri di aiuto (regole tarate, non validate).
+- **Nella pagina vera:** nessun errore, mondo identico alla 6.5.6. 983,5 MB (691 MB compressa), pronta in circa 36 s.
+
 ## Ricostruire
 
 ```
@@ -706,6 +719,8 @@ python3 strumenti/rsa654.py Joi_6_5_3_omeostasi_physiomodel_gpl-3.0.html Joi_6_5
 python3 strumenti/sft655.py Joi_6_5_4_pragmatica_rsa_gpl-3.0.html /percorso/esportato Joi_6_5_5_conversazioni_sft_gpl-3.0.html
 # 9) Joi 6.5.6: l'ambito psicologico (psico/LEGGIMI.md, «Rifare tutto»)
 python3 psico/strumenti/psi656.py Joi_6_5_5_conversazioni_sft_gpl-3.0.html /percorso/psico/esportato Joi_6_5_6_psicologia_gpl-3.0.html
+# 10) Joi 6.5.7: le conoscenze avanzate (sapere/LEGGIMI.md, «Rifare tutto»)
+python3 sapere/strumenti/sapere657.py Joi_6_5_6_psicologia_gpl-3.0.html /percorso/vitae/esportato Joi_6_5_7_conoscenze_mixturevitae_conceptnet_gpl-3.0.html
 ```
 
 ## Licenze
@@ -724,4 +739,7 @@ python3 psico/strumenti/psi656.py Joi_6_5_5_conversazioni_sft_gpl-3.0.html /perc
   strumento). Attribuzioni anche nella pagina, in testa a `sft655.js`. Empathetic Dialogues (CC BY-NC 4.0) è esclusa.
 - Dati dell'ambito psicologico (6.5.6), opere derivate (selezione, filtri, traduzione): CACTUS (GPL), MentalChat16K (MIT), counsel-chat
   (MIT dichiarata), traduzioni OPUS-MT (CC BY 4.0). Psy-Insight ed ESConv sono esclusi.
+- Dati delle conoscenze avanzate (6.5.7), opere derivate (selezione, abbreviazione): Wikipedia (CC BY-SA 4.0 e 3.0) da MixtureVitae-v1, `wikimedia/wikipedia` e
+  `legacy-datasets/wikipedia`; ConceptNet 5.7 (CC BY-SA 4.0); Stack Exchange (CC BY-SA, solo addestramento); traduzioni OPUS-MT (CC BY 4.0). Fonte e
+  licenza compaiono sotto ogni risposta. La CC BY-SA 4.0 è compatibile a senso unico con la GPL-3.0.
 - Le licenze della parte 6.4 restano quelle del README della 6.4.
