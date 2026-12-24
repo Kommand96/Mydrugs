@@ -69,12 +69,21 @@ def main():
     # 2c. «perché piango sempre?»: chi chiede il perché di ciò che gli succede, se l'ascolto non si è aperto, riceve una risposta onesta scritta a mano e non un paragrafo a caso
     rep("const k = await joiSapere657(text, 'it') || await joiKnowledge6(text, 'it');", "const k = personale659(text, 'it') && await JoiCerca.personale(text, 'it').catch(() => null) || await joiSapere657(text, 'it') || await joiKnowledge6(text, 'it');")
     rep("const k = (lastUserIntent === 'domanda' || JoiSapere.chiede(text) ? await joiSapere657(text, li.lang) : null) || await", "const k = personale659(text, li.lang) && await JoiCerca.personale(text, li.lang).catch(() => null) || (lastUserIntent === 'domanda' || JoiSapere.chiede(text) ? await joiSapere657(text, li.lang) : null) || await")
+    # 2d. «Wie heißt das gelbe Auto in Autos?» veniva preso per «come si dice … in <lingua>»: lo è solo se l'ultima parola è davvero una lingua
+    rep("  const chiede = t => CHIEDE.test(t) || DIRE.test(t) || SINO.test(t);", "  const LINGUA659 = new RegExp('^(?:' + Object.values(NOMI).join('|') + ')$', 'iu'), dire659 = t => { const m = DIRE.exec(t); return !!m && LINGUA659.test(m[2]); };\n  const chiede = t => CHIEDE.test(t) || dire659(t) || SINO.test(t);")
+    # «who sang i'm on top of the world» non è uno sfogo né una frase rivolta a Joi: niente ascolto, niente chiacchiere
+    rep("  const diParole = t => DIRE.test(t) || SINO.test(t);", "  const diParole = t => dire659(t) || SINO.test(t) || opera659(t);")
+    rep("  if (!JoiSapere.diParole(text)) {   // 6.5.8: prima il fatto preciso", "  if (!JoiSapere.diParole(text) || opera659(text)) {   // 6.5.8: prima il fatto preciso")
+    # 2e. la risposta della chat non passa davanti a una domanda che è quasi certamente di conoscenza («How many U.S. states…»: «U» non è «you»)
+    rep("const sftConv = !!(sftIt && sftIt.fiducia && JoiSFT.rivoltaAJoi(text, 'it'));", "const sftConv = !!(sftIt && sftIt.fiducia && JoiSFT.rivoltaAJoi(text, 'it')) && !await JoiCerca.conoscenza(text, 'it').catch(() => false);")
+    rep("(lastUserIntent !== 'domanda' || JoiSFT.rivoltaAJoi(text, li.lang))) { respText = sftX.testo;", "(lastUserIntent !== 'domanda' || JoiSFT.rivoltaAJoi(text, li.lang) && !await JoiCerca.conoscenza(text, li.lang).catch(() => false))) { respText = sftX.testo;")
     blocchi = []
     if cart:
         rep(BLOCCO_V, BLOCCO_N)
-        rep('if (j === pr.length) continue;', "if (j === pr.length || j && (it === 'cantante' || it === 'compositore')) continue;")   # «chi canta» non è «chi ha composto»
-        rep('p: pr[j], prob: z[c]', """p: it === 'altezza' && pr[j] === 'P2044' && valori(e, 'P2043').length && resto.some(x => /^(misura|mide|mesure|misst|meet|mede)$/.test(x)) ? 'P2043' : pr[j], prob: z[c]""")   # «¿cuánto mide el Nilo?»: di un fiume si chiede la lunghezza, non l'altitudine
-        rep('lingua: l, e: b.e, valori: r.vv };', 'lingua: l, e: b.e, valori: r.vv, con: b.con, no: b.no, ign: b.ign, j: b.j, alias: b.alias ? 1 : 0 };')   # gli indizi per la fiducia del modulo dei fatti
+        # il modulo dei fatti intero (vere/js/fatti658.js): chi scrive non è chi canta, chi canta non è chi compone, «quanto misura» un fiume è la lunghezza, due superlativi non sono un fatto solo, gli indizi per la fiducia
+        a = h.find('/* Joi 6.5.8 — fatti658.js:'.encode()); fine = b"})(typeof window !== 'undefined' ? window : globalThis);"; b = h.find(fine, a) + len(fine); nuovo = rd(os.path.join(SEDE, '..', 'vere', 'js', 'fatti658.js')).strip()
+        if a < 0 or b - a > 40000 or h.find('/* Joi 6.5.8 — fatti658.js:'.encode(), a + 1) >= 0: mal.append('modulo dei fatti non trovato')
+        else: R.append((a, b, nuovo.encode()))
         # 3. cercare e leggere: moduli, ordine delle fonti, riga della fonte, diagnostica
         rep('// 6.5.7: conoscenze avanzate; sotto la soglia', ''.join(rd(os.path.join(SEDE, 'js', f)) for f in MODULI) + '// 6.5.7: conoscenze avanzate; sotto la soglia')
         rep(SAPERE_V, SAPERE_N); rep(FONTE_V, FONTE_N)

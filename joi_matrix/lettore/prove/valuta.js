@@ -1,10 +1,11 @@
 /* Fa rispondere la catena della pagina a un elenco di domande (formato delle prove finali) e scrive tutto ciò che serve per tarare la fiducia. GPL-3.0.
  * Uso: node valuta.js <domande.json> <uscita.jsonl> [parte] [parti]      P={"ent":7,…} in JOI_P cambia i parametri della ricerca; JOI_FATTI=<uscita di fatti_val.js>: la fiducia tiene conto del modulo dei fatti, come nella pagina */
 const fs = require('fs'), { J, carica } = require('./nodo659.js'), R = globalThis.JoiRisposta, C = globalThis.JoiConfronti, tok = s => globalThis.JoiSFT.gettoni(s).map(w => w.replace(/^.{1,5}'(?=..)/, '')).join(' ');
-/** la regola delle prove finali (vere/prove/pagina_v1.js): un testo accettato a parole intere, o un numero entro il 3% */
+/** la regola delle prove finali (vere/prove/pagina_v1.js): un testo accettato a parole intere, o un numero entro il 3%.
+ *  Da P4 la chiave passa per le stesse forme della risposta: prima «Colin O'Donoghue» era sbagliato perché l'apostrofo si toglieva solo da una parte. Vale per tutte le versioni */
 function giusta(t, d) {
   const num = (t.match(/\d[\d.,\u00a0\u202f ]*/g) || []).flatMap(s => { const a = s.replace(/[\u00a0\u202f ]/g, '').replace(/[.,]$/, ''); return [parseFloat(a.replace(/,/g, '')), parseFloat(a.replace(/\./g, '').replace(',', '.'))]; }), k = ' ' + tok(t) + ' ';
-  return d.testi.some(x => k.includes(' ' + x + ' ')) || d.numeri.some(n => num.some(m => Math.abs(m - n) <= .03 * Math.abs(n)));
+  return d.testi.some(x => k.includes(' ' + x + ' ') || x.includes("'") && k.includes(' ' + tok(x) + ' ')) || d.numeri.some(n => num.some(m => Math.abs(m - n) <= .03 * Math.abs(n)));
 }
 /** Regola severa (24/12/2026): la risposta dev'essere proprio quella, non un elenco o una frase che la contiene.
  *  Una cosa sola: contiene un testo accettato con poche parole in più, o è una data con l'anno giusto, o un numero entro il 3%.
