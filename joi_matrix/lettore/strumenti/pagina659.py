@@ -11,7 +11,7 @@ SAPERE_N = '''    // 6.5.9: chi vuole una spiegazione («perché», «come funzi
     if (soloSeChiesto === 'comune') {   // senso comune, e il modulo del mondo sa rispondere: passano avanti solo un fatto preciso o un articolo su ciò che si nomina, come nella 6.5.8
       try { const r = await JoiFatti.rispondi(text, l); if (r) { fonte658 = r; return dai(r); } } catch (e) { console.warn('fatti658', e); }
       try { const s = await JoiSapere.rispondi(text, l, { soloNominato: true }); if (s && s.testo) return dai(s); } catch (e) { console.warn('sapere657', e); }
-      return null;
+      if (!definizione659(text, l)) return null;   // «cosa bevono le piante?» resta al senso comune; per «che cosa sono i numeri primi?» si cerca una spiegazione, e il senso comune risponde solo se non c'è
     }
     let per = false, r = null, chiede = false; try { chiede = JoiVoci.chiede(text, l); if (!chiede) r = await JoiFatti.rispondi(text, l); } catch (e) { console.warn('fatti658', e); }      // un fatto preciso («a che temperatura fonde il ferro?») passa avanti, se non si è chiesto «perché» o «come»
     if (!r && !personale659(text, l)) try { per = await JoiCerca.vuoleSpiegazione(text, l, soloSeChiesto); } catch (e) { console.warn('voci659', e); }
