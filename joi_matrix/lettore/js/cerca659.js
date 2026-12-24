@@ -5,6 +5,9 @@
   const INCERTA = { it: x => `Non ne sono sicura, ma credo: ${x}.`, en: x => `I'm not sure, but I think: ${x}.`, es: x => `No estoy segura, pero creo que: ${x}.`, fr: x => `Je n’en suis pas sûre, mais je crois : ${x}.`, de: x => `Ich bin mir nicht sicher, aber ich glaube: ${x}.`, nl: x => `Ik weet het niet zeker, maar ik denk: ${x}.`, pt: x => `Não tenho certeza, mas acho que: ${x}.` };
   // il fatto in sé è quasi sempre vero: l'incertezza è se risponde alla domanda
   const CAPITO = { it: x => `Se ho capito bene la domanda: ${x}.`, en: x => `If I understood the question correctly: ${x}.`, es: x => `Si he entendido bien la pregunta: ${x}.`, fr: x => `Si j’ai bien compris la question : ${x}.`, de: x => `Wenn ich die Frage richtig verstehe: ${x}.`, nl: x => `Als ik de vraag goed begrijp: ${x}.`, pt: x => `Se entendi bem a pergunta: ${x}.` };
+  // sotto .5 la risposta trovata è giusta circa una volta su quattro: si dice con parole più deboli
+  const DEBOLE = { it: x => `Non lo so di preciso. La risposta più probabile che ho trovato: ${x}.`, en: x => `I don't know for certain. The likeliest answer I found: ${x}.`, es: x => `No lo sé con certeza. La respuesta más probable que he encontrado: ${x}.`, fr: x => `Je ne le sais pas précisément. La réponse la plus probable que j’ai trouvée : ${x}.`, de: x => `Genau weiß ich es nicht. Die wahrscheinlichste Antwort, die ich gefunden habe: ${x}.`, nl: x => `Ik weet het niet precies. Het waarschijnlijkste antwoord dat ik vond: ${x}.`, pt: x => `Não sei ao certo. A resposta mais provável que encontrei: ${x}.` };
+  const NONSO = { it: 'Non lo so: ho cercato, ma non ho trovato una risposta di cui fidarmi.', en: "I don't know: I searched, but I didn't find an answer I can trust.", es: 'No lo sé: he buscado, pero no he encontrado una respuesta fiable.', fr: 'Je ne sais pas : j’ai cherché, mais je n’ai pas trouvé de réponse fiable.', de: 'Ich weiß es nicht: Ich habe gesucht, aber keine verlässliche Antwort gefunden.', nl: 'Ik weet het niet: ik heb gezocht, maar geen betrouwbaar antwoord gevonden.', pt: 'Não sei: procurei, mas não encontrei uma resposta confiável.' };
   const blocco = id => root.JoiSFT.blocco(id);
   /** i testi restano nella pagina in base64: si decodifica solo il pezzo che serve, senza copiarli tutti in memoria */
   function testiDi(nodo) { return { leggi: async (a, b) => { const i = Math.floor(a / 3), j = Math.ceil(b / 3), s = atob(nodo.substringData(i * 4, (j - i) * 4)), o = new Uint8Array(b - a), d = a - i * 3; for (let k = 0; k < o.length; k++) o[k] = s.charCodeAt(k + d); return o; } }; }
@@ -23,21 +26,40 @@
   const voci = {}; async function preparaVoci(l) {   // indice per parole e testi delle voci comuni, solo della lingua che serve
     await prepara(l); if (!voci[l]) voci[l] = blocco('j659_voci_' + l).then(u => { const t = document.getElementById('j659_vocit_' + l); if (!t || t.childNodes.length !== 1) throw new Error('voci assenti o divise'); root.JoiVoci.usa(l, u, testiDi(t.firstChild)); }).catch(e => { delete voci[l]; throw e; }); await voci[l];
   }
+  const DOMANDA = new Set('chi che cosa cos quale quali what who which whats quien quienes que cual cuales qui quoi quel quelle quels quelles was wer welche welcher welches wat wie welke quem qual quais joi raccontami parlami dimmi spiegami tell explain describe what\'s who\'s cos\'e cos\'era me about e era fu furono erano sono is are was were be es son fue fueron eran est sont etait etaient fut ce c quest ist sind war waren zijn waren sao foi foram eram um uma uno una un il lo la i gli le the a an el los las les l der die das ein eine einen de het een os as o'.split(' '));
   const maiuscola = s => s.replace(/^\p{Ll}/u, c => c.toUpperCase());
   const CHIACCHIERA = .3;   // sotto questa probabilità non è una domanda di conoscenza (validazione: passa il 99,7% delle domande vere, si ferma il 90% delle chiacchiere)
+  const SICURO_SAPERE = .7;   // sopra questa probabilità di essere una domanda di conoscenza, se non si trova nulla si dice «non lo so»
   let ultima = null; /** fatti: risposta del modulo dei fatti della 6.5.8 o null; se concorda con la lettura la fiducia sale. La chat può chiederlo due volte per la stessa domanda: si legge una volta sola */
   function rispondi(testo, l, fatti = null) { const k = l + '|' + testo; if (!ultima || ultima.k !== k) { const p = leggiTutto(testo, l, fatti); ultima = { k, p }; p.catch(() => { ultima = null; }); } return ultima.p; }
   async function leggiTutto(testo, l, fatti) {
     if (!LINGUE.includes(l) || !testo || testo.length > 220) return null; const t0 = performance.now(), Sc = root.JoiScelta, fine = (t, f, livello) => { stato.ms = performance.now() - t0; stato.ultimo = { t, f, livello }; if (livello === 'tace') stato.taciute++; else { stato.usi++; stato[livello === 'sicura' ? 'sicure' : 'incerte']++; } };
-    await prepara(l); if (!fatti && (await J.capisci(testo)).sa < CHIACCHIERA) { stato.chiacchiere++; return null; }
+    await prepara(l); const sa = (await J.capisci(testo)).sa, ignota = () => { fine('—', 0, 'tace'); return sa >= SICURO_SAPERE ? { testo: NONSO[l], sentences: [NONSO[l]], titolo: '', tipo: 'ignota', livello: 'ignota', fiducia: 0, s: 0, lingua: l } : null; }; if (!fatti && sa < CHIACCHIERA) { stato.chiacchiere++; return null; }
     const r = await R.rispondi(testo, l, fatti), a = r && r.g[0];
     if (fatti) {   // fatti e lettura: parla chi ha più probabilità di aver ragione; se concordano si dà la frase intera del fatto
       const f = Sc.fiduciaFatto(fatti, a && a.t, a ? a.f : 0, r ? r.g.slice(0, 3).map(x => x.t) : []);
       if (!a || f >= a.f || Sc.accordo(fatti, a.t) === 1) { const livello = f >= K.sicura ? 'sicura' : 'incerta', frase = livello === 'sicura' ? fatti.testo : CAPITO[l](fatti.testo.replace(/\.$/, '')); fine(fatti.testo, f, livello); return { ...fatti, testo: frase, sentences: [frase], fiducia: f, s: f, livello, risposta: fatti.testo }; }
     }
-    if (!a) return null; const p = r.pp[a.m.p], livello = a.f >= K.sicura ? 'sicura' : a.f >= K.tace ? 'incerta' : 'tace'; fine(a.t, a.f, livello); if (livello === 'tace') return null;
-    const scheda = p.tipo === 'scheda', titolo = scheda ? J.nome(p.e, l) : p.t, frase = livello === 'sicura' ? maiuscola(a.t) + '.' : INCERTA[l](a.t);
+    if (!a || a.f < K.tace) return ignota(); const p = r.pp[a.m.p], livello = a.f >= K.sicura ? 'sicura' : a.f >= .5 ? 'incerta' : 'debole'; fine(a.t, a.f, livello);
+    const scheda = p.tipo === 'scheda', titolo = scheda ? J.nome(p.e, l) : p.t, frase = livello === 'sicura' ? maiuscola(a.t) + '.' : (livello === 'incerta' ? INCERTA : DEBOLE)[l](a.t);
     return { testo: frase, sentences: [frase], titolo, url: scheda ? 'https://www.wikidata.org/wiki/Q' + J.G.qid[p.e] : 'https://en.wikipedia.org/wiki/' + encodeURIComponent(p.t.replace(/ /g, '_')), tipo: scheda ? 'fatto' : 'brano', fiducia: a.f, s: a.f, livello, lingua: l, risposta: a.t, altre: r.g.slice(1, 4).map(x => x.t) };
+  }
+  /** si chiede proprio dell'argomento di quell'articolo («che cos'è la fotosintesi?»), o qualcosa di più preciso («chi ha scoperto la fotosintesi?»)? */
+  function argomento(testo, l, titolo) {
+    const T = root.JoiSapere && root.JoiSapere._tavole[l]; if (!T || !titolo) return false; const g = t => root.JoiSFT.gettoni(t).map(w => w.replace(/^.{1,5}'(?=..)/, '')), c = w => w.length > 5 ? w.slice(0, 5) : w, h = new Set(g(titolo).map(c)), w = g(testo).filter(x => !T.vuote.has(x) && !DOMANDA.has(x)); return w.length > 0 && w.every(x => h.has(c(x)));
+  }
+  /** «chi era Mozart?», «che cos'è una cometa?»: l'inizio della voce di quella cosa, nella lingua di chi chiede; null se si chiede altro o se la voce non c'è */
+  const CHI = /^(?:joi )?(?:chi|che cos|che cosa|cosa|cos|who|whats|what|quien|quienes|que|qui|qu|quem|o que|wer|was|wie (?:is|zijn|was|waren) |wat|c est quoi)\b/;
+  async function definisci(testo, l) {
+    if (!LINGUE.includes(l) || !testo || testo.length > 120 || !CHI.test(root.JoiSFT.gettoni(testo).join(' ').replace(/'/g, ' '))) return null; await prepara(l); const x = J.collega(testo, l).E[0]; if (!x || !argomento(testo, l, J.nome(x.e, l))) return null;
+    await preparaVoci(l); const a = root.JoiVoci.I[l].E.indexOf(x.e); if (a < 0) return cartella(x.e, l); const v = await root.JoiVoci.voce(a, l), f = root.JoiVoci.finestre(v)[0]; if (!f) return null; stato.voci++;
+    return { testo: f.b, sentences: [f.b], titolo: v.t, url: 'https://' + l + '.wikipedia.org/wiki/' + encodeURIComponent(v.t.replace(/ /g, '_')), tipo: 'voce', fiducia: 1, s: 1, lingua: l };
+  }
+  /** persone e luoghi noti non hanno una voce nella pagina: i fatti principali, come una scheda */
+  async function cartella(e, l) {
+    const F = root.JoiFatti; if (!F) return null; await F.prepara(l); const q = J.G.qid[e], k = F._F().qid.indexOf(q); if (k < 0) return null; const pp = F.valori(k, 'P106').length ? ['P106', 'P569', 'P570', 'P800'] : ['P31', 'P17', 'P571'], o = [], nome = F._nomi[l].lab[k];
+    for (const p of pp) { if (!F._nomi[l].prop[p] || !F.valori(k, p).length) continue; const r = F.rende({ e: k, p, it: '' }, l); if (r) o.push(r.testo.replace(/\.$/, '').slice(nome.length + 2)); } if (!o.length) return null;
+    const t = nome + ' – ' + o.join('; ') + '.'; return { testo: t, sentences: [t], titolo: nome, url: 'https://www.wikidata.org/wiki/Q' + q, tipo: 'fatto', fiducia: 1, s: 1, livello: 'sicura', lingua: l };
   }
   /** «perché…?», «come funziona…?»: il passo che spiega, dalla voce nella lingua di chi chiede; null se non si chiede una spiegazione o se il passo è lontano */
   async function spiega(testo, l) {
@@ -45,5 +67,5 @@
     return { testo: r.testo, sentences: [r.testo], titolo: r.titolo, url: r.url, tipo: 'voce', fiducia: r.s, s: r.s, lingua: l };
   }
   const n = x => x.toLocaleString('it-IT'), linea = () => (J.G && J.V ? `${n(J.G.F)} fatti, ${n(J.V.n)} brani di ${n(J.V.A)} voci · ${stato.fili} fili` : 'non ancora letti') + ` · sicure ${stato.sicure}, incerte ${stato.incerte}, taciute ${stato.taciute}, chiacchiere ${stato.chiacchiere}, spiegazioni ${stato.voci}` + (stato.ultimo ? ` · ultima: «${stato.ultimo.t}» (${stato.ultimo.f.toFixed(2)}, ${Math.round(stato.ms)} ms)` : '');
-  root.JoiCerca = { prepara, rispondi, spiega, linea, stato, testiDi };
+  root.JoiCerca = { prepara, rispondi, argomento, definisci, spiega, linea, stato, testiDi };
 })(typeof window !== 'undefined' ? window : globalThis);

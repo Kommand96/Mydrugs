@@ -13,11 +13,14 @@ SAPERE_N = '''    // 6.5.9: chi chiede «perché» o «come funziona» vuole una
       let s = null; try { s = await JoiSapere.rispondi(text, l, { soloNominato: false }); if (s && s.testo && s.s >= JoiVoci.P.articolo) return dai(s); } catch (e) { console.warn('sapere657', e); }
       try { const r = await JoiCerca.spiega(text, l); if (r) { fonte658 = r; return dai(r); } } catch (e) { console.warn('voci659', e); }
       if (s && s.testo) return dai(s);
-    } else {   // le altre domande: la lettura, che sa anche che cosa dice il modulo dei fatti; se non è sicura lo dice. Se la lettura non può partire resta il fatto preciso
+    } else {   // le altre domande: il fatto preciso e la lettura, che dice quanto è sicura. Un articolo passa avanti solo se si chiede proprio del suo argomento («che cos'è la fotosintesi?»): sulle domande precise contiene la risposta una volta su venti
       let r = null, c = null, letto = false; try { r = await JoiFatti.rispondi(text, l); } catch (e) { console.warn('fatti658', e); }
+      if (!r) try { const s = await JoiSapere.rispondi(text, l, { soloNominato: true }); if (s && s.testo && (s.tipo !== 'conoscenza' || JoiCerca.argomento(text, l, s.titolo))) return dai(s); } catch (e) { console.warn('sapere657', e); }
+      if (!r) try { const d = await JoiCerca.definisci(text, l); if (d) { fonte658 = d; return dai(d); } } catch (e) { console.warn('voci659', e); }
       try { c = await JoiCerca.rispondi(text, l, r); letto = true; } catch (e) { console.warn('cerca659', e); }
-      if (c && (c.livello === 'sicura' || r || !soloSeChiesto)) { fonte658 = c; return dai(c); }
+      if (c && (c.livello === 'sicura' || c.livello === 'incerta' || r || !soloSeChiesto)) { fonte658 = c.livello === 'ignota' ? null : c; if (c.livello === 'ignota') JoiSapere.stato.usato = null; return dai(c); }
       if (!letto && r) { fonte658 = r; return dai(r); }
+      if (c) return null;   // chiamata di prova: la risposta debole si darà solo se nessun altro sa rispondere
     }
   }'''
 FONTE_V = "    else d.append('👤 ' + DI_PERSONE[f.lingua]"
@@ -59,7 +62,7 @@ def main():
         # 3. cercare e leggere: moduli, ordine delle fonti, riga della fonte, diagnostica
         rep('// 6.5.7: conoscenze avanzate; sotto la soglia', ''.join(rd(os.path.join(SEDE, 'js', f)) for f in MODULI) + '// 6.5.7: conoscenze avanzate; sotto la soglia')
         rep(SAPERE_V, SAPERE_N); rep(FONTE_V, FONTE_N)
-        rep("else if (!k.frame) lines.push(k.titolo ?", "else if (!k.frame && (k.livello || k.tipo === 'voce')) lines.push(k.tipo === 'voce' ? 'Spiegazione (6.5.9): dalla voce «' + k.titolo + '» di Wikipedia.' : 'Cercato e letto (6.5.9): ' + (k.tipo === 'fatto' ? 'scheda di Wikidata' : 'brano di Wikipedia inglese') + ' «' + k.titolo + '» · fiducia ' + Math.round(100 * (k.fiducia || 0)) + '%' + (k.livello === 'sicura' ? '' : ' (non sicura)') + (k.altre && k.altre.length ? ' · altre possibilità: ' + k.altre.join('; ') : '') + '.');\n    else if (!k.frame) lines.push(k.titolo ?")
+        rep("else if (!k.frame) lines.push(k.titolo ?", "else if (!k.frame && (k.livello || k.tipo === 'voce')) lines.push(k.tipo === 'voce' ? 'Spiegazione (6.5.9): dalla voce «' + k.titolo + '» di Wikipedia.' : k.tipo === 'ignota' ? 'Cercato e letto (6.5.9): nessuna risposta abbastanza probabile.' : 'Cercato e letto (6.5.9): ' + (k.tipo === 'fatto' ? 'scheda di Wikidata' : 'brano di Wikipedia inglese') + ' «' + k.titolo + '» · fiducia ' + Math.round(100 * (k.fiducia || 0)) + '%' + (k.livello === 'sicura' ? '' : ' (non sicura)') + (k.altre && k.altre.length ? ' · altre possibilità: ' + k.altre.join('; ') : '') + '.');\n    else if (!k.frame) lines.push(k.titolo ?")
         rep("    ['fatti precisi (6.5.8: Wikidata, 7 lingue)', JoiFatti.linea()],", "    ['cercare e leggere (6.5.9: 7 lingue; fatti di Wikidata, brani di Wikipedia inglese, trovatore e lettore addestrati)', JoiCerca.linea()],\n    ['fatti precisi (6.5.8: Wikidata, 7 lingue)', JoiFatti.linea()],")
         rep(".then(() => JoiFatti.prepara('it'))", ".then(() => JoiFatti.prepara('it')).then(() => JoiCerca.prepara('it'))")
         rep('<title>Joi 6.5.8 — ', '<title>Joi 6.5.9 — cerca, legge e dice quando non è sicura; ')
