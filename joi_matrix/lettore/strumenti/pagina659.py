@@ -7,14 +7,17 @@ SEDE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); LINGUE = 
 MODULI = ('gettoni659.js', 'motore659.js', 'lettura659.js', 'confronti659.js', 'risposta659.js', 'scelta659.js', 'voci659.js', 'cerca659.js')
 SAPERE_V = '''    try { const r = await JoiFatti.rispondi(text, l); if (r) { fonte658 = r; return dai(r); } } catch (e) { console.warn('fatti658', e); }
   }'''
-SAPERE_N = '''    // 6.5.9: chi chiede «perché» o «come funziona» vuole una spiegazione: gli articoli se sono sicuri, poi le voci quotidiane, poi gli articoli meno sicuri
-    let per = false; try { per = !soloSeChiesto && JoiVoci.chiede(text, l); } catch (e) { console.warn('voci659', e); }
+SAPERE_N = '''    // 6.5.9: chi vuole una spiegazione («perché», «come funziona», «cosa fanno i globuli bianchi?») riceve un articolo se è sicuro, poi le voci quotidiane, poi gli articoli meno sicuri
+    let per = false, r = null, chiede = false; try { chiede = JoiVoci.chiede(text, l); if (!chiede) r = await JoiFatti.rispondi(text, l); } catch (e) { console.warn('fatti658', e); }      // un fatto preciso («a che temperatura fonde il ferro?») passa avanti, se non si è chiesto «perché» o «come»
+    if (!r) try { per = await JoiCerca.vuoleSpiegazione(text, l, soloSeChiesto); } catch (e) { console.warn('voci659', e); }
     if (per) {
+      if (!chiede) try { const d = await JoiCerca.definisci(text, l); if (d && d.tipo === 'fatto') { fonte658 = d; return dai(d); } } catch (e) { console.warn('voci659', e); }
       let s = null; try { s = await JoiSapere.rispondi(text, l, { soloNominato: false }); if (s && s.testo && s.s >= JoiVoci.P.articolo) return dai(s); } catch (e) { console.warn('sapere657', e); }
       try { const r = await JoiCerca.spiega(text, l); if (r) { fonte658 = r; return dai(r); } } catch (e) { console.warn('voci659', e); }
       if (s && s.testo) return dai(s);
-    } else {   // le altre domande: il fatto preciso e la lettura, che dice quanto è sicura. Un articolo passa avanti solo se si chiede proprio del suo argomento («che cos'è la fotosintesi?»): sulle domande precise contiene la risposta una volta su venti
-      let r = null, c = null, letto = false; try { r = await JoiFatti.rispondi(text, l); } catch (e) { console.warn('fatti658', e); }
+    }
+    {   // le altre domande: il fatto preciso e la lettura, che dice quanto è sicura. Un articolo passa avanti solo se si chiede proprio del suo argomento («che cos'è la fotosintesi?»): sulle domande precise contiene la risposta una volta su venti
+      let c = null, letto = false; if (!r) try { r = await JoiFatti.rispondi(text, l); } catch (e) { console.warn('fatti658', e); }
       if (!r) try { const s = await JoiSapere.rispondi(text, l, { soloNominato: true }); if (s && s.testo && (s.tipo !== 'conoscenza' || JoiCerca.argomento(text, l, s.titolo))) return dai(s); } catch (e) { console.warn('sapere657', e); }
       if (!r) try { const d = await JoiCerca.definisci(text, l); if (d) { fonte658 = d; return dai(d); } } catch (e) { console.warn('voci659', e); }
       try { c = await JoiCerca.rispondi(text, l, r); letto = true; } catch (e) { console.warn('cerca659', e); }

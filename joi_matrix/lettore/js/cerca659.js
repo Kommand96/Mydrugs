@@ -8,6 +8,7 @@
   // sotto .5 la risposta trovata è giusta circa una volta su quattro: si dice con parole più deboli
   const DEBOLE = { it: x => `Non lo so di preciso. La risposta più probabile che ho trovato: ${x}.`, en: x => `I don't know for certain. The likeliest answer I found: ${x}.`, es: x => `No lo sé con certeza. La respuesta más probable que he encontrado: ${x}.`, fr: x => `Je ne le sais pas précisément. La réponse la plus probable que j’ai trouvée : ${x}.`, de: x => `Genau weiß ich es nicht. Die wahrscheinlichste Antwort, die ich gefunden habe: ${x}.`, nl: x => `Ik weet het niet precies. Het waarschijnlijkste antwoord dat ik vond: ${x}.`, pt: x => `Não sei ao certo. A resposta mais provável que encontrei: ${x}.` };
   const NONSO = { it: 'Non lo so: ho cercato, ma non ho trovato una risposta di cui fidarmi.', en: "I don't know: I searched, but I didn't find an answer I can trust.", es: 'No lo sé: he buscado, pero no he encontrado una respuesta fiable.', fr: 'Je ne sais pas : j’ai cherché, mais je n’ai pas trouvé de réponse fiable.', de: 'Ich weiß es nicht: Ich habe gesucht, aber keine verlässliche Antwort gefunden.', nl: 'Ik weet het niet: ik heb gezocht, maar geen betrouwbaar antwoord gevonden.', pt: 'Não sei: procurei, mas não encontrei uma resposta confiável.' };
+  const IN_INGLESE = { it: 'dal testo in inglese', es: 'del texto en inglés', fr: 'du texte anglais', de: 'aus dem englischen Text', nl: 'uit de Engelse tekst', pt: 'do texto em inglês' };
   const blocco = id => root.JoiSFT.blocco(id);
   /** i testi restano nella pagina in base64: si decodifica solo il pezzo che serve, senza copiarli tutti in memoria */
   function testiDi(nodo) { return { leggi: async (a, b) => { const i = Math.floor(a / 3), j = Math.ceil(b / 3), s = atob(nodo.substringData(i * 4, (j - i) * 4)), o = new Uint8Array(b - a), d = a - i * 3; for (let k = 0; k < o.length; k++) o[k] = s.charCodeAt(k + d); return o; } }; }
@@ -16,7 +17,7 @@
   async function caricaBase() {
     await passo('gettoni', u => { const g = testo8(u); root.JoiGettoni.usa(g.voci, Float32Array.from(g.punti)); }); await passo('grafo', J.usa.grafo); await passo('nomi_en', u => J.usa.nomi('en', u)); await passo('vettori', J.usa.vettori); await passo('teste', J.usa.teste); await passo('confronti', root.JoiConfronti.usa);
     const t = document.getElementById('j659_testi'); if (!t || t.childNodes.length !== 1) throw new Error('testi assenti o divisi'); J.usa.testi(testiDi(t.firstChild));
-    await passo('tipi', root.JoiScelta.usaTipi); await passo('scelta', u => { K = testo8(u); root.JoiScelta.usaPesi(K); J.usa.cancello(K.cancello); });
+    await passo('tipi', root.JoiScelta.usaTipi); await passo('scelta', u => { K = testo8(u); root.JoiScelta.usaPesi(K); J.usa.cancello(K.cancello); J.usa.spiegazione(K.spiegazione); });
     if (!motore) { const f = stato.fili = Math.max(1, Math.min(4, (navigator.hardwareConcurrency || 2) - 1)), m = new root.JoiMotore.Motore(f); await m.avvia(root.JoiMotore.scegli(await blocco('j659_motore_r'), await blocco('j659_motore_s'))); motore = m; }
     await passo('trovatore', u => motore.modello('trovatore', u, 64, 1)); await passo('lettore', u => motore.modello('lettore', u, 256)); if (document.getElementById('j659_lettoreg')) await passo('lettoreg', u => motore.modello('lettoreg', u, 256)); J.usa.motore(motore);
   }
@@ -28,7 +29,7 @@
   }
   const DOMANDA = new Set('chi che cosa cos quale quali what who which whats quien quienes que cual cuales qui quoi quel quelle quels quelles was wer welche welcher welches wat wie welke quem qual quais joi raccontami parlami dimmi spiegami tell explain describe what\'s who\'s cos\'e cos\'era me about e era fu furono erano sono is are was were be es son fue fueron eran est sont etait etaient fut ce c quest ist sind war waren zijn waren sao foi foram eram um uma uno una un il lo la i gli le the a an el los las les l der die das ein eine einen de het een os as o'.split(' '));
   const maiuscola = s => s.replace(/^\p{Ll}/u, c => c.toUpperCase());
-  const CHIACCHIERA = .3;   // sotto questa probabilità non è una domanda di conoscenza (validazione: passa il 99,7% delle domande vere, si ferma il 90% delle chiacchiere)
+  const CHIACCHIERA = .3;   // sotto questa probabilità non è una domanda di conoscenza (validazione: passa il 99,8% delle domande vere, si ferma il 91% delle chiacchiere)
   const SICURO_SAPERE = .7;   // sopra questa probabilità di essere una domanda di conoscenza, se non si trova nulla si dice «non lo so»
   let ultima = null; /** fatti: risposta del modulo dei fatti della 6.5.8 o null; se concorda con la lettura la fiducia sale. La chat può chiederlo due volte per la stessa domanda: si legge una volta sola */
   function rispondi(testo, l, fatti = null) { const k = l + '|' + testo; if (!ultima || ultima.k !== k) { const p = leggiTutto(testo, l, fatti); ultima = { k, p }; p.catch(() => { ultima = null; }); } return ultima.p; }
@@ -41,6 +42,7 @@
       if (!a || f >= a.f || Sc.accordo(fatti, a.t) === 1) { const livello = f >= K.sicura ? 'sicura' : 'incerta', frase = livello === 'sicura' ? fatti.testo : CAPITO[l](fatti.testo.replace(/\.$/, '')); fine(fatti.testo, f, livello); return { ...fatti, testo: frase, sentences: [frase], fiducia: f, s: f, livello, risposta: fatti.testo }; }
     }
     if (!a || a.f < K.tace) return ignota(); const p = r.pp[a.m.p], livello = a.f >= K.sicura ? 'sicura' : a.f >= .5 ? 'incerta' : 'debole'; fine(a.t, a.f, livello);
+    if (l !== 'en' && a.e === undefined && p.tipo !== 'scheda' && !/\d|\p{Lu}/u.test(a.t) && /^[a-z' ,-]+$/.test(a.t)) a.t = `«${a.t}» (${IN_INGLESE[l]})`;
     const scheda = p.tipo === 'scheda', titolo = scheda ? J.nome(p.e, l) : p.t, frase = livello === 'sicura' ? maiuscola(a.t) + '.' : (livello === 'incerta' ? INCERTA : DEBOLE)[l](a.t);
     return { testo: frase, sentences: [frase], titolo, url: scheda ? 'https://www.wikidata.org/wiki/Q' + J.G.qid[p.e] : 'https://en.wikipedia.org/wiki/' + encodeURIComponent(p.t.replace(/ /g, '_')), tipo: scheda ? 'fatto' : 'brano', fiducia: a.f, s: a.f, livello, lingua: l, risposta: a.t, altre: r.g.slice(1, 4).map(x => x.t) };
   }
@@ -61,11 +63,14 @@
     for (const p of pp) { if (!F._nomi[l].prop[p] || !F.valori(k, p).length) continue; const r = F.rende({ e: k, p, it: '' }, l); if (r) o.push(r.testo.replace(/\.$/, '').slice(nome.length + 2)); } if (!o.length) return null;
     const t = nome + ' – ' + o.join('; ') + '.'; return { testo: t, sentences: [t], titolo: nome, url: 'https://www.wikidata.org/wiki/Q' + q, tipo: 'fatto', fiducia: 1, s: 1, livello: 'sicura', lingua: l };
   }
-  /** «perché…?», «come funziona…?»: il passo che spiega, dalla voce nella lingua di chi chiede; null se non si chiede una spiegazione o se il passo è lontano */
+  const SPIEGAZIONE = .5;   // validazione: sopra questa soglia il 95% delle domande «perché/come» e il 5% di quelle che vogliono un fatto corto
+  /** si vuole una spiegazione («cosa fanno i globuli bianchi?») o un fatto corto («chi ha scoperto i globuli bianchi?»)? Prima le parole, poi la regola addestrata; prova: la chat ha ancora altre risposte possibili, quindi niente chiacchiere */
+  async function vuoleSpiegazione(testo, l, prova = false) { if (!LINGUE.includes(l) || !testo || testo.length > 220) return false; const c = root.JoiVoci.chiede(testo, l); if (c && !prova) return true; await prepara(l); const Q = await J.capisci(testo); return c ? Q.sa >= .05 : Q.sp >= SPIEGAZIONE && Q.sa >= .2; }
+  /** il passo che spiega, dalla voce nella lingua di chi chiede; null se il passo è lontano dalla domanda */
   async function spiega(testo, l) {
-    if (!LINGUE.includes(l) || !testo || testo.length > 220 || !root.JoiVoci.chiede(testo, l)) return null; await preparaVoci(l); const r = await root.JoiVoci.spiega(testo, l); if (!r || r.s < root.JoiVoci.P.soglia) return null; stato.voci++;
+    if (!LINGUE.includes(l) || !testo || testo.length > 220) return null; await preparaVoci(l); const r = await root.JoiVoci.spiega(testo, l); if (!r || r.s < root.JoiVoci.P.soglia) return null; stato.voci++;
     return { testo: r.testo, sentences: [r.testo], titolo: r.titolo, url: r.url, tipo: 'voce', fiducia: r.s, s: r.s, lingua: l };
   }
   const n = x => x.toLocaleString('it-IT'), linea = () => (J.G && J.V ? `${n(J.G.F)} fatti, ${n(J.V.n)} brani di ${n(J.V.A)} voci · ${stato.fili} fili` : 'non ancora letti') + ` · sicure ${stato.sicure}, incerte ${stato.incerte}, taciute ${stato.taciute}, chiacchiere ${stato.chiacchiere}, spiegazioni ${stato.voci}` + (stato.ultimo ? ` · ultima: «${stato.ultimo.t}» (${stato.ultimo.f.toFixed(2)}, ${Math.round(stato.ms)} ms)` : '');
-  root.JoiCerca = { prepara, rispondi, argomento, definisci, spiega, linea, stato, testiDi };
+  root.JoiCerca = { prepara, rispondi, argomento, definisci, vuoleSpiegazione, spiega, linea, stato, testiDi };
 })(typeof window !== 'undefined' ? window : globalThis);
