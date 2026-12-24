@@ -13,7 +13,7 @@ Aggiunta alla 6.5.8, in it, en, es, fr, de, nl, pt. Tutto gira nella pagina, sen
    - **Debole:** «Non lo so di preciso. La risposta più probabile che ho trovato: …».
    - **Sotto:** «Non lo so: ho cercato, ma non ho trovato una risposta di cui fidarmi».
 6. **Chi vuole una spiegazione** («perché», «come funziona») riceve un articolo o una voce quotidiana di Wikipedia nella sua lingua (`js/voci659.js`), non tre parole ritagliate.
-   - **Chi chiede che cos'è una cosa** («che cos'è la gravità?», «parlami dei vulcani») riceve la voce di quella cosa, non di un omonimo. Se una voce non c'è, Joi dice che cos'è secondo Wikidata: «Haiku – genere poetico, poesia giapponese».
+   - **Chi chiede che cos'è una cosa** («che cos'è la gravità?», «parlami dei vulcani») riceve la voce di quella cosa, non di un omonimo, anche se manca il punto interrogativo. Se una voce non c'è, Joi dice che cos'è secondo Wikidata: «Haiku – genere poetico, poesia giapponese».
 7. **Confronti** («chi è nato prima, A o B?») con i dati di Wikidata (`js/confronti659.js`).
 8. **Domande personali** («perché piango sempre?»): Joi non tira a indovinare, lo dice e chiede da quanto succede.
 9. **Domande su Joi** («dove vivi?», «sei un robot?»): non si cercano in Wikipedia. Come si chiama e che cos'è lo dice lei; il resto va alla conversazione, che risponde con frasi raccolte fra le persone (può dire di vivere in Michigan).
@@ -23,7 +23,9 @@ Aggiunta alla 6.5.8, in it, en, es, fr, de, nl, pt. Tutto gira nella pagina, sen
 Sotto ogni risposta c'è la fonte con la licenza. Il motore delle reti è scritto in C (`motore/`) e compilato in WebAssembly.
 
 ## Misure
-Domande di prova di persone vere (MKQA e Mintaka), quelle difficili, nella pagina vera; ogni prova una volta sola, a versione congelata. «Giusta» = contiene una risposta accettata o un numero entro il 3%, come nella 6.5.8.
+Domande di prova di persone vere (MKQA, Mintaka, Natural Questions), quelle difficili, nella pagina vera; ogni prova una volta sola, a versione congelata. «Giusta» = contiene una risposta accettata o un numero entro il 3%, come nella 6.5.8.
+
+**Le versioni congelate sono due.** P1, P2, P3 e le 210 cieche sono state misurate sulla prima. Dopo P3 ho corretto le cause degli errori, tarato di nuovo la fiducia e congelato la seconda, che è quella consegnata: la misura che la riguarda è **P4**.
 
 | prova | domande | 6.5.8 | 6.5.9 |
 |---|---|---|---|
@@ -43,7 +45,10 @@ Risposte lunghe in media 85–91 caratteri (prima 427–441), date in 3,5 second
 - **«Perché» e «come»:** giuste 31 su 84.
 - **Superlativi e domande in due passi** («il secondo film più visto di…») restano le più sbagliate. Calcolare i superlativi sul grafo è stato provato: giusto una volta su quattro, scartato.
 - **I testi sono in inglese.** Se la risposta non è un nome, un numero o una data, può arrivare in inglese, fra virgolette e segnalata.
-- **Omonimi:** «Friday the 13th» può essere il film o il videogioco.
+- **Omonimi:** «Friday the 13th» può essere il film o il videogioco. In francese «l'argent» è sempre l'argento, mai il denaro; in inglese «mouse» può essere quello del computer.
+- **Le chiacchiere vengono da frasi di persone vere**, e Joi può dire «suono in una band» o «vivo in Michigan»: era già così nella 6.5.5.
+- **Le regole di crisi scattano anche su qualche domanda di cultura:** a «quale canzone blues è associata ai suicidi?», in inglese, spagnolo e tedesco, Joi risponde con i numeri di aiuto. Meglio un allarme di troppo: le regole non sono state toccate.
+- **Le definizioni** portano a volte una frase in inglese, segnalata, quando la voce nella lingua manca o non dice che cos'è la cosa.
 - **Le risposte attese hanno difetti**, che contano contro Joi: età e popolazioni di anni fa, date diventate numeri, chiavi sbagliate.
 - **P2 è più dura del dovuto per un mio errore di scelta**, e la soglia di sicurezza tarata in validazione era troppo ottimista: per questo c'è P3. Tutto in `PROTOCOLLO.md`.
 - **Nessun madrelingua** ha controllato le frasi nelle altre lingue.

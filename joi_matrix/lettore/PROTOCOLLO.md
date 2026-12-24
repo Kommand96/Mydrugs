@@ -189,7 +189,7 @@ P3 è fallita su tutti e due gli obiettivi: 31,2% giuste, sicure giuste 85%. Le 
 - **«o que é uma casa», senza punto interrogativo**, finiva nelle chiacchiere («Minha casa é uma casa pequena») in spagnolo e portoghese, e «cos'è l'amore» in italiano riceveva «Che bella notizia». Trovato rileggendo le stesse 140 domande nella pagina senza il segno. Ora, se la domanda chiede che cos'è una cosa, il segno non serve; la crisi viene comunque prima, e su eutanasia e suicidio restano le regole di prima. «Buchi neri» trova «buco nero»: ogni parola va al singolare a modo suo.
 - **Nomi spariti nei testi raccolti** (`riparo659`): in qualche articolo il nome in grassetto manca o ha perso l'apostrofo («Latomo è la struttura…», «O é um elemento químico…»). Si rimette, solo se è il titolo di quell'articolo.
 
-**Congelata il 24/12/2026 alle 22:40 UTC, prima di lanciare P4:**
+**Congelata il 24/12/2026 alle 22:36 UTC (commit `d5605fb`), pochi secondi prima di lanciare P4:**
 - pagina: 2.143.501.528 byte, sha256 `d738aa5eca40c5b21a3296fd7a86c2763fbe072da4ad59e12e5e3a8d6936324a` (ricostruita due volte, identica);
 - pesi e soglie (`scelta.json`): sha256 `29b83ed22d377361e7a89c3b8a90b3015661b5a059843d8ea0693f17e2f9f6f4`; fatti 0,85, lettura 0,85, tace sotto 0,2;
 - domande (`p4.json`, 1150): sha256 `ed3c41f16fe6ef18ff1f92b1e82d2bc413904cbfaa5a5ca2ed8c85b09b7c9c92`, mai aperte.
