@@ -22,6 +22,22 @@ SAPERE_N = '''    // 6.5.9: chi chiede «perché» o «come funziona» vuole una
   }'''
 FONTE_V = "    else d.append('👤 ' + DI_PERSONE[f.lingua]"
 FONTE_N = "    else if (f.tipo === 'brano') { const a = document.createElement('a'); a.href = f.url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Wikipedia (en): ' + f.titolo; d.append('📖 ', a, ' · CC BY-SA 4.0'); }\n    else if (f.tipo === 'voce') { const a = document.createElement('a'); a.href = f.url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Wikipedia: ' + f.titolo; d.append('📖 ', a, ' · CC BY-SA 4.0'); }\n" + FONTE_V
+# un blocco decodificato non serve più come testo: si libera (la pagina ne tiene più di un miliardo e mezzo di caratteri). Chi lo chiede mentre lo si legge, o subito dopo, riceve la stessa copia
+BLOCCO_V = """  async function blocco(id) {
+    const e = document.getElementById(id);
+    if (!e) throw new Error('blocco ' + id + ' assente');
+"""
+BLOCCO_N = """  const leggendo = new Map();
+  function blocco(id) {
+    if (leggendo.has(id)) return leggendo.get(id);
+    const e = document.getElementById(id), p = decodifica(e, id); leggendo.set(id, p);
+    p.then(() => setTimeout(() => { leggendo.delete(id); if (document.readyState !== 'loading') { e.textContent = ''; e.dataset.letto = '1'; } }, 4000), () => leggendo.delete(id));
+    return p;
+  }
+  async function decodifica(e, id) {
+    if (!e) throw new Error('blocco ' + id + ' assente');
+    if (e.dataset.letto) throw new Error('blocco ' + id + ' già letto e liberato');
+"""
 def main():
     h = open(sys.argv[1], 'rb').read(); mal = []; cart = sys.argv[3] if len(sys.argv) > 3 else None; mot = sys.argv[4] if len(sys.argv) > 4 else None; R = []
     def rep(a, b):
@@ -36,9 +52,14 @@ def main():
     rep('if (f && testo.includes(f.sentences[0])) {', 'if (f && testo.toLowerCase().includes(f.sentences[0].toLowerCase())) {')
     blocchi = []
     if cart:
+        rep(BLOCCO_V, BLOCCO_N)
+        rep('if (j === pr.length) continue;', "if (j === pr.length || j && (it === 'cantante' || it === 'compositore')) continue;")   # «chi canta» non è «chi ha composto»
+        rep('p: pr[j], prob: z[c]', """p: it === 'altezza' && pr[j] === 'P2044' && valori(e, 'P2043').length && resto.some(x => /^(misura|mide|mesure|misst|meet|mede)$/.test(x)) ? 'P2043' : pr[j], prob: z[c]""")   # «¿cuánto mide el Nilo?»: di un fiume si chiede la lunghezza, non l'altitudine
+        rep('lingua: l, e: b.e, valori: r.vv };', 'lingua: l, e: b.e, valori: r.vv, con: b.con, no: b.no, ign: b.ign, j: b.j, alias: b.alias ? 1 : 0 };')   # gli indizi per la fiducia del modulo dei fatti
         # 3. cercare e leggere: moduli, ordine delle fonti, riga della fonte, diagnostica
         rep('// 6.5.7: conoscenze avanzate; sotto la soglia', ''.join(rd(os.path.join(SEDE, 'js', f)) for f in MODULI) + '// 6.5.7: conoscenze avanzate; sotto la soglia')
         rep(SAPERE_V, SAPERE_N); rep(FONTE_V, FONTE_N)
+        rep("else if (!k.frame) lines.push(k.titolo ?", "else if (!k.frame && (k.livello || k.tipo === 'voce')) lines.push(k.tipo === 'voce' ? 'Spiegazione (6.5.9): dalla voce «' + k.titolo + '» di Wikipedia.' : 'Cercato e letto (6.5.9): ' + (k.tipo === 'fatto' ? 'scheda di Wikidata' : 'brano di Wikipedia inglese') + ' «' + k.titolo + '» · fiducia ' + Math.round(100 * (k.fiducia || 0)) + '%' + (k.livello === 'sicura' ? '' : ' (non sicura)') + (k.altre && k.altre.length ? ' · altre possibilità: ' + k.altre.join('; ') : '') + '.');\n    else if (!k.frame) lines.push(k.titolo ?")
         rep("    ['fatti precisi (6.5.8: Wikidata, 7 lingue)', JoiFatti.linea()],", "    ['cercare e leggere (6.5.9: 7 lingue; fatti di Wikidata, brani di Wikipedia inglese, trovatore e lettore addestrati)', JoiCerca.linea()],\n    ['fatti precisi (6.5.8: Wikidata, 7 lingue)', JoiFatti.linea()],")
         rep(".then(() => JoiFatti.prepara('it'))", ".then(() => JoiFatti.prepara('it')).then(() => JoiCerca.prepara('it'))")
         rep('<title>Joi 6.5.8 — ', '<title>Joi 6.5.9 — cerca, legge e dice quando non è sicura; ')

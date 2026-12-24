@@ -46,10 +46,10 @@
       const su = resto.some(x => SUPER.test(x)); for (let c = 1; c < z.length; c++) {
         if (z[c] < .05) continue; const it = M.classi[c], pr = M.prop[it]; if (su && !SI_SUPER.has(it) || RUOLO.has(it) && ig.length) continue;
         for (const [e, alias] of cand) {
-          let j = 0; for (; j < pr.length; j++) if (valori(e, pr[j]).length) break; if (j === pr.length) continue;
+          let j = 0; for (; j < pr.length; j++) if (valori(e, pr[j]).length) break; if (j === pr.length || j && (it === 'cantante' || it === 'compositore')) continue;   // «chi canta» non è «chi ha composto»
           // «Akron, Ohio»: ciò che resta può essere il luogo in cui sta l'entità
           let ign = ig.length; if (ign) { const lu = new Set(); for (const p of ['P131', 'P17', 'P175', 'P50', 'P57']) for (const a of valori(e, p)) if (F.k[a] === 0) for (const w of S().gettoni(N.lab[F.x[a]] || '')) lu.add(w); ign = ig.filter(x => !lu.has(x) && !lu.has(senzaApo(x))).length; }
-          const q = { e, it, p: pr[j], prob: z[c], n, i, c: Math.log(z[c]), con, no: F.noto[e], rel: Math.log((1 + max) / (1 + F.noto[e])), alias, j, ign }; q.s = punti(q, P); if (!best || q.s > best.s) best = q; if (tutte) T.push(q);
+          const q = { e, it, p: it === 'altezza' && pr[j] === 'P2044' && valori(e, 'P2043').length && resto.some(x => /^(misura|mide|mesure|misst|meet|mede)$/.test(x)) ? 'P2043' : pr[j], prob: z[c], n, i, c: Math.log(z[c]), con, no: F.noto[e], rel: Math.log((1 + max) / (1 + F.noto[e])), alias, j, ign }; q.s = punti(q, P); if (!best || q.s > best.s) best = q; if (tutte) T.push(q);
         }
       }
     }
@@ -86,7 +86,7 @@
   async function rispondi(testo, l) {
     stato.usato = null; if (!LINGUE.includes(l) || !testo || testo.length > 200) return null; await prepara(l); const b = analizza(testo, l); if (!b) return null; stato.ultimo = { nome: nomi[l].lab[b.e], it: b.it, prob: b.prob, s: b.s };
     if (b.s < M.pesi.soglia || M.solo_articolo.includes(b.it)) return null; const r = rende(b, l); if (!r) return null; stato.usi++;
-    const u = { testo: r.testo, sentences: [r.testo], titolo: nomi[l].lab[b.e], url: 'https://www.wikidata.org/wiki/Q' + F.qid[b.e], tipo: 'fatto', intento: b.it, prob: b.prob, s: b.s, lingua: l, e: b.e, valori: r.vv }; stato.usato = u; return u;
+    const u = { testo: r.testo, sentences: [r.testo], titolo: nomi[l].lab[b.e], url: 'https://www.wikidata.org/wiki/Q' + F.qid[b.e], tipo: 'fatto', intento: b.it, prob: b.prob, s: b.s, lingua: l, e: b.e, valori: r.vv, con: b.con, no: b.no, ign: b.ign, j: b.j, alias: b.alias ? 1 : 0 }; stato.usato = u; return u;
   }
   const grezzo = a => { const x = F.x[a]; return F.k[a] === 0 ? ['e', 'Q' + F.qid[x]] : F.k[a] === 1 ? ['n', F.qa[x]] : F.k[a] === 2 ? ['d', (F.ta[x] + '').padStart(4, '0') + '-' + String(Math.floor(F.tm[x] / 100)).padStart(2, '0') + '-' + String(F.tm[x] % 100).padStart(2, '0')] : ['s', F.st[x]]; };
   const linea = () => (F ? F.N.toLocaleString('it-IT') + ' entità, ' + F.F.toLocaleString('it-IT') + ' fatti · lingue lette: ' + (Object.keys(nomi).join(', ') || 'nessuna') : 'non ancora letti') + ' · risposte ' + stato.usi + (stato.ultimo ? ` · ultimo: «${stato.ultimo.nome}», ${stato.ultimo.it} (${stato.ultimo.prob.toFixed(2)})` : '');

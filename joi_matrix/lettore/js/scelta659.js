@@ -41,5 +41,8 @@
   const usaPesi = w => { W = w; }, rete = v => { let o = 0; if (!W) return NaN; for (const N of W.reti) { let s = N.b2; for (let j = 0; j < N.b1.length; j++) { let a = N.b1[j]; for (let i = 0; i < v.length; i++) a += N.w1[j][i] * (Math.max(-6, Math.min(6, (v[i] - W.mu[i]) / W.sd[i]))); s += N.w2[j] * Math.tanh(a); } o += s; } o /= W.reti.length; return 1 / (1 + Math.exp(-(W.a * o + W.c))); };
   /** domanda preparata + risposte unite -> le stesse risposte in ordine di fiducia, ognuna con f = probabilità che sia giusta */
   function scegli(g, x, domanda, l, conf, fatti) { const V = indizi(g, x, domanda, l, conf, fatti), o = V.map((v, i) => ({ ...g[i], v, f: rete(v) })); return o.sort((a, b) => b.f - a.f); }
-  root.JoiScelta = { usaTipi, usaPesi, tipi, indizi, scegli, rete, accordo, NOMI, QUANTE, get K() { return W; } };
+  /** quanto fidarsi del modulo dei fatti: i suoi indizi e ciò che dice la lettura (strumenti/fiducia_fatti.py) */
+  const indiziFatto = (u, t, f, altre) => { const c = t ? accordo(u, t) : 0, vicina = c < 0 && (altre || []).some(x => accordo(u, x) === 1) ? .5 : 0; return [Math.log(u.prob + 1e-3), Math.log1p(u.con), u.no / 57, u.alias, u.j ? 1 : 0, u.ign ? 1 : 0, c > 0 ? 1 : vicina, c < 0 && !vicina ? 1 : 0, c < 0 ? f : 0, c > 0 ? f : 0]; };
+  function fiduciaFatto(u, t, f, altre) { const K = W && W.fatti; if (!K) return null; let z = K.b; indiziFatto(u, t, f, altre).forEach((x, i) => { z += K.w[i] * x; }); return 1 / (1 + Math.exp(-z)); }
+  root.JoiScelta = { indiziFatto, fiduciaFatto, usaTipi, usaPesi, tipi, indizi, scegli, rete, accordo, NOMI, QUANTE, get K() { return W; } };
 })(typeof window !== 'undefined' ? window : globalThis);
