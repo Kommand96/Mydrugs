@@ -134,3 +134,19 @@ Dati di sviluppo: 4016 domande di validazione, P1, P2. Precisione delle risposte
 - **Controllo a mano** (`prove/sicure_a_mano.js`), misura secondaria. Leggo tutte le risposte sicure di P3, giuste e sbagliate, mescolate, senza la risposta attesa e senza l'esito automatico; voto prima di vedere i conti. È giusta solo se risponde a ciò che si chiede ed è vera, secondo le voci di Wikipedia e le schede di Wikidata che ho qui; per ciò che cambia nel tempo vale la data di quelle fonti. Un elenco a chi chiede una cosa sola è sbagliato. Nel dubbio è sbagliata. Voti e motivi restano in `risultati/`. Serve a vedere quanto pesano le chiavi sbagliate, che in validazione sono circa metà degli errori; non sostituisce il conto automatico. Chi vota sono io, che ho costruito il sistema: va letto con questa riserva.
 - **Seconda modifica, scritta prima di aprire P3: un nome davanti all'elenco.** «Chi interpreta il padre in Malcolm?» riceve tutto il cast. Se la lettura indica uno solo di quei nomi, e non si chiede proprio l'elenco, Joi lo dice per primo: «Non ne sono sicura, ma credo: Bryan Cranston.», poi dà l'elenco come prima. Tocca pochissimo: 22 risposte su 13.219 domande di validazione, 13 domande diverse. Su quelle il nome da solo è giusto con il conto severo .82, l'elenco .41. Il testo di prima resta tutto, quindi il conto di sempre non può scendere. Su P3 si rifanno nella pagina finale le domande toccate e si riporta il conto severo prima e dopo.
 - Dopo P3, nella pagina finale si rifanno tutte le domande che cambiano formula, per controllare che cambino solo come previsto.
+
+### P3: risultato (24/12/2026)
+**1214 domande mai viste, una sola volta. Giuste 379, il 31,2%** [28,7–33,9]; 26,4% con il conto severo. Nessun errore di pagina.
+
+| risposte sicure | quante | conto automatico (decide) | conto severo | lette a mano |
+|---|---|---|---|---|
+| regola attuale, .797 | 114 | 97, **85,1%** [77,4–90,5] | 82,5% | 95, 83,3% |
+| regola severa, .85 e mai un elenco | 75 | 64, **85,3%** [75,6–91,6] | 85,3% | 65, 86,7% [77,2–92,6] |
+
+- **Obiettivo B NON raggiunto, neanche con la regola severa.** Senza ciò che cambia nel tempo: 61 su 72, 84,7%.
+- Il conto «senza le 44 di cui avevo letto un errore» dà 60 su 62, il 96,8%, ma **non vale come misura**: quelle 44 sono state segnate proprio perché il modulo dei fatti le sbagliava (per il conto automatico), quindi toglierle toglie gli errori.
+- **Che cosa sono gli 11 errori del conto automatico con la regola severa:** 8 sono risposte vere con una chiave difettosa o vecchia (Michael Douglas nato nel 1944, chiave 1933; Small Soldiers 1998, chiave 1988; il monumento a Washington alto 169 metri, chiave 555 perché è in piedi; l'età di Tobey Maguire; il Re Leone del 1994, chiave 2019; la politica del figlio unico finita il 31/12/2015, chiave 1/1/2016; Video Killed the Radio Star 1979, chiave 1980; «Colin O'Donoghue», scartato dalla mia regola per l'apostrofo). 3 sono errori veri.
+- **Il conto automatico sbaglia anche al contrario:** ne accetta 7 che io boccio (chi ha scritto una canzone → chi la canta; il quarterback dei Patriots di oggi → Tom Brady; «la montagna più alta nel Paese più grande dell'Asia» → la più alta dell'Asia; quattro dubbi).
+- **Gli errori veri vengono quasi tutti dal modulo dei fatti della 6.5.8**, che risponde anche quando la domanda dice qualcosa in più o chiede un'altra relazione. Dei brani letti sopra .85 ne boccio 2 su 25.
+- Voti a mano, con i motivi, in `risultati/p3_sicure_voti_a_mano.txt`, depositati prima di aprire i conti.
+
