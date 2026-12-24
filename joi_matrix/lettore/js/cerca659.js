@@ -32,17 +32,22 @@
   const CHIACCHIERA = .3;   // sotto questa probabilità non è una domanda di conoscenza (validazione: passa il 99,8% delle domande vere, si ferma il 91% delle chiacchiere)
   const SICURO_SAPERE = .7;   // sopra questa probabilità di essere una domanda di conoscenza, se non si trova nulla si dice «non lo so»
   let ultima = null; /** fatti: risposta del modulo dei fatti della 6.5.8 o null; se concorda con la lettura la fiducia sale. La chat può chiederlo due volte per la stessa domanda: si legge una volta sola */
-  function rispondi(testo, l, fatti = null) { const k = l + '|' + testo; if (!ultima || ultima.k !== k) { const p = leggiTutto(testo, l, fatti); ultima = { k, p }; p.catch(() => { ultima = null; }); } return ultima.p; }
-  async function leggiTutto(testo, l, fatti) {
+  function rispondi(testo, l, fatti = null, certa = false) { const k = l + '|' + testo + (certa ? '|1' : ''); if (!ultima || ultima.k !== k) { const p = leggiTutto(testo, l, fatti, certa); ultima = { k, p }; p.catch(() => { ultima = null; }); } return ultima.p; }
+  // «chi ha dipinto la Gioconda?» → «La Gioconda»: una risposta fatta solo di parole della domanda si scarta, se la domanda non propone una scelta («A o B?», «fra A e B»)
+  const SCELTA = /\b(?:o|od|or|ou|oder|of|u|tra|fra|between|entre|zwischen|tussen)\b/i, pulite = t => root.JoiSFT.gettoni(t).map(w => w.replace(/^.{1,5}'(?=..)/, '')).filter(w => !/^(?:the|an?|of|il|la|le|el|los|las|les|der|die|das|den|het|de|di|du|del|della|o|os|as|lo|l|i|gli)$/.test(w));
+  function ripete(domanda, t) { if (SCELTA.test(domanda)) return false; const d = new Set(pulite(domanda)), w = pulite(t); return w.length > 0 && w.every(x => d.has(x)); }
+  async function leggiTutto(testo, l, fatti, certa) {   // certa: si sa già che è una domanda di conoscenza
     if (!LINGUE.includes(l) || !testo || testo.length > 220) return null; const t0 = performance.now(), Sc = root.JoiScelta, fine = (t, f, livello) => { stato.ms = performance.now() - t0; stato.ultimo = { t, f, livello }; if (livello === 'tace') stato.taciute++; else { stato.usi++; stato[livello === 'sicura' ? 'sicure' : 'incerte']++; } };
-    await prepara(l); const sa = (await J.capisci(testo)).sa, ignota = () => { fine('—', 0, 'tace'); return sa >= SICURO_SAPERE ? { testo: NONSO[l], sentences: [NONSO[l]], titolo: '', tipo: 'ignota', livello: 'ignota', fiducia: 0, s: 0, lingua: l } : null; }; if (!fatti && sa < CHIACCHIERA) { stato.chiacchiere++; return null; }
-    const r = await R.rispondi(testo, l, fatti), a = r && r.g[0];
+    await prepara(l); const sa = (await J.capisci(testo)).sa, ignota = () => { fine('—', 0, 'tace'); return certa || sa >= SICURO_SAPERE ? { testo: NONSO[l], sentences: [NONSO[l]], titolo: '', tipo: 'ignota', livello: 'ignota', fiducia: 0, s: 0, lingua: l } : null; }; if (!fatti && !certa && sa < CHIACCHIERA) { stato.chiacchiere++; return null; }
+    const r = await R.rispondi(testo, l, fatti); let a = r && r.g[0];
     if (fatti) {   // fatti e lettura: parla chi ha più probabilità di aver ragione; se concordano si dà la frase intera del fatto
       const f = Sc.fiduciaFatto(fatti, a && a.t, a ? a.f : 0, r ? r.g.slice(0, 3).map(x => x.t) : []);
       if (!a || f >= a.f || Sc.accordo(fatti, a.t) === 1) { const livello = f >= K.sicura ? 'sicura' : 'incerta', frase = livello === 'sicura' ? fatti.testo : CAPITO[l](fatti.testo.replace(/\.$/, '')); fine(fatti.testo, f, livello); return { ...fatti, testo: frase, sentences: [frase], fiducia: f, s: f, livello, risposta: fatti.testo }; }
     }
-    if (!a || a.f < K.tace) return ignota(); const p = r.pp[a.m.p], livello = a.f >= K.sicura ? 'sicura' : a.f >= .5 ? 'incerta' : 'debole'; fine(a.t, a.f, livello);
-    if (l !== 'en' && a.e === undefined && p.tipo !== 'scheda' && !/\d|\p{Lu}/u.test(a.t) && /^[a-z' ,-]+$/.test(a.t)) a.t = `«${a.t}» (${IN_INGLESE[l]})`;
+    if (a && ripete(testo, a.t)) a = r.g.find(x => !ripete(testo, x.t));
+    if (!a || a.f < K.tace) return ignota(); const p = r.pp[a.m.p], livello = a.f >= K.sicura ? 'sicura' : a.f >= .5 ? 'incerta' : 'debole', frammento = l !== 'en' && a.e === undefined && p.tipo !== 'scheda' && /^[a-z' ,-]+$/.test(a.t);
+    if (livello === 'debole' && (certa || frammento)) return ignota(); fine(a.t, a.f, livello);      // tre parole poco sicure non sono una spiegazione, e un pezzo di frase inglese poco sicuro non è una risposta
+    if (frammento) a.t = `«${a.t}» (${IN_INGLESE[l]})`;
     const scheda = p.tipo === 'scheda', titolo = scheda ? J.nome(p.e, l) : p.t, frase = livello === 'sicura' ? maiuscola(a.t) + '.' : (livello === 'incerta' ? INCERTA : DEBOLE)[l](a.t);
     return { testo: frase, sentences: [frase], titolo, url: scheda ? 'https://www.wikidata.org/wiki/Q' + J.G.qid[p.e] : 'https://en.wikipedia.org/wiki/' + encodeURIComponent(p.t.replace(/ /g, '_')), tipo: scheda ? 'fatto' : 'brano', fiducia: a.f, s: a.f, livello, lingua: l, risposta: a.t, altre: r.g.slice(1, 4).map(x => x.t) };
   }
@@ -63,14 +68,20 @@
     for (const p of pp) { if (!F._nomi[l].prop[p] || !F.valori(k, p).length) continue; const r = F.rende({ e: k, p, it: '' }, l); if (r) o.push(r.testo.replace(/\.$/, '').slice(nome.length + 2)); } if (!o.length) return null;
     const t = nome + ' – ' + o.join('; ') + '.'; return { testo: t, sentences: [t], titolo: nome, url: 'https://www.wikidata.org/wiki/Q' + q, tipo: 'fatto', fiducia: 1, s: 1, livello: 'sicura', lingua: l };
   }
+  // chi, quando, dove, quanto: si vuole un fatto, qualunque cosa dica la regola addestrata
+  const FATTO = { it: /^(?:\S+ )?(?:chi|quando|dov|quant)/, en: /^(?:\S+ )?(?:who|whose|when|where|how (?:many|much|old|long|far|tall|big|high|fast))\b/, es: /^(?:\S+ )?(?:quien|cuand|donde|cuant)/, fr: /^(?:\S+ )?(?:qui |quand|ou |combien)/, de: /^(?:\S+ )?(?:wer|wen|wem|wann|wo|wieviel\w*|wie (?:viel\w*|alt|lang|hoch|gross|schnell))\b/, nl: /^(?!.* (?:uit|voor)$)(?:\S+ )?(?:wie|wanneer|waar|hoeveel|hoe (?:oud|lang|hoog|groot|snel))\b/, pt: /^(?:\S+ )?(?:quem|quando|onde|quant)/ };
+  const chiedeFatto = (testo, l) => FATTO[l].test(testo.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/ß/g, 'ss').replace(/[^\p{L}\p{N}]+/gu, ' ').trim());
   const SPIEGAZIONE = .5;   // validazione: sopra questa soglia il 95% delle domande «perché/come» e il 5% di quelle che vogliono un fatto corto
   /** si vuole una spiegazione («cosa fanno i globuli bianchi?») o un fatto corto («chi ha scoperto i globuli bianchi?»)? Prima le parole, poi la regola addestrata; prova: la chat ha ancora altre risposte possibili, quindi niente chiacchiere */
-  async function vuoleSpiegazione(testo, l, prova = false) { if (!LINGUE.includes(l) || !testo || testo.length > 220) return false; const c = root.JoiVoci.chiede(testo, l); if (c && !prova) return true; await prepara(l); const Q = await J.capisci(testo); return c ? Q.sa >= .05 : Q.sp >= SPIEGAZIONE && Q.sa >= .2; }
+  async function vuoleSpiegazione(testo, l, prova = false) { if (!LINGUE.includes(l) || !testo || testo.length > 220) return false; const c = root.JoiVoci.chiede(testo, l); if (c && !prova) return true; if (!c && chiedeFatto(testo, l)) return false; await prepara(l); const Q = await J.capisci(testo); return c ? Q.sa >= (root.JoiSFT.rivoltaAJoi(testo, l) ? .05 : .02) : Q.sp >= SPIEGAZIONE && Q.sa >= .2; }
+  // «perché piango sempre?»: se l'ascolto non si è aperto non si pesca una frase a caso, si dice che non si sa e si chiede. Frasi scritte a mano
+  const NON_INDOVINO = { it: 'Non lo so, e non vorrei tirare a indovinare. Da quanto tempo ti succede?', en: "I don't know, and I'd rather not guess. How long has this been happening to you?", es: 'No lo sé, y prefiero no adivinar. ¿Desde cuándo te pasa?', fr: 'Je ne sais pas, et je préfère ne pas deviner. Depuis quand cela t’arrive-t-il ?', de: 'Ich weiß es nicht und möchte nicht raten. Seit wann geht dir das so?', nl: 'Ik weet het niet en wil liever niet gokken. Hoe lang heb je dit al?', pt: 'Não sei, e prefiro não adivinhar. Há quanto tempo isso te acontece?' };
+  async function personale(testo, l) { if (!LINGUE.includes(l)) return null; await prepara(l); if ((await J.capisci(testo)).sa >= CHIACCHIERA) return null; return { testo: NON_INDOVINO[l], sentences: [NON_INDOVINO[l]], titolo: '', tipo: 'ascolto', answered: true, lang: l, subject: '', article: '', title: '' }; }
   /** il passo che spiega, dalla voce nella lingua di chi chiede; null se il passo è lontano dalla domanda */
   async function spiega(testo, l) {
     if (!LINGUE.includes(l) || !testo || testo.length > 220) return null; await preparaVoci(l); const r = await root.JoiVoci.spiega(testo, l); if (!r || r.s < root.JoiVoci.P.soglia) return null; stato.voci++;
     return { testo: r.testo, sentences: [r.testo], titolo: r.titolo, url: r.url, tipo: 'voce', fiducia: r.s, s: r.s, lingua: l };
   }
   const n = x => x.toLocaleString('it-IT'), linea = () => (J.G && J.V ? `${n(J.G.F)} fatti, ${n(J.V.n)} brani di ${n(J.V.A)} voci · ${stato.fili} fili` : 'non ancora letti') + ` · sicure ${stato.sicure}, incerte ${stato.incerte}, taciute ${stato.taciute}, chiacchiere ${stato.chiacchiere}, spiegazioni ${stato.voci}` + (stato.ultimo ? ` · ultima: «${stato.ultimo.t}» (${stato.ultimo.f.toFixed(2)}, ${Math.round(stato.ms)} ms)` : '');
-  root.JoiCerca = { prepara, rispondi, argomento, definisci, vuoleSpiegazione, spiega, linea, stato, testiDi };
+  root.JoiCerca = { chiedeFatto, personale, prepara, rispondi, argomento, definisci, vuoleSpiegazione, spiega, linea, stato, testiDi };
 })(typeof window !== 'undefined' ? window : globalThis);
