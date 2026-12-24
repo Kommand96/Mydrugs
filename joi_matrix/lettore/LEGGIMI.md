@@ -15,6 +15,8 @@ Aggiunta alla 6.5.8, in it, en, es, fr, de, nl, pt. Tutto gira nella pagina, sen
 6. **Chi vuole una spiegazione** («perché», «come funziona», «che cos'è») riceve un articolo o una voce quotidiana di Wikipedia nella sua lingua (`js/voci659.js`), non tre parole ritagliate.
 7. **Confronti** («chi è nato prima, A o B?») con i dati di Wikidata (`js/confronti659.js`).
 8. **Domande personali** («perché piango sempre?»): Joi non tira a indovinare, lo dice e chiede da quanto succede.
+9. **Domande su Joi** («dove vivi?», «sei un robot?»): non si cercano in Wikipedia. Come si chiama e che cos'è lo dice lei; il resto va alla conversazione, che risponde con frasi raccolte fra le persone (può dire di vivere in Michigan).
+10. **Cortesie** («sai chi ha dipinto la Gioconda?», «can you tell me…»): si risponde alla domanda che contengono (`js/domande659.js`).
 
 Sotto ogni risposta c'è la fonte con la licenza. Il motore delle reti è scritto in C (`motore/`) e compilato in WebAssembly.
 
@@ -25,7 +27,7 @@ Domande di prova di persone vere (MKQA e Mintaka), quelle difficili, nella pagin
 |---|---|---|---|
 | **P2**, mai viste | 786 | 21 (2,7%) | **214 (27,2%)** |
 | **P1**, le stesse della 6.5.8 | 816 | 89 (10,9%) | **283 (34,7%)** |
-| **P3**, mai viste, tutte diverse | 1214 | @P3_658@ | **@P3_659@** |
+| **P3**, mai viste, tutte diverse | 1214 | 105 (8,6%) | **379 (31,2%)** |
 | mie domande cieche, **lette a mano senza sapere la versione** | 210 | 99 | **111** |
 
 **Il 90% su tutte le domande difficili non è raggiunto, e con questi mezzi non è raggiungibile.** Con un conto più severo, che non premia gli elenchi di nomi, P1 passa da 41 a 214 e P2 da 4 a 175.

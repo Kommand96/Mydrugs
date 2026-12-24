@@ -714,7 +714,7 @@ Tutto in `lettore/`, raccontato in `lettore/LEGGIMI.md`; protocollo e deviazioni
 
 - **Che cosa fa:** riconosce di che cosa si parla (Wikidata, sette lingue), cerca fra 879.555 brani della Wikipedia inglese con un codificatore addestrato qui, li fa leggere a due reti addestrate qui, sceglie la
   risposta e ne stima la probabilità. Estrae, non genera. Motore scritto in C e compilato in WebAssembly.
-- **Domande umane difficili:** P2, mai viste, **214 su 786** contro 21 della 6.5.8; P1 **283 su 816** contro 89; P3, mai viste e tutte diverse, **@P3_659@**.
+- **Domande umane difficili:** P2, mai viste, **214 su 786** contro 21 della 6.5.8; P1 **283 su 816** contro 89; P3, mai viste e tutte diverse, **379 su 1214 contro 105**.
   **Il 90% chiesto non è raggiunto su tutte le domande.**
 - **Quando si dice sicura:** @SICURE_BREVE@
 - **Mie 210 domande cieche, lette a mano:** 111 giuste contro 99. «Perché» e «come»: 31 su 84.

@@ -5,20 +5,30 @@ import sys, json, re, zlib, math, collections
 import numpy as np
 from fiducia_fatti import tara, fid, MOBILI
 NOMI = ['prob', 'parole', 'noto', 'altro nome', 'ripiego', 'inspiegate', 'concorda', 'discorda', 'lettura contro', 'lettura a favore', 'composta', 'nome più lungo', 'confermata da brani', 'smentita da brani', 'omonimo']
-def indizi(r):       # uguale a indiziFatto in js/scelta659.js
-    u, g = r['u'], r['g']; a = g[0] if g else None; c = a['a'] if a else 0; f = a['f'] if a else 0; vicina = .5 if c < 0 and any(x['a'] == 1 for x in g[:3]) else 0
+MISURA, NUDO = re.compile(r'(\d[\d.,\s\u00a0\u202f]*?)[\s\u00a0\u202f]?(mm|cm|m|km|m²|km²|ha|g|kg|t|°C|K)\.?$'), re.compile(r'^\D{0,3}\d[\d.,\s]*$')
+def indizi(r):       # uguale a indiziFatto in js/scelta659.js; un numero senza unità non è un'altezza: non smentisce
+    u, g = r['u'], [x for x in r['g'] if not (MISURA.search(r['fatto']) and NUDO.match(x['t']))]; a = g[0] if g else None; c = a['a'] if a else 0; f = a['f'] if a else 0; vicina = .5 if c < 0 and any(x['a'] == 1 for x in g[:3]) else 0
     si = max([x['f'] for x in g if x['a'] == 1 and x['nb']] or [0]); no = max([x['f'] for x in g if x['a'] != 1 and x['nb']] or [0])
     return [math.log(u['prob'] + 1e-3), math.log1p(u['con']), u['no'] / 57, u['alias'], 1 if u['j'] else 0, 1 if u['ign'] else 0, 1 if c > 0 else vicina, 1 if c < 0 and not vicina else 0, f if c < 0 else 0, f if c > 0 else 0, r['co'], r['piu'], si, no, u['omo']]
 FRENO, MINIMO = .1, 5
 # «Quando è morto Alexander Hamilton?», chiave «duello»: chi chiede una data e trova una chiave senza una cifra ha una chiave difettosa, non una risposta sbagliata. Fuori dalla taratura (non dai conti delle prove)
 QUANDO = re.compile(r'^\W*(?:quando|when|cuándo|cuando|quand|wann|wanneer|(?:in (?:che|quale|what|which|welchem|welk)|en (?:qué|que|quelle)|em que) (?:anno|year|año|ano|année|jahr|jaar))\b', re.I)
 def difettosa(r): return bool(QUANDO.match(r['q'])) and not any(ch.isdigit() for t in (r['testi'] or []) + [str(x) for x in (r['numeri'] or [])] for ch in t)
+# «How tall is Big Ben?», chiave 315: sono piedi, e i 96 metri del fatto sono giusti. Piedi, miglia, libbre, miglia quadrate, gradi Fahrenheit
+VERSO = {'m': lambda x: x * 3.28084, 'km': lambda x: x * .621371, 'kg': lambda x: x * 2.20462, 'km²': lambda x: x * .386102, '°C': lambda x: x * 1.8 + 32, 'cm': lambda x: x / 2.54}
+def altra_unita(r):
+    m = MISURA.search(r['fatto']); K = [float(x) for x in (r.get('numeri') or []) if isinstance(x, (int, float))]
+    if not m or not K or m[2] not in VERSO: return False
+    t = re.sub(r'[\s\u00a0\u202f]', '', m[1]).strip('.,'); L = r['L']; t = t.replace(',', '') if L == 'en' else t.replace('.', '').replace(',', '.')
+    try: v = VERSO[m[2]](float(t))
+    except ValueError: return False
+    return any(abs(v - k) <= .03 * abs(k) for k in K)
 def media(p, y, w): return float((y * w).sum() / max(w.sum(), 1e-9))
 if __name__ == '__main__':
     arg = sys.argv[1:]; dove = arg[arg.index('--scrivi') + 1] if '--scrivi' in arg else None; ff = [a for a in arg if a.endswith('.jsonl')]; vis = {}
     for f in ff:
         for l in open(f): r = json.loads(l); vis[r['ins'], r['id'], r['L']] = r
-    R = [r for r in vis.values() if r['ok'] is not None]; print('righe', len(R), 'senza esito', len(vis) - len(R)); D = [r for r in R if r['ins'] != 'facili' and difettosa(r)]; print('chiavi difettose, fuori:', [(r['q'][:60], r['testi'][:1]) for r in D]); R = [r for r in R if r not in D]; T = [r for r in R if r['ins'] != 'facili' and r['i'] not in MOBILI]; E = [r for r in R if r['ins'] == 'facili']
+    R = [r for r in vis.values() if r['ok'] is not None]; print('righe', len(R), 'senza esito', len(vis) - len(R)); D = [r for r in R if r['ins'] != 'facili' and difettosa(r)]; print('chiavi difettose, fuori:', [(r['q'][:60], r['testi'][:1]) for r in D]); R = [r for r in R if r not in D]; U = [r for r in R if not r['ok'] and altra_unita(r)]; print('giusti in un\'altra unità di misura:', [(r['q'][:50], r['fatto'][-24:], r['numeri'][:1]) for r in U]); [r.update(ok=1) for r in U]; T = [r for r in R if r['ins'] != 'facili' and r['i'] not in MOBILI]; E = [r for r in R if r['ins'] == 'facili']
     per = collections.defaultdict(set); [per[r['i']].add(r['id']) for r in T]; TIPI = sorted((k for k, v in per.items() if len(v) >= MINIMO), key=lambda k: (-len(per[k]), k)); print('tipi', TIPI)
     riga_x = lambda r: indizi(r) + [float(r['i'] == k) for k in TIPI]
     X, y = np.array([riga_x(r) for r in T], float), np.array([r['ok'] for r in T], float); idq = [r['id'] for r in T]; n = collections.Counter(idq); w = np.array([1 / n[i] for i in idq]); print('domande', len(n), 'giuste', round(media(None, y, w), 3)); gr = np.array([zlib.crc32(i.encode()) % 10 for i in idq])

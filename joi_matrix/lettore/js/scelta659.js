@@ -43,7 +43,9 @@
   function scegli(g, x, domanda, l, conf, fatti) { const V = indizi(g, x, domanda, l, conf, fatti), o = V.map((v, i) => ({ ...g[i], v, f: rete(v) })); return o.sort((a, b) => b.f - a.f); }
   /** quanto fidarsi del modulo dei fatti: i suoi indizi, ciò che dice la lettura e se a confermarlo o a smentirlo è un brano di Wikipedia (le schede sono ancora Wikidata: non sono una conferma).
    *  gg: risposte della lettura { t, f, nb = brani a sostegno }; co: quanto la domanda è in due passi; piu: un nome più lungo contiene quello trovato. Pesi da strumenti/fiducia_fatti2.py */
-  const indiziFatto = (u, gg, co, piu) => { const ac = gg.map(x => accordo(u, x.t)), c = gg.length ? ac[0] : 0, f = gg.length ? gg[0].f : 0, vicina = c < 0 && ac.slice(0, 3).includes(1) ? .5 : 0, brani = si => gg.reduce((m, x, i) => x.nb && (ac[i] === 1) === si ? Math.max(m, x.f) : m, 0); return [Math.log(u.prob + 1e-3), Math.log1p(u.con), u.no / 57, u.alias, u.j ? 1 : 0, u.ign ? 1 : 0, c > 0 ? 1 : vicina, c < 0 && !vicina ? 1 : 0, c < 0 ? f : 0, c > 0 ? f : 0, co || 0, piu ? 1 : 0, brani(true), brani(false), u.omo || 0]; };
+  // «how high is Mont Blanc?» → «65»: un numero senza unità non è un'altezza, quindi non smentisce i 4.806 m e non gli passa davanti
+  const MISURA = /\d[\s\u00a0\u202f]?(?:mm|cm|m|km|m²|km²|ha|g|kg|t|°C|K)\.?$/u, nudo = (u, t) => MISURA.test(u.testo || '') && /^\D{0,3}\d[\d.,\s]*$/u.test(t);
+  const indiziFatto = (u, g0, co, piu) => { const gg = g0.filter(x => !nudo(u, x.t)), ac = gg.map(x => accordo(u, x.t)), c = gg.length ? ac[0] : 0, f = gg.length ? gg[0].f : 0, vicina = c < 0 && ac.slice(0, 3).includes(1) ? .5 : 0, brani = si => gg.reduce((m, x, i) => x.nb && (ac[i] === 1) === si ? Math.max(m, x.f) : m, 0); return [Math.log(u.prob + 1e-3), Math.log1p(u.con), u.no / 57, u.alias, u.j ? 1 : 0, u.ign ? 1 : 0, c > 0 ? 1 : vicina, c < 0 && !vicina ? 1 : 0, c < 0 ? f : 0, c > 0 ? f : 0, co || 0, piu ? 1 : 0, brani(true), brani(false), u.omo || 0]; };
   /** popolazione, stagioni, presidenti: i brani sono di qualche anno fa e danno un altro numero, quindi non confermano e non smentiscono. Lo stesso per i valori da tabella (simbolo chimico, temperatura di fusione), che i brani non dicono.
    *  Qui il fatto è credibile se la domanda si capisce tutta e il nome non è ambiguo: riletti a mano, 29 su 29 sulle domande di sviluppo che cambiano nel tempo */
   const DATATI = new Set(['eta', 'popolazione', 'capo_stato', 'capo_governo', 'stagioni', 'episodi', 'moneta', 'simbolo', 'atomico', 'formula', 'fusione', 'ebollizione', 'densita']), CHIARO = .9;
@@ -55,5 +57,5 @@
   const quante = t => { const m = t.match(/^.*?, [^,:]{2,45}?\s?: (.+)$/s); return (m ? m[1] : t).replace(/\([^)]*\)/g, '').replace(/(\d{1,2}), (\d{3,4})\b/g, '$1 $2').split(/,\s+/).filter(x => x.trim()).length; }, ELENCO = 3;
   /** una risposta si dice sicura sopra la soglia, se non è un elenco */
   const sicura = (f, soglia, testo, tipo) => f >= soglia && !(tipo === 'fatto' && quante(testo) >= ELENCO);
-  root.JoiScelta = { chiaro, DATATI, quante, ELENCO, sicura, sostegni, indiziFatto, fiduciaFatto, usaTipi, usaPesi, tipi, indizi, scegli, rete, accordo, NOMI, QUANTE, get K() { return W; } };
+  root.JoiScelta = { nudo, chiaro, DATATI, quante, ELENCO, sicura, sostegni, indiziFatto, fiduciaFatto, usaTipi, usaPesi, tipi, indizi, scegli, rete, accordo, NOMI, QUANTE, get K() { return W; } };
 })(typeof window !== 'undefined' ? window : globalThis);

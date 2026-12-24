@@ -186,7 +186,7 @@ Aggiornato il 24/12/2026 (Joi 6.5.9) sul branch `claude/wizardly-volta-3v2388`; 
 - **Pagina:** `Joi_6_5_9_lettura_onesta_gpl-3.0.html`, @BYTE@ byte, dalla 6.5.8 con `python3 lettore/strumenti/pagina659.py <pagina 6.5.8> <uscita> <v659/pagina> <v659>`. SHA-256 `@SHA@`.
   Non è nel repository né su Hugging Face (la pubblica l'utente). Nella sessione stava in `/home/user/joi65/`, dati e modelli in `/home/user/v659/`. Consegnata in parti sotto 400 MB (`lettore/strumenti/consegna.py`).
 - **Dove sta il lavoro:** cartella `lettore/` con `LEGGIMI.md` e `PROTOCOLLO.md`; sezione 19 di `joi65/README_6_5.md`.
-- **Misure:** P2 (mai viste) 214 su 786 contro 21 della 6.5.8; P1 283 su 816 contro 89; P3 (mai viste, tutte diverse) @P3_659@; mie 210 cieche lette a mano 111 contro 99.
+- **Misure:** P2 (mai viste) 214 su 786 contro 21 della 6.5.8; P1 283 su 816 contro 89; P3 (mai viste, tutte diverse) 379 su 1214 contro 105; mie 210 cieche lette a mano 111 contro 99.
   **Il 90% su tutte non è raggiunto.** Quando si dice sicura: @SICURE_BREVE@
 - **Regressione:** mondo 12/12 identico, crisi e dosi mortali invariate, nessun errore.
 - **Attenzione:**
