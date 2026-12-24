@@ -36,6 +36,10 @@
   const punti = (q, P) => q.c + P.len * Math.log(1 + q.con) + P.noto * Math.log(1 + q.no) - P.rel * q.rel - P.alias * q.alias - .1 * q.j - P.ign * q.ign;
   // «la città più popolosa di…», «the largest…»: serve un confronto fra entità, che qui non si fa (tranne la cima più alta)
   const SUPER = /^(piu|meno|maggior[ei]?|minor[ei]?|most|least|\w{3,}(?:gest|iest|hest|dest|test)|mas|menos|mayor(?:es)?|menor(?:es)?|plus|moins|meist\w*|groß?ss?te[rnms]?|großte[rnms]?|kleinste[rnms]?|langste[rnms]?|grootste|meeste|kleinste|langste|mais|maior(?:es)?)$/, SI_SUPER = new Set(['cima', 'profondita', 'opere', 'genere']), RUOLO = new Set(['cast']);
+  // 6.5.9: chi ha SCRITTO una canzone non è chi la canta («Qui a écrit la chanson "Here Comes the Sun"?»: George Harrison, non «The Beatles»), e chi ha scritto un libro non è chi ha fatto la musica del film
+  const nudo = s => ' ' + s.normalize('NFD').replace(/\p{M}/gu, '') + ' ', SCRITTO = / (?:scritt[oaie]|scrisse|scrive|scrivere|composto|composta|compose|wrote|written|writes?|writer|composed|composer|ecrite?s?|ecrivit|composee?s?|escribio|escrit[oa]s?|escribe|compuso|compuest[oa]|schreef|schreven|geschreven|schrieb|schrieben|geschrieben|komponierte?|gecomponeerd|componeerde|escreveu|compos) /, MUSICA = / (?:canzon[ei]|musica|musiche|colonna|brano|inno|songs?|music|soundtrack|theme|score|hymn|anthem|cancion|tema|banda|himno|chanson|musique|bande|hymne|lied|liedes|lieds|musik|filmmusik|titelsong|liedje|nummer|muziek|cancao|trilha|hino) /;
+  // «la montagna più alta nel paese più grande dell'Asia»: due superlativi sono due domande
+  const DUE_SUPER = /(?: (?:piu|mas|mais|plus|most|\p{L}{3,}(?:gest|iest|hest|dest|test)|hochste\w?|gro(?:ss|ß)te\w?|langste\w?|kleinste\w?|tiefste\w?|hoogste|grootste|langste|kleinste|diepste|maior|mayor|menor|minor|maggior) .*){2}/u;
   function analizza(testo, l, tutte) {
     const N = nomi[l], P = M.pesi, g = S().gettoni(testo).slice(0, 30); let best = null; const T = [];
     for (let n = Math.min(9, g.length); n > 0; n--) for (let i = 0; i + n <= g.length; i++) {
@@ -43,8 +47,9 @@
       for (const k of vv) { if (k.length < 2 || n === 1 && N.vu.has(k) || /^\d{1,4}$/.test(k) || o.every(x => N.vu.has(senzaApo(x)))) continue; cand = cand.concat(trova(l, k)); } if (!cand.length) continue;
       const resto = g.slice(0, i).concat(g.slice(i + n)); if (resto.some(x => ORDINE.test(x))) continue;
       const z = classi([...g.slice(0, i), SEGNO, ...g.slice(i + n)]), con = o.filter(x => !N.vu.has(senzaApo(x))).length, max = Math.max(...cand.map(x => F.noto[x[0]])), ig = resto.filter(x => !N.note.has(x) && !N.note.has(senzaApo(x)));
-      const su = resto.some(x => SUPER.test(x)); for (let c = 1; c < z.length; c++) {
-        if (z[c] < .05) continue; const it = M.classi[c], pr = M.prop[it]; if (su && !SI_SUPER.has(it) || RUOLO.has(it) && ig.length) continue;
+      const su = resto.some(x => SUPER.test(x)), rn = nudo(resto.join(' ')), scritto = SCRITTO.test(rn), musica = MUSICA.test(rn), due = DUE_SUPER.test(rn), ca = M.classi.indexOf('cantante'), co = M.classi.indexOf('compositore'); if (scritto && musica) z[co] += z[ca];
+      for (let c = 1; c < z.length; c++) {
+        if (z[c] < .05) continue; const it = M.classi[c], pr = M.prop[it]; if (su && !SI_SUPER.has(it) || due || RUOLO.has(it) && ig.length || scritto && (it === 'cantante' || it === 'compositore' && !musica)) continue;
         for (const [e, alias] of cand) {
           let j = 0; for (; j < pr.length; j++) if (valori(e, pr[j]).length) break; if (j === pr.length || j && (it === 'cantante' || it === 'compositore')) continue;   // «chi canta» non è «chi ha composto»
           // «Akron, Ohio»: ciò che resta può essere il luogo in cui sta l'entità

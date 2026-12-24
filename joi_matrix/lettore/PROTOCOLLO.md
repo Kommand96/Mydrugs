@@ -138,6 +138,8 @@ Dati di sviluppo: 4016 domande di validazione, P1, P2. Precisione delle risposte
 ### P3: risultato (24/12/2026)
 **1214 domande mai viste, una sola volta. Giuste 379, il 31,2%** [28,7–33,9]; 26,4% con il conto severo. Nessun errore di pagina.
 
+Sulle stesse 1214 domande la 6.5.8 ne ha giuste 105, l'8,6% [7,2–10,4] (3,5% con il conto severo). La 6.5.9 ne guadagna 309 e ne perde 35; la risposta media passa da 423 a 81 caratteri, l'attesa da 1,1 a 3,5 secondi. Per lingua, prima → ora: it 9 → 47 su 193, en 20 → 81 su 194, es 19 → 50 su 194, fr 14 → 65 su 194, de 16 → 64 su 193, nl 5 → 13 su 52, pt 22 → 59 su 194.
+
 | risposte sicure | quante | conto automatico (decide) | conto severo | lette a mano |
 |---|---|---|---|---|
 | regola attuale, .797 | 114 | 97, **85,1%** [77,4–90,5] | 82,5% | 95, 83,3% |

@@ -104,15 +104,17 @@
     for (let t = 0; t < 3; t++) { const v = new Float32Array(n); let m = -1e9; for (let k = 0; k < n; k++) { let s = Z.b2[t * n + k]; for (let j = 0, w = (t * n + k) * Z.h; j < Z.h; j++) s += Z.w2[w + j] * y[j]; v[k] = s; if (s > m) m = s; } let q = 0; for (let k = 0; k < n; k++) q += Math.exp(v[k] - m); q = Math.log(q) + m; for (let k = 0; k < n; k++) v[k] -= q; o.push(v); } return { A: o[0], H: o[1], B: o[2] };
   }
   /** probabilità che sia una domanda di conoscenza e non una chiacchiera (strumenti/cancello.py), e che voglia una spiegazione e non un fatto corto (strumenti/spiegazione.py) */
-  let CA = null, SP = null; const riga = (c, h, senza) => { if (!c) return senza; let z = c.b; for (let i = 0; i < c.w.length; i++) z += c.w[i] * h[i]; return 1 / (1 + Math.exp(-z)); };
-  /** domanda -> vettore di ricerca, relazioni probabili, probabilità che chieda una conoscenza */
+  let CA = null, SP = null, CO = null; const riga = (c, h, senza) => { if (!c) return senza; let z = c.b; for (let i = 0; i < c.w.length; i++) z += c.w[i] * h[i]; return 1 / (1 + Math.exp(-z)); };
+  /** domanda -> vettore di ricerca, relazioni probabili, probabilità che chieda una conoscenza (sa), una spiegazione (sp), una cosa che richiede due passaggi (co: strumenti/composta.py) */
   async function capisci(testo) {
-    const ids = [0, ...root.JoiGettoni.dividi(nfkc(testo), 40).ids, 2], [r] = await M.corri('trovatore', [ids], true), v = r.slice(0, V.dim), h = r.subarray(r.length - Z.d); let n = 0; for (const x of v) n += x * x; n = Math.sqrt(n); for (let i = 0; i < v.length; i++) v[i] /= n; return { v, h: h.slice(), sa: riga(CA, h, 1), sp: riga(SP, h, 0), ...relazioni(h) };
+    const ids = [0, ...root.JoiGettoni.dividi(nfkc(testo), 40).ids, 2], [r] = await M.corri('trovatore', [ids], true), v = r.slice(0, V.dim), h = r.subarray(r.length - Z.d); let n = 0; for (const x of v) n += x * x; n = Math.sqrt(n); for (let i = 0; i < v.length; i++) v[i] /= n; return { v, h: h.slice(), sa: riga(CA, h, 1), sp: riga(SP, h, 0), co: riga(CO, h, 0), ...relazioni(h) };
   }
   /** tutto ciò che il lettore leggerà */
   async function prepara(domanda, l) {
     const { g, E } = collega(domanda, l), Q = await capisci(domanda), f = schede(E, Q), b = brani(Q.v, E).slice(0, P.totale - f.length); await Promise.all(b.map(async x => { const a = V.art[x.i]; Object.assign(x, await testo(x.i), { tipo: 'brano', e: V.ent[a] }); })); return { g, E, Q, pp: [...f, ...b] };
   }
-  const usa = { grafo: usaGrafo, nomi: usaNomi, vettori: usaVettori, teste: usaTeste, testi: t => { T = t; }, motore: m => { M = m; }, cancello: c => { CA = c; }, spiegazione: c => { SP = c; } };
-  root.JoiLettura = { P, usa, testa, lettore, collega, righe, schede, brani, testo, capisci, prepara, relazioni, nome, en, daQid, trovaNome, nfkc, dataEn, get G() { return G; }, get V() { return V; }, get Z() { return Z; }, get M() { return M; }, N, LINGUE };
+  const usa = { grafo: usaGrafo, nomi: usaNomi, vettori: usaVettori, teste: usaTeste, testi: t => { T = t; }, motore: m => { M = m; }, cancello: c => { CA = c; }, spiegazione: c => { SP = c; }, composta: c => { CO = c; } };
+  /** è una carica («capo di gabinetto della Casa Bianca»), cioè qualcosa che le persone ricoprono? */
+  const carica = e => righe(e).some(R => R.p === 1308 || R.p === -39);
+  root.JoiLettura = { carica, P, usa, testa, lettore, collega, righe, schede, brani, testo, capisci, prepara, relazioni, nome, en, daQid, trovaNome, nfkc, dataEn, get G() { return G; }, get V() { return V; }, get Z() { return Z; }, get M() { return M; }, N, LINGUE };
 })(typeof window !== 'undefined' ? window : globalThis);
