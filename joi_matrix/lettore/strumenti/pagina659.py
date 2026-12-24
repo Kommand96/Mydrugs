@@ -10,7 +10,7 @@ SAPERE_V = '''    try { const r = await JoiFatti.rispondi(text, l); if (r) { fon
 SAPERE_N = '''    // 6.5.9: chi vuole una spiegazione («perché», «come funziona», «cosa fanno i globuli bianchi?») riceve un articolo se è sicuro, poi le voci quotidiane, poi gli articoli meno sicuri
     if (soloSeChiesto === 'comune') {   // senso comune, e il modulo del mondo sa rispondere: passano avanti solo un fatto preciso o un articolo su ciò che si nomina, come nella 6.5.8
       try { const r = await JoiFatti.rispondi(text, l); if (r) { fonte658 = r; return dai(r); } } catch (e) { console.warn('fatti658', e); }
-      try { const s = await JoiSapere.rispondi(text, l, { soloNominato: true }); if (s && s.testo) return dai(s); } catch (e) { console.warn('sapere657', e); }
+      try { const s = await JoiSapere.rispondi(text, l, { soloNominato: true }); if (s && s.testo && (!JoiCerca.chiedeFatto(text, l) || JoiCerca.argomento(text, l, s.titolo || ''))) return dai(s); } catch (e) { console.warn('sapere657', e); }      // «what's the zip code for San Jose?» non vuole l'articolo sulla California
       if (!definizione659(text, l)) return null;   // «cosa bevono le piante?» resta al senso comune; per «che cosa sono i numeri primi?» si cerca una spiegazione, e il senso comune risponde solo se non c'è
     }
     let per = false, r = null, chiede = false; try { chiede = JoiVoci.chiede(text, l); if (!chiede) r = await JoiFatti.rispondi(text, l); } catch (e) { console.warn('fatti658', e); }      // un fatto preciso («a che temperatura fonde il ferro?») passa avanti, se non si è chiesto «perché» o «come»
@@ -77,6 +77,12 @@ def main():
     # 2e. la risposta della chat non passa davanti a una domanda che è quasi certamente di conoscenza («How many U.S. states…»: «U» non è «you»)
     rep("const sftConv = !!(sftIt && sftIt.fiducia && JoiSFT.rivoltaAJoi(text, 'it'));", "const sftConv = !!(sftIt && sftIt.fiducia && JoiSFT.rivoltaAJoi(text, 'it')) && !await JoiCerca.conoscenza(text, 'it').catch(() => false);")
     rep("(lastUserIntent !== 'domanda' || JoiSFT.rivoltaAJoi(text, li.lang))) { respText = sftX.testo;", "(lastUserIntent !== 'domanda' || JoiSFT.rivoltaAJoi(text, li.lang) && !await JoiCerca.conoscenza(text, li.lang).catch(() => false))) { respText = sftX.testo;")
+    # «quem escreveu a música I don't know my name» non chiede il nome di Joi
+    rep("  if (!respText && XL_UI[li.lang] && !aboutJoiX) {", "  if (!respText && XL_UI[li.lang] && (!aboutJoiX || opera659(text))) {")
+    rep("const aboutJoi = /\\b(ti chiami|chi sei|come stai|cosa sei|che cosa sei|sei un|sei una|ti senti|tu sei|di te)\\b/i.test(text);", "const aboutJoi = !opera659(text) && /\\b(ti chiami|chi sei|come stai|cosa sei|che cosa sei|sei un|sei una|ti senti|tu sei|di te)\\b/i.test(text);")
+    # 2f. «wie zong make your own kind of music» è olandese: un titolo inglese più lungo della domanda ingannava il riconoscimento della lingua (102 domande umane difficili su 2816, ora 5)
+    rep("  const langInfo = joiDetectLanguage(text, convNow && convNow.lang);", "  const lingua0 = joiDetectLanguage(text, convNow && convNow.lang), langInfo = lingua659(lingua0, text, l => lingua0.probs && lingua0.probs[l] || 0, mlKnown);")
+    rep("function joiDetectLanguage(text, prevLang) {", rd(os.path.join(SEDE, 'js', 'lingua659.js')) + "function joiDetectLanguage(text, prevLang) {")
     blocchi = []
     if cart:
         rep(BLOCCO_V, BLOCCO_N)

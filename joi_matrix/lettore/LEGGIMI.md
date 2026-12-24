@@ -57,8 +57,9 @@ Risposte lunghe in media 85–91 caratteri (prima 427–441), date in 3,5 second
 | Mintaka (Amazon) | addestramento, validazione, prova | CC BY 4.0 |
 | MKQA (Apple) | addestramento, validazione, prova | CC BY-SA 3.0 |
 | Aya Dataset (Cohere Labs) | addestramento delle due regole «chiacchiera» e «spiegazione» | Apache 2.0 |
+| Natural Questions Open (Google), parte di validazione | taratura della fiducia dei fatti (3310 domande), prova P4 (300 domande) | CC BY-SA 3.0 |
 
-Natural Questions è escluso: MKQA viene da lì, e le domande di prova sarebbero finite nell'addestramento.
+La parte di **addestramento** di Natural Questions resta esclusa: MKQA viene da lì, e le domande di prova sarebbero finite nell'addestramento. Quella di **validazione** è entrata alla fine, solo per tarare la fiducia dei fatti e per P4: nessuna delle sue 3610 domande sta in MKQA parola per parola. Qualcuna può però somigliare molto a una domanda di MKQA usata in addestramento.
 
 ## Rifare tutto
 Servono le cartelle di lavoro della 6.5.5, 6.5.7 e 6.5.8; quella nuova è `/home/user/v659`. Gli argomenti di ogni strumento stanno nelle sue prime righe («Uso: …»). L'ordine è questo; **la catena intera non è stata rifatta da capo**, ogni passo è stato eseguito una volta, alcuni con le ripetizioni descritte in `PROTOCOLLO.md`.
@@ -72,7 +73,10 @@ Servono le cartelle di lavoro della 6.5.5, 6.5.7 e 6.5.8; quella nuova è `/home
 | lettore piccolo | `addestra_lettore.py`, poi `fase2.py` e un secondo giro |
 | lettore grande | `base_grande.py`, poi `addestra_lettore.py` |
 | confronti | `confronti.py`, `esporta_confronti.py` |
-| scelta e fiducia | `leggi_tutti.py`, `../prove/unione.js`, `scelta.py`, `tara_fiducia.py`, `fiducia_fatti.py` |
+| scelta | `leggi_tutti.py`, `../prove/unione.js`, `scelta.py`, `tara_fiducia.py` |
+| domande in due passi | `composta.py` |
+| fiducia dei fatti | `../prove/fatti_sviluppo.js`, `../prove/fatti_conferme.js`, `fiducia_fatti2.py` |
+| pesi insieme | `assembla_scelta.py` |
 | chiacchiera, spiegazione, voci quotidiane | `cancello.py`, `spiegazione.py`, `voci_quotidiane.py` |
 | nella pagina | `esporta_modelli.py`, `esporta_grafo.py`, `esporta_testi.py`, `pagina659.py` |
 | consegna in parti | `consegna.py` |

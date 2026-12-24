@@ -773,5 +773,5 @@ python3 lettore/strumenti/pagina659.py Joi_6_5_8_domande_vere_fatti_emozioni_gpl
 - Dati della 6.5.8, opere derivate (selezione, abbreviazione, traduzione): Wikidata (CC0), Aya Dataset e OASST2 (Apache 2.0), GoEmotions (Apache 2.0, solo addestramento e prova), Mintaka
   (CC BY 4.0) e MKQA (CC BY-SA 3.0), questi due solo per addestramento e prova; traduzioni OPUS-MT (CC BY 4.0).
 - Dati e modelli della 6.5.9: Wikipedia (CC BY-SA 4.0), Wikidata (CC0), Multilingual-MiniLM (MIT), XLM-RoBERTa base addestrato su SQuAD 2.0 da deepset (MIT), SQuAD 2.0 (CC BY-SA 4.0), Mintaka (CC BY 4.0) e MKQA
-  (CC BY-SA 3.0), Aya Dataset (Apache 2.0). Natural Questions è escluso, perché MKQA viene da lì.
+  (CC BY-SA 3.0), Aya Dataset (Apache 2.0), Natural Questions Open di Google (CC BY-SA 3.0; solo la parte di validazione, per tarare la fiducia dei fatti e per la prova P4; quella di addestramento è esclusa, perché MKQA viene da lì).
 - Le licenze della parte 6.4 restano quelle del README della 6.4.

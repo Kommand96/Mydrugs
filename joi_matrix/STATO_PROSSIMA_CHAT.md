@@ -193,7 +193,7 @@ Aggiornato il 24/12/2026 (Joi 6.5.9) sul branch `claude/wizardly-volta-3v2388`; 
   - la pagina è vicina al limite di 2.147.483.647 byte: per aggiungere qualcosa va tolto altro;
   - con sette lingue in uso occupa 5–7 GB di memoria: una pagina alla volta;
   - soglia e regola di «sicura» stanno in `js/scelta659.js` (`sicura`) e in `scelta.json.gz` (campo `sicura`); se cambiano, vanno rimisurate su domande nuove.
-- **Domande di prova consumate:** P1, P2, P3 e `lettore/prove/cieche.json`. Di Mintaka restano circa 2.400 domande di prova mai usate, di MKQA nessuna.
+- **Domande di prova consumate:** P1, P2, P3, P4 e `lettore/prove/cieche.json`. P1, P2, P3 e P4 non valgono più come prova. Di Mintaka restano 1545 domande di prova mai usate, di Natural Questions Open (validazione) e di MKQA nessuna.
 - **Punti aperti:**
   - superlativi, domande in due passi, omonimi: gli errori più frequenti;
   - «perché» e «come»: 31 giuste su 84;
