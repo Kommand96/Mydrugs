@@ -13,10 +13,11 @@ SAPERE_N = '''    // 6.5.9: chi chiede «perché» o «come funziona» vuole una
       let s = null; try { s = await JoiSapere.rispondi(text, l, { soloNominato: false }); if (s && s.testo && s.s >= JoiVoci.P.articolo) return dai(s); } catch (e) { console.warn('sapere657', e); }
       try { const r = await JoiCerca.spiega(text, l); if (r) { fonte658 = r; return dai(r); } } catch (e) { console.warn('voci659', e); }
       if (s && s.testo) return dai(s);
-    } else {   // le altre domande: prima la lettura, se è sicura; poi il fatto preciso; poi la lettura incerta, detta come tale
-      let c = null; try { c = await JoiCerca.rispondi(text, l); if (c && c.livello === 'sicura') { fonte658 = c; return dai(c); } } catch (e) { console.warn('cerca659', e); }
-      try { const r = await JoiFatti.rispondi(text, l); if (r) { fonte658 = r; return dai(r); } } catch (e) { console.warn('fatti658', e); }
-      if (c && !soloSeChiesto) { fonte658 = c; return dai(c); }
+    } else {   // le altre domande: la lettura, che sa anche che cosa dice il modulo dei fatti; se non è sicura lo dice. Se la lettura non può partire resta il fatto preciso
+      let r = null, c = null, letto = false; try { r = await JoiFatti.rispondi(text, l); } catch (e) { console.warn('fatti658', e); }
+      try { c = await JoiCerca.rispondi(text, l, r); letto = true; } catch (e) { console.warn('cerca659', e); }
+      if (c && (c.livello === 'sicura' || r || !soloSeChiesto)) { fonte658 = c; return dai(c); }
+      if (!letto && r) { fonte658 = r; return dai(r); }
     }
   }'''
 FONTE_V = "    else d.append('👤 ' + DI_PERSONE[f.lingua]"

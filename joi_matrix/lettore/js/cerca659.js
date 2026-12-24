@@ -19,10 +19,13 @@
     await prepara(l); if (!voci[l]) voci[l] = blocco('j659_voci_' + l).then(u => { const t = document.getElementById('j659_vocit_' + l); if (!t || t.childNodes.length !== 1) throw new Error('voci assenti o divise'); root.JoiVoci.usa(l, u, testiDi(t.firstChild)); }).catch(e => { delete voci[l]; throw e; }); await voci[l];
   }
   const maiuscola = s => s.replace(/^\p{Ll}/u, c => c.toUpperCase());
-  let ultima = null; /** la chat può chiederlo due volte per la stessa domanda: si legge una volta sola */
-  function rispondi(testo, l) { const k = l + '|' + testo; if (!ultima || ultima.k !== k) { const p = leggiTutto(testo, l); ultima = { k, p }; p.catch(() => { ultima = null; }); } return ultima.p; }
-  async function leggiTutto(testo, l) {
-    if (!LINGUE.includes(l) || !testo || testo.length > 220) return null; const t0 = performance.now(); await prepara(l); const r = await R.rispondi(testo, l); if (!r) return null; const a = r.g[0], p = r.pp[a.m.p], livello = a.f >= K.sicura ? 'sicura' : a.f >= K.tace ? 'incerta' : 'tace'; stato.ms = performance.now() - t0; stato.ultimo = { t: a.t, f: a.f, livello }; if (livello === 'tace') { stato.taciute++; return null; } stato.usi++; stato[livello === 'sicura' ? 'sicure' : 'incerte']++;
+  const FATTI = .5;   // il modulo dei fatti dice altro: sotto questa fiducia si dà la sua risposta, detta come incerta
+  let ultima = null; /** fatti: risposta del modulo dei fatti della 6.5.8 o null; se concorda con la lettura la fiducia sale. La chat può chiederlo due volte per la stessa domanda: si legge una volta sola */
+  function rispondi(testo, l, fatti = null) { const k = l + '|' + testo; if (!ultima || ultima.k !== k) { const p = leggiTutto(testo, l, fatti); ultima = { k, p }; p.catch(() => { ultima = null; }); } return ultima.p; }
+  async function leggiTutto(testo, l, fatti) {
+    if (!LINGUE.includes(l) || !testo || testo.length > 220) return null; const t0 = performance.now(); await prepara(l); const r = await R.rispondi(testo, l, fatti);
+    if (fatti && (!r || r.g[0].f < FATTI && root.JoiScelta.accordo(fatti, r.g[0].t) < 1)) { stato.usi++; stato.incerte++; stato.ms = performance.now() - t0; stato.ultimo = { t: fatti.testo, f: r ? r.g[0].f : 0, livello: 'fatti' }; const frase = INCERTA[l](fatti.testo.replace(/\.$/, '')); return { ...fatti, testo: frase, sentences: [frase], livello: 'incerta' }; }
+    if (!r) return null; const a = r.g[0], p = r.pp[a.m.p], livello = a.f >= K.sicura ? 'sicura' : a.f >= K.tace ? 'incerta' : 'tace'; stato.ms = performance.now() - t0; stato.ultimo = { t: a.t, f: a.f, livello }; if (livello === 'tace') { stato.taciute++; return null; } stato.usi++; stato[livello === 'sicura' ? 'sicure' : 'incerte']++;
     const scheda = p.tipo === 'scheda', titolo = scheda ? J.nome(p.e, l) : p.t, frase = livello === 'sicura' ? maiuscola(a.t) + '.' : INCERTA[l](a.t);
     return { testo: frase, sentences: [frase], titolo, url: scheda ? 'https://www.wikidata.org/wiki/Q' + J.G.qid[p.e] : 'https://en.wikipedia.org/wiki/' + encodeURIComponent(p.t.replace(/ /g, '_')), tipo: scheda ? 'fatto' : 'brano', fiducia: a.f, livello, lingua: l, risposta: a.t, altre: r.g.slice(1, 4).map(x => x.t) };
   }

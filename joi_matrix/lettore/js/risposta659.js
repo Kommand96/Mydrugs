@@ -71,11 +71,11 @@
     const st = new Map(piccolo.map(y => [y.ch, y])), te = new Map(piccolo.map(y => [norma(y.t), y])), o = []; for (const y of grande.slice(0, quante)) { const z = st.get(y.ch) || te.get(norma(y.t)); o.push({ ...y, prob1: z ? z.prob : 0, m1: z ? z.m : null, pp1: z ? z.pp : null, sg: 1 }); }
     const gia = new Set(o.map(y => y.ch)), gt = new Set(o.map(y => norma(y.t))); let n = 0; for (const y of piccolo) { if (n >= 2) break; if (gia.has(y.ch) || gt.has(norma(y.t))) continue; n++; o.push({ ...y, prob1: y.prob, m1: y.m, pp1: y.pp, prob: 0, sg: 0 }); } return o;
   }
-  /** domanda -> { g: risposte in ordine di fiducia (f = probabilità che sia giusta), pp: ciò che è stato letto } */
-  async function rispondi(domanda, l) {
+  /** domanda (e risposta del modulo dei fatti, se c'è) -> { g: risposte in ordine di fiducia (f = probabilità che sia giusta), pp: ciò che è stato letto } */
+  async function rispondi(domanda, l, fatti = null) {
     const x = await J.prepara(domanda, l), c1 = await leggi(domanda, x.pp), g1 = unisci(c1, x.pp, l), due = J.M.ha ? J.M.ha('lettoreg') : false; let g = g1.map(y => ({ ...y, prob1: y.prob, m1: y.m, pp1: y.pp, sg: 1 }));
     if (due) { const k = migliori(c1), c2 = (await leggi(domanda, k.map(i => x.pp[i]), 'lettoreg')).map(y => ({ ...y, p: k[y.p] })); g = insieme(unisci(c2, x.pp, l), g1); } if (!g.length) return null;
-    const conf = root.JoiConfronti && root.JoiConfronti.M ? root.JoiConfronti.confronta(domanda, l) : null; return { ...x, conf, g: root.JoiScelta.scegli(g, x, domanda, l, conf) };
+    const conf = root.JoiConfronti && root.JoiConfronti.M ? root.JoiConfronti.confronta(domanda, l) : null; return { ...x, conf, g: root.JoiScelta.scegli(g, x, domanda, l, conf, fatti) };
   }
   root.JoiRisposta = { leggi, unisci, migliori, insieme, rispondi, traduci, valore, risolvi, norma, codifica, data, num, RILEGGE };
 })(typeof window !== 'undefined' ? window : globalThis);
