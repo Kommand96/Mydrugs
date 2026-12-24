@@ -7,7 +7,9 @@ SEDE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); LINGUE = 
 MODULI = ('gettoni659.js', 'motore659.js', 'lettura659.js', 'confronti659.js', 'risposta659.js', 'scelta659.js', 'voci659.js', 'cerca659.js')
 SAPERE_V = '''    try { const r = await JoiFatti.rispondi(text, l); if (r) { fonte658 = r; return dai(r); } } catch (e) { console.warn('fatti658', e); }
   }'''
-SAPERE_N = '''    // 6.5.9: chi vuole una spiegazione («perché», «come funziona», «cosa fanno i globuli bianchi?») riceve un articolo se è sicuro, poi le voci quotidiane, poi gli articoli meno sicuri
+SAPERE_N = '''    // 6.5.9: «che cos'è la gravità?», «parlami dei vulcani»: la voce di quella cosa, non di un omonimo
+    try { const d = await JoiCerca.cosE(text, l); if (d) { fonte658 = d; return dai(d); } } catch (e) { console.warn('voci659', e); }
+    // 6.5.9: chi vuole una spiegazione («perché», «come funziona», «cosa fanno i globuli bianchi?») riceve un articolo se è sicuro, poi le voci quotidiane, poi gli articoli meno sicuri
     if (soloSeChiesto === 'comune') {   // senso comune, e il modulo del mondo sa rispondere: passano avanti solo un fatto preciso o un articolo su ciò che si nomina, come nella 6.5.8
       try { const r = await JoiFatti.rispondi(text, l); if (r) { fonte658 = r; return dai(r); } } catch (e) { console.warn('fatti658', e); }
       try { const s = await JoiSapere.rispondi(text, l, { soloNominato: true }); if (s && s.testo && (!JoiCerca.chiedeFatto(text, l) || JoiCerca.argomento(text, l, s.titolo || ''))) return dai(s); } catch (e) { console.warn('sapere657', e); }      // «what's the zip code for San Jose?» non vuole l'articolo sulla California
@@ -73,6 +75,8 @@ def main():
     rep("  const chiede = t => CHIEDE.test(t) || DIRE.test(t) || SINO.test(t);", "  const LINGUA659 = new RegExp('^(?:' + Object.values(NOMI).join('|') + ')$', 'iu'), dire659 = t => { const m = DIRE.exec(t); return !!m && LINGUA659.test(m[2]); };\n  const chiede = t => CHIEDE.test(t) || dire659(t) || SINO.test(t);")
     # «who sang i'm on top of the world» non è uno sfogo né una frase rivolta a Joi: niente ascolto, niente chiacchiere
     rep("  const diParole = t => DIRE.test(t) || SINO.test(t);", "  const diParole = t => dire659(t) || SINO.test(t) || opera659(t);")
+    # 2h. nei testi raccolti il nome in grassetto a volte è sparito o ha perso l'apostrofo («Latomo è…», «O é um elemento…»): si rimette, se è il titolo dell'articolo
+    rep("const dai = r => Object.assign(r, { answered: true, lang: l, subject: r.ambito || r.tipo,", "const dai = r => Object.assign(aggiusta659(r, l), { answered: true, lang: l, subject: r.ambito || r.tipo,")
     rep("  if (!JoiSapere.diParole(text)) {   // 6.5.8: prima il fatto preciso", "  if (!JoiSapere.diParole(text) || opera659(text)) {   // 6.5.8: prima il fatto preciso")
     # 2e. la risposta della chat non passa davanti a una domanda che è quasi certamente di conoscenza («How many U.S. states…»: «U» non è «you»)
     rep("const sftConv = !!(sftIt && sftIt.fiducia && JoiSFT.rivoltaAJoi(text, 'it'));", "const sftConv = !!(sftIt && sftIt.fiducia && JoiSFT.rivoltaAJoi(text, 'it')) && dom659 === text && !await JoiCerca.conoscenza(text, 'it').catch(() => false);")

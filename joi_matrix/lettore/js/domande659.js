@@ -64,3 +64,16 @@ const ovvia659 = r => !!(r && r.q && r.q.chiede === 'cosa_e' && (r.q.sogg || [])
 /** chiede che cos'è una cosa, o quali sono le sue parti o i suoi segni: «che cosa sono i numeri primi?», «was ist Plattentektonik?». Per il senso comune il modulo della 6.4 risponde con una parola («è una morfologia»): qui si cerca una spiegazione vera, se c'è */
 const DEF659 = { it: /^\P{L}*(?:(?:che\s+)?cos(?:['’]|a\s+)\s*(?:[èe]|sono)(?!\p{L})|che\s+(?:è|sono)(?!\p{L})|quali\s+sono(?!\p{L}))/iu, en: /^\P{L}*what(?:\s+(?:is|are|was|were)|['’]s|\s+does\s+.+\s+mean)(?!\p{L})/iu, es: /^\P{L}*(?:qu[eé]|cu[aá]les)\s+(?:es|son)(?!\p{L})/iu, fr: /^\P{L}*(?:qu['’]est[-\s]ce\s+qu|c['’]est\s+quoi|que\s+sont|quels?\s+sont|quelles?\s+sont)/iu, de: /^\P{L}*was\s+(?:ist|sind|bedeutet)(?!\p{L})/iu, nl: /^\P{L}*wat\s+(?:is|zijn|betekent)(?!\p{L})/iu, pt: /^\P{L}*(?:o\s+)?(?:que|quais)\s+(?:é|são)(?!\p{L})/iu };
 function definizione659(t, l) { return !!(DEF659[l] && DEF659[l].test(String(t).normalize('NFC'))); }
+/** nei testi raccolti il nome in grassetto a volte è sparito, o ha perso l'apostrofo: «Latomo è la struttura…», «O é um elemento químico…». Si rimette, solo se è il titolo di quell'articolo */
+const SOLO659 = { it: /^(Il|Lo|La|I|Gli|Le|Un|Uno|Una) (?=(?:è|sono|era|erano|fu) )/, en: /^(The|An?) (?=(?:is|are|was|were) )/, es: /^(El|La|Los|Las|Una?) (?=(?:es|son|era|fue) )/, fr: /^(Le|La|Les|Une?) (?=(?:est|sont|était|fut) )/, nl: /^(De) (?=(?:is|zijn|was) )/, pt: /^(O|A|Os|As|Uma?) (?=(?:é|são|era|foi) )/ };
+const riparo659 = (t, titoli, l) => {
+  for (const x of [].concat(titoli)) {
+    const n = String(x || '').replace(/\s*\([^)]*\)$/, ''), w = /^\p{Lu}\p{Ll}/u.test(n) ? n[0].toLowerCase() + n.slice(1) : n; if (!w) continue; if (SOLO659[l]) t = t.replace(SOLO659[l], (m, a) => a + ' ' + w + ' '); if (/^(?:è|sono|era|is|are|was|were|es|son|est|sont|ist|sind|war|zijn|é|são) /.test(t)) t = n + ' ' + t;
+    const p = w.split(/[\s-]/)[0]; if ((l === 'it' || l === 'fr') && p.length > 2 && /^[aeiouhàâéèêëîïôöûü]/i.test(p)) t = t.replace(new RegExp('(?<!\\p{L})([Ll]|[Uu]n|[Dd]ell|[Nn]ell|[Aa]ll|[Dd]all|[Ss]ull|[Dd]|[Qq]u)(' + p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')(?!\\p{L})', 'gu'), "$1'$2");
+  }
+  return t;
+};
+const aggiusta659 = (r, l) => {
+  if (!r || !r.titolo || !Array.isArray(r.sentences) || r.tipo !== 'conoscenza' && r.tipo !== 'voce') return r;
+  const p = r.sentences.map((x, i) => i ? x : riparo659(x, r.titolo, l)), u = typeof JoiSapere !== 'undefined' && JoiSapere.stato.usato; if (p[0] === r.sentences[0]) return r; if (u && u.inizio === r.sentences[0]) u.inizio = p[0]; r.testo = r.testo.replace(r.sentences[0], () => p[0]); r.sentences = p; return r;
+};
