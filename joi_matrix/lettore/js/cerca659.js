@@ -71,6 +71,16 @@
   // chi, quando, dove, quanto: si vuole un fatto, qualunque cosa dica la regola addestrata
   const FATTO = { it: /^(?:\S+ )?(?:chi|quando|dov|quant)/, en: /^(?:\S+ )?(?:who|whose|when|where|how (?:many|much|old|long|far|tall|big|high|fast))\b/, es: /^(?:\S+ )?(?:quien|cuand|donde|cuant)/, fr: /^(?:\S+ )?(?:qui |quand|ou |combien)/, de: /^(?:\S+ )?(?:wer|wen|wem|wann|wo|wieviel\w*|wie (?:viel\w*|alt|lang|hoch|gross|schnell))\b/, nl: /^(?!.* (?:uit|voor)$)(?:\S+ )?(?:wie|wanneer|waar|hoeveel|hoe (?:oud|lang|hoog|groot|snel))\b/, pt: /^(?:\S+ )?(?:quem|quando|onde|quant)/ };
   const chiedeFatto = (testo, l) => FATTO[l].test(testo.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/ß/g, 'ss').replace(/[^\p{L}\p{N}]+/gu, ' ').trim());
+  /** «cosa mangiano le mucche?» è senso comune: lo sa il modulo del mondo della 6.4. «Dov'è la Torre Eiffel?» no: nomina una cosa propria. Vero se è una domanda di conoscenza che nomina una cosa propria o è lunga, ed è aperta o a scelta */
+  const INTERR = new Set('chi che cosa cos quale quali qual quanto quanta quanti quante dove dov quando cui come what whats which who whom whose where wheres when how que quien quienes cual cuales cuanto cuanta cuantos cuantas donde cuando como quel quelle quels quelles lequel laquelle lesquels qui quoi combien quand ou was wer wem wen welcher welche welches welchem welchen wann wo wie wieviel wat welk welke waar wanneer hoeveel hoe wie qual quais quem quantos quantas onde quando'.split(' '));
+  const semplici = t => root.JoiSFT.gettoni(t).map(w => w.replace(/^.{1,5}'(?=..)/, '').normalize('NFD').replace(/\p{M}/gu, ''));
+  function proprio(testo, l, sa) {   // il nome più probabile è un nome proprio, e con le stesse parole non si dice anche una cosa comune («pesci»: il segno zodiacale o gli animali)
+    const { E } = J.collega(testo, l), x = E[0]; if (!x || !/^[^\p{Ll}]/u.test(J.nome(x.e, 'en'))) return false; if (E.some(y => y.i === x.i && y.j === x.j && /^\p{Ll}/u.test(J.nome(y.e, 'en')))) return false;
+    const w = (testo.replace(/[’‘`´]/g, "'").match(/[\p{L}\p{N}\p{M}]+(?:'[\p{L}\p{N}\p{M}]+)*/gu) || []).slice(x.i, x.j); return x.j - x.i > 1 || x.i > 0 && w.some(y => /^(?:\p{L}{1,5}')?\p{Lu}/u.test(y)) || x.n > 40 && sa >= .8;
+  }
+  async function primaCercare(testo, l) {
+    if (!LINGUE.includes(l) || !testo || testo.length > 220) return false; const w = semplici(testo); if (!w.some(x => INTERR.has(x)) && !SCELTA.test(testo)) return false; await prepara(l); const { sa } = await J.capisci(testo); return sa >= .5 && (w.length > 7 || proprio(testo, l, sa));
+  }
   const SPIEGAZIONE = .5;   // validazione: sopra questa soglia il 95% delle domande «perché/come» e il 5% di quelle che vogliono un fatto corto
   /** si vuole una spiegazione («cosa fanno i globuli bianchi?») o un fatto corto («chi ha scoperto i globuli bianchi?»)? Prima le parole, poi la regola addestrata; prova: la chat ha ancora altre risposte possibili, quindi niente chiacchiere */
   async function vuoleSpiegazione(testo, l, prova = false) { if (!LINGUE.includes(l) || !testo || testo.length > 220) return false; const c = root.JoiVoci.chiede(testo, l); if (c && !prova) return true; if (!c && chiedeFatto(testo, l)) return false; await prepara(l); const Q = await J.capisci(testo); return c ? Q.sa >= (root.JoiSFT.rivoltaAJoi(testo, l) ? .05 : .02) : Q.sp >= SPIEGAZIONE && Q.sa >= .2; }
@@ -83,5 +93,5 @@
     return { testo: r.testo, sentences: [r.testo], titolo: r.titolo, url: r.url, tipo: 'voce', fiducia: r.s, s: r.s, lingua: l };
   }
   const n = x => x.toLocaleString('it-IT'), linea = () => (J.G && J.V ? `${n(J.G.F)} fatti, ${n(J.V.n)} brani di ${n(J.V.A)} voci · ${stato.fili} fili` : 'non ancora letti') + ` · sicure ${stato.sicure}, incerte ${stato.incerte}, taciute ${stato.taciute}, chiacchiere ${stato.chiacchiere}, spiegazioni ${stato.voci}` + (stato.ultimo ? ` · ultima: «${stato.ultimo.t}» (${stato.ultimo.f.toFixed(2)}, ${Math.round(stato.ms)} ms)` : '');
-  root.JoiCerca = { chiedeFatto, personale, prepara, rispondi, argomento, definisci, vuoleSpiegazione, spiega, linea, stato, testiDi };
+  root.JoiCerca = { primaCercare, chiedeFatto, personale, prepara, rispondi, argomento, definisci, vuoleSpiegazione, spiega, linea, stato, testiDi };
 })(typeof window !== 'undefined' ? window : globalThis);

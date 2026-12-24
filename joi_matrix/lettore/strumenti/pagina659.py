@@ -8,6 +8,11 @@ MODULI = ('gettoni659.js', 'motore659.js', 'lettura659.js', 'confronti659.js', '
 SAPERE_V = '''    try { const r = await JoiFatti.rispondi(text, l); if (r) { fonte658 = r; return dai(r); } } catch (e) { console.warn('fatti658', e); }
   }'''
 SAPERE_N = '''    // 6.5.9: chi vuole una spiegazione («perché», «come funziona», «cosa fanno i globuli bianchi?») riceve un articolo se è sicuro, poi le voci quotidiane, poi gli articoli meno sicuri
+    if (soloSeChiesto === 'comune') {   // senso comune, e il modulo del mondo sa rispondere: passano avanti solo un fatto preciso o un articolo su ciò che si nomina, come nella 6.5.8
+      try { const r = await JoiFatti.rispondi(text, l); if (r) { fonte658 = r; return dai(r); } } catch (e) { console.warn('fatti658', e); }
+      try { const s = await JoiSapere.rispondi(text, l, { soloNominato: true }); if (s && s.testo) return dai(s); } catch (e) { console.warn('sapere657', e); }
+      return null;
+    }
     let per = false, r = null, chiede = false; try { chiede = JoiVoci.chiede(text, l); if (!chiede) r = await JoiFatti.rispondi(text, l); } catch (e) { console.warn('fatti658', e); }      // un fatto preciso («a che temperatura fonde il ferro?») passa avanti, se non si è chiesto «perché» o «come»
     if (!r && !personale659(text, l)) try { per = await JoiCerca.vuoleSpiegazione(text, l, soloSeChiesto); } catch (e) { console.warn('voci659', e); }
     if (per) {
@@ -56,8 +61,11 @@ def main():
                  ('const sn = R.analizzaSN.call(this, t);', 'const sn = apertaConPrep659(t) ? null : R.analizzaSN.call(this, t);'), ('const sn = R.analizzaSN.call(this, lo, og);', 'const sn = apertaConPrep659(lo) ? null : R.analizzaSN.call(this, lo, og);')): rep(a, b)
     # 2. la fonte si mostrava solo se la risposta era identica: in italiano la prima lettera diventa maiuscola («Ferro») e il collegamento spariva
     rep('if (f && testo.includes(f.sentences[0])) {', 'if (f && testo.toLowerCase().includes(f.sentences[0].toLowerCase())) {')
-    # 2b. «perché le cipolle fanno piangere?» → «Per via dell'omicidio»: le cause di una parola sola della 6.4 (ConceptNet) quasi mai rispondono; meglio la conversazione o «non lo so»
-    rep("if (r && r.testo && (r.tipo === 'sn' || r.fiducia >= 0.45) && (r.tipo === 'sn' || !await joiSapere657(text, 'it', true)))", "if (r && r.testo && (r.tipo === 'sn' || r.fiducia >= 0.45 && !/^Per via /.test(r.testo)) && (r.tipo === 'sn' || !await joiSapere657(text, 'it', true)))")
+    # 2b. il modulo del mondo della 6.4 rispondeva prima della ricerca anche alle domande su cose proprie («La serie più vecchia della NFL è una persona»): ora passa avanti solo sul senso comune, e lì il percorso resta quello della 6.5.8.
+    #     «Perché le cipolle fanno piangere?» → «Per via dell'omicidio»: le sue cause di una parola sola non si dicono più
+    rep("if (r && r.testo && (r.tipo === 'sn' || r.fiducia >= 0.45) && (r.tipo === 'sn' || !await joiSapere657(text, 'it', true)))", "if (r && r.testo && (r.tipo === 'sn' || r.fiducia >= 0.45 && !/^Per via /.test(r.testo)) && !await JoiCerca.primaCercare(text, 'it').catch(() => false) && (r.tipo === 'sn' || !await joiSapere657(text, 'it', 'comune')))")
+    rep("const k657 = !r || r.tipo !== 'sn' ? await joiSapere657(text, li.lang, true) : null;", "const buona659 = r && r.testo && (r.tipo === 'sn' || r.fiducia >= 0.25), cerca659 = buona659 && await JoiCerca.primaCercare(text, li.lang).catch(() => false);\n        const k657 = cerca659 ? await joiSapere657(text, li.lang) : !r || r.tipo !== 'sn' ? await joiSapere657(text, li.lang, buona659 ? 'comune' : true) : null;")
+    rep("else if (r && r.testo && (r.tipo === 'sn' || r.fiducia >= 0.25)) { respText = r.testo; lastMondo = r; }", "else if (buona659 && !cerca659) { respText = r.testo; lastMondo = r; }")
     # 2c. «perché piango sempre?»: chi chiede il perché di ciò che gli succede, se l'ascolto non si è aperto, riceve una risposta onesta scritta a mano e non un paragrafo a caso
     rep("const k = await joiSapere657(text, 'it') || await joiKnowledge6(text, 'it');", "const k = personale659(text, 'it') && await JoiCerca.personale(text, 'it').catch(() => null) || await joiSapere657(text, 'it') || await joiKnowledge6(text, 'it');")
     rep("const k = (lastUserIntent === 'domanda' || JoiSapere.chiede(text) ? await joiSapere657(text, li.lang) : null) || await", "const k = personale659(text, li.lang) && await JoiCerca.personale(text, li.lang).catch(() => null) || (lastUserIntent === 'domanda' || JoiSapere.chiede(text) ? await joiSapere657(text, li.lang) : null) || await")
