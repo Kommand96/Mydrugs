@@ -1,21 +1,27 @@
-# Quanto ci si può fidare di una risposta del modulo dei fatti? Seconda versione: oltre ai suoi indizi e a ciò che dice la lettura, la domanda composta, il nome più lungo che la contiene, e se a confermare o a smentire è un brano di Wikipedia
-# (le schede sono ancora Wikidata: una scheda che concorda non è una conferma). Regressione logistica. GPL-3.0.
+# Quanto ci si può fidare di una risposta del modulo dei fatti? Seconda versione: oltre ai suoi indizi e a ciò che dice la lettura, la domanda composta, un nome più lungo che contiene quello trovato, un'altra cosa nota con lo stesso nome, e se a confermare o a smentire è un brano di Wikipedia
+# (le schede sono ancora Wikidata: una scheda che concorda non è una conferma). Regressione logistica. Anche il tipo di fatto conta (le date d'uscita e i luoghi sbagliano più delle nascite): entrano tutti i tipi con almeno 5 domande diverse, senza sceglierli a mano. GPL-3.0.
 # Uso: python3 fiducia_fatti2.py <conferme.jsonl>… [--scrivi <uscita.json>]     conferme: uscita di prove/fatti_conferme.js
-import sys, json, zlib, math
+import sys, json, re, zlib, math, collections
 import numpy as np
 from fiducia_fatti import tara, fid, MOBILI
-NOMI = ['prob', 'parole', 'noto', 'altro nome', 'ripiego', 'inspiegate', 'concorda', 'discorda', 'lettura contro', 'lettura a favore', 'composta', 'nome più lungo', 'confermata da brani', 'smentita da brani']
+NOMI = ['prob', 'parole', 'noto', 'altro nome', 'ripiego', 'inspiegate', 'concorda', 'discorda', 'lettura contro', 'lettura a favore', 'composta', 'nome più lungo', 'confermata da brani', 'smentita da brani', 'omonimo']
 def indizi(r):       # uguale a indiziFatto in js/scelta659.js
     u, g = r['u'], r['g']; a = g[0] if g else None; c = a['a'] if a else 0; f = a['f'] if a else 0; vicina = .5 if c < 0 and any(x['a'] == 1 for x in g[:3]) else 0
     si = max([x['f'] for x in g if x['a'] == 1 and x['nb']] or [0]); no = max([x['f'] for x in g if x['a'] != 1 and x['nb']] or [0])
-    return [math.log(u['prob'] + 1e-3), math.log1p(u['con']), u['no'] / 57, u['alias'], 1 if u['j'] else 0, 1 if u['ign'] else 0, 1 if c > 0 else vicina, 1 if c < 0 and not vicina else 0, f if c < 0 else 0, f if c > 0 else 0, r['co'], r['piu'], si, no]
+    return [math.log(u['prob'] + 1e-3), math.log1p(u['con']), u['no'] / 57, u['alias'], 1 if u['j'] else 0, 1 if u['ign'] else 0, 1 if c > 0 else vicina, 1 if c < 0 and not vicina else 0, f if c < 0 else 0, f if c > 0 else 0, r['co'], r['piu'], si, no, u['omo']]
+FRENO, MINIMO = .1, 5
+# «Quando è morto Alexander Hamilton?», chiave «duello»: chi chiede una data e trova una chiave senza una cifra ha una chiave difettosa, non una risposta sbagliata. Fuori dalla taratura (non dai conti delle prove)
+QUANDO = re.compile(r'^\W*(?:quando|when|cuándo|cuando|quand|wann|wanneer|(?:in (?:che|quale|what|which|welchem|welk)|en (?:qué|que|quelle)|em que) (?:anno|year|año|ano|année|jahr|jaar))\b', re.I)
+def difettosa(r): return bool(QUANDO.match(r['q'])) and not any(ch.isdigit() for t in (r['testi'] or []) + [str(x) for x in (r['numeri'] or [])] for ch in t)
 def media(p, y, w): return float((y * w).sum() / max(w.sum(), 1e-9))
 if __name__ == '__main__':
     arg = sys.argv[1:]; dove = arg[arg.index('--scrivi') + 1] if '--scrivi' in arg else None; ff = [a for a in arg if a.endswith('.jsonl')]; vis = {}
     for f in ff:
         for l in open(f): r = json.loads(l); vis[r['ins'], r['id'], r['L']] = r
-    R = [r for r in vis.values() if r['ok'] is not None]; print('righe', len(R), 'senza esito', len(vis) - len(R)); T = [r for r in R if r['ins'] != 'facili' and r['i'] not in MOBILI]; E = [r for r in R if r['ins'] == 'facili']
-    X, y = np.array([indizi(r) for r in T], float), np.array([r['ok'] for r in T], float); idq = [r['id'] for r in T]; n = {i: idq.count(i) for i in set(idq)}; w = np.array([1 / n[i] for i in idq]); print('domande', len(n), 'giuste', round(media(None, y, w), 3)); gr = np.array([zlib.crc32(i.encode()) % 10 for i in idq])
+    R = [r for r in vis.values() if r['ok'] is not None]; print('righe', len(R), 'senza esito', len(vis) - len(R)); D = [r for r in R if r['ins'] != 'facili' and difettosa(r)]; print('chiavi difettose, fuori:', [(r['q'][:60], r['testi'][:1]) for r in D]); R = [r for r in R if r not in D]; T = [r for r in R if r['ins'] != 'facili' and r['i'] not in MOBILI]; E = [r for r in R if r['ins'] == 'facili']
+    per = collections.defaultdict(set); [per[r['i']].add(r['id']) for r in T]; TIPI = sorted((k for k, v in per.items() if len(v) >= MINIMO), key=lambda k: (-len(per[k]), k)); print('tipi', TIPI)
+    riga_x = lambda r: indizi(r) + [float(r['i'] == k) for k in TIPI]
+    X, y = np.array([riga_x(r) for r in T], float), np.array([r['ok'] for r in T], float); idq = [r['id'] for r in T]; n = collections.Counter(idq); w = np.array([1 / n[i] for i in idq]); print('domande', len(n), 'giuste', round(media(None, y, w), 3)); gr = np.array([zlib.crc32(i.encode()) % 10 for i in idq])
     def prova(col, l2=.02):
         p = np.zeros(len(T))
         for k in range(10): tr = gr != k; p[gr == k] = fid(tara(X[tr][:, col], y[tr], l2), X[gr == k][:, col])
@@ -24,10 +30,10 @@ if __name__ == '__main__':
         o = []
         for s in (.6, .7, .75, .8, .85, .9): k = p >= s; o.append(f'≥{s}: {media(None, y[k], w[k]):.3f} ({w[k].sum() / w.sum():.0%})')
         q = np.argsort(-p); c = np.cumsum(w[q]); o.append('| i più sicuri: ' + ' '.join(f'{z:.0%} {media(None, y[q][c <= z * c[-1]], w[q][c <= z * c[-1]]):.3f}' for z in (.2, .3, .4, .5, .6, .7))); print(f'{nome:34}', ' '.join(o)); return p
-    tutte = list(range(len(NOMI))); riga('indizi di prima', prova(tutte[:10])); riga('+ composta', prova(tutte[:11])); riga('+ composta e nome più lungo', prova(tutte[:12])); p = riga('tutti', prova(tutte)); riga('senza accordo con le schede', prova([0, 1, 2, 3, 4, 5, 10, 11, 12, 13])); riga('pochi', prova([0, 2, 5, 10, 11, 12, 13]))
-    for ins in ('val', 'v1_test', 'p3'): k = np.array([r['ins'] == ins for r in T]); print('  ', ins, 'domande', round(w[k].sum(), 1), ' '.join(f'≥{s}: {media(None, y[k & (p >= s)], w[k & (p >= s)]):.3f} ({(w[k & (p >= s)]).sum():.0f})' for s in (.7, .8, .85, .9)))
-    P = tara(X, y); print({a: round(float(b), 2) for a, b in zip(NOMI, P[2])}); pe = fid(P, np.array([indizi(r) for r in E], float)) if E else np.zeros(0); print('facili già viste', len(E), ' '.join(f'≥{t}: {np.mean(pe >= t):.2f}' for t in (.7, .75, .8, .85, .9)) if len(E) else '')
+    tutte = list(range(len(NOMI))); riga('indizi di prima', prova(tutte[:10])); riga('+ composta', prova(tutte[:11])); riga('+ composta e nome più lungo', prova(tutte[:12])); riga('+ brani', prova(tutte[:14])); [riga(f'tutti, freno {l2}', prova(tutte, l2)) for l2 in (.05, .1, .2, .3)]; riga('pochi', prova([0, 2, 5, 6, 7, 11, 12, 13, 14], FRENO)); p = riga('tutti e tipo di fatto', prova(list(range(X.shape[1])), FRENO))
+    for ins in ('val', 'v1_test', 'p3', 'nq'): k = np.array([r['ins'] == ins for r in T]); print('  ', ins, 'domande', round(w[k].sum(), 1), ' '.join(f'≥{s}: {media(None, y[k & (p >= s)], w[k & (p >= s)]):.3f} ({(w[k & (p >= s)]).sum():.0f})' for s in (.7, .8, .85, .9)))
+    P = tara(X, y, FRENO); print({a: round(float(b), 2) for a, b in zip(NOMI + TIPI, P[2])}); pe = fid(P, np.array([riga_x(r) for r in E], float)) if E else np.zeros(0); print('facili già viste', len(E), ' '.join(f'≥{t}: {np.mean(pe >= t):.2f}' for t in (.7, .75, .8, .85, .9)) if len(E) else '')
     for i in np.argsort(-p):
         if p[i] < .75: break
         if not y[i]: r = T[i]; print('   errore', round(float(p[i]), 2), r['ins'], r['L'], r['i'], 'co', r['co'], '|', r['q'][:80], '→', r['fatto'][:80], '| lettura', [(g['t'][:24], g['f'], g['nb'], g['ns']) for g in r['g'][:2]], '| chiave', (r['testi'] or [])[:2], (r['numeri'] or [])[:1])
-    if dove: k = P[2][:-1] / P[1]; json.dump({'nomi': NOMI, 'w': [round(float(x), 6) for x in k], 'b': round(float(P[2][-1] - (P[0] * k).sum()), 6)}, open(dove, 'w')); print('scritto', dove)
+    if dove: k = P[2][:-1] / P[1]; json.dump({'nomi': NOMI, 'w': [round(float(x), 6) for x in k[:len(NOMI)]], 'tipi': {a: round(float(x), 6) for a, x in zip(TIPI, k[len(NOMI):])}, 'b': round(float(P[2][-1] - (P[0] * k).sum()), 6)}, open(dove, 'w')); print('scritto', dove)
