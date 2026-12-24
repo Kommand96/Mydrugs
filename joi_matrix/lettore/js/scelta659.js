@@ -39,5 +39,5 @@
   const usaPesi = w => { W = w; }, rete = v => { let o = 0; if (!W) return NaN; for (const N of W.reti) { let s = N.b2; for (let j = 0; j < N.b1.length; j++) { let a = N.b1[j]; for (let i = 0; i < v.length; i++) a += N.w1[j][i] * (Math.max(-6, Math.min(6, (v[i] - W.mu[i]) / W.sd[i]))); s += N.w2[j] * Math.tanh(a); } o += s; } o /= W.reti.length; return 1 / (1 + Math.exp(-(W.a * o + W.c))); };
   /** domanda preparata + risposte unite -> le stesse risposte in ordine di fiducia, ognuna con f = probabilità che sia giusta */
   function scegli(g, x, domanda, l, conf) { const V = indizi(g, x, domanda, l, conf), o = V.map((v, i) => ({ ...g[i], v, f: rete(v) })); return o.sort((a, b) => b.f - a.f); }
-  root.JoiScelta = { usaTipi, usaPesi, tipi, indizi, scegli, rete, NOMI, QUANTE };
+  root.JoiScelta = { usaTipi, usaPesi, tipi, indizi, scegli, rete, NOMI, QUANTE, get K() { return W; } };
 })(typeof window !== 'undefined' ? window : globalThis);
