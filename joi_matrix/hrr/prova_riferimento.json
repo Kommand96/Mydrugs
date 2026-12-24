@@ -1,0 +1,25 @@
+{
+ "norma_atomo": 0.9999999700099873,
+ "modulo_spettro_max_dev": 2.213715545318351e-07,
+ "legame_vs_convoluzione_numpy_max_err": 2.522677856886535e-08,
+ "media_vs_numpy_max_err": 3.090183280729519e-05,
+ "media_norma": 39.92590509974233,
+ "errori_segno_fatti_vero_falso": 2,
+ "max_err_ampiezza": 1.1020626400285083,
+ "varianza_vs_numpy_rel_err": 5.931376920044072e-07,
+ "rimozioni_riuscite": 100,
+ "media_dopo_rimozioni_vs_numpy_max_err": 4.2182681549984835e-05,
+ "punteggio_slegato_vs_ampiezza_err": 5.145641130965828e-07,
+ "evidenze_differenze_C": [
+  0.0,
+  1048.145355307115,
+  1651.0960692653514
+ ],
+ "evidenze_differenze_numpy": [
+  0.0,
+  1048.1510973695272,
+  1651.1013683872964
+ ],
+ "r_scelto": 0.25,
+ "deriva_online": 4.935264587402344e-05
+}

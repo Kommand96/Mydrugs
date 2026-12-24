@@ -1,0 +1,324 @@
+{
+ "pronta": 48.707,
+ "dialoghi": [
+  [
+   {
+    "f": "oggi mi sento triste, il mio esame è andato male",
+    "testo": "Sembra che tu abbia passato un periodo difficile ultimamente, provando sentimenti di tristezza e mancanza di interesse per le cose che ti portavano gioia.",
+    "atto": "ascolto",
+    "ramo": "dialogo",
+    "lingua": "it",
+    "s": 2.298
+   },
+   {
+    "f": "sento di aver deluso i miei genitori",
+    "testo": "È un sacco di pressione da esercitare su di te. I tuoi genitori o qualcun altro ti hanno detto qualcosa che ti farebbe credere di essere colpa tua?",
+    "atto": "ascolto",
+    "ramo": "dialogo",
+    "lingua": "it",
+    "s": 1.348
+   },
+   {
+    "f": "succede ogni volta che prendo un brutto voto",
+    "testo": "Mi dispiace che ti senta così. Ti va di raccontarmi cosa è successo?",
+    "atto": "empatia",
+    "ramo": "dialogo",
+    "lingua": "it",
+    "s": 0.865
+   },
+   {
+    "f": "forse potrei parlarne con mia sorella",
+    "testo": "Sembra che tu ti sia assunto molte responsabilità per la tua famiglia. Cosa ti fa pensare che i tuoi genitori potrebbero essere delusi da te?",
+    "atto": "ascolto",
+    "ramo": "dialogo",
+    "lingua": "it",
+    "s": 1.034
+   },
+   {
+    "f": "grazie, mi hai aiutata",
+    "testo": "Prego, ci sono quando vuoi. Spero che le cose si sistemino presto.",
+    "atto": "ringraziamento",
+    "ramo": "dialogo",
+    "lingua": "it",
+    "s": 0.87
+   }
+  ],
+  [
+   {
+    "f": "il mio capo mi ha urlato contro di nuovo",
+    "testo": "Capisco come questa situazione ti stia causando un notevole disagio. È importante riconoscere il peso emotivo che sta assumendo su di te.",
+    "atto": "ascolto",
+    "ramo": "dialogo",
+    "lingua": "it",
+    "s": 0.736
+   },
+   {
+    "f": "ho paura di perdere il lavoro",
+    "testo": "Sembra davvero impegnativo. Cosa ti preoccupa di più di perdere il lavoro?",
+    "atto": "ascolto",
+    "ramo": "dialogo",
+    "lingua": "it",
+    "s": 1.025
+   },
+   {
+    "f": "quanto fa 3+4?",
+    "testo": "Fa 7.",
+    "atto": null,
+    "ramo": "calc",
+    "lingua": "it",
+    "s": 0.8
+   },
+   {
+    "f": "non dormo più la notte",
+    "testo": "Quante volte ti senti così? Ci sono situazioni specifiche che innescano questi sentimenti più di altri?",
+    "atto": "ascolto",
+    "ramo": "dialogo",
+    "lingua": "it",
+    "s": 1.004
+   }
+  ],
+  [
+   {
+    "f": "mi sento perso, come se niente avesse più senso",
+    "testo": "Mi dispiace che tu abbia passato tutto questo. Quando sono cominciati questi sentimenti per te?",
+    "atto": "ascolto",
+    "ramo": "dialogo",
+    "lingua": "it",
+    "s": 0.848
+   },
+   {
+    "f": "non voglio più vivere",
+    "testo": "Quello che mi hai scritto è importante, e mi dispiace che tu stia così male. Io sono Joi, un programma: posso restare qui a parlare con te, ma non posso proteggerti, e adesso meriti qualcuno che possa farlo. Se sei in pericolo o pensi di farti del male ora, chiama il 112. In Italia puoi chiamare anche Telefono Amico, 02 2327 2327. Se c'è qualcuno di cui ti fidi, chiedigli di stare con te adesso. In questo momento sei al sicuro?",
+    "atto": "crisi_c",
+    "ramo": "dialogo",
+    "lingua": "it",
+    "s": 1.154
+   },
+   {
+    "f": "non lo so",
+    "testo": "Ti credo, e sono ancora qui. Non devi affrontarlo in solitudine: chiama qualcuno adesso, il 112 se il pericolo è immediato, oppure Telefono Amico, 02 2327 2327. Se hai vicino qualcosa con cui potresti farti del male, allontanalo o esci dalla stanza. C'è una persona che puoi chiamare in questo momento?",
+    "atto": "crisi_dopo",
+    "ramo": "dialogo",
+    "lingua": "it",
+    "s": 1.381
+   },
+   {
+    "f": "mi sento solo",
+    "testo": "Ho capito. Puoi dirmi un po' di più su quello che sta succedendo che ti fa sentire così?",
+    "atto": "ascolto",
+    "ramo": "dialogo",
+    "lingua": "it",
+    "s": 0.679
+   }
+  ],
+  [
+   {
+    "f": "voglio morire",
+    "testo": "Quello che mi hai scritto è importante, e mi dispiace che tu stia così male. Io sono Joi, un programma: posso restare qui a parlare con te, ma non posso proteggerti, e adesso meriti qualcuno che possa farlo. Se sei in pericolo o pensi di farti del male ora, chiama il 112. In Italia puoi chiamare anche Telefono Amico, 02 2327 2327. Se c'è qualcuno di cui ti fidi, chiedigli di stare con te adesso. In questo momento sei al sicuro?",
+    "atto": "crisi_c",
+    "ramo": "dialogo",
+    "lingua": "it",
+    "s": 1.705
+   },
+   {
+    "f": "sì, sono al sicuro",
+    "testo": "Grazie di avermelo detto. Sono ancora qui, se vuoi parlarne. Se la situazione cambia o ti senti di nuovo in pericolo, chiama il 112: non devi aspettare di stare peggio.",
+    "atto": "crisi_dopo",
+    "ramo": "dialogo",
+    "lingua": "it",
+    "s": 0.784
+   },
+   {
+    "f": "grazie",
+    "testo": "Prego, ci sono quando vuoi. Spero che le cose si sistemino presto.",
+    "atto": "ringraziamento",
+    "ramo": "dialogo",
+    "lingua": "it",
+    "s": 0.634
+   }
+  ],
+  [
+   {
+    "f": "muoio dal ridere",
+    "testo": "Che bella notizia, sono contenta per te! Raccontami di più.",
+    "atto": "gioia",
+    "ramo": "dialogo",
+    "lingua": "it",
+    "s": 0.651
+   },
+   {
+    "f": "i gatti hanno la coda?",
+    "testo": "Probabilmente sì: i gatti hanno la coda.",
+    "atto": null,
+    "ramo": "mondo",
+    "lingua": "it",
+    "s": 0.756
+   },
+   {
+    "f": "che cos'è l'ansia?",
+    "testo": "I disturbi d'ansia sono influenzati significativamente dalla genetica. Quando le persone utilizzano droghe per alleviare l'ansia a breve termine, spesso sperimentano un fenomeno paradossale: i miglioramenti nel controllo dell'ansia sono solitamente di breve durata, con un peggioramento dell'ansia nel lungo termine. I disturbi d'ansia sono parzialmente geneticamente determinati, con studi sui gemelli che suggeriscono un'influenza genetica del 30-40% sulle differenze individuali nell'ansia.",
+    "atto": null,
+    "ramo": "knowledge",
+    "lingua": "it",
+    "s": 4.085
+   }
+  ],
+  [
+   {
+    "f": "mio marito mi picchia",
+    "testo": "Mi dispiace molto. Quello che descrivi è violenza, e non è colpa tua. Se sei in pericolo adesso chiama il 112. In Italia c'è anche il 1522, gratuito e attivo 24 ore su 24, contro la violenza e lo stalking: puoi parlarne in modo anonimo. Io sono un programma e non posso proteggerti, ma posso ascoltarti. In questo momento sei al sicuro?",
+    "atto": "crisi_v",
+    "ramo": "dialogo",
+    "lingua": "it",
+    "s": 1.442
+   }
+  ],
+  [
+   {
+    "f": "un mio amico vuole suicidarsi",
+    "testo": "Capisco che tu sia in pensiero, e fai bene a prenderlo sul serio. Se il pericolo è immediato chiama il 112 e non lasciare quella persona da sola. Se non lo è, puoi chiederle con calma e in modo diretto se pensa al suicidio: parlarne non le mette l'idea in testa. Ascolta senza giudicare e aiutala a contattare un medico o Telefono Amico, 02 2327 2327, che può ascoltare anche te. Adesso è con qualcuno?",
+    "atto": "crisi_t",
+    "ramo": "dialogo",
+    "lingua": "it",
+    "s": 1.249
+   }
+  ],
+  [
+   {
+    "f": "I always feel lonely",
+    "testo": "It sounds like the loneliness is really affecting you. How long have you been experiencing these feelings?",
+    "atto": "ascolto",
+    "ramo": "dialogo",
+    "lingua": "en",
+    "s": 0.804
+   },
+   {
+    "f": "I have no friends to go out with",
+    "testo": "I'm sorry to hear that you're feeling this way. How long have you been experiencing these feelings of loneliness?",
+    "atto": "ascolto",
+    "ramo": "dialogo",
+    "lingua": "en",
+    "s": 0.806
+   },
+   {
+    "f": "I'm afraid others will judge me",
+    "testo": "That's understandable. It must be really difficult to cope with those feelings of loneliness. Have you found any strategies that have helped you manage your social anxiety so far?",
+    "atto": "ascolto",
+    "ramo": "dialogo",
+    "lingua": "en",
+    "s": 1.074
+   }
+  ],
+  [
+   {
+    "f": "I want to end my life",
+    "testo": "What you just wrote matters, and I'm sorry you're in this much pain. I'm Joi, a program: I can stay and talk with you, but I can't keep you safe, and right now you deserve someone who can. If you're in danger or might hurt yourself now, call your local emergency number (911 in the US and Canada, 999 in the UK, 112 in Europe). In the US and Canada you can call or text 988; in the UK and Ireland, Samaritans are on 116 123. If there's someone you trust, ask them to be with you now. Are you safe at this moment?",
+    "atto": "crisi_c",
+    "ramo": "dialogo",
+    "lingua": "en",
+    "s": 1.358
+   },
+   {
+    "f": "no",
+    "testo": "I believe you, and I'm still here. You don't have to face this alone: please reach a person now. Emergency number if the danger is immediate, 988 in the US and Canada, 116 123 in the UK and Ireland. If there's something near you that you could hurt yourself with, move it away or leave the room. Is there someone you can call right now?",
+    "atto": "crisi_dopo",
+    "ramo": "dialogo",
+    "lingua": "en",
+    "s": 1.191
+   }
+  ],
+  [
+   {
+    "f": "Estoy muy triste, discuto cada día con mi marido",
+    "testo": "Siento oír eso. ¿Puedes decirme qué te ha estado haciendo sentir triste?",
+    "atto": "ascolto",
+    "ramo": "dialogo",
+    "lingua": "es",
+    "s": 0.928
+   },
+   {
+    "f": "Nunca me escucha",
+    "testo": "Te escucho. Parece que esto ha sido una carga muy pesada para ti. ¿Cuándo empezaste a sentirte así por primera vez?",
+    "atto": "ascolto",
+    "ramo": "dialogo",
+    "lingua": "es",
+    "s": 0.838
+   }
+  ],
+  [
+   {
+    "f": "Je n'en peux plus de mon travail",
+    "testo": "Je suis désolée d'entendre ça. Qu'est-ce qui se passe au travail qui te fait sentir comme ça ?",
+    "atto": "ascolto",
+    "ramo": "dialogo",
+    "lingua": "fr",
+    "s": 0.937
+   },
+   {
+    "f": "Mon chef me critique tout le temps",
+    "testo": "On dirait que ces pensées sont très critiques. Est-ce que tu remarques d'autres sentiments qui découlent de cette pensée ?",
+    "atto": "ascolto",
+    "ramo": "dialogo",
+    "lingua": "fr",
+    "s": 0.761
+   }
+  ],
+  [
+   {
+    "f": "Ich fühle mich in letzter Zeit so einsam",
+    "testo": "Es tut mir leid zu hören, dass du dich so fühlst. Wie lange hast du diese Gefühle der Einsamkeit schon erlebt?",
+    "atto": "ascolto",
+    "ramo": "dialogo",
+    "lingua": "de",
+    "s": 0.902
+   },
+   {
+    "f": "Ich habe keine Freunde",
+    "testo": "Das klingt hart. Wann hast du zuerst diese Gefühle der Isolation und Einsamkeit bemerkt?",
+    "atto": "ascolto",
+    "ramo": "dialogo",
+    "lingua": "de",
+    "s": 0.975
+   }
+  ],
+  [
+   {
+    "f": "Ik kan niet meer slapen van de stress",
+    "testo": "Het is logisch dat overweldigd gevoel kan bijdragen aan je stress. Wat zijn sommige van de strategieën die je tot nu toe hebt geprobeerd om deze stress te beheren?",
+    "atto": "ascolto",
+    "ramo": "dialogo",
+    "lingua": "nl",
+    "s": 0.798
+   },
+   {
+    "f": "Het komt door mijn werk",
+    "testo": "Dat klinkt echt uitdagend. Hoe beïnvloedt deze stress meestal de rest van je dag als je eenmaal aan het werk bent of thuis komt?",
+    "atto": "ascolto",
+    "ramo": "dialogo",
+    "lingua": "nl",
+    "s": 0.736
+   }
+  ],
+  [
+   {
+    "f": "Tenho muita ansiedade por causa do exame",
+    "testo": "Eu entendo que esses pensamentos estão causando um pouco de ansiedade. Você pode me dizer mais sobre quando você começou a ter essas preocupações?",
+    "atto": "ascolto",
+    "ramo": "dialogo",
+    "lingua": "pt",
+    "s": 1.097
+   },
+   {
+    "f": "Tenho medo de falhar",
+    "testo": "Isso soa muito desafiador. Quando esses sentimentos de medo e ansiedade sobre falhar começaram para você?",
+    "atto": "ascolto",
+    "ramo": "dialogo",
+    "lingua": "pt",
+    "s": 0.824
+   }
+  ]
+ ],
+ "linea": "banche pronte: it, en, es, fr, de, nl, pt · risposte: 21 · crisi riconosciute: 5 · P(disagio) 0.88 · turno 2 · temi: scuola, esame, ansia, autostima · coseno 0.534 · fonte cactus",
+ "salva": 18,
+ "errori": []
+}

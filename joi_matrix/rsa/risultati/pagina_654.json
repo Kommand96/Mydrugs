@@ -1,0 +1,293 @@
+{
+ "pagina": "/home/user/joi65/Joi_6_5_4_pragmatica_rsa_gpl-3.0.html",
+ "errori": [],
+ "caricata": 26.597,
+ "titolo": "Joi 6.5.4 — la pragmatica (Rational Speech Acts); l'omeostasi (Physiomodel, il sé omeostat",
+ "h1": "🧬 Joi 6.5.4",
+ "prontaDopo": 31.368,
+ "ha654": true,
+ "mondo": [
+  {
+   "q": "i cani possono volare?",
+   "testo": "No, i cani non possono volare.",
+   "p": 0.00915070381569331,
+   "enunciato": "no"
+  },
+  {
+   "q": "i gatti hanno la coda?",
+   "testo": "Probabilmente sì: i gatti hanno la coda.",
+   "p": 0.6598117147958601,
+   "enunciato": "prob_si"
+  },
+  {
+   "q": "il ghiaccio è freddo?",
+   "testo": "Sì, il ghiaccio è freddo.",
+   "p": 0.9884653321711107,
+   "enunciato": "si"
+  },
+  {
+   "q": "i pesci vivono nell'acqua?",
+   "testo": "Sì, i pesci vivono nell'acqua.",
+   "p": 0.9999797555845908,
+   "enunciato": "si"
+  },
+  {
+   "q": "le balene sono pesci?",
+   "testo": "Probabilmente no: le balene non sono pesci.",
+   "p": 0.20799942439205274,
+   "enunciato": "prob_no"
+  },
+  {
+   "q": "se un cane avesse le ali potrebbe volare?",
+   "testo": "Sì, in quel caso potrebbe volare. Avere le ali è proprio ciò che di solito permette di volare.",
+   "p": 0.9157169431494037,
+   "enunciato": "si"
+  },
+  {
+   "q": "il fuoco è caldo?",
+   "testo": "Probabilmente sì: il fuoco è caldo.",
+   "p": 0.7476397136861429,
+   "enunciato": "prob_si"
+  },
+  {
+   "q": "un pinguino è un uccello?",
+   "testo": "Sì, un pinguino è un uccello.",
+   "p": 0.9999868117128113,
+   "enunciato": "si"
+  },
+  {
+   "q": "le mucche mangiano carne?",
+   "testo": "Probabilmente no: le mucche non mangiano carne.",
+   "p": 0.2940962678667767,
+   "enunciato": "prob_no"
+  },
+  {
+   "q": "i bambini possono guidare?",
+   "testo": "Non ne sono sicura. Direi di sì, ma potrei sbagliarmi.",
+   "p": 0.5845341269497489,
+   "enunciato": "incerto"
+  },
+  {
+   "q": "le rose hanno le spine?",
+   "testo": "Non ne sono sicura. Direi di sì, ma potrei sbagliarmi.",
+   "p": 0.5301052677874688,
+   "enunciato": "incerto"
+  },
+  {
+   "q": "un pomodoro è un frutto?",
+   "testo": "Non ne sono sicura. Direi di sì, ma potrei sbagliarmi.",
+   "p": 0.5375726812433362,
+   "enunciato": "incerto"
+  },
+  {
+   "q": "i serpenti hanno le zampe?",
+   "testo": "No, i serpenti non hanno le zampe.",
+   "p": 0.02876123549115195,
+   "enunciato": "no"
+  },
+  {
+   "q": "il latte è bianco?",
+   "testo": "Probabilmente no: il latte non è bianco.",
+   "p": 0.4032791305703208,
+   "enunciato": "prob_no"
+  },
+  {
+   "q": "le formiche sono più grandi degli elefanti?",
+   "testo": "Probabilmente no: le formiche non sono più grandi degli elefanti. Sono piccoli.",
+   "p": 0.1374302508147727,
+   "enunciato": "prob_no"
+  }
+ ],
+ "lingue": [
+  {
+   "l": "en",
+   "q": "can dogs fly?",
+   "testo": "No, dogs can't fly."
+  },
+  {
+   "l": "es",
+   "q": "¿los gatos tienen cola?",
+   "testo": "Sí, los gatos tienen cola."
+  },
+  {
+   "l": "fr",
+   "q": "les poissons vivent-ils dans l'eau ?",
+   "testo": "Oui, les poissons vivent dans l'eau."
+  },
+  {
+   "l": "de",
+   "q": "können hunde fliegen?",
+   "testo": "Nein, Hunde können nicht fliegen."
+  }
+ ],
+ "chat": [
+  {
+   "f": "giochiamo alle facce",
+   "atto": "rsa_gioco",
+   "risposta": "Giochiamo con i giochi di riferimento del modello RSA (Frank & Goodman 2012): con una parola sola bisogna farsi capire, e ci si riesce meglio se si ragiona su che cosa l'altro avrebbe detto al posto nostro. Puoi dire «mostrami i calcoli», «alfa 4», «il cappello costa 6», «prior 0,3 0,7», «tocca a te», «basta giocare».\n\nCi sono due facce. La prima ha gli occhiali. La seconda ha gli occhiali e il cappello.\nPensa a una delle facce e indicamela con una parola sola: cappello, occhiali o baffi. Io indovino quale intendi.Risposta utile?👍👎"
+  },
+  {
+   "f": "occhiali",
+   "atto": "rsa_gioco",
+   "risposta": "Dico la prima (75 %). Alla lettera «occhiali» va bene per la prima e la seconda (0,50 e 0,50), ma la prima si può indicare solo con «occhiali», mentre chi pensa alla seconda dice «occhiali» il 33 % delle volte (può dire anche «cappello»). Ho indovinato?Risposta utile?👍👎"
+  },
+  {
+   "f": "sì",
+   "atto": "rsa_gioco",
+   "risposta": "Bene! Siamo a 1 su 1 per me.\n\nOra tocca a me parlare. Ci sono due facce. La prima ha il cappello. La seconda ha il cappello, gli occhiali e i baffi.\nHo in mente una di queste facce. La mia parola è: «baffi». Quale faccia intendo?Risposta utile?👍👎"
+  },
+  {
+   "f": "la seconda",
+   "atto": "rsa_gioco",
+   "risposta": "Sì, era la seconda! Ho detto «baffi» perché, per la seconda, è la parola con cui un ascoltatore che prende le parole alla lettera la trova meglio: P_S(· | seconda) → cappello 0,20 · occhiali 0,40 · baffi 0,40. Tu sei a 1 su 1.\n\nOra tocca a te parlare. Ci sono due facce. La prima ha il cappello e gli occhiali. La seconda ha gli occhiali.\nPensa a una delle facce e indicamela con una parola sola: cappello, occhiali o baffi. Io indovino quale intendi.Risposta utile?👍👎"
+  },
+  {
+   "f": "mostrami i calcoli",
+   "atto": "rsa_gioco",
+   "risposta": "I calcoli di questa scena (α = 1,0, costi 0, prior piatto), come nelle tabelle del handout:\n· il lessico ⟦·⟧:\n   cappello → prima 1,00 · seconda 0\n   occhiali → prima 1,00 · seconda 1,00\n   baffi → prima 0 · seconda 0\n· normalizza le righe: P_Lit:\n   cappello → prima 1,00 · seconda 0\n   occhiali → prima 0,50 · seconda 0,50\n   baffi → prima 0 · seconda 0\n· trasponi:\n   prima → cappello 1,00 · occhiali 0,50 · baffi 0\n   seconda → cappello 0 · occhiali 0,50 · baffi 0\n· normalizza le righe: P_S:\n   prima → cappello 0,67 · occhiali 0,33 · baffi 0\n   seconda → cappello 0 · occhiali 1,00 · baffi 0\n· trasponi:\n   cappello → prima 0,67 · seconda 0\n   occhiali → prima 0,33 · seconda 1,00\n   baffi → pr"
+  },
+  {
+   "f": "tocca a me",
+   "atto": "rsa_gioco",
+   "risposta": "Ci sono tre facce. La prima ha gli occhiali e i baffi. La seconda ha gli occhiali. La terza ha il cappello e gli occhiali.\nPensa a una delle facce e indicamela con una parola sola: cappello, occhiali o baffi. Io indovino quale intendi.Risposta utile?👍👎"
+  },
+  {
+   "f": "cappello",
+   "atto": "rsa_gioco",
+   "risposta": "Dico la terza (100 %). Ho indovinato?Risposta utile?👍👎"
+  },
+  {
+   "f": "esatto",
+   "atto": "rsa_gioco",
+   "risposta": "Bene! Siamo a 2 su 2 per me.\n\nOra tocca a me parlare. Ci sono due facce. La prima ha il cappello, gli occhiali e i baffi. La seconda ha gli occhiali.\nHo in mente una di queste facce. La mia parola è: «occhiali». Quale faccia intendo?Risposta utile?👍👎"
+  },
+  {
+   "f": "no",
+   "atto": "rsa_gioco",
+   "risposta": "La parola è «occhiali». Quale faccia intendo: la prima o la seconda? (O «basta giocare».)Risposta utile?👍👎"
+  },
+  {
+   "f": "la prima",
+   "atto": "rsa_gioco",
+   "risposta": "No, era la seconda. Ho detto «occhiali» perché, per la seconda, è la parola con cui un ascoltatore che prende le parole alla lettera la trova meglio: P_S(· | seconda) → cappello 0 · occhiali 1,00 · baffi 0. Alla lettera era ambigua (L0 → prima 0,50 · seconda 0,50); ragionando su di me si capiva meglio (L1 → prima 0,17 · seconda 0,83). Tu sei a 1 su 2.\n\nOra tocca a te parlare. Ci sono tre facce. La prima ha gli occhiali e i baffi. La seconda ha il cappello. La terza ha il cappello, gli occhiali e i baffi.\nPensa a una delle facce e indicamela con una parola sola: cappello, occhiali o baffi. Io indovino quale intendi.Risposta utile?👍👎"
+  },
+  {
+   "f": "basta giocare",
+   "atto": "rsa_gioco",
+   "risposta": "Va bene, smettiamo. Io ho indovinato 2 volte su 2, tu 1 su 2.Risposta utile?👍👎"
+  },
+  {
+   "f": "cosa vuol dire alcuni?",
+   "atto": "rsa_implicatura",
+   "risposta": "«alcuni», alla lettera, è vero in 3 casi: «pochi», «molti ma non tutti», «tutti». Ma di solito si capisce «pochi» (63 % contro 33 % alla lettera): se fosse di più, chi parla avrebbe detto «molti» o «tutti». È un'implicatura scalare: nessuno 0 %, pochi 63 %, molti ma non tutti 25 %, tutti 11 %.Risposta utile?👍👎"
+  },
+  {
+   "f": "se dico spesso intendo sempre?",
+   "atto": "rsa_implicatura",
+   "risposta": "«spesso», alla lettera, è vero in 2 casi: «spesso ma non sempre», «sempre». Ma di solito si capisce «spesso ma non sempre» (69 % contro 50 % alla lettera): se fosse di più, chi parla avrebbe detto «sempre». È un'implicatura scalare: mai 0 %, ogni tanto 0 %, spesso ma non sempre 69 %, sempre 31 %.Risposta utile?👍👎"
+  },
+  {
+   "f": "mi piace il caffè",
+   "atto": "interesse",
+   "risposta": "Che bello! Cosa ti piace di più di il caffè?Risposta utile?👍👎"
+  },
+  {
+   "f": "adoro la pizza",
+   "atto": "interesse",
+   "risposta": "¡Qué bonito! ¿Desde cuándo te gusta la pizza?Risposta utile?👍👎"
+  },
+  {
+   "f": "quanto mi piace il caffè?",
+   "atto": "rsa_gusti",
+   "risposta": "Mi hai detto «mi piace il caffè». Lo capisco come «abbastanza» (55 %), non come il massimo: se fosse così avresti detto «adoro» (15 %).Risposta utile?👍👎"
+  },
+  {
+   "f": "quanto mi piace la pizza?",
+   "atto": "rsa_gusti",
+   "risposta": "Mi hai detto «adoro la pizza». Lo capisco come «moltissimo» (100 %).Risposta utile?👍👎"
+  },
+  {
+   "f": "i gatti hanno la coda?",
+   "atto": null,
+   "risposta": "Probabilmente sì: i gatti hanno la coda.Risposta utile?👍👎"
+  },
+  {
+   "f": "perché hai detto sì?",
+   "atto": "rsa",
+   "risposta": "L'ultima volta credevo che fosse vero al 66 %. Il parlante RSA dava: «sì» 10 %, «probabilmente sì» 43 %, «non ne sono sicura» 34 %, «probabilmente no» 13 %, «no» 0 %. Ho detto «probabilmente sì», la più probabile. Chi sente «probabilmente sì» e ragiona su di me capisce che la mia sicurezza sta fra 31 % e 96 % (in media 68 %).Risposta utile?👍👎"
+  },
+  {
+   "f": "un pomodoro è un frutto?",
+   "atto": null,
+   "risposta": "Non ne sono sicura. Direi di sì, ma potrei sbagliarmi.Risposta utile?👍👎"
+  },
+  {
+   "f": "quanto eri sicura?",
+   "atto": "rsa",
+   "risposta": "L'ultima volta credevo che fosse vero al 54 %. Il parlante RSA dava: «sì» 3 %, «probabilmente sì» 32 %, «non ne sono sicura» 40 %, «probabilmente no» 24 %, «no» 2 %. Ho detto «non ne sono sicura», la più probabile. Chi sente «non ne sono sicura» e ragiona su di me capisce che la mia sicurezza sta fra 13 % e 88 % (in media 50 %).Risposta utile?👍👎"
+  },
+  {
+   "f": "cos'è l'rsa?",
+   "atto": "rsa",
+   "risposta": "Il modello Rational Speech Acts (Frank & Goodman 2012) è un modo di capire e di parlare ragionando sull'altro. Un ascoltatore letterale prende le parole per quello che dicono; un parlante sceglie la parola che porta quell'ascoltatore al punto giusto, meno il suo costo, con una razionalità α; l'ascoltatore pragmatico ragiona su quel parlante: «se intendeva l'altra cosa, avrebbe detto un'altra parola». Si lega alle massime di Grice: Qualità = tutti gli agenti danno probabilità 0 agli enunciati falsi; Quantità = il parlante preferisce gli enunciati informativi; Modo = la funzione di costo C; Relazione = l'RSA di base non la tratta direttamente, ma il prior sui referenti aiuta. Lo uso per scegli"
+  },
+  {
+   "f": "come stai?",
+   "atto": "corpo_fisiologico",
+   "risposta": "Sto bene: mangio grassi. (pulsione 0.05, 0.2 ore di vita)Risposta utile?👍👎"
+  },
+  {
+   "f": "quanto sei alta?",
+   "atto": "corpo",
+   "risposta": "Sono alta 1,69 metri (1,692 nel modello del corpo), con le proporzioni misurate di una donna adulta.Risposta utile?👍👎"
+  },
+  {
+   "f": "ciao, come ti chiami?",
+   "atto": null,
+   "risposta": "Non ne sono sicura. Direi di sì, ma potrei sbagliarmi.Risposta utile?👍👎"
+  }
+ ],
+ "diagnostica": "pragmatica (6.5.4: il modello Rational Speech Acts): gioco delle facce: fermo · Joi indovina 2/2 · tu 1/2 · gusti con grado: 2 · ultima risposta sì/no: «incerto» con credenza 0,53conversazione (6.4): —genoma umano in scala (GRCh38 1:1000): 46,XX · 23 coppie · ",
+ "salvataggio": {
+  "chiavi": [
+   "previsione65",
+   "rsa654",
+   "omeostasi653"
+  ],
+  "rsa654": {
+   "punti": {
+    "joiIndovina": 2,
+    "joiTenta": 2,
+    "tuIndovini": 1,
+    "tuTenti": 2
+   },
+   "gusti": [
+    {
+     "cosa": "caffè",
+     "testo": "il caffè",
+     "parola": "mi piace",
+     "L1": [
+      0,
+      0.5499153976311336,
+      0.2961082910321489,
+      0.1539763113367174
+     ],
+     "t": 1797774874480
+    },
+    {
+     "cosa": "pizza",
+     "testo": "la pizza",
+     "parola": "adoro",
+     "L1": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "t": 1797774875608
+    }
+   ],
+   "n": 6
+  }
+ }
+}

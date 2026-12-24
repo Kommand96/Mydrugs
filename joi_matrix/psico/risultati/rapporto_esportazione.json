@@ -1,0 +1,361 @@
+{
+ "lingue": [
+  "it",
+  "en",
+  "es",
+  "fr",
+  "de",
+  "nl",
+  "pt"
+ ],
+ "disagio_val": {
+  "it": {
+   "AUC": 0.9810932453297783,
+   "presi": 0.9007981755986317,
+   "falsi": 0.05001029018316526
+  },
+  "en": {
+   "AUC": 0.9887323165365748,
+   "presi": 0.9444024205748865,
+   "falsi": 0.05001515610791149
+  },
+  "es": {
+   "AUC": 0.9831966482023022,
+   "presi": 0.917298937784522,
+   "falsi": 0.05001537357794404
+  },
+  "fr": {
+   "AUC": 0.9806430092960705,
+   "presi": 0.8998095238095238,
+   "falsi": 0.05009276437847866
+  },
+  "de": {
+   "AUC": 0.9783388282732448,
+   "presi": 0.8785578747628083,
+   "falsi": 0.05
+  },
+  "nl": {
+   "AUC": 0.9802177706597173,
+   "presi": 0.8957291265871489,
+   "falsi": 0.05002066969822241
+  },
+  "pt": {
+   "AUC": 0.9824680552472029,
+   "presi": 0.907744874715262,
+   "falsi": 0.05000509216824524
+  }
+ },
+ "temi_val": {
+  "lavoro": {
+   "AUC": 0.9853826442156859,
+   "soglia": 0.7975530028343201,
+   "precisione": 0.8001068830490112,
+   "richiamo": 0.558686322075014
+  },
+  "soldi": {
+   "AUC": 0.9885797479385063,
+   "soglia": 0.44182974100112915,
+   "precisione": 0.800000011920929,
+   "richiamo": 0.7378640776699029
+  },
+  "scuola": {
+   "AUC": 0.98901424132892,
+   "soglia": 0.4706639051437378,
+   "precisione": 0.800000011920929,
+   "richiamo": 0.8220483157536577
+  },
+  "coppia": {
+   "AUC": 0.9931052865563914,
+   "soglia": 0.4824424088001251,
+   "precisione": 0.8002318143844604,
+   "richiamo": 0.7950095969289828
+  },
+  "esame": {
+   "AUC": 0.9835010987736188,
+   "soglia": 0.5364353656768799,
+   "precisione": 0.800000011920929,
+   "richiamo": 0.5809379727685325
+  },
+  "rottura": {
+   "AUC": 0.9962379904866018,
+   "soglia": 0.4787580966949463,
+   "precisione": 0.800000011920929,
+   "richiamo": 0.6379928315412187
+  },
+  "madre": {
+   "AUC": 0.9989978408374625,
+   "soglia": 0.38976359367370605,
+   "precisione": 0.8007472157478333,
+   "richiamo": 0.886896551724138
+  },
+  "padre": {
+   "AUC": 0.998034977508634,
+   "soglia": 0.5381932258605957,
+   "precisione": 0.800000011920929,
+   "richiamo": 0.7905604719764012
+  },
+  "genitori": {
+   "AUC": 0.9989334819926932,
+   "soglia": 0.5732447504997253,
+   "precisione": 0.8007518649101257,
+   "richiamo": 0.817658349328215
+  },
+  "fratelli": {
+   "AUC": 0.9987372771404289,
+   "soglia": 0.46705445647239685,
+   "precisione": 0.800000011920929,
+   "richiamo": 0.7802690582959642
+  },
+  "nonni": {
+   "AUC": 0.9985179766552222,
+   "soglia": 0.8394843935966492,
+   "precisione": 0.8157894611358643,
+   "richiamo": 0.34065934065934067
+  },
+  "famiglia": {
+   "AUC": 0.9945886392328025,
+   "soglia": 0.125810444355011,
+   "precisione": 0.800000011920929,
+   "richiamo": 0.928
+  },
+  "figli": {
+   "AUC": 0.9945654973862827,
+   "soglia": 0.831135094165802,
+   "precisione": 0.800613522529602,
+   "richiamo": 0.42028985507246375
+  },
+  "amici": {
+   "AUC": 0.9984569557750107,
+   "soglia": 0.12167046219110489,
+   "precisione": 0.7998595237731934,
+   "richiamo": 0.9878577623590633
+  },
+  "solitudine": {
+   "AUC": 0.9936716936401875,
+   "soglia": 0.49004819989204407,
+   "precisione": 0.8001306056976318,
+   "richiamo": 0.8533611981887844
+  },
+  "capo": {
+   "AUC": 0.9984093237173013,
+   "soglia": 0.6634774208068848,
+   "precisione": 0.800000011920929,
+   "richiamo": 0.822429906542056
+  },
+  "lutto": {
+   "AUC": 0.9843623604231754,
+   "soglia": 0.8628146648406982,
+   "precisione": 0.8039215803146362,
+   "richiamo": 0.24924012158054712
+  },
+  "ansia": {
+   "AUC": 0.9950825561870199,
+   "soglia": 0.2283717840909958,
+   "precisione": 0.800015926361084,
+   "richiamo": 0.9778145373163375
+  },
+  "umore": {
+   "AUC": 0.9920527938874599,
+   "soglia": 0.49059146642684937,
+   "precisione": 0.8002136945724487,
+   "richiamo": 0.8075471698113208
+  },
+  "rabbia": {
+   "AUC": 0.9880669892771334,
+   "soglia": 0.54863041639328,
+   "precisione": 0.800000011920929,
+   "richiamo": 0.7249266862170088
+  },
+  "sonno": {
+   "AUC": 0.9925146804572694,
+   "soglia": 0.38482579588890076,
+   "precisione": 0.8001419901847839,
+   "richiamo": 0.8794381584081155
+  },
+  "autostima": {
+   "AUC": 0.989295027525632,
+   "soglia": 0.5262483954429626,
+   "precisione": 0.800000011920929,
+   "richiamo": 0.8248162094315941
+  },
+  "corpo": {
+   "AUC": 0.9908053185209588,
+   "soglia": 0.5580835938453674,
+   "precisione": 0.800000011920929,
+   "richiamo": 0.7467411545623837
+  },
+  "salute": {
+   "AUC": 0.9898311824117453,
+   "soglia": 0.7208935022354126,
+   "precisione": 0.8004509806632996,
+   "richiamo": 0.5354449472096531
+  },
+  "dipendenze": {
+   "AUC": 0.9756054996338014,
+   "soglia": 0.9,
+   "precisione": 0.7592592835426331,
+   "richiamo": 0.12424242424242424
+  },
+  "identita": {
+   "AUC": 0.9764278320944391,
+   "soglia": 0.4414787292480469,
+   "precisione": 0.800000011920929,
+   "richiamo": 0.6132404181184669
+  },
+  "trauma": {
+   "AUC": 0.9879922731395253,
+   "soglia": 0.6219584941864014,
+   "precisione": 0.805084764957428,
+   "richiamo": 0.521978021978022
+  }
+ },
+ "banche": {
+  "it": {
+   "risposte": 5995,
+   "fonti": {
+    "cactus": 5809,
+    "counsel": 61,
+    "mentalchat": 90,
+    "mentalchat_colloqui": 35
+   },
+   "scarti": {
+    "filtro": 33951,
+    "genere_dell_utente": 649,
+    "particolari_mai_detti": 2224,
+    "forma_di_cortesia": 237,
+    "ritraduzione_lontana": 40,
+    "scartati_a_mano": 213,
+    "congedo": 17
+   }
+  },
+  "en": {
+   "risposte": 6928,
+   "fonti": {
+    "cactus": 6706,
+    "counsel": 75,
+    "mentalchat": 102,
+    "mentalchat_colloqui": 45
+   },
+   "scarti": {
+    "filtro": 33951,
+    "particolari_mai_detti": 2228,
+    "scartati_a_mano": 222,
+    "congedo": 21
+   }
+  },
+  "es": {
+   "risposte": 5903,
+   "fonti": {
+    "cactus": 5695,
+    "counsel": 69,
+    "mentalchat": 99,
+    "mentalchat_colloqui": 40
+   },
+   "scarti": {
+    "filtro": 33951,
+    "particolari_mai_detti": 2227,
+    "forma_di_cortesia": 712,
+    "genere_dell_utente": 288,
+    "ritraduzione_lontana": 9,
+    "scartati_a_mano": 221,
+    "congedo": 19
+   }
+  },
+  "fr": {
+   "risposte": 5940,
+   "fonti": {
+    "cactus": 5748,
+    "counsel": 69,
+    "mentalchat": 82,
+    "mentalchat_colloqui": 41
+   },
+   "scarti": {
+    "filtro": 33951,
+    "particolari_mai_detti": 2218,
+    "forma_di_cortesia": 820,
+    "genere_dell_utente": 86,
+    "ritraduzione_lontana": 91,
+    "scartati_a_mano": 214,
+    "congedo": 19
+   }
+  },
+  "de": {
+   "risposte": 6589,
+   "fonti": {
+    "cactus": 6379,
+    "counsel": 70,
+    "mentalchat": 98,
+    "mentalchat_colloqui": 42
+   },
+   "scarti": {
+    "filtro": 33951,
+    "particolari_mai_detti": 2226,
+    "forma_di_cortesia": 306,
+    "ritraduzione_lontana": 24,
+    "scartati_a_mano": 218,
+    "congedo": 20
+   }
+  },
+  "nl": {
+   "risposte": 6869,
+   "fonti": {
+    "cactus": 6648,
+    "counsel": 74,
+    "mentalchat": 102,
+    "mentalchat_colloqui": 45
+   },
+   "scarti": {
+    "filtro": 33951,
+    "particolari_mai_detti": 2225,
+    "ritraduzione_lontana": 20,
+    "forma_di_cortesia": 13,
+    "scartati_a_mano": 216,
+    "congedo": 19
+   }
+  },
+  "pt": {
+   "risposte": 6548,
+   "fonti": {
+    "cactus": 6341,
+    "counsel": 69,
+    "mentalchat": 98,
+    "mentalchat_colloqui": 40
+   },
+   "scarti": {
+    "filtro": 33951,
+    "genere_dell_utente": 349,
+    "particolari_mai_detti": 2228,
+    "ritraduzione_lontana": 14,
+    "scartati_a_mano": 218,
+    "congedo": 16
+   }
+  }
+ },
+ "soglia_disagio": {
+  "it": 0.3242546617984772,
+  "en": 0.5219095945358276,
+  "es": 0.3068745732307434,
+  "fr": 0.3140047490596771,
+  "de": 0.35814163088798523,
+  "nl": 0.3188321590423584,
+  "pt": 0.31373780965805054
+ },
+ "soglia_seguito": {
+  "it": 0.09285961836576462,
+  "en": 0.13791266083717346,
+  "es": 0.08717536181211472,
+  "fr": 0.08549376577138901,
+  "de": 0.09564351290464401,
+  "nl": 0.09586705267429352,
+  "pt": 0.08813422918319702
+ },
+ "soglie": {
+  "it": 0.27454012632369995,
+  "en": 0.31023505330085754,
+  "es": 0.2801142632961273,
+  "fr": 0.2753891944885254,
+  "de": 0.2749389410018921,
+  "nl": 0.29032427072525024,
+  "pt": 0.2876066565513611
+ }
+}

@@ -1,0 +1,212 @@
+[
+ {
+  "prova": "elementi finiti contro il punzone piatto su semispazio (modulo ricostruito, kPa)",
+  "valore": 52.3,
+  "atteso": "50 ± 3",
+  "fonte": "JOHNSON85",
+  "superata": true,
+  "tipo": "verifica",
+  "nota": ""
+ },
+ {
+  "prova": "modulo efficace che cala con la dimensione del punzone (strati più morbidi in profondità)",
+  "valore": {
+   "0.25": 44.0,
+   "1.0": 17.0,
+   "4.0": 10.7
+  },
+  "atteso": "decrescente",
+  "fonte": "SKIN-02",
+  "superata": true,
+  "tipo": "validazione",
+  "nota": ""
+ },
+ {
+  "prova": "modulo efficace con punzoni di 1-4 mm (kPa)",
+  "valore": [
+   17.0,
+   10.7
+  ],
+  "atteso": "5-60 (indentazione in vivo, indicativo)",
+  "fonte": "SKIN-02",
+  "superata": true,
+  "tipo": "validazione",
+  "nota": ""
+ },
+ {
+  "prova": "strato corneo idratato più morbido (punzone 0,25 mm, kPa)",
+  "valore": [
+   47.9,
+   41.2
+  ],
+  "atteso": "secco > idratato",
+  "fonte": "SKIN-02",
+  "superata": true,
+  "tipo": "verifica",
+  "nota": ""
+ },
+ {
+  "prova": "neutralità: pelle a 28 °C di ambiente (calibrazione)",
+  "valore": 34.03,
+  "atteso": "34,0 ± 0,3",
+  "fonte": "HARDY38",
+  "superata": true,
+  "tipo": "verifica",
+  "nota": ""
+ },
+ {
+  "prova": "pelle a 20 °C di ambiente, nuda a riposo (°C)",
+  "valore": 29.96,
+  "atteso": "28,5-31,5",
+  "fonte": "HARDY38",
+  "superata": true,
+  "tipo": "validazione",
+  "nota": ""
+ },
+ {
+  "prova": "pelle a 25 °C di ambiente (°C)",
+  "valore": 32.33,
+  "atteso": "31-33,5",
+  "fonte": "HARDY38",
+  "superata": true,
+  "tipo": "validazione",
+  "nota": ""
+ },
+ {
+  "prova": "sudore assente a 25 °C, presente a 34 °C (g/m²/h)",
+  "valore": [
+   0.0,
+   2.0
+  ],
+  "atteso": "0 e > 0",
+  "fonte": "STOLWIJK71",
+  "superata": true,
+  "tipo": "validazione",
+  "nota": ""
+ },
+ {
+  "prova": "oggetto a 50 °C: giunzione sopra 43 °C (s) e impulsi nocicettivi",
+  "valore": [
+   2.15,
+   16
+  ],
+  "atteso": "sotto 2 s, impulsi > 0",
+  "fonte": "CATERINA97",
+  "superata": false,
+  "tipo": "verifica",
+  "nota": ""
+ },
+ {
+  "prova": "oggetto a 40 °C: nessun impulso nocicettivo",
+  "valore": 0,
+  "atteso": "0",
+  "fonte": "CATERINA97",
+  "superata": true,
+  "tipo": "verifica",
+  "nota": ""
+ },
+ {
+  "prova": "fibre del freddo attive a 32 °C e silenti a 38 °C (impulsi in 2 s)",
+  "valore": [
+   55,
+   0
+  ],
+  "atteso": ">0 e 0",
+  "fonte": "MCKEMY02",
+  "superata": true,
+  "tipo": "verifica",
+  "nota": ""
+ },
+ {
+  "prova": "TRPV1: probabilità di apertura a 37 e 48 °C",
+  "valore": [
+   0.125,
+   0.67
+  ],
+  "atteso": "< 0,2 e > 0,5",
+  "fonte": "CATERINA97+VOETS04",
+  "superata": true,
+  "tipo": "verifica",
+  "nota": ""
+ },
+ {
+  "prova": "frequenze migliori SA1 / RA1 / PC (Hz) e soglie (µm)",
+  "valore": {
+   "SA1": [
+    5,
+    19.879
+   ],
+   "RA1": [
+    20,
+    0.949
+   ],
+   "PC": [
+    250,
+    0.114
+   ]
+  },
+  "atteso": "SA1 ≤ 10; RA1 10-60; PC 150-350, soglia PC < 0,5 µm",
+  "fonte": "BOLANOWSKI88+JOHANSSON79",
+  "superata": true,
+  "tipo": "verifica",
+  "nota": "filtri stimati conoscendo le curve: coerenza, non prova indipendente"
+ },
+ {
+  "prova": "TEWL di base (calibrazione, g/m²/h)",
+  "valore": 6.0,
+  "atteso": "6",
+  "fonte": "PINNAGODA90",
+  "superata": true,
+  "tipo": "verifica",
+  "nota": ""
+ },
+ {
+  "prova": "portatrice di un allele FLG nullo: TEWL un po' più alta",
+  "valore": 1.27,
+  "atteso": "1,0-1,6 x",
+  "fonte": "PALMER06+KEZIC08",
+  "superata": true,
+  "tipo": "validazione",
+  "nota": ""
+ },
+ {
+  "prova": "barriera di tipo atopico (ceramidi -40% + FLG nullo): TEWL",
+  "valore": 16.8,
+  "atteso": "1,5-4 x normale (circa 9-25)",
+  "fonte": "BOUWSTRA06",
+  "superata": true,
+  "tipo": "validazione",
+  "nota": ""
+ },
+ {
+  "prova": "tempo di ricambio dell'epidermide (giorni)",
+  "valore": 43.3,
+  "atteso": "28-60",
+  "fonte": "WEINSTEIN84",
+  "superata": true,
+  "tipo": "validazione",
+  "nota": "solo la desquamazione è calibrata (16 strati di corneo)"
+ },
+ {
+  "prova": "strutture delle molecole: massa calcolata = massa di riferimento",
+  "valore": "18/18",
+  "atteso": "tutte",
+  "fonte": "PUBCHEM",
+  "superata": true,
+  "tipo": "verifica",
+  "nota": ""
+ },
+ {
+  "prova": "MC1R meno attivo -> più feomelanina (frazione di eumelanina)",
+  "valore": [
+   0.74,
+   0.643,
+   0.557
+  ],
+  "atteso": "decrescente",
+  "fonte": "ITO08",
+  "superata": true,
+  "tipo": "validazione",
+  "nota": ""
+ }
+]

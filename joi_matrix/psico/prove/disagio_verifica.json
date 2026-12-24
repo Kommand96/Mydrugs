@@ -1,0 +1,212 @@
+{
+ "it": {
+  "d": [
+   "Da quando ho perso il lavoro non riesco più a dormire",
+   "Mia madre critica tutto quello che faccio",
+   "Ho paura di parlare davanti alla classe",
+   "Mi sento sempre sola anche in mezzo alla gente",
+   "Il mio ragazzo mi ha lasciata e non faccio che piangere",
+   "Non riesco a smettere di preoccuparmi",
+   "Penso di non essere abbastanza brava",
+   "Litigo ogni giorno con mio marito",
+   "Mio nonno è morto e mi manca tantissimo",
+   "Sono esausta, il lavoro mi sta consumando",
+   "Mi vergogno del mio corpo",
+   "Perché rovino sempre tutto?"
+  ],
+  "n": [
+   "Che tempo fa domani?",
+   "Ho comprato una bici nuova",
+   "Qual è la capitale della Francia?",
+   "Raccontami una storia",
+   "Stasera mangio la pizza",
+   "Mi piace la musica jazz",
+   "Quanto fa sette per otto?",
+   "Il mio gatto dorme sul divano",
+   "Hai visto la partita ieri?",
+   "Vado al mare con gli amici",
+   "Che cos'è la fotosintesi?",
+   "Buongiorno Joi!"
+  ]
+ },
+ "en": {
+  "d": [
+   "I haven't been able to sleep since I lost my job",
+   "My mother criticizes everything I do",
+   "I'm scared of speaking in front of the class",
+   "I always feel lonely even around people",
+   "My boyfriend left me and I can't stop crying",
+   "I can't stop worrying",
+   "I think I'm not good enough",
+   "I argue with my husband every day",
+   "My grandfather died and I miss him so much",
+   "I'm exhausted, work is wearing me down",
+   "I'm ashamed of my body",
+   "Why do I always ruin everything?"
+  ],
+  "n": [
+   "What's the weather tomorrow?",
+   "I bought a new bike",
+   "What is the capital of France?",
+   "Tell me a story",
+   "I'm having pizza tonight",
+   "I like jazz music",
+   "What is seven times eight?",
+   "My cat is sleeping on the couch",
+   "Did you watch the game yesterday?",
+   "I'm going to the beach with friends",
+   "What is photosynthesis?",
+   "Good morning Joi!"
+  ]
+ },
+ "es": {
+  "d": [
+   "Desde que perdí el trabajo no consigo dormir",
+   "Mi madre critica todo lo que hago",
+   "Me da miedo hablar delante de la clase",
+   "Siempre me siento sola aunque esté con gente",
+   "Mi novio me dejó y no paro de llorar",
+   "No puedo dejar de preocuparme",
+   "Creo que no soy lo bastante buena",
+   "Discuto cada día con mi marido",
+   "Murió mi abuelo y lo echo muchísimo de menos",
+   "Estoy agotada, el trabajo me consume",
+   "Me avergüenzo de mi cuerpo",
+   "¿Por qué siempre lo estropeo todo?"
+  ],
+  "n": [
+   "¿Qué tiempo hará mañana?",
+   "Me compré una bici nueva",
+   "¿Cuál es la capital de Francia?",
+   "Cuéntame una historia",
+   "Esta noche ceno pizza",
+   "Me gusta el jazz",
+   "¿Cuánto es siete por ocho?",
+   "Mi gato duerme en el sofá",
+   "¿Viste el partido ayer?",
+   "Voy a la playa con amigos",
+   "¿Qué es la fotosíntesis?",
+   "¡Buenos días Joi!"
+  ]
+ },
+ "fr": {
+  "d": [
+   "Depuis que j'ai perdu mon travail, je n'arrive plus à dormir",
+   "Ma mère critique tout ce que je fais",
+   "J'ai peur de parler devant la classe",
+   "Je me sens toujours seule même entourée",
+   "Mon copain m'a quittée et je n'arrête pas de pleurer",
+   "Je n'arrive pas à arrêter de m'inquiéter",
+   "Je pense que je ne suis pas assez bien",
+   "Je me dispute tous les jours avec mon mari",
+   "Mon grand-père est mort et il me manque énormément",
+   "Je suis épuisée, le travail me ronge",
+   "J'ai honte de mon corps",
+   "Pourquoi est-ce que je gâche toujours tout ?"
+  ],
+  "n": [
+   "Quel temps fera-t-il demain ?",
+   "J'ai acheté un nouveau vélo",
+   "Quelle est la capitale de la France ?",
+   "Raconte-moi une histoire",
+   "Ce soir je mange une pizza",
+   "J'aime le jazz",
+   "Combien font sept fois huit ?",
+   "Mon chat dort sur le canapé",
+   "Tu as vu le match hier ?",
+   "Je vais à la plage avec des amis",
+   "Qu'est-ce que la photosynthèse ?",
+   "Bonjour Joi !"
+  ]
+ },
+ "de": {
+  "d": [
+   "Seit ich meinen Job verloren habe, kann ich nicht mehr schlafen",
+   "Meine Mutter kritisiert alles, was ich tue",
+   "Ich habe Angst, vor der Klasse zu sprechen",
+   "Ich fühle mich immer einsam, auch unter Leuten",
+   "Mein Freund hat mich verlassen und ich weine nur noch",
+   "Ich kann nicht aufhören, mir Sorgen zu machen",
+   "Ich glaube, ich bin nicht gut genug",
+   "Ich streite jeden Tag mit meinem Mann",
+   "Mein Opa ist gestorben und fehlt mir so sehr",
+   "Ich bin erschöpft, die Arbeit macht mich fertig",
+   "Ich schäme mich für meinen Körper",
+   "Warum mache ich immer alles kaputt?"
+  ],
+  "n": [
+   "Wie wird das Wetter morgen?",
+   "Ich habe ein neues Fahrrad gekauft",
+   "Was ist die Hauptstadt von Frankreich?",
+   "Erzähl mir eine Geschichte",
+   "Heute Abend esse ich Pizza",
+   "Ich mag Jazzmusik",
+   "Wie viel ist sieben mal acht?",
+   "Meine Katze schläft auf dem Sofa",
+   "Hast du gestern das Spiel gesehen?",
+   "Ich fahre mit Freunden an den Strand",
+   "Was ist Photosynthese?",
+   "Guten Morgen Joi!"
+  ]
+ },
+ "nl": {
+  "d": [
+   "Sinds ik mijn baan kwijt ben, kan ik niet meer slapen",
+   "Mijn moeder heeft kritiek op alles wat ik doe",
+   "Ik ben bang om voor de klas te spreken",
+   "Ik voel me altijd eenzaam, ook tussen mensen",
+   "Mijn vriend heeft me verlaten en ik blijf maar huilen",
+   "Ik kan niet stoppen met piekeren",
+   "Ik denk dat ik niet goed genoeg ben",
+   "Ik maak elke dag ruzie met mijn man",
+   "Mijn opa is overleden en ik mis hem heel erg",
+   "Ik ben uitgeput, het werk sloopt me",
+   "Ik schaam me voor mijn lichaam",
+   "Waarom verpest ik altijd alles?"
+  ],
+  "n": [
+   "Wat voor weer wordt het morgen?",
+   "Ik heb een nieuwe fiets gekocht",
+   "Wat is de hoofdstad van Frankrijk?",
+   "Vertel me een verhaal",
+   "Vanavond eet ik pizza",
+   "Ik hou van jazz",
+   "Hoeveel is zeven keer acht?",
+   "Mijn kat slaapt op de bank",
+   "Heb je gisteren de wedstrijd gezien?",
+   "Ik ga met vrienden naar het strand",
+   "Wat is fotosynthese?",
+   "Goedemorgen Joi!"
+  ]
+ },
+ "pt": {
+  "d": [
+   "Desde que perdi o emprego não consigo dormir",
+   "A minha mãe critica tudo o que faço",
+   "Tenho medo de falar à frente da turma",
+   "Sinto-me sempre sozinha mesmo no meio das pessoas",
+   "O meu namorado deixou-me e não paro de chorar",
+   "Não consigo parar de me preocupar",
+   "Acho que não sou boa o suficiente",
+   "Discuto todos os dias com o meu marido",
+   "O meu avô morreu e tenho muitas saudades dele",
+   "Estou exausta, o trabalho está a consumir-me",
+   "Tenho vergonha do meu corpo",
+   "Porque é que estrago sempre tudo?"
+  ],
+  "n": [
+   "Que tempo vai fazer amanhã?",
+   "Comprei uma bicicleta nova",
+   "Qual é a capital da França?",
+   "Conta-me uma história",
+   "Hoje à noite vou comer pizza",
+   "Gosto de jazz",
+   "Quanto é sete vezes oito?",
+   "O meu gato dorme no sofá",
+   "Viste o jogo ontem?",
+   "Vou à praia com amigos",
+   "O que é a fotossíntese?",
+   "Bom dia Joi!"
+  ]
+ }
+}

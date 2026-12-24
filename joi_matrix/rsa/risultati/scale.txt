@@ -1,0 +1,53 @@
+ok  quantità: «nessuno» alla lettera
+ok  quantità: «alcuni» → «pochi» — nessuno 0.00, pochi 0.63, molti ma non tutti 0.25, tutti 0.11
+ok  quantità: «molti» → «molti ma non tutti» — nessuno 0.00, pochi 0.00, molti ma non tutti 0.69, tutti 0.31
+ok  quantità: «tutti» alla lettera
+ok  frequenza: «mai» alla lettera
+ok  frequenza: «a volte» → «ogni tanto» — mai 0.00, ogni tanto 0.63, spesso ma non sempre 0.25, sempre 0.11
+ok  frequenza: «spesso» → «spesso ma non sempre» — mai 0.00, ogni tanto 0.00, spesso ma non sempre 0.69, sempre 0.31
+ok  frequenza: «sempre» alla lettera
+ok  certezza: «impossibile» alla lettera
+ok  certezza: «possibile» → «possibile ma non probabile» — impossibile 0.00, possibile ma non probabile 0.63, probabile ma non certo 0.25, certo 0.11
+ok  certezza: «probabile» → «probabile ma non certo» — impossibile 0.00, possibile ma non probabile 0.00, probabile ma non certo 0.69, certo 0.31
+ok  certezza: «certo» alla lettera
+ok  giudizio: «carino» → «carino» — carino 0.63, bello 0.25, bellissimo 0.11
+ok  giudizio: «bello» → «bello» — carino 0.00, bello 0.69, bellissimo 0.31
+ok  giudizio: «bellissimo» alla lettera
+ok  gradimento: «mi piace un po'» → «poco» — poco 0.56, abbastanza 0.24, molto 0.13, moltissimo 0.07
+ok  gradimento: «mi piace» → «abbastanza» — poco 0.00, abbastanza 0.55, molto 0.30, moltissimo 0.15
+ok  gradimento: «mi piace molto» → «molto» — poco 0.00, abbastanza 0.00, molto 0.66, moltissimo 0.34
+ok  gradimento: «adoro» alla lettera
+ok  «cosa vuol dire alcuni?» — «alcuni», alla lettera, è vero in 3 casi: «pochi», «molti ma
+ok  «che cosa significa qualche?» — «alcuni», alla lettera, è vero in 3 casi: «pochi», «molti ma
+ok  «se dico spesso intendo sempre?» — «spesso», alla lettera, è vero in 2 casi: «spesso ma non sem
+ok  «cosa capisci se dico che è possibile?» — «possibile», alla lettera, è vero in 3 casi: «possibile ma n
+ok  «cosa vuol dire probabile?» — «probabile», alla lettera, è vero in 2 casi: «probabile ma n
+ok  «cosa intendi se dico a volte?» — «a volte», alla lettera, è vero in 3 casi: «ogni tanto», «sp
+ok  «cosa vuol dire bellissimo?» — «bellissimo», alla lettera, è vero solo se è «bellissimo». N
+ok  «se dico bello intendo bellissimo?» — «bello», alla lettera, è vero in 2 casi: «bello», «bellissim
+ok  «cosa vuol dire mi piace un po'?» — «mi piace un po'», alla lettera, è vero in 4 casi: «poco», «
+ok  «cosa vuol dire mi piace molto?» — «mi piace molto», alla lettera, è vero in 2 casi: «molto», «
+ok  «cosa capisci se dico mi piace?» — «mi piace», alla lettera, è vero in 3 casi: «abbastanza», «m
+ok  «cosa vuol dire tutti?» — «tutti», alla lettera, è vero solo se è «tutti». Non c'è nie
+ok  «cosa significa nessuno?» — «nessuno», alla lettera, è vero solo se è «nessuno». Non c'è
+ok  «come stai?» passa al resto di Joi
+ok  «i cani possono volare?» passa al resto di Joi
+ok  «tutti i gatti hanno la coda?» passa al resto di Joi
+ok  «ciao» passa al resto di Joi
+ok  «mi piace il mare» passa al resto di Joi
+ok  «sì» passa al resto di Joi
+ok  «no» passa al resto di Joi
+ok  «la seconda» passa al resto di Joi
+ok  «occhiali» passa al resto di Joi
+ok  «quanto sei alta?» passa al resto di Joi
+ok  «ho mangiato alcuni biscotti» passa al resto di Joi
+ok  «mi piace il tè» → «mi piace», capito «abbastanza» — tè / mi piace
+ok  «mi piace un po' il jazz» → «mi piace un po'», capito «poco» — jazz / mi piace un po'
+ok  «mi piace molto il mare» → «mi piace molto», capito «molto» — mare / mi piace molto
+ok  «adoro la pizza» → «adoro», capito «moltissimo» — pizza / adoro
+ok  «amo i gatti» → «adoro», capito «moltissimo» — gatti / adoro
+ok  «mi piacciono tantissimo i libri» → «adoro», capito «moltissimo» — libri / adoro
+ok  «mi piace il cinema un sacco» → «adoro», capito «moltissimo» — cinema / adoro
+ok  «non mi piace il calcio» non viene ricordato come gusto
+
+51 riuscite, 0 fallite

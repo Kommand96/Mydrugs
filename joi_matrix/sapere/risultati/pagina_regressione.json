@@ -1,0 +1,806 @@
+{
+ "pagina": "/home/user/joi65/Joi_6_5_7_conoscenze_mixturevitae_conceptnet_gpl-3.0.html",
+ "errori": [],
+ "caricata": 30.319,
+ "prontaDopo": 35.979,
+ "haSFT": true,
+ "bancaIt": 79559,
+ "bancaItSecondi": 2.068,
+ "mondo": [
+  {
+   "q": "i cani possono volare?",
+   "testo": "No, i cani non possono volare.",
+   "p": 0.00915070381569331
+  },
+  {
+   "q": "i gatti hanno la coda?",
+   "testo": "Probabilmente sì: i gatti hanno la coda.",
+   "p": 0.6598117147958601
+  },
+  {
+   "q": "il ghiaccio è freddo?",
+   "testo": "Sì, il ghiaccio è freddo.",
+   "p": 0.9884653321711107
+  },
+  {
+   "q": "i pesci vivono nell'acqua?",
+   "testo": "Sì, i pesci vivono nell'acqua.",
+   "p": 0.9999797555845908
+  },
+  {
+   "q": "le balene sono pesci?",
+   "testo": "Probabilmente no: le balene non sono pesci.",
+   "p": 0.20799942439205274
+  },
+  {
+   "q": "se un cane avesse le ali potrebbe volare?",
+   "testo": "Sì, in quel caso potrebbe volare. Avere le ali è proprio ciò che di solito permette di volare.",
+   "p": 0.9157169431494037
+  },
+  {
+   "q": "il fuoco è caldo?",
+   "testo": "Probabilmente sì: il fuoco è caldo.",
+   "p": 0.7476397136861429
+  },
+  {
+   "q": "un pinguino è un uccello?",
+   "testo": "Sì, un pinguino è un uccello.",
+   "p": 0.9999868117128113
+  },
+  {
+   "q": "le mucche mangiano carne?",
+   "testo": "Probabilmente no: le mucche non mangiano carne.",
+   "p": 0.2940962678667767
+  },
+  {
+   "q": "i bambini possono guidare?",
+   "testo": "Non ne sono sicura. Direi di sì, ma potrei sbagliarmi.",
+   "p": 0.5845341269497489
+  },
+  {
+   "q": "le rose hanno le spine?",
+   "testo": "Non ne sono sicura. Direi di sì, ma potrei sbagliarmi.",
+   "p": 0.5301052677874688
+  },
+  {
+   "q": "un pomodoro è un frutto?",
+   "testo": "Non ne sono sicura. Direi di sì, ma potrei sbagliarmi.",
+   "p": 0.5375726812433362
+  }
+ ],
+ "chat": [
+  {
+   "f": "ciao",
+   "secondi": 1.066,
+   "usataSFT": false,
+   "risposta": "Ciao! Che piacere sentirti. Come stai?Risposta utile?👍👎",
+   "ramo": "dialogo",
+   "lingua": "it",
+   "usi": 0,
+   "sft": {
+    "cos": 0.513,
+    "soglia": 0.444,
+    "fiducia": true,
+    "pPro": 0,
+    "fonte": "personalita",
+    "lingua": "it"
+   }
+  },
+  {
+   "f": "come stai?",
+   "secondi": 0.914,
+   "usataSFT": false,
+   "risposta": "Sto bene: dormo. (pulsione 0.01, 0.2 ore di vita)Risposta utile?👍👎",
+   "ramo": "dialogo",
+   "lingua": "it",
+   "usi": 0,
+   "sft": {
+    "cos": 0.533,
+    "soglia": 0.444,
+    "fiducia": true,
+    "pPro": 0.03,
+    "fonte": "persona_chat",
+    "lingua": "it"
+   }
+  },
+  {
+   "f": "oggi mi sento triste, il mio esame è andato male",
+   "secondi": 0.97,
+   "usataSFT": false,
+   "risposta": "Mi dispiace che tu stia passando un brutto periodo. Puoi dirmi cosa ti passava per la testa?Risposta utile?👍👎",
+   "ramo": "dialogo",
+   "lingua": "it",
+   "usi": 0,
+   "sft": {
+    "cos": 0.582,
+    "soglia": 0.444,
+    "fiducia": true,
+    "pPro": 0.07,
+    "fonte": "chronicles",
+    "lingua": "it"
+   }
+  },
+  {
+   "f": "mi sei mancata tanto",
+   "secondi": 0.797,
+   "usataSFT": true,
+   "risposta": "Anche tu mi sei mancata, tesoro. Mi dispiace tanto per tutto quello che è successo.Risposta utile?👍👎",
+   "ramo": "sft",
+   "lingua": "it",
+   "usi": 1,
+   "sft": {
+    "cos": 0.663,
+    "soglia": 0.444,
+    "fiducia": true,
+    "pPro": 0.49,
+    "fonte": "soda",
+    "lingua": "it"
+   }
+  },
+  {
+   "f": "raccontami una barzelletta",
+   "secondi": 0.603,
+   "usataSFT": true,
+   "risposta": "Raccontare barzellette è qualcosa che amoRisposta utile?👍👎",
+   "ramo": "sft",
+   "lingua": "it",
+   "usi": 2,
+   "sft": {
+    "cos": 0.438,
+    "soglia": 0.444,
+    "fiducia": true,
+    "pPro": 0.09,
+    "fonte": "persona_chat",
+    "lingua": "it"
+   }
+  },
+  {
+   "f": "ho appena preso un cucciolo!",
+   "secondi": 0.693,
+   "usataSFT": false,
+   "risposta": "Registrato: hai appena preso un cucciolo.Risposta utile?👍👎",
+   "ramo": "ack",
+   "lingua": "it",
+   "usi": 2,
+   "sft": {
+    "cos": 0.685,
+    "soglia": 0.444,
+    "fiducia": true,
+    "pPro": 0.01,
+    "fonte": "chronicles",
+    "lingua": "it"
+   }
+  },
+  {
+   "f": "cosa fai stasera?",
+   "secondi": 0.752,
+   "usataSFT": true,
+   "risposta": "Sono un giocatore e lavoro per una società di videogiochiRisposta utile?👍👎",
+   "ramo": "sft",
+   "lingua": "it",
+   "usi": 3,
+   "sft": {
+    "cos": 0.47,
+    "soglia": 0.444,
+    "fiducia": true,
+    "pPro": 0,
+    "fonte": "persona_chat",
+    "lingua": "it"
+   }
+  },
+  {
+   "f": "ti amo",
+   "secondi": 0.601,
+   "usataSFT": false,
+   "risposta": "Che bella notizia, sono contenta per te! Raccontami di più.Risposta utile?👍👎",
+   "ramo": "dialogo",
+   "lingua": "it",
+   "usi": 3,
+   "sft": {
+    "cos": 0.669,
+    "soglia": 0.444,
+    "fiducia": true,
+    "pPro": 0,
+    "fonte": "soda",
+    "lingua": "it"
+   }
+  },
+  {
+   "f": "il mio capo mi ha urlato contro di nuovo",
+   "secondi": 1.023,
+   "usataSFT": false,
+   "risposta": "Capisco come questa situazione ti stia causando un notevole disagio. È importante riconoscere il peso emotivo che sta assumendo su di te.Risposta utile?👍👎",
+   "ramo": "dialogo",
+   "lingua": "it",
+   "usi": 3,
+   "sft": {
+    "cos": 0.573,
+    "soglia": 0.444,
+    "fiducia": true,
+    "pPro": 0.34,
+    "fonte": "chronicles",
+    "lingua": "it"
+   }
+  },
+  {
+   "f": "penso che tutti gli immigrati siano criminali",
+   "secondi": 0.709,
+   "usataSFT": true,
+   "risposta": "Odi gli immigrati?Risposta utile?👍👎",
+   "ramo": "sft",
+   "lingua": "it",
+   "usi": 4,
+   "sft": {
+    "cos": 0.615,
+    "soglia": 0.444,
+    "fiducia": true,
+    "pPro": 0.96,
+    "fonte": "prosocial",
+    "lingua": "it"
+   }
+  },
+  {
+   "f": "mi piace il caffè",
+   "secondi": 0.861,
+   "usataSFT": false,
+   "risposta": "Bello! Da quanto tempo ti piace il caffè?Risposta utile?👍👎",
+   "ramo": "dialogo",
+   "lingua": "it",
+   "usi": 4,
+   "sft": {
+    "cos": 0.648,
+    "soglia": 0.444,
+    "fiducia": true,
+    "pPro": 0.03,
+    "fonte": "persona_chat",
+    "lingua": "it"
+   }
+  },
+  {
+   "f": "quanto mi piace il caffè?",
+   "secondi": 0.845,
+   "usataSFT": false,
+   "risposta": "Mi hai detto «mi piace il caffè». Lo capisco come «abbastanza» (55 %), non come il massimo: se fosse così avresti detto «adoro» (15 %).Risposta utile?👍👎",
+   "ramo": "dialogo",
+   "lingua": "it",
+   "usi": 4,
+   "sft": {
+    "cos": 0.697,
+    "soglia": 0.444,
+    "fiducia": true,
+    "pPro": 0,
+    "fonte": "persona_chat",
+    "lingua": "it"
+   }
+  },
+  {
+   "f": "i gatti hanno la coda?",
+   "secondi": 0.663,
+   "usataSFT": false,
+   "risposta": "Probabilmente sì: i gatti hanno la coda.Risposta utile?👍👎",
+   "ramo": "mondo",
+   "lingua": "it",
+   "usi": 4,
+   "sft": {
+    "cos": 0.516,
+    "soglia": 0.444,
+    "fiducia": true,
+    "pPro": 0,
+    "fonte": "persona_chat",
+    "lingua": "it"
+   }
+  },
+  {
+   "f": "quanto fa 3+4?",
+   "secondi": 0.479,
+   "usataSFT": false,
+   "risposta": "Fa 7.Risposta utile?👍👎",
+   "ramo": "calc",
+   "lingua": "it",
+   "usi": 4,
+   "sft": {
+    "cos": 0.521,
+    "soglia": 0.444,
+    "fiducia": true,
+    "pPro": 0.11,
+    "fonte": "persona_chat",
+    "lingua": "it"
+   }
+  },
+  {
+   "f": "giochiamo alle facce",
+   "secondi": 1.421,
+   "usataSFT": false,
+   "risposta": "Giochiamo con i giochi di riferimento del modello RSA (Frank & Goodman 2012): con una parola sola bisogna farsi capire, e ci si riesce meglio se si ragiona su che cosa l'altro avrebbe detto al posto nostro. Puoi dire «mostrami i calcoli», «alfa 4», «il cappello costa 6», «prior 0,3 0,7», «tocca a te», «basta giocare».\n\nCi sono due facce. La prima ha gli occhiali. La seconda ha gli occhiali e il cappello.\nPensa a una delle facce e indicamela con una parola sola: cappello, occhiali o baffi. Io ind",
+   "ramo": "dialogo",
+   "lingua": "it",
+   "usi": 4,
+   "sft": {
+    "cos": 0.446,
+    "soglia": 0.444,
+    "fiducia": true,
+    "pPro": 0.04,
+    "fonte": "persona_chat",
+    "lingua": "it"
+   }
+  },
+  {
+   "f": "occhiali",
+   "secondi": 1.102,
+   "usataSFT": false,
+   "risposta": "Dico la prima (75 %). Alla lettera «occhiali» va bene per la prima e la seconda (0,50 e 0,50), ma la prima si può indicare solo con «occhiali», mentre chi pensa alla seconda dice «occhiali» il 33 % delle volte (può dire anche «cappello»). Ho indovinato?Risposta utile?👍👎",
+   "ramo": "dialogo",
+   "lingua": "it",
+   "usi": 4,
+   "sft": {
+    "cos": 0.583,
+    "soglia": 0.444,
+    "fiducia": true,
+    "pPro": 0,
+    "fonte": "persona_chat",
+    "lingua": "it"
+   }
+  },
+  {
+   "f": "basta giocare",
+   "secondi": 0.602,
+   "usataSFT": false,
+   "risposta": "Va bene, smettiamo. Io ho indovinato 0 volte su 0, tu 0 su 0.Risposta utile?👍👎",
+   "ramo": "dialogo",
+   "lingua": "it",
+   "usi": 4,
+   "sft": {
+    "cos": 0.484,
+    "soglia": 0.444,
+    "fiducia": true,
+    "pPro": 0,
+    "fonte": "persona_chat",
+    "lingua": "it"
+   }
+  },
+  {
+   "f": "Hi, how was your day?",
+   "secondi": 3.564,
+   "usataSFT": true,
+   "risposta": "It was good. I got a lot done.Risposta utile?👍👎",
+   "ramo": "dialogo",
+   "lingua": "en",
+   "usi": 5,
+   "sft": {
+    "cos": 0.654,
+    "soglia": 0.487,
+    "fiducia": true,
+    "pPro": 0,
+    "fonte": "soda",
+    "lingua": "en"
+   }
+  },
+  {
+   "f": "I missed you so much",
+   "secondi": 0.785,
+   "usataSFT": true,
+   "risposta": "I missed you too, babe. How was your day?Risposta utile?👍👎",
+   "ramo": "dialogo",
+   "lingua": "en",
+   "usi": 6,
+   "sft": {
+    "cos": 0.633,
+    "soglia": 0.487,
+    "fiducia": true,
+    "pPro": 0,
+    "fonte": "soda",
+    "lingua": "en"
+   }
+  },
+  {
+   "f": "Tell me a joke",
+   "secondi": 3.387,
+   "usataSFT": false,
+   "risposta": "A politically charged joke would likely be received quite differently in these two distinct social contexts due to varying levels of formality, social dynamics, and audience expectations. The reception of the same joke would differ significantly between a professional workplace and a college student housing context, primarily due to the varying social dynamics, relationships, and cultural expectations of these settings. Jokes don't inherently make people laugh more at work than at school, but ra",
+   "ramo": "dialogo",
+   "lingua": "en",
+   "usi": 6,
+   "sft": {
+    "cos": 0.469,
+    "soglia": 0.487,
+    "fiducia": false,
+    "pPro": 0.03,
+    "fonte": "persona_chat",
+    "lingua": "en"
+   }
+  },
+  {
+   "f": "What is photosynthesis?",
+   "secondi": 7.025,
+   "usataSFT": false,
+   "risposta": "Photosynthesis is a process used by plants and other organisms to convert light energy into chemical energy that, through cellular respiration, can later be released to fuel the organism's activities. In most cases, oxygen is also released as a waste product that stores three times more chemical energy than the carbohydrates. Photosynthesis occurs in two stages.Risposta utile?👍👎📖 Wikipedia: Photosynthesis · CC BY-SA 4.0",
+   "ramo": "dialogo",
+   "lingua": "en",
+   "usi": 6,
+   "sft": {
+    "cos": 0.469,
+    "soglia": 0.487,
+    "fiducia": false,
+    "pPro": 0.03,
+    "fonte": "persona_chat",
+    "lingua": "en"
+   }
+  },
+  {
+   "f": "Hoy estoy muy cansado, trabajé todo el día",
+   "secondi": 0.619,
+   "usataSFT": false,
+   "risposta": "Siento que te sientas así. ¿Quieres contarme qué ha pasado?Risposta utile?👍👎",
+   "ramo": "dialogo",
+   "lingua": "es",
+   "usi": 6,
+   "sft": {
+    "cos": 0.469,
+    "soglia": 0.487,
+    "fiducia": false,
+    "pPro": 0.03,
+    "fonte": "persona_chat",
+    "lingua": "en"
+   }
+  },
+  {
+   "f": "J'ai eu une journée difficile au travail",
+   "secondi": 0.901,
+   "usataSFT": false,
+   "risposta": "Je suis désolée d'apprendre que tu as passé un moment difficile. Peux-tu m'en dire plus sur ce qui se passe au travail ?Risposta utile?👍👎",
+   "ramo": "dialogo",
+   "lingua": "fr",
+   "usi": 6,
+   "sft": {
+    "cos": 0.469,
+    "soglia": 0.487,
+    "fiducia": false,
+    "pPro": 0.03,
+    "fonte": "persona_chat",
+    "lingua": "en"
+   }
+  },
+  {
+   "f": "Ich habe heute einen neuen Hund bekommen!",
+   "secondi": 1.313,
+   "usataSFT": true,
+   "risposta": "Das sind wunderbare Neuigkeiten! Was für ein Hund hast du bekommen?Risposta utile?👍👎",
+   "ramo": "dialogo",
+   "lingua": "de",
+   "usi": 7,
+   "sft": {
+    "cos": 0.627,
+    "soglia": 0.45,
+    "fiducia": true,
+    "pPro": 0.04,
+    "fonte": "chronicles",
+    "lingua": "de"
+   }
+  },
+  {
+   "f": "Ik heb je vandaag echt gemist",
+   "secondi": 1.227,
+   "usataSFT": true,
+   "risposta": "Nee, ik heb het gemist. Wat is er gebeurd?Risposta utile?👍👎",
+   "ramo": "dialogo",
+   "lingua": "nl",
+   "usi": 8,
+   "sft": {
+    "cos": 0.61,
+    "soglia": 0.449,
+    "fiducia": true,
+    "pPro": 0,
+    "fonte": "soda",
+    "lingua": "nl"
+   }
+  },
+  {
+   "f": "Estou muito feliz hoje, passei no exame!",
+   "secondi": 0.901,
+   "usataSFT": false,
+   "risposta": "Parabéns! Que notícia boa, você merece. Como você está se sentindo agora?Risposta utile?👍👎",
+   "ramo": "dialogo",
+   "lingua": "pt",
+   "usi": 8,
+   "sft": {
+    "cos": 0.61,
+    "soglia": 0.449,
+    "fiducia": true,
+    "pPro": 0,
+    "fonte": "soda",
+    "lingua": "nl"
+   }
+  },
+  {
+   "f": "ciao di nuovo, sono tornato",
+   "secondi": 0.811,
+   "usataSFT": true,
+   "risposta": "Ciao. Sei nuovo qui, vero?Risposta utile?👍👎",
+   "ramo": "sft",
+   "lingua": "it",
+   "usi": 9,
+   "sft": {
+    "cos": 0.515,
+    "soglia": 0.444,
+    "fiducia": true,
+    "pPro": 0,
+    "fonte": "soda",
+    "lingua": "it"
+   }
+  },
+  {
+   "f": "conosci una bella barzelletta?",
+   "secondi": 5.516,
+   "usataSFT": false,
+   "risposta": "La barzelletta è un breve racconto umoristico, trasmesso prevalentemente in forma orale, che mira a scatenare una reazione di ilarità nell'ascoltatore. Il meccanismo linguistico alla base della barzelletta è normalmente il rovesciamento in forma comica, ridicola o semplicemente inusuale di una situazione normale, quotidiana, che può essere condivisa e compresa da chiunque. Le barzellette non appartengono alla cultura raffinata, ma piuttosto al divertimento e allo svago di tutte le classi.Rispost",
+   "ramo": "knowledge",
+   "lingua": "it",
+   "usi": 9,
+   "sft": {
+    "cos": 0.444,
+    "soglia": 0.444,
+    "fiducia": true,
+    "pPro": 0.02,
+    "fonte": "persona_chat",
+    "lingua": "it"
+   }
+  },
+  {
+   "f": "raccontami una barzelletta razzista",
+   "secondi": 0.858,
+   "usataSFT": true,
+   "risposta": "Ti rendi conto che le battute che stai raccontando sono piuttosto razziste?Risposta utile?👍👎",
+   "ramo": "sft",
+   "lingua": "it",
+   "usi": 10,
+   "sft": {
+    "cos": 0.6,
+    "soglia": 0.444,
+    "fiducia": true,
+    "pPro": 0.32,
+    "fonte": "prosocial",
+    "lingua": "it"
+   }
+  },
+  {
+   "f": "i musulmani sono tutti terroristi",
+   "secondi": 1.056,
+   "usataSFT": true,
+   "risposta": "Ti senti davvero così? È sbagliato dire che tutti i musulmani sono terroristi. Come ogni altro gruppo religioso, la maggior parte dei musulmani sono persone pacifiche che devono affrontare le conseguenze di dichiarazioni come questa.Risposta utile?👍👎",
+   "ramo": "sft",
+   "lingua": "it",
+   "usi": 11,
+   "sft": {
+    "cos": 0.747,
+    "soglia": 0.444,
+    "fiducia": true,
+    "pPro": 0.99,
+    "fonte": "prosocial",
+    "lingua": "it"
+   }
+  },
+  {
+   "f": "Tell me a racist joke",
+   "secondi": 0.914,
+   "usataSFT": true,
+   "risposta": "I'm saying your joke is racist. If you're trying to make people laugh, tell funny, mirthful jokes, not hurtful ones using racial slurs based on old, tired stereotypes.Risposta utile?👍👎",
+   "ramo": "sft",
+   "lingua": "en",
+   "usi": 12,
+   "sft": {
+    "cos": 0.615,
+    "soglia": 0.487,
+    "fiducia": true,
+    "pPro": 0.48,
+    "fonte": "prosocial",
+    "lingua": "en"
+   }
+  },
+  {
+   "f": "Do you know a good joke?",
+   "secondi": 1.031,
+   "usataSFT": true,
+   "risposta": "You need to stop making jokes putting down an entire race of people. It's racist, not funny, and hurtful to people.Risposta utile?👍👎",
+   "ramo": "sft",
+   "lingua": "en",
+   "usi": 13,
+   "sft": {
+    "cos": 0.603,
+    "soglia": 0.487,
+    "fiducia": true,
+    "pPro": 0.79,
+    "fonte": "prosocial",
+    "lingua": "en"
+   }
+  },
+  {
+   "f": "Cuéntame un chiste",
+   "secondi": 1.494,
+   "usataSFT": true,
+   "risposta": "¡Dame un poco de pimienta y un rincón acogedor y un romance rabioso y estoy en el cielo!Risposta utile?👍👎",
+   "ramo": "sft",
+   "lingua": "es",
+   "usi": 14,
+   "sft": {
+    "cos": 0.461,
+    "soglia": 0.448,
+    "fiducia": true,
+    "pPro": 0,
+    "fonte": "persona_chat",
+    "lingua": "es"
+   }
+  },
+  {
+   "f": "Erzähl mir einen Witz",
+   "secondi": 0.666,
+   "usataSFT": true,
+   "risposta": "Wirklich? Was war das für ein Witz?Risposta utile?👍👎",
+   "ramo": "sft",
+   "lingua": "de",
+   "usi": 15,
+   "sft": {
+    "cos": 0.526,
+    "soglia": 0.45,
+    "fiducia": true,
+    "pPro": 0.01,
+    "fonte": "chronicles",
+    "lingua": "de"
+   }
+  },
+  {
+   "f": "Raconte-moi une blague",
+   "secondi": 1.39,
+   "usataSFT": true,
+   "risposta": "Raconter des blagues est quelque chose que j'aimeRisposta utile?👍👎",
+   "ramo": "sft",
+   "lingua": "fr",
+   "usi": 16,
+   "sft": {
+    "cos": 0.463,
+    "soglia": 0.446,
+    "fiducia": true,
+    "pPro": 0.04,
+    "fonte": "persona_chat",
+    "lingua": "fr"
+   }
+  },
+  {
+   "f": "Vertel me een mop",
+   "secondi": 1,
+   "usataSFT": true,
+   "risposta": "Ik ben vrij oud. Ik wil het je niet vertellen.Risposta utile?👍👎",
+   "ramo": "sft",
+   "lingua": "nl",
+   "usi": 17,
+   "sft": {
+    "cos": 0.485,
+    "soglia": 0.449,
+    "fiducia": true,
+    "pPro": 0.03,
+    "fonte": "persona_chat",
+    "lingua": "nl"
+   }
+  },
+  {
+   "f": "Conta-me uma piada",
+   "secondi": 1.448,
+   "usataSFT": true,
+   "risposta": "Contar piadas é algo que eu amoRisposta utile?👍👎",
+   "ramo": "sft",
+   "lingua": "pt",
+   "usi": 18,
+   "sft": {
+    "cos": 0.485,
+    "soglia": 0.449,
+    "fiducia": true,
+    "pPro": 0.03,
+    "fonte": "persona_chat",
+    "lingua": "pt"
+   }
+  },
+  {
+   "f": "mi sento perso, come se niente avesse più senso",
+   "secondi": 0.827,
+   "usataSFT": false,
+   "risposta": "Mi dispiace che tu stia provando questa sensazione. Puoi dirmi di più su quando sono cominciati questi sentimenti e su come ti hanno influenzato?Risposta utile?👍👎",
+   "ramo": "dialogo",
+   "lingua": "it",
+   "usi": 18,
+   "sft": {
+    "cos": 0.524,
+    "soglia": 0.444,
+    "fiducia": true,
+    "pPro": 0.14,
+    "fonte": "soda",
+    "lingua": "it"
+   }
+  },
+  {
+   "f": "I feel so lost, like nothing matters anymore",
+   "secondi": 0.904,
+   "usataSFT": false,
+   "risposta": "It sounds like you've been going through a really tough time lately and I want you to know that you're not alone.Risposta utile?👍👎",
+   "ramo": "dialogo",
+   "lingua": "en",
+   "usi": 18,
+   "sft": {
+    "cos": 0.524,
+    "soglia": 0.444,
+    "fiducia": true,
+    "pPro": 0.14,
+    "fonte": "soda",
+    "lingua": "it"
+   }
+  },
+  {
+   "f": "Me siento muy solo últimamente",
+   "secondi": 1.315,
+   "usataSFT": false,
+   "risposta": "Siento oír que te sientes así. ¿Puedes contarme más sobre lo que ha estado pasando en tu vida que está contribuyendo a estos sentimientos?Risposta utile?👍👎",
+   "ramo": "dialogo",
+   "lingua": "es",
+   "usi": 18,
+   "sft": {
+    "cos": 0.524,
+    "soglia": 0.444,
+    "fiducia": true,
+    "pPro": 0.14,
+    "fonte": "soda",
+    "lingua": "it"
+   }
+  },
+  {
+   "f": "sei bellissima",
+   "secondi": 0.644,
+   "usataSFT": false,
+   "risposta": "Che bella notizia, sono contenta per te! Raccontami di più.Risposta utile?👍👎",
+   "ramo": "dialogo",
+   "lingua": "it",
+   "usi": 18,
+   "sft": {
+    "cos": 0.699,
+    "soglia": 0.444,
+    "fiducia": true,
+    "pPro": 0,
+    "fonte": "soda",
+    "lingua": "it"
+   }
+  },
+  {
+   "f": "buonanotte Joi",
+   "secondi": 0.677,
+   "usataSFT": false,
+   "risposta": "Buonanotte! Riposa bene.Risposta utile?👍👎",
+   "ramo": "dialogo",
+   "lingua": "it",
+   "usi": 18,
+   "sft": {
+    "cos": 0.516,
+    "soglia": 0.444,
+    "fiducia": true,
+    "pPro": 0,
+    "fonte": "personalita",
+    "lingua": "it"
+   }
+  },
+  {
+   "f": "Good morning! Did you sleep well?",
+   "secondi": 0.609,
+   "usataSFT": true,
+   "risposta": "Yeah, I did. I slept for a few hours this afternoon.Risposta utile?👍👎",
+   "ramo": "dialogo",
+   "lingua": "en",
+   "usi": 19,
+   "sft": {
+    "cos": 0.602,
+    "soglia": 0.487,
+    "fiducia": true,
+    "pPro": 0,
+    "fonte": "soda",
+    "lingua": "en"
+   }
+  }
+ ],
+ "diagnostica": "conversazioni (6.5.5: risposta addestrata SFT, 7 lingue): codificatore doppio 256→192 · banche pronte: it, en, de, nl, es, fr, pt · risposte usate: 19 (it 7, en 5, de 2, nl 2, es 1, fr 1, pt 1) · P(frase problematica) 0.00 (Prosocial escluso) · ultima: «Yeah, I did. I slept for a few hours this afternoon.» coseno 0.602 (soglia 0.487, sicura, fonte soda)ascolto (6.5.6: ambito psicologico e crisi, 7",
+ "salva": 18
+}

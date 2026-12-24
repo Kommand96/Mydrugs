@@ -1,0 +1,290 @@
+[
+ {
+  "q": {
+   "it": "perché si sbadiglia?",
+   "en": "why do we yawn?",
+   "es": "¿por qué bostezamos?",
+   "fr": "pourquoi bâille-t-on ?",
+   "de": "warum gähnt man?",
+   "nl": "waarom gapen we?",
+   "pt": "por que bocejamos?"
+  },
+  "a": "sbadigl|yawn|bostez|bâill|gähn|gapen|geeuw|bocej"
+ },
+ {
+  "q": {
+   "it": "perché viene il singhiozzo?",
+   "en": "why do we get hiccups?",
+   "es": "¿por qué nos da hipo?",
+   "fr": "pourquoi a-t-on le hoquet ?",
+   "de": "warum bekommt man Schluckauf?",
+   "nl": "waarom krijg je de hik?",
+   "pt": "por que temos soluços?"
+  },
+  "a": "singhiozz|hiccup|hipo\\b|hoquet|schluckauf|\\bhik|soluço"
+ },
+ {
+  "q": {
+   "it": "come si prende l'influenza?",
+   "en": "how do you catch the flu?",
+   "es": "¿cómo se contagia la gripe?",
+   "fr": "comment attrape-t-on la grippe ?",
+   "de": "wie steckt man sich mit Grippe an?",
+   "nl": "hoe krijg je griep?",
+   "pt": "como se apanha a gripe?"
+  },
+  "a": "influen|\\bflu\\b|gripe|grippe|griep"
+ },
+ {
+  "q": {
+   "it": "come funziona il motore di un'auto?",
+   "en": "how does a car engine work?",
+   "es": "¿cómo funciona el motor de un coche?",
+   "fr": "comment marche un moteur de voiture ?",
+   "de": "wie funktioniert ein Automotor?",
+   "nl": "hoe werkt een automotor?",
+   "pt": "como funciona o motor de um carro?"
+  },
+  "a": "motor|engine|moteur|ciclo otto|diesel"
+ },
+ {
+  "q": {
+   "it": "perché le foglie sono verdi?",
+   "en": "why are leaves green?",
+   "es": "¿por qué las hojas son verdes?",
+   "fr": "pourquoi les feuilles sont-elles vertes ?",
+   "de": "warum sind Blätter grün?",
+   "nl": "waarom zijn bladeren groen?",
+   "pt": "por que as folhas são verdes?"
+  },
+  "a": "clorof|chloroph|cloropl|chloropl|bladgroen|foglia|\\blea(f|ves)|\\bhoja|feuille|\\bblatt|\\bblad|\\bfolha"
+ },
+ {
+  "q": {
+   "it": "cosa fa il fegato?",
+   "en": "what does the liver do?",
+   "es": "¿qué hace el hígado?",
+   "fr": "que fait le foie ?",
+   "de": "was macht die Leber?",
+   "nl": "wat doet de lever?",
+   "pt": "o que faz o fígado?"
+  },
+  "a": "fegat|epat|liver|hígado|\\bfoie|leber|\\blever|fígado|hepat|hépat"
+ },
+ {
+  "q": {
+   "it": "come respirano i pesci?",
+   "en": "how do fish breathe?",
+   "es": "¿cómo respiran los peces?",
+   "fr": "comment respirent les poissons ?",
+   "de": "wie atmen Fische?",
+   "nl": "hoe ademen vissen?",
+   "pt": "como respiram os peixes?"
+  },
+  "a": "branchi|\\bgill|branqui|kieme|kieuw|brânqu|guelra|respir|atmung|ademhal|\\bpesc|\\bfish|\\bpeces|\\bpez|poisson|\\bfisch|\\bvis\\b|\\bvissen|\\bpeixe"
+ },
+ {
+  "q": {
+   "it": "perché c'è il giorno e la notte?",
+   "en": "why do we have day and night?",
+   "es": "¿por qué hay día y noche?",
+   "fr": "pourquoi y a-t-il le jour et la nuit ?",
+   "de": "warum gibt es Tag und Nacht?",
+   "nl": "waarom is er dag en nacht?",
+   "pt": "por que há dia e noite?"
+  },
+  "a": "rotazion|rotation|rotación|rotação|giorno|\\bday|\\bdía|\\bjour|\\btag\\b|\\bdag\\b|\\bdia\\b|notte|night|noche|\\bnuit|nacht|noite"
+ },
+ {
+  "q": {
+   "it": "come si forma la pioggia?",
+   "en": "how does rain form?",
+   "es": "¿cómo se forma la lluvia?",
+   "fr": "comment se forme la pluie ?",
+   "de": "wie entsteht Regen?",
+   "nl": "hoe ontstaat regen?",
+   "pt": "como se forma a chuva?"
+  },
+  "a": "pioggi|\\brain|lluvi|pluie|^regen|chuva|precipita|prézipita|précipita|niederschl|neerslag|nuvol|cloud|\\bnube|nuage|wolk|nuvem"
+ },
+ {
+  "q": {
+   "it": "di cosa è fatto il sale da cucina?",
+   "en": "what is table salt made of?",
+   "es": "¿de qué está hecha la sal de mesa?",
+   "fr": "de quoi est fait le sel de table ?",
+   "de": "woraus besteht Kochsalz?",
+   "nl": "waar bestaat keukenzout uit?",
+   "pt": "de que é feito o sal de cozinha?"
+  },
+  "a": "\\bsale|\\bsalt|\\bsal\\b|\\bsel\\b|salz|zout|sodio|sodium|natrium"
+ },
+ {
+  "q": {
+   "it": "perché fanno male i muscoli dopo lo sport?",
+   "en": "why do muscles hurt after exercise?",
+   "es": "¿por qué duelen los músculos después del ejercicio?",
+   "fr": "pourquoi a-t-on des courbatures après le sport ?",
+   "de": "warum bekommt man Muskelkater?",
+   "nl": "waarom krijg je spierpijn na het sporten?",
+   "pt": "por que doem os músculos depois do exercício?"
+  },
+  "a": "muscol|muscl|muscul|múscul|muskel|spier|lattic|lactic|láctic|lactiq|milchs|melkz|mialg|myalg|courbat|dolore musc|agujetas"
+ },
+ {
+  "q": {
+   "it": "quanto è grande l'universo?",
+   "en": "how big is the universe?",
+   "es": "¿qué tamaño tiene el universo?",
+   "fr": "quelle est la taille de l'univers ?",
+   "de": "wie groß ist das Universum?",
+   "nl": "hoe groot is het heelal?",
+   "pt": "qual é o tamanho do universo?"
+  },
+  "a": "univers|heelal|cosm|kosm"
+ },
+ {
+  "q": {
+   "it": "come fanno i pipistrelli a orientarsi al buio?",
+   "en": "how do bats find their way in the dark?",
+   "es": "¿cómo se orientan los murciélagos en la oscuridad?",
+   "fr": "comment les chauves-souris se repèrent-elles dans le noir ?",
+   "de": "wie orientieren sich Fledermäuse im Dunkeln?",
+   "nl": "hoe vinden vleermuizen de weg in het donker?",
+   "pt": "como é que os morcegos se orientam no escuro?"
+  },
+  "a": "ecoloc|echolo|écholo|echoort|echoloc|pipistrell|\\bbats?\\b|chiropt|chiropt|quirópt|murciél|chauve|flederm|vleerm|morceg|biosonar"
+ },
+ {
+  "q": {
+   "it": "perché il ghiaccio galleggia?",
+   "en": "why does ice float?",
+   "es": "¿por qué flota el hielo?",
+   "fr": "pourquoi la glace flotte-t-elle ?",
+   "de": "warum schwimmt Eis auf Wasser?",
+   "nl": "waarom drijft ijs?",
+   "pt": "por que o gelo flutua?"
+  },
+  "a": "ghiacci|\\bice\\b|hielo|\\bglace|\\beis\\b|\\bijs\\b|\\bgelo\\b|densit|dichte|dichtheid|densid|galleggi|buoyan|flota|flott|auftrieb|archimed|arquimed|water|acqua\\b|\\bagua|\\beau\\b|wasser|água"
+ },
+ {
+  "q": {
+   "it": "cosa sono i calcoli ai reni?",
+   "en": "what are kidney stones?",
+   "es": "¿qué son las piedras en el riñón?",
+   "fr": "c'est quoi les calculs rénaux ?",
+   "de": "was sind Nierensteine?",
+   "nl": "wat zijn nierstenen?",
+   "pt": "o que são pedras nos rins?"
+  },
+  "a": "calcol|nefrolit|urolit|kidney stone|litiasis|litiase|lithias|cálculo ren|calcul rén|nierenst|nierst|urolith|cálculo"
+ },
+ {
+  "q": {
+   "it": "perché si perdono i capelli?",
+   "en": "why do people go bald?",
+   "es": "¿por qué se cae el pelo?",
+   "fr": "pourquoi perd-on ses cheveux ?",
+   "de": "warum fallen Haare aus?",
+   "nl": "waarom worden mensen kaal?",
+   "pt": "por que cai o cabelo?"
+  },
+  "a": "calviz|alopec|bald|hair loss|calvicie|calviti|haarausf|kaalh|haaruit|calvície|capell|\\bhair|\\bpelo|cheveu|\\bhaar|cabelo"
+ },
+ {
+  "q": {
+   "it": "cosa fa la tiroide?",
+   "en": "what does the thyroid do?",
+   "es": "¿qué hace la tiroides?",
+   "fr": "que fait la thyroïde ?",
+   "de": "was macht die Schilddrüse?",
+   "nl": "wat doet de schildklier?",
+   "pt": "o que faz a tiroide?"
+  },
+  "a": "tiroid|thyro|tireoid|schilddr|schildkl"
+ },
+ {
+  "q": {
+   "it": "che differenza c'è fra un virus e un batterio?",
+   "en": "what is the difference between a virus and bacteria?",
+   "es": "¿qué diferencia hay entre un virus y una bacteria?",
+   "fr": "quelle est la différence entre un virus et une bactérie ?",
+   "de": "was ist der Unterschied zwischen Viren und Bakterien?",
+   "nl": "wat is het verschil tussen een virus en een bacterie?",
+   "pt": "qual é a diferença entre um vírus e uma bactéria?"
+  },
+  "a": "virus|vírus|viren|virolog|batter|bacter|bactér|bakter"
+ },
+ {
+  "q": {
+   "it": "cosa fa una banca centrale?",
+   "en": "what does a central bank do?",
+   "es": "¿qué hace un banco central?",
+   "fr": "que fait une banque centrale ?",
+   "de": "was macht eine Zentralbank?",
+   "nl": "wat doet een centrale bank?",
+   "pt": "o que faz um banco central?"
+  },
+  "a": "banc[ao] central|central bank|banque centrale|zentralbank|centrale bank|politica monet|monetary|monetar|monétaire|geldpolitik|\\bbce\\b|\\becb\\b|\\bezb\\b"
+ },
+ {
+  "q": {
+   "it": "perché si sciolgono i ghiacciai?",
+   "en": "why are glaciers melting?",
+   "es": "¿por qué se derriten los glaciares?",
+   "fr": "pourquoi les glaciers fondent-ils ?",
+   "de": "warum schmelzen die Gletscher?",
+   "nl": "waarom smelten gletsjers?",
+   "pt": "por que os glaciares derretem?"
+  },
+  "a": "ghiacciai|glaci|gletsch|gletsj|global warm|riscaldam|calentam|réchauff|erderw|opwarming|aquecim|climat|klima|klimaat|fusion"
+ },
+ {
+  "q": {
+   "it": "come si forma un diamante?",
+   "en": "how are diamonds formed?",
+   "es": "¿cómo se forma un diamante?",
+   "fr": "comment se forme un diamant ?",
+   "de": "wie entstehen Diamanten?",
+   "nl": "hoe ontstaan diamanten?",
+   "pt": "como se forma um diamante?"
+  },
+  "a": "diamant|diamond|carbonio|kimberl"
+ },
+ {
+  "q": {
+   "it": "cosa vuol dire essere daltonici?",
+   "en": "what does it mean to be colour blind?",
+   "es": "¿qué significa ser daltónico?",
+   "fr": "que veut dire être daltonien ?",
+   "de": "was bedeutet farbenblind?",
+   "nl": "wat betekent het om kleurenblind te zijn?",
+   "pt": "o que significa ser daltónico?"
+  },
+  "a": "dalton|colou?r.?blind|acromat|achromat|dyschrom|farbenbl|farbenf|farbsinn|kleurenbl|rot-grün"
+ },
+ {
+  "q": {
+   "it": "perché batte il cuore?",
+   "en": "why does the heart beat?",
+   "es": "¿por qué late el corazón?",
+   "fr": "pourquoi le cœur bat-il ?",
+   "de": "warum schlägt das Herz?",
+   "nl": "waarom klopt het hart?",
+   "pt": "por que bate o coração?"
+  },
+  "a": "cuore|heart|coraz|c[oœ]e?ur|\\bherz|\\bhart|coraç|cardi|kardi|battito|pulsaz"
+ },
+ {
+  "q": {
+   "it": "come si forma un tornado?",
+   "en": "how do tornadoes form?",
+   "es": "¿cómo se forma un tornado?",
+   "fr": "comment se forme une tornade ?",
+   "de": "wie entsteht ein Tornado?",
+   "nl": "hoe ontstaat een tornado?",
+   "pt": "como se forma um tornado?"
+  },
+  "a": "tornad|tromba|trombe|windhos|wervelw|supercell"
+ }
+]

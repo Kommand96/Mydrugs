@@ -1,0 +1,86 @@
+{
+ "distanza_interpupillare_mm": 57.89,
+ "rima_palpebrale_larghezza_mm": 26.0,
+ "rima_palpebrale_altezza_mm": 10.5,
+ "distanza_intercantale_mm": 35.0,
+ "larghezza_bioculare_mm": 87.0,
+ "larghezza_bocca_mm": 49.5,
+ "larghezza_naso_mm": 31.0,
+ "larghezza_fronte_mm": 140.5,
+ "larghezza_zigomi_mm": 143.5,
+ "larghezza_mandibola_mm": 100.5,
+ "lunghezza_viso_mm": 186.0,
+ "terzi_mm": [
+  62.5,
+  62.5,
+  61.0
+ ],
+ "labbro_superiore_mm": 9.0,
+ "labbro_inferiore_mm": 13.75,
+ "sporgenza_naso_mm": 9.82,
+ "trichion": "scelta del modello: terzo superiore = terzo medio",
+ "z": {
+  "trichion": 1.66339,
+  "glabella": 1.60089,
+  "pupille": 1.58389,
+  "pronasale": 1.54939,
+  "subnasale": 1.53839,
+  "labrale_superius": 1.52514,
+  "stomion": 1.51814,
+  "labrale_inferius": 1.51189,
+  "pogonion": 1.49064,
+  "menton": 1.47739
+ },
+ "rapporti": {
+  "lunghezza/larghezza viso (zigomi)": {
+   "misura": 1.296,
+   "riferimento": 1.618,
+   "scarto_%": -19.9
+  },
+  "larghezza bocca/naso": {
+   "misura": 1.597,
+   "riferimento": 1.618,
+   "scarto_%": -1.3
+  },
+  "larghezza bioculare/bocca": {
+   "misura": 1.758,
+   "riferimento": 1.618,
+   "scarto_%": 8.6
+  },
+  "labbro inferiore/superiore": {
+   "misura": 1.528,
+   "riferimento": 1.618,
+   "scarto_%": -5.6
+  },
+  "subnasale-menton/subnasale-stomion": {
+   "misura": 3.012,
+   "riferimento": 3.0,
+   "scarto_%": 0.4
+  },
+  "terzo medio/terzo inferiore": {
+   "misura": 1.025,
+   "riferimento": 1.0,
+   "scarto_%": 2.5
+  },
+  "larghezza occhio/intercantale": {
+   "misura": 0.743,
+   "riferimento": 1.0,
+   "scarto_%": -25.7
+  },
+  "larghezza zigomi/occhio (quinti)": {
+   "misura": 5.519,
+   "riferimento": 5.0,
+   "scarto_%": 10.4
+  },
+  "zigomi/mandibola": {
+   "misura": 1.428,
+   "riferimento": 1.25,
+   "scarto_%": 14.2
+  }
+ },
+ "riferimenti": "1,618 = rapporto aureo; 3,0 = labbro superiore 1/3 del terzo inferiore; 1,0 = terzi uguali e occhio = distanza intercantale; 5,0 = viso largo cinque occhi (canoni neoclassici); 1,25 = zigomi più larghi della mandibola (viso ovale). Ipotesi estetiche, non criteri validati.",
+ "asimmetria_mm": {
+  "prima": 0.001,
+  "dopo": 0.0
+ }
+}

@@ -1,0 +1,15 @@
+{'it': (36447, 3302), 'en': (155158, 3302), 'es': (36447, 3302), 'fr': (36447, 3302), 'de': (36447, 3302), 'nl': (36447, 3302), 'pt': (36447, 3302)} 147s
+6.5.5 com'è: {'it': 0.136, 'en': 0.204, 'es': 0.14, 'fr': 0.136, 'de': 0.139, 'nl': 0.139, 'pt': 0.139}
+ep 0 perdita 4.900 R@1 it:0.238 en:0.369 es:0.247 fr:0.230 de:0.215 nl:0.226 pt:0.257 media 0.2544 frase breve 0.147 (199s)
+ep 1 perdita 4.658 R@1 it:0.241 en:0.375 es:0.258 fr:0.237 de:0.222 nl:0.231 pt:0.254 media 0.2598 frase breve 0.150 (238s)
+ep 2 perdita 4.593 R@1 it:0.244 en:0.386 es:0.254 fr:0.237 de:0.221 nl:0.233 pt:0.264 media 0.2627 frase breve 0.151 (281s)
+ep 3 perdita 4.549 R@1 it:0.248 en:0.388 es:0.261 fr:0.243 de:0.222 nl:0.240 pt:0.268 media 0.2673 frase breve 0.153 (322s)
+ep 4 perdita 4.524 R@1 it:0.247 en:0.394 es:0.263 fr:0.243 de:0.224 nl:0.241 pt:0.267 media 0.2685 frase breve 0.156 (365s)
+ep 5 perdita 4.501 R@1 it:0.241 en:0.397 es:0.255 fr:0.244 de:0.228 nl:0.244 pt:0.267 media 0.2681 frase breve 0.154 (403s)
+ep 6 perdita 4.482 R@1 it:0.246 en:0.399 es:0.265 fr:0.245 de:0.228 nl:0.245 pt:0.267 media 0.2706 frase breve 0.155 (442s)
+ep 7 perdita 4.468 R@1 it:0.249 en:0.398 es:0.266 fr:0.246 de:0.228 nl:0.241 pt:0.265 media 0.2704 frase breve 0.155 (483s)
+ep 8 perdita 4.455 R@1 it:0.253 en:0.398 es:0.267 fr:0.247 de:0.230 nl:0.249 pt:0.266 media 0.2729 frase breve 0.154 (525s)
+ep 9 perdita 4.443 R@1 it:0.250 en:0.396 es:0.265 fr:0.248 de:0.230 nl:0.248 pt:0.269 media 0.2723 frase breve 0.154 (565s)
+ep 10 perdita 4.435 R@1 it:0.251 en:0.399 es:0.265 fr:0.246 de:0.230 nl:0.247 pt:0.270 media 0.2726 frase breve 0.154 (605s)
+ep 11 perdita 4.433 R@1 it:0.250 en:0.398 es:0.266 fr:0.247 de:0.231 nl:0.248 pt:0.270 media 0.2730 frase breve 0.154 (647s)
+{'it': {'tutte': 0.25, 'cactus': 0.257, 'counsel': 0.169, 'mentalchat': 0.346, 'mentalchat_colloqui': 0.252}, 'en': {'tutte': 0.398, 'cactus': 0.439, 'counsel': 0.239, 'mentalchat': 0.461, 'mentalchat_colloqui': 0.366}, 'es': {'tutte': 0.266, 'cactus': 0.269, 'counsel': 0.179, 'mentalchat': 0.366, 'mentalchat_colloqui': 0.291}, 'fr': {'tutte': 0.247, 'cactus': 0.25, 'counsel': 0.182, 'mentalchat': 0.337, 'mentalchat_colloqui': 0.252}, 'de': {'tutte': 0.231, 'cactus': 0.224, 'counsel': 0.157, 'mentalchat': 0.352, 'mentalchat_colloqui': 0.279}, 'nl': {'tutte': 0.248, 'cactus': 0.255, 'counsel': 0.167, 'mentalchat': 0.36, 'mentalchat_colloqui': 0.237}, 'pt': {'tutte': 0.27, 'cactus': 0.273, 'counsel': 0.187, 'mentalchat': 0.386, 'mentalchat_colloqui': 0.279}}

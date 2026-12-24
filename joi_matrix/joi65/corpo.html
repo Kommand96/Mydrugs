@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Joi — il corpo in movimento</title>
+<!-- Joi 6.5 — GPL-3.0. Il corpo di Joi (MuJoCo 3.17, 416 muscoli) mosso dal maestro CMC e dai riflessi
+     spinali in WebAssembly, in un Web Worker. La pelle e i capelli sono le due «skin» di MuJoCo, deformate
+     sulla scheda video con la stessa formula di mjv_updateActiveSkin. Gira dentro la pagina di Joi
+     (iframe): i dati li dà la pagina madre (parent.Joi65). -->
+<style>
+  html, body { margin: 0; height: 100%; background: #14161a; color: #dde1e7; font: 13px/1.4 system-ui, sans-serif; overflow: hidden; }
+  #tela { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; touch-action: none; }
+  #pannello { position: absolute; top: 8px; left: 8px; max-width: min(360px, 60vw); background: rgba(18,20,24,.84);
+              padding: 8px 11px; border-radius: 8px; max-height: calc(100% - 16px); overflow-y: auto; }
+  #pannello h2 { font-size: 14px; margin: 0 0 4px; }
+  #pannello p { margin: 3px 0; color: #aeb5c0; }
+  #pannello button { margin: 3px 3px 0 0; background: #2a2f38; color: #e6e9ee; border: 1px solid #3b4250;
+                     border-radius: 5px; padding: 3px 8px; cursor: pointer; font: inherit; }
+  #pannello button:disabled { opacity: .45; cursor: default; }
+  #pannello button.attivo { border-color: #d3a06c; }
+  .gruppo { margin-top: 6px; color: #8d96a3; font-size: 12px; }
+  #stato { color: #8fd18f; margin-top: 6px; white-space: pre-line; }
+  #misure { margin-top: 6px; font-family: ui-monospace, monospace; font-size: 11.5px; color: #c9ced6; white-space: pre-line; }
+  #muscoli { margin-top: 6px; font-size: 11.5px; }
+  .barra { height: 5px; background: #d3a06c; border-radius: 3px; }
+</style>
+</head>
+<body>
+<canvas id="tela"></canvas>
+<div id="pannello">
+  <h2>Il corpo di Joi in movimento</h2>
+  <p>416 muscoli, 123 articolazioni. Ogni 10 ms il maestro CMC sceglie le eccitazioni dei muscoli; i riflessi
+     spinali (500 Hz, 20 ms di ritardo) correggono fra un comando e l'altro. La fisica è MuJoCo, qui in WebAssembly.</p>
+  <p>La simulazione usa il modello fisico completo (joi_cmc.mjb: il corpo di corpo/joi_corpo.xml con mesh, texture e skin, più gli attuatori del maestro), lo stesso del test cieco.</p>
+  <p>Trascina per girare intorno, rotella per avvicinarti.</p>
+  <div class="gruppo">Movimenti (gli episodi del test cieco)</div>
+  <div id="movimenti"></div>
+  <div class="gruppo">In piedi e spinte sul torace (90 N per 0,12 s, come nel test)</div>
+  <div id="spinte"></div>
+  <div id="stato">caricamento…</div>
+  <div id="misure"></div>
+  <div id="muscoli"></div>
+</div>
+<script>
+'use strict';
+const J = parent.Joi65;
+const stato = t => { document.getElementById('stato').textContent = t; };
+const V3 = {
+  sub: (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], add: (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]],
+  mul: (a, s) => [a[0] * s, a[1] * s, a[2] * s], dot: (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2],
+  cross: (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]],
+  len: a => Math.hypot(a[0], a[1], a[2]), norm: a => { const l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / l, a[1] / l, a[2] / l]; },
+};
+function prospettiva(fovy, asp, n, f) { const t = 1 / Math.tan(fovy / 2); return [t / asp, 0, 0, 0, 0, t, 0, 0, 0, 0, (f + n) / (n - f), -1, 0, 0, 2 * f * n / (n - f), 0]; }
+function ortogonale(l, r, b, t, n, f) { return [2 / (r - l), 0, 0, 0, 0, 2 / (t - b), 0, 0, 0, 0, -2 / (f - n), 0, -(r + l) / (r - l), -(t + b) / (t - b), -(f + n) / (f - n), 1]; }
+function guardaDa(eye, tgt, up) {
+  const z = V3.norm(V3.sub(eye, tgt)), x = V3.norm(V3.cross(up, z)), y = V3.cross(z, x);
+  return [x[0], y[0], z[0], 0, x[1], y[1], z[1], 0, x[2], y[2], z[2], 0, -V3.dot(x, eye), -V3.dot(y, eye), -V3.dot(z, eye), 1];
+}
+function mm4(a, b) { const o = new Array(16).fill(0); for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) for (let k = 0; k < 4; k++) o[c * 4 + r] += a[k * 4 + r] * b[c * 4 + k]; return o; }
+// quaternioni di MuJoCo: (w, x, y, z)
+const qmul = (a, b) => [a[0] * b[0] - a[1] * b[1] - a[2] * b[2] - a[3] * b[3], a[0] * b[1] + a[1] * b[0] + a[2] * b[3] - a[3] * b[2],
+                        a[0] * b[2] - a[1] * b[3] + a[2] * b[0] + a[3] * b[1], a[0] * b[3] + a[1] * b[2] - a[2] * b[1] + a[3] * b[0]];
+function qmat(q) {   // matrice 3x3 per righe, come mju_quat2Mat
+  const [w, x, y, z] = q;
+  return [1 - 2 * (y * y + z * z), 2 * (x * y - w * z), 2 * (x * z + w * y),
+          2 * (x * y + w * z), 1 - 2 * (x * x + z * z), 2 * (y * z - w * x),
+          2 * (x * z - w * y), 2 * (y * z + w * x), 1 - 2 * (x * x + y * y)];
+}
+
+const tela = document.getElementById('tela');
+const gl = tela.getContext('webgl2', { antialias: true });
+if (!gl) { stato('WebGL2 non disponibile in questo browser'); throw new Error('webgl2'); }
+function compila(vs, fs) {
+  const p = gl.createProgram();
+  for (const [t, src] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) {
+    const s = gl.createShader(t); gl.shaderSource(s, src); gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error('shader: ' + gl.getShaderInfoLog(s));
+    gl.attachShader(p, s);
+  }
+  gl.linkProgram(p);
+  if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error('link: ' + gl.getProgramInfoLog(p));
+  const U = {}, n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS);
+  for (let i = 0; i < n; i++) { const a = gl.getActiveUniform(p, i); U[a.name.replace(/\[0\]$/, '')] = gl.getUniformLocation(p, a.name); }
+  return { p, U };
+}
+async function immagine(url) {
+  const im = new Image(); im.src = url; await im.decode();
+  const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.SRGB8_ALPHA8, gl.RGBA, gl.UNSIGNED_BYTE, im);
+  gl.generateMipmap(gl.TEXTURE_2D);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  return t;
+}
+
+// ---------------------------------------------------------------- shader
+// deformazione: fino a 8 ossa per vertice (la pelle ne ha al più 7), matrici [R | t] in una texture
+const VS_PELLE = `#version 300 es
+layout(location=0) in vec3 aP; layout(location=1) in vec3 aN; layout(location=2) in vec2 aT;
+layout(location=3) in vec4 aI0; layout(location=4) in vec4 aI1; layout(location=5) in vec4 aW0; layout(location=6) in vec4 aW1;
+uniform highp sampler2D uOssa; uniform int uBase; uniform mat4 uVP;
+out vec3 vP; out vec3 vN; out vec2 vT;
+void osso(float i, float w, inout vec3 p, inout vec3 n) {
+  if (w <= 0.0) return;
+  int r = uBase + int(i);
+  vec4 a = texelFetch(uOssa, ivec2(0, r), 0), b = texelFetch(uOssa, ivec2(1, r), 0), c = texelFetch(uOssa, ivec2(2, r), 0);
+  p += w * vec3(dot(a.xyz, aP) + a.w, dot(b.xyz, aP) + b.w, dot(c.xyz, aP) + c.w);
+  n += w * vec3(dot(a.xyz, aN), dot(b.xyz, aN), dot(c.xyz, aN));
+}
+void main() {
+  vec3 p = vec3(0.0), n = vec3(0.0);
+  osso(aI0.x, aW0.x, p, n); osso(aI0.y, aW0.y, p, n); osso(aI0.z, aW0.z, p, n); osso(aI0.w, aW0.w, p, n);
+  osso(aI1.x, aW1.x, p, n); osso(aI1.y, aW1.y, p, n); osso(aI1.z, aW1.z, p, n); osso(aI1.w, aW1.w, p, n);
+  vP = p; vN = n; vT = aT;
+  gl_Position = uVP * vec4(p, 1.0);
+}`;
+const OMBRA_GLSL = `
+uniform highp sampler2DShadow uOmbra; uniform mat4 uLuceVP; uniform vec3 uLuce;
+float ombra(vec3 p, vec3 n) {
+  vec4 h = uLuceVP * vec4(p + n * 0.006, 1.0);
+  vec3 s = h.xyz / h.w * 0.5 + 0.5;
+  if (any(lessThan(s, vec3(0.0))) || any(greaterThan(s, vec3(1.0)))) return 1.0;
+  float o = 0.0, d = 1.0 / 2048.0;
+  for (int i = -1; i <= 1; i++) for (int j = -1; j <= 1; j++) o += texture(uOmbra, vec3(s.xy + vec2(i, j) * d * 1.5, s.z - 0.0015));
+  return o / 9.0;
+}`;
+// pelle: diffusione «avvolta» (approssimazione della diffusione sottocutanea), GGX, cielo emisferico.
+// È una resa semplificata del corpo intero, non tarata su Cycles (la versione tarata è la scheda Aspetto).
+const FS_PELLE = `#version 300 es
+precision highp float;
+in vec3 vP; in vec3 vN; in vec2 vT;
+uniform sampler2D uTex; uniform vec3 uCam; uniform int uCapelli;
+${OMBRA_GLSL}
+out vec4 o;
+float ggx(vec3 N, vec3 V, vec3 L, float a) {
+  vec3 H = normalize(V + L); float nl = max(dot(N, L), 0.0), nv = max(dot(N, V), 1e-3), nh = max(dot(N, H), 0.0), vh = max(dot(V, H), 0.0);
+  float a2 = a * a, d = nh * nh * (a2 - 1.0) + 1.0, k = a * 0.5;
+  return a2 / (3.14159 * d * d) * nl / (nl * (1.0 - k) + k) / (nv * (1.0 - k) + k) * (0.028 + 0.972 * pow(1.0 - vh, 5.0)) / 4.0;
+}
+void main() {
+  vec3 alb = texture(uTex, vT).rgb;
+  vec3 N = normalize(vN); if (!gl_FrontFacing) N = -N;
+  vec3 V = normalize(uCam - vP), L = normalize(uLuce);
+  float sh = ombra(vP, N);
+  float w = uCapelli == 1 ? 0.15 : 0.35;
+  float nl = dot(N, L);
+  vec3 dif = vec3(clamp((nl + w) / (1.0 + w), 0.0, 1.0)) * vec3(1.0, 0.97, 0.92) * 2.6 * mix(0.25, 1.0, sh);
+  // rosso che filtra nella penombra (la luce rossa va più a fondo nella pelle)
+  if (uCapelli == 0) dif *= mix(vec3(1.0), vec3(1.10, 0.93, 0.88), smoothstep(0.35, 0.0, abs(nl)) * 0.6);
+  vec3 F = normalize(vec3(0.8, -0.5, 0.35)), R = normalize(vec3(0.2, 0.9, 0.6));
+  dif += vec3(0.55, 0.6, 0.7) * max(dot(N, F), 0.0) * 0.55 + vec3(0.9, 0.85, 0.8) * max(dot(N, R), 0.0) * 0.45;
+  dif += mix(vec3(0.16, 0.14, 0.12), vec3(0.32, 0.36, 0.42), N.z * 0.5 + 0.5);
+  float rug = uCapelli == 1 ? 0.35 : 0.55;
+  vec3 spec = vec3(1.0, 0.97, 0.92) * 2.6 * ggx(N, V, L, rug * rug) * sh * (uCapelli == 1 ? 0.6 : 1.0);
+  o = vec4(alb * dif + spec, 1.0);
+}`;
+const VS_PAV = `#version 300 es
+layout(location=0) in vec2 aP; uniform mat4 uVP; out vec3 vP;
+void main() { vP = vec3(aP, 0.0); gl_Position = uVP * vec4(vP, 1.0); }`;
+const FS_PAV = `#version 300 es
+precision highp float;
+in vec3 vP; uniform vec3 uCam;
+${OMBRA_GLSL}
+out vec4 o;
+void main() {
+  vec2 c = floor(vP.xy / 0.5); float sc = mod(c.x + c.y, 2.0);
+  vec3 alb = mix(vec3(0.20, 0.21, 0.23), vec3(0.25, 0.26, 0.28), sc);
+  float sh = ombra(vP, vec3(0.0, 0.0, 1.0));
+  float nl = max(normalize(uLuce).z, 0.0);
+  vec3 L = alb * (vec3(1.0, 0.97, 0.92) * 2.6 * nl * mix(0.3, 1.0, sh) + vec3(0.32, 0.36, 0.42));
+  float nebbia = smoothstep(4.0, 12.0, length(vP.xy - uCam.xy));
+  o = vec4(mix(L, vec3(0.078, 0.086, 0.10), nebbia), 1.0);
+}`;
+const VS_OMB = `#version 300 es
+layout(location=0) in vec3 aP; layout(location=3) in vec4 aI0; layout(location=4) in vec4 aI1; layout(location=5) in vec4 aW0; layout(location=6) in vec4 aW1;
+uniform highp sampler2D uOssa; uniform int uBase; uniform mat4 uVP;
+vec3 osso(float i, float w) {
+  if (w <= 0.0) return vec3(0.0);
+  int r = uBase + int(i);
+  vec4 a = texelFetch(uOssa, ivec2(0, r), 0), b = texelFetch(uOssa, ivec2(1, r), 0), c = texelFetch(uOssa, ivec2(2, r), 0);
+  return w * vec3(dot(a.xyz, aP) + a.w, dot(b.xyz, aP) + b.w, dot(c.xyz, aP) + c.w);
+}
+void main() {
+  vec3 p = osso(aI0.x, aW0.x) + osso(aI0.y, aW0.y) + osso(aI0.z, aW0.z) + osso(aI0.w, aW0.w)
+         + osso(aI1.x, aW1.x) + osso(aI1.y, aW1.y) + osso(aI1.z, aW1.z) + osso(aI1.w, aW1.w);
+  gl_Position = uVP * vec4(p, 1.0);
+}`;
+const FS_OMB = `#version 300 es
+precision highp float; out vec4 o; void main() { o = vec4(1.0); }`;
+
+// ---------------------------------------------------------------- dati e avvio
+const NOMI = { squat: 'squat', inchino: 'inchino', braccia_avanti: 'braccia avanti', braccia_laterali: 'braccia di lato',
+  curl: 'piega le braccia', saluto: 'saluto con la mano', dondolo: 'dondolo', torsione: 'torsione del busto' };
+const nomeEp = n => n.split('+').map(x => NOMI[x] || x).join(' + ');
+let worker = null, pronto = false, posaCorr = null, muscoliId = null, attuatori = null, ultimoEsito = null, episodi = null, inCorso = false;
+const attesaPronto = [];
+
+(async function () {
+  stato('decompressione del corpo…');
+  const [pel, ep] = await Promise.all([J.json('j65_pelle'), J.json('j65_episodi')]);
+  episodi = ep; attuatori = pel.attuatori;
+  stato('texture…');
+  const [tPelle, tCapelli] = await Promise.all([immagine(J.url('j65_tex_pelle_corpo')), immagine(J.url('j65_tex_capelli_corpo'))]);
+
+  // --- le due skin: attributi (posa di legame), ossa per vertice, normali della posa di legame
+  let base = 0;
+  const ossaTot = pel.pelli.reduce((s, p) => s + p.ossa.length, 0);
+  const pelli = pel.pelli.map(p => {
+    const nv = p.vert.length / 3, V = new Float32Array(p.vert), Fi = new Uint32Array(p.facce);
+    const N = new Float32Array(nv * 3);
+    for (let f = 0; f < Fi.length; f += 3) {
+      const a = Fi[f] * 3, b = Fi[f + 1] * 3, c = Fi[f + 2] * 3;
+      const u = [V[b] - V[a], V[b + 1] - V[a + 1], V[b + 2] - V[a + 2]], w = [V[c] - V[a], V[c + 1] - V[a + 1], V[c + 2] - V[a + 2]];
+      const n = V3.cross(u, w);
+      for (const k of [a, b, c]) { N[k] += n[0]; N[k + 1] += n[1]; N[k + 2] += n[2]; }
+    }
+    const I = new Float32Array(nv * 8), Wt = new Float32Array(nv * 8), cnt = new Uint8Array(nv);
+    p.ossa.forEach((o, bi) => o.vert.forEach((v, k) => { const s = cnt[v]++; if (s < 8) { I[v * 8 + s] = bi; Wt[v * 8 + s] = o.peso[k]; } }));
+    const I0 = new Float32Array(nv * 4), I1 = new Float32Array(nv * 4), W0 = new Float32Array(nv * 4), W1 = new Float32Array(nv * 4);
+    for (let v = 0; v < nv; v++) for (let s = 0; s < 4; s++) {
+      I0[v * 4 + s] = I[v * 8 + s]; I1[v * 4 + s] = I[v * 8 + 4 + s]; W0[v * 4 + s] = Wt[v * 8 + s]; W1[v * 4 + s] = Wt[v * 8 + 4 + s];
+    }
+    const vao = gl.createVertexArray(); gl.bindVertexArray(vao);
+    const attr = (loc, arr, n) => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, arr, gl.STATIC_DRAW);
+      gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, n, gl.FLOAT, false, 0, 0); };
+    attr(0, V, 3); attr(1, N, 3); attr(2, new Float32Array(p.uv), 2); attr(3, I0, 4); attr(4, I1, 4); attr(5, W0, 4); attr(6, W1, 4);
+    const ib = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, Fi, gl.STATIC_DRAW);
+    gl.bindVertexArray(null);
+    const r = { nome: p.nome, vao, n: Fi.length, base, ossa: p.ossa.map(o => ({ corpo: o.corpo, pos: o.pos, qneg: [o.quat[0], -o.quat[1], -o.quat[2], -o.quat[3]] })) };
+    base += p.ossa.length;
+    return r;
+  });
+  const ossaDati = new Float32Array(ossaTot * 12);
+  const tOssa = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tOssa);
+  gl.texStorage2D(gl.TEXTURE_2D, 1, gl.RGBA32F, 3, ossaTot);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+  // come mjv_updateActiveSkin: R = R(xquat * bindquat⁻¹), t = xpos − R·bindpos, p = R·v + t
+  function aggiornaOssa(xpos, xquat) {
+    for (const p of pelli) p.ossa.forEach((o, k) => {
+      const b = o.corpo, q = qmul([xquat[4 * b], xquat[4 * b + 1], xquat[4 * b + 2], xquat[4 * b + 3]], o.qneg), R = qmat(q);
+      const t = [0, 1, 2].map(i => xpos[3 * b + i] - (R[3 * i] * o.pos[0] + R[3 * i + 1] * o.pos[1] + R[3 * i + 2] * o.pos[2]));
+      const off = (p.base + k) * 12;
+      for (let i = 0; i < 3; i++) { ossaDati[off + 4 * i] = R[3 * i]; ossaDati[off + 4 * i + 1] = R[3 * i + 1]; ossaDati[off + 4 * i + 2] = R[3 * i + 2]; ossaDati[off + 4 * i + 3] = t[i]; }
+    });
+    gl.bindTexture(gl.TEXTURE_2D, tOssa);
+    gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, 3, ossaTot, gl.RGBA, gl.FLOAT, ossaDati);
+  }
+  window.__skinCPU = (xpos, xquat, s, v) => {   // per le prove: un vertice deformato sulla CPU
+    const p = pel.pelli[s]; let out = [0, 0, 0];
+    p.ossa.forEach(o => { const k = o.vert.indexOf(v); if (k < 0) return;
+      const b = o.corpo, R = qmat(qmul([xquat[4 * b], xquat[4 * b + 1], xquat[4 * b + 2], xquat[4 * b + 3]], [o.quat[0], -o.quat[1], -o.quat[2], -o.quat[3]]));
+      const x = [p.vert[3 * v], p.vert[3 * v + 1], p.vert[3 * v + 2]];
+      for (let i = 0; i < 3; i++) out[i] += o.peso[k] * (R[3 * i] * (x[0] - o.pos[0]) + R[3 * i + 1] * (x[1] - o.pos[1]) + R[3 * i + 2] * (x[2] - o.pos[2]) + xpos[3 * b + i]);
+    });
+    return out;
+  };
+
+  // --- pavimento e ombra della luce principale
+  const vaoPav = gl.createVertexArray(); gl.bindVertexArray(vaoPav);
+  { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-20, -20, 20, -20, 20, 20, -20, -20, 20, 20, -20, 20]), gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0); }
+  gl.bindVertexArray(null);
+  const SHN = 2048;
+  const tOmbra = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tOmbra);
+  gl.texStorage2D(gl.TEXTURE_2D, 1, gl.DEPTH_COMPONENT32F, SHN, SHN);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_COMPARE_MODE, gl.COMPARE_REF_TO_TEXTURE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_COMPARE_FUNC, gl.LEQUAL);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  const fbOmbra = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, fbOmbra);
+  gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, tOmbra, 0);
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  const LUCE = V3.norm([-0.55, -0.75, 1.1]);
+
+  const prPelle = compila(VS_PELLE, FS_PELLE), prPav = compila(VS_PAV, FS_PAV), prOmb = compila(VS_OMB, FS_OMB);
+
+  // --- camera: orbita attorno al bacino (che segue Joi)
+  let az = -Math.PI / 2 + 0.35, el = 0.12, dist = 3.1, mira = [0, 0, 0.9];
+  const iPelvi = pel.corpi.indexOf('pelvis'), iTesta = pel.corpi.indexOf('head');
+
+  function disegna() {
+    if (!posaCorr) return;
+    const dpr = Math.min(2, devicePixelRatio || 1), W = Math.max(1, Math.round(tela.clientWidth * dpr)), H = Math.max(1, Math.round(tela.clientHeight * dpr));
+    if (tela.width !== W || tela.height !== H) { tela.width = W; tela.height = H; }
+    const { xpos, xquat } = posaCorr;
+    aggiornaOssa(xpos, xquat);
+    const pv = [xpos[3 * iPelvi], xpos[3 * iPelvi + 1], xpos[3 * iPelvi + 2]];
+    mira = V3.add(V3.mul(mira, 0.85), V3.mul([pv[0], pv[1], Math.max(0.5, pv[2] - 0.05)], 0.15));
+    const cam = V3.add(mira, [dist * Math.cos(el) * Math.cos(az), dist * Math.cos(el) * Math.sin(az), dist * Math.sin(el)]);
+    const VP = mm4(prospettiva(30 * Math.PI / 180, W / H, 0.05, 40), guardaDa(cam, mira, [0, 0, 1]));
+    // ombra: proiezione ortogonale dalla luce, centrata su Joi
+    const LVP = mm4(ortogonale(-1.3, 1.3, -1.3, 1.3, 0.1, 8), guardaDa(V3.add(mira, V3.mul(LUCE, 4)), mira, [0, 0, 1]));
+    gl.bindFramebuffer(gl.FRAMEBUFFER, fbOmbra); gl.viewport(0, 0, SHN, SHN);
+    gl.enable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE); gl.clearDepth(1); gl.clear(gl.DEPTH_BUFFER_BIT);
+    gl.useProgram(prOmb.p); gl.uniformMatrix4fv(prOmb.U.uVP, false, LVP);
+    gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, tOssa); gl.uniform1i(prOmb.U.uOssa, 2);
+    for (const p of pelli) { gl.uniform1i(prOmb.U.uBase, p.base); gl.bindVertexArray(p.vao); gl.drawElements(gl.TRIANGLES, p.n, gl.UNSIGNED_INT, 0); }
+    // scena
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, W, H);
+    gl.clearColor(0.078, 0.086, 0.10, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, tOmbra);
+    gl.useProgram(prPav.p);
+    gl.uniformMatrix4fv(prPav.U.uVP, false, VP); gl.uniform3fv(prPav.U.uCam, cam);
+    gl.uniform1i(prPav.U.uOmbra, 3); gl.uniformMatrix4fv(prPav.U.uLuceVP, false, LVP); gl.uniform3fv(prPav.U.uLuce, LUCE);
+    gl.bindVertexArray(vaoPav); gl.drawArrays(gl.TRIANGLES, 0, 6);
+    gl.useProgram(prPelle.p);
+    gl.uniformMatrix4fv(prPelle.U.uVP, false, VP); gl.uniform3fv(prPelle.U.uCam, cam);
+    gl.uniform1i(prPelle.U.uOmbra, 3); gl.uniformMatrix4fv(prPelle.U.uLuceVP, false, LVP); gl.uniform3fv(prPelle.U.uLuce, LUCE);
+    gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, tOssa); gl.uniform1i(prPelle.U.uOssa, 2);
+    for (const p of pelli) {
+      gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, p.nome.startsWith('capelli') ? tCapelli : tPelle); gl.uniform1i(prPelle.U.uTex, 0);
+      gl.uniform1i(prPelle.U.uCapelli, p.nome.startsWith('capelli') ? 1 : 0); gl.uniform1i(prPelle.U.uBase, p.base);
+      gl.bindVertexArray(p.vao); gl.drawElements(gl.TRIANGLES, p.n, gl.UNSIGNED_INT, 0);
+    }
+    gl.bindVertexArray(null);
+  }
+  let chiesto = false;
+  const ridisegna = () => { if (chiesto) return; chiesto = true; requestAnimationFrame(() => { chiesto = false; disegna(); window.__disegnati = (window.__disegnati || 0) + 1; }); };
+  addEventListener('resize', ridisegna);
+  let tr = null;
+  tela.addEventListener('pointerdown', e => { tr = [e.clientX, e.clientY]; tela.setPointerCapture(e.pointerId); });
+  tela.addEventListener('pointerup', () => { tr = null; });
+  tela.addEventListener('pointermove', e => { if (!tr) return; az -= (e.clientX - tr[0]) * 0.008; el = Math.max(-0.2, Math.min(1.3, el + (e.clientY - tr[1]) * 0.006)); tr = [e.clientX, e.clientY]; ridisegna(); });
+  tela.addEventListener('wheel', e => { e.preventDefault(); dist = Math.max(0.6, Math.min(9, dist * Math.exp(e.deltaY * 0.001))); ridisegna(); }, { passive: false });
+
+  // --- il sistema motorio nel worker
+  stato('avvio del sistema motorio (WebAssembly)…');
+  const [mjb, par, ...epb] = await Promise.all([J.bin('j65_modello_cmc'), J.bin('j65_parametri'), ...episodi.map(e => J.bin('j65_ep_' + String(e.i).padStart(2, '0')))]);
+  worker = new Worker(J.workerURL());
+  const IDLE = episodi.find(e => e.nome === 'fermo' && !e.spinta).i;
+  worker.onmessage = ev => {
+    const m = ev.data;
+    if (m.tipo === 'pronto') {
+      pronto = true; muscoliId = m.muscoli;
+      const I = m.info; window.__infoModello = I;
+      stato(`pronto: corpo completo caricato in ${(m.ms / 1000).toFixed(1)} s\n` +
+        `modello: ${(I.byte_modello / 1e6).toFixed(0)} MB, ${I.corpi - 1} segmenti, ${I.articolazioni} articolazioni, ${I.muscoli} muscoli ` +
+        `(${I.attuatori} attuatori), ${I.tendini} tendini, ${I.mesh} mesh (${I.vertici_mesh} vertici), ${I.skin} skin, ` +
+        `${I.texture} texture (${(I.byte_texture / 1e6).toFixed(0)} MB), passo ${I.passo_s * 1000} ms`);
+      attesaPronto.splice(0).forEach(f => f());
+      aggiornaPulsanti();
+    } else if (m.tipo === 'posa') {
+      posaCorr = m; ridisegna(); mostraMuscoli(m);
+      if (inCorso) document.getElementById('misure').textContent =
+        `tempo simulato ${m.sim.toFixed(2)} s · tempo reale ${m.reale.toFixed(2)} s (${(m.sim / Math.max(1e-3, m.reale)).toFixed(2)}×)`;
+    } else if (m.tipo === 'fine') {
+      inCorso = false; ultimoEsito = m.esito; aggiornaPulsanti();
+      const e = m.esito, ep = episodi[m.episodio];
+      document.getElementById('misure').textContent =
+        `${nomeEp(ep.nome)}: ${e.caduta ? 'CADUTA a ' + e.durata.toFixed(2) + ' s' : 'in piedi fino alla fine (' + e.durata.toFixed(1) + ' s)'}\n` +
+        `errore di inseguimento ${e.errore_rms_gradi.toFixed(2)}° (RMS sulle articolazioni)\n` +
+        `per 10 ms di movimento: maestro ${e.ms_maestro.toFixed(1)} ms, riflessi ${e.ms_riflessi.toFixed(1)} ms, fisica ${e.ms_fisica.toFixed(1)} ms\n` +
+        `velocità ${e.tempo_reale.toFixed(2)}× il tempo reale · ${e.iterazioni_medie.toFixed(1)} iterazioni del risolutore per comando`;
+      stato('fermo');
+      if (parent.Joi65 && parent.Joi65.corpoEsito) parent.Joi65.corpoEsito(ep.nome, e);
+    } else if (m.tipo === 'errore') { stato('errore del sistema motorio: ' + m.messaggio); window.__errore = m.messaggio; }
+  };
+  worker.postMessage({ cmd: 'carica', mjb, parametri: par, episodi: epb, iniziale: IDLE }, [mjb, par, ...epb]);
+
+  // --- pulsanti
+  const box = document.getElementById('movimenti'), boxS = document.getElementById('spinte');
+  const visti = new Set();
+  for (const e of episodi) {
+    if (e.spinta || e.nome === 'fermo' || visti.has(e.nome)) continue;
+    visti.add(e.nome);
+    const b = document.createElement('button'); b.textContent = nomeEp(e.nome); b.dataset.ep = e.i; b.onclick = () => avvia(e.i); box.appendChild(b);
+  }
+  const bF = document.createElement('button'); bF.textContent = 'in piedi (4 s)'; bF.dataset.ep = IDLE; bF.onclick = () => avvia(IDLE); boxS.appendChild(bF);
+  // direzioni rispetto a Joi: davanti è dove guarda il viso, destra è il suo braccio destro
+  const dirJoi = () => {
+    const x = posaCorr.xpos, b = n => { const i = pel.corpi.indexOf(n); return [x[3 * i], x[3 * i + 1], x[3 * i + 2]]; };
+    const dx = V3.sub(b('humerus_r'), b('humerus_l')), destra = V3.norm([dx[0], dx[1], 0]), avanti = [-destra[1], destra[0], 0];
+    return { destra, avanti: V3.dot(avanti, V3.sub(b('toes_r'), b('calcn_r'))) > 0 ? avanti : V3.mul(avanti, -1) };
+  };
+  for (const [et, f] of [['da dietro', d => d.avanti], ['da davanti', d => V3.mul(d.avanti, -1)], ['da sinistra', d => d.destra], ['da destra', d => V3.mul(d.destra, -1)]]) {
+    const b = document.createElement('button'); b.textContent = 'spinta ' + et; b.className = 'spinta';
+    b.onclick = () => { const v = f(dirJoi()); avvia(IDLE, { fx: 90 * v[0], fy: 90 * v[1], dur: 0.12 }); };
+    boxS.appendChild(b);
+  }
+  function aggiornaPulsanti() {
+    document.querySelectorAll('#pannello button').forEach(b => { b.disabled = !pronto; b.classList.toggle('attivo', inCorso && b.dataset.ep == (posaCorr && posaCorr.episodio)); });
+  }
+  aggiornaPulsanti();
+  function avvia(i, spinta) {
+    if (!pronto) { attesaPronto.push(() => avvia(i, spinta)); return; }
+    inCorso = true; worker.postMessage({ cmd: 'avvia', i });
+    if (spinta) setTimeout(() => worker.postMessage({ cmd: 'spinta', ...spinta }), 150);
+    stato('in movimento: ' + nomeEp(episodi[i].nome) + (spinta ? ' (con spinta)' : ''));
+    aggiornaPulsanti();
+  }
+  function mostraMuscoli(m) {
+    if (!muscoliId || !m.act) return;
+    let s = 0; const ord = [];
+    for (let j = 0; j < m.act.length; j++) { s += m.act[j]; ord.push([m.act[j], j]); }
+    ord.sort((a, b) => b[0] - a[0]);
+    const el = document.getElementById('muscoli');
+    el.innerHTML = `attivazione media ${(100 * s / m.act.length).toFixed(1)}% · i più attivi:` +
+      ord.slice(0, 5).map(([a, j]) => `<div>${attuatori[muscoliId[j]]} ${(100 * a).toFixed(0)}%<div class="barra" style="width:${Math.min(100, 100 * a)}%"></div></div>`).join('');
+  }
+  // interfaccia per la pagina madre (comandi a parole)
+  window.joiCorpo = {
+    movimenti: () => episodi.filter(e => !e.spinta).map(e => ({ i: e.i, nome: e.nome })),
+    avvia: (nome) => { const e = episodi.find(x => x.nome === nome && !x.spinta); if (!e) return false; avvia(e.i); return true; },
+    spinta: (lato) => { const b = [...document.querySelectorAll('button.spinta')].find(x => x.textContent.endsWith(lato)); if (b) b.onclick(); return !!b; },
+    stato: () => ({ pronto, inCorso, ultimoEsito }),
+  };
+})().catch(e => { stato('errore: ' + e.message); console.error(e); window.__errore = String(e); });
+</script>
+</body>
+</html>

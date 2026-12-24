@@ -1,0 +1,233 @@
+{
+ "prove": [
+  {
+   "file": "casuale.json",
+   "conf": "casuale",
+   "ripetizione": 0,
+   "recuperate_seconda_meta": 30,
+   "brevi": 0.4,
+   "lunghe": 0.233,
+   "accoglienza_seconda_meta": -0.226,
+   "abilita_gnomon": {
+    "esito": 0.015,
+    "eco": 0.046,
+    "coinvolgimento": -0.506,
+    "sorpresa": -0.009,
+    "emozione": 0.049
+   },
+   "stile_finale": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 0.991,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1.016,
+    "lunghezza:media": 0.985,
+    "lunghezza:lunga": 0.965,
+    "forma:domanda": 1,
+    "forma:affermazione": 0.99
+   },
+   "errori": []
+  },
+  {
+   "file": "reattivo.json",
+   "conf": "reattivo",
+   "ripetizione": 0,
+   "recuperate_seconda_meta": 38,
+   "brevi": 0.421,
+   "lunghe": 0.105,
+   "accoglienza_seconda_meta": 0.229,
+   "abilita_gnomon": {
+    "esito": 0.194,
+    "eco": 0,
+    "coinvolgimento": -0.47,
+    "sorpresa": -0.003,
+    "emozione": 0.044
+   },
+   "stile_finale": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1.026,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1.3,
+    "lunghezza:media": 0.946,
+    "lunghezza:lunga": 0.7,
+    "forma:domanda": 1,
+    "forma:affermazione": 1.026
+   },
+   "errori": []
+  },
+  {
+   "file": "senza_stile.json",
+   "conf": "senza_stile",
+   "ripetizione": 0,
+   "recuperate_seconda_meta": 36,
+   "brevi": 0.389,
+   "lunghe": 0.139,
+   "accoglienza_seconda_meta": 0.219,
+   "abilita_gnomon": {
+    "esito": 0.171,
+    "eco": 0,
+    "coinvolgimento": -0.478,
+    "sorpresa": 0.005,
+    "emozione": 0.037
+   },
+   "stile_finale": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   },
+   "errori": []
+  },
+  {
+   "file": "reattivo.json",
+   "conf": "reattivo",
+   "ripetizione": 1,
+   "recuperate_seconda_meta": 50,
+   "brevi": 0.46,
+   "lunghe": 0.28,
+   "accoglienza_seconda_meta": 0.237,
+   "abilita_gnomon": {
+    "esito": 0.182,
+    "eco": 0.073,
+    "coinvolgimento": -0.338,
+    "sorpresa": 0.014,
+    "emozione": 0.089
+   },
+   "stile_finale": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1.041,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1.3,
+    "lunghezza:media": 0.941,
+    "lunghezza:lunga": 0.7,
+    "forma:domanda": 1,
+    "forma:affermazione": 1.042
+   },
+   "errori": []
+  },
+  {
+   "file": "senza_stile.json",
+   "conf": "senza_stile",
+   "ripetizione": 1,
+   "recuperate_seconda_meta": 52,
+   "brevi": 0.404,
+   "lunghe": 0.327,
+   "accoglienza_seconda_meta": 0.175,
+   "abilita_gnomon": {
+    "esito": 0.192,
+    "eco": -0.243,
+    "coinvolgimento": -0.344,
+    "sorpresa": 0.03,
+    "emozione": 0.093
+   },
+   "stile_finale": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   },
+   "errori": []
+  },
+  {
+   "file": "reattivo.json",
+   "conf": "reattivo",
+   "ripetizione": 2,
+   "recuperate_seconda_meta": 38,
+   "brevi": 0.368,
+   "lunghe": 0.263,
+   "accoglienza_seconda_meta": 0.064,
+   "abilita_gnomon": {
+    "esito": 0.208,
+    "eco": 0.007,
+    "coinvolgimento": -0.412,
+    "sorpresa": 0.061,
+    "emozione": 0.068
+   },
+   "stile_finale": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1.014,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1.298,
+    "lunghezza:media": 0.935,
+    "lunghezza:lunga": 0.701,
+    "forma:domanda": 1,
+    "forma:affermazione": 1.015
+   },
+   "errori": []
+  },
+  {
+   "file": "senza_stile.json",
+   "conf": "senza_stile",
+   "ripetizione": 2,
+   "recuperate_seconda_meta": 33,
+   "brevi": 0.242,
+   "lunghe": 0.273,
+   "accoglienza_seconda_meta": 0.074,
+   "abilita_gnomon": {
+    "esito": 0.226,
+    "eco": 0.053,
+    "coinvolgimento": -0.394,
+    "sorpresa": 0.05,
+    "emozione": 0.071
+   },
+   "stile_finale": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   },
+   "errori": []
+  }
+ ],
+ "coppie": [
+  {
+   "ripetizione": 0,
+   "delta_brevi": 0.032,
+   "delta_lunghe": -0.034,
+   "delta_accoglienza": 0.01
+  },
+  {
+   "ripetizione": 1,
+   "delta_brevi": 0.056,
+   "delta_lunghe": -0.047,
+   "delta_accoglienza": 0.062
+  },
+  {
+   "ripetizione": 2,
+   "delta_brevi": 0.126,
+   "delta_lunghe": -0.01,
+   "delta_accoglienza": -0.01
+  }
+ ],
+ "media_delta": {
+  "delta_brevi": 0.071,
+  "delta_lunghe": -0.03,
+  "delta_accoglienza": 0.021
+ },
+ "abilita_esito": {
+  "reattivo": [
+   0.194,
+   0.182,
+   0.208
+  ],
+  "senza_stile": [
+   0.171,
+   0.192,
+   0.226
+  ],
+  "casuale": [
+   0.015
+  ]
+ }
+}

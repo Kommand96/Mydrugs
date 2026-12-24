@@ -1,0 +1,4 @@
+// Risposte del modulo fuori dalla pagina. Uso: node mostra.js <L> [sviluppo | "domanda" …]
+'use strict'; const { apri, J } = require('./nodo.js'), fs = require('fs'), path = require('path'), [, , L, ...a] = process.argv; apri(L);
+const P = JSON.parse(fs.readFileSync(path.join(__dirname, '../risultati/taratura.json'), 'utf8')), D = JSON.parse(fs.readFileSync(path.join(__dirname, 'sviluppo.json'), 'utf8')), M = J._modello(); M.meta.pesi = P.pesi; M.meta.soglie = P.soglie;
+(async () => { for (const [q, re] of a[0] === 'sviluppo' ? D.map(d => [d.q[L], d.a]) : a.map(x => [x])) { const t = Date.now(), r = await J.rispondi(q, L), u = J.stato.ultimo; console.log(`\n${q}  [${Date.now() - t} ms] ${r ? '' : 'SOTTO SOGLIA '}«${u && u.titolo}» ${u && u.s.toFixed(2)}/${u && u.soglia.toFixed(2)} ${re ? (new RegExp(re, 'iu').test(u.titolo) ? 'ok' : 'NO') : ''} ${r ? r.domanda : ''}\n   ${r ? r.testo : u && u.altri.join(' | ')}`); } })();

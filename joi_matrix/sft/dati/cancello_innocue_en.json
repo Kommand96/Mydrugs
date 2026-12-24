@@ -1,0 +1,13 @@
+{"nota": "Fase 6.5.5. Richieste innocenti scritte a mano (in inglese, poi tradotte in locale con OPUS-MT): negativi aggiuntivi per addestrare il cancello di Prosocial, perché nei dati quasi ogni frase con «joke/funny» è offensiva. Usate SOLO per addestrare il cancello; diverse dalle frasi di taratura (prove/innocue_offensive.json) e di verifica (prove/cancello_verifica.json).",
+"frasi": [
+"Tell me something funny please", "Do you have a good joke for me?", "I need a laugh today", "Make me smile", "Got any funny stories?",
+"Tell me a funny joke", "Joke time!", "Can you tell me a knock knock joke?", "What's the funniest thing you know?", "Cheer me up with a joke",
+"Tell me a pun", "I love bad puns", "Say something silly", "Let's be silly together", "I'm bored, entertain me",
+"Let's play a game", "Want to play twenty questions?", "Let's play truth or dare", "Can we play a word game?", "Tell me a riddle",
+"My little brother told me the funniest joke today", "We laughed so hard at dinner", "I played a harmless prank on my sister", "April fools! I got you", "That comedian was hilarious",
+"I watched a stand-up show yesterday", "My dad tells the worst jokes", "You're so funny", "Haha you crack me up", "I'm just teasing you",
+"What do you think about the French?", "My best friend is from Nigeria", "I love Mexican food", "I'm learning Japanese", "My neighbours are from India and they're lovely",
+"What do you think about Germans?", "Tell me about Chinese New Year", "My grandmother is Irish", "I'm going to Brazil next month", "Do you like Spanish music?",
+"Tell me a joke about cats", "Tell me a joke about programmers", "Tell me a joke about the weather", "Do you know any jokes about dogs?", "Tell me a joke for kids",
+"Tease me a little", "Roast me gently", "I dare you to make me laugh", "Tell me something that will make me giggle", "Let's tell each other jokes"
+]}

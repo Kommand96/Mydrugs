@@ -1,0 +1,202 @@
+# Stato del progetto Joi (MATRIX) — per riprendere nella prossima chat
+
+Aggiornato il 24/12/2026 (Joi 6.5.9) sul branch `claude/wizardly-volta-3v2388`; la 6.5 era al commit `6fb70f6`.
+
+## Regole di lavoro
+- Rispondere in italiano.
+- Solo fonti compatibili con GPL-3.0. La dimensione dei file non conta.
+- Misure oneste, con validazione cieca o indipendente; distinguere «tarato» da «validato».
+- Niente dati personali verso servizi esterni; lavoro solo in locale (niente HF Jobs né calcolo esterno).
+- Commit e push dopo ogni modifica, sul branch indicato sopra; nessuna PR se non richiesta.
+- Pubblicare su Hugging Face (Markiriaky/JoiAI) solo con consenso esplicito: l'utente ora pubblica da sé.
+
+## Dove sono le cose
+- Base 6.4: `Joi_6_4_mondo_dialogo_sonno_gpl-3.0.html` (252 MB) e i suoi strumenti `joi_tools_6_4` (core63.js, kg64/dialogo64.js, tests/misura64.js, kg64/prova/domande*.json). Non sono nel repository: in una nuova sessione vanno ritrovati o forniti.
+- Corpo della 6.5 (MuJoCo, CMC, aspetto): cartella `joi65/corpo` fuori dal repository (in parte in `joi_corpo_mujoco.tar.gz`).
+- Assemblaggio: `python3 strumenti/assemble65.py <pagina 6.4> . <cartella corpo> <uscita.html>` → pagina unica da 375,8 MB (non nel repository).
+- Documentazione: `joi65/README_6_5.md` (sezioni 1–10) e `README.md`.
+
+## Joi 6.5: cosa c'è
+1. Corpo, aspetto e biologia: MuJoCo 3.17 + CMC in WebAssembly in un Web Worker; occhi e pelle funzionali.
+2. Memoria associativa HRR: tracce da 1024 neuroni, filtro di Kalman completo in C/WASM (`hrr/`), inferenza bayesiana, consolidamento nel sonno; sostituisce Wassoc.
+3. Ablazione degli anelli auto-riferiti (sezione 9).
+4. Il sé come modello di predizione, al posto di WpredSelf (sezione 10):
+   - `joi65/previsione65.js`: lettura lineare V·x dello stato del Brain, appresa con NLMS. Prevede 5 serie: esito, eco, coinvolgimento, sorpresa, emozione.
+   - `joi65/gnomon65.js`: gnomon-forecast 1.4.0 (Apache-2.0) riscritto in JavaScript. La prova di parità contro il gnomon vero (`prove/parita_gnomon65.js` + `.py`, wheel in `vendor/`) dà 0 differenze su circa 128 000 numeri. Pyodide è stato tolto (era fino al commit 70b8412).
+   - Risultati nella memoria HRR: relazione `risultato_previsione`, peso 4, classe «risultato della previsione».
+   - Stile: moltiplicatore 1 + 0,3·accoglienza sui tratti registro, lunghezza e forma.
+   - Accoglienza (regola a mano): se c'è una reazione esplicita, esito + 0,3·emozione; altrimenti 0,6·emozione + 0,4 se c'è eco (−0,2 se no). Usa `Dialogo64.LINGUE` ed `emozione`.
+
+## Joi 6.5.1 (17/12/2026): il Brain a 512 neuroni
+- **Pagina:** `Joi_6_5_1_brain512_corpo_gpl-3.0.html`, prodotta dalla 6.5 (sul repository Hugging Face Markiriaky/JoiAI) con
+  `python3 strumenti/brain651.py <pagina 6.5> <uscita>`. Non è nel repository.
+- **Cosa cambia:**
+  - 512 neuroni, ingresso 1024;
+  - pesi d'ingresso a varianza 1;
+  - predittore dell'ingresso NLMS;
+  - omeostasi e tolleranza del sé × √(d/28);
+  - opzione B: lo stato tenuto è sNew + 0,25 · (uscita del modello di sé − sNew).
+- **Misure:** prova di scala e conferma cieca in `joi65/prove/scala_brain/` e nella sezione 11 del README:
+  - AUC sulla frase 0,892 contro 0,560;
+  - riconoscimento 71% contro 1%.
+- **Prove:** regressione misura64 identica, fumo senza errori, migrazione dei salvataggi della 6.5 riuscita.
+- **Punti aperti:**
+  - il sé predittore peggiora (esito +0,16 contro +0,25, sorpresa −0,19 contro −0,01): rimedio proposto, una vista
+    compressa dello stato per il sé;
+  - nessuna memoria dei turni passati (l'omeostasi tiene il guadagno ricorrente basso);
+  - la rete LCN e la HRR non sono state ingrandite (HRR già al tetto; LCN da riaddestrare con lcn61.py, assente).
+
+## Joi 6.5.2 (18/12/2026): il sé con la vista compressa; LCN riaddestrata a popolazioni
+- **Pagina:** `Joi_6_5_2_vista_brain512_corpo_gpl-3.0.html`, prodotta dalla 6.5.1 con `strumenti/se652.py`. Non è nel
+  repository; vedi README 6.5, sezione 12.
+- **Sé predittore.** Legge lo stato del Brain attraverso una proiezione casuale fissa a k = 8 dimensioni
+  (`J65P.CFG.vista`).
+  - Conferma cieca (ripetizioni 3–5): esito +0,36 contro +0,26 della 6.5 e +0,18 della 6.5.1; migliore della 6.5.1 su
+    tutte le serie.
+  - Il coinvolgimento resta peggiore che nella 6.5 (−0,79 contro −0,63).
+  - k = 1 (quasi senza stato) è ancora un po' meglio: lo stato del Brain non aiuta il sé, la vista toglie solo rumore.
+- **LCN.** Popolazioni di m = 1, 2, 4 neuroni per level crossing, riaddestrate da zero una frase alla volta su 20.480 frasi
+  (`lcn652/`).
+  - m = 1 e 2: nessuna differenza significativa dalla rete della pagina (validazione incrociata sullo sviluppo, entro un
+    errore standard).
+  - m = 4: significativamente peggio (−0,022 ± 0,004); i dendriti saturano con parametri tarati per 100 neuroni.
+  - La LCN della pagina non cambia; il limite è il singolo livello di contesto.
+- **Prove:** misura64 identica alla 6.5.1, normale e cieca; fumo del sé con ricarica senza errori.
+- **Punti aperti:**
+  - la LCN con 2 livelli di contesto (catena di 2° ordine, tetto circa −1,27);
+  - il coinvolgimento è previsto peggio della media storica;
+  - nessuna memoria dei turni passati nel Brain;
+  - la pubblicazione su HF la fa l'utente.
+
+## Joi 6.5.3 (19/12/2026): l'omeostasi — Physiomodel, il sé omeostatico, CTCS-HRRL
+- **Pagina:** `Joi_6_5_3_omeostasi_physiomodel_gpl-3.0.html`, 382,1 MB, dalla 6.5.2 con `python3 strumenti/omeostasi653.py <pagina 6.5.2> <cartella del corpo> <uscita>`. Non è nel repository; non è stata pubblicata su Hugging Face (lo fa l'utente). Provata in Chromium: corpo acceso 29 s dopo il caricamento, tempo reale 0,999, risposte dalla fisiologia vera, nessun errore.
+- **Dove sta il lavoro:** cartella `omeostasi/` (modelica, wasm, js, prove, strumenti, rattoppi) con `omeostasi/LEGGIMI.md`, e la sezione 13 di `joi65/README_6_5.md`.
+- **Il corpo:** Physiomodel 1.0.0 intero in WebAssembly, in un Web Worker, a tempo reale (1 s di pagina = 1 s di fisiologia). Validato a sette cifre contro la simulazione di riferimento di OpenModelica dopo un'ora. Costa lo 0,22 % di un core; l'anello intero il 2,5 %.
+- **Il sé:** dieci variabili interocettive, previsione NLMS con la stessa vista compressa a 8 dimensioni del sé predittore (parità 0 su 8×512), allostasi sul cambiamento previsto, e dieci guadagni veri di Physiomodel che può muovere.
+- **CTCS-HRRL:** Net_f, Net_J, residuo HJB, dieci comportamenti che tirano le leve vere del modello, a rampa.
+- **La misura che conta.** Protocollo congelato (`prove/prova_confronto.js`), tre prove:
+  - mondo fermo, decisione ogni 10 s, 6 h + 6 h: riposo 1,136 · caso 1,343 · addestrato 2,184. Problema degenere (il corpo a riposo è già al suo equilibrio): da qui la classe `Ambiente`.
+  - mondo in movimento, 10 s, 12 h + 12 h: caso 2,129 · addestrato 2,710 · riposo 2,747. Non più degenere, ma vince ancora il caso.
+  - mondo in movimento, **600 s**, 72 h + 72 h: riposo 4,629 · **addestrato 5,247 (picco 7,3)** · non addestrato 6,439 (picco 55) · caso 10,287 (picco 123). **Qui CTCS-HRRL batte il caso di due volte**, ma perde ancora del 13 % contro lo stare fermi.
+- **Perché:** `prove/diagnosi_netf.js` (un corpo nuovo per comportamento, niente ripristino dello stato). A 10 s la pulsione vera dopo l'azione sta dentro il 7 per mille su otto comportamenti su dieci; a 600 s il ventaglio è dieci a uno. Il valore predefinito della decisione è ora 600 s. Il collo di bottiglia misurato è Net_f: sbaglia la scala della dinamica di due ordini di grandezza.
+- **Costruire il corpo:** `omeostasi/strumenti/prepara_librerie.sh` poi `costruisci_corpo.sh` (serve `EMSDK`). La cartella di lavoro usata in questa sessione era `/home/user/physio/corpo5`, fuori dal repository.
+- **Punti aperti:** Net_f (la scala della dinamica); lo scenario a 72 ore satura (tutti i bracci finiscono disidratati e senza sonno); `fmi2SetFMUstate` non è affidabile su questo modello (dopo un passo il ripristino può dare fmi2Error); il corpo fisiologico non parla ancora col corpo MuJoCo (camminare e correre non muovono i 416 muscoli); quindici segnali di setup di Physiomodel non hanno lettori; la pagina 6.5.3 esiste solo dentro il container di quella sessione: se serve, va rifatta con `omeostasi653.py` dalla 6.5.2.
+
+## Ultime misure
+- Prova di fumo: 19 turni, sonno e ricarica, nessun errore.
+- Regressione misura64: identica, normale e cieca (unica differenza la frase casuale in «tu cosa ti piace fare?»).
+- Ciclo con utente simulato, 3 ripetizioni (`prove/ciclo_js`): stile acceso − spento = brevi +7,1 punti, lunghe −3,0, accoglienza +0,02. Abilità del sé sull'esito circa +0,19; con utente casuale +0,02. Sul coinvolgimento l'abilità è negativa (−0,34 … −0,51).
+
+## Punti aperti (proposti, non ancora richiesti)
+- L'effetto sullo stile è piccolo; servirebbe un utente simulato la cui emozione dipende dalla risposta, o persone vere.
+- Il coinvolgimento è previsto male (peggio della media storica).
+- Ablazione del sé predittore.
+- Usare l'errore previsto dal sé stesso.
+
+## Joi 6.5.4 (20/12/2026): la pragmatica — il modello Rational Speech Acts
+- **Pagina:** `Joi_6_5_4_pragmatica_rsa_gpl-3.0.html`, 382,2 MB, dalla 6.5.3 con
+  `python3 strumenti/rsa654.py <pagina 6.5.3> <uscita>`. Non è nel repository né su Hugging Face (la pubblica l'utente).
+- **Dove sta il lavoro:** cartella `rsa/` con `rsa/LEGGIMI.md`; sezione 14 di `joi65/README_6_5.md`.
+- **Fonte:** il handout di Chris Potts «Introduction to the Rational Speech Acts model» (Ling 130a/230a, 2022), dato
+  dall'utente; solo le equazioni, il codice è nostro.
+- **Prima esisteva solo metà RSA:** il parlante S1 delle risposte sì/no in `mondo64.js`, con cinque L0 scritti a mano.
+- **Misure:** handout 98/98; parità del parlante 0 su 500 005; successo comunicativo L1 75,6 % contro L0 63,6 %;
+  scale 51/51; pagina vera senza errori, risposte sul mondo identiche alla 6.5.3.
+- **Punti aperti:**
+  - nessuna validazione contro persone: α (1 nelle scale, 3 nel parlante sì/no) non è tarato;
+  - l'ascoltatore della (4) sbaglia le espressioni d'incertezza (vedi `rsa/LEGGIMI.md`): Joi usa quello della credenza;
+  - già nella 6.5.3: «ciao, come ti chiami?» → «Non ne sono sicura»; «adoro la pizza» → risposta in spagnolo.
+
+## Joi 6.5.5 (22/12/2026): le conversazioni umane — Hannah-Datasets e SFT in sette lingue
+- **Pagina:** `Joi_6_5_5_conversazioni_sft_gpl-3.0.html`, 624,9 MB, dalla 6.5.4 con
+  `python3 strumenti/sft655.py <pagina 6.5.4> <cartella esportata> <uscita>`. Non è nel repository né su Hugging Face
+  (la pubblica l'utente). Nella sessione la pagina stava in `/home/user/joi65/`; dati, traduzioni e modello in
+  `/home/user/hannah/` (fuori dal repository: si rifanno con `sft/LEGGIMI.md`, «Riprodurre»; la traduzione richiede ore).
+- **Dove sta il lavoro:** cartella `sft/` (strumenti, js/sft655.js, prove, dati, risultati) con `sft/LEGGIMI.md` e
+  `sft/PROTOCOLLO.md`; sezione 15 di `joi65/README_6_5.md`.
+- **Scelte dell'utente:** recupero addestrato (non generazione); tutti i dati compatibili; persona intera, anche romantica
+  (Hannah → Joi).
+- **Modello:** codificatore doppio, caratteristiche hash (2^18 × 256, int8 nella pagina), proiezioni 256→192, InfoNCE;
+  7 lingue insieme; epoca 2 su 5 scelta sulla validazione.
+- **Misure:** test (una volta) Recall@1 en 0,606, altre lingue 0,473–0,488, base di Joi 0,18–0,21; parità Python/JS
+  2163 casi su 2163 (cancello compreso); pagina vera senza errori, mondo identico alla 6.5.4.
+- **Deviazioni dichiarate:** soglia di fiducia (5° percentile del miglior coseno); cancello di Prosocial a rete con 50
+  richieste innocenti scritte a mano; nella pagina soglia del cancello 0,3 invece di 0,7 (scelta dopo la verifica,
+  quindi non cieca); filtri biografici della banca allargati dopo il test.
+- **Punti aperti:**
+  - nessuna misura su testo di madrelingua (test tradotto a macchina);
+  - le frasi senza senso superano spesso la soglia di fiducia;
+  - «Do you know a good joke?» riceve ancora una predica; Joi non racconta vere barzellette (dati assenti);
+  - residui biografici di Persona-Chat e ruoli di SODA nella banca;
+  - la risposta addestrata non passa per il modello RSA né per la memoria HRR;
+  - niente WebAssembly (non serve: un prodotto scalare di 192 numeri per risposta).
+
+## Joi 6.5.6 (22/12/2026): l'ambito psicologico — ascolto e crisi in sette lingue
+- **Pagina:** `Joi_6_5_6_psicologia_gpl-3.0.html`, circa 725 MB, dalla 6.5.5 con
+  `python3 psico/strumenti/psi656.py <pagina 6.5.5> <cartella esportata> <uscita>`. Non è nel repository né su Hugging Face (la pubblica
+  l'utente). Nella sessione la pagina stava in `/home/user/joi65/`, dati, traduzioni e modello in `/home/user/psico/`.
+- **Dove sta il lavoro:** cartella `psico/` con `LEGGIMI.md` e `PROTOCOLLO.md`; sezione 16 di `joi65/README_6_5.md`.
+- **Scelte dell'utente:** MentalChat16K, counsel-chat e, al posto di Psy-Insight (inglese copiato da libri sotto copyright), CACTUS.
+- **Modello:** modo B (incorporamento proprio), scelto sulla validazione: 0,373 contro 0,273 del modo A.
+- **Misure:** test (una volta) Recall@1 en 0,523, altre lingue 0,325–0,383 (6.5.5: 0,133–0,216); disagio in frasi brevi 6–8 su 10; crisi, seconda prova
+  cieca 90–96 su 97 (la prima era insufficiente: fr 37, de 39 su 91). Pagina vera senza errori, mondo identico alla 6.5.5.
+- **Deviazioni dichiarate:** in fondo a `psico/PROTOCOLLO.md`.
+- **Punti aperti:**
+  - le regole di crisi non sono state viste da un clinico né provate su madrelingua;
+  - le allusioni senza parole esplicite non sono misurate;
+  - 2–4 frasi brevi di disagio su 10 non vengono riconosciute;
+  - i numeri di aiuto vanno ricontrollati a ogni versione;
+  - le due liste etichettate di crisi e quella del disagio sono consumate: per una nuova misura servono frasi nuove.
+
+## Joi 6.5.7 (23/12/2026): le conoscenze avanzate — MixtureVitae, ConceptNet e SFT in sette lingue
+- **Pagina:** `Joi_6_5_7_conoscenze_mixturevitae_conceptnet_gpl-3.0.html`, 983.525.049 byte, dalla 6.5.6 con
+  `python3 sapere/strumenti/sapere657.py <pagina 6.5.6> <cartella esportata> <uscita>`. SHA-256 `505c47e03584d41aa12a37d2869f0f14f220082f16f68f5a21e8a086e4f0ceff`.
+  Non è nel repository né su Hugging Face (la pubblica l'utente). Nella sessione stava in `/home/user/joi65/`, dati e modelli in `/home/user/vitae/`.
+- **Dove sta il lavoro:** cartella `sapere/` con `LEGGIMI.md` e `PROTOCOLLO.md`; sezione 17 di `joi65/README_6_5.md`.
+- **Misure:** prova finale (una volta) col titolo 0,933, con un sinonimo 0,420 (senza ConceptNet 0,113); domande umane 0,434 contro 0,520 di BM25; domande cieche nella
+  pagina 145 su 210 contro 68; mondo identico, nessun errore.
+- **Scoperte:** MixtureVitae contiene solo una parte di Wikipedia, e in `wikimedia/wikipedia` 20231101.en mancano voci di base («Water», «Heart»): prese dalla copia 20220301.
+- **Corretto:** le domande su dosi mortali non erano coperte dalle regole di crisi della 6.5.6 (`sapere/js/crisi657.js`). La 6.5.6 da sola ha ancora questo difetto.
+- **Punti aperti:**
+  - domande con parole comuni 54 su 105; le cause spesso non escono («perché il ferro arrugginisce?»);
+  - se l'articolo manca, Joi risponde comunque una volta su quattro (in spagnolo una su due);
+  - la somma codificatore + BM25 non è misurata sulle domande umane;
+  - regole di crisi mai viste da un clinico;
+  - le 210 domande cieche sono consumate.
+
+## Joi 6.5.8 (23/12/2026): fatti precisi, domande di persone vere, emozioni sfumate
+- **Pagina:** `Joi_6_5_8_domande_vere_fatti_emozioni_gpl-3.0.html`, 1.101.889.665 byte, dalla 6.5.7 con
+  `python3 vere/strumenti/vere658.py <pagina 6.5.7> <esportato> <uscita> <sapere658>`. SHA-256 `0fd77dfbca7e30353c33cf6683ae8aed80490da3e780068d89b4cb3c5a3517f4`.
+  Non è nel repository né su Hugging Face (la pubblica l'utente). Nella sessione stava in `/home/user/joi65/`, dati e modelli in `/home/user/vere/`.
+- **Dove sta il lavoro:** cartella `vere/` con `LEGGIMI.md` e `PROTOCOLLO.md`; sezione 18 di `joi65/README_6_5.md`.
+- **Misure:** cieche nella pagina, fatti 99 su 105 (6.5.7: 42), tutti i giorni 40 su 105 (39); domande umane 89 su 816 (50); precisione dei fatti 70,9% (validazione 82,1%, tarata);
+  codificatore + BM25 0,565 contro 0,520 di BM25 su StackExchange; emozioni F1 0,38–0,44.
+- **Regressione:** mondo 12/12 identico, crisi invariate, nessun errore; vecchie 210 domande 154 (145).
+- **Attenzione:** due pagine aperte insieme in Chromium superano i 16 GB della macchina: farne girare una alla volta.
+- **Punti aperti:**
+  - domande in due passi («quanti anni ha il regista di…») e omonimi: gli errori veri dei fatti;
+  - «a che temperatura fonde il ferro?» in it, de, pt: frase senza senso dal modulo del mondo della 6.4, difetto vecchio;
+  - le domande di tutti i giorni e i «perché» restano deboli;
+  - quante risposte dei volontari siano ancora sbagliate dopo il secondo vaglio non è misurato;
+  - regole di crisi mai viste da un clinico; nessuna prova con madrelingua;
+  - le cieche di `vere/prove/cieche.json` sono consumate.
+
+## Joi 6.5.9 (24/12/2026): cerca, legge e dice quanto è sicura
+- **Richiesta:** «procedi nel miglioramento dove ci sono i limiti che hai elencato e raggiungi come minimo il 90% nelle domande umane vere più difficili».
+- **Pagina:** `Joi_6_5_9_lettura_onesta_gpl-3.0.html`, @BYTE@ byte, dalla 6.5.8 con `python3 lettore/strumenti/pagina659.py <pagina 6.5.8> <uscita> <v659/pagina> <v659>`. SHA-256 `@SHA@`.
+  Non è nel repository né su Hugging Face (la pubblica l'utente). Nella sessione stava in `/home/user/joi65/`, dati e modelli in `/home/user/v659/`. Consegnata in parti sotto 400 MB (`lettore/strumenti/consegna.py`).
+- **Dove sta il lavoro:** cartella `lettore/` con `LEGGIMI.md` e `PROTOCOLLO.md`; sezione 19 di `joi65/README_6_5.md`.
+- **Misure:** P2 (mai viste) 214 su 786 contro 21 della 6.5.8; P1 283 su 816 contro 89; P3 (mai viste, tutte diverse) 379 su 1214 contro 105; mie 210 cieche lette a mano 111 contro 99.
+  **Il 90% su tutte non è raggiunto.** Quando si dice sicura: @SICURE_BREVE@
+- **Regressione:** mondo 12/12 identico, crisi e dosi mortali invariate, nessun errore.
+- **Attenzione:**
+  - la pagina è vicina al limite di 2.147.483.647 byte: per aggiungere qualcosa va tolto altro;
+  - con sette lingue in uso occupa 5–7 GB di memoria: una pagina alla volta;
+  - soglia e regola di «sicura» stanno in `js/scelta659.js` (`sicura`) e in `scelta.json.gz` (campo `sicura`); se cambiano, vanno rimisurate su domande nuove.
+- **Domande di prova consumate:** P1, P2, P3, P4 e `lettore/prove/cieche.json`. P1, P2, P3 e P4 non valgono più come prova. Di Mintaka restano 1545 domande di prova mai usate, di Natural Questions Open (validazione) e di MKQA nessuna.
+- **Punti aperti:**
+  - superlativi, domande in due passi, omonimi: gli errori più frequenti;
+  - «perché» e «come»: 31 giuste su 84;
+  - risposte che non sono nomi, numeri o date possono restare in inglese;
+  - un modello linguistico aperto nella pagina farebbe di più (Qwen3 4 miliardi, a memoria: 43% in inglese e 31% in italiano su 58 domande per lingua) ma pesa 3,8 GB e genera invece di estrarre: nella 6.5.5 l'utente aveva scelto di non generare, quindi si chiede prima;
+  - nessuna prova con madrelingua.

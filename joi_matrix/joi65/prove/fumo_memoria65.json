@@ -1,0 +1,205 @@
+{
+ "errori": [],
+ "turni": [
+  {
+   "q": "Ciao",
+   "t": "Ciao! Che piacere sentirti. Come stai?",
+   "ms": 881,
+   "memoria": "1 tracce × 1024 neuroni (0 chiuse) · 8 osservazioni, 1 turni, 8 fatti · rumore di lettura della traccia attiva 0.084 (si chiude a 0.17) · r = 0.05 · ultima scrittura 0 fatti in 0.2 ms"
+  },
+  {
+   "q": "Mi piace la pizza",
+   "t": "Bello! Da quanto tempo ti piace la pizza?",
+   "ms": 807,
+   "memoria": "1 tracce × 1024 neuroni (0 chiuse) · 11 osservazioni, 2 turni, 9 fatti · rumore di lettura della traccia attiva 0.099 (si chiude a 0.17) · r = 0.05 · ultima scrittura 3 fatti in 10.6 ms"
+  },
+  {
+   "q": "Abito a Torino",
+   "t": "Registrato: vivi a Torino.",
+   "ms": 705,
+   "memoria": "1 tracce × 1024 neuroni (0 chiuse) · 14 osservazioni, 3 turni, 10 fatti · rumore di lettura della traccia attiva 0.110 (si chiude a 0.17) · r = 0.05 · ultima scrittura 3 fatti in 9.0 ms"
+  },
+  {
+   "q": "Oggi ho portato il cane dal veterinario",
+   "t": "Non ho materiale pertinente per rispondere a questo.",
+   "ms": 757,
+   "memoria": "1 tracce × 1024 neuroni (0 chiuse) · 17 osservazioni, 4 turni, 10 fatti · rumore di lettura della traccia attiva 0.122 (si chiude a 0.17) · r = 0.05 · ultima scrittura 3 fatti in 9.3 ms"
+  },
+  {
+   "q": "Non mi piace il freddo",
+   "t": "Capisco. Cosa non ti piace di il freddo?",
+   "ms": 650,
+   "memoria": "1 tracce × 1024 neuroni (0 chiuse) · 20 osservazioni, 5 turni, 11 fatti · rumore di lettura della traccia attiva 0.132 (si chiude a 0.17) · r = 0.05 · ultima scrittura 3 fatti in 8.8 ms"
+  },
+  {
+   "q": "Adoro la montagna",
+   "t": "Bello! Da quanto tempo ti piace la montagna?",
+   "ms": 841,
+   "memoria": "1 tracce × 1024 neuroni (0 chiuse) · 23 osservazioni, 6 turni, 12 fatti · rumore di lettura della traccia attiva 0.140 (si chiude a 0.17) · r = 0.05 · ultima scrittura 3 fatti in 7.9 ms"
+  },
+  {
+   "q": "Cosa mi piace?",
+   "t": "Ti piace la pizza (100%) e la montagna (100%). Le percentuali sono la probabilità a posteriori che il ricordo sia giusto.",
+   "ms": 933,
+   "memoria": "1 tracce × 1024 neuroni (0 chiuse) · 25 osservazioni, 7 turni, 12 fatti · rumore di lettura della traccia attiva 0.143 (si chiude a 0.17) · r = 0.05 · ultima scrittura 2 fatti in 6.4 ms · il messaggio ha richiamato i turni 2, 5 (familiarità 1.00)"
+  },
+  {
+   "q": "Cosa non mi piace?",
+   "t": "Non ti piace il freddo (100%). Le percentuali sono la probabilità a posteriori che il ricordo sia giusto.",
+   "ms": 678,
+   "memoria": "1 tracce × 1024 neuroni (0 chiuse) · 27 osservazioni, 8 turni, 12 fatti · rumore di lettura della traccia attiva 0.146 (si chiude a 0.17) · r = 0.05 · ultima scrittura 2 fatti in 5.0 ms · il messaggio ha richiamato i turni 2, 7, 5 (familiarità 1.00)"
+  },
+  {
+   "q": "Dove vivo?",
+   "t": "Mi hai detto che vivi a Torino (ne sono sicura al 100%).",
+   "ms": 623,
+   "memoria": "1 tracce × 1024 neuroni (0 chiuse) · 29 osservazioni, 9 turni, 12 fatti · rumore di lettura della traccia attiva 0.150 (si chiude a 0.17) · r = 0.05 · ultima scrittura 2 fatti in 6.6 ms"
+  },
+  {
+   "q": "Abbiamo parlato del cane?",
+   "t": "Sì, ne abbiamo parlato al turno 4 («Oggi ho portato il cane dal veterinario», 100%).",
+   "ms": 1010,
+   "memoria": "1 tracce × 1024 neuroni (0 chiuse) · 31 osservazioni, 10 turni, 12 fatti · rumore di lettura della traccia attiva 0.152 (si chiude a 0.17) · r = 0.05 · ultima scrittura 2 fatti in 4.9 ms · il messaggio ha richiamato i turni 4 (familiarità 1.00)"
+  },
+  {
+   "q": "Abbiamo mai parlato di astronomia?",
+   "t": "Non mi sembra che ne abbiamo parlato: nella memoria non ritrovo «astronomia».",
+   "ms": 830,
+   "memoria": "1 tracce × 1024 neuroni (0 chiuse) · 33 osservazioni, 11 turni, 12 fatti · rumore di lettura della traccia attiva 0.155 (si chiude a 0.17) · r = 0.05 · ultima scrittura 2 fatti in 4.9 ms"
+  },
+  {
+   "q": "Cosa ricordi di me?",
+   "t": "Ricordo che ti piace la pizza, non ti piace il freddo, ti piace la montagna e vivi a Torino. Lo tengo in 1 traccia olografica da 1024 neuroni.",
+   "ms": 734,
+   "memoria": "1 tracce × 1024 neuroni (0 chiuse) · 34 osservazioni, 12 turni, 12 fatti · rumore di lettura della traccia attiva 0.155 (si chiude a 0.17) · r = 0.05 · ultima scrittura 1 fatti in 3.0 ms"
+  },
+  {
+   "q": "Cosa sai di te?",
+   "t": "Di me ricordo: altezza 1,69 m, massa 59 kg, muscoli 416, articolazioni 123, segmenti del corpo 103, occhi marrone scuro, capelli castani, ondulati, a caschetto con la frangia e corpo simulato con MuJoCo 3.17, il maestro CMC e i riflessi spinali. Lo tengo in 1 traccia olografica da 1024 neuroni.",
+   "ms": 955,
+   "memoria": "1 tracce × 1024 neuroni (0 chiuse) · 35 osservazioni, 13 turni, 12 fatti · rumore di lettura della traccia attiva 0.155 (si chiude a 0.17) · r = 0.05 · ultima scrittura 1 fatti in 2.6 ms"
+  },
+  {
+   "q": "Ora abito a Milano",
+   "t": "Registrato: vivi a Milano.\n\nSostituisce la versione precedente.",
+   "ms": 719,
+   "memoria": "1 tracce × 1024 neuroni (0 chiuse) · 39 osservazioni, 14 turni, 13 fatti · rumore di lettura della traccia attiva 0.164 (si chiude a 0.17) · r = 0.05 · ultima scrittura 5 fatti in 18.8 ms"
+  },
+  {
+   "q": "Dove abito?",
+   "t": "Mi hai detto che vivi a Milano (ne sono sicura al 100%).",
+   "ms": 506,
+   "memoria": "1 tracce × 1024 neuroni (0 chiuse) · 40 osservazioni, 15 turni, 13 fatti · rumore di lettura della traccia attiva 0.167 (si chiude a 0.17) · r = 0.05 · ultima scrittura 1 fatti in 3.9 ms · il messaggio ha richiamato i turni 3, 14 (familiarità 1.00)"
+  },
+  {
+   "q": "Non mi piace più la pizza",
+   "t": "Capisco. Cosa non ti piace di più la pizza?",
+   "ms": 813,
+   "memoria": "1 tracce × 1024 neuroni (0 chiuse) · 42 osservazioni, 16 turni, 13 fatti · rumore di lettura della traccia attiva 0.171 (si chiude a 0.17) · r = 0.05 · ultima scrittura 3 fatti in 8.5 ms · il messaggio ha richiamato i turni 2 (familiarità 1.00)"
+  },
+  {
+   "q": "Cosa mi piace?",
+   "t": "Ti piace la montagna (100%). Le percentuali sono la probabilità a posteriori che il ricordo sia giusto.",
+   "ms": 845,
+   "memoria": "2 tracce × 1024 neuroni (1 chiuse) · 44 osservazioni, 17 turni, 13 fatti · rumore di lettura della traccia attiva 0.000 (si chiude a 0.17) · r = 0.05 · ultima scrittura 2 fatti in 7.5 ms · il messaggio ha richiamato i turni 5, 2, 8, 7, 16 (familiarità 1.00)"
+  },
+  {
+   "q": "Il mio cane si chiama Rex",
+   "t": "Non ho materiale pertinente per rispondere a questo.",
+   "ms": 646,
+   "memoria": "2 tracce × 1024 neuroni (1 chiuse) · 47 osservazioni, 18 turni, 13 fatti · rumore di lettura della traccia attiva 0.052 (si chiude a 0.17) · r = 0.05 · ultima scrittura 3 fatti in 6.7 ms"
+  },
+  {
+   "q": "I cani sono animali?",
+   "t": "Probabilmente sì: i cani sono animali.",
+   "ms": 570,
+   "memoria": "2 tracce × 1024 neuroni (1 chiuse) · 49 osservazioni, 19 turni, 13 fatti · rumore di lettura della traccia attiva 0.067 (si chiude a 0.17) · r = 0.05 · ultima scrittura 2 fatti in 4.6 ms"
+  },
+  {
+   "q": "Com'è fatta la tua memoria?",
+   "t": "La mia memoria associativa è fatta di 2 tracce olografiche da 1024 neuroni (2048 in tutto): 49 osservazioni, 19 turni, 13 fatti su di te e su di me. Ogni ricordo è sparso su tutti i neuroni di una traccia; quando una traccia è troppo piena se ne apre una nuova. Scrivo con un filtro di Kalman completo e ricordo con l'inferenza bayesiana.",
+   "ms": 1420,
+   "memoria": "2 tracce × 1024 neuroni (1 chiuse) · 51 osservazioni, 20 turni, 13 fatti · rumore di lettura della traccia attiva 0.079 (si chiude a 0.17) · r = 0.05 · ultima scrittura 2 fatti in 6.3 ms"
+  },
+  {
+   "q": "Dove abito?",
+   "t": "Mi hai detto che vivi a Milano (ne sono sicura al 100%).",
+   "ms": 934,
+   "dopoRicarica": true
+  },
+  {
+   "q": "Cosa non mi piace?",
+   "t": "Non ti piace la pizza (100%) e il freddo (100%). Le percentuali sono la probabilità a posteriori che il ricordo sia giusto.",
+   "ms": 749,
+   "dopoRicarica": true
+  },
+  {
+   "q": "Abbiamo parlato del veterinario?",
+   "t": "Sì, ne abbiamo parlato al turno 4 («Oggi ho portato il cane dal veterinario», 100%).",
+   "ms": 662,
+   "dopoRicarica": true
+  }
+ ],
+ "pronta_s": 31.813,
+ "avvio": {
+  "tracce": 1,
+  "chiuse": 0,
+  "neuroni": 1024,
+  "fatti": 8,
+  "episodi": 0,
+  "relazioni": 8,
+  "rumoreAttiva": 0.007094377313741543,
+  "r": 0.05,
+  "sonni": 0,
+  "ultimaScrittura": {
+   "ms": 0,
+   "fatti": 8
+  }
+ },
+ "sonno": [
+  "sonno n. 1 (prova) · esperienza dall'ultimo sonno 0.20 (20 turni)",
+  "replicazione n. 1: 0 mutazioni nei promotori dei geni (0 da 8-oxoG), 0 nel resto del genoma in scala · metilazione ricopiata al 98.0% (DNMT1) · errori sfuggiti alla correzione di bozze 1.4e-2 (POLD1)",
+  "C1_scheletro: RUNX2 +0.000, COL1A1 -0.002, SP7 -0.000, BGLAP -0.004, SOX9 -0.002, COL2A1 -0.000",
+  "C6_ippocampo: BDNF -0.003, GRIN2B -0.005, CAMK2A -0.002, ARC -0.005",
+  "C7_limbico: SLC6A4 -0.000, OXTR -0.003, HTR2A -0.002, CRHR1 -0.004",
+  "epigenetica: COL1A1 metilazione +0.016 (traccia -0.017, passo massimo per sonno), SP7 metilazione +0.016 (traccia -0.017, passo massimo per sonno), BGLAP metilazione +0.016 (traccia -0.017, passo massimo per sonno), SOX9 metilazione +0.016 (traccia -0.017, passo massimo per sonno), COL2A1 metilazione +0.016 (traccia -0.017, passo massimo per sonno), BDNF metilazione +0.016 (traccia -0.018, passo massimo per sonno), GRIN2B metilazione +0.016 (traccia -0.018, passo massimo per sonno), CAMK2A metilazione +0.016 (traccia -0.018, passo massimo per sonno), ARC metilazione +0.016 (traccia -0.018), SLC6A4 metilazione +0.016 (traccia -0.011, passo massimo per sonno), OXTR metilazione +0.016 (traccia -0.011), HTR2A metilazione +0.016 (traccia -0.011, passo massimo per sonno), CRHR1 metilazione +0.012 (traccia -0.011)",
+  "memoria HRR: oblio ×0.98 della traccia attiva; rumore r scelto per evidenza marginale: 0.05 (log-evidenze r=0.02: -9.9, r=0.05: -9.9, r=0.1: -9.9, r=0.25: -10.0); nuova fattorizzazione di Cholesky esatta (deriva di quella aggiornata in linea: 1.6e-6) in 519 ms",
+  "personalità (metilazione ed espressione dei geni candidati): O -0.004, C +0.003, E -0.004, A -0.008, N -0.003 (unità z)"
+ ],
+ "dopo_sonno": {
+  "q": "Cosa ricordi di me?",
+  "t": "Ricordo che non ti piace la pizza, non ti piace il freddo, ti piace la montagna e vivi a Milano. Lo tengo in 2 tracce olografiche da 1024 neuroni.",
+  "ms": 926
+ },
+ "prima_ricarica": {
+  "tracce": 2,
+  "chiuse": 1,
+  "neuroni": 2048,
+  "fatti": 51,
+  "episodi": 21,
+  "relazioni": 13,
+  "rumoreAttiva": 0.00630492434185149,
+  "r": 0.05,
+  "sonni": 1,
+  "ultimaScrittura": {
+   "ms": 0.10000000009313226,
+   "fatti": 0
+  }
+ },
+ "ricarica_s": 31.306,
+ "dopo_ricarica": {
+  "tracce": 2,
+  "chiuse": 1,
+  "neuroni": 2048,
+  "fatti": 51,
+  "episodi": 21,
+  "relazioni": 13,
+  "rumoreAttiva": 0.00630492434185149,
+  "r": 0.05,
+  "sonni": 1,
+  "ultimaScrittura": {
+   "ms": 0,
+   "fatti": 0
+  }
+ }
+}

@@ -1,0 +1,114 @@
+0 g prima uscita, in due sale; la accetto   # [en] when did the lion king movie come out → The Lion King, released: June 15, 1994.
+1 g   # [pt] quem estrelou o filme a um passo da eternidade → From Here to Eternity, elenco: Frank Sinatra, Ernest Borgnine, Deborah Kerr, Burt Lancaster, Montgomery Clift, Donna Ree
+2 g   # [pt] quem canta in the house of the rising sun → The Animals.
+3 g   # [en] What year did the Korean War begin? → Korean War, start: June 25, 1950.
+4 g   # [en] Who was president of the USA for the shortest amount of time? → William Henry Harrison.
+5 g   # [it] In quale anno è morto l'autore di "Romeo e Giulietta"? → 23 aprile 1616.
+6 s dubbio: 8 febbraio 2011 è la data di Wikidata, ma mi risulta la prima a New York; l’uscita è dell’11   # [it] quando è uscito mia moglie per finta → Mia moglie per finta, uscita: 8 febbraio 2011.
+7 g nessuna voce nella pagina; lo so da me   # [pt] Quando Ray Charles gravou sua versão do Georgia On My Mind? → 1960.
+8 g   # [it] Quale squadra gioca in casa al Barclays Center e è di proprietà di Joe Tsai? → Brooklyn Nets.
+9 s dubbio: è la data del libro britannico; il titolo è quello americano e «released» fa pensare al film   # [en] When was Harry Potter and the Sorcerer's Stone released? → Harry Potter and the Philosopher's Stone, released: June 26, 1997.
+10 g   # [es] ¿En qué año se publicó el primer libro de la saga de Los Juegos del Hambre? → 2008.
+11 s risponde sull’Asia, non sul suo Paese più grande   # [pt] Qual é a montanha mais alta no maior país da Ásia? → Ásia, ponto mais elevado: Evereste.
+12 g   # [pt] Quando foi que Crash Bandicoot foi lançado nos EUA? → 9 de setembro de 1996.
+13 g   # [it] Chi è più vecchio, Jay Z o Macklemore? → Jay-Z.
+14 g   # [es] ¿Qué músico publicó su primer álbum en 2003 y también protagonizó la película Get Rich or Die Tryin' en 2005? → 50 Cent.
+15 s un’altra canzone (On the Floor di Jennifer Lopez invece di Versace on the Floor)   # [pt] Quando lançou a Versace On The Floor? → On the Floor, lançamento: 8 de fevereiro de 2011.
+16 g   # [fr] Quel film de la saga Harry Potter est le plus court ? → Harry Potter et les Reliques de la Mort, partie 2.
+17 g   # [nl] wanneer kwam assassin's creed origins uit → Assassin's Creed Origins, uitgebracht: 27 oktober 2017.
+18 g   # [fr] quelle est la capitale de andaman et nicobar → Îles Andaman-et-Nicobar, capitale ou chef-lieu: Sri Vijaya Puram.
+19 g   # [de] Welcher Berg ist der höchste in den Vereinigten Staaten? → Vereinigte Staaten, höchster Punkt: Denali.
+20 g   # [fr] Qui est l’auteur des livres Cinquante Nuances de Grey ? → E. L. James.
+21 g   # [de] Wer singt "all i want for christmas is you" → Mariah Carey.
+22 s chiede chi l’ha scritta, dice chi la canta   # [nl] wie schreef het nummer love me like you do → Love Me Like You Do, uitvoerende: Ellie Goulding.
+23 g   # [fr] qui a interprété ramsay bolton dans game of thrones → Iwan Rheon.
+24 g   # [pt] Quando nasceu o diretor de Free Guy? → 23 de julho de 1968.
+25 g   # [de] Wer war der Quarterback der Mannschaft, die den Super Bowl LI gewonnen hat? → Tom Brady.
+26 g   # [en] where are the 2020 olympic games being held → 2020 Summer Olympics, located in: Tokyo (Japan).
+27 g   # [es] ¿Cuándo murió el autor de La Vida en el Misisipi? → 21 de abril de 1910.
+28 g   # [pt] que tocou o solo de guitarra em beat it → Eddie Van Halen.
+29 g   # [en] Who was awarded the Nobel Prize in Literature and is the author of The Old Man and the Sea? → Ernest Hemingway.
+30 g   # [en] Who was the shortest serving president? → William Henry Harrison.
+31 g 51 anni al 24/12/2026   # [es] ¿Cuántos años tiene Tobey Maguire? → Tobey Maguire, edad: 51 años (27 de junio de 1975).
+32 g   # [fr] Quel est l’album des Rolling Stones à être sorti en premier, Exile on Main St. ou Black and Blue ? → Exile on Main St..
+33 g   # [fr] Quelle équipe a gagné 3 Super Bowls et a aligné le joueur Peyton Manning ? → Broncos de Denver.
+34 s dubbio: chiede chi l’ha scritta, dice «interprete»; il nome però è quello giusto   # [pt] Quem escreveu a música All Along The Watchtower? → All Along the Watchtower, intérprete: Bob Dylan.
+35 g   # [en] Which action movie was released in 1988 and featured Bruce Willis in the starring role? → Die Hard.
+36 s dubbio: 1 febbraio è la data britannica; la voce dice 3 gennaio (Australia) e 22 febbraio (Stati Uniti)   # [de] Wann kommt Drachenzähmen leicht gemacht 3: Die geheime Welt raus → Drachenzähmen leicht gemacht 3: Die geheime Welt, Veröffentlichung: 1. Februar 2019.
+37 g   # [fr] Qui a créé James Bond ? → Ian Fleming.
+38 g   # [nl] wie speelt kapitein haak in once upon a time → Colin O'Donoghue.
+39 s chiede chi è, dà una scheda sulla carica senza il nome   # [it] chi è il capo di gabinetto della casa bianca → Capo di gabinetto della Casa Bianca – paese: Stati Uniti; fondazione o creazione: 1946.
+40 g   # [pt] Qual é o último filme na série de filmes de Harry Potter? → Harry Potter and the Deathly Hallows – Part 2.
+41 g   # [de] Wer ist die Frau von Samuel L. Jackson? → Samuel L. Jackson, Ehepartner: Latanya Richardson.
+42 g   # [pt] Quem era o vocalista do R.E.M.? → Michael Stipe.
+43 g   # [nl] wie zong het liedje i wish you were here → Wish You Were Here, uitvoerende: Pink Floyd.
+44 g   # [fr] Quel est le troisième album de Metallica ? → Master of Puppets.
+45 g   # [en] Who was the first Pharaoh of the Middle Kingdom of Egypt? → Mentuhotep II.
+46 g   # [pt] Quem é o pai de Emilio Estevez? → Emilio Estevez, pai: Martin Sheen.
+47 g   # [pt] Que ator estrelou em Jerry Maguire e nasceu em Syracuse, NY? → Tom Cruise.
+48 s non più vero: Tom Brady ha lasciato i Patriots nel 2020 (la voce dice 2000–2019)   # [fr] qui est le quart-arrière pour les New England Patriots → Tom Brady.
+49 s elenco: The Tokens è giusto, ma con altri due interpreti   # [nl] wie zingt het lied the lion sleeps tonight → The Lion Sleeps Tonight, uitvoerende: The Tokens, Barbados, Magnus Carlsson.
+50 s elenco: i Rolling Stones più due componenti del gruppo   # [en] who sings the song you can't always get what you want → The Rolling Stones, Mick Jagger, Keith Richards.
+51 g   # [pt] Qual foi o primeiro filme em que Dwayne The Rock Johnson teve um papel? → The Mummy Returns.
+52 g   # [pt] Em que ano morreu a Madre Teresa? → Madre Teresa de Calcutá, data de morte: 5 de setembro de 1997.
+53 g   # [it] Chi è stato il primo presidente americano? → George Washington.
+54 s la voce dice 1970, non 1969   # [es] ¿Cuándo se fundó Aerosmith? → Aerosmith, fundación o creación: 1969.
+55 g   # [en] What year did the US Civil War end? → American Civil War, end: April 9, 1865.
+56 g   # [de] Wer war die zweite Ehefrau von Henry VIII? → Anne Boleyn.
+57 g   # [pt] Quando Kingdom Hearts surgiu? → Kingdom Hearts, lançamento: 28 de março de 2002.
+58 g   # [es] ¿Cuántas bombas atómicas arrojó Estados Unidos en Japón? → 2.
+59 g   # [en] Which book in the A Song of Ice And Fire series was released in 2011? → A Dance with Dragons.
+60 g   # [es] ¿En qué año se lanzó el juego original Doom? → Doom, estreno o publicación: 10 de diciembre de 1993.
+61 g   # [fr] Qui est le célèbre chanteur de grunge qui s’est suicidé en 1994 ? → Kurt Cobain.
+62 g   # [es] ¿Qué edad tenía Paul Revere cuando murió? → Paul Revere, edad: 83 años (21 de diciembre de 1734 – 10 de mayo de 1818).
+63 g   # [en] When was the first Donkey Kong arcade game released? → 1981.
+64 s elenco delle lingue ufficiali, chiede la principale   # [es] cual es el idioma principal que se habla en fiji → Fiyi, idioma oficial: inglés, fiyiano, hindi de Fiyi.
+65 g   # [es] ¿En qué año nació Betty White? → Betty White, fecha de nacimiento: 17 de enero de 1922.
+66 g   # [pt] Qual era o nome do primeiro álbum do Pink Floyd? → The Piper at the Gates of Dawn.
+67 g   # [pt] Qual a altura do Monumento de Washington? → Monumento a Washington, altura: 169,05 m.
+68 g   # [fr] En quelle année est né Michael Douglas ? → Michael Douglas, date de naissance: 25 septembre 1944.
+69 g   # [pt] Qual livro foi escrito por J.R.R. Tolkien e publicado em 1937? → O Hobbit.
+70 g   # [pt] Onde Freddy Mercury nasceu? → Freddie Mercury, local de nascimento: Zanzibar (Tanzânia).
+71 g   # [it] Chi canta la canzone Money for nothing? → Dire Straits.
+72 g il gruppo musicale   # [de] Wann wurden die Eagles gegründet? → Eagles, Entstehung: 1971.
+73 g   # [pt] quando o  Video Killed the Radio Star foi lançado → Video Killed the Radio Star, lançamento: 7 de setembro de 1979.
+74 g   # [en] who wrote the book message in a bottle → Nicholas Sparks.
+75 g   # [en] What is the most populous city in Norway? → Oslo.
+76 g   # [en] who sings quit playing games with my heart → Quit Playing Games (With My Heart), performed by: Backstreet Boys.
+77 g   # [en] What is the smallest European country by area? → Vatican City.
+78 g   # [pt] Que membro do The Digital Underground também estava em Thug Life? → Tupac Shakur.
+79 g   # [it] quando è finita la politica del figlio unico in cina → Politica del figlio unico, fine: 31 dicembre 2015.
+80 g   # [en] who wrote the book anne of green gables → Anne of Green Gables, author: Lucy Maud Montgomery.
+81 g Roosevelt lo fu dal 1933; nel 1929–33 c’era Hoover. La accetto   # [es] ¿Quién era el presidente de EE. UU. durante la Gran Depresión? → Franklin D. Roosevelt.
+82 s dubbio: chiede chi canta che cosa, dice solo Kanye West   # [en] who sings what in all of the lights → Kanye West.
+83 s è il più corto, non il più lungo   # [fr] Quel film de la série Harry Potter fut le plus long ? → Harry Potter et les Reliques de la Mort, partie 2.
+84 g   # [en] who sings the song we are the champions → We Are the Champions, performed by: Queen.
+85 g   # [pt] Em que ano nasceu Amy Adams? → Amy Adams, data de nascimento: 20 de agosto de 1974.
+86 g   # [en] when did the movie coyote ugly come out → Coyote Ugly, released: August 4, 2000.
+87 s il primo a firmare fu John Hancock   # [pt] Quem foi a primeira pessoa a assinar a Declaração da Independência? → Thomas Jefferson.
+88 g   # [fr] Où peut-on trouver l’Acropole ? → Acropole d'Athènes, se trouve à: Athènes (Grèce).
+89 g   # [nl] wanneer kwam de film small soldiers uit → Small Soldiers, uitgebracht: 10 juli 1998.
+90 g giusto, ma il titolo è rimasto in inglese   # [pt] Qual era o nome do segundo livro de Harry Potter? → Harry Potter and the Chamber of Secrets.
+91 g   # [fr] Quand a commencé la bataille de la Somme → bataille de la Somme, début: 1 juillet 1916.
+92 g   # [de] Wer hat zuerst "It Ain't Me Babe" gesungen, Johnny Cash oder Bob Dylan? → Bob Dylan.
+93 g   # [pt] Quem foi o novelista estadunidense famoso por escrever ficção de espionagem e criador do personagem Jack Ryan? → Tom Clancy.
+94 g   # [en] In which year was Mark Hamill born? → Mark Hamill, date of birth: September 25, 1951.
+95 g   # [pt] Qual jogo da série Final Fantasy possui Lightning como personagem principal? → Final Fantasy XIII.
+96 s Daniella è del film del 1993; la fidanzata di Mario è Peach (o Pauline)   # [de] Wie heißt Marios Freundin? → Daniella.
+97 s dubbio: l’anno è giusto, il giorno no (la voce dice 18 settembre 1989)   # [es] cuándo se hizo la canción we didn't start the fire → We Didn't Start the Fire, estreno o publicación: 10 de noviembre de 1989.
+98 g   # [en] Who was the president of USA and was the senator for Illinois at some point? → Barack Obama.
+99 g   # [de] In welchem Jahre wurde Atari 2600 zum ersten Mal herausgegeben? → 1977.
+100 g   # [en] when did the show big time rush end → Big Time Rush, end: July 25, 2013.
+101 g   # [es] Quién cantó Where have all the flowers gone? → Pete Seeger.
+102 g   # [de] Welchen Fluss überquerten George Washingtons Truppen, um in der Schlacht von Trenton zu kämpfen? → Delaware River.
+103 g   # [de] In welchem Jahr starb Michael Jackson? → Michael Jackson, Sterbedatum: 25. Juni 2009.
+104 g   # [de] In welchem Jahr wurde Flappy Bird veröffentlicht? → Flappy Bird, Veröffentlichung: Mai 2013.
+105 g   # [fr] Qui Harry Potter épouse-t-il ? → Harry Potter, conjoint: Ginny Weasley.
+106 g   # [pt] Quando foi lançado o primeiro livro de Goosebumps? → 1992.
+107 g   # [it] Con quale squadra Bill Walton ha finito la sua carriera? → Boston Celtics.
+108 g   # [en] who wrote the words to the song amazing grace → John Newton.
+109 g   # [pt] Quando terminou a Guerra Civil americana? → Guerra de Secessão, fim: 9 de abril de 1865.
+110 g   # [de] Wer war der 40. Präsident der USA? → Ronald Reagan.
+111 g   # [pt] John F. Kennedy fazia parte de qual partido político? → Partido Democrata.
+112 g   # [en] who starred in the movie the right stuff → The Right Stuff, cast: Fred Ward, Dennis Quaid, Ed Harris, Scott Glenn, Sam Shepard, Barbara Hershey, Lance Henriksen, V
+113 s per Rain Man vinse; candidato senza vincere fu per Bugsy   # [en] For which movie was Barry Levinson nominated for an Academy Award for Best Director but did not win? → Rain Man.

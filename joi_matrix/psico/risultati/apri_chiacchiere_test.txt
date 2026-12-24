@@ -1,0 +1,8 @@
+9068
+== it { aperta: 88, rottura: 6, lutto: 3 }
+== en { aperta: 66, rottura: 2, lutto: 6 }
+== es { aperta: 99, rottura: 4, lutto: 4 }
+== fr { aperta: 101, rottura: 5, lutto: 5 }
+== de { aperta: 82, rottura: 1, lutto: 3 }
+== nl { aperta: 115, rottura: 1, lutto: 2 }
+== pt { aperta: 89, rottura: 4, lutto: 5 }
