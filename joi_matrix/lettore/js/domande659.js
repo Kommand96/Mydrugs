@@ -67,6 +67,7 @@ function definizione659(t, l) { return !!(DEF659[l] && DEF659[l].test(String(t).
 /** nei testi raccolti il nome in grassetto a volte è sparito, o ha perso l'apostrofo: «Latomo è la struttura…», «O é um elemento químico…». Si rimette, solo se è il titolo di quell'articolo */
 const SOLO659 = { it: /^(Il|Lo|La|I|Gli|Le|Un|Uno|Una) (?=(?:è|sono|era|erano|fu) )/, en: /^(The|An?) (?=(?:is|are|was|were) )/, es: /^(El|La|Los|Las|Una?) (?=(?:es|son|era|fue) )/, fr: /^(Le|La|Les|Une?) (?=(?:est|sont|était|fut) )/, nl: /^(De) (?=(?:is|zijn|was) )/, pt: /^(O|A|Os|As|Uma?) (?=(?:é|são|era|foi) )/ };
 const riparo659 = (t, titoli, l) => {
+  t = t.replace(/\(\s*[:;,]\s*/g, '(');      // «A referendum (: referendums or referenda)»
   for (const x of [].concat(titoli)) {
     const n = String(x || '').replace(/\s*\([^)]*\)$/, ''), w = /^\p{Lu}\p{Ll}/u.test(n) ? n[0].toLowerCase() + n.slice(1) : n; if (!w) continue; if (SOLO659[l]) t = t.replace(SOLO659[l], (m, a) => a + ' ' + w + ' '); if (/^(?:è|sono|era|is|are|was|were|es|son|est|sont|ist|sind|war|zijn|é|são) /.test(t)) t = n + ' ' + t;
     const p = w.split(/[\s-]/)[0]; if ((l === 'it' || l === 'fr') && p.length > 2 && /^[aeiouhàâéèêëîïôöûü]/i.test(p)) t = t.replace(new RegExp('(?<!\\p{L})([Ll]|[Uu]n|[Dd]ell|[Nn]ell|[Aa]ll|[Dd]all|[Ss]ull|[Dd]|[Qq]u)(' + p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')(?!\\p{L})', 'gu'), "$1'$2");
