@@ -44,5 +44,9 @@
   /** quanto fidarsi del modulo dei fatti: i suoi indizi e ciò che dice la lettura (strumenti/fiducia_fatti.py) */
   const indiziFatto = (u, t, f, altre) => { const c = t ? accordo(u, t) : 0, vicina = c < 0 && (altre || []).some(x => accordo(u, x) === 1) ? .5 : 0; return [Math.log(u.prob + 1e-3), Math.log1p(u.con), u.no / 57, u.alias, u.j ? 1 : 0, u.ign ? 1 : 0, c > 0 ? 1 : vicina, c < 0 && !vicina ? 1 : 0, c < 0 ? f : 0, c > 0 ? f : 0]; };
   function fiduciaFatto(u, t, f, altre) { const K = W && W.fatti; if (!K) return null; let z = K.b; indiziFatto(u, t, f, altre).forEach((x, i) => { z += K.w[i] * x; }); return 1 / (1 + Math.exp(-z)); }
-  root.JoiScelta = { indiziFatto, fiduciaFatto, usaTipi, usaPesi, tipi, indizi, scegli, rete, accordo, NOMI, QUANTE, get K() { return W; } };
+  /** quante cose dice un fatto: «Tizio, interpreti: A, B, C.» -> 3. Un elenco di tre o più non è mai una risposta sicura: chi chiede «chi interpreta la madre?» ne vuole una sola */
+  const quante = t => { const m = t.match(/^.*?, [^,:]{2,45}?\s?: (.+)$/s); return (m ? m[1] : t).replace(/\([^)]*\)/g, '').replace(/(\d{1,2}), (\d{3,4})\b/g, '$1 $2').split(/,\s+/).filter(x => x.trim()).length; }, ELENCO = 3;
+  /** una risposta si dice sicura sopra la soglia, se non è un elenco */
+  const sicura = (f, soglia, testo, tipo) => f >= soglia && !(tipo === 'fatto' && quante(testo) >= ELENCO);
+  root.JoiScelta = { quante, sicura, indiziFatto, fiduciaFatto, usaTipi, usaPesi, tipi, indizi, scegli, rete, accordo, NOMI, QUANTE, get K() { return W; } };
 })(typeof window !== 'undefined' ? window : globalThis);

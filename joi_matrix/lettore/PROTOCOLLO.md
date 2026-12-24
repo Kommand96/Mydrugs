@@ -108,8 +108,27 @@ Le risposte della prova non entrano in nessun modo nella pagina, né nella scelt
 - Era sbagliata anche la nota «di Mintaka restavano 51 domande»: ne restavano più di tremila. Le 51 sono le prime 60 estratte meno 9 senza una risposta confrontabile.
 - **Domande cieche nuove** (210): conto automatico 115 → 127. **Lettura a mano di tutte le risposte, mescolate: 99 → 111 giuste**; parziali 15 → 19. Per tipo: facili 62 → 63 su 70, più difficili 10 → 17 su 56, «perché/come» 27 → 31 su 84. Il conto automatico dà per giuste 11 (6.5.8) e 8 (6.5.9) risposte che io boccio, e ne boccia 5 e 6 che io accetto. Risposte sicure: 61 giuste su 62. La lettura non è del tutto cieca: «se ho capito bene la domanda» si usa solo nella 6.5.9. Voti in `risultati/cieche_voti_a_mano.txt`.
 
+- **P1** (816 domande, le stesse della V1 della 6.5.8): giuste 89 (6.5.8) → **283** (6.5.9), cioè 10,9% → **34,7%**; guadagnate 210, perse 16. Sicure: **72 su 82, l'87,8%** (65 su 75 senza ciò che cambia nel tempo). Anche qui sotto il 90%. Cinque dei dieci errori sono la stessa domanda in cinque lingue, con risposta vera e chiave sbagliata («quali sono i due principali partiti degli Stati Uniti?», chiave «2»).
+- **Conto severo**, aggiunto dopo P1 e P2 e prima di aprire P3 (`prove/regola_severa.js`). Il conto di sempre premia gli elenchi: «chi interpreta la madre?» → tutto il cast, e conta giusta. Con la regola severa di un elenco dev'essere giusta la prima voce, e almeno due voci o la metà; la risposta non può essere una frase lunga che contiene la parola attesa. Giuste con la regola severa: P1 41 → **214** (5,0% → 26,2%), P2 4 → **175** (0,5% → 22,3%). Il conto principale resta quello di prima.
+
 ### P3, decisa dopo P2 e prima di vederla
 P2 non basta per dire quanto vale «sicura». **P3** (`prove/scegli_p3.py`, seme fisso): 1214 domande di prova mai usate, **tutte diverse**, ognuna in una sola lingua (364 di MKQA, 850 di Mintaka). Non si toglie nulla oltre a P1 e P2; le 44 di cui avevo letto un errore della 6.5.8 sono segnate e si riporta anche il conto senza.
 - La pagina è quella congelata, senza modifiche.
 - Si misurano due soglie: .797, quella della pagina, e una più alta, **scelta prima** su validazione, P1 e P2. Se la più alta dà almeno il 90% e quella attuale no, si cambia solo la soglia: cambia la formula con cui Joi risponde, non la risposta.
 - Se nemmeno la più alta arriva al 90%, lo si scrive.
+
+### La soglia severa e il controllo a mano, scritti prima di aprire P3
+Dati di sviluppo: 4016 domande di validazione, P1, P2. Precisione delle risposte sicure, conto di sempre / conto severo:
+
+| regola | validazione | P1 | P2 | insieme | quota in validazione |
+|---|---|---|---|---|---|
+| soglia .797 (pagina congelata) | .908 / .851 | .878 / .793 | .714 / .714 | .888 / .831 | 10,0% |
+| soglia .85 | .912 / .858 | .922 / .902 | .957 / .957 | .917 / .871 | 6,8% |
+| **soglia .85, mai un elenco** | **.906 / .902** | **.935 / .935** | **.957 / .957** | **.913 / .910** | **6,3%** |
+| soglia .90, mai un elenco | .900 / .900 | 1,00 (21) | 1,00 (10) | .915 / .915 | 4,2% |
+
+- **Scelta: soglia .85, e un fatto che elenca tre o più cose non è mai sicuro** (`sicura` in `js/scelta659.js`). Sopra .85 la precisione non sale quasi più e la quota si dimezza. Sugli elenchi il conto di sempre dice 1,00 e quello severo .33: Joi darebbe per sicuro tutto il cast a chi chiede di un attore. Le due regole insieme danno almeno .90 in tutti e tre gli insiemi e con entrambi i conti. P1 e P2 sono servite a scegliere: questi numeri non sono una prova.
+- Sulle 210 domande comuni già viste costa una risposta sicura su 62. Cambia solo la formula («Se ho capito bene la domanda: …»), non la risposta: perciò la regola si può misurare sulle risposte che la pagina congelata sta già dando.
+- **Che cosa decide:** il conto automatico di sempre su P3. «Obiettivo B raggiunto» si scrive solo se la regola severa dà almeno il 90% con quel conto. Accanto: l'intervallo, il conto severo, il conto senza ciò che cambia nel tempo, il conto senza le 44.
+- **Che cosa entra nella pagina:** la regola severa, se su P3 è più precisa di quella attuale; altrimenti la pagina resta com'è.
+- **Controllo a mano** (`prove/sicure_a_mano.js`), misura secondaria. Leggo tutte le risposte sicure di P3, giuste e sbagliate, mescolate, senza la risposta attesa e senza l'esito automatico; voto prima di vedere i conti. È giusta solo se risponde a ciò che si chiede ed è vera, secondo le voci di Wikipedia e le schede di Wikidata che ho qui; per ciò che cambia nel tempo vale la data di quelle fonti. Un elenco a chi chiede una cosa sola è sbagliato. Nel dubbio è sbagliata. Voti e motivi restano in `risultati/`. Serve a vedere quanto pesano le chiavi sbagliate, che in validazione sono circa metà degli errori; non sostituisce il conto automatico. Chi vota sono io, che ho costruito il sistema: va letto con questa riserva.
