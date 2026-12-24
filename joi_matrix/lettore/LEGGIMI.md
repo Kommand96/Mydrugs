@@ -18,6 +18,7 @@ Aggiunta alla 6.5.8, in it, en, es, fr, de, nl, pt. Tutto gira nella pagina, sen
 8. **Domande personali** («perché piango sempre?»): Joi non tira a indovinare, lo dice e chiede da quanto succede.
 9. **Domande su Joi** («dove vivi?», «sei un robot?»): non si cercano in Wikipedia. Come si chiama e che cos'è lo dice lei; il resto va alla conversazione, che risponde con frasi raccolte fra le persone (può dire di vivere in Michigan).
 10. **Cortesie** («sai chi ha dipinto la Gioconda?», «can you tell me…»): si risponde alla domanda che contengono (`js/domande659.js`).
+11. **Frasi di tutti i giorni** («cosa succede?», «che cos'è quello?»): una risposta semplice, non una voce di enciclopedia.
 
 Sotto ogni risposta c'è la fonte con la licenza. Il motore delle reti è scritto in C (`motore/`) e compilato in WebAssembly.
 
