@@ -105,12 +105,12 @@
   }
   /** domanda -> vettore di ricerca e relazioni probabili */
   async function capisci(testo) {
-    const ids = [0, ...root.JoiGettoni.dividi(nfkc(testo), 40).ids, 2], [r] = await M.corri('trovatore', [ids], true), v = r.slice(0, V.dim), h = r.subarray(r.length - Z.d); let n = 0; for (const x of v) n += x * x; n = Math.sqrt(n); for (let i = 0; i < v.length; i++) v[i] /= n; return { v, ...relazioni(h) };
+    const ids = [0, ...root.JoiGettoni.dividi(nfkc(testo), 40).ids, 2], [r] = await M.corri('trovatore', [ids], true), v = r.slice(0, V.dim), h = r.subarray(r.length - Z.d); let n = 0; for (const x of v) n += x * x; n = Math.sqrt(n); for (let i = 0; i < v.length; i++) v[i] /= n; return { v, h: h.slice(), ...relazioni(h) };
   }
   /** tutto ciò che il lettore leggerà */
   async function prepara(domanda, l) {
     const { g, E } = collega(domanda, l), Q = await capisci(domanda), f = schede(E, Q), b = brani(Q.v, E).slice(0, P.totale - f.length); await Promise.all(b.map(async x => { const a = V.art[x.i]; Object.assign(x, await testo(x.i), { tipo: 'brano', e: V.ent[a] }); })); return { g, E, Q, pp: [...f, ...b] };
   }
   const usa = { grafo: usaGrafo, nomi: usaNomi, vettori: usaVettori, teste: usaTeste, testi: t => { T = t; }, motore: m => { M = m; } };
-  root.JoiLettura = { P, usa, collega, righe, schede, brani, testo, capisci, prepara, relazioni, nome, en, daQid, trovaNome, nfkc, dataEn, get G() { return G; }, get V() { return V; }, get Z() { return Z; }, get M() { return M; }, N, LINGUE };
+  root.JoiLettura = { P, usa, testa, lettore, collega, righe, schede, brani, testo, capisci, prepara, relazioni, nome, en, daQid, trovaNome, nfkc, dataEn, get G() { return G; }, get V() { return V; }, get Z() { return Z; }, get M() { return M; }, N, LINGUE };
 })(typeof window !== 'undefined' ? window : globalThis);

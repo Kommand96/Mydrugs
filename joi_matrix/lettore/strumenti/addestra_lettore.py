@@ -11,7 +11,9 @@ class Lettore(nn.Module):
         super().__init__(); c = BertConfig.from_pretrained(base); c._attn_implementation = 'sdpa'; s.b = BertModel(c, add_pooling_layer=False); s.span = nn.Linear(c.hidden_size, 2); s.si = nn.Linear(c.hidden_size, 1)
     def forward(s, ids, m, tt): h = s.b(input_ids=ids, attention_mask=m, token_type_ids=tt).last_hidden_state; z = s.span(h); return z[..., 0], z[..., 1], s.si(h[:, 0])[:, 0]
 def nuovo(base=BASE):
-    m = Lettore(base); from safetensors.torch import load_file; w = load_file(os.path.join(base, 'model.safetensors')); w = {k.removeprefix('bert.'): v for k, v in w.items()}; r = m.b.load_state_dict(w, strict=False); print('mancanti', [k for k in r.missing_keys if 'position_ids' not in k][:4]); return m
+    m = Lettore(base); from safetensors.torch import load_file; w = load_file(os.path.join(base, 'model.safetensors')); w = {k.removeprefix('bert.'): v for k, v in w.items()}; r = m.b.load_state_dict({k: v for k, v in w.items() if not k.startswith('qa_')}, strict=False); print('mancanti', [k for k in r.missing_keys if 'position_ids' not in k][:4])
+    if 'qa_outputs.weight' in w: m.span.weight.data.copy_(w['qa_outputs.weight']); m.span.bias.data.copy_(w['qa_outputs.bias']); nn.init.zeros_(m.si.weight); nn.init.zeros_(m.si.bias)
+    return m
 class Dati:
     """ogni esempio: (domanda, [(titolo, brano, [(a, b)])])"""
     def __init__(s, T): s.T = T; s.cq = {}
@@ -87,12 +89,15 @@ def valuta2(m, D, U):
             ids, ma, tt, va, S, E, gr, X = fascio(D, [(x['q'], [p[:3] for p in x['pp']])]); s, e, h = m(ids, ma, tt); r = [(migliori(s[i].float(), e[i].float(), X[i][1], X[i][2])[0], i) for i in range(len(X)) if X[i][2]]; (v, a, z), i = max(r, key=lambda y: y[0][0] + float(h[y[1]])); o = X[i][1]; ok.setdefault(x['id'][:2], []).append(any(a + o <= t and u <= z + o or t <= a + o and z + o <= u for t, u in zip(X[i][3], X[i][4])))
     m.train(); return {k: sum(v) / len(v) for k, v in ok.items()}
 if __name__ == '__main__':
-    P = argparse.ArgumentParser(); P.add_argument('uscita'); P.add_argument('--passi', type=int, default=6000); P.add_argument('--b', type=int, default=8); P.add_argument('--lr', type=float, default=1e-4); P.add_argument('--da'); P.add_argument('--fase2'); P.add_argument('--ogni', type=int, default=500); a = P.parse_args()
-    torch.manual_seed(659); g = random.Random(659); T = tok(); D = Dati(T); m = nuovo()
+    P = argparse.ArgumentParser(); P.add_argument('uscita'); P.add_argument('--passi', type=int, default=6000); P.add_argument('--b', type=int, default=8); P.add_argument('--lr', type=float, default=1e-4); P.add_argument('--da'); P.add_argument('--fase2'); P.add_argument('--base', default=BASE); P.add_argument('--fermi', action='store_true', help='i vettori delle parole restano quelli di partenza'); P.add_argument('--ogni', type=int, default=500); a = P.parse_args()
+    torch.manual_seed(659); g = random.Random(659); T = tok(); D = Dati(T); m = nuovo(a.base)
     if a.da: m.load_state_dict(torch.load(a.da, weights_only=True))
     ee = esempi(g)
     if a.fase2: e2 = esempi2(g, a.fase2); ee = e2 + g.sample(ee, min(len(ee), len(e2) // 3)); g.shuffle(ee)
-    VA = gruppi_umani('val'); g.shuffle(VA); U2 = [x for x in pickle.load(open(a.fase2, 'rb')) if x['p'] == 'val'] if a.fase2 else []; g.shuffle(U2); U2 = [x for k in ('mk', 'mi') for x in [y for y in U2 if y['id'][:2] == k][:120]]; dec = [p for n, p in m.named_parameters() if p.ndim > 1]; op = torch.optim.AdamW([{'params': dec, 'weight_decay': .01}, {'params': [p for p in m.parameters() if p.ndim <= 1], 'weight_decay': 0}], lr=a.lr, fused=True); sc = torch.optim.lr_scheduler.LambdaLR(op, lambda i: min(1, i / 300) * max(.02, 1 - i / a.passi)); t0 = time.time(); me = 0; m.train(); np_ = 0; meglio = (-1, 0)
+    VA = gruppi_umani('val'); g.shuffle(VA); U2 = [x for x in pickle.load(open(a.fase2, 'rb')) if x['p'] == 'val'] if a.fase2 else []; g.shuffle(U2); U2 = [x for k in ('mk', 'mi') for x in [y for y in U2 if y['id'][:2] == k][:120]]; 
+    if a.fermi: m.b.embeddings.word_embeddings.weight.requires_grad_(False)
+    Q_ = [(n, p) for n, p in m.named_parameters() if p.requires_grad]; nuova = lambda n: a.base != BASE and n.startswith('si.')       # la testa appena nata impara più in fretta
+    op = torch.optim.AdamW([{'params': [p for n, p in Q_ if p.ndim > 1 and not nuova(n)], 'weight_decay': .01}, {'params': [p for n, p in Q_ if p.ndim <= 1 and not nuova(n)], 'weight_decay': 0}] + ([{'params': [p for n, p in Q_ if nuova(n)], 'weight_decay': 0, 'lr': 10 * a.lr}] if a.base != BASE else []), lr=a.lr, fused=True);  sc = torch.optim.lr_scheduler.LambdaLR(op, lambda i: min(1, i / 300) * max(.02, 1 - i / a.passi)); t0 = time.time(); me = 0; m.train(); np_ = 0; meglio = (-1, 0)
     for i in range(a.passi):
         k = i * a.b % (len(ee) - a.b); f = fascio(D, ee[k:k + a.b]); np_ += len(f[7])
         with torch.autocast('cpu', torch.bfloat16): s, e, h = m(*f[:3])
