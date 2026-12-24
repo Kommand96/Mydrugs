@@ -1,0 +1,10 @@
+/* Le conferme raccolte con una versione precedente del modulo dei fatti: quali valgono ancora (stesso fatto), quali sono da rifare. GPL-3.0.
+ * Uso: node da_rifare.js <buone.jsonl> <da_rifare.jsonl> <conferme.jsonl>…      in più, da /home/user/v659/bis/da_confermare.jsonl e nq/sviluppo.jsonl, le domande a cui ora il modulo risponde e che nessuno ha ancora letto */
+const fs = require('fs'), { J } = require('./nodo659.js'), { J: F } = require('../../vere/prove/nodo.js'), { giusta } = require('./valuta.js'), LL = ['it', 'en', 'es', 'fr', 'de', 'nl', 'pt'], V = '/home/user/v659/', righe = f => fs.readFileSync(f, 'utf8').trim().split('\n').filter(Boolean).map(x => JSON.parse(x)), [, , buone, rifare, ...ff] = process.argv;
+(async () => {
+  for (const l of LL) await F.prepara(l); const D = new Map(), chiave = x => x.ins + '|' + x.id + '|' + x.L; for (const f of ff) for (const r of righe(f)) D.set(chiave(r), r);
+  const Q = new Map(); for (const x of righe(V + 'bis/da_confermare.jsonl')) Q.set(chiave(x), x); for (const x of righe(V + 'nq/sviluppo.jsonl')) Q.set(chiave(x), x); const K = { val: new Map(JSON.parse(fs.readFileSync(V + 'val_tutte.json')).map(x => [x.id + x.L, x])) };
+  const b = [], o = []; let zitti = 0; for (const [k, x] of Q) { const u = await F.rispondi(/[?？]\s*$/.test(x.q) ? x.q : x.q + '?', x.L), r = D.get(k); if (!u) { if (r) zitti++; continue; } const c = x.testi ? x : K[x.ins] && K[x.ins].get(x.id + x.L), ok = c ? +giusta(u.testo, c) : null;
+    if (r && r.fatto === u.testo) b.push(JSON.stringify({ ...r, ok: ok === null ? r.ok : ok, testi: c ? c.testi : r.testi, numeri: c ? c.numeri : r.numeri, i: u.intento, u: { prob: u.prob, con: u.con, no: u.no, alias: u.alias, j: u.j, ign: u.ign, omo: +u.omo.toFixed(3) } })); else o.push(JSON.stringify({ ...x, ...(c ? { testi: c.testi, numeri: c.numeri } : {}) })); }
+  fs.writeFileSync(buone, b.join('\n') + '\n'); fs.writeFileSync(rifare, o.length ? o.join('\n') + '\n' : ''); console.log('valgono ancora', b.length, 'da leggere', o.length, 'ora il modulo tace', zitti);
+})();

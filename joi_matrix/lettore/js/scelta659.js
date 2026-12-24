@@ -41,12 +41,15 @@
   const usaPesi = w => { W = w; }, rete = v => { let o = 0; if (!W) return NaN; for (const N of W.reti) { let s = N.b2; for (let j = 0; j < N.b1.length; j++) { let a = N.b1[j]; for (let i = 0; i < v.length; i++) a += N.w1[j][i] * (Math.max(-6, Math.min(6, (v[i] - W.mu[i]) / W.sd[i]))); s += N.w2[j] * Math.tanh(a); } o += s; } o /= W.reti.length; return 1 / (1 + Math.exp(-(W.a * o + W.c))); };
   /** domanda preparata + risposte unite -> le stesse risposte in ordine di fiducia, ognuna con f = probabilità che sia giusta */
   function scegli(g, x, domanda, l, conf, fatti) { const V = indizi(g, x, domanda, l, conf, fatti), o = V.map((v, i) => ({ ...g[i], v, f: rete(v) })); return o.sort((a, b) => b.f - a.f); }
-  /** quanto fidarsi del modulo dei fatti: i suoi indizi e ciò che dice la lettura (strumenti/fiducia_fatti.py) */
-  const indiziFatto = (u, t, f, altre) => { const c = t ? accordo(u, t) : 0, vicina = c < 0 && (altre || []).some(x => accordo(u, x) === 1) ? .5 : 0; return [Math.log(u.prob + 1e-3), Math.log1p(u.con), u.no / 57, u.alias, u.j ? 1 : 0, u.ign ? 1 : 0, c > 0 ? 1 : vicina, c < 0 && !vicina ? 1 : 0, c < 0 ? f : 0, c > 0 ? f : 0]; };
-  function fiduciaFatto(u, t, f, altre) { const K = W && W.fatti; if (!K) return null; let z = K.b; indiziFatto(u, t, f, altre).forEach((x, i) => { z += K.w[i] * x; }); return 1 / (1 + Math.exp(-z)); }
+  /** quanto fidarsi del modulo dei fatti: i suoi indizi, ciò che dice la lettura e se a confermarlo o a smentirlo è un brano di Wikipedia (le schede sono ancora Wikidata: non sono una conferma).
+   *  gg: risposte della lettura { t, f, nb = brani a sostegno }; co: quanto la domanda è in due passi; piu: un nome più lungo contiene quello trovato. Pesi da strumenti/fiducia_fatti2.py */
+  const indiziFatto = (u, gg, co, piu) => { const ac = gg.map(x => accordo(u, x.t)), c = gg.length ? ac[0] : 0, f = gg.length ? gg[0].f : 0, vicina = c < 0 && ac.slice(0, 3).includes(1) ? .5 : 0, brani = si => gg.reduce((m, x, i) => x.nb && (ac[i] === 1) === si ? Math.max(m, x.f) : m, 0); return [Math.log(u.prob + 1e-3), Math.log1p(u.con), u.no / 57, u.alias, u.j ? 1 : 0, u.ign ? 1 : 0, c > 0 ? 1 : vicina, c < 0 && !vicina ? 1 : 0, c < 0 ? f : 0, c > 0 ? f : 0, co || 0, piu ? 1 : 0, brani(true), brani(false), u.omo || 0]; };
+  function fiduciaFatto(u, gg, co, piu) { const K = W && W.fatti; if (!K) return null; let z = K.b; indiziFatto(u, gg, co, piu).forEach((x, i) => { z += K.w[i] * x; }); return 1 / (1 + Math.exp(-z)); }
+  /** le risposte della lettura come le vuole indiziFatto */
+  const sostegni = r => r ? r.g.slice(0, 8).map(y => { let nb = 0; for (const p of y.pp) if (r.pp[p].tipo !== 'scheda') nb++; return { t: y.t, f: y.f, nb }; }) : [];
   /** quante cose dice un fatto: «Tizio, interpreti: A, B, C.» -> 3. Un elenco di tre o più non è mai una risposta sicura: chi chiede «chi interpreta la madre?» ne vuole una sola */
   const quante = t => { const m = t.match(/^.*?, [^,:]{2,45}?\s?: (.+)$/s); return (m ? m[1] : t).replace(/\([^)]*\)/g, '').replace(/(\d{1,2}), (\d{3,4})\b/g, '$1 $2').split(/,\s+/).filter(x => x.trim()).length; }, ELENCO = 3;
   /** una risposta si dice sicura sopra la soglia, se non è un elenco */
   const sicura = (f, soglia, testo, tipo) => f >= soglia && !(tipo === 'fatto' && quante(testo) >= ELENCO);
-  root.JoiScelta = { quante, ELENCO, sicura, indiziFatto, fiduciaFatto, usaTipi, usaPesi, tipi, indizi, scegli, rete, accordo, NOMI, QUANTE, get K() { return W; } };
+  root.JoiScelta = { quante, ELENCO, sicura, sostegni, indiziFatto, fiduciaFatto, usaTipi, usaPesi, tipi, indizi, scegli, rete, accordo, NOMI, QUANTE, get K() { return W; } };
 })(typeof window !== 'undefined' ? window : globalThis);

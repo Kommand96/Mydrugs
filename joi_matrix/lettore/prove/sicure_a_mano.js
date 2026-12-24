@@ -1,6 +1,8 @@
 /* Le risposte «sicure» di una prova, lette tutte a mano, e i conti con le due regole di sicurezza. Scritto prima di aprire P3. GPL-3.0.
  * node sicure_a_mano.js prepara <uscita.json> <foglio.json>      le sicure mescolate (seme fisso), senza risposta attesa né esito automatico
  * node sicure_a_mano.js mostra <foglio.json> <da> <a>
+ * node sicure_a_mano.js misto <uscita.json> <foglio.json>        da P4: le sicure mescolate con altrettante non sicure, senza la formula che le distingue
+ * node sicure_a_mano.js conta_misto <uscita.json> <voti.txt>
  * node sicure_a_mano.js conta <uscita.json> [voti.txt] [p3.json]  voti: «numero g|s motivo»; una riga per risposta. Il dubbio vale sbagliata */
 const fs = require('fs'), { stretta, nucleo } = require('./valuta.js');
 require('./nodo659.js'); const Sc = globalThis.JoiScelta, ATTUALE = .7967, SEVERA = .85;   // fiducia 1: la scheda «chi era Mozart?», che nella pagina resta sicura con tutte e due le regole
@@ -10,6 +12,15 @@ const mescola = X => { let s = 659; const r = () => (s = (s * 1103515245 + 12345
 const [, , che, f, g, h] = process.argv, sicure = f => mescola(JSON.parse(fs.readFileSync(f)).R.filter(r => r.livello === 'sicura').sort((a, b) => (a.id + a.L < b.id + b.L ? -1 : 1)));
 if (che === 'prepara') { const X = sicure(f).map((r, n) => ({ n, L: r.L, q: r.q, testo: r.testo })); fs.writeFileSync(g, JSON.stringify(X)); console.log(X.length, 'risposte sicure da leggere'); }
 if (che === 'mostra') for (const r of JSON.parse(fs.readFileSync(f)).slice(+g, +h)) console.log(`${r.n} [${r.L}] ${r.q}\n    ${r.testo.slice(0, 400)}`);
+// ---------- da P4: chi legge non sa quali sono le sicure ----------
+const lette = f => { const R = JSON.parse(fs.readFileSync(f)).R.sort((a, b) => (a.id + a.L < b.id + b.L ? -1 : 1)), s = R.filter(r => r.livello === 'sicura'), i = mescola(R.filter(r => r.livello === 'incerta' || r.livello === 'debole')).slice(0, s.length); return mescola([...s, ...i]); }, nuda = r => String(r.risposta || r.testo).replace(/\.$/, '').replace(/^\p{Ll}/u, c => c.toUpperCase());
+if (che === 'misto') { const X = lette(f).map((r, n) => ({ n, L: r.L, q: r.q, testo: nuda(r) })); fs.writeFileSync(g, JSON.stringify(X)); console.log(X.length, 'risposte da leggere, metà sicure e metà no'); }
+if (che === 'conta_misto') {
+  const X = lette(f), V = new Map(fs.readFileSync(g, 'utf8').trim().split('\n').map(l => [+l.split(' ')[0], l.split(' ')[1]])); if (V.size !== X.length || [...V.values()].some(v => !/^[gs]$/.test(v))) throw Error(`voti ${V.size}, risposte ${X.length}`);
+  X.forEach((r, n) => { r.mano = V.get(n) === 'g'; r.sev = stretta(nucleo(r), r); }); const tot = JSON.parse(fs.readFileSync(f)).R.length, k = (Z, c) => wilson(Z.filter(r => r[c]).length, Z.length);
+  for (const [nome, F] of [['SICURE', r => r.livello === 'sicura'], ['non sicure, di controllo', r => r.livello !== 'sicura']]) for (const [parte, G] of [['tutte', () => true], ['mintaka', r => r.f === 'mintaka'], ['google', r => r.f === 'nq'], ['senza ciò che cambia nel tempo', r => !MOBILI.test(r.q)], ['fatti', r => r.tipo === 'fatto'], ['brani', r => r.tipo === 'brano']]) { const Y = X.filter(r => F(r) && G(r)); if (Y.length) console.log(`${nome} · ${parte}: lette a mano ${k(Y, 'mano')} · automatico ${k(Y, 'ok')} · severo ${k(Y, 'sev')} · automatico sì e io no ${Y.filter(r => r.ok && !r.mano).length}, automatico no e io sì ${Y.filter(r => !r.ok && r.mano).length}`); }
+  console.log('sicure sul totale', wilson(X.filter(r => r.livello === 'sicura').length, tot)); for (const r of X) if (r.livello === 'sicura' && (!r.mano || !r.ok)) console.log(r.mano ? 'io sì ' : 'io NO', r.ok ? 'auto sì ' : 'auto NO', r.f, r.L, r.fiducia, '|', r.q, '→', nuda(r).slice(0, 110), '| chiave', (r.testi || []).slice(0, 3).join('/'), (r.numeri || []).slice(0, 1).join());
+}
 if (che === 'conta') {
   const X = sicure(f), V = g ? new Map(fs.readFileSync(g, 'utf8').trim().split('\n').map(l => [+l.split(' ')[0], l.split(' ')[1]])) : null, LE = h ? new Set(JSON.parse(fs.readFileSync(h)).filter(x => x.letta).map(x => x.id + x.L)) : new Set(); if (V && (V.size !== X.length || [...V.values()].some(v => !/^[gs]$/.test(v)))) throw Error(`voti ${V.size}, risposte ${X.length}`);
   X.forEach((r, n) => { r.mano = V ? V.get(n) === 'g' : null; r.sev = stretta(nucleo(r), r); }); const tot = JSON.parse(fs.readFileSync(f)).R.length;
