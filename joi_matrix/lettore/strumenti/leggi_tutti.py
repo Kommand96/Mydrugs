@@ -8,7 +8,8 @@ LUNGA, PER, TOP = 18, 4, 12
 def campate(s, e, o, n):
     s, e = s[o:o + n], e[o:o + n]; k = min(TOP, n); vs, fs = s.topk(k); ve, fe = e.topk(k); z = [(float(vs[i] + ve[j]), int(fs[i]), int(fe[j])) for i in range(k) for j in range(k) if fs[i] <= fe[j] < fs[i] + LUNGA]; z.sort(key=lambda x: -x[0]); return z[:PER]
 if __name__ == '__main__':
-    ba = os.environ.get('JOI_BASE'); zero = sys.argv[1] == '-'; m = nuovo(ba) if zero else Lettore(ba) if ba else Lettore(); zero or m.load_state_dict(torch.load(sys.argv[1], weights_only=True)); m.eval(); PR = {(x['id'], x['L']): x['c'] for x in map(json.loads, open(sys.argv[6]))} if len(sys.argv) > 6 else None; T = tok(); n = int(sys.argv[4]) if len(sys.argv) > 4 else 10 ** 9; mb = int(sys.argv[5]) if len(sys.argv) > 5 else 99; F = [open(f) for f in sys.argv[2].split(',')]; o = open(sys.argv[3], 'w'); t0 = time.time(); D = Dati(T); fatti = nb = 0
+    ba = os.environ.get('JOI_BASE'); zero = sys.argv[1] == '-'; m = nuovo(ba) if zero else Lettore(ba) if ba else Lettore(); zero or m.load_state_dict(torch.load(sys.argv[1], weights_only=True)); m.eval(); PR = {(x['id'], x['L']): x['c'] for x in map(json.loads, open(sys.argv[6]))} if len(sys.argv) > 6 else None; torch.set_num_threads(int(os.environ.get('JOI_FILI', 4))); T = tok(); n = int(sys.argv[4]) if len(sys.argv) > 4 else 10 ** 9; mb = int(sys.argv[5]) if len(sys.argv) > 5 else 99; F = [open(f) for f in sys.argv[2].split(',')]; gia = {(x['id'], x['L']) for x in map(json.loads, open(sys.argv[3]))} if os.path.exists(sys.argv[3]) else set(); o = open(sys.argv[3], 'a');      # si riprende da dove si era arrivati
+    t0 = time.time(); D = Dati(T); fatti = nb = 0
     def righe():
         while F:
             for f in list(F):
@@ -41,7 +42,9 @@ if __name__ == '__main__':
         for r in R: o.write(json.dumps({'id': r['d']['id'], 'L': r['d']['L'], 'c': r['c']}) + '\n')
     B = []
     for l in righe():
-        B.append(json.loads(l)); fatti += 1
+        r = json.loads(l)
+        if (r['d']['id'], r['d']['L']) in gia: continue
+        B.append(r); fatti += 1
         if len(B) == 24: blocco(B); B = []; (fatti % 240 == 0) and print(fatti, round(nb / (time.time() - t0), 1), 'brani/s', flush=True)
         if fatti >= n: break
     if B: blocco(B)

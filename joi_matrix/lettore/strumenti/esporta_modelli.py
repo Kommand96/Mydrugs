@@ -1,4 +1,4 @@
-# Porta trovatore, teste, vocabolario e lettore nel formato della pagina. GPL-3.0.  Uso: python3 esporta_modelli.py [trovatore <pt>] [teste <npz>] [tipi <npz>] [gettoni] [lettore <pt>] [confronti]
+# Porta trovatore, teste, vocabolario e lettore nel formato della pagina. GPL-3.0.  Uso: python3 esporta_modelli.py [trovatore <pt>] [teste <npz>] [tipi <npz>] [gettoni] [lettore <pt>] [lettoreg <pt>] [confronti]
 import os, sys, json, gzip, pickle
 import numpy as np, torch
 QUI = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [QUI, os.path.join(QUI, '..', 'motore')] + [os.path.join(QUI, '..', '..', x, 'strumenti') for x in ('vere', 'sft', 'sapere')]
@@ -9,8 +9,8 @@ while a:
     c = a.pop(0)
     if c == 'trovatore':
         w = {k: v.float().numpy() for k, v in torch.load(a.pop(0), weights_only=True).items()}; f = os.path.join(V, 'trovatore.bin'); mini.scrivi({k[2:]: v for k, v in w.items() if k[:2] == 'b.'}, f, 6, 12, w['v.weight']); scrivi('trovatore.bin.gz', open(f, 'rb').read())
-    elif c == 'lettore':
-        w = {k: v.float().numpy() for k, v in torch.load(a.pop(0), weights_only=True).items()}; f = os.path.join(V, 'lettore.bin'); mini.scrivi({k[2:]: v for k, v in w.items() if k[:2] == 'b.'}, f, 12, 12, np.concatenate([w['span.weight'], w['si.weight']]), np.concatenate([w['span.bias'], w['si.bias']])); scrivi('lettore.bin.gz', open(f, 'rb').read())
+    elif c in ('lettore', 'lettoreg'):
+        w = {k: v.float().numpy() for k, v in torch.load(a.pop(0), weights_only=True).items()}; f = os.path.join(V, c + '.bin'); mini.scrivi({k[2:]: v for k, v in w.items() if k[:2] == 'b.'}, f, 12, 12, np.concatenate([w['span.weight'], w['si.weight']]), np.concatenate([w['span.bias'], w['si.bias']])); scrivi(c + '.bin.gz', open(f, 'rb').read())
     elif c == 'teste':
         z = np.load(a.pop(0)); n = len(z['rel']); scrivi('teste.bin.gz', testa({'rel': [int(x) for x in z['rel']], 'n': n, 'd': z['w1'].shape[1], 'h': z['w1'].shape[0]}) + allinea([z[k].astype('<f4') for k in ('mu', 'sd', 'w1', 'b1', 'w2', 'b2')]))
     elif c == 'tipi':

@@ -5,8 +5,8 @@
   let K = null; const MAXT = 240, MAXQ = 40, LUNGA = 18, PER = 4;
   // ---------- lettura ----------
   function codifica(q, p) { const D = root.JoiGettoni.dividi, t = D(p.t + ' :').ids.slice(0, 16), b = D(p.b, MAXT - q.length - t.length - 4); return { ids: [0, ...q, 2, 2, ...t, ...b.ids, 2], o: q.length + 3 + t.length, n: b.ids.length, a: b.a, z: b.z }; }
-  async function leggi(domanda, pp) {
-    const q = root.JoiGettoni.dividi(J.nfkc(domanda)).ids.slice(0, MAXQ), X = pp.map(p => codifica(q, p)), R = await J.M.corri('lettore', X.map(x => x.ids), false), c = [];
+  async function leggi(domanda, pp, chi = 'lettore') {
+    const q = root.JoiGettoni.dividi(J.nfkc(domanda)).ids.slice(0, MAXQ), X = pp.map(p => codifica(q, p)), R = await J.M.corri(chi, X.map(x => x.ids), false), c = [];
     R.forEach((r, k) => {
       const x = X[k], n = x.n, s = new Float32Array(n), e = new Float32Array(n), h = r[2]; for (let i = 0; i < n; i++) { s[i] = r[(x.o + i) * 4]; e[i] = r[(x.o + i) * 4 + 1]; }
       const top = v => Array.from(v.keys()).sort((a, b) => v[b] - v[a] || a - b).slice(0, 12), z = []; const fi = top(e); for (const i of top(s)) for (const j of fi) if (j >= i && j < i + LUNGA) z.push([s[i] + e[j], i, j]); z.sort((a, b) => b[0] - a[0]);
@@ -62,9 +62,20 @@
     }
     const g = [...o.values()].sort((a, b) => b.w - a.w); for (const x of g) x.prob = x.w / Zs; return g;
   }
-  const NOMI_C = ['prob', 'margine', 'campata', 'brano', 'quanti', 'scheda', 'coseno', 'posto', 'fatto', 'lung'];
-  function indizi(g, pp, x) { const a = g[0], b = g[1], p = pp[a.m.p]; return [Math.log(a.prob + 1e-6), Math.log((a.prob + 1e-4) / ((b ? b.prob : 0) + 1e-4)), a.m.s, a.m.h, Math.log(a.pp.size), p.tipo === 'scheda' ? 1 : 0, p.tipo === 'scheda' ? 0 : p.c || 0, p.tipo === 'scheda' ? 0 : p.r < 0 ? 1 : 0, p.tipo === 'scheda' ? p.s : 0, Math.log(a.en.length)]; }
-  const usaTaratura = k => { K = k; }, fiducia = v => { if (!K) return NaN; let s = K.b; for (let i = 0; i < v.length; i++) s += K.w[i] * (v[i] - K.mu[i]) / K.sd[i]; return 1 / (1 + Math.exp(-s)); };
-  async function rispondi(domanda, l) { const x = await J.prepara(domanda, l), c = await leggi(domanda, x.pp), g = unisci(c, x.pp, l); if (!g.length) return null; const v = indizi(g, x.pp, x); return { ...x, g, v, f: fiducia(v) }; }
-  root.JoiRisposta = { leggi, unisci, rispondi, indizi, fiducia, usaTaratura, traduci, valore, risolvi, norma, codifica, NOMI_C, data, num };
+  // ---------- due letture: il lettore piccolo legge tutto, il grande rilegge i brani migliori ----------
+  const RILEGGE = 8;
+  /** i brani che il lettore piccolo trova più promettenti */
+  function migliori(c, quanti = RILEGGE) { const m = new Map(); for (const x of c) { const v = x.s + x.h, y = m.get(x.p); if (y === undefined || v > y) m.set(x.p, v); } return [...m].sort((a, b) => b[1] - a[1] || a[0] - b[0]).slice(0, quanti).map(x => x[0]); }
+  /** risposte del grande e del piccolo insieme: prob = quota del grande, prob1 = quota del piccolo; restano le prime del grande più le prime due del piccolo */
+  function insieme(grande, piccolo, quante = 8) {
+    const st = new Map(piccolo.map(y => [y.ch, y])), te = new Map(piccolo.map(y => [norma(y.t), y])), o = []; for (const y of grande.slice(0, quante)) { const z = st.get(y.ch) || te.get(norma(y.t)); o.push({ ...y, prob1: z ? z.prob : 0, m1: z ? z.m : null, pp1: z ? z.pp : null, sg: 1 }); }
+    const gia = new Set(o.map(y => y.ch)), gt = new Set(o.map(y => norma(y.t))); let n = 0; for (const y of piccolo) { if (n >= 2) break; if (gia.has(y.ch) || gt.has(norma(y.t))) continue; n++; o.push({ ...y, prob1: y.prob, m1: y.m, pp1: y.pp, prob: 0, sg: 0 }); } return o;
+  }
+  /** domanda -> { g: risposte in ordine di fiducia (f = probabilità che sia giusta), pp: ciò che è stato letto } */
+  async function rispondi(domanda, l) {
+    const x = await J.prepara(domanda, l), c1 = await leggi(domanda, x.pp), g1 = unisci(c1, x.pp, l), due = J.M.ha ? J.M.ha('lettoreg') : false; let g = g1.map(y => ({ ...y, prob1: y.prob, m1: y.m, pp1: y.pp, sg: 1 }));
+    if (due) { const k = migliori(c1), c2 = (await leggi(domanda, k.map(i => x.pp[i]), 'lettoreg')).map(y => ({ ...y, p: k[y.p] })); g = insieme(unisci(c2, x.pp, l), g1); } if (!g.length) return null;
+    const conf = root.JoiConfronti && root.JoiConfronti.M ? root.JoiConfronti.confronta(domanda, l) : null; return { ...x, conf, g: root.JoiScelta.scegli(g, x, domanda, l, conf) };
+  }
+  root.JoiRisposta = { leggi, unisci, migliori, insieme, rispondi, traduci, valore, risolvi, norma, codifica, data, num, RILEGGE };
 })(typeof window !== 'undefined' ? window : globalThis);

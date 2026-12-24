@@ -10,7 +10,7 @@
   async function caricaBase() {
     const json = async id => JSON.parse(new TextDecoder().decode(await blocco(id))), g = await json('j659_gettoni'); root.JoiGettoni.usa(g.voci, Float32Array.from(g.punti));
     J.usa.grafo(await blocco('j659_grafo')); J.usa.nomi('en', await blocco('j659_nomi_en')); J.usa.vettori(await blocco('j659_vettori')); J.usa.teste(await blocco('j659_teste')); const t = document.getElementById('j659_testi'); if (!t || t.childNodes.length !== 1) throw new Error('testi assenti o divisi'); J.usa.testi(testiDi(t.firstChild)); root.JoiConfronti.usa(await blocco('j659_confronti'));
-    K = await json('j659_taratura'); R.usaTaratura(K); const f = stato.fili = Math.max(1, Math.min(4, (navigator.hardwareConcurrency || 2) - 1)), m = new root.JoiMotore.Motore(f); await m.avvia(root.JoiMotore.scegli(await blocco('j659_motore_r'), await blocco('j659_motore_s'))); await m.modello('trovatore', await blocco('j659_trovatore'), 64, 1); await m.modello('lettore', await blocco('j659_lettore'), 256); J.usa.motore(m);
+    root.JoiScelta.usaTipi(await blocco('j659_tipi')); K = await json('j659_scelta'); root.JoiScelta.usaPesi(K); const f = stato.fili = Math.max(1, Math.min(4, (navigator.hardwareConcurrency || 2) - 1)), m = new root.JoiMotore.Motore(f); await m.avvia(root.JoiMotore.scegli(await blocco('j659_motore_r'), await blocco('j659_motore_s'))); await m.modello('trovatore', await blocco('j659_trovatore'), 64, 1); await m.modello('lettore', await blocco('j659_lettore'), 256); if (document.getElementById('j659_lettoreg')) await m.modello('lettoreg', await blocco('j659_lettoreg'), 256); J.usa.motore(m);
   }
   async function prepara(l) {   // un errore non resta in memoria: alla domanda dopo si riprova
     if (!base) base = caricaBase().catch(e => { base = null; throw e; }); await base; if (l !== 'en' && !lingue[l]) lingue[l] = blocco('j659_nomi_' + l).then(u => J.usa.nomi(l, u)).catch(e => { delete lingue[l]; throw e; }); await lingue[l];
@@ -19,10 +19,12 @@
     await prepara(l); if (!voci[l]) voci[l] = blocco('j659_voci_' + l).then(u => { const t = document.getElementById('j659_vocit_' + l); if (!t || t.childNodes.length !== 1) throw new Error('voci assenti o divise'); root.JoiVoci.usa(l, u, testiDi(t.firstChild)); }).catch(e => { delete voci[l]; throw e; }); await voci[l];
   }
   const maiuscola = s => s.replace(/^\p{Ll}/u, c => c.toUpperCase());
-  async function rispondi(testo, l) {
-    if (!LINGUE.includes(l) || !testo || testo.length > 220) return null; const t0 = performance.now(); await prepara(l); const r = await R.rispondi(testo, l); if (!r) return null; const a = r.g[0], p = r.pp[a.m.p], livello = r.f >= K.sicura ? 'sicura' : r.f >= K.tace ? 'incerta' : 'tace'; stato.ms = performance.now() - t0; stato.ultimo = { t: a.t, f: r.f, livello }; if (livello === 'tace') { stato.taciute++; return null; } stato.usi++; stato[livello === 'sicura' ? 'sicure' : 'incerte']++;
+  let ultima = null; /** la chat può chiederlo due volte per la stessa domanda: si legge una volta sola */
+  function rispondi(testo, l) { const k = l + '|' + testo; if (!ultima || ultima.k !== k) { const p = leggiTutto(testo, l); ultima = { k, p }; p.catch(() => { ultima = null; }); } return ultima.p; }
+  async function leggiTutto(testo, l) {
+    if (!LINGUE.includes(l) || !testo || testo.length > 220) return null; const t0 = performance.now(); await prepara(l); const r = await R.rispondi(testo, l); if (!r) return null; const a = r.g[0], p = r.pp[a.m.p], livello = a.f >= K.sicura ? 'sicura' : a.f >= K.tace ? 'incerta' : 'tace'; stato.ms = performance.now() - t0; stato.ultimo = { t: a.t, f: a.f, livello }; if (livello === 'tace') { stato.taciute++; return null; } stato.usi++; stato[livello === 'sicura' ? 'sicure' : 'incerte']++;
     const scheda = p.tipo === 'scheda', titolo = scheda ? J.nome(p.e, l) : p.t, frase = livello === 'sicura' ? maiuscola(a.t) + '.' : INCERTA[l](a.t);
-    return { testo: frase, sentences: [frase], titolo, url: scheda ? 'https://www.wikidata.org/wiki/Q' + J.G.qid[p.e] : 'https://en.wikipedia.org/wiki/' + encodeURIComponent(p.t.replace(/ /g, '_')), tipo: scheda ? 'fatto' : 'brano', fiducia: r.f, livello, lingua: l, risposta: a.t, altre: r.g.slice(1, 4).map(x => x.t) };
+    return { testo: frase, sentences: [frase], titolo, url: scheda ? 'https://www.wikidata.org/wiki/Q' + J.G.qid[p.e] : 'https://en.wikipedia.org/wiki/' + encodeURIComponent(p.t.replace(/ /g, '_')), tipo: scheda ? 'fatto' : 'brano', fiducia: a.f, livello, lingua: l, risposta: a.t, altre: r.g.slice(1, 4).map(x => x.t) };
   }
   /** «perché…?», «come funziona…?»: il passo che spiega, dalla voce nella lingua di chi chiede; null se non si chiede una spiegazione o se il passo è lontano */
   async function spiega(testo, l) {

@@ -20,6 +20,7 @@ onmessage = async e => { const d = e.data; try {
       const ww = this.w.filter(w => w.sa && w.sa.has(nome)), parti = ww.map(() => []), peso = ww.map(() => 0), o = new Array(testi.length); testi.map((t, i) => [t.length * (t.length + 300), i]).sort((a, b) => b[0] - a[0]).forEach(([p, i]) => { let k = 0; for (let j = 1; j < ww.length; j++) if (peso[j] < peso[k]) k = j; peso[k] += p; parti[k].push(i); });
       await Promise.all(ww.map(async (w, k) => { if (!parti[k].length) return; const r = await this._di(w, { nome, testi: parti[k].map(i => testi[i]), media }); this.ms += r.ms; r.r.forEach((x, j) => { o[parti[k][j]] = x; }); })); return o;
     }
+    ha(nome) { return this.w.some(w => w.sa && w.sa.has(nome)); }
     chiudi() { this.w.forEach(w => w.terminate()); }
   }
   // le istruzioni «relaxed» sono più veloci; dove mancano si usa la versione di base, con gli stessi risultati interi

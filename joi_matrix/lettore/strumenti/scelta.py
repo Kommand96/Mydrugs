@@ -2,8 +2,8 @@
 # Uso: python3 scelta.py <indizi.jsonl> [--tutte] [--senza a,b]   indizi: uscita di prove/unione.js. Impara sulla metà «t» (a gruppi di domande), controlla sulla metà «c». --tutte: impara su entrambe e scrive v659/pagina/scelta.json.gz
 import sys, os, json, gzip, zlib, argparse
 import numpy as np, torch, torch.nn as nn, torch.nn.functional as F
-V = os.environ.get('JOI_V659', '/home/user/v659'); K = 8; GR = 6
-NOMI = ['prob', 'stacco', 'campata', 'brano', 'quanti', 'scheda', 'schede', 'brani', 'coseno', 'libero', 'fatto', 'lung', 'diretto', 'due', 'tipo', 'entità', 'numero', 'data', 'nella domanda', 'noto', 'incerti', 'confronto', 'nominata', 'tipo forte', 'posto']
+V = os.environ.get('JOI_V659', '/home/user/v659'); K = 10; GR = 6
+NOMI = ['prob', 'stacco', 'campata', 'brano', 'quanti', 'scheda', 'schede', 'brani', 'coseno', 'libero', 'fatto', 'lung', 'diretto', 'due', 'tipo', 'entità', 'numero', 'data', 'nella domanda', 'noto', 'incerti', 'confronto', 'nominata', 'tipo forte', 'posto', 'prob piccolo', 'stacco piccolo', 'campata piccolo', 'brano piccolo', 'quanti piccolo', 'dal grande']
 def matrice(R):
     d = len(NOMI); X = np.zeros((len(R), K, d), np.float32); Y = np.zeros((len(R), K), np.float32); M = np.zeros((len(R), K), bool)
     for i, r in enumerate(R):

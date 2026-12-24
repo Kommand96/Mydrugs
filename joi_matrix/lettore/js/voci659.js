@@ -3,7 +3,7 @@
  * 3) il passo si sceglie con le parole della domanda, il significato (trovatore) e i segni di una spiegazione. Il testo è copiato, mai riscritto. */
 (function (root) {
   'use strict';
-  const J = root.JoiLettura, P = { voci: 8, passi: 28, letti: 12, finestra: 430, minima: 60, par: .85, noto: .6, titolo: 1, soglia: .5 }, W = { voce: 1, copre: 1, passo: 1, cos: 3, primo: .3, posto: -.05, perche: .3, testa: .2, legge: 0, campata: 0 }; const I = {}, T = {}, mem = new Map(), TF = [1, 2.4, 5.5, 14];
+  const J = root.JoiLettura, P = { voci: 8, passi: 28, letti: 12, finestra: 430, minima: 60, par: .85, noto: .6, titolo: 1, soglia: 3, articolo: 1.5 }, W = { voce: 1, copre: 1, passo: 1, cos: 3, primo: .3, posto: -.05, perche: .3, testa: .2, legge: 0, campata: 0 }; const I = {}, T = {}, mem = new Map(), TF = [1, 2.4, 5.5, 14];
   // ---------- indice ----------
   const piatto = s => s.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
   function radice(w) { if (w.length > 4) w = w.replace(/(?:[aeiou]{1,2}|e?[ns]|er)$/, ''); else if (w.length === 4) w = w.replace(/[aeios]$/, ''); return w.slice(0, 7); }   // uguale a radice() in strumenti/voci_quotidiane.py
