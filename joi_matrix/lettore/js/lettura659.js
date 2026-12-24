@@ -4,7 +4,7 @@
 (function (root) {
   'use strict';
   const LINGUE = ['it', 'en', 'es', 'fr', 'de', 'nl', 'pt'], td = new TextDecoder(), S = () => root.JoiSFT, NIENTE = -32768;
-  const P = { ent: 7, ent2: 3, righe: 30, lungo: 600, schede: 6, totale: 16, pesoEnt: .25, pesoEnt2: .35, passo2: 1, sopraEnt: .06, giuEnt: .012, libero: 40, minusc: 1.5, maiusc: .8, servizio: 1, lung: 1.6, rango: .2, rel: .3, dentro: 2, notor: 1.3 };
+  const P = { ent: 7, ent2: 3, righe: 30, lungo: 600, schede: 8, totale: 40, pesoEnt: .25, pesoEnt2: .35, passo2: 1, sopraEnt: .06, giuEnt: .012, libero: 40, minusc: 1.5, maiusc: .8, servizio: 1, lung: 1.6, rango: .2, rel: .3, dentro: 2, notor: 1.3 };
   let G = null, T = null, V = null, Z = null, M = null; const N = {};
   function testa(u8) { const n = new DataView(u8.buffer, u8.byteOffset, 4).getUint32(0, true); return [JSON.parse(td.decode(u8.subarray(4, 4 + n))), (4 + n + 7) & ~7]; }
   function lettore(u8, o) { const f = (C, n) => { const a = new C(n), b = n * C.BYTES_PER_ELEMENT; new Uint8Array(a.buffer).set(u8.subarray(o, o + b)); o = (o + b + 7) & ~7; f.fine = o; return a; }; f.fine = o; return f; }

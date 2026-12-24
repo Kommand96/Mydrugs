@@ -1,6 +1,7 @@
 /* mini.c — un codificatore di tipo BERT (MiniLM) con pesi a 8 bit e attivazioni a 7 bit per gettone. GPL-3.0.
  * Lo stesso sorgente si compila in WebAssembly per la pagina e in nativo per le misure: le somme intere sono identiche.
- * Attivazioni: q = round(x / s) + z, 0..127, scala e zero per ogni gettone; con i7 le istruzioni «relaxed dot» danno lo stesso risultato su ogni processore. */
+ * Attivazioni: q = round(x / s) + z, 0..127, scala e zero per ogni gettone; con i7 le istruzioni «relaxed dot» danno lo stesso risultato su ogni processore.
+ * Scale per componente (intero 9 dell'intestazione = 1): le attivazioni si moltiplicano per c prima di arrotondarle e i pesi sono già divisi per c. Servono ai modelli con poche componenti enormi (XLM-R). */
 #include <stdint.h>
 #include <stddef.h>
 #ifdef __wasm__
@@ -22,9 +23,9 @@ static void *alloca_(size_t n) { void *p = aligned_alloc(64, (n + 63) & ~63ul); 
 static inline float radice(float x) { return sqrtf(x); }
 static inline float tondo(float x) { return rintf(x); }
 #endif
-typedef struct { int in, out; const int8_t *w; const float *s, *b; const int32_t *t; } Lin;          /* w[out][in], scala per riga, somma dei pesi per riga */
+typedef struct { int in, out; const int8_t *w; const float *s, *b; const int32_t *t; const float *c; } Lin;          /* w[out][in], scala per riga, somma dei pesi per riga, scala delle attivazioni per componente (può mancare) */
 typedef struct { Lin qkv, o, f1, f2; const float *n1, *b1, *n2, *b2; } Strato;
-typedef struct { int nv, d, nl, nh, ff, np, nt, nu; const int8_t *ev; const float *es, *ep, *et, *en, *eb; Strato st[12]; Lin testa; int max; float *h, *a, *q, *f, *sc, *kt; uint8_t *u; float *us; int32_t *uz; float *fuori; } Mini;
+typedef struct { int nv, d, nl, nh, ff, np, nt, nu; const int8_t *ev; const float *es, *ep, *et, *en, *eb; Strato st[12]; Lin testa; int max; float *h, *a, *q, *f, *sc, *kt; uint8_t *u; float *us; int32_t *uz; float *fuori, *pari; } Mini;
 static inline float esp(float x) {                                                                     /* e^x, errore relativo ~2e-7 */
   x = x < -87.f ? -87.f : x > 87.f ? 87.f : x; float n = tondo(x * 1.44269504088896341f), r = x - n * 0.693359375f + n * 2.12194440e-4f;
   float p = 1.9875691500e-4f; p = p * r + 1.3981999507e-3f; p = p * r + 8.3334519073e-3f; p = p * r + 4.1665795894e-2f; p = p * r + 1.6666665459e-1f; p = p * r + 5.0000001201e-1f; p = p * r * r + r + 1.f;
@@ -59,7 +60,7 @@ static inline void quattro(const uint8_t *restrict u, const int8_t *restrict w, 
 static void lineare(Mini *m, const Lin *l, const float *x, int n, float *y) {
   int in = l->in, out = l->out;
   for (int k = 0; k < n; k++) {
-    const float *v = x + (size_t)k * in; float a = 0, b = 0; for (int i = 0; i < in; i++) { a = v[i] < a ? v[i] : a; b = v[i] > b ? v[i] : b; }
+    const float *v = x + (size_t)k * in; if (l->c) { for (int i = 0; i < in; i++) m->pari[i] = v[i] * l->c[i]; v = m->pari; } float a = 0, b = 0; for (int i = 0; i < in; i++) { a = v[i] < a ? v[i] : a; b = v[i] > b ? v[i] : b; }
     float s = (b - a) / 127.f; if (s < 1e-12f) s = 1e-12f; float r = 1.f / s; int z = (int)tondo(-a * r); z = z < 0 ? 0 : z > 127 ? 127 : z; uint8_t *u = m->u + (size_t)k * in;
     for (int i = 0; i < in; i++) { float t = tondo(v[i] * r) + (float)z; t = t < 0.f ? 0.f : t > 127.f ? 127.f : t; u[i] = (uint8_t)t; } m->us[k] = s; m->uz[k] = z;
   }
@@ -78,14 +79,14 @@ static void attenzione(Mini *m, const Strato *s, int n) {
   }
   lineare(m, &s->o, m->a, n, m->f); for (int i = 0; i < n * d; i++) m->h[i] += m->f[i]; for (int i = 0; i < n; i++) norma(m->h + (size_t)i * d, d, s->n1, s->b1);
 }
-static const uint8_t *P; static void *prendi(size_t n) { const uint8_t *p = P; P += (n + 63) & ~63ul; return (void *)p; }
-static void prendiLin(Lin *l, int in, int out) { l->in = in; l->out = out; l->w = prendi((size_t)in * out); l->s = prendi(4 * out); l->b = prendi(4 * out); l->t = prendi(4 * out); }
+static const uint8_t *P; static int conC; static void *prendi(size_t n) { const uint8_t *p = P; P += (n + 63) & ~63ul; return (void *)p; }
+static void prendiLin(Lin *l, int in, int out) { l->in = in; l->out = out; l->w = prendi((size_t)in * out); l->s = prendi(4 * out); l->b = prendi(4 * out); l->t = prendi(4 * out); l->c = conC ? prendi(4 * in) : 0; }
 /* il modello è un blocco unico: 16 interi, poi le tabelle allineate a 64 byte */
 ESPORTA(crea) Mini *crea(const uint8_t *dati, int max) {
-  Mini *m = alloca_(sizeof(Mini)); const int32_t *t = (const int32_t *)dati; m->nv = t[1]; m->d = t[2]; m->nl = t[3]; m->nh = t[4]; m->ff = t[5]; m->np = t[6]; m->nt = t[7]; m->nu = t[8]; P = dati + 64; int d = m->d;
+  Mini *m = alloca_(sizeof(Mini)); const int32_t *t = (const int32_t *)dati; m->nv = t[1]; m->d = t[2]; m->nl = t[3]; m->nh = t[4]; m->ff = t[5]; m->np = t[6]; m->nt = t[7]; m->nu = t[8]; conC = t[9]; P = dati + 64; int d = m->d;
   m->ev = prendi((size_t)m->nv * d); m->es = prendi(4 * m->nv); m->ep = prendi(4 * m->np * d); m->et = prendi(4 * m->nt * d); m->en = prendi(4 * d); m->eb = prendi(4 * d);
   for (int i = 0; i < m->nl; i++) { Strato *s = m->st + i; prendiLin(&s->qkv, d, 3 * d); prendiLin(&s->o, d, d); s->n1 = prendi(4 * d); s->b1 = prendi(4 * d); prendiLin(&s->f1, d, m->ff); prendiLin(&s->f2, m->ff, d); s->n2 = prendi(4 * d); s->b2 = prendi(4 * d); }
-  prendiLin(&m->testa, d, m->nu); m->max = max; m->h = alloca_(4 * max * d); m->a = alloca_(4 * max * d); m->q = alloca_(4 * max * 3 * d); m->f = alloca_(4 * max * m->ff); m->sc = alloca_(4 * max); m->kt = alloca_(4 * max * (d / m->nh)); m->u = alloca_(max * m->ff); m->us = alloca_(4 * max); m->uz = alloca_(4 * max); m->fuori = alloca_(4 * max * m->nu); return m;
+  prendiLin(&m->testa, d, m->nu); m->max = max; m->h = alloca_(4 * max * d); m->a = alloca_(4 * max * d); m->q = alloca_(4 * max * 3 * d); m->f = alloca_(4 * max * m->ff); m->sc = alloca_(4 * max); m->kt = alloca_(4 * max * (d / m->nh)); m->u = alloca_(max * m->ff); m->us = alloca_(4 * max); m->uz = alloca_(4 * max); m->fuori = alloca_(4 * max * m->nu); m->pari = alloca_(4 * (m->ff > d ? m->ff : d)); return m;
 }
 /* ids: gettoni; tipo: segmento, può mancare. Restituisce fuori[n][nu], la testa applicata a ogni gettone (media = 1: alla media dei gettoni) */
 ESPORTA(corri) float *corri(Mini *m, const int32_t *ids, const int32_t *tipo, int n, int media) {
