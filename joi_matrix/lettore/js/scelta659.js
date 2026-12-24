@@ -48,5 +48,5 @@
   const quante = t => { const m = t.match(/^.*?, [^,:]{2,45}?\s?: (.+)$/s); return (m ? m[1] : t).replace(/\([^)]*\)/g, '').replace(/(\d{1,2}), (\d{3,4})\b/g, '$1 $2').split(/,\s+/).filter(x => x.trim()).length; }, ELENCO = 3;
   /** una risposta si dice sicura sopra la soglia, se non è un elenco */
   const sicura = (f, soglia, testo, tipo) => f >= soglia && !(tipo === 'fatto' && quante(testo) >= ELENCO);
-  root.JoiScelta = { quante, sicura, indiziFatto, fiduciaFatto, usaTipi, usaPesi, tipi, indizi, scegli, rete, accordo, NOMI, QUANTE, get K() { return W; } };
+  root.JoiScelta = { quante, ELENCO, sicura, indiziFatto, fiduciaFatto, usaTipi, usaPesi, tipi, indizi, scegli, rete, accordo, NOMI, QUANTE, get K() { return W; } };
 })(typeof window !== 'undefined' ? window : globalThis);
