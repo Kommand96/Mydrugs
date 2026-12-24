@@ -12,7 +12,8 @@ Aggiunta alla 6.5.8, in it, en, es, fr, de, nl, pt. Tutto gira nella pagina, sen
    - **Incerta:** «Non ne sono sicura, ma credo: …», oppure «Se ho capito bene la domanda: …».
    - **Debole:** «Non lo so di preciso. La risposta più probabile che ho trovato: …».
    - **Sotto:** «Non lo so: ho cercato, ma non ho trovato una risposta di cui fidarmi».
-6. **Chi vuole una spiegazione** («perché», «come funziona», «che cos'è») riceve un articolo o una voce quotidiana di Wikipedia nella sua lingua (`js/voci659.js`), non tre parole ritagliate.
+6. **Chi vuole una spiegazione** («perché», «come funziona») riceve un articolo o una voce quotidiana di Wikipedia nella sua lingua (`js/voci659.js`), non tre parole ritagliate.
+   - **Chi chiede che cos'è una cosa** («che cos'è la gravità?», «parlami dei vulcani») riceve la voce di quella cosa, non di un omonimo. Se una voce non c'è, Joi dice che cos'è secondo Wikidata: «Haiku – genere poetico, poesia giapponese».
 7. **Confronti** («chi è nato prima, A o B?») con i dati di Wikidata (`js/confronti659.js`).
 8. **Domande personali** («perché piango sempre?»): Joi non tira a indovinare, lo dice e chiede da quanto succede.
 9. **Domande su Joi** («dove vivi?», «sei un robot?»): non si cercano in Wikipedia. Come si chiama e che cos'è lo dice lei; il resto va alla conversazione, che risponde con frasi raccolte fra le persone (può dire di vivere in Michigan).

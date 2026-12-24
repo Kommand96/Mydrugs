@@ -105,7 +105,15 @@
   const generi = (e, l) => J.righe(e).filter(r => r.p === 31 || r.p === 279).sort((a, b) => a.p - b.p).flatMap(r => r.sp.slice(0, 4).filter(([, , f]) => f >= 0 && (J.G.ko[f] & 3) === 0).map(([, , f]) => J.G.x[f])).filter(x => (l === 'en' || J.N[l].lab(x)) && !VAGHI.test(J.nome(x, 'en')));
   // «Haiku» è una poesia e un sistema operativo, «Renacimiento» un'epoca e un partito: un articolo è quello giusto se nomina i fatti della cosa chiesta almeno quanto quelli dei suoi omonimi
   const parlaDi = (e, h, gia, l) => { const W = new Set(); for (const r of J.righe(e)) for (const [, , f] of r.p > 0 ? r.sp.slice(0, 6) : []) if (f >= 0 && (J.G.ko[f] & 3) === 0) { const x = J.G.x[f]; if (l === 'en' || J.N[l].lab(x)) for (const y of intere(J.nome(x, l))) if (y.length > 3 && !larga(y) && !gia.has(fusto(y))) W.add(fusto(y)); } let n = 0; for (const x of W) if (h.has(x)) n++; return n; };
-  function coerente(e, altri, testo, nome, l) { const h = new Set(intere(testo.slice(0, 700)).map(fusto)), gia = new Set(nome.map(fusto)), io = parlaDi(e, h, gia, l); return !altri.length || io > 0 && altri.every(x => parlaDi(x, h, gia, l) <= io); }
+  /** l'articolo con quel titolo parla della cosa chiesta o di un omonimo? In Wikipedia il senso principale ha il titolo nudo, gli altri una precisazione fra parentesi: «Greenhouse effect», «Greenhouse effect (United States Supreme Court)» */
+  function coerente(e, altri, titolo, testo, nome, l) {
+    const h = new Set(intere(testo.slice(0, 700)).map(fusto)), gia = new Set(nome.map(fusto)), tipi = x => { const W = new Set(generi(x, l).flatMap(y => intere(J.nome(y, l))).filter(y => y.length > 3 && !larga(y)).map(fusto)); let n = 0; for (const y of W) if (!gia.has(y) && h.has(y)) n++; return n; }, max = f => Math.max(0, ...altri.map(f)), io = tipi(e), lui = max(tipi);
+    if (!/\([^)]*\)$/.test(titolo) && !(/^\p{Lu}{3,}$/u.test(titolo) && titolo !== J.nome(e, l))) return io >= lui;      // «MARS» la dialisi non è «Mars»
+    // la precisazione è una materia («Marte (astronomia)») o un'altra cosa («OTAN (satellite)»)? Nel secondo caso deve stare fra i fatti della cosa chiesta
+    const m = /\(([^)]*)\)$/.exec(titolo), materia = m && /(?:log[iy]\w*|nom[iy]\w*|f[ií]si\w*|phys\w*|natuurkunde|m[ae]d[ie]\w*|m[ae]t[eh]*m\w*|wiskunde|ch[ei]m\w*|qu[ií]m\w*|scheikunde|econom\w*|[öo]konom\w*|filosof\w*|philos\w*|storia|histor\w*|geschi\w*|m[uú]si\w*|dirit\w*|law|recht|derecho|droit|direito|beweging|element\w*|[ée]l[ée]ment\w*)$/iu.test(m[1]);
+    if (m && !materia && !parlaDi(e, new Set(intere(m[1]).map(fusto)), gia, l)) return false;
+    return io > 0 ? io >= lui : !lui && parlaDi(e, h, gia, l) > max(x => parlaDi(x, h, gia, l));
+  }
   const VAGHI = /^(?:field of work|class of anatomical entity|(?:type|structural class|group) of chemical entit|archaeological artifact|museum|first-order|second-order|metaclass|wikimedia|occurrence$|concept$|entity$|class$|type$|object$)/i;
   /** l'inizio della voce inglese, per chi chiede in inglese */
   async function inglese(e) { const V = J.V, a = V.ent.indexOf(e), i = a < 0 ? -1 : V.art.indexOf(a); if (i < 0) return null; const x = await J.testo(i); if (!x || !x.b) return null; const y = x.b.replace(/\s*\((?:from the|from|the|via|or|and|[,;:\s])*\)/gi, '').replace(/ ([.,;:])(?=\s|$)/g, '$1'), b = typeof riparo659 === 'function' ? riparo659(y, x.t, 'en') : y; return { testo: b, sentences: [b], titolo: x.t, url: 'https://en.wikipedia.org/wiki/' + encodeURIComponent(x.t.replace(/ /g, '_')), tipo: 'voce', fiducia: 1, s: 1, lingua: 'en' }; }
@@ -115,8 +123,8 @@
     if (k >= 0) for (const p of /international|intergovernmental/i.test(generi(e, 'en').map(x => J.nome(x, 'en')).join(' ')) ? ['P571'] : ['P17', 'P571']) { if (!F._nomi[l].prop[p] || !F.valori(k, p).length) continue; const r = F.rende({ e: k, p, it: '' }, l), n = F._nomi[l].lab[k]; if (r) o.push(r.testo.replace(/\.$/, '').slice(n.length + 2)); }
     // «che cos'è la Brexit?»: il nome usato da chi chiede, poi quello intero
     const w = z ? (testo.replace(/[’‘`´]/g, "'").match(/[\p{L}\p{N}\p{M}]+(?:'[\p{L}\p{N}\p{M}]+)*/gu) || []).slice(z.i, z.j).join(' ').replace(/^(?:\p{L}{1,5}'|(?:il|lo|la|i|gli|le|el|los|las|les|der|die|das|den|de|het|o|a|os|as|the) )/iu, '') : '', chi = w && !flessi(intere(w), intere(nome), l) ? maiuscola(w) + ' (' + nome + ')' : maiuscola(nome);
-    let t = chi + ' – ' + o.join('; ') + '.'; if (l !== 'en' && o.length < 2 && (g.length < 2 || !J.righe(e).some(r => r.p === 31))) { const x = await inglese(e), y = x && x.testo.split(/(?<=[.!?])\s+(?=\p{Lu})/u)[0]; if (y && y.length < 320) t += ' ' + maiuscola(IN_INGLESE[l]) + ': «' + y.replace(/[.\s]+$/, '') + '».'; }      // «marea – flusso»: dice troppo poco
-    return { testo: t, sentences: [t], titolo: nome, url: 'https://www.wikidata.org/wiki/Q' + q, tipo: 'fatto', fiducia: 1, s: 1, livello: 'sicura', lingua: l };
+    let t = chi + ' – ' + o.join('; ') + '.'; if (l !== 'en' && o.length < 2) { const x = await inglese(e), y = x && x.testo.split(/(?<=[.!?])\s+(?=\p{Lu})/u)[0]; if (y && y.length < 320) t += ' ' + maiuscola(IN_INGLESE[l]) + ': «' + y.replace(/[.\s]+$/, '') + '».'; }      // «marea – flusso, oscillazione» da solo dice troppo poco
+    return { testo: t, sentences: [t], titolo: maiuscola(nome), url: 'https://www.wikidata.org/wiki/Q' + q, tipo: 'fatto', fiducia: 1, s: 1, livello: 'sicura', lingua: l };
   }
   // «cosa sono le maree?»: il riconoscitore cerca il nome com'è scritto; qui si prova al singolare, e si accetta solo una cosa nota
   const AL_SINGOLARE = { it: [[/i$/, 'o'], [/i$/, 'e'], [/e$/, 'a'], [/chi$/, 'co'], [/che$/, 'ca'], [/ghi$/, 'go'], [/ghe$/, 'ga']], en: [[/s$/, ''], [/es$/, ''], [/ies$/, 'y'], [/ves$/, 'f']], es: [[/s$/, ''], [/es$/, ''], [/ces$/, 'z'], [/ones$/, 'ón'], [/anes$/, 'án']], fr: [[/s$/, ''], [/x$/, ''], [/aux$/, 'al']],
@@ -137,8 +145,8 @@
     }
     if (!t) return null; const v = a >= 0 ? await V.voce(a, l) : null, f0 = v && V.finestre(v)[0], ripara = (b, t) => typeof riparo659 === 'function' ? riparo659(b.replace(/^Para otras [^.]*\.\s*/, ''), t, l) : b, NN = [pieno, intere(senza(t)), ...(v ? [intere(senza(v.t))] : [])]; let titolo = v ? v.t : '', b = f0 ? ripara(f0.b, e < 0 ? v.t : [v.t, J.nome(e, l)]) : '';
     if (!b || !dice(b, NN, l)) {   // l'articolo della 6.5.7 con quel titolo, se parla della stessa cosa: «Haiku» il sistema operativo e «ADN» il giornale no
-      const nome = pieno.length ? new Set([maiuscola(t), ...NN.map(w => w.join(' '))]) : new Set(), X = (await bancaDi()).filter(x => nome.has(senza(x[0])) || nome.has(intere(senza(x[0])).join(' '))), corpo = x => { let y = ''; for (const [, z] of x[2]) { if (y && y.length + z.length > V.P.finestra) break; y += (y ? ' ' : '') + z; } return ripara(y, x[0]); };
-      for (const x of X) { const y = corpo(x); if (y && (e < 0 || coerente(e, E.filter(z => z.e !== e && Z.length && z.i === Z[0].i && z.j === Z[0].j).map(z => z.e), x[0] + ' ' + y, NN[0], l)) && (!b || dice(y, [...NN, intere(senza(x[0]))], l))) { b = y; titolo = x[0]; break; } }
+      const nome = pieno.length ? new Set([maiuscola(t), ...NN.map(w => w.join(' '))]) : new Set(), X = (await bancaDi()).filter(x => nome.has(senza(x[0])) || nome.has(intere(senza(x[0])).join(' '))).sort((x, y) => /\)$/.test(x[0]) - /\)$/.test(y[0])), corpo = x => { let y = ''; for (const [, z] of x[2]) { if (y && y.length + z.length > V.P.finestra) break; y += (y ? ' ' : '') + z; } return ripara(y, x[0]); };
+      for (const x of X) { const y = corpo(x); if (y && (e < 0 ? !/\)$/.test(x[0]) || X.length === 1 : coerente(e, E.filter(z => z.e !== e && Z.length && z.i === Z[0].i && z.j === Z[0].j).map(z => z.e), x[0], y, NN[0], l)) && (!b || dice(y, [...NN, intere(senza(x[0]))], l))) { b = y; titolo = x[0]; break; } }
     }
     if (!b && e >= 0 && J.G.noto[e] >= 45) return l === 'en' ? await inglese(e) || scheda(e, l) : scheda(e, l, testo, Z[0]);
     if (!b) return null; if (!nominano(b.slice(0, 260), NN)) b = senza(titolo) + ' – ' + b;      // comincia con «È un…», «Er bezeichnet…»
@@ -176,6 +184,7 @@
   const TU_CHIAMI = /^(?:what do you call (?!yourself|me |my |your )|como llamas a (?:un|una) |comment appelles tu (?:un|une) |wie nennst du (?:ein|eine|einen) |hoe noem je een )/;      // «what do you call a baby goat?»: il «tu» è chiunque
   async function conoscenza(testo, l) { if (!LINGUE.includes(l) || !testo || testo.length > 220) return false; if (canzone(testo, l) || TU_CHIAMI.test(spoglia(testo))) return true; await prepara(l); return (await J.capisci(testo)).sa >= .9; }
   async function primaCercare(testo, l) {
+    if (await cosE(testo, l).catch(() => null)) return true;      // «mi spieghi l'effetto serra?» non è una domanda da sì o no
     if (!LINGUE.includes(l) || !testo || testo.length > 220) return false; const w = semplici(testo); const el = elenco(w); if (canzone(testo, l)) return true; if (!el && !w.some(x => INTERR.has(x)) && !SCELTA.test(testo)) return false; await prepara(l); const { sa } = await J.capisci(testo); return el && sa >= .9 || sa >= .5 && (w.length > 7 || proprio(testo, l, sa));
   }
   const SPIEGAZIONE = .5;   // validazione: sopra questa soglia il 95% delle domande «perché/come» e il 5% di quelle che vogliono un fatto corto
