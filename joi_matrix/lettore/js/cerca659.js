@@ -42,10 +42,10 @@
     const r = await R.rispondi(testo, l, fatti); let a = r && r.g[0];
     if (fatti) {   // fatti e lettura: parla chi ha più probabilità di aver ragione; se concordano si dà la frase intera del fatto
       const f = Sc.fiduciaFatto(fatti, a && a.t, a ? a.f : 0, r ? r.g.slice(0, 3).map(x => x.t) : []);
-      if (!a || f >= a.f || Sc.accordo(fatti, a.t) === 1) { const livello = f >= K.sicura ? 'sicura' : 'incerta', frase = livello === 'sicura' ? fatti.testo : CAPITO[l](fatti.testo.replace(/\.$/, '')); fine(fatti.testo, f, livello); return { ...fatti, testo: frase, sentences: [frase], fiducia: f, s: f, livello, risposta: fatti.testo }; }
+      if (!a || f >= a.f || Sc.accordo(fatti, a.t) === 1) { const livello = Sc.sicura(f, K.sicura, fatti.testo, 'fatto') ? 'sicura' : 'incerta', frase = livello === 'sicura' ? fatti.testo : CAPITO[l](fatti.testo.replace(/\.$/, '')); fine(fatti.testo, f, livello); return { ...fatti, testo: frase, sentences: [frase], fiducia: f, s: f, livello, risposta: fatti.testo }; }
     }
     if (a && ripete(testo, a.t)) a = r.g.find(x => !ripete(testo, x.t));
-    if (!a || a.f < K.tace) return ignota(); const p = r.pp[a.m.p], livello = a.f >= K.sicura ? 'sicura' : a.f >= .5 ? 'incerta' : 'debole', frammento = l !== 'en' && a.e === undefined && p.tipo !== 'scheda' && /^[a-z' ,-]+$/.test(a.t);
+    if (!a || a.f < K.tace) return ignota(); const p = r.pp[a.m.p], livello = Sc.sicura(a.f, K.sicura, a.t, p.tipo === 'scheda' ? 'fatto' : 'brano') ? 'sicura' : a.f >= .5 ? 'incerta' : 'debole', frammento = l !== 'en' && a.e === undefined && p.tipo !== 'scheda' && /^[a-z' ,-]+$/.test(a.t);
     if (livello === 'debole' && (certa || frammento)) return ignota(); fine(a.t, a.f, livello);      // tre parole poco sicure non sono una spiegazione, e un pezzo di frase inglese poco sicuro non è una risposta
     if (frammento) a.t = `«${a.t}» (${IN_INGLESE[l]})`;
     const scheda = p.tipo === 'scheda', titolo = scheda ? J.nome(p.e, l) : p.t, frase = livello === 'sicura' ? maiuscola(a.t) + '.' : (livello === 'incerta' ? INCERTA : DEBOLE)[l](a.t);
