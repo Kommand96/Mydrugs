@@ -708,6 +708,18 @@ Tutto in `vere/`, raccontato in `vere/LEGGIMI.md`; protocollo e deviazioni in `v
 - **Emozioni:** classificatore di 27 emozioni più «neutro»; F1 media 0,44 in inglese e 0,38–0,40 nelle altre lingue (testo tradotto), contro 0,37 e 0,20–0,24 di un elenco di parole.
 - **Nella pagina vera:** nessun errore, mondo identico alla 6.5.7, crisi invariate; 816 domande umane: 89 giuste contro 50. 1,10 GB (780 MB compressa).
 
+## 19. Joi 6.5.9: cerca, legge e dice quanto è sicura
+
+Tutto in `lettore/`, raccontato in `lettore/LEGGIMI.md`; protocollo e deviazioni in `lettore/PROTOCOLLO.md`; la pagina esce dalla 6.5.8 con `lettore/strumenti/pagina659.py`.
+
+- **Che cosa fa:** riconosce di che cosa si parla (Wikidata, sette lingue), cerca fra 879.555 brani della Wikipedia inglese con un codificatore addestrato qui, li fa leggere a due reti addestrate qui, sceglie la
+  risposta e ne stima la probabilità. Estrae, non genera. Motore scritto in C e compilato in WebAssembly.
+- **Domande umane difficili:** P2, mai viste, **214 su 786** contro 21 della 6.5.8; P1 **283 su 816** contro 89; P3, mai viste e tutte diverse, **@P3_659@**.
+  **Il 90% chiesto non è raggiunto su tutte le domande.**
+- **Quando si dice sicura:** @SICURE_BREVE@
+- **Mie 210 domande cieche, lette a mano:** 111 giuste contro 99. «Perché» e «come»: 31 su 84.
+- **Nella pagina vera:** nessun errore, mondo identico alla 6.5.8, crisi e dosi mortali invariate. 2,14 GB, 3,5 secondi a risposta su quattro processori, 5–7 GB di memoria con tutte le lingue in uso.
+
 ## Ricostruire
 
 ```
@@ -735,6 +747,8 @@ python3 psico/strumenti/psi656.py Joi_6_5_5_conversazioni_sft_gpl-3.0.html /perc
 python3 sapere/strumenti/sapere657.py Joi_6_5_6_psicologia_gpl-3.0.html /percorso/vitae/esportato Joi_6_5_7_conoscenze_mixturevitae_conceptnet_gpl-3.0.html
 # 11) Joi 6.5.8: fatti, domande umane, emozioni (vere/LEGGIMI.md, «Rifare tutto»)
 python3 vere/strumenti/vere658.py Joi_6_5_7_conoscenze_mixturevitae_conceptnet_gpl-3.0.html /percorso/vere/esportato Joi_6_5_8_domande_vere_fatti_emozioni_gpl-3.0.html /percorso/vere/sapere658
+# 12) Joi 6.5.9: trovatore, lettori, fiducia (lettore/LEGGIMI.md, «Rifare tutto»)
+python3 lettore/strumenti/pagina659.py Joi_6_5_8_domande_vere_fatti_emozioni_gpl-3.0.html Joi_6_5_9_lettura_onesta_gpl-3.0.html /percorso/v659/pagina /percorso/v659
 ```
 
 ## Licenze
@@ -758,4 +772,6 @@ python3 vere/strumenti/vere658.py Joi_6_5_7_conoscenze_mixturevitae_conceptnet_g
   licenza compaiono sotto ogni risposta. La CC BY-SA 4.0 è compatibile a senso unico con la GPL-3.0.
 - Dati della 6.5.8, opere derivate (selezione, abbreviazione, traduzione): Wikidata (CC0), Aya Dataset e OASST2 (Apache 2.0), GoEmotions (Apache 2.0, solo addestramento e prova), Mintaka
   (CC BY 4.0) e MKQA (CC BY-SA 3.0), questi due solo per addestramento e prova; traduzioni OPUS-MT (CC BY 4.0).
+- Dati e modelli della 6.5.9: Wikipedia (CC BY-SA 4.0), Wikidata (CC0), Multilingual-MiniLM (MIT), XLM-RoBERTa base addestrato su SQuAD 2.0 da deepset (MIT), SQuAD 2.0 (CC BY-SA 4.0), Mintaka (CC BY 4.0) e MKQA
+  (CC BY-SA 3.0), Aya Dataset (Apache 2.0). Natural Questions è escluso, perché MKQA viene da lì.
 - Le licenze della parte 6.4 restano quelle del README della 6.4.

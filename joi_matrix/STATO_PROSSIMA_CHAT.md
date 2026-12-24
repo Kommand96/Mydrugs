@@ -1,6 +1,6 @@
 # Stato del progetto Joi (MATRIX) — per riprendere nella prossima chat
 
-Aggiornato il 23/12/2026 (Joi 6.5.8) sul branch `claude/wizardly-volta-3v2388`; la 6.5 era al commit `6fb70f6`.
+Aggiornato il 24/12/2026 (Joi 6.5.9) sul branch `claude/wizardly-volta-3v2388`; la 6.5 era al commit `6fb70f6`.
 
 ## Regole di lavoro
 - Rispondere in italiano.
@@ -180,3 +180,23 @@ Aggiornato il 23/12/2026 (Joi 6.5.8) sul branch `claude/wizardly-volta-3v2388`; 
   - quante risposte dei volontari siano ancora sbagliate dopo il secondo vaglio non è misurato;
   - regole di crisi mai viste da un clinico; nessuna prova con madrelingua;
   - le cieche di `vere/prove/cieche.json` sono consumate.
+
+## Joi 6.5.9 (24/12/2026): cerca, legge e dice quanto è sicura
+- **Richiesta:** «procedi nel miglioramento dove ci sono i limiti che hai elencato e raggiungi come minimo il 90% nelle domande umane vere più difficili».
+- **Pagina:** `Joi_6_5_9_lettura_onesta_gpl-3.0.html`, @BYTE@ byte, dalla 6.5.8 con `python3 lettore/strumenti/pagina659.py <pagina 6.5.8> <uscita> <v659/pagina> <v659>`. SHA-256 `@SHA@`.
+  Non è nel repository né su Hugging Face (la pubblica l'utente). Nella sessione stava in `/home/user/joi65/`, dati e modelli in `/home/user/v659/`. Consegnata in parti sotto 400 MB (`lettore/strumenti/consegna.py`).
+- **Dove sta il lavoro:** cartella `lettore/` con `LEGGIMI.md` e `PROTOCOLLO.md`; sezione 19 di `joi65/README_6_5.md`.
+- **Misure:** P2 (mai viste) 214 su 786 contro 21 della 6.5.8; P1 283 su 816 contro 89; P3 (mai viste, tutte diverse) @P3_659@; mie 210 cieche lette a mano 111 contro 99.
+  **Il 90% su tutte non è raggiunto.** Quando si dice sicura: @SICURE_BREVE@
+- **Regressione:** mondo 12/12 identico, crisi e dosi mortali invariate, nessun errore.
+- **Attenzione:**
+  - la pagina è vicina al limite di 2.147.483.647 byte: per aggiungere qualcosa va tolto altro;
+  - con sette lingue in uso occupa 5–7 GB di memoria: una pagina alla volta;
+  - soglia e regola di «sicura» stanno in `js/scelta659.js` (`sicura`) e in `scelta.json.gz` (campo `sicura`); se cambiano, vanno rimisurate su domande nuove.
+- **Domande di prova consumate:** P1, P2, P3 e `lettore/prove/cieche.json`. Di Mintaka restano circa 2.400 domande di prova mai usate, di MKQA nessuna.
+- **Punti aperti:**
+  - superlativi, domande in due passi, omonimi: gli errori più frequenti;
+  - «perché» e «come»: 31 giuste su 84;
+  - risposte che non sono nomi, numeri o date possono restare in inglese;
+  - un modello linguistico aperto nella pagina farebbe di più (Qwen3 4 miliardi, a memoria: 43% in inglese e 31% in italiano su 58 domande per lingua) ma pesa 3,8 GB e genera invece di estrarre: nella 6.5.5 l'utente aveva scelto di non generare, quindi si chiede prima;
+  - nessuna prova con madrelingua.

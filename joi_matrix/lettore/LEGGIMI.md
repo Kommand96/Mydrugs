@@ -18,7 +18,33 @@ Aggiunta alla 6.5.8, in it, en, es, fr, de, nl, pt. Tutto gira nella pagina, sen
 
 Sotto ogni risposta c'è la fonte con la licenza. Il motore delle reti è scritto in C (`motore/`) e compilato in WebAssembly.
 
-@MISURE@
+## Misure
+Domande di prova di persone vere (MKQA e Mintaka), quelle difficili, nella pagina vera; ogni prova una volta sola, a versione congelata. «Giusta» = contiene una risposta accettata o un numero entro il 3%, come nella 6.5.8.
+
+| prova | domande | 6.5.8 | 6.5.9 |
+|---|---|---|---|
+| **P2**, mai viste | 786 | 21 (2,7%) | **214 (27,2%)** |
+| **P1**, le stesse della 6.5.8 | 816 | 89 (10,9%) | **283 (34,7%)** |
+| **P3**, mai viste, tutte diverse | 1214 | @P3_658@ | **@P3_659@** |
+| mie domande cieche, **lette a mano senza sapere la versione** | 210 | 99 | **111** |
+
+**Il 90% su tutte le domande difficili non è raggiunto, e con questi mezzi non è raggiungibile.** Con un conto più severo, che non premia gli elenchi di nomi, P1 passa da 41 a 214 e P2 da 4 a 175.
+
+**Quando Joi si dice sicura:** @SICURE@
+
+Le mie domande cieche, a mano: facili 62 → 63 su 70, più difficili 10 → 17 su 56, «perché» e «come» 27 → 31 su 84.
+Risposte lunghe in media 85–91 caratteri (prima 427–441), date in 3,5 secondi invece di 1,1 su quattro processori senza scheda grafica.
+
+## Limiti
+- **«Perché» e «come»:** giuste 31 su 84.
+- **Superlativi e domande in due passi** («il secondo film più visto di…») restano le più sbagliate. Calcolare i superlativi sul grafo è stato provato: giusto una volta su quattro, scartato.
+- **I testi sono in inglese.** Se la risposta non è un nome, un numero o una data, può arrivare in inglese, fra virgolette e segnalata.
+- **Omonimi:** «Friday the 13th» può essere il film o il videogioco.
+- **Le risposte attese hanno difetti**, che contano contro Joi: età e popolazioni di anni fa, date diventate numeri, chiavi sbagliate.
+- **P2 è più dura del dovuto per un mio errore di scelta**, e la soglia di sicurezza tarata in validazione era troppo ottimista: per questo c'è P3. Tutto in `PROTOCOLLO.md`.
+- **Nessun madrelingua** ha controllato le frasi nelle altre lingue.
+- **La pagina pesa 2,14 GB** e, con tutte le lingue in uso, occupa fra 5 e 7 GB di memoria. Provata solo in Chromium su un computer; su un telefono non è pensabile.
+
 
 ## Fonti e licenze
 | fonte | uso | licenza |
