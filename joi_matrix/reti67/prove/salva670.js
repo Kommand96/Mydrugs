@@ -1,0 +1,8 @@
+// salvare e ripristinare a metà conversazione non cambia niente: node salva670.js brano670.js conversazione.json. GPL-3.0.
+const fs=require('fs'),v8=require('v8');globalThis.window=globalThis;const [B,C]=process.argv.slice(2);let z=5;Math.random=()=>{z|=0;z=z+0x6D2B79F5|0;let t=Math.imul(z^z>>>15,1|z);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+const E=new Function(fs.readFileSync(B,'utf8')+'\nreturn {Genome,Brain,textEmbed,salvaBrain670,ripristinaBrain670,brainSalvato670};')(),{conv}=JSON.parse(fs.readFileSync(C)),g=new E.Genome();
+let pessimo=0;for(const taglio of [3,25,170,330]){const a=new E.Brain(g,1024),f0=g.phenotype.slice();const passo=(b,i)=>{let r;for(const f of conv[i].slice(0,2))r=b.step(E.textEmbed(f,1024),0);return r;};for(let i=0;i<taglio;i++)passo(a,i);
+ const busta=structuredClone(E.salvaBrain670(a)),byte=v8.serialize(busta).length,fen=g.phenotype.slice(),b=new E.Brain(g,1024);if(!E.brainSalvato670(busta,1024,1024))throw new Error('non riconosciuto');E.ripristinaBrain670(b,busta);
+ const A=[],R=[];for(let i=taglio;i<taglio+15;i++){const x=passo(a,i);A.push([...a.s,...a.mem,x.deltaPhi,x.homeostaticError,x.selfIters]);}g.phenotype.splice(0,1e9,...fen);for(let i=taglio;i<taglio+15;i++){const x=passo(b,i);R.push([...b.s,...b.mem,x.deltaPhi,x.homeostaticError,x.selfIters]);}
+ let m=0;A.forEach((r,i)=>r.forEach((v,j)=>m=Math.max(m,Math.abs(v-R[i][j]))));pessimo=Math.max(pessimo,m);console.log('salvato al turno',taglio,'ricordi',a.memory.keys.length,(byte/1e6).toFixed(1)+' MB','scarto dopo 15 turni',m);g.phenotype.splice(0,1e9,...f0);}
+console.log(pessimo<.005?'OK: identico, salvo l’arrotondamento quando i ricordi sono 300 e tornano in un altro ordine':'DIVERSO');

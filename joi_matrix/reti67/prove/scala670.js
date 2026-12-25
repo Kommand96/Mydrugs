@@ -1,0 +1,10 @@
+// fa girare il Brain (6.7 o 6.6) su una conversazione simulata e salva gli stati: node scala670.js brano670.js conversazione.json uscita 67|66 seme [cancello 0|1] [turni]. GPL-3.0.
+const fs=require('fs');globalThis.window=globalThis;const [B,C,OUT,V,SEME,GATE,NT]=process.argv.slice(2);
+let z=20261225+ +SEME;Math.random=()=>{z|=0;z=z+0x6D2B79F5|0;let t=Math.imul(z^z>>>15,1|z);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+let testo=fs.readFileSync(B+(V==='66'?'.66':''),'utf8');if(GATE)testo=testo.replace('mem: 3072','gate: '+GATE+', mem: 3072');
+const E=new Function(testo+'\nreturn {Genome,Brain,textEmbed};')(),g=new E.Genome(),b=new E.Brain(g,1024),{conv}=JSON.parse(fs.readFileSync(C)),n=Math.min(+NT||1e9,conv.length);
+const D=b.d+(b.mem?b.mem.length:0),S=new Float32Array(n*D),q={converge:[],errore:[],anomalia:[],cancello:[],energia:[],tensione:[],continuita:[],salienza:[],norma:[],recGain:[],errIngresso:[],temperatura:[]};let ms=0;
+for(let i=0;i<n;i++){const [u,r]=conv[i];const t=performance.now(),d=b.step(E.textEmbed(u,1024),Math.tanh((u.match(/[!?]/g)||[]).length*.3));S.set(b.s,i*D);if(b.mem)S.set(b.mem,i*D+b.d);b.step(E.textEmbed(r,1024),0);ms+=performance.now()-t;
+ q.converge.push(+d.selfConverged);q.errore.push(d.homeostaticError);q.anomalia.push(+d.anomaly);q.cancello.push(d.phiGate);q.energia.push(d.energy);q.tensione.push(d.tension);q.continuita.push(d.continuity);q.salienza.push(d.salience);q.norma.push(d.hiddenNorm);q.recGain.push(d.recGain);q.errIngresso.push(d.predErrIn);q.temperatura.push(Math.min(2.2,Math.max(.2,.5+Math.abs(d.homeostaticError)*.25+(d.anomaly?.5:0)-d.salience*.3)));}
+fs.writeFileSync(OUT+'.f32',Buffer.from(S.buffer));const R={versione:V,seme:SEME,cancello:GATE,d:b.d,neuroni:D,turni:n,ms_passo:+(ms/n/2).toFixed(1)};for(const k in q){const a=q[k].slice().sort((x,y)=>x-y),m=q[k].reduce((x,y)=>x+y,0)/n;R[k]=[m,a[Math.floor(n*.1)],a[Math.floor(n*.9)]].map(x=>+x.toFixed(3));}
+fs.writeFileSync(OUT+'.json',JSON.stringify(R));console.log(JSON.stringify(R));
