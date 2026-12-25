@@ -8,6 +8,14 @@ def leggi(l, s):
     for f in sorted(glob.glob(f'{CART}/{l}_{s}.[0-3].jsonl')):
         for a, b in zip(open(f), open(f.replace('.jsonl', '.ind'))): r = json.loads(a); r['C'] = json.loads(b)['C']; r['L'] = l; R.append(r)
     return R
+def catene(l, s):
+    """domande intere una dopo l'altra (filo_catene.py): nessuna parla di quella di prima"""
+    R = [json.loads(a) for f in sorted(glob.glob(f'{CART}/catene_{l}_{s}.[0-9].jsonl')) for a in open(f)]
+    for r in R:
+        r['C'] = [{} for _ in r['T']]; r['L'] = l
+        for q in r['T']: q['intera'] = True
+    return R
+def migliore(t): return max((x for x in t['dom'] if x['propri']), key=lambda x: x['s'], default=None) or (t['dom'][0] if t['dom'] else None)
 def candidati(r, i):
     """le cose nominate prima della domanda i: { entità: indizi }"""
     C = {}
@@ -20,6 +28,7 @@ def candidati(r, i):
     return C
 def oro(r, i, C):
     t = r['T'][i]; o = set(t['oro'])
+    if t.get('intera'): return None
     if any(x['q'] in o for x in t['dom']): return None      # si regge da sola
     g = [e for e, c in C.items() if c['q'] in o]; b = [e for e in g if r['C'][i].get(str(e), {}).get('v')]
     return b or g
@@ -50,7 +59,7 @@ def fascio(L):
         if k: X[i, :k] = torch.tensor(x['X']); B[i, :k] = torch.tensor(x['B']); m[i, :k] = True
         for j, t in enumerate(x['T']): T[i, j, :len(t)] = torch.tensor(t, dtype=torch.long)
         for y in x['y'] or []: Y[i, y] = 1
-    return X, B, T, torch.tensor([x['q'] for x in L]), torch.tensor([x['v'] for x in L]), m, Y
+    return [X, B, T, torch.tensor([x['q'] for x in L]), torch.tensor([x['v'] for x in L]), m, Y]
 def sole(l, s):
     f = f'{CART}/sole_{l}_{s}.jsonl'; return [json.loads(x)['T'][0] for x in open(f)] if os.path.exists(f) else []
 def attacca(R, S, n, prima, g):
@@ -64,11 +73,12 @@ def attacca(R, S, n, prima, g):
 def cuci(A, i, B):
     """si cambia argomento: i turni della conversazione A fino a i, poi tutta la B; da = dove comincia la B"""
     return dict(T=A['T'][:i] + B['T'], C=A['C'][:i] + B['C'], E={**A['E'], **B['E']}, da=i, L=B['L'])
-def cucite(R, seme):
+def cucite(R, seme, S=()):
+    """prima di ogni conversazione di R (e di ogni catena di S) un pezzo di un'altra, presa da R o da S"""
     g = np.random.default_rng(seme); O = []
-    for B in R: A = R[int(g.integers(len(R)))]; O.append((A, int(g.integers(1, len(A['T']) + 1)), B))
+    for B in list(R) + list(S): Z = S if len(S) and g.random() < .5 else R; A = Z[int(g.integers(len(Z)))]; O.append((A, int(g.integers(1, len(A['T']) + 1)), B))
     return O
-def crea(R, scelte=None, caso=None, S=()):
+def crea(R, scelte=None, caso=None, S=(), CAT=()):
     """tutti gli esempi; scelte[(conv, i)] = riferimento deciso dal modello di prima (se no, quello vero)"""
     O = []; g = np.random.default_rng(5); PR = []
     for n, r in enumerate(R):
@@ -83,8 +93,11 @@ def crea(R, scelte=None, caso=None, S=()):
         PR.append(prima)
         if caso:      # si cambia argomento: la prima domanda di un'altra conversazione dopo questa storia
             z = R[int(g.integers(len(R)))]; i = int(g.integers(1, len(r['T']))); q = dict(r); q['T'] = r['T'][:i] + [z['T'][0]]; q['C'] = r['C'][:i] + [r['C'][i]]; x = esempio(q, i, prima[:i]); x['y'] = [0]; x['k'] = (n, -i); O.append(x)
-    pos = {id(r): n for n, r in enumerate(R)}
-    for A, i, B in cucite(R, 11):      # le stesse domande di B dopo che si era parlato d'altro (A): la prima si regge da sola, le altre parlano di cose di B
+    for c, r in enumerate(CAT):
+        pr = [(m['e'] if m else None) for m in map(migliore, r['T'])]; PR.append(pr)
+        for i in range(1, len(r['T'])): x = esempio(r, i, pr[:i]); x['y'] = [0]; x['k'] = (c, i); O.append(x)
+    pos = {id(r): n for n, r in enumerate(list(R) + list(CAT))}
+    for A, i, B in cucite(R, 11, CAT):      # le stesse domande di B dopo che si era parlato d'altro (A): la prima si regge da sola, le altre parlano di cose di B
         r = cuci(A, i, B); pr = PR[pos[id(A)]][:i] + PR[pos[id(B)]]; n = pos[id(B)]
         for j in range(len(B['T'])):
             x = esempio(r, i + j, pr[:i + j]); o = oro(r, i + j, candidati(r, i + j)) if j else None; x['y'] = [0] if o is None else [1 + x['es'].index(e) for e in o]; x['k'] = (n, i + j); O.append(x)
@@ -94,7 +107,7 @@ def addestra(O, brain, seme, giri=6):
     torch.manual_seed(seme); M = Rete(NX, 6, brain); X = O; buoni = torch.nonzero(X[6].sum(1) > 0).squeeze(1); lun = X[5].sum(1); n = len(buoni); lotto = 128; op = torch.optim.AdamW(M.parameters(), 3e-3, weight_decay=.02); sch = torch.optim.lr_scheduler.OneCycleLR(op, 5e-3, total_steps=giri * (n // lotto + 1)); g = torch.Generator().manual_seed(seme)
     for _ in range(giri):
         for ix in buoni[torch.randperm(n, generator=g)].split(lotto):
-            k = max(1, int(lun[ix].max())); M.train(); T = X[2][ix, :k]; T = T.masked_fill((torch.rand(T.shape[:2], generator=g) < CADE)[..., None], 120); z = torch.log_softmax(M(X[0][ix, :k], X[1][ix, :k], T, X[3][ix], X[4][ix], X[5][ix, :k]), 1); l = -torch.logsumexp(z.masked_fill(X[6][ix, :k + 1] == 0, -1e9), 1).mean(); op.zero_grad(); l.backward(); op.step(); sch.step()
+            k = max(1, int(lun[ix].max())); M.train(); T = X[2][ix, :k].long(); T = T.masked_fill((torch.rand(T.shape[:2], generator=g) < CADE)[..., None], 120); z = torch.log_softmax(M(X[0][ix, :k], X[1][ix, :k], T, X[3][ix], X[4][ix], X[5][ix, :k]), 1); l = -torch.logsumexp(z.masked_fill(X[6][ix, :k + 1] == 0, -1e9), 1).mean(); op.zero_grad(); l.backward(); op.step(); sch.step()
     return M.eval()
 def decidi(Ms, R):
     """in sequenza, con le proprie decisioni come storia; torna { (conv, i): (scelta o None, probabilità, che si regge) }"""
@@ -131,10 +144,15 @@ def regola(R, soglia=7, primo=False):
 import gzip, struct
 b = gzip.open(os.environ.get('TESTE', '/home/user/v659/pagina/teste.bin.gz')).read(); n = struct.unpack('<I', b[:4])[0]; REL = json.loads(b[4:4 + n])['rel']
 def unisci(V):
-    k = max(v[0].shape[1] for v in V); allunga = lambda x, val, uno=0: torch.nn.functional.pad(x, [0, 0] * (x.dim() - 2) + [0, k + uno - x.shape[1]], value=val); return [torch.cat([allunga(v[0], 0) for v in V]), torch.cat([allunga(v[1], 0) for v in V]), torch.cat([allunga(v[2], 120) for v in V]), torch.cat([v[3] for v in V]), torch.cat([v[4] for v in V]), torch.cat([allunga(v[5], False) for v in V]), torch.cat([allunga(v[6], 0, 1) for v in V])]
+    k = max(v[0].shape[1] for v in V); O = []      # un indizio alla volta, lasciando andare i pezzi già copiati
+    for h, val in ((0, 0), (1, 0), (2, 120), (3, None), (4, None), (5, False), (6, 0)):
+        n = k + (h == 6) if val is not None and not (h == 1 and V[0][1].shape[1] == 1) else None; F = (sum(len(v[h]) for v in V),) + ((n,) + tuple(V[0][h].shape[2:]) if n else tuple(V[0][h].shape[1:])); Z = torch.full(F, val or 0, dtype=V[0][h].dtype); p = 0
+        for v in V: x = v[h]; Z[(slice(p, p + len(x)), slice(0, x.shape[1]))] = x; p += len(x); v[h] = None
+        O.append(Z)
+    return O
 def lavoro(a):
     global TIPI
-    l, sc, tipi = a; TIPI = tipi; torch.set_num_threads(1); R = leggi(l, 'train'); O = crea(R, sc, 1, sole(l, 'train')); return [x.numpy() for x in fascio(O)], [x['k'][0] % 2 for x in O]
+    l, sc, tipi = a; TIPI = tipi; torch.set_num_threads(1); R = leggi(l, 'train'); O = crea(R, sc, 1, sole(l, 'train'), catene(l, 'train')); X = fascio(O); X[2] = X[2].to(torch.uint8); X[1] = X[1] if os.environ.get('BRAIN', '1') == '1' else X[1][:, :1]; return [x.numpy() for x in X], [x['k'][0] % 2 for x in O]      # i dati di tutte le lingue stanno in memoria insieme: numeri piccoli in un byte, indizi del Brain solo se servono
 def decidi_l(a):
     global TIPI
     l, S, tipi, brain, s = a; TIPI = tipi; torch.set_num_threads(1); R = leggi(l, s); Ms = []
@@ -148,7 +166,8 @@ def decidi_l(a):
     if Z:
         with torch.no_grad(): X = fascio(Z); z = (sum(torch.softmax(M(*X[:6]), 1) for M in Ms) / len(Ms)).numpy()
         for so in (.5, .3, .2, .1): v['sole'][so] = round(float(np.mean(z[:, 0] < so)), 4)      # riscritte per sbaglio, se si riscrive quando P(si regge da sola) < so
-    c = {so: [0, 0, 0] for so in (.5, .3, .2, .1)}
+    KA = catene(l, s); PK = decidi(Ms, KA) if KA else {}; v['catene'] = {so: round(float(np.mean([x[2] < so for x in PK.values()])), 4) for so in (.5, .3, .2, .1, .05)} if KA else {}      # domande intere in fila riscritte per sbaglio
+    c = {so: [0, 0, 0] for so in (.5, .3, .2, .1, .05)}
     for n, r in enumerate(R):
         for i in range(1, len(r['T'])):
             C = candidati(r, i); o = oro(r, i, C); _, p, p0, e = P[(n, i)]
@@ -158,17 +177,22 @@ def decidi_l(a):
     v['riscritte'] = {so: (round(b / a, 3), round(d / max(1, b), 3)) for so, (a, b, d) in c.items()}; return l, v      # quota riscritta, quota giusta fra le riscritte
 if __name__ == '__main__':
     from multiprocessing import get_context; GIRI = int(os.environ.get('GIRI', 6)); PO = get_context('spawn').Pool(4); TR = sum([leggi(l, 'train') for l in LINGUE], []); TIPI = vocab(TR); json.dump(TIPI, open(f'{CART}/tipi.json', 'w')); nt = len(TR); del TR
-    def dati(sc=None): V = PO.map(lavoro, [(l, sc and sc[l], TIPI) for l in LINGUE], 1); return unisci([[torch.from_numpy(x) for x in v] for v, _ in V]), torch.tensor(sum([k for _, k in V], []))
+    def dati(sc=None):
+        V, lato = [], []
+        for v, k in PO.imap(lavoro, [(l, sc and sc[l], TIPI) for l in LINGUE], 1): V.append([torch.from_numpy(x) for x in v]); lato += k
+        return unisci(V), torch.tensor(lato)
     XF = f'{CART}/X_{"".join(LINGUE)}.pt'      # i tensori del secondo giro si tengono, per riprovare senza rifarli
     if os.environ.get('RIUSA') and os.path.exists(XF): X = torch.load(XF); torch.set_num_threads(int(os.environ.get('FILI', 4)))
     else:
         X, lato = dati(); print(nt, 'conversazioni', len(lato), 'esempi', flush=True); torch.set_num_threads(4)
         # le decisioni «di prima» come le prenderebbe il modello stesso: due metà, ognuna decisa dal modello dell'altra
-        M = [addestra([x[lato == k] for x in X], False, 90 + k, 2).state_dict() for k in (0, 1)]; sc = dict(PO.map(decidi_l, [(l, M, TIPI, False, 'train') for l in LINGUE], 1)); X, _ = dati(sc); torch.save(X, XF); print('secondo giro', flush=True)
+        M = [addestra([x[lato == k] for x in X], False, 90 + k, 2).state_dict() for k in (0, 1)]; sc = dict(PO.map(decidi_l, [(l, M, TIPI, False, 'train') for l in LINGUE], 1)); del X; X, _ = dati(sc); os.environ.get('SALVA') and torch.save(X, XF); print('secondo giro', flush=True)
     if MIN_TIPO:      # ConvMix parla solo di libri, film, musica, TV e calcio: senza questo la rete impara che pittori, città e nazioni non sono mai la risposta
         c = torch.zeros(121)
-        for i in range(0, len(X[2]), 4096): c += torch.bincount(X[2][i:i + 4096][X[6][i:i + 4096, 1:] > 0].reshape(-1), minlength=121).float()
-        via = c < MIN_TIPO; via[120] = False; X[2][via[X[2]]] = 120; TIPI = {k: v for k, v in TIPI.items() if not via[v]}; json.dump(TIPI, open(f'{CART}/tipi{NOME}.json', 'w')); print('generi tenuti', len(TIPI), flush=True)
+        for i in range(0, len(X[2]), 4096): c += torch.bincount(X[2][i:i + 4096].long()[X[6][i:i + 4096, 1:] > 0].reshape(-1), minlength=121).float()
+        via = c < MIN_TIPO; via[120] = False
+        for i in range(0, len(X[2]), 4096): z = X[2][i:i + 4096]; z[via[z.long()]] = 120
+        TIPI = {k: v for k, v in TIPI.items() if not via[v]}; json.dump(TIPI, open(f'{CART}/tipi{NOME}.json', 'w')); print('generi tenuti', len(TIPI), flush=True)
     for brain in ((False, True) if os.environ.get('BRAIN', '1') == '1' else (False,)):
         Ms = torch.load(f'{CART}/modello_{int(brain)}{NOME}.pt') if os.environ.get('SOLO_MISURA') else [addestra(X, brain, s, GIRI).state_dict() for s in range(SEMI)]; torch.save(Ms, f'{CART}/modello_{int(brain)}{NOME}.pt'); torch.set_num_threads(1); T = PO.map(decidi_l, [(l, Ms, TIPI, brain, 'dev') for l in LINGUE], 1); torch.set_num_threads(4)
         for l, v in T: print('con Brain' if brain else 'senza    ', l, v, flush=True)

@@ -1,17 +1,18 @@
 /* Joi 6.7 — il filo del discorso: «chi è Einstein?» … «e dov'è nato?». GPL-3.0.
  * Una domanda di seguito non nomina la cosa di cui parla. Una piccola rete (strumenti/filo_modello.py, addestrata su ConvMix, CC BY 4.0, tradotto nelle sette lingue) sceglie fra le cose
  * nominate finora nella conversazione, o decide che la domanda si regge da sola; poi la domanda si riscrive con il nome, e il resto di Joi la legge come se fosse stata scritta intera.
+ * Dati: ConvMix di P. Christmann, R. Saha Roy e G. Weikum (2022), CC BY 4.0, selezionato e tradotto in locale con OPUS-MT (Università di Helsinki, CC BY 4.0); in più domande da MKQA (CC BY-SA 3.0), Mintaka (CC BY 4.0) e Hannah-Datasets (CC BY 4.0). Nella pagina ci sono solo i pesi.
  * Gli indizi non dipendono dalla lingua: chi l'ha nominata e quando, che genere di cosa è, se ha la relazione chiesta nel grafo, il significato della domanda secondo il trovatore. */
 (function (root) {
   'use strict';
-  const J = () => root.JoiLettura, NX = 22, NQ = 6, NV = 192; let P = null, REL = null; const FILO = new Map(), CFG = { soglia: 0.5,      // si riscrive quando P(si regge da sola) è sotto la soglia
-     turni: 12, lontano: 2 };
+  const J = () => root.JoiLettura, NX = 22, NQ = 6, NV = 192; let P = null, REL = null, GENERICI = new Set(); const FILO = new Map(), CFG = { soglia: 0.5,      // si riscrive quando P(si regge da sola) è sotto la soglia
+     turni: 12, lontano: 2, forte: 5 };
   /** pesi: { tipi: {nome: posto}, nx, reti: [{ t, v, bv, c0, bc0, c1, bc1, n0, bn0, n1, bn1 }] } in Float32Array per righe */
   function usa(p, rel) { P = p; REL = rel; }
   /** blocco j670_filo: lunghezza dell'intestazione (4 byte), intestazione JSON { tipi, rel, reti, forme }, poi i pesi in float32 */
   function daBlocco(u) {
     const n = new DataView(u.buffer, u.byteOffset, 4).getUint32(0, true), m = JSON.parse(new TextDecoder().decode(u.subarray(4, 4 + n))), w = new Float32Array(u.slice(4 + n).buffer), reti = []; let p = 0;
-    for (let k = 0; k < m.reti; k++) { const R = {}; for (const [nome, q] of m.forme) { R[nome] = w.subarray(p, p + q); p += q; } reti.push(R); } if (m.soglia) CFG.soglia = m.soglia; usa({ tipi: m.tipi, reti }, m.rel);
+    for (let k = 0; k < m.reti; k++) { const R = {}; for (const [nome, q] of m.forme) { R[nome] = w.subarray(p, p + q); p += q; } reti.push(R); } if (m.soglia) CFG.soglia = m.soglia; GENERICI = new Set(m.generici || []); usa({ tipi: m.tipi, reti }, m.rel);
   }
   let prep = null; const prepara = () => prep || (prep = (async () => { if (!P && root.JoiSFT) daBlocco(await root.JoiSFT.blocco('j670_filo')); })().catch(e => { console.warn('filo670', e); prep = null; }));
   const cerca = (t, l) => J().collega(t, l).E.slice(0, 8).map(x => ({ e: x.e, q: J().G.qid[x.e], s: x.s, i: x.i, j: x.j, n: x.n, lab: J().nome(x.e, l), propri: /^[^\p{Ll}]/u.test(J().nome(x.e, 'en')) }));
@@ -45,6 +46,7 @@
     nl: { sogg: W('hij|zij|ze|hem|het'), poss: W('zijn|haar|hun') },
     pt: { sogg: W('ele|ela|eles|elas'), poss: W('seus?|suas?'), di: W('dele|dela|deles|delas') },
   };
+  const LI = { it: W('lì|là|ci|vi'), en: W('there'), es: W('allí|allá|ahí'), fr: W("y|là|là-bas"), de: W('dort|da|darin'), nl: W('daar|er|daarin'), pt: W('lá|ali|aí') };
   const VERBO_FINE = { it: /(?:ato|ata|uto|uta|ito|ita|ati|ate|uti|ute|orto|orta|sso|ssa|tto|tta|vive|abita|fa|nacque|morì|canta|scrive)$/iu, es: /(?:ado|ada|ido|ida|ados|adas|idos|idas|ió|vive|hace|murió|muerto|muerta|escrito|hecho)$/iu, pt: /(?:ado|ada|ido|ida|eu|iu|ou|vive|faz|feito|escrito)$/iu, en: /(?:born|die|died|founded|released|made|live|published|written|ed)$/iu, fr: /(?:é|ée|és|ées|mort|morte|écrit|sorti|sortie|vit)$/iu, de: /(?:t|en)$/u, nl: /(?:en|d|t)$/u };
   const E_POI = { it: /^(?:e|ed|ma|e poi|e invece)\s+(?=\p{L})/iu, en: /^(?:and|but|so)\s+/iu, es: /^(¿?)(?:y|e|pero)\s+/iu, fr: /^(?:et|mais)\s+/iu, de: /^(?:und|aber)\s+/iu, nl: /^(?:en|maar)\s+/iu, pt: /^(?:e|mas)\s+/iu };      // «e la moglie?» → «la moglie di …?»
   const LEGAMI = new Set('di de du da do del della von van of by per par por à a an al to in en em with con com mit met da dal'.split(' '));
@@ -65,18 +67,23 @@
   /** «chi è X?», «che cos'è X?»: la cosa è già tutta nella domanda, qualunque cosa si dicesse prima */
   const DEF = new Set("chi è era sono cos'è cos'era cos che cosa cosa'è cosè cos’è qual who is was are what who's what's quién quien qué que es fue era son qui est était qu'est ce c'est quoi quel quelle wer was ist war sind wie wat was zijn wie's quem o a é foi são".split(' '));
   const definizione = (t, l, dom) => { const u = t.replace(/[’‘`´]/g, "'").match(/[\p{L}\p{N}\p{M}]+(?:'[\p{L}\p{N}\p{M}]+)*/gu) || [], w = u.map(x => x.toLowerCase()), L = LISTE[l] || {}, g = dom.filter(x => x.propri).sort((a, b) => b.s - a.s)[0]; return !!g && g.i > 0 && /^(?:\p{L}')?[\p{Lu}\p{N}]/u.test(u[g.i] || '') && !(L.poss && r(L.poss).test(t)) && w.every((x, k) => k >= g.i && k < g.j || DEF.has(x)); };
+  /** «chi ha scoperto la penicillina?»: una cosa comune che non è un ruolo né un genere («l'autore», «la capitale», «il film»: strumenti/filo_generici.js) è l'argomento, e la domanda si regge da sola */
+  const richiama = (t, l) => { const L = LISTE[l] || {}; return ['sogg', 'poss', 'di'].some(k => L[k] && r(L[k]).test(t)) || !!(LI[l] && r(LI[l]).test(t)); };      // un pronome, un possessivo, «lì»
+  const argomento = (t, l, dom) => !richiama(t, l) && dom.some(x => !x.propri && x.s >= CFG.forte && !dom.some(y => y.s >= 3 && y.i < x.j && x.i < y.j && GENERICI.has(y.q)));
   /** legge la domanda insieme ai turni di prima: { e, nome, p, testo, varianti } se parla di una cosa già nominata, altrimenti null */
   async function leggi(testo, l, T, u) {
-    if (!P || !T.length) return null; u = u || await J().capisci(testo); const dom = cerca(testo, l); if (definizione(testo, l, dom)) return { e: null, p: 1, sola: 1, dom }; const C = candidati(T, { dom }, u.A, u.H); if (!C.length) return null; const mx = X => X.reduce((s, x) => Math.max(s, x.s), 0);
+    if (!P || !T.length) return null; u = u || await J().capisci(testo); const dom = cerca(testo, l); if (definizione(testo, l, dom) || argomento(testo, l, dom)) return { e: null, p: 1, sola: 1, dom }; const C = candidati(T, { dom }, u.A, u.H); if (!C.length) return null; const mx = X => X.reduce((s, x) => Math.max(s, x.s), 0);
     const q = [mx(dom) / 8, mx(dom.filter(x => x.propri)) / 8, dom.length / 8, u.sa, testo.split(/\s+/).filter(Boolean).length / 10, T.length === 1 ? 1 : 0], p = scegli(C, q, u.v); let k = 1; for (let i = 2; i < p.length; i++) if (p[i] > p[k]) k = i; if (p[0] >= CFG.soglia) return { e: null, p: p[0], sola: p[0], dom };
     const c = C[k - 1], g = dom.find(x => scheda(c.e).t.some(y => y.split(':')[1] === String(x.q))); return { e: c.e, nome: c.lab, p: p[k], sola: p[0], dom, sa: u.sa, varianti: riscrivi(testo, l, c.lab, g ? g.j : 0) };
   }
+  /** il grafo dei fatti sa già rispondere alla domanda com'è, e la domanda non ha pronomi: si regge da sola */
+  const risposta = async (t, l) => { if (!root.JoiFatti || richiama(t, l)) return false; const f = await root.JoiFatti.rispondi(t, l).catch(() => null); return !!(f && f.testo); };
   /** la domanda completata, o il testo com'è. Fra le riscritture si preferisce quella che il grafo dei fatti sa già leggere */
   async function completa(testo, l, conv, no) {
     CFG.ultimo = null; const T = filo(conv); if (no || !T.length || !LISTE[l] || testo.length > 160) return testo; const ultimo = T[T.length - 1]; if ((ultimo.zitti || 0) >= CFG.lontano) return testo;
     try {
       await prepara(); if (root.JoiCerca) await root.JoiCerca.prepara(l); if (!P || !chiede(testo, l) || persone(testo, l) || root.JoiCerca && await root.JoiCerca.rivolta(testo, l)) return testo;      // «come stai?», «quanti anni hai?» sono per Joi
-      const x = await leggi(testo, l, T.slice(-CFG.turni)); if (!x || x.e === null) return testo; let s = x.varianti[0];
+      if (await risposta(testo, l)) return testo; const x = await leggi(testo, l, T.slice(-CFG.turni)); if (!x || x.e === null) return testo; let s = x.varianti[0];
       if (root.JoiFatti) for (const v of x.varianti) { const f = await root.JoiFatti.rispondi(v, l).catch(() => null); if (f && f.testo) { s = v; break; } }
       CFG.ultimo = { prima: testo, dopo: s, e: x.e, nome: x.nome, p: x.p }; return s;
     } catch (e) { console.warn('filo670', e); return testo; }
@@ -94,5 +101,5 @@
   const chiede = (t, l) => /[?？]\s*$/.test(t.trim()) || !!(root.JoiSapere && root.JoiSapere.chiede && root.JoiSapere.chiede(t));
   const linea = () => { const u = CFG.ultimo; return !P ? 'si carica alla prima domanda di seguito' : u ? '«' + u.prima + '» letta come «' + u.dopo + '» (' + Math.round(100 * u.p) + '%)' : 'l’ultima domanda si reggeva da sola'; };
   const dimentica = c => c === undefined ? FILO.clear() : FILO.delete(c);
-  root.JoiFilo = { definizione, persone, usa, daBlocco, prepara, linea, completa, osserva, dimentica, leggi, riscrivi, candidati, scegli, cerca, suo, filo, CFG, pronto: () => !!P, serializza: () => [...FILO.entries()].slice(-20), ripristina: x => { FILO.clear(); for (const [k, v] of x || []) FILO.set(k, v); } };
+  root.JoiFilo = { definizione, argomento, richiama, risposta, persone, usa, daBlocco, prepara, linea, completa, osserva, dimentica, leggi, riscrivi, candidati, scegli, cerca, suo, filo, CFG, pronto: () => !!P, serializza: () => [...FILO.entries()].slice(-20), ripristina: x => { FILO.clear(); for (const [k, v] of x || []) FILO.set(k, v); } };
 })(typeof window !== 'undefined' ? window : globalThis);

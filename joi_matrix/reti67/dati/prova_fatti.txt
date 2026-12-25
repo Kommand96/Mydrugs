@@ -1,0 +1,10 @@
+de      4040 domande di seguito · giuste: prima   0.1% regola   3.4% filo   6.3% tetto   6.9% · risponde: prima    0% regola    6% filo    9% tetto    8%
+en      4040 domande di seguito · giuste: prima   0.3% regola   6.2% filo  10.4% tetto  10.6% · risponde: prima    1% regola   10% filo   14% tetto   12%
+es      4040 domande di seguito · giuste: prima   0.1% regola   4.0% filo   9.0% tetto   9.3% · risponde: prima    1% regola    8% filo   12% tetto   11%
+fr      4040 domande di seguito · giuste: prima   0.2% regola   4.0% filo   8.7% tetto   8.8% · risponde: prima    1% regola    7% filo   12% tetto   10%
+it      4040 domande di seguito · giuste: prima   0.1% regola   4.1% filo   8.8% tetto   9.2% · risponde: prima    0% regola    8% filo   12% tetto   11%
+nl      4040 domande di seguito · giuste: prima   0.1% regola   4.2% filo   8.8% tetto   9.6% · risponde: prima    0% regola    7% filo   12% tetto   11%
+pt      4040 domande di seguito · giuste: prima   0.1% regola   4.5% filo   9.0% tetto  10.8% · risponde: prima    0% regola    8% filo   12% tetto   13%
+tutte  28280 domande di seguito · giuste: prima   0.1% regola   4.3% filo   8.7% tetto   9.3% · risponde: prima    1% regola    8% filo   12% tetto   11%
+filo contro prima: 2436 guadagnate, 11 perse, p = 0
+filo contro regola: 1384 guadagnate, 149 perse, p = 5.1e-251
