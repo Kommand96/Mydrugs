@@ -10,7 +10,7 @@ const [, , B, IN, L, OUT, parte, parti, MODO = 'fatti', QUANTE = 0] = process.ar
   const conFatti = async V => { for (const v of V) { const f = await Fatti.rispondi(v, L).catch(() => null); if (f && f.testo) return v; } return V[0]; };
   let n = 0; for (let k = 0; k < X.length; k++) { const { c, q, i } = X[k]; let S = storie.get(c.conv_id); if (!S) storie.set(c.conv_id, S = { T: [], reg: null }); const conv = c.conv_id; if (conv % parti !== +parte) continue;
     const t = q.question; let x = null; if (i) x = await F.leggi(t, L, S.T); const dom = F.cerca(t, L), suo = dom.filter(y => y.propri).sort((a, b) => b.s - a.s)[0];
-    if (i && (!+QUANTE || scelte.has(k))) { const g = oro(q), dice = async s => { const a = await chiedi(s); return { s, a: a.slice(0, 160), ok: +giusta(corpo(a), g) }; }, filo = x && x.e !== null && x.p >= F.CFG.soglia && x.sa >= F.CFG.sa ? await conFatti(x.varianti) : t, regola = S.reg ? await conFatti(F.riscrivi(t, L, J.nome(S.reg.e, L), 0)) : t;
+    if (i && (!+QUANTE || scelte.has(k))) { const g = oro(q), dice = async s => { const a = await chiedi(s); return { s, a: a.slice(0, 160), ok: +giusta(corpo(a), g) }; }, filo = x && x.e !== null && x.e !== undefined ? await conFatti(x.varianti) : t, regola = S.reg ? await conFatti(F.riscrivi(t, L, J.nome(S.reg.e, L), 0)) : t;
       const o = { id: q.question_id, L, p: x && +x.p.toFixed(3), e: x && x.nome, prima: await dice(t), regola: await dice(regola), filo: await dice(filo), tetto: await dice(q.completed || t) }; fs.appendFileSync(OUT, JSON.stringify(o) + '\n'); if (++n % 10 === 0 && MODO !== 'fatti') console.log(n); }
     if (suo && !i) S.reg = suo; S.T.push({ dom, rsp: F.cerca(q.answer_text, L), arg: x && x.e !== null && x.e !== undefined ? x.e : F.suo(dom) }); }
 })();

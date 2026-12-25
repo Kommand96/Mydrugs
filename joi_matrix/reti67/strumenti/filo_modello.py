@@ -58,7 +58,8 @@ def attacca(R, S, n, prima, g):
     O = []
     for z in S * 9:
         if len(O) >= n: break
-        k = int(g.integers(len(R))); r = R[k]; i = int(g.integers(1, len(r['T']) + 1)); q = dict(r); q['T'] = r['T'][:i] + [z]; q['C'] = r['C'][:i] + [{}]; x = esempio(q, i, prima[k][:i]); x['y'] = [0]; x['k'] = (k, -i); O.append(x)
+        k = int(g.integers(len(R))); r = R[k]; i = int(g.integers(1, len(r['T']))); q = dict(r); q['T'] = r['T'][:i] + [z]; q['C'] = r['C'][:i + 1];      # la memoria del Brain è quella vera dopo la stessa storia: lasciarla a zero la farebbe riconoscere
+        x = esempio(q, i, prima[k][:i]); x['y'] = [0]; x['k'] = (k, -i); O.append(x)
     return O
 def crea(R, scelte=None, caso=None, S=()):
     """tutti gli esempi; scelte[(conv, i)] = riferimento deciso dal modello di prima (se no, quello vero)"""
@@ -95,7 +96,7 @@ def decidi(Ms, R):
             x = esempio(r, i, prima[n]); x['y'] = []; L.append(x); K.append((n, suo['e'] if suo else None))
         if L:
             with torch.no_grad(): X = fascio(L); z = sum(torch.softmax(M(*X[:6]), 1) for M in Ms) / len(Ms)
-            for x, (n, suo), p in zip(L, K, z.numpy()): j = int(p.argmax()); e = x['es'][j - 1] if j else None; P[(n, i)] = (e, float(p[j]), float(p[0])); prima[n].append(e if e is not None else suo)
+            for x, (n, suo), p in zip(L, K, z.numpy()): j = int(p.argmax()); e = x['es'][j - 1] if j else None; P[(n, i)] = (e, float(p[j]), float(p[0]), x['es'][int(p[1:].argmax())] if len(x['es']) else None); prima[n].append(e if e is not None else suo)
     return P
 def voto(R, P):
     c = collections.Counter()
@@ -133,21 +134,25 @@ def decidi_l(a):
     P = decidi(Ms, R); v = voto(R, P); g = np.random.default_rng(3); PR = [[P[(n, i)][0] if i and P[(n, i)][0] is not None else None for i in range(len(r['T']))] for n, r in enumerate(R)]; Z = attacca(R, sole(l, s), 900, PR, g); v['sole'] = {}
     if Z:
         with torch.no_grad(): X = fascio(Z); z = (sum(torch.softmax(M(*X[:6]), 1) for M in Ms) / len(Ms)).numpy()
-        for so in (.5, .6, .7, .8): v['sole'][so] = round(float(np.mean([(p.argmax() > 0 and p.max() >= so) for p in z])), 4)      # riscritte per sbaglio
-    c = {so: [0, 0, 0] for so in (.5, .6, .7, .8)}
+        for so in (.5, .3, .2, .1): v['sole'][so] = round(float(np.mean(z[:, 0] < so)), 4)      # riscritte per sbaglio, se si riscrive quando P(si regge da sola) < so
+    c = {so: [0, 0, 0] for so in (.5, .3, .2, .1)}
     for n, r in enumerate(R):
         for i in range(1, len(r['T'])):
-            C = candidati(r, i); o = oro(r, i, C); e, p, _ = P[(n, i)]
+            C = candidati(r, i); o = oro(r, i, C); _, p, p0, e = P[(n, i)]
             if o is None: continue
-            for so in c: c[so][0] += 1; u = e is not None and p >= so; c[so][1] += u; c[so][2] += u and e in o
+            for so in c: c[so][0] += 1; u = p0 < so; c[so][1] += u; c[so][2] += u and e in o
+    json.dump({f'{n}_{i}': (int(P[(n, i)][0] in (oro(r, i, candidati(r, i)) or [])) if oro(r, i, candidati(r, i)) is not None else -1, round(P[(n, i)][1], 4), P[(n, i)][0] is not None) for n, r in enumerate(R) for i in range(1, len(r['T']))}, open(f'{CART}/esiti_{int(brain)}_{l}_{s}.json', 'w'))
     v['riscritte'] = {so: (round(b / a, 3), round(d / max(1, b), 3)) for so, (a, b, d) in c.items()}; return l, v      # quota riscritta, quota giusta fra le riscritte
 if __name__ == '__main__':
     from multiprocessing import get_context; GIRI = int(os.environ.get('GIRI', 6)); PO = get_context('spawn').Pool(4); TR = sum([leggi(l, 'train') for l in LINGUE], []); TIPI = vocab(TR); json.dump(TIPI, open(f'{CART}/tipi.json', 'w')); nt = len(TR); del TR
     def dati(sc=None): V = PO.map(lavoro, [(l, sc and sc[l], TIPI) for l in LINGUE], 1); return unisci([[torch.from_numpy(x) for x in v] for v, _ in V]), torch.tensor(sum([k for _, k in V], []))
-    X, lato = dati(); print(nt, 'conversazioni', len(lato), 'esempi', flush=True); torch.set_num_threads(4)
-    # le decisioni «di prima» come le prenderebbe il modello stesso: due metà, ognuna decisa dal modello dell'altra
-    M = [addestra([x[lato == k] for x in X], False, 90 + k, 2).state_dict() for k in (0, 1)]; sc = dict(PO.map(decidi_l, [(l, M, TIPI, False, 'train') for l in LINGUE], 1)); X, _ = dati(sc); print('secondo giro', flush=True)
+    XF = f'{CART}/X_{"".join(LINGUE)}.pt'      # i tensori del secondo giro si tengono, per riprovare senza rifarli
+    if os.environ.get('RIUSA') and os.path.exists(XF): X = torch.load(XF); torch.set_num_threads(4)
+    else:
+        X, lato = dati(); print(nt, 'conversazioni', len(lato), 'esempi', flush=True); torch.set_num_threads(4)
+        # le decisioni «di prima» come le prenderebbe il modello stesso: due metà, ognuna decisa dal modello dell'altra
+        M = [addestra([x[lato == k] for x in X], False, 90 + k, 2).state_dict() for k in (0, 1)]; sc = dict(PO.map(decidi_l, [(l, M, TIPI, False, 'train') for l in LINGUE], 1)); X, _ = dati(sc); torch.save(X, XF); print('secondo giro', flush=True)
     for brain in ((False, True) if os.environ.get('BRAIN', '1') == '1' else (False,)):
-        Ms = [addestra(X, brain, s, GIRI).state_dict() for s in range(SEMI)]; torch.save(Ms, f'{CART}/modello_{int(brain)}.pt'); torch.set_num_threads(1); T = PO.map(decidi_l, [(l, Ms, TIPI, brain, 'dev') for l in LINGUE], 1); torch.set_num_threads(4)
+        Ms = torch.load(f'{CART}/modello_{int(brain)}.pt') if os.environ.get('SOLO_MISURA') else [addestra(X, brain, s, GIRI).state_dict() for s in range(SEMI)]; torch.save(Ms, f'{CART}/modello_{int(brain)}.pt'); torch.set_num_threads(1); T = PO.map(decidi_l, [(l, Ms, TIPI, brain, 'dev') for l in LINGUE], 1); torch.set_num_threads(4)
         for l, v in T: print('con Brain' if brain else 'senza    ', l, v, flush=True)
         print('con Brain' if brain else 'senza    ', 'media', round(float(np.mean([v['giusto_legato'] for _, v in T])), 4), flush=True)

@@ -6,6 +6,10 @@ import sys, os, base64, mmap; sys.path.insert(0, os.path.dirname(os.path.abspath
 from innesti_brain670 import innesti, innesti_pagina, innesti_contesto, rd; LIMITE = 2147483647
 def tutti(filo):
     I = innesti() + innesti_pagina() + innesti_contesto()
+    # se la domanda è stata completata è di conoscenza: né dialogo, né ascolto, né emozioni («quando è morto?» non è un lutto)
+    dp = lambda s, n=1: (s, s.replace('JoiSapere.diParole(text)', '(JoiFilo.CFG.ultimo || JoiSapere.diParole(text))', 1))
+    I += [dp("dlg = JoiSapere.diParole(text) ? null : Joi654.rispondi(text)"), dp("if (!JoiSapere.diParole(text) && (!dlg || dlg.atto === 'empatia')) {"), dp("if (!JoiSapere.diParole(text)) dlg = await joiEmozioni658(t659, 'it', dlg);"),
+        dp("const dlg = JoiSapere.diParole(text) ? null : joiDialogo()"), dp("const a656 = !JoiSapere.diParole(text) &&"), dp("const e658 = !JoiSapere.diParole(text) &&")]
     # il filo del discorso: dopo la ricerca, che gli serve per capire se la domanda è rivolta a Joi
     I += [
     ("/* Joi 6.5.9 — salute659.js", rd('js', 'filo670.js') + "/* Joi 6.5.9 — salute659.js"),

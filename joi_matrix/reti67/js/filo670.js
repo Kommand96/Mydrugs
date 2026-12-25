@@ -4,7 +4,8 @@
  * Gli indizi non dipendono dalla lingua: chi l'ha nominata e quando, che genere di cosa è, se ha la relazione chiesta nel grafo, il significato della domanda secondo il trovatore. */
 (function (root) {
   'use strict';
-  const J = () => root.JoiLettura, NX = 22, NQ = 6, NV = 192; let P = null, REL = null; const FILO = new Map(), CFG = { soglia: 0.5, turni: 12, lontano: 4, sa: 0.5 };
+  const J = () => root.JoiLettura, NX = 22, NQ = 6, NV = 192; let P = null, REL = null; const FILO = new Map(), CFG = { soglia: 0.5,      // si riscrive quando P(si regge da sola) è sotto la soglia
+     turni: 12, lontano: 2 };
   /** pesi: { tipi: {nome: posto}, nx, reti: [{ t, v, bv, c0, bc0, c1, bc1, n0, bn0, n1, bn1 }] } in Float32Array per righe */
   function usa(p, rel) { P = p; REL = rel; }
   /** blocco j670_filo: lunghezza dell'intestazione (4 byte), intestazione JSON { tipi, rel, reti, forme }, poi i pesi in float32 */
@@ -64,27 +65,31 @@
   /** legge la domanda insieme ai turni di prima: { e, nome, p, testo, varianti } se parla di una cosa già nominata, altrimenti null */
   async function leggi(testo, l, T, u) {
     if (!P || !T.length) return null; u = u || await J().capisci(testo); const dom = cerca(testo, l), C = candidati(T, { dom }, u.A, u.H); if (!C.length) return null; const mx = X => X.reduce((s, x) => Math.max(s, x.s), 0);
-    const q = [mx(dom) / 8, mx(dom.filter(x => x.propri)) / 8, dom.length / 8, u.sa, testo.split(/\s+/).filter(Boolean).length / 10, T.length === 1 ? 1 : 0], p = scegli(C, q, u.v); let k = 0; for (let i = 1; i < p.length; i++) if (p[i] > p[k]) k = i; if (!k) return { e: null, p: p[0], dom };
+    const q = [mx(dom) / 8, mx(dom.filter(x => x.propri)) / 8, dom.length / 8, u.sa, testo.split(/\s+/).filter(Boolean).length / 10, T.length === 1 ? 1 : 0], p = scegli(C, q, u.v); let k = 1; for (let i = 2; i < p.length; i++) if (p[i] > p[k]) k = i; if (p[0] >= CFG.soglia) return { e: null, p: p[0], sola: p[0], dom };
     const c = C[k - 1], g = dom.find(x => scheda(c.e).t.some(y => y.split(':')[1] === String(x.q))); return { e: c.e, nome: c.lab, p: p[k], sola: p[0], dom, sa: u.sa, varianti: riscrivi(testo, l, c.lab, g ? g.j : 0) };
   }
   /** la domanda completata, o il testo com'è. Fra le riscritture si preferisce quella che il grafo dei fatti sa già leggere */
   async function completa(testo, l, conv, no) {
     CFG.ultimo = null; const T = filo(conv); if (no || !T.length || !LISTE[l] || testo.length > 160) return testo; const ultimo = T[T.length - 1]; if ((ultimo.zitti || 0) >= CFG.lontano) return testo;
     try {
-      await prepara(); if (!P || !chiede(testo, l) || root.JoiCerca && await root.JoiCerca.rivolta(testo, l)) return testo;      // «come stai?», «quanti anni hai?» sono per Joi
-      const x = await leggi(testo, l, T.slice(-CFG.turni)); if (!x || x.e === null || x.p < CFG.soglia || x.sa < CFG.sa) return testo; let s = x.varianti[0];
+      await prepara(); if (root.JoiCerca) await root.JoiCerca.prepara(l); if (!P || !chiede(testo, l) || persone(testo, l) || root.JoiCerca && await root.JoiCerca.rivolta(testo, l)) return testo;      // «come stai?», «quanti anni hai?» sono per Joi
+      const x = await leggi(testo, l, T.slice(-CFG.turni)); if (!x || x.e === null) return testo; let s = x.varianti[0];
       if (root.JoiFatti) for (const v of x.varianti) { const f = await root.JoiFatti.rispondi(v, l).catch(() => null); if (f && f.testo) { s = v; break; } }
       CFG.ultimo = { prima: testo, dopo: s, e: x.e, nome: x.nome, p: x.p }; return s;
     } catch (e) { console.warn('filo670', e); return testo; }
   }
   /** dopo ogni turno: conoscenza = la risposta veniva dalla conoscenza (le chiacchiere contano solo per dire quanto è lontano l'argomento) */
-  function osserva(conv, testo, risposta, l, conoscenza) {
-    const T = filo(conv); if (!conoscenza) { if (T.length) T[T.length - 1].zitti = (T[T.length - 1].zitti || 0) + 1; return; } try {
-      const dom = cerca(testo, l), x = CFG.ultimo && CFG.ultimo.prima === testo ? CFG.ultimo : null; let a = String(risposta || '').split('\n')[0]; const due = a.match(/^[^:]{3,120}:\s+(.+)$/); if (due) a = due[1]; a = a.slice(0, 220); T.push({ t: testo, dom, rsp: cerca(a, l), arg: x ? x.e : suo(dom) }); if (T.length > CFG.turni) T.shift(); } catch (e) { console.warn('filo670', e); }
+  async function osserva(conv, testo, risposta, l, conoscenza) {
+    const T = filo(conv), ult = CFG.ultimo; if (!conoscenza) { if (T.length) T[T.length - 1].zitti = (T[T.length - 1].zitti || 0) + 1; return; } try {
+      await prepara(); if (root.JoiCerca) await root.JoiCerca.prepara(l);
+      const dom = cerca(testo, l), x = ult && ult.prima === testo ? ult : null; let a = String(risposta || '').split('\n')[0]; const due = a.match(/^[^:]{3,120}:\s+(.+)$/); if (due) a = due[1]; a = a.slice(0, 220); T.push({ t: testo, dom, rsp: cerca(a, l), arg: x ? x.e : suo(dom) }); if (T.length > CFG.turni) T.shift(); } catch (e) { console.warn('filo670', e); }
   }
+  /** «dove abito io?», «tu dove sei nata?»: la persona è già detta */
+  const PERSONE = { it: 'io|mi|me|mio|mia|miei|mie|noi|nostr[oaie]|tu|ti|te|tuo|tua|tuoi|tue|joi', en: 'i|me|my|mine|we|us|our|you|your|yours|joi', es: 'yo|me|mi|mis|nosotros|nuestr[oa]s?|tú|tu|tus|te|ti|usted|joi', fr: "je|me|moi|mon|ma|mes|nous|notre|tu|toi|te|ton|ta|tes|vous|votre|joi", de: 'ich|mich|mir|mein\\p{L}*|wir|uns|unser\\p{L}*|du|dich|dir|dein\\p{L}*|joi', nl: 'ik|me|mij|mijn|wij|we|ons|onze|jij|je|jou|jouw|joi', pt: 'eu|me|mim|meu|minha|meus|minhas|nós|nosso|nossa|você|tu|te|teu|tua|joi' };
+  const persone = (t, l) => new RegExp(`(?<![\\p{L}\\p{N}])(?:${PERSONE[l]})(?![\\p{L}\\p{N}])${l === 'fr' ? "|(?<![\\p{L}\\p{N}])[jmt]'(?=\\p{L})" : ''}`, 'iu').test(t.replace(/[’‘`´]/g, "'"));
   /** una domanda: con il punto interrogativo, o che comincia come una domanda («e la moglie» no: può essere qualunque cosa) */
   const chiede = (t, l) => /[?？]\s*$/.test(t.trim()) || !!(root.JoiSapere && root.JoiSapere.chiede && root.JoiSapere.chiede(t));
   const linea = () => { const u = CFG.ultimo; return !P ? 'si carica alla prima domanda di seguito' : u ? '«' + u.prima + '» letta come «' + u.dopo + '» (' + Math.round(100 * u.p) + '%)' : 'l’ultima domanda si reggeva da sola'; };
   const dimentica = c => c === undefined ? FILO.clear() : FILO.delete(c);
-  root.JoiFilo = { usa, daBlocco, prepara, linea, completa, osserva, dimentica, leggi, riscrivi, candidati, scegli, cerca, suo, filo, CFG, pronto: () => !!P, serializza: () => [...FILO.entries()].slice(-20), ripristina: x => { FILO.clear(); for (const [k, v] of x || []) FILO.set(k, v); } };
+  root.JoiFilo = { persone, usa, daBlocco, prepara, linea, completa, osserva, dimentica, leggi, riscrivi, candidati, scegli, cerca, suo, filo, CFG, pronto: () => !!P, serializza: () => [...FILO.entries()].slice(-20), ripristina: x => { FILO.clear(); for (const [k, v] of x || []) FILO.set(k, v); } };
 })(typeof window !== 'undefined' ? window : globalThis);
