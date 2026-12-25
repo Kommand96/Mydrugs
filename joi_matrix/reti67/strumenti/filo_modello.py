@@ -61,6 +61,13 @@ def attacca(R, S, n, prima, g):
         k = int(g.integers(len(R))); r = R[k]; i = int(g.integers(1, len(r['T']))); q = dict(r); q['T'] = r['T'][:i] + [z]; q['C'] = r['C'][:i + 1];      # la memoria del Brain è quella vera dopo la stessa storia: lasciarla a zero la farebbe riconoscere
         x = esempio(q, i, prima[k][:i]); x['y'] = [0]; x['k'] = (k, -i); O.append(x)
     return O
+def cuci(A, i, B):
+    """si cambia argomento: i turni della conversazione A fino a i, poi tutta la B; da = dove comincia la B"""
+    return dict(T=A['T'][:i] + B['T'], C=A['C'][:i] + B['C'], E={**A['E'], **B['E']}, da=i, L=B['L'])
+def cucite(R, seme):
+    g = np.random.default_rng(seme); O = []
+    for B in R: A = R[int(g.integers(len(R)))]; O.append((A, int(g.integers(1, len(A['T']) + 1)), B))
+    return O
 def crea(R, scelte=None, caso=None, S=()):
     """tutti gli esempi; scelte[(conv, i)] = riferimento deciso dal modello di prima (se no, quello vero)"""
     O = []; g = np.random.default_rng(5); PR = []
@@ -76,6 +83,11 @@ def crea(R, scelte=None, caso=None, S=()):
         PR.append(prima)
         if caso:      # si cambia argomento: la prima domanda di un'altra conversazione dopo questa storia
             z = R[int(g.integers(len(R)))]; i = int(g.integers(1, len(r['T']))); q = dict(r); q['T'] = r['T'][:i] + [z['T'][0]]; q['C'] = r['C'][:i] + [r['C'][i]]; x = esempio(q, i, prima[:i]); x['y'] = [0]; x['k'] = (n, -i); O.append(x)
+    pos = {id(r): n for n, r in enumerate(R)}
+    for A, i, B in cucite(R, 11):      # le stesse domande di B dopo che si era parlato d'altro (A): la prima si regge da sola, le altre parlano di cose di B
+        r = cuci(A, i, B); pr = PR[pos[id(A)]][:i] + PR[pos[id(B)]]; n = pos[id(B)]
+        for j in range(len(B['T'])):
+            x = esempio(r, i + j, pr[:i + j]); o = oro(r, i + j, candidati(r, i + j)) if j else None; x['y'] = [0] if o is None else [1 + x['es'].index(e) for e in o]; x['k'] = (n, i + j); O.append(x)
     return O + attacca(R, list(S), 2 * len(R), PR, g)
 def addestra(O, brain, seme, giri=6):
     """O: esempi già in tensori (fascio di tutti), così i giri costano poco"""
@@ -101,7 +113,7 @@ def decidi(Ms, R):
 def voto(R, P):
     c = collections.Counter()
     for n, r in enumerate(R):
-        for i in range(1, len(r['T'])):
+        for i in range(r.get('da', 0) + 1, len(r['T'])):
             C = candidati(r, i); o = oro(r, i, C); e = P[(n, i)][0]; t = r['T'][i]
             if o is None: c['sola'] += 1; c['sola_ok'] += e is None; continue
             c['seguito'] += 1; q = C[e]['q'] if e is not None else None; c['ok'] += q in t['oro']; c['raggiungibili'] += bool(o); c['buona'] += e in o
@@ -131,7 +143,8 @@ def decidi_l(a):
         sc = {}
         for k in (0, 1): sub = [n for n in range(len(R)) if n % 2 != k]; P = decidi([Ms[k]], [R[n] for n in sub]); sc.update({(sub[n], i): v[0] for (n, i), v in P.items() if v[0] is not None})
         return l, sc
-    P = decidi(Ms, R); v = voto(R, P); g = np.random.default_rng(3); PR = [[P[(n, i)][0] if i and P[(n, i)][0] is not None else None for i in range(len(r['T']))] for n, r in enumerate(R)]; Z = attacca(R, sole(l, s), 900, PR, g); v['sole'] = {}
+    Q = [cuci(*x) for x in cucite(R, 12)]; PQ = decidi(Ms, Q); vq = voto(Q, PQ); P = decidi(Ms, R); v = voto(R, P); v['cambia'] = {k: vq[k] for k in ('giusto_legato', 'sola_ok')} | {'prima_ok': round(float(np.mean([PQ[(n, r['da'])][2] >= .3 for n, r in enumerate(Q)])), 4)};      # dopo un cambio d'argomento
+    g = np.random.default_rng(3); PR = [[P[(n, i)][0] if i and P[(n, i)][0] is not None else None for i in range(len(r['T']))] for n, r in enumerate(R)]; Z = attacca(R, sole(l, s), 900, PR, g); v['sole'] = {}
     if Z:
         with torch.no_grad(): X = fascio(Z); z = (sum(torch.softmax(M(*X[:6]), 1) for M in Ms) / len(Ms)).numpy()
         for so in (.5, .3, .2, .1): v['sole'][so] = round(float(np.mean(z[:, 0] < so)), 4)      # riscritte per sbaglio, se si riscrive quando P(si regge da sola) < so
@@ -155,4 +168,4 @@ if __name__ == '__main__':
     for brain in ((False, True) if os.environ.get('BRAIN', '1') == '1' else (False,)):
         Ms = torch.load(f'{CART}/modello_{int(brain)}.pt') if os.environ.get('SOLO_MISURA') else [addestra(X, brain, s, GIRI).state_dict() for s in range(SEMI)]; torch.save(Ms, f'{CART}/modello_{int(brain)}.pt'); torch.set_num_threads(1); T = PO.map(decidi_l, [(l, Ms, TIPI, brain, 'dev') for l in LINGUE], 1); torch.set_num_threads(4)
         for l, v in T: print('con Brain' if brain else 'senza    ', l, v, flush=True)
-        print('con Brain' if brain else 'senza    ', 'media', round(float(np.mean([v['giusto_legato'] for _, v in T])), 4), flush=True)
+        print('con Brain' if brain else 'senza    ', 'media', round(float(np.mean([v['giusto_legato'] for _, v in T])), 4), 'dopo un cambio d’argomento', round(float(np.mean([v['cambia']['giusto_legato'] for _, v in T])), 4), flush=True)
