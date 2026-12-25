@@ -721,6 +721,16 @@ Tutto in `lettore/`, raccontato in `lettore/LEGGIMI.md`; protocollo e deviazioni
 - **Mie 210 domande cieche, lette a mano:** 111 giuste contro 99. «Perché» e «come»: 31 su 84.
 - **Nella pagina vera:** nessun errore, mondo identico alla 6.5.8, crisi e dosi mortali invariate. 2,14 GB, 3,5–3,8 secondi a risposta su quattro processori, 5–7 GB di memoria con tutte le lingue in uso.
 
+## 20. Joi 6.6: la metacognizione (MAC)
+
+Nove componenti che cercano e leggono dicono ognuno quanto è probabile che la risposta sia giusta; MAC 2.1.0 (file dell'utente, non modificato) confronta le loro stime con com'è andata, corregge chi si crede troppo e dà più peso a chi sbaglia meno in quel genere di domande. Parte da circa 5000 risposte con esito noto e impara quando chi parla con Joi dice «esatto» o «sbagliato». Joi ne parla in sette lingue: «sei sicura?», «dove sbagli di più?».
+
+- **Prova cieca, 900 domande mai usate:** sulla fiducia nessuna differenza dimostrata (Brier 0,1740 contro 0,1757, intervallo [−0,0049; +0,0014]). Dice 32 risposte sbagliate in meno e 8 giuste in meno. Non sa di più.
+- **Dove Joi sbaglia più del solito** le correzioni servono: Brier da 0,201 a 0,091 dopo 40 domande (persona simulata, dati di sviluppo).
+- Crisi e salute: risposte di aiuto identiche alla 6.5.9.
+
+Tutto il resto, limiti compresi: `metacognizione/LEGGIMI.md`.
+
 ## Ricostruire
 
 ```
@@ -750,6 +760,8 @@ python3 sapere/strumenti/sapere657.py Joi_6_5_6_psicologia_gpl-3.0.html /percors
 python3 vere/strumenti/vere658.py Joi_6_5_7_conoscenze_mixturevitae_conceptnet_gpl-3.0.html /percorso/vere/esportato Joi_6_5_8_domande_vere_fatti_emozioni_gpl-3.0.html /percorso/vere/sapere658
 # 12) Joi 6.5.9: trovatore, lettori, fiducia (lettore/LEGGIMI.md, «Rifare tutto»)
 python3 lettore/strumenti/pagina659.py Joi_6_5_8_domande_vere_fatti_emozioni_gpl-3.0.html Joi_6_5_9_lettura_onesta_gpl-3.0.html /percorso/v659/pagina /percorso/v659
+# 13) Joi 6.6: la metacognizione (metacognizione/LEGGIMI.md, «Rifare tutto»)
+python3 metacognizione/strumenti/pagina660.py Joi_6_5_9_lettura_onesta_gpl-3.0.html Joi_6_6_metacognizione_gpl-3.0.html metacognizione/dati/esperienza.bin.gz
 ```
 
 ## Licenze
@@ -775,4 +787,5 @@ python3 lettore/strumenti/pagina659.py Joi_6_5_8_domande_vere_fatti_emozioni_gpl
   (CC BY 4.0) e MKQA (CC BY-SA 3.0), questi due solo per addestramento e prova; traduzioni OPUS-MT (CC BY 4.0).
 - Dati e modelli della 6.5.9: Wikipedia (CC BY-SA 4.0), Wikidata (CC0), Multilingual-MiniLM (MIT), XLM-RoBERTa base addestrato su SQuAD 2.0 da deepset (MIT), SQuAD 2.0 (CC BY-SA 4.0), Mintaka (CC BY 4.0) e MKQA
   (CC BY-SA 3.0), Aya Dataset (Apache 2.0), Natural Questions Open di Google (CC BY-SA 3.0; solo la parte di validazione, per tarare la fiducia dei fatti e per la prova P4; quella di addestramento è esclusa, perché MKQA viene da lì).
+- `metacognizione/js/mac2.js` (6.6): MAC 2.1.0, fornito dall'utente senza licenza dichiarata nel file; distribuito con il progetto sotto GPL-3.0. Esperienza di partenza: solo numeri ricavati da Mintaka (CC BY 4.0), MKQA e Natural Questions Open (CC BY-SA 3.0).
 - Le licenze della parte 6.4 restano quelle del README della 6.4.

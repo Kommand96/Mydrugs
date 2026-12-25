@@ -17,7 +17,31 @@ Aggiunta alla 6.5.9. Usa MAC 2.1.0 (Mutual Adaptive Calibration), il file ricevu
 Le regole di crisi e la rete sulla salute vengono prima e non passano di qui.
 
 ## Misure
-@MISURE@
+**Prova cieca P5** (900 domande di persone vere mai usate, moduli congelati, una volta sola; stessa lettura con e senza metacognizione). Brier: più basso è meglio.
+
+| | 6.5.9 | 6.6 | differenza, intervallo al 95% |
+|---|---|---|---|
+| **fiducia nella lettura, tutte le 900 (misura principale)** | 0,1757 | 0,1740 | −0,0017 [−0,0049; +0,0014]: **non si vede differenza** |
+| Mintaka, 600 | 0,1894 | 0,1913 | +0,0019 [−0,0022; +0,0060]: non si vede differenza |
+| domande fatte a Google, 300 | 0,1484 | 0,1393 | −0,0090 [−0,0132; −0,0048]: migliora (misura secondaria) |
+| fatti di Wikidata, solo 18 | 0,3405 | 0,3358 | non si vede differenza |
+
+| 900 domande | giuste | sbagliate | «non lo so» | quando si dice sicura |
+|---|---|---|---|---|
+| 6.5.9 | 245 | 407 | 248 | 18 su 21 |
+| 6.6 | 237 | 375 | 288 | 20 su 22 [72–97%] |
+
+- **Joi non sa di più:** dice 32 risposte sbagliate in meno e 8 giuste in meno. Le risposte «sicure» sono troppo poche per dire che siano migliorate.
+- **Imparare dopo** (simulazione sulle stesse domande: una persona che dice sempre il vero sulle 612 risposte date): Brier sulla seconda metà 0,2179 contro 0,2203, meglio in 19 ordini su 20. Il guadagno è piccolo.
+- **Dove Joi sbaglia più del solito** il guadagno è grande, ma è misurato su dati di sviluppo con una persona simulata: con 40–80 domande su un argomento difficile il Brier scende da 0,201 a 0,091. Chi risponde normalmente non perde nulla (0,154 contro 0,154).
+- Chi dà esiti a caso rovina le stime nella propria pagina: sempre «giusto» 0,478, sempre «sbagliato» 0,315, contro 0,154. Le risposte «sicure» non aumentano.
+
+**Parole.** 223 frasi mie su 223; su 8893 messaggi veri in inglese (Hannah) e 2913 domande e frasi nelle sette lingue, nessuna presa per un verdetto.
+
+**Nella pagina vera** (Chromium, pagina consegnata). Nessun errore.
+- Risposte con numeri di aiuto: crisi 149 su 149 e salute 80 su 80 identiche alla 6.5.9. Delle 359 frasi provate ne cambiano 14: 10 sono chiacchiere o ascolto, che dipendono dalla conversazione di prima; 4 sono domande cercate, e lì è la metacognizione (3 diventano «non lo so», una passa da «credo» a «non lo so di preciso»).
+- 45 domande di P5 prese a caso: 42 danno la stessa risposta e la stessa fiducia della prova; alle altre 3 risponde un modulo che viene prima della ricerca.
+- Domanda, «sei sicura?», giudizio, «dove sbagli di più?» nelle sette lingue; ricaricata la pagina, i 9 esiti ci sono ancora, senza parole.
 
 ## Limiti
 - La metacognizione vale solo per le risposte **cercate** (fatti di Wikidata e lettura). Conversazione, ascolto, senso comune, articoli e voci restano come prima.

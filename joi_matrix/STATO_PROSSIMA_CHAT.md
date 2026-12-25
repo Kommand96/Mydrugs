@@ -1,6 +1,6 @@
 # Stato del progetto Joi (MATRIX) — per riprendere nella prossima chat
 
-Aggiornato il 25/12/2026 (Joi 6.5.9) sul branch `claude/wizardly-volta-3v2388`; la 6.5 era al commit `6fb70f6`.
+Aggiornato il 25/12/2026 (Joi 6.6) sul branch `claude/wizardly-volta-3v2388`; la 6.5 era al commit `6fb70f6`.
 
 ## Regole di lavoro
 - Rispondere in italiano.
@@ -195,7 +195,7 @@ Aggiornato il 25/12/2026 (Joi 6.5.9) sul branch `claude/wizardly-volta-3v2388`; 
   - con sette lingue in uso occupa 5–7 GB di memoria: una pagina alla volta;
   - soglia e regola di «sicura» stanno in `js/scelta659.js` (`sicura`) e in `scelta.json.gz` (campi `sicura` per la lettura e `sicuraFatti` per Wikidata, tutti e due 0,85); se cambiano, vanno rimisurate su domande nuove;
   - «che cos'è X?» (`cosE` in `js/cerca659.js`) è fatta di regole ed elenchi scritti a mano: a ogni modifica rifare le prove con le parole vuote delle altre lingue («what is war?», «cos'è un cavallo?»).
-- **Domande di prova consumate:** P1, P2, P3, P4 e `lettore/prove/cieche.json`. P1, P2, P3 e P4 non valgono più come prova. Di Mintaka restano 1545 domande di prova mai usate, di Natural Questions Open (validazione) e di MKQA nessuna.
+- **Domande di prova consumate:** P1, P2, P3, P4 e `lettore/prove/cieche.json`. P1, P2, P3 e P4 non valgono più come prova. Poi anche P5 (6.6): vedi sotto.
 - **Punti aperti:**
   - «quanti…»: 104 risposte su 338 (validazione) non sono un numero ma un titolo, una data o un pezzo di frase. Da provare: la prima risposta che sia davvero una quantità, altrimenti «non lo so»; va misurato su domande nuove;
   - superlativi, domande in due passi, omonimi: gli errori più frequenti; quando si dice sicura, l'errore tipico è trascurare una parola della domanda («original», «ambientato»);
@@ -205,3 +205,12 @@ Aggiornato il 25/12/2026 (Joi 6.5.9) sul branch `claude/wizardly-volta-3v2388`; 
   - risposte che non sono nomi, numeri o date possono restare in inglese;
   - un modello linguistico aperto nella pagina farebbe di più (Qwen3 4 miliardi, a memoria: 43% in inglese e 31% in italiano su 58 domande per lingua) ma pesa 3,8 GB e genera invece di estrarre: nella 6.5.5 l'utente aveva scelto di non generare, quindi si chiede prima;
   - nessuna prova con madrelingua.
+
+## Joi 6.6 (25/12/2026): la metacognizione (MAC)
+- **Richiesta:** integrare `mac2.js` (MAC 2.1.0, dell'utente) come livello di controllo metacognitivo: più componenti confrontano le proprie previsioni, riconoscono le proprie debolezze e aggiornano la fiducia reciproca. Il messaggio finiva con i due punti: forse mancava qualcosa.
+- **Pagina:** `Joi_6_6_metacognizione_gpl-3.0.html`, 2.143.959.758 byte, dalla 6.5.9 con `python3 metacognizione/strumenti/pagina660.py <pagina 6.5.9> <uscita> metacognizione/dati/esperienza.bin.gz`. SHA-256 `a48c85e10d8f8adb1f2e8d26f852a74d0e4c41016e5497cdb493cdbedbfc4631`. Restano 3,5 MB sotto il limite. Non è nel repository né su Hugging Face (la pubblica l'utente). Nella sessione stava in `/home/user/joi65/`, i dati in `/home/user/v660/`.
+- **Dove sta il lavoro:** cartella `metacognizione/` con `LEGGIMI.md` e `PROTOCOLLO.md`; sezione 20 di `joi65/README_6_5.md`. `js/mac2.js` non va modificato; le opzioni stanno in `js/meta660.js`.
+- **Misura cieca P5 (900 domande):** fiducia 0,1740 contro 0,1757 di Brier, **nessuna differenza dimostrata**; sulle 300 di Google migliora (0,139 contro 0,148). Sbagliate 375 contro 407, giuste 237 contro 245, «non lo so» 288 contro 248; sicure 20 su 22 contro 18 su 21. Imparare dopo: 0,2179 contro 0,2203 (persona simulata).
+- **Regressione:** aiuto in crisi 149/149 e salute 80/80 identici nella pagina, nessun errore.
+- **Domande di prova consumate:** anche P5. Restano 945 domande di prova di Mintaka e 2886 di Natural Questions Open (validazione). Queste ultime sono dichiarate di sviluppo dalla 6.5.9: prima di usarle controllare che non siano state guardate.
+- **Punti aperti:** nessuna prova con persone vere che correggono Joi; MAC si applica solo alle risposte cercate, non a senso comune, articoli e conversazione; Joi non impara la risposta giusta, solo quanto fidarsi; frasi non riviste da madrelingua; licenza di `mac2.js` non dichiarata nel file.

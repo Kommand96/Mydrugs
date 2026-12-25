@@ -36,3 +36,8 @@ Esperienza: 4016 domande di validazione, 445 risposte del modulo dei fatti e cir
 22e38e994f48b4caf8123a65aea3cb38e69aa39cba41c522e799d0289cbef6a6  prove/cieca660.js
 da3cedd24d36f2cf4775c3bace14d7d35629e5f554b907c24cd971c5a9f35fae  prove/analisi660.js
 ```
+
+## Dopo la prova (P5 è consumata)
+Eseguita una volta, 900 domande su 900, con i file congelati qui sopra (sha256 verificati prima dell'analisi). Risultati in `LEGGIMI.md` e `dati/p5_esito.json`. Nulla è stato ritoccato dopo.
+La misura principale dice «non si vede differenza». Il miglioramento sulle domande di Google è una delle misure secondarie: da solo non basta per dire che la fiducia sia migliorata in generale.
+Scostamento: la divisione della fiducia fra Mintaka e Google non era scritta al punto 1 ma solo al punto 3; è riportata lo stesso, come secondaria.

@@ -1,0 +1,252 @@
+{
+ "lettura tutte": {
+  "n": 900,
+  "giuste": 264,
+  "brier_prima": 0.1757,
+  "brier_ora": 0.174,
+  "differenza": -0.0017,
+  "ic95": [
+   -0.0049,
+   0.0014
+  ],
+  "esito": "non si vede differenza",
+  "logl": [
+   0.5235,
+   0.5193
+  ],
+  "auc": [
+   0.7659,
+   0.7642
+  ]
+ },
+ "fatti tutte": {
+  "n": 18,
+  "giuste": 10,
+  "brier_prima": 0.3405,
+  "brier_ora": 0.3358,
+  "differenza": -0.0047,
+  "ic95": [
+   -0.0193,
+   0.0101
+  ],
+  "esito": "non si vede differenza",
+  "logl": [
+   0.9917,
+   0.9758
+  ],
+  "auc": [
+   0.4375,
+   0.475
+  ]
+ },
+ "risposte tutte prima": {
+  "domande": 900,
+  "giuste": 245,
+  "sbagliate": 407,
+  "tace": 248,
+  "livelli": {
+   "debole": [
+    96,
+    376
+   ],
+   "incerta": [
+    131,
+    255
+   ],
+   "sicura": [
+    18,
+    21
+   ]
+  },
+  "sicura": [
+   0.6536,
+   0.9502
+  ]
+ },
+ "risposte tutte ora": {
+  "domande": 900,
+  "giuste": 237,
+  "sbagliate": 375,
+  "tace": 288,
+  "livelli": {
+   "debole": [
+    101,
+    368
+   ],
+   "incerta": [
+    116,
+    222
+   ],
+   "sicura": [
+    20,
+    22
+   ]
+  },
+  "sicura": [
+   0.7218,
+   0.9747
+  ]
+ },
+ "lettura mintaka": {
+  "n": 600,
+  "giuste": 218,
+  "brier_prima": 0.1894,
+  "brier_ora": 0.1913,
+  "differenza": 0.0019,
+  "ic95": [
+   -0.0022,
+   0.006
+  ],
+  "esito": "non si vede differenza",
+  "logl": [
+   0.5577,
+   0.5643
+  ],
+  "auc": [
+   0.7579,
+   0.7516
+  ]
+ },
+ "fatti mintaka": {
+  "n": 18,
+  "giuste": 10,
+  "brier_prima": 0.3405,
+  "brier_ora": 0.3358,
+  "differenza": -0.0047,
+  "ic95": [
+   -0.0192,
+   0.0104
+  ],
+  "esito": "non si vede differenza",
+  "logl": [
+   0.9917,
+   0.9758
+  ],
+  "auc": [
+   0.4375,
+   0.475
+  ]
+ },
+ "risposte mintaka prima": {
+  "domande": 600,
+  "giuste": 205,
+  "sbagliate": 258,
+  "tace": 137,
+  "livelli": {
+   "debole": [
+    75,
+    248
+   ],
+   "incerta": [
+    115,
+    197
+   ],
+   "sicura": [
+    15,
+    18
+   ]
+  },
+  "sicura": [
+   0.6078,
+   0.9416
+  ]
+ },
+ "risposte mintaka ora": {
+  "domande": 600,
+  "giuste": 199,
+  "sbagliate": 244,
+  "tace": 157,
+  "livelli": {
+   "debole": [
+    80,
+    248
+   ],
+   "incerta": [
+    103,
+    177
+   ],
+   "sicura": [
+    16,
+    18
+   ]
+  },
+  "sicura": [
+   0.672,
+   0.969
+  ]
+ },
+ "lettura google": {
+  "n": 300,
+  "giuste": 46,
+  "brier_prima": 0.1484,
+  "brier_ora": 0.1393,
+  "differenza": -0.009,
+  "ic95": [
+   -0.0132,
+   -0.0048
+  ],
+  "esito": "migliora",
+  "logl": [
+   0.4551,
+   0.4292
+  ],
+  "auc": [
+   0.7425,
+   0.748
+  ]
+ },
+ "risposte google prima": {
+  "domande": 300,
+  "giuste": 40,
+  "sbagliate": 149,
+  "tace": 111,
+  "livelli": {
+   "debole": [
+    21,
+    128
+   ],
+   "incerta": [
+    16,
+    58
+   ],
+   "sicura": [
+    3,
+    3
+   ]
+  },
+  "sicura": [
+   0.4385,
+   1
+  ]
+ },
+ "risposte google ora": {
+  "domande": 300,
+  "giuste": 38,
+  "sbagliate": 131,
+  "tace": 131,
+  "livelli": {
+   "debole": [
+    21,
+    120
+   ],
+   "incerta": [
+    13,
+    45
+   ],
+   "sicura": [
+    4,
+    4
+   ]
+  },
+  "sicura": [
+   0.5101,
+   1
+  ]
+ },
+ "imparare": {
+  "dette": 612,
+  "brier_senza_esiti": 0.2203,
+  "brier_con_esiti": 0.2179,
+  "ordini_in_cui_e_meglio": "19/20"
+ }
+}
