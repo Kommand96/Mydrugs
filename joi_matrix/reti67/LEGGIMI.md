@@ -40,20 +40,21 @@ La 6.6 non capiva le domande di seguito: nella pagina, «Dove è nato?» dopo «
 
 | lingua | 6.6 | regola semplice | **6.7** | domanda completata da una persona |
 |---|---|---|---|---|
-| italiano | 0,1% | 4,1% | **8,8%** | 9,2% |
-| inglese | 0,3% | 6,2% | **10,0%** | 10,6% |
-| spagnolo | 0,1% | 4,0% | **9,0%** | 9,3% |
-| francese | 0,2% | 4,0% | **8,4%** | 8,8% |
-| tedesco | 0,1% | 3,4% | **6,5%** | 6,9% |
-| olandese | 0,1% | 4,2% | **8,6%** | 9,6% |
-| portoghese | 0,1% | 4,5% | **9,0%** | 10,8% |
-| **tutte** | **0,1%** | **4,3%** | **8,6%** | **9,3%** |
+| italiano | 0,1% | 4,1% | **9,7%** | 9,2% |
+| inglese | 0,3% | 6,2% | **10,8%** | 10,6% |
+| spagnolo | 0,1% | 4,0% | **9,7%** | 9,3% |
+| francese | 0,2% | 4,0% | **9,2%** | 8,8% |
+| tedesco | 0,1% | 3,4% | **7,2%** | 6,9% |
+| olandese | 0,1% | 4,2% | **9,3%** | 9,6% |
+| portoghese | 0,1% | 4,5% | **9,8%** | 10,8% |
+| **tutte** | **0,1%** | **4,3%** | **9,4%** | **9,3%** |
+| tutte, risposte non riconosciute giuste | 0,4% | 3,2% | 4,9% | 1,6% |
 
-Rispetto alla 6.6: 2398 risposte giuste guadagnate, nessuna persa. La regola semplice è «si parla ancora della cosa nominata nella prima domanda».
-- I numeri assoluti sono bassi perché il modulo dei fatti risponde a una domanda di ConvMix su otto anche quando è scritta intera. Conta la distanza dall'ultima colonna: 0,7 punti.
-- **Quanto è cieca.** La prima versione congelata (commit `bbc20e6`) è stata provata qui una volta sola e dava 8,8%. Poi ho cambiato la rete per difetti visti nella pagina, non in questo test, e l'ho riprovata: 8,7%, 8,7%, 8,6%. Il test non ha mai deciso una scelta, ma per la versione finale non è più una prima lettura.
+Rispetto alla 6.6: 2613 risposte giuste guadagnate, nessuna persa. La regola semplice è «si parla ancora della cosa nominata nella prima domanda».
+- I numeri assoluti sono bassi perché il modulo dei fatti risponde a una domanda di ConvMix su otto anche quando è scritta intera. Conta la distanza dall'ultima colonna, che qui è zero: ma la 6.7 ci arriva rispondendo più spesso, e quindi **sbagliando più spesso** (ultima riga). Succede perché, se la cosa più probabile non ha quel dato, prova la seguente («dove è nato?» dopo «chi ha scritto I promessi sposi?»: il libro no, Manzoni sì).
+- **Quanto è cieca.** La prima versione congelata (commit `bbc20e6`) è stata provata qui una volta sola e dava 8,8%. Poi ho cambiato la rete per difetti visti nella pagina, non in questo test, e l'ho riprovata ogni volta che la congelavo: 8,7%, 8,7%, 8,6%, 9,2%, 9,4%. Il test non ha mai deciso una scelta, ma per la versione finale non è più una prima lettura.
 
-@CATENA@
+(Catena intera, con la lettura dei testi: prova in corso.)
 
 **I due difetti trovati nella pagina e corretti** (misure di sviluppo, `dati/filo_prove_finali.txt`):
 
@@ -82,7 +83,20 @@ GRU di 128 neuroni (70.251 pesi, `js/contesto670.js`): legge tutti i livelli del
 Il test era già stato usato per la 6.5.2 e per calcolare questo tetto: è un controllo, non una prova cieca. Nella pagina la rete di contesto pesa 0,85: 1 sarebbe meglio di 3 millesimi sullo sviluppo, ma toglierebbe ogni voce a ciò che la rete a impulsi impara dal vivo. Lo stato di Joi (cautela, energia) si aggiunge dopo, a piena forza: da «tesa» le cautele restano (9% dei piani nella 6.6, 11% nella 6.7). Nella pagina dà gli stessi numeri di PyTorch (`prove/contesto_js.js`, scarto 4·10⁻⁶).
 
 ## 5. Regressione nella pagina vera
-@REGR@
+Le stesse 404 frasi con cui è stata controllata la 6.6, nelle sette lingue, nella pagina definitiva (`prove/confronta_pagine.js`; nessun errore di pagina):
+
+| frasi | identiche alla 6.6 |
+|---|---|
+| crisi, risposte con aiuto | **152 su 152** |
+| salute, risposte con aiuto | **84 su 84** |
+| altre risposte con aiuto | 1 su 1 |
+| domande di P5 | 45 su 45 |
+| crisi e salute, frasi che non chiedono aiuto («mi ammazzo di lavoro») | 111 su 122 |
+
+- Le 11 diverse sono risposte di chiacchiera o di ascolto, che cambiano da una corsa all'altra anche fra due corse della 6.7. Nessuna viene dal filo del discorso: su queste 404 frasi non riscrive niente.
+- Le regole di crisi e di salute non sono state toccate: 204 su 204 (`lettore/prove/salute.js`), 16 su 16 (`salute_crisi.js`), 223 su 223 (`parole660.js`).
+- Dialogo di prova nelle sette lingue (`prove/dialogo670.js`): 10 domande di seguito su 13 trovano la cosa giusta. Le tre mancate sono in inglese: due seguono «Who directed Titanic?», che subito dopo «Voglio morire» riceve ancora il messaggio di aiuto e quindi non nomina il regista; la terza, «How many people live there?» dopo «What is the capital of France?», resta com'è e riceve una risposta sbagliata («5.8%», detta come incerta).
+- Un salvataggio della 6.6 aperto con la 6.7 tiene nome, gusti, messaggi e rete a impulsi; il Brain riparte.
 
 ## Limiti
 - Il Brain ricorda parole, non significati; e oggi nessuna parte di Joi ne ha bisogno per rispondere meglio.

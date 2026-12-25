@@ -735,7 +735,7 @@ Tutto il resto, limiti compresi: `metacognizione/LEGGIMI.md`.
 
 - **Brain da 512 a 4096 neuroni:** 1024 «di adesso» più 3072 di memoria, calcolati in WebAssembly. Riconosce una frase di un turno fa con AUC 0,92 (era 0,54) e di due turni fa con 0,79 (era 0,52). Omeostasi e modello di sé restano sui valori della 6.6. Un passo costa 9 ms contro 38, il salvataggio 7 MB contro 34.
 - **La memoria del Brain nel dialogo è stata provata e non aiuta** (−0,56 ± 0,27 punti nello scegliere di chi si parla): non è collegata.
-- **Filo del discorso:** «Chi è Einstein?» … «Dove è nato?». Una piccola rete capisce a che cosa si riferisce una domanda di seguito, nelle sette lingue. Sul test di ConvMix (28.280 domande) le risposte giuste del modulo dei fatti passano dallo 0,1% all'8,6%; con la domanda completata da una persona sono il 9,3%.
+- **Filo del discorso:** «Chi è Einstein?» … «Dove è nato?». Una piccola rete capisce a che cosa si riferisce una domanda di seguito, nelle sette lingue. Sul test di ConvMix (28.280 domande) le risposte giuste del modulo dei fatti passano dallo 0,1% al 9,4%, come con la domanda completata da una persona (9,3%), con qualche errore in più.
 - **Rete di contesto** (GRU 128) accanto alla rete a impulsi: prevede il livello successivo della frase nel 57,2% dei casi contro il 49,8%.
 - Crisi e salute: risposte di aiuto identiche alla 6.6.
 
