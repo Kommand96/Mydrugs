@@ -214,3 +214,9 @@ Aggiornato il 25/12/2026 (Joi 6.6) sul branch `claude/wizardly-volta-3v2388`; la
 - **Regressione:** aiuto in crisi 149/149 e salute 80/80 identici nella pagina, nessun errore.
 - **Domande di prova consumate:** anche P5. Restano 945 domande di prova di Mintaka e 2886 di Natural Questions Open (validazione). Queste ultime sono dichiarate di sviluppo dalla 6.5.9: prima di usarle controllare che non siano state guardate.
 - **Punti aperti:** nessuna prova con persone vere che correggono Joi; MAC si applica solo alle risposte cercate, non a senso comune, articoli e conversazione; Joi non impara la risposta giusta, solo quanto fidarsi; frasi non riviste da madrelingua; licenza di `mac2.js` non dichiarata nel file.
+
+## Allargare di nuovo le reti: calcoli fatti, in attesa della decisione dell'utente (25/12/2026)
+- **Richiesta:** «ricalcolare ed allargare nuovamente le reti neurali come avevi fatto all'inizio. Dimmi che calcoli e considerazioni ti vengono e poi ti dico se procedere». Quindi **la pagina non è stata toccata**. Gli archivi `joi_tools_6_1.zip` e `joi_tools_6_1_2.zip` allegati sono identici a quelli del 18/12.
+- **Misure e strumenti:** `joi65/prove/reti_66/LEGGIMI.md`.
+- **Proposta:** (1) Brain da 512 a 4096 neuroni con ricorrenza ricalcolata, sé fuori dalla ricorrenza, compiti divisi, conti in WebAssembly, salvataggio binario; ritarare omeostasi e modello di sé. (2) Accanto alla rete a impulsi, una piccola rete di contesto (GRU 128). (3) Non ingrandire trovatore e lettori: mancano spazio (3,5 MB) ed esempi.
+- **Limite da dire sempre:** il Brain non sceglie le risposte sul mondo; la sua memoria va collegata a qualcosa per cambiare ciò che Joi dice.
