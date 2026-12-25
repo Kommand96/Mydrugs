@@ -79,6 +79,7 @@ Rispetto alla 6.6: 2613 risposte giuste guadagnate, nessuna persa. La regola sem
 - La prima versione aveva imparato che pittori, città e nazioni non sono mai la risposta («Chi è Rembrandt?» … «Waar is hij geboren?» → Victor Hugo), e prendeva domande intere per domande di seguito («what is ibuprofen?» dopo una domanda di salute).
 - La prova sui generi usa frasi mie, diverse da quelle di addestramento, e nomi presi a caso: dice se la rete generalizza, non quanto è brava con persone vere.
 - La prima colonna è misurata con il codice e i pesi del commit `bbc20e6`.
+- Le due righe «fuori dagli argomenti» contano la prima scelta della rete. Se quella cosa non ha il dato chiesto, la pagina prova la seguente: gli errori che ne vengono stanno nell'ultima riga della prima tabella.
 
 ## 4. La rete di contesto accanto alla rete a impulsi
 GRU di 128 neuroni (70.251 pesi, `js/contesto670.js`): legge tutti i livelli della frase fin qui, non solo l'ultimo, e prevede il successivo. Addestrata sulle 87.452 frasi della rete a impulsi.
