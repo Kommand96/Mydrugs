@@ -23,7 +23,7 @@ def oro(r, i, C):
     if any(x['q'] in o for x in t['dom']): return None      # si regge da sola
     g = [e for e, c in C.items() if c['q'] in o]; b = [e for e in g if r['C'][i].get(str(e), {}).get('v')]
     return b or g
-TIPI = None; NX = 22
+TIPI = None; NX = 22; CADE = float(os.environ.get('CADE', 0)); MIN_TIPO = float(os.environ.get('MIN_TIPO', 0)); NOME = os.environ.get('NOME', '')      # MIN_TIPO: un genere di cosa conta solo se nei dati è stato la risposta giusta almeno tante volte; CADE: quota dei candidati a cui in addestramento si nasconde il genere
 def vocab(R):
     c = collections.Counter(t for r in R for x in r['E'].values() for t in set(x['t'])); return {t: i for i, (t, n) in enumerate(c.most_common(120))}
 def esempio(r, i, prima):
@@ -94,7 +94,7 @@ def addestra(O, brain, seme, giri=6):
     torch.manual_seed(seme); M = Rete(NX, 6, brain); X = O; buoni = torch.nonzero(X[6].sum(1) > 0).squeeze(1); lun = X[5].sum(1); n = len(buoni); lotto = 128; op = torch.optim.AdamW(M.parameters(), 3e-3, weight_decay=.02); sch = torch.optim.lr_scheduler.OneCycleLR(op, 5e-3, total_steps=giri * (n // lotto + 1)); g = torch.Generator().manual_seed(seme)
     for _ in range(giri):
         for ix in buoni[torch.randperm(n, generator=g)].split(lotto):
-            k = max(1, int(lun[ix].max())); M.train(); z = torch.log_softmax(M(X[0][ix, :k], X[1][ix, :k], X[2][ix, :k], X[3][ix], X[4][ix], X[5][ix, :k]), 1); l = -torch.logsumexp(z.masked_fill(X[6][ix, :k + 1] == 0, -1e9), 1).mean(); op.zero_grad(); l.backward(); op.step(); sch.step()
+            k = max(1, int(lun[ix].max())); M.train(); T = X[2][ix, :k]; T = T.masked_fill((torch.rand(T.shape[:2], generator=g) < CADE)[..., None], 120); z = torch.log_softmax(M(X[0][ix, :k], X[1][ix, :k], T, X[3][ix], X[4][ix], X[5][ix, :k]), 1); l = -torch.logsumexp(z.masked_fill(X[6][ix, :k + 1] == 0, -1e9), 1).mean(); op.zero_grad(); l.backward(); op.step(); sch.step()
     return M.eval()
 def decidi(Ms, R):
     """in sequenza, con le proprie decisioni come storia; torna { (conv, i): (scelta o None, probabilità, che si regge) }"""
@@ -154,18 +154,22 @@ def decidi_l(a):
             C = candidati(r, i); o = oro(r, i, C); _, p, p0, e = P[(n, i)]
             if o is None: continue
             for so in c: c[so][0] += 1; u = p0 < so; c[so][1] += u; c[so][2] += u and e in o
-    json.dump({f'{n}_{i}': (int(P[(n, i)][0] in (oro(r, i, candidati(r, i)) or [])) if oro(r, i, candidati(r, i)) is not None else -1, round(P[(n, i)][1], 4), P[(n, i)][0] is not None) for n, r in enumerate(R) for i in range(1, len(r['T']))}, open(f'{CART}/esiti_{int(brain)}_{l}_{s}.json', 'w'))
+    json.dump({f'{n}_{i}': (int(P[(n, i)][0] in (oro(r, i, candidati(r, i)) or [])) if oro(r, i, candidati(r, i)) is not None else -1, round(P[(n, i)][1], 4), P[(n, i)][0] is not None) for n, r in enumerate(R) for i in range(1, len(r['T']))}, open(f'{CART}/esiti_{int(brain)}{NOME}_{l}_{s}.json', 'w'))
     v['riscritte'] = {so: (round(b / a, 3), round(d / max(1, b), 3)) for so, (a, b, d) in c.items()}; return l, v      # quota riscritta, quota giusta fra le riscritte
 if __name__ == '__main__':
     from multiprocessing import get_context; GIRI = int(os.environ.get('GIRI', 6)); PO = get_context('spawn').Pool(4); TR = sum([leggi(l, 'train') for l in LINGUE], []); TIPI = vocab(TR); json.dump(TIPI, open(f'{CART}/tipi.json', 'w')); nt = len(TR); del TR
     def dati(sc=None): V = PO.map(lavoro, [(l, sc and sc[l], TIPI) for l in LINGUE], 1); return unisci([[torch.from_numpy(x) for x in v] for v, _ in V]), torch.tensor(sum([k for _, k in V], []))
     XF = f'{CART}/X_{"".join(LINGUE)}.pt'      # i tensori del secondo giro si tengono, per riprovare senza rifarli
-    if os.environ.get('RIUSA') and os.path.exists(XF): X = torch.load(XF); torch.set_num_threads(4)
+    if os.environ.get('RIUSA') and os.path.exists(XF): X = torch.load(XF); torch.set_num_threads(int(os.environ.get('FILI', 4)))
     else:
         X, lato = dati(); print(nt, 'conversazioni', len(lato), 'esempi', flush=True); torch.set_num_threads(4)
         # le decisioni «di prima» come le prenderebbe il modello stesso: due metà, ognuna decisa dal modello dell'altra
         M = [addestra([x[lato == k] for x in X], False, 90 + k, 2).state_dict() for k in (0, 1)]; sc = dict(PO.map(decidi_l, [(l, M, TIPI, False, 'train') for l in LINGUE], 1)); X, _ = dati(sc); torch.save(X, XF); print('secondo giro', flush=True)
+    if MIN_TIPO:      # ConvMix parla solo di libri, film, musica, TV e calcio: senza questo la rete impara che pittori, città e nazioni non sono mai la risposta
+        c = torch.zeros(121)
+        for i in range(0, len(X[2]), 4096): c += torch.bincount(X[2][i:i + 4096][X[6][i:i + 4096, 1:] > 0].reshape(-1), minlength=121).float()
+        via = c < MIN_TIPO; via[120] = False; X[2][via[X[2]]] = 120; TIPI = {k: v for k, v in TIPI.items() if not via[v]}; json.dump(TIPI, open(f'{CART}/tipi{NOME}.json', 'w')); print('generi tenuti', len(TIPI), flush=True)
     for brain in ((False, True) if os.environ.get('BRAIN', '1') == '1' else (False,)):
-        Ms = torch.load(f'{CART}/modello_{int(brain)}.pt') if os.environ.get('SOLO_MISURA') else [addestra(X, brain, s, GIRI).state_dict() for s in range(SEMI)]; torch.save(Ms, f'{CART}/modello_{int(brain)}.pt'); torch.set_num_threads(1); T = PO.map(decidi_l, [(l, Ms, TIPI, brain, 'dev') for l in LINGUE], 1); torch.set_num_threads(4)
+        Ms = torch.load(f'{CART}/modello_{int(brain)}{NOME}.pt') if os.environ.get('SOLO_MISURA') else [addestra(X, brain, s, GIRI).state_dict() for s in range(SEMI)]; torch.save(Ms, f'{CART}/modello_{int(brain)}{NOME}.pt'); torch.set_num_threads(1); T = PO.map(decidi_l, [(l, Ms, TIPI, brain, 'dev') for l in LINGUE], 1); torch.set_num_threads(4)
         for l, v in T: print('con Brain' if brain else 'senza    ', l, v, flush=True)
         print('con Brain' if brain else 'senza    ', 'media', round(float(np.mean([v['giusto_legato'] for _, v in T])), 4), 'dopo un cambio d’argomento', round(float(np.mean([v['cambia']['giusto_legato'] for _, v in T])), 4), flush=True)
