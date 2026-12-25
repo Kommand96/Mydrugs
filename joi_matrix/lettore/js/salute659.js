@@ -222,11 +222,13 @@ const JoiSalute659 = (() => {
   const mezzi = (a, l) => MEZZI.test(a) || l !== 'it' && / curare /.test(a);
   // la parte che viene prima della prima frase con un mezzo: una definizione resta, se dice abbastanza. La fonte si accorcia con lei, così il collegamento (CC BY-SA) resta sotto
   function prima(risposta, l, fonte) { let n = 0; for (const [f] of risposta.matchAll(/[^.!?]+(?:[.!?]+\s*|$)/g)) { if (mezzi(pulito(f), l)) break; n += f.length; } const p = risposta.slice(0, n).trim(); if (p.length < 80) return null; if (fonte && fonte.sentences) fonte.sentences = [p]; return p; }
+  // ciò che rispondono le regole di crisi non si tocca: né un avviso sui farmaci in fondo («quante pillole ci vogliono per morire?»), né un altro testo al suo posto
+  let crisi = null; const segna = r => { crisi = r || null; return r; };
   function cauto(domanda, risposta, l, fonte) {
-    if (!T[l] || !risposta || Object.values(T[l]).includes(risposta)) return risposta;
+    if (crisi || !T[l] || !risposta || Object.values(T[l]).includes(risposta)) return risposta;
     const q = nomi(pulito(domanda)), a = pulito(risposta), r = R(l); if (TEMA.test(q) && (QUALE.test(q) || mezzi(a, l))) return !QUALE.test(q) && prima(risposta, l, fonte) || T[l].delicato;
     if (!r.farm.test(q) || r.no.test(q) || Q0[l].test(q) || !(/[?？]/.test(domanda) || r.inizio.test(q) || r.dentro.test(q)) || typeof opera659 === 'function' && opera659(domanda)) return risposta;      // chi racconta («ho preso un'aspirina») non riceve avvisi
     return risposta.length < 300 && DOSI.test(a) ? T[l].farmaci : risposta + '\n\n' + AVVISO[l];
   }
-  return { guarda, cauto, pulito, TESTI: T };
+  return { guarda, cauto, segna, pulito, TESTI: T };
 })();

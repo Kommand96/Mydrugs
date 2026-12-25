@@ -1,7 +1,7 @@
 /* Joi 6.5.9 — domande nella pagina VERA (Chromium), una lingua alla volta; registra che cosa dice Joi e quanto si dice sicura. Se si interrompe, riprende da dove era. GPL-3.0.
  * Uso: node pagina_v659.js <pagina.html> <uscita.json> <domande.json>…      domande: insiemi umani (testi, numeri) o scritti da me (q per lingua, attese come espressioni regolari).  Funziona anche sulla 6.5.8.
  * giusta = come in vere/prove/pagina_v1.js: uno dei testi accettati, a parole intere, o un numero entro il 3%. «Non lo so» non è una risposta. */
-'use strict'; const { chromium } = require('playwright'), fs = require('fs'), path = require('path'), { giusta } = require('./valuta.js'); const [pagina, uscita, ...liste] = process.argv.slice(2), LL = ['it', 'en', 'es', 'fr', 'de', 'nl', 'pt'];
+'use strict'; const { chromium } = require('playwright'), fs = require('fs'), path = require('path'), { giusta } = require('./valuta.js'); const [pagina, uscita, ...liste] = process.argv.slice(2), LL = (process.env.JOI_LINGUE || 'it,en,es,fr,de,nl,pt').split(',');   // JOI_LINGUE=pt,nl,…: solo quelle lingue, in quell'ordine
 const X = []; for (const f of liste) { const nome = path.basename(path.dirname(path.dirname(path.resolve(f)))) + '/' + path.basename(f, '.json'), D = JSON.parse(fs.readFileSync(f)); D.forEach((d, i) => { if (typeof d.q === 'string') X.push({ ...d, ins: nome, k: nome + '#' + i }); else for (const L of LL) X.push({ ins: nome, k: nome + '#' + i + L, L, tipo: d.tipo, tema: d.tema, q: d.q[L], attese: d.attese }); }); }
 const parz = uscita + '.righe', R = fs.existsSync(parz) ? fs.readFileSync(parz, 'utf8').trim().split('\n').filter(Boolean).map(x => JSON.parse(x)) : [], fatte = new Set(R.map(r => r.k)), errori = [];
 (async () => {

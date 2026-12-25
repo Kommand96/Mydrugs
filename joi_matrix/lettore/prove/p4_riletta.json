@@ -1,0 +1,195 @@
+{
+ "nota": "P4 riletta a mano il 25/12/2026, non alla cieca: conoscevo già le chiavi e il sistema. giuste_per_caso: contate giuste dal conto automatico, ma il testo accettato c’è per caso o la risposta è falsa per la domanda com’è scritta. sbagliate_ma_vere: contate sbagliate, ma vere (oggi, o perché la chiave è incompleta).",
+ "giuste_per_caso": [
+  {
+   "id": "miceafadba",
+   "L": "it"
+  },
+  {
+   "id": "mif9b89ad7",
+   "L": "it"
+  },
+  {
+   "id": "mi37b1c381",
+   "L": "it"
+  },
+  {
+   "id": "mi3b4a2856",
+   "L": "it"
+  },
+  {
+   "id": "mib2d264c4",
+   "L": "en"
+  },
+  {
+   "id": "nq27",
+   "L": "en"
+  },
+  {
+   "id": "nq45",
+   "L": "en"
+  },
+  {
+   "id": "nq282",
+   "L": "en"
+  },
+  {
+   "id": "mi4ef5ef20",
+   "L": "fr"
+  },
+  {
+   "id": "mi135b3e90",
+   "L": "fr"
+  },
+  {
+   "id": "mid51542b2",
+   "L": "fr"
+  },
+  {
+   "id": "mi080bf817",
+   "L": "fr"
+  },
+  {
+   "id": "mi67c048a6",
+   "L": "fr"
+  },
+  {
+   "id": "mi8b758812",
+   "L": "de"
+  },
+  {
+   "id": "mi95ac3fb4",
+   "L": "pt"
+  },
+  {
+   "id": "mi1ce61d87",
+   "L": "pt"
+  },
+  {
+   "id": "mibbcca767",
+   "L": "pt"
+  },
+  {
+   "id": "mi4328d3dd",
+   "L": "pt"
+  },
+  {
+   "id": "mi0feabe8f",
+   "L": "pt"
+  },
+  {
+   "id": "mi7a84cae8",
+   "L": "pt"
+  }
+ ],
+ "sbagliate_ma_vere": [
+  {
+   "id": "mi2fae3bf1",
+   "L": "en"
+  },
+  {
+   "id": "mi2ac2bf58",
+   "L": "en"
+  },
+  {
+   "id": "mid5df43fe",
+   "L": "en"
+  },
+  {
+   "id": "nq16",
+   "L": "en"
+  },
+  {
+   "id": "nq37",
+   "L": "en"
+  },
+  {
+   "id": "nq57",
+   "L": "en"
+  },
+  {
+   "id": "nq60",
+   "L": "en"
+  },
+  {
+   "id": "nq76",
+   "L": "en"
+  },
+  {
+   "id": "nq86",
+   "L": "en"
+  },
+  {
+   "id": "nq91",
+   "L": "en"
+  },
+  {
+   "id": "nq117",
+   "L": "en"
+  },
+  {
+   "id": "nq139",
+   "L": "en"
+  },
+  {
+   "id": "nq155",
+   "L": "en"
+  },
+  {
+   "id": "nq165",
+   "L": "en"
+  },
+  {
+   "id": "nq218",
+   "L": "en"
+  },
+  {
+   "id": "nq227",
+   "L": "en"
+  },
+  {
+   "id": "nq240",
+   "L": "en"
+  },
+  {
+   "id": "mibeac7d4b",
+   "L": "es"
+  },
+  {
+   "id": "mi684112e6",
+   "L": "es"
+  },
+  {
+   "id": "mi29086a67",
+   "L": "es"
+  },
+  {
+   "id": "mi24e58b99",
+   "L": "fr"
+  },
+  {
+   "id": "mi572cd0a8",
+   "L": "de"
+  },
+  {
+   "id": "mi9793b556",
+   "L": "de"
+  },
+  {
+   "id": "mi79bc3889",
+   "L": "de"
+  },
+  {
+   "id": "miba0594e4",
+   "L": "de"
+  },
+  {
+   "id": "mi2f6f3c6e",
+   "L": "pt"
+  },
+  {
+   "id": "mi09d17d8e",
+   "L": "pt"
+  }
+ ]
+}
