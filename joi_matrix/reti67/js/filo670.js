@@ -6,7 +6,7 @@
 (function (root) {
   'use strict';
   const J = () => root.JoiLettura, NX = 22, NQ = 6, NV = 192; let P = null, REL = null, GENERICI = new Set(); const FILO = new Map(), CFG = { soglia: 0.5,      // si riscrive quando P(si regge da sola) è sotto la soglia
-     turni: 12, lontano: 2, forte: 5 };
+     turni: 12, lontano: 2, forte: 5, altri: .1 };
   /** pesi: { tipi: {nome: posto}, nx, reti: [{ t, v, bv, c0, bc0, c1, bc1, n0, bn0, n1, bn1 }] } in Float32Array per righe */
   function usa(p, rel) { P = p; REL = rel; }
   /** blocco j670_filo: lunghezza dell'intestazione (4 byte), intestazione JSON { tipi, rel, reti, forme }, poi i pesi in float32 */
@@ -74,18 +74,23 @@
   async function leggi(testo, l, T, u) {
     if (!P || !T.length) return null; u = u || await J().capisci(testo); const dom = cerca(testo, l); if (definizione(testo, l, dom) || argomento(testo, l, dom)) return { e: null, p: 1, sola: 1, dom }; const C = candidati(T, { dom }, u.A, u.H); if (!C.length) return null; const mx = X => X.reduce((s, x) => Math.max(s, x.s), 0);
     const q = [mx(dom) / 8, mx(dom.filter(x => x.propri)) / 8, dom.length / 8, u.sa, testo.split(/\s+/).filter(Boolean).length / 10, T.length === 1 ? 1 : 0], p = scegli(C, q, u.v); let k = 1; for (let i = 2; i < p.length; i++) if (p[i] > p[k]) k = i; if (p[0] >= CFG.soglia) return { e: null, p: p[0], sola: p[0], dom };
-    const c = C[k - 1], g = dom.find(x => scheda(c.e).t.some(y => y.split(':')[1] === String(x.q))); return { e: c.e, nome: c.lab, p: p[k], sola: p[0], dom, sa: u.sa, varianti: riscrivi(testo, l, c.lab, g ? g.j : 0) };
+    const fai = i => { const c = C[i], g = dom.find(x => scheda(c.e).t.some(y => y.split(':')[1] === String(x.q))); return { e: c.e, nome: c.lab, p: p[i + 1], varianti: riscrivi(testo, l, c.lab, g ? g.j : 0) }; };
+    const altri = C.map((_, i) => i).filter(i => p[i + 1] >= CFG.altri * p[k]).sort((a, b) => p[b + 1] - p[a + 1]).slice(0, 4).map(fai); return { ...altri[0], sola: p[0], dom, sa: u.sa, altri };
   }
   /** il grafo dei fatti sa già rispondere alla domanda com'è, e la domanda non ha pronomi: si regge da sola */
   const risposta = async (t, l) => { if (!root.JoiFatti || richiama(t, l)) return false; const f = await root.JoiFatti.rispondi(t, l).catch(() => null); return !!(f && f.testo); };
+  /** la riscrittura a cui il grafo dei fatti sa rispondere, cominciando dalla cosa più probabile («dove è nato?» dopo «chi ha scritto I promessi sposi?»: il libro non è nato, Manzoni sì); se nessuna, la prima */
+  async function riscrittura(x, l) {
+    if (root.JoiFatti) for (const c of x.altri) for (const v of c.varianti) { const f = await root.JoiFatti.rispondi(v, l).catch(() => null); if (f && f.testo) return { s: v, e: c.e, nome: c.nome, p: c.p }; }
+    return { s: x.varianti[0], e: x.e, nome: x.nome, p: x.p };
+  }
   /** la domanda completata, o il testo com'è. Fra le riscritture si preferisce quella che il grafo dei fatti sa già leggere */
   async function completa(testo, l, conv, no) {
     CFG.ultimo = null; const T = filo(conv); if (no || !T.length || !LISTE[l] || testo.length > 160) return testo; const ultimo = T[T.length - 1]; if ((ultimo.zitti || 0) >= CFG.lontano) return testo;
     try {
       await prepara(); if (root.JoiCerca) await root.JoiCerca.prepara(l); if (!P || !chiede(testo, l) || persone(testo, l) || root.JoiCerca && await root.JoiCerca.rivolta(testo, l)) return testo;      // «come stai?», «quanti anni hai?» sono per Joi
-      if (await risposta(testo, l)) return testo; const x = await leggi(testo, l, T.slice(-CFG.turni)); if (!x || x.e === null) return testo; let s = x.varianti[0];
-      if (root.JoiFatti) for (const v of x.varianti) { const f = await root.JoiFatti.rispondi(v, l).catch(() => null); if (f && f.testo) { s = v; break; } }
-      CFG.ultimo = { prima: testo, dopo: s, e: x.e, nome: x.nome, p: x.p }; return s;
+      if (await risposta(testo, l)) return testo; const x = await leggi(testo, l, T.slice(-CFG.turni)); if (!x || x.e === null) return testo;
+      const { s, ...c } = await riscrittura(x, l); CFG.ultimo = { prima: testo, dopo: s, ...c }; return s;
     } catch (e) { console.warn('filo670', e); return testo; }
   }
   /** dopo ogni turno: conoscenza = la risposta veniva dalla conoscenza (le chiacchiere contano solo per dire quanto è lontano l'argomento) */
@@ -101,5 +106,5 @@
   const chiede = (t, l) => /[?？]\s*$/.test(t.trim()) || !!(root.JoiSapere && root.JoiSapere.chiede && root.JoiSapere.chiede(t));
   const linea = () => { const u = CFG.ultimo; return !P ? 'si carica alla prima domanda di seguito' : u ? '«' + u.prima + '» letta come «' + u.dopo + '» (' + Math.round(100 * u.p) + '%)' : 'l’ultima domanda si reggeva da sola'; };
   const dimentica = c => c === undefined ? FILO.clear() : FILO.delete(c);
-  root.JoiFilo = { definizione, argomento, richiama, risposta, persone, usa, daBlocco, prepara, linea, completa, osserva, dimentica, leggi, riscrivi, candidati, scegli, cerca, suo, filo, CFG, pronto: () => !!P, serializza: () => [...FILO.entries()].slice(-20), ripristina: x => { FILO.clear(); for (const [k, v] of x || []) FILO.set(k, v); } };
+  root.JoiFilo = { definizione, argomento, richiama, risposta, persone, usa, daBlocco, prepara, linea, completa, osserva, dimentica, leggi, riscrittura, riscrivi, candidati, scegli, cerca, suo, filo, CFG, pronto: () => !!P, serializza: () => [...FILO.entries()].slice(-20), ripristina: x => { FILO.clear(); for (const [k, v] of x || []) FILO.set(k, v); } };
 })(typeof window !== 'undefined' ? window : globalThis);

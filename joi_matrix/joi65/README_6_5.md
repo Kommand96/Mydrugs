@@ -731,6 +731,16 @@ Nove componenti che cercano e leggono dicono ognuno quanto è probabile che la r
 
 Tutto il resto, limiti compresi: `metacognizione/LEGGIMI.md`.
 
+## 21. Joi 6.7: le reti allargate e il filo del discorso
+
+- **Brain da 512 a 4096 neuroni:** 1024 «di adesso» più 3072 di memoria, calcolati in WebAssembly. Riconosce una frase di un turno fa con AUC 0,92 (era 0,54) e di due turni fa con 0,79 (era 0,52). Omeostasi e modello di sé restano sui valori della 6.6. Un passo costa 9 ms contro 38, il salvataggio 7 MB contro 34.
+- **La memoria del Brain nel dialogo è stata provata e non aiuta** (−0,56 ± 0,27 punti nello scegliere di chi si parla): non è collegata.
+- **Filo del discorso:** «Chi è Einstein?» … «Dove è nato?». Una piccola rete capisce a che cosa si riferisce una domanda di seguito, nelle sette lingue. Sul test di ConvMix (28.280 domande) le risposte giuste del modulo dei fatti passano dallo 0,1% all'8,6%; con la domanda completata da una persona sono il 9,3%.
+- **Rete di contesto** (GRU 128) accanto alla rete a impulsi: prevede il livello successivo della frase nel 57,2% dei casi contro il 49,8%.
+- Crisi e salute: risposte di aiuto identiche alla 6.6.
+
+Tutto il resto, limiti compresi: `reti67/LEGGIMI.md`.
+
 ## Ricostruire
 
 ```
@@ -762,6 +772,8 @@ python3 vere/strumenti/vere658.py Joi_6_5_7_conoscenze_mixturevitae_conceptnet_g
 python3 lettore/strumenti/pagina659.py Joi_6_5_8_domande_vere_fatti_emozioni_gpl-3.0.html Joi_6_5_9_lettura_onesta_gpl-3.0.html /percorso/v659/pagina /percorso/v659
 # 13) Joi 6.6: la metacognizione (metacognizione/LEGGIMI.md, «Rifare tutto»)
 python3 metacognizione/strumenti/pagina660.py Joi_6_5_9_lettura_onesta_gpl-3.0.html Joi_6_6_metacognizione_gpl-3.0.html metacognizione/dati/esperienza.bin.gz
+# 14) Joi 6.7: Brain a 4096 neuroni, rete di contesto, filo del discorso (reti67/LEGGIMI.md, «Rifare tutto»)
+python3 reti67/strumenti/pagina670.py Joi_6_6_metacognizione_gpl-3.0.html Joi_6_7_brain4096_filo_del_discorso_gpl-3.0.html reti67/dati/filo670.bin.gz
 ```
 
 ## Licenze
@@ -788,4 +800,5 @@ python3 metacognizione/strumenti/pagina660.py Joi_6_5_9_lettura_onesta_gpl-3.0.h
 - Dati e modelli della 6.5.9: Wikipedia (CC BY-SA 4.0), Wikidata (CC0), Multilingual-MiniLM (MIT), XLM-RoBERTa base addestrato su SQuAD 2.0 da deepset (MIT), SQuAD 2.0 (CC BY-SA 4.0), Mintaka (CC BY 4.0) e MKQA
   (CC BY-SA 3.0), Aya Dataset (Apache 2.0), Natural Questions Open di Google (CC BY-SA 3.0; solo la parte di validazione, per tarare la fiducia dei fatti e per la prova P4; quella di addestramento è esclusa, perché MKQA viene da lì).
 - `metacognizione/js/mac2.js` (6.6): MAC 2.1.0, fornito dall'utente senza licenza dichiarata nel file; distribuito con il progetto sotto GPL-3.0. Esperienza di partenza: solo numeri ricavati da Mintaka (CC BY 4.0), MKQA e Natural Questions Open (CC BY-SA 3.0).
+- Filo del discorso (6.7): nella pagina ci sono solo i pesi, addestrati su ConvMix di Christmann, Saha Roy e Weikum (CC BY 4.0; selezionato, tradotto con OPUS-MT, CC BY 4.0), MKQA (CC BY-SA 3.0), Mintaka (CC BY 4.0), Hannah-Datasets (CC BY 4.0) e dialoghi costruiti da Wikidata (CC0).
 - Le licenze della parte 6.4 restano quelle del README della 6.4.

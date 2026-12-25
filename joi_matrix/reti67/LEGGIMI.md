@@ -31,10 +31,44 @@ Dai 3072 neuroni si legge se il nome di una cosa era nelle frasi di j passi fa (
 ## 3. Il filo del discorso: «chi è Einstein?» … «dov'è nato?»
 La 6.6 non capiva le domande di seguito: nella pagina, «Dove è nato?» dopo «Chi è Albert Einstein?» rispondeva parlando della NATO.
 - `js/filo670.js`: una piccola rete sceglie fra le cose nominate finora, o decide che la domanda si regge da sola; poi la domanda si riscrive con il nome («Dove è nato Albert Einstein?») e segue la strada di tutte le altre. Gli indizi non dipendono dalla lingua: chi l'ha nominata e quando, che genere di cosa è, se ha la relazione chiesta nel grafo, il significato della domanda.
-- **Dati**: ConvMix (Christmann, Saha Roy, Weikum; CC BY 4.0), conversazioni scritte da persone, 1680 di addestramento, 560 di sviluppo, 760 di prova. È in inglese: nelle altre sei lingue è tradotto in locale con OPUS-MT. Più domande che si reggono da sole (MKQA, Mintaka) e domande rivolte a Joi (Hannah).
+- **Dati**: ConvMix (Christmann, Saha Roy, Weikum; CC BY 4.0), conversazioni scritte da persone, 1680 di addestramento, 560 di sviluppo, 760 di prova. È in inglese: nelle altre sei lingue è tradotto in locale con OPUS-MT. In più, perché ConvMix parla solo di libri, film, musica, TV e calcio: 4200 catene di domande intere vere (MKQA CC BY-SA 3.0, Mintaka CC BY 4.0, con le risposte), domande rivolte a Joi (Hannah, CC BY 4.0) e 2940 dialoghi su nazioni, città, fiumi, persone di ogni mestiere e aziende, costruiti dal grafo (`strumenti/filo_luoghi.js`).
 - Non si tocca: ciò che riguarda crisi e salute (guardano la frase originale, prima), i comandi, le domande su Joi o su chi parla («dove abito io?»).
 
-@FILO@
+- **Quando non si riscrive mai:** «chi è X?», «che cos'è X?»; una cosa comune che fa da argomento («chi ha scoperto la penicillina?», regola `argomento`, con l'elenco di `strumenti/filo_generici.js`); una domanda senza pronomi a cui i fatti sanno già rispondere; dopo due turni di chiacchiere.
+
+**Da capo a fondo, sul test di ConvMix** (28.280 domande di seguito, 4040 per lingua; risponde solo il modulo dei fatti, che è veloce; `dati/prova_fatti.txt`):
+
+| lingua | 6.6 | regola semplice | **6.7** | domanda completata da una persona |
+|---|---|---|---|---|
+| italiano | 0,1% | 4,1% | **8,8%** | 9,2% |
+| inglese | 0,3% | 6,2% | **10,0%** | 10,6% |
+| spagnolo | 0,1% | 4,0% | **9,0%** | 9,3% |
+| francese | 0,2% | 4,0% | **8,4%** | 8,8% |
+| tedesco | 0,1% | 3,4% | **6,5%** | 6,9% |
+| olandese | 0,1% | 4,2% | **8,6%** | 9,6% |
+| portoghese | 0,1% | 4,5% | **9,0%** | 10,8% |
+| **tutte** | **0,1%** | **4,3%** | **8,6%** | **9,3%** |
+
+Rispetto alla 6.6: 2398 risposte giuste guadagnate, nessuna persa. La regola semplice è «si parla ancora della cosa nominata nella prima domanda».
+- I numeri assoluti sono bassi perché il modulo dei fatti risponde a una domanda di ConvMix su otto anche quando è scritta intera. Conta la distanza dall'ultima colonna: 0,7 punti.
+- **Quanto è cieca.** La prima versione congelata (commit `bbc20e6`) è stata provata qui una volta sola e dava 8,8%. Poi ho cambiato la rete per difetti visti nella pagina, non in questo test, e l'ho riprovata: 8,7%, 8,7%, 8,6%. Il test non ha mai deciso una scelta, ma per la versione finale non è più una prima lettura.
+
+@CATENA@
+
+**I due difetti trovati nella pagina e corretti** (misure di sviluppo, `dati/filo_prove_finali.txt`):
+
+| | prima versione | 6.7 |
+|---|---|---|
+| fuori dagli argomenti di ConvMix, cosa giusta (1078 dialoghi costruiti) | 75,0% | **94,0%** |
+| fuori dagli argomenti, cosa sbagliata | 14,5% | **0** |
+| domande intere vere in fila (887, quelle di P5), riscritte per errore | 2,8% | **0,2%** |
+| domande intere di salute in fila (60), riscritte per errore | 16,7% | **0** |
+| domande intere in fila (3850, sviluppo), riscritte per errore | 2,8% | **0,6%** |
+| scelta giusta su ConvMix, sviluppo | 55,0% | 53,7% |
+
+- La prima versione aveva imparato che pittori, città e nazioni non sono mai la risposta («Chi è Rembrandt?» … «Waar is hij geboren?» → Victor Hugo), e prendeva domande intere per domande di seguito («what is ibuprofen?» dopo una domanda di salute).
+- La prova sui generi usa frasi mie, diverse da quelle di addestramento, e nomi presi a caso: dice se la rete generalizza, non quanto è brava con persone vere.
+- La prima colonna è misurata con il codice e i pesi del commit `bbc20e6`.
 
 ## 4. La rete di contesto accanto alla rete a impulsi
 GRU di 128 neuroni (70.251 pesi, `js/contesto670.js`): legge tutti i livelli della frase fin qui, non solo l'ultimo, e prevede il successivo. Addestrata sulle 87.452 frasi della rete a impulsi.
@@ -42,7 +76,8 @@ GRU di 128 neuroni (70.251 pesi, `js/contesto670.js`): legge tutti i livelli del
 | livello successivo | log-verosimiglianza | giusto |
 |---|---|---|
 | 6.6, rete a impulsi, test | −1,293 | 49,8% |
-| rete di contesto, test | −1,132 | 57,3% |
+| **6.7, rete di contesto con peso 0,85, test** | **−1,138** | **57,2%** |
+| solo rete di contesto, test | −1,132 | 57,3% |
 
 Il test era già stato usato per la 6.5.2 e per calcolare questo tetto: è un controllo, non una prova cieca. Nella pagina la rete di contesto pesa 0,85: 1 sarebbe meglio di 3 millesimi sullo sviluppo, ma toglierebbe ogni voce a ciò che la rete a impulsi impara dal vivo. Lo stato di Joi (cautela, energia) si aggiunge dopo, a piena forza: da «tesa» le cautele restano (9% dei piani nella 6.6, 11% nella 6.7). Nella pagina dà gli stessi numeri di PyTorch (`prove/contesto_js.js`, scarto 4·10⁻⁶).
 
@@ -54,6 +89,7 @@ Il test era già stato usato per la 6.5.2 e per calcolare questo tetto: è un co
 - Le domande di seguito delle sei lingue sono traduzioni automatiche: nessun madrelingua le ha riviste.
 - Il filo capisce le cose nominate, non i fatti: «e quello dopo?» o «perché?» restano fuori.
 - L'errore più frequente è scegliere la cosa sbagliata fra due vicine (l'autore invece del libro). La risposta dice sempre di chi parla, così si vede.
+- Su nazioni e città una domanda di seguito su tre o quattro resta com'è («Quanti abitanti ha?»): allora Joi risponde come nella 6.6.
 
 ## Rifare tutto
 ```
@@ -61,9 +97,11 @@ sh strumenti/compila670.sh                                                     #
 python3 strumenti/brano670.py <pagina 6.6> brano670.js                         # il codice del Brain, vecchio e nuovo, per le prove in Node
 node prove/scala670.js brano670.js conversazione.json uscita 67 3              # stati e segnali; poi joi65/prove/reti_66/an.py
 python3 strumenti/contesto670.py <cartella>                                    # rete di contesto
-python3 strumenti/traduci_filo.py …; python3 strumenti/filo_sole.py …; node prove/estrai_filo.js …; node prove/indizi_filo.js …
-BRAIN=0 GIRI=8 H=64 python3 strumenti/filo_modello.py <cartella> it,en,es,fr,de,nl,pt 3
-H=64 SOGLIA=0.3 python3 strumenti/filo_esporta.py <cartella> modello_0.pt dati/filo670.bin.gz
+python3 strumenti/traduci_filo.py …; python3 strumenti/filo_sole.py …; python3 strumenti/filo_catene.py <dati>; node strumenti/filo_luoghi.js <dati>
+node prove/estrai_filo.js …; node prove/indizi_filo.js …; node strumenti/filo_generici.js <cartella> <cartella>/generici.json
+BRAIN=0 GIRI=8 H=64 MIN_TIPO=1000 CADE=.3 NOME=_E python3 strumenti/filo_modello.py <cartella> it,en,es,fr,de,nl,pt 3
+TIPI=<cartella>/tipi_E.json H=64 SOGLIA=0.2 python3 strumenti/filo_esporta.py <cartella> modello_0_E.pt dati/filo670.bin.gz
+node prove/filo_generi.js dati/filo670.bin.gz 14; node prove/filo_intere.js dati/filo670.bin.gz <domande intere.json>
 python3 strumenti/pagina670.py <pagina 6.6> <uscita.html> dati/filo670.bin.gz
 node prove/dialogo670.js <pagina> uscita.json; node prove/migrazione670.js <pagina 6.6> <pagina 6.7> uscita.json
 node ../lettore/prove/pagina_v659.js <pagina> uscita.json <frasi>…; node prove/confronta_pagine.js uscita66.json uscita67.json
