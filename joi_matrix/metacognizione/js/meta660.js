@@ -7,7 +7,7 @@
   'use strict';
   const MAC = root.JoiMAC.MutualAdaptiveCalibrationV2, AGENTI = ['scelta', 'lettoreGrande', 'lettorePiccolo', 'brani', 'campata', 'trovatore', 'grafo', 'tipo', 'fatti'], GENERI = ['persona', 'luogo', 'opera', 'numero', 'data', 'altro', 'fatto', 'dato'], LINGUE = ['it', 'en', 'es', 'fr', 'de', 'nl', 'pt'];
   // opzioni di MAC scelte sulla validazione (PROTOCOLLO.md). Memoria lunga perché l'esperienza è ferma; contesto per genere di domanda e per chi dà l'esito, così ciò che dice la persona pesa subito, ma solo sul genere di cui parla
-  const OPZIONI = { contextFeatures: ['genere', 'chi'], windowSize: 6000, calibrationWindow: 6000, contextWindow: 1500, recencyHalfLife: 4000, peerTemperature: .01, peerInfluence: 1, maxPeerInfluence: 1, minContextSamples: 10, minContextMetaSamples: 10, minContextWeightSamples: 10 }, FERMO = 12, TETTO = .85, MAX_DIARIO = 400;
+  const OPZIONI = { contextFeatures: ['genere', 'chi'], windowSize: 6000, calibrationWindow: 6000, contextWindow: 1500, recencyHalfLife: 4000, peerTemperature: .01, peerInfluence: 1, maxPeerInfluence: 1, minContextSamples: 10, minContextMetaSamples: 10, minContextWeightSamples: 10 }, FERMO = 20, TETTO = .85, MAX_DIARIO = 400;
   class Motore extends MAC { observe(t, y) { this.zitto = true; try { return super.observe(t, y); } finally { this.zitto = false; } } getReport() { return this.zitto ? null : super.getReport(); } }      // il resoconto si calcola solo quando serve
   const sg = x => 1 / (1 + Math.exp(-x)), c01 = x => Math.max(0, Math.min(1, x)), lo = p => { const q = Math.max(.005, Math.min(.995, p)); return Math.log(q / (1 - q)); };
   // ---------- che genere di cosa si chiede: dalla testa che riconosce i tipi, quindi uguale in tutte le lingue ----------
@@ -44,7 +44,7 @@
     const b = m.predict(s, { genere: g, chi: 'studio' }), base = sg(.5 * lo(b.probability) + .5 * lo(prima)); if (chi === 'studio') return { p: base, base, prima, genere: g, s, token: b.token, d: b, n: 0 };
     const n = personali(m, g); m.pending.delete(b.token); const r = m.predict(s, { genere: g, chi: 'utente' }), w = FERMO / (FERMO + n); let p = n ? sg(w * lo(base) + (1 - w) * lo(r.probability)) : base; if (p > base && base < TETTO) p = Math.max(base, Math.min(p, TETTO - .001)); return { p, base, prima, genere: g, s, token: r.token, d: n ? r : b, n };
   }
-  let motore = null, carico = null, salvato = null, ultimo = null, detto = null, tieni = false, acceso = true; const stato = { giudicate: 0, esiti: 0, cambiate: 0, ms: 0, errore: null }, diario = [];
+  let motore = null, carico = null, salvato = null, ultimo = null, detto = null, tieni = false, acceso = true; const recenti = [], stato = { giudicate: 0, esiti: 0, ms: 0, errore: null }, diario = [];
   function prepara() { if (!carico) carico = root.JoiSFT.blocco('j660_esperienza').then(async u => { const m = allarga(u); if (salvato) { let k = 0; for (const e of salvato) { applica(m, e); if (++k % 15 === 0) await new Promise(r => setTimeout(r, 0)); } } motore = m; return m; }).catch(e => { carico = null; stato.errore = String(e && e.message || e); throw e; }); return carico; }
   const applica = (m, e) => { try { const r = valuta(m, e.s, e.g, .5); m.observe(r.token, e.y); diario.push(e); if (diario.length > MAX_DIARIO) diario.shift(); } catch (x) { console.warn('meta660: esito salvato non leggibile', x); } };
   /** chiamata da cerca659 dopo aver trovato le risposte: rivede la fiducia della lettura (a.f) e del fatto (f) */
@@ -52,12 +52,13 @@
     if (!acceso || !g.length && !fatti) return null; const t0 = performance.now(); let m; try { m = await prepara(); } catch (e) { console.warn('meta660', e); return null; } const Sc = root.JoiScelta, a = g[0], o = { testo, lettura: null, fatto: null };
     if (a) { const T = Sc.tipi(r.Q.h); o.lettura = valuta(m, stime(a, fatti ? ff : null, fatti ? Sc.accordo(fatti, a.t) : 0), genere(T, Sc.rel()), a.f); }
     if (fatti) { const y = g.find(x => Sc.accordo(fatti, x.t) === 1); o.fatto = valuta(m, stimeFatto(ff, y, a ? a.f : null), Sc.DATATI.has(fatti.intento) ? 'dato' : 'fatto', ff); }
-    ultimo = o; stato.giudicate++; for (const k of m.pending.keys()) { if (m.pending.size <= 60) break; m.pending.delete(k); } stato.ms = performance.now() - t0; return { a: a ? { ...a, f0: a.f, f: o.lettura.p } : undefined, f: o.fatto ? o.fatto.p : ff };
+    ultimo = o; recenti.push(o); if (recenti.length > 20) recenti.shift(); stato.giudicate++; for (const k of m.pending.keys()) { if (m.pending.size <= 60) break; m.pending.delete(k); } stato.ms = performance.now() - t0; return { a: a ? { ...a, f0: a.f, f: o.lettura.p } : undefined, f: o.fatto ? o.fatto.p : ff };
   }
   /** la risposta mostrata è quella appena giudicata? (fonte: l'oggetto dato da cerca659) */
   function detta(fonte, conv) {
-    if (tieni) { tieni = false; return detto; } detto = null; if (!fonte || !ultimo || fonte.risposta === undefined || !['sicura', 'incerta', 'debole'].includes(fonte.livello)) return null;
-    const x = fonte.intento !== undefined ? ultimo.fatto : ultimo.lettura; return detto = x ? { ...x, conv, lingua: fonte.lingua, livello: fonte.livello, esito: null } : null;
+    if (tieni) { tieni = false; return detto; } detto = null; if (!fonte || fonte.risposta === undefined || !['sicura', 'incerta', 'debole'].includes(fonte.livello)) return null;
+    // cerca659 ricorda le ultime risposte: la stima giusta è quella con la stessa fiducia, non per forza l'ultima
+    const k = fonte.intento !== undefined ? 'fatto' : 'lettura', o = recenti.findLast(o => o[k] && o[k].p === fonte.fiducia); return detto = o ? { ...o[k], conv, lingua: fonte.lingua, livello: fonte.livello, esito: null } : null;
   }
   /** la persona dice se la risposta era giusta (1) o sbagliata (0) */
   function esito(x, y) { if (!x || x.esito !== null || !motore || !motore.pending.has(x.token)) return false; motore.observe(x.token, y); x.esito = y; stato.esiti++; diario.push({ s: x.s, g: x.genere, y }); if (diario.length > MAX_DIARIO) diario.shift(); return true; }
