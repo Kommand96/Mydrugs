@@ -1,0 +1,4 @@
+// la rete di contesto della pagina dà gli stessi numeri di PyTorch: node contesto_js.js contesto670.b64 riferimento.json. GPL-3.0.
+const fs=require('fs'),D=__dirname+'/../js/',[B,R]=process.argv.slice(2),t=fs.readFileSync(D+'contesto670.js','utf8').replace('@CONTESTO@',()=>fs.readFileSync(B,'utf8'));
+const E=new Function("const NUCLEO670='"+fs.readFileSync(D+'nucleo670.b64','utf8').trim()+"',LCN_IDX={};"+t+';return Contesto670;')(),n=new E(),r=JSON.parse(fs.readFileSync(R));let m=0,k=0;const t0=performance.now();
+r.X.forEach((f,i)=>{n.da_capo();for(let t=0;t<f.length;t++){const o=n.passo(f[t][0],f[t][1]);if(t&&!f[t][0]){break;}k++;o.forEach((v,c)=>{if(v>-Infinity)m=Math.max(m,Math.abs(v-r.z[i][t][c]));});}});console.log(k,'passi, scarto massimo',m,'·',((performance.now()-t0)/k).toFixed(3),'ms per passo',m<1e-4?'OK':'DIVERSO');

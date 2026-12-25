@@ -52,3 +52,17 @@ def innesti_pagina():
      "    if (!s || (s.k || s.d) !== this.k || !Array.isArray(s.V) || !s.V.length || s.V.length > SERIE.length || s.V[0].length !== this.n) return false;\n    if (s.d !== this.d) s.V = s.V.map(v => v.map((x, i) => i < this.k ? 0 : x));   // 6.7: il Brain ha altri neuroni: si azzerano solo i pesi della sua vista, ciò che ha imparato su registri, rami e lunghezze resta\n"),
     ("    ['neuroni del Brain (6.5.1)', brain ? brain.d + ' (ingresso ' + brain.inputDim + ')'", "    ['neuroni del Brain (6.7)', brain ? (brain.d + BRAIN670.mem) + ': ' + brain.d + ' di adesso, ' + BRAIN670.mem + ' di memoria (ingresso ' + brain.inputDim + ')'"),
     ]
+def innesti_contesto():
+    """la rete di contesto nella catena semi-markoviana"""
+    js = rd('js', 'contesto670.js').replace('@CONTESTO@', rd('dati', 'contesto670.b64').strip())
+    return [
+    ("class SemiMarkovLanguageEngine {\n", js + "class SemiMarkovLanguageEngine {\n"),
+    ("  transitionDistribution(from,z,nb) {\n", "  transitionDistribution(from,z,nb,lp) {\n    // lp (6.7): la previsione della rete di contesto, che ha letto la frase fin qui\n"),
+    ("    const logits=items.map(([to,count])=>{\n      let bias=0;\n", "    let base=items.map(([to,count])=>Math.log(count+0.25)+(nb && to!==from && nb[to]!==undefined ? nb[to] : 0));\n    if(lp) base=contestoNellaCatena670(items.map(x=>x[0]),base,from,lp);\n    const logits=items.map(([to],i)=>{\n      let bias=0;\n"),
+    ("      if(nb && to!==from && nb[to]!==undefined) bias+=nb[to];\n      return Math.log(count+0.25)+bias;\n", "      return base[i]+bias;\n"),
+    ("  sampleNextUnit(from,z,nb) {\n    const dist=this.transitionDistribution(from,z,nb);", "  sampleNextUnit(from,z,nb,lp) {\n    const dist=this.transitionDistribution(from,z,nb,lp);"),
+    ("    if(net) net.beginPlan();\n    try {\n", "    if(net) net.beginPlan();\n    const ctx=reteContesto670().da_capo(); ctx.passo(0,0); let lp=null;   // 6.7\n    try {\n"),
+    ("        const next=this.sampleNextUnit(current,z,nb);\n", "        const next=this.sampleNextUnit(current,z,nb,lp);\n"),
+    ("        if(next==='END') { current='START'; nb=null; if(net)", "        if(next==='END') { current='START'; nb=null; lp=null; ctx.da_capo().passo(0,0); if(net)"),
+    ("        const d=this.sampleDuration(next,z);\n", "        const d=this.sampleDuration(next,z); lp=ctx.passo(LCN_IDX[next],d);\n"),
+    ]

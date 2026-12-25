@@ -1,0 +1,5 @@
+# scrive le reti di filo_modello.py nel blocco della pagina (intestazione JSON + float32): python3 filo_esporta.py cartella modello_0.pt uscita.bin.gz [soglia]. GPL-3.0.
+import sys, json, gzip, struct, numpy as np, torch; CART, MOD, OUT = sys.argv[1:4]; import sys as s; s.argv = ['x', CART, 'en']; import os; s.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from filo_modello import REL
+S = torch.load(MOD); N = [('t', 't.weight'), ('v', 'v.weight'), ('bv', 'v.bias'), ('c0', 'c.0.weight'), ('bc0', 'c.0.bias'), ('c1', 'c.3.weight'), ('bc1', 'c.3.bias'), ('n0', 'n.0.weight'), ('bn0', 'n.0.bias'), ('n1', 'n.2.weight'), ('bn1', 'n.2.bias')]
+m = json.dumps(dict(tipi=json.load(open(f'{CART}/tipi.json')), rel=REL, reti=len(S), forme=[[a, int(S[0][b].numel())] for a, b in N], soglia=float(os.environ.get('SOGLIA', 0.5)))).encode(); w = np.concatenate([x[b].numpy().astype('<f4').ravel() for x in S for _, b in N])
+gzip.open(OUT, 'wb', 9).write(struct.pack('<I', len(m)) + m + w.tobytes()); print(len(w), 'pesi', os.path.getsize(OUT), 'byte')
