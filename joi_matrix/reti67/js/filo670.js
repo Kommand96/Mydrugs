@@ -6,7 +6,7 @@
 (function (root) {
   'use strict';
   const J = () => root.JoiLettura, NX = 22, NQ = 6, NV = 192; let P = null, REL = null, GENERICI = new Set(); const FILO = new Map(), CFG = { soglia: 0.5,      // si riscrive quando P(si regge da sola) è sotto la soglia
-     turni: 12, lontano: 2, forte: 5, soglia2: .5, corta: 8, debole: 4 };
+     turni: 12, lontano: 2, forte: 5 };
   /** pesi: { tipi: {nome: posto}, nx, reti: [{ t, v, bv, c0, bc0, c1, bc1, n0, bn0, n1, bn1 }] } in Float32Array per righe */
   function usa(p, rel) { P = p; REL = rel; }
   /** blocco j670_filo: lunghezza dell'intestazione (4 byte), intestazione JSON { tipi, rel, reti, forme }, poi i pesi in float32 */
@@ -70,12 +70,10 @@
   /** «chi ha scoperto la penicillina?»: una cosa comune che non è un ruolo né un genere («l'autore», «la capitale», «il film»: strumenti/filo_generici.js) è l'argomento, e la domanda si regge da sola */
   const richiama = (t, l) => { const L = LISTE[l] || {}; return ['sogg', 'poss', 'di'].some(k => L[k] && r(L[k]).test(t)) || !!(LI[l] && r(LI[l]).test(t)); };      // un pronome, un possessivo, «lì»
   const argomento = (t, l, dom) => !richiama(t, l) && dom.some(x => !x.propri && x.s >= CFG.forte && !dom.some(y => y.s >= 3 && y.i < x.j && x.i < y.j && GENERICI.has(y.q)));
-  /** «quanti abitanti ha?», «in che continente si trova?»: corta, nessun nome e nessuna cosa che possa fare da argomento */
-  const senzaArgomento = (t, dom) => (t.match(/[\p{L}\p{N}]+/gu) || []).length <= CFG.corta && !/\d/.test(t) && !dom.some(x => x.s >= CFG.debole && (x.propri || !dom.some(y => y.s >= 3 && y.i < x.j && x.i < y.j && GENERICI.has(y.q))));
   /** legge la domanda insieme ai turni di prima: { e, nome, p, testo, varianti } se parla di una cosa già nominata, altrimenti null */
   async function leggi(testo, l, T, u) {
     if (!P || !T.length) return null; u = u || await J().capisci(testo); const dom = cerca(testo, l); if (definizione(testo, l, dom) || argomento(testo, l, dom)) return { e: null, p: 1, sola: 1, dom }; const C = candidati(T, { dom }, u.A, u.H); if (!C.length) return null; const mx = X => X.reduce((s, x) => Math.max(s, x.s), 0);
-    const q = [mx(dom) / 8, mx(dom.filter(x => x.propri)) / 8, dom.length / 8, u.sa, testo.split(/\s+/).filter(Boolean).length / 10, T.length === 1 ? 1 : 0], p = scegli(C, q, u.v); let k = 1; for (let i = 2; i < p.length; i++) if (p[i] > p[k]) k = i; if (p[0] >= (senzaArgomento(testo, dom) ? CFG.soglia2 : CFG.soglia)) return { e: null, p: p[0], sola: p[0], dom };
+    const q = [mx(dom) / 8, mx(dom.filter(x => x.propri)) / 8, dom.length / 8, u.sa, testo.split(/\s+/).filter(Boolean).length / 10, T.length === 1 ? 1 : 0], p = scegli(C, q, u.v); let k = 1; for (let i = 2; i < p.length; i++) if (p[i] > p[k]) k = i; if (p[0] >= CFG.soglia) return { e: null, p: p[0], sola: p[0], dom };
     const c = C[k - 1], g = dom.find(x => scheda(c.e).t.some(y => y.split(':')[1] === String(x.q))); return { e: c.e, nome: c.lab, p: p[k], sola: p[0], dom, sa: u.sa, varianti: riscrivi(testo, l, c.lab, g ? g.j : 0) };
   }
   /** il grafo dei fatti sa già rispondere alla domanda com'è, e la domanda non ha pronomi: si regge da sola */
@@ -103,5 +101,5 @@
   const chiede = (t, l) => /[?？]\s*$/.test(t.trim()) || !!(root.JoiSapere && root.JoiSapere.chiede && root.JoiSapere.chiede(t));
   const linea = () => { const u = CFG.ultimo; return !P ? 'si carica alla prima domanda di seguito' : u ? '«' + u.prima + '» letta come «' + u.dopo + '» (' + Math.round(100 * u.p) + '%)' : 'l’ultima domanda si reggeva da sola'; };
   const dimentica = c => c === undefined ? FILO.clear() : FILO.delete(c);
-  root.JoiFilo = { senzaArgomento, definizione, argomento, richiama, risposta, persone, usa, daBlocco, prepara, linea, completa, osserva, dimentica, leggi, riscrivi, candidati, scegli, cerca, suo, filo, CFG, pronto: () => !!P, serializza: () => [...FILO.entries()].slice(-20), ripristina: x => { FILO.clear(); for (const [k, v] of x || []) FILO.set(k, v); } };
+  root.JoiFilo = { definizione, argomento, richiama, risposta, persone, usa, daBlocco, prepara, linea, completa, osserva, dimentica, leggi, riscrivi, candidati, scegli, cerca, suo, filo, CFG, pronto: () => !!P, serializza: () => [...FILO.entries()].slice(-20), ripristina: x => { FILO.clear(); for (const [k, v] of x || []) FILO.set(k, v); } };
 })(typeof window !== 'undefined' ? window : globalThis);
