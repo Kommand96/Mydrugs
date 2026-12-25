@@ -8,6 +8,11 @@ def leggi(l, s):
     for f in sorted(glob.glob(f'{CART}/{l}_{s}.[0-3].jsonl')):
         for a, b in zip(open(f), open(f.replace('.jsonl', '.ind'))): r = json.loads(a); r['C'] = json.loads(b)['C']; r['L'] = l; R.append(r)
     return R
+def luoghi(l, s):
+    """dialoghi su nazioni, città, persone di ogni mestiere, aziende (filo_luoghi.js): ciò che ConvMix non ha"""
+    R = [json.loads(a) for f in sorted(glob.glob(f'{CART}/luoghi_{l}_{s}.[0-9].jsonl')) for a in open(f)]
+    for r in R: r['C'] = [{} for _ in r['T']]; r['L'] = l
+    return R
 def catene(l, s):
     """domande intere una dopo l'altra (filo_catene.py): nessuna parla di quella di prima"""
     R = [json.loads(a) for f in sorted(glob.glob(f'{CART}/catene_{l}_{s}.[0-9].jsonl')) for a in open(f)]
@@ -152,10 +157,10 @@ def unisci(V):
     return O
 def lavoro(a):
     global TIPI
-    l, sc, tipi = a; TIPI = tipi; torch.set_num_threads(1); R = leggi(l, 'train'); O = crea(R, sc, 1, sole(l, 'train'), catene(l, 'train')); X = fascio(O); X[2] = X[2].to(torch.uint8); X[1] = X[1] if os.environ.get('BRAIN', '1') == '1' else X[1][:, :1]; return [x.numpy() for x in X], [x['k'][0] % 2 for x in O]      # i dati di tutte le lingue stanno in memoria insieme: numeri piccoli in un byte, indizi del Brain solo se servono
+    l, sc, tipi = a; TIPI = tipi; torch.set_num_threads(1); R = leggi(l, 'train') + luoghi(l, 'train'); O = crea(R, sc, 1, sole(l, 'train'), catene(l, 'train')); X = fascio(O); X[2] = X[2].to(torch.uint8); X[1] = X[1] if os.environ.get('BRAIN', '1') == '1' else X[1][:, :1]; return [x.numpy() for x in X], [x['k'][0] % 2 for x in O]      # i dati di tutte le lingue stanno in memoria insieme: numeri piccoli in un byte, indizi del Brain solo se servono
 def decidi_l(a):
     global TIPI
-    l, S, tipi, brain, s = a; TIPI = tipi; torch.set_num_threads(1); R = leggi(l, s); Ms = []
+    l, S, tipi, brain, s = a; TIPI = tipi; torch.set_num_threads(1); R = leggi(l, s) + (luoghi(l, s) if s == 'train' else []); Ms = []
     for x in S: M = Rete(NX, 6, brain); M.load_state_dict(x); Ms.append(M.eval())
     if s == 'train':
         sc = {}
@@ -166,7 +171,7 @@ def decidi_l(a):
     if Z:
         with torch.no_grad(): X = fascio(Z); z = (sum(torch.softmax(M(*X[:6]), 1) for M in Ms) / len(Ms)).numpy()
         for so in (.5, .3, .2, .1): v['sole'][so] = round(float(np.mean(z[:, 0] < so)), 4)      # riscritte per sbaglio, se si riscrive quando P(si regge da sola) < so
-    KA = catene(l, s); PK = decidi(Ms, KA) if KA else {}; v['catene'] = {so: round(float(np.mean([x[2] < so for x in PK.values()])), 4) for so in (.5, .3, .2, .1, .05)} if KA else {}      # domande intere in fila riscritte per sbaglio
+    LU = luoghi(l, s); v['luoghi'] = voto(LU, decidi(Ms, LU))['giusto_legato'] if LU else None; KA = catene(l, s); PK = decidi(Ms, KA) if KA else {}; v['catene'] = {so: round(float(np.mean([x[2] < so for x in PK.values()])), 4) for so in (.5, .3, .2, .1, .05)} if KA else {}      # domande intere in fila riscritte per sbaglio
     c = {so: [0, 0, 0] for so in (.5, .3, .2, .1, .05)}
     for n, r in enumerate(R):
         for i in range(1, len(r['T'])):
@@ -176,7 +181,7 @@ def decidi_l(a):
     json.dump({f'{n}_{i}': (int(P[(n, i)][0] in (oro(r, i, candidati(r, i)) or [])) if oro(r, i, candidati(r, i)) is not None else -1, round(P[(n, i)][1], 4), P[(n, i)][0] is not None) for n, r in enumerate(R) for i in range(1, len(r['T']))}, open(f'{CART}/esiti_{int(brain)}{NOME}_{l}_{s}.json', 'w'))
     v['riscritte'] = {so: (round(b / a, 3), round(d / max(1, b), 3)) for so, (a, b, d) in c.items()}; return l, v      # quota riscritta, quota giusta fra le riscritte
 if __name__ == '__main__':
-    from multiprocessing import get_context; GIRI = int(os.environ.get('GIRI', 6)); PO = get_context('spawn').Pool(4); TR = sum([leggi(l, 'train') for l in LINGUE], []); TIPI = vocab(TR); json.dump(TIPI, open(f'{CART}/tipi.json', 'w')); nt = len(TR); del TR
+    from multiprocessing import get_context; GIRI = int(os.environ.get('GIRI', 6)); PO = get_context('spawn').Pool(4); TR = sum([leggi(l, 'train') + luoghi(l, 'train') for l in LINGUE], []); TIPI = vocab(TR); json.dump(TIPI, open(f'{CART}/tipi.json', 'w')); nt = len(TR); del TR
     def dati(sc=None):
         V, lato = [], []
         for v, k in PO.imap(lavoro, [(l, sc and sc[l], TIPI) for l in LINGUE], 1): V.append([torch.from_numpy(x) for x in v]); lato += k
