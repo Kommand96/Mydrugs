@@ -1,0 +1,3 @@
+/* provvisorio: da punteggi dei tipi a sei generi di domanda */
+module.exports = QID => { const G = { persona: [5, 215380], luogo: [6256, 3624078, 515, 1549591, 1093829, 35657, 8502, 4022, 5107, 23442, 82794, 9430, 23397], opera: [11424, 7725634, 482994, 134556, 7889, 5398426, 105543609, 47461344], numero: [-1, -3], data: [-2], }, ix = Object.fromEntries(Object.entries(G).map(([k, v]) => [k, v.map(q => QID.indexOf(q)).filter(i => i >= 0)])), noti = new Set(Object.values(ix).flat()); const squadre = [17156793, 13393265, 13027888, 476028, 4498974, -4].map(q => QID.indexOf(q)).filter(i => i >= 0); ix.altro = squadre;
+  return T => { let m = -99, k = 'altro'; for (const [n, v] of Object.entries(ix)) for (const i of v) if (T[i] > m) { m = T[i]; k = n; } return k; }; };

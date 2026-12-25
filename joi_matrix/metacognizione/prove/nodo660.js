@@ -1,0 +1,15 @@
+/* Joi 6.6 — fa girare in Node i moduli veri della pagina (fatti, lettura, cerca659 con gli innesti della 6.6), senza browser. GPL-3.0.
+ * I blocchi della pagina si leggono dai file da cui è costruita; i modelli girano nello stesso WebAssembly, un filo solo. */
+'use strict'; const fs = require('fs'), path = require('path'), zlib = require('zlib'), vm = require('vm'), Q = path.join(__dirname, '..', '..'), { Motore, V, D } = require('../../lettore/prove/nodo659.js');
+const vere = require('../../vere/prove/nodo.js'), gira = (f, trasforma = s => s) => vm.runInThisContext(trasforma(fs.readFileSync(path.join(Q, f), 'utf8')), { filename: f }), u8 = b => { const u = new Uint8Array(b.length); u.set(b); return u; };
+const file = id => { const n = id.replace('j659_', ''); if (n === 'motore_r') return fs.readFileSync(path.join(V, 'mini_r.wasm')); if (n === 'motore_s') return fs.readFileSync(path.join(V, 'mini_s.wasm')); for (const e of ['.json.gz', '.bin.gz']) { const p = path.join(D, n + e); if (fs.existsSync(p)) return zlib.gunzipSync(fs.readFileSync(p)); } throw new Error('manca ' + id); };
+globalThis.JoiSFT.blocco = async id => id.startsWith('j658_') ? vere.leggi(id.replace('j658_', '') + '.bin.gz') : u8(file(id));
+const nodo = p => { const f = fs.openSync(p, 'r'), n = fs.fstatSync(f).size; return { childNodes: [1], firstChild: { substringData: (i, k) => { const a = i / 4 * 3, b = Math.min(n, a + k / 4 * 3), x = Buffer.alloc(Math.max(0, b - a)); fs.readSync(f, x, 0, x.length, a); return x.toString('base64'); } } }; }, nodi = {};
+globalThis.document = globalThis.document || { getElementById: id => { if (nodi[id]) return nodi[id]; const n = id.replace('j659_', ''); if (id === 'j659_lettoreg') return {}; const p = path.join(D, n + '.bin'); return fs.existsSync(p) ? (nodi[id] = nodo(p)) : null; } };
+class Uno extends Motore { constructor() { super(); } async avvia() {} async modello(n, u, m) { super.modello(n, u, m); } }
+gira('lettore/js/domande659.js'); globalThis.JoiMotore = { Motore: Uno, scegli: r => r };
+const innesti = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'strumenti', 'innesti660.json'))), innesta = n => s => { for (const [a, b] of innesti[n]) { if (s.split(a).length !== 2) throw new Error('innesto: ' + a.slice(0, 60)); s = s.replace(a, () => b); } return s; };
+gira('lettore/js/scelta659.js', innesta('scelta659')); gira('lettore/js/cerca659.js', innesta('cerca659'));
+/** mette MAC e la metacognizione, come nella pagina */
+const conMeta = dati => { const m = { exports: {} }; new Function('module', 'exports', fs.readFileSync(path.join(Q, 'metacognizione/js/mac2.js'), 'utf8'))(m, m.exports); globalThis.JoiMAC = m.exports; gira('metacognizione/js/meta660.js'); if (dati) { const prima = globalThis.JoiSFT.blocco; globalThis.JoiSFT.blocco = async id => id === 'j660_esperienza' ? u8(zlib.gunzipSync(fs.readFileSync(dati))) : prima(id); } return globalThis.JoiMeta; };
+module.exports = { J: globalThis.JoiLettura, C: globalThis.JoiCerca, F: globalThis.JoiFatti, Sc: globalThis.JoiScelta, gira, conMeta, V, D, Q };

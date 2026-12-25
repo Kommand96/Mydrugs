@@ -14,4 +14,4 @@ function carica(lingue, cosa = {}) {
   if (globalThis.JoiVoci && cosa.voci) for (const l of lingue) if (fs.existsSync(path.join(D, `voci_${l}.bin.gz`))) { const f2 = fs.openSync(path.join(D, `vocit_${l}.bin`), 'r'); globalThis.JoiVoci.usa(l, gz(`voci_${l}.bin.gz`), { leggi: async (a, b) => { const x = Buffer.alloc(b - a); fs.readSync(f2, x, 0, b - a, a); return u8(x); } }); }
   const m = new Motore(); m.modello('trovatore', gz('trovatore.bin.gz'), 256); if (cosa.lettore) { m.modello('lettore', gz('lettore.bin.gz'), 256); if (cosa.lettore > 1 && fs.existsSync(path.join(D, 'lettoreg.bin.gz'))) m.modello('lettoreg', gz('lettoreg.bin.gz'), 256); } J.usa.motore(m); return J;
 }
-module.exports = { J, carica, gz, V, D };
+module.exports = { J, carica, gz, V, D, Motore };

@@ -1,0 +1,13 @@
+/* Joi 6.6 — quanto serve imparare dopo: MAC parte con l'esperienza (validazione Mintaka) e incontra domande di un altro genere (MKQA, fatte a Google), con o senza esito. GPL-3.0.
+ * Uso: node adatta.js <configurazioni.json> <dati.jsonl> <filtro esperienza> <filtro nuovo> [quota di domande con esito] */
+'use strict'; const fs = require('fs'), { Mac, AG, misura, sg } = require('./mac_sviluppo.js'), [, , cf, dati, fa, fb, quota = 1] = process.argv, QID = require('./tipi404.json'), GR = require('./famiglie.js')(QID), D = dati.split(',').flatMap(f => fs.readFileSync(f, 'utf8').trim().split('\n').map(x => JSON.parse(x))).filter(x => x.g && x.g.length); for (const d of D) d.genere = GR(d.T);
+let s = 5; const caso = () => (s = Math.imul(s ^ s >>> 15, 0x2c1b3c6d) + 0x297a2d39 | 0, (s >>> 0) / 4294967296), mesc = X => X.map(x => [caso(), x]).sort((a, b) => a[0] - b[0]).map(x => x[1]), FA = eval('d=>' + fa), FB = eval('d=>' + fb), A = mesc(D.filter(FA)), B = mesc(D.filter(FB)), vede = B.map(() => caso() < quota), y = B.map(x => x.g[0].ok), f = B.map(x => x.g[0].f);
+const lo = p => Math.log(Math.max(.005, Math.min(.995, p)) / (1 - Math.max(.005, Math.min(.995, p)))), mix = P => P.map((p, i) => sg(.5 * lo(p) + .5 * lo(f[i]))), f3 = m => Object.entries(m).map(([k, v]) => k + ' ' + v.toFixed(4)).join('  ');
+const dice = (n, P) => { const h = Math.floor(P.length / 2); console.log(n.padEnd(30), f3(misura(P, y)), '| seconda metà brier', misura(P.slice(h), y.slice(h)).brier.toFixed(4), 'media', (P.reduce((a, b) => a + b, 0) / P.length).toFixed(3)); };
+console.log('esperienza', A.length, 'nuove', B.length, 'giuste', (y.reduce((a, b) => a + b, 0) / y.length).toFixed(3)); dice('fiducia 6.5.9', f);
+for (const [nome, { agenti, contesto = [], chi, nuovo, ...op }] of Object.entries(JSON.parse(fs.readFileSync(cf)))) {
+  const ops = { contextFeatures: contesto, ...op }, pr = x => { const o = {}; for (const a of agenti) { const v = AG[a](x.g[0]); if (v !== null && Number.isFinite(v)) o[a] = v; } return o; }, ctx = (x, u) => ({ genere: x.genere, fonte: x.g[0].v[5] ? 'scheda' : 'brano', chi: u ? 'utente' : 'studio' }); let m = new Mac(ops); for (const a of agenti) m.addAgent(a);
+  for (const x of A) { const r = m.predict(pr(x), ctx(x)); m.observe(r.token, x.g[0].ok); }
+  for (const impara of [false, true]) { const n = Mac.fromState({ ...m.exportState(), options: { ...m.options, ...nuovo } }), P = [];
+    let u = null; for (const [i, x] of B.entries()) { const r = n.predict(pr(x), ctx(x, 1)); P.push(r.probability); if (impara && vede[i]) n.observe(r.token, y[i]); else n.pending.delete(r.token); } dice(nome + (impara ? ' impara' : ' fermo'), P); dice('   +f', mix(P)); }
+}
