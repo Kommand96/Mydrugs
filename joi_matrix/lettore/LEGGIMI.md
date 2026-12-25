@@ -32,25 +32,38 @@ Domande di prova di persone vere (MKQA, Mintaka, Natural Questions), quelle diff
 | **P2**, mai viste | 786 | 21 (2,7%) | **214 (27,2%)** |
 | **P1**, le stesse della 6.5.8 | 816 | 89 (10,9%) | **283 (34,7%)** |
 | **P3**, mai viste, tutte diverse | 1214 | 105 (8,6%) | **379 (31,2%)** |
+| **P4**, mai viste, **sulla versione consegnata** | 1150 | 88 (7,7%) | **352 (30,6%)** |
+| … di cui Mintaka, sei lingue | 850 | 74 (8,7%) | 309 (36,4%) |
+| … di cui domande fatte a Google, in inglese | 300 | 14 (4,7%) | 43 (14,3%) |
 | mie domande cieche, **lette a mano senza sapere la versione** | 210 | 99 | **111** |
 
-**Il 90% su tutte le domande difficili non è raggiunto, e con questi mezzi non è raggiungibile.** Con un conto più severo, che non premia gli elenchi di nomi, P1 passa da 41 a 214 e P2 da 4 a 175.
+**Il 90% su tutte le domande difficili non è raggiunto, e con questi mezzi non è raggiungibile.** Con un conto più severo, che non premia gli elenchi di nomi, P1 passa da 41 a 214, P2 da 4 a 175, P3 da 42 a 321, P4 da 30 a 294.
 
-**Quando Joi si dice sicura:** @SICURE@
+**Quando Joi si dice sicura** ha ragione circa 6 volte su 7, non 9 su 10: l'obiettivo del 90% non è raggiunto neanche qui.
+
+| prova | risposte sicure | giuste, conto automatico | giuste, lette a mano |
+|---|---|---|---|
+| P3, prima versione | 114 su 1214 domande | 97 (85%) | 95 (83%) |
+| **P4, versione consegnata** | 35 su 1150 domande | 28 (80%) | **30 (86%)**, intervallo 71–94% |
+
+- **Le soglie nuove l'hanno resa più prudente, non più precisa:** le risposte sicure sono scese dal 9% al 3% delle domande. Sui fatti di Wikidata ne ha giuste 21 su 23, su ciò che legge 9 su 12.
+- **I dubbi che dichiara sono onesti:** in P4 «non ne sono sicura, ma credo» è giusta nel 61% dei casi (195 su 318), «la più probabile che ho trovato» nel 27% (125 su 471).
 
 Le mie domande cieche, a mano: facili 62 → 63 su 70, più difficili 10 → 17 su 56, «perché» e «come» 27 → 31 su 84.
-Risposte lunghe in media 85–91 caratteri (prima 427–441), date in 3,5 secondi invece di 1,1 su quattro processori senza scheda grafica.
+Risposte lunghe in media 81–91 caratteri (prima 423–442), date in 3,5–3,8 secondi invece di 1,0–1,1 su quattro processori senza scheda grafica.
 
 ## Limiti
 - **«Perché» e «come»:** giuste 31 su 84.
 - **Superlativi e domande in due passi** («il secondo film più visto di…») restano le più sbagliate. Calcolare i superlativi sul grafo è stato provato: giusto una volta su quattro, scartato.
 - **I testi sono in inglese.** Se la risposta non è un nome, un numero o una data, può arrivare in inglese, fra virgolette e segnalata.
-- **Omonimi:** «Friday the 13th» può essere il film o il videogioco. In francese «l'argent» è sempre l'argento, mai il denaro; in inglese «mouse» può essere quello del computer.
-- **Le chiacchiere vengono da frasi di persone vere**, e Joi può dire «suono in una band» o «vivo in Michigan»: era già così nella 6.5.5.
+- **Le domande che si fanno a Google** («who plays dylan in daddy's home 2») vanno peggio delle altre: 14% giuste. A una su tre risponde «non lo so».
+- **Cariche, età e primati possono essere vecchi:** vengono da una copia di Wikidata. In P4 il primo ministro iracheno era quello di prima, cambiato nel maggio 2026.
+- **Omonimi:** «Friday the 13th» può essere il film o il videogioco. In francese «l'argent» è sempre l'argento, mai il denaro; in spagnolo «ratón» è quello del computer, non l'animale.
+- **Le chiacchiere vengono da frasi di persone vere**, e Joi può dire «suono in una band» o «vivo in Michigan»: era già così nella 6.5.8.
 - **Le regole di crisi scattano anche su qualche domanda di cultura:** a «quale canzone blues è associata ai suicidi?», in inglese, spagnolo e tedesco, Joi risponde con i numeri di aiuto. Meglio un allarme di troppo: le regole non sono state toccate.
 - **Le definizioni** portano a volte una frase in inglese, segnalata, quando la voce nella lingua manca o non dice che cos'è la cosa.
 - **Le risposte attese hanno difetti**, che contano contro Joi: età e popolazioni di anni fa, date diventate numeri, chiavi sbagliate.
-- **P2 è più dura del dovuto per un mio errore di scelta**, e la soglia di sicurezza tarata in validazione era troppo ottimista: per questo c'è P3. Tutto in `PROTOCOLLO.md`.
+- **P2 è più dura del dovuto per un mio errore di scelta**, e la soglia di sicurezza tarata in validazione era troppo ottimista: per questo ci sono P3 e P4. Tutto in `PROTOCOLLO.md`.
 - **Nessun madrelingua** ha controllato le frasi nelle altre lingue.
 - **La pagina pesa 2,14 GB** e, con tutte le lingue in uso, occupa fra 5 e 7 GB di memoria. Provata solo in Chromium su un computer; su un telefono non è pensabile.
 

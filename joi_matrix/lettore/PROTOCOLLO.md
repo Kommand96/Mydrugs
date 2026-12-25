@@ -194,3 +194,32 @@ P3 è fallita su tutti e due gli obiettivi: 31,2% giuste, sicure giuste 85%. Le 
 - pesi e soglie (`scelta.json`): sha256 `29b83ed22d377361e7a89c3b8a90b3015661b5a059843d8ea0693f17e2f9f6f4`; fatti 0,85, lettura 0,85, tace sotto 0,2;
 - domande (`p4.json`, 1150): sha256 `ed3c41f16fe6ef18ff1f92b1e82d2bc413904cbfaa5a5ca2ed8c85b09b7c9c92`, mai aperte.
 - P1, P2, P3 e le 210 cieche sono state misurate sulla versione congelata prima (sha256 `834f22b5…`), non su questa. Questa ha la fiducia nuova, le soglie nuove e le regole elencate qui sopra.
+
+### P4: risultato (24–25/12/2026)
+**1150 domande mai viste, una sola volta, sulla versione che si consegna. Giuste 352, il 30,6%** [28,0–33,3]; 294, il 25,6%, con il conto severo. Nessun errore di pagina.
+
+| parte | domande | 6.5.8 | 6.5.9 | conto severo, prima → ora |
+|---|---|---|---|---|
+| Mintaka, sei lingue | 850 | 74 (8,7%) | **309 (36,4%** [33,2–39,6]**)** | 26 → 258 |
+| Google (Natural Questions), solo inglese | 300 | 14 (4,7%) | **43 (14,3%** [10,8–18,8]**)** | 4 → 36 |
+| insieme | 1150 | 88 (7,7%) | **352 (30,6%)** | 30 → 294 |
+
+La 6.5.9 ne guadagna 290 e ne perde 26; la risposta media passa da 442 a 87 caratteri, l'attesa da 1,0 a 3,8 secondi. Per lingua, solo Mintaka, prima → ora: it 10 → 49 su 141, en 16 → 52 su 142, es 19 → 44 su 142, fr 8 → 56 su 141, de 13 → 52 su 142, pt 8 → 56 su 142.
+
+- **Obiettivo A:** su Mintaka 309 su 850 contro le 280 su 850 di P3. Gli intervalli si sovrappongono: può essere un piccolo passo avanti o il caso.
+- **Le domande di Google vanno molto peggio** (14,3%). Joi dice «non lo so» a 105 su 300. Alle 28 a cui dà un articolo invece di un nome risponde giusto una volta sola.
+
+| risposte sicure | quante | lette a mano (decide) | conto automatico | conto severo |
+|---|---|---|---|---|
+| tutte | 35, il 3,0% delle domande | 30, **85,7%** [70,6–93,7] | 28, 80,0% [64,1–90,0] | 28, 80,0% |
+| fatti di Wikidata | 23 | 21, 91,3% | 20, 87,0% | 20, 87,0% |
+| lette nei brani | 12 | 9, 75,0% | 8, 66,7% | 8, 66,7% |
+| senza ciò che cambia nel tempo | 29 | 25, 86,2% | 24, 82,8% | 24, 82,8% |
+
+- **Obiettivo B NON raggiunto:** 85,7%, non 90%. Con 35 risposte l'intervallo va da 71 a 94, quindi P4 non prova nemmeno che Joi stia sotto il 90%; ma il numero è quello.
+- **Le soglie nuove non hanno reso.** Le risposte sicure sono scese dal 9,4% delle domande (P3) al 3,0%, e la precisione è rimasta quella di prima (P3 a mano: 83–87%). La stima su P3 prometteva il 4,8% delle domande con l'89%.
+- **I cinque errori:** «who plays dylan in daddy's home 2» → Will Ferrell (è Owen Vaccaro); «the original steve mcgarrett» → l'attore della serie nuova; quanti libri ha scritto e illustrato Dr. Seuss → 60 (sono 45–47); in che anno è ambientato Red Dead Redemption 2 → l'anno in cui è uscito; il primo ministro dell'Iraq → quello di prima, cambiato nel maggio 2026. I primi quattro trascurano una parola della domanda («Dylan», «original», «illustrato», «ambientato»): tre sono letture, uno un fatto di Wikidata. Il quinto è un dato vecchio: la copia di Wikidata non aveva ancora il cambio.
+- **Due giuste per me e sbagliate per la chiave:** l'età di Julia Roberts (la chiave è di anni fa) e Jamie Dornan (chiave scritta male). Nessuna giusta per la chiave e sbagliata per me.
+- **Sulle 35 non sicure di controllo sono stato più severo del conto automatico** (10 giuste contro 15): i voti non sono di manica larga. Tre dubbi li ho sciolti in rete prima di votare: l'Iraq, Dr. Seuss, gli album di Billie Eilish. I voti erano nel repository (`0ea11d4`) prima di aprire i conti.
+- **La probabilità che Joi si dà è vicina al vero**, un po' ottimista: sulle 824 risposte con una probabilità, in media prevede 48% e ne azzecca 42%; scarto medio 6 punti. «Non ne sono sicura, ma credo» è giusta 195 volte su 318 (61%), «non lo so di preciso, la più probabile è» 125 su 471 (27%).
+- **La pagina si consegna così**, come scritto prima di lanciare la prova. P4 è consumata.
