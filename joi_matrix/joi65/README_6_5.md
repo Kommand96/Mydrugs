@@ -714,9 +714,10 @@ Tutto in `lettore/`, raccontato in `lettore/LEGGIMI.md`; protocollo e deviazioni
 
 - **Che cosa fa:** riconosce di che cosa si parla (Wikidata, sette lingue), cerca fra 879.555 brani della Wikipedia inglese con un codificatore addestrato qui, li fa leggere a due reti addestrate qui, sceglie la
   risposta e ne stima la probabilità. Estrae, non genera. Motore scritto in C e compilato in WebAssembly.
-- **Domande umane difficili:** P2, mai viste, **214 su 786** contro 21 della 6.5.8; P1 **283 su 816** contro 89; P3, mai viste e tutte diverse, **379 su 1214 contro 105**; P4, mai viste, sulla versione consegnata, **352 su 1150 contro 88**.
+- **Domande umane difficili:** P2, mai viste, **214 su 786** contro 21 della 6.5.8; P1 **283 su 816** contro 89; P3, mai viste e tutte diverse, **379 su 1214 contro 105**; P4, mai viste, con lo stesso lettore della versione consegnata, **352 su 1150 contro 88**.
   **Il 90% chiesto non è raggiunto su tutte le domande.**
-- **Quando si dice sicura:** P3 (prima versione) 97 su 114, l'85%; P4 (versione consegnata) 30 su 35 lette a mano, l'86% [71–94], 28 su 35 per il conto automatico. **Il 90% non è raggiunto.**
+- **Quando si dice sicura:** P3 (prima versione) 97 su 114, l'85%; P4 30 su 35 lette a mano, l'86% [71–94], 28 su 35 per il conto automatico. **Il 90% non è raggiunto.**
+- **Rete sulla salute**, subito dopo le regole di crisi: veleni, sintomi, gas, farmaci e dosi, neonati e gravidanza, animali. Al primo tentativo riconosce 34 frasi vere su 40. Nessun clinico l'ha vista.
 - **Mie 210 domande cieche, lette a mano:** 111 giuste contro 99. «Perché» e «come»: 31 su 84.
 - **Nella pagina vera:** nessun errore, mondo identico alla 6.5.8, crisi e dosi mortali invariate. 2,14 GB, 3,5–3,8 secondi a risposta su quattro processori, 5–7 GB di memoria con tutte le lingue in uso.
 

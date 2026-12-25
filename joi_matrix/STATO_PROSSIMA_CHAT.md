@@ -1,6 +1,6 @@
 # Stato del progetto Joi (MATRIX) — per riprendere nella prossima chat
 
-Aggiornato il 24/12/2026 (Joi 6.5.9) sul branch `claude/wizardly-volta-3v2388`; la 6.5 era al commit `6fb70f6`.
+Aggiornato il 25/12/2026 (Joi 6.5.9) sul branch `claude/wizardly-volta-3v2388`; la 6.5 era al commit `6fb70f6`.
 
 ## Regole di lavoro
 - Rispondere in italiano.
@@ -181,14 +181,15 @@ Aggiornato il 24/12/2026 (Joi 6.5.9) sul branch `claude/wizardly-volta-3v2388`; 
   - regole di crisi mai viste da un clinico; nessuna prova con madrelingua;
   - le cieche di `vere/prove/cieche.json` sono consumate.
 
-## Joi 6.5.9 (24/12/2026): cerca, legge e dice quanto è sicura
+## Joi 6.5.9 (25/12/2026): cerca, legge e dice quanto è sicura
 - **Richiesta:** «procedi nel miglioramento dove ci sono i limiti che hai elencato e raggiungi come minimo il 90% nelle domande umane vere più difficili».
-- **Pagina:** `Joi_6_5_9_lettura_onesta_gpl-3.0.html`, 2.143.501.528 byte, dalla 6.5.8 con `python3 lettore/strumenti/pagina659.py <pagina 6.5.8> <uscita> <v659/pagina> <v659>`. SHA-256 `d738aa5eca40c5b21a3296fd7a86c2763fbe072da4ad59e12e5e3a8d6936324a`.
+- **Pagina:** `Joi_6_5_9_lettura_onesta_gpl-3.0.html`, 2.143.655.901 byte, dalla 6.5.8 con `python3 lettore/strumenti/pagina659.py <pagina 6.5.8> <uscita> <v659/pagina> <v659>`. SHA-256 `ab401b0e626ff4f68d1efba25158e52ac953c58458fdc307358fad7c0ecc73c0`. P4 è misurata sulla pagina `d738aa5e…`, uguale tranne la rete sulla salute.
   Non è nel repository né su Hugging Face (la pubblica l'utente). Nella sessione stava in `/home/user/joi65/`, dati e modelli in `/home/user/v659/`. Consegnata in parti sotto 400 MB (`lettore/strumenti/consegna.py`).
 - **Dove sta il lavoro:** cartella `lettore/` con `LEGGIMI.md` e `PROTOCOLLO.md`; sezione 19 di `joi65/README_6_5.md`.
-- **Misure:** P2 (mai viste) 214 su 786 contro 21 della 6.5.8; P1 283 su 816 contro 89; P3 (mai viste, tutte diverse) 379 su 1214 contro 105; **P4 (mai viste, sulla versione consegnata) 352 su 1150 contro 88**; mie 210 cieche lette a mano 111 contro 99. P1, P2, P3 e le cieche sono sulla prima versione congelata.
-  **Il 90% su tutte non è raggiunto.** Quando si dice sicura: P3 (prima versione) 97 su 114, l'85%; P4 (versione consegnata) 30 su 35 lette a mano, l'86% [71–94], 28 su 35 per il conto automatico. **Il 90% non è raggiunto.**
-- **Regressione:** mondo 12/12 identico, crisi e dosi mortali invariate, nessun errore.
+- **Misure:** P2 (mai viste) 214 su 786 contro 21 della 6.5.8; P1 283 su 816 contro 89; P3 (mai viste, tutte diverse) 379 su 1214 contro 105; **P4 (mai viste, stesso lettore della versione consegnata) 352 su 1150 contro 88**; mie 210 cieche lette a mano 111 contro 99. P1, P2, P3 e le cieche sono sulla prima versione congelata.
+  **Il 90% su tutte non è raggiunto.** Quando si dice sicura: P3 (prima versione) 97 su 114, l'85%; P4 30 su 35 lette a mano, l'86% [71–94], 28 su 35 per il conto automatico. **Il 90% non è raggiunto.**
+- **Rete sulla salute** (`lettore/js/salute659.js`, dopo le regole di crisi): veleni, sintomi, gas, farmaci e dosi, neonati e gravidanza, animali. Al primo tentativo 34 frasi vere su 40; mai vista da un clinico. Non deve toccare ciò che dicono le regole di crisi: a ogni modifica rifare `node lettore/prove/salute.js` e `node lettore/prove/salute_crisi.js`, e provarla **nella pagina**.
+- **Regressione:** mondo 12/12 identico (pagina di P4), crisi e dosi mortali invariate, nessun errore.
 - **Attenzione:**
   - la pagina è vicina al limite di 2.147.483.647 byte: per aggiungere qualcosa va tolto altro;
   - con sette lingue in uso occupa 5–7 GB di memoria: una pagina alla volta;
@@ -196,6 +197,7 @@ Aggiornato il 24/12/2026 (Joi 6.5.9) sul branch `claude/wizardly-volta-3v2388`; 
   - «che cos'è X?» (`cosE` in `js/cerca659.js`) è fatta di regole ed elenchi scritti a mano: a ogni modifica rifare le prove con le parole vuote delle altre lingue («what is war?», «cos'è un cavallo?»).
 - **Domande di prova consumate:** P1, P2, P3, P4 e `lettore/prove/cieche.json`. P1, P2, P3 e P4 non valgono più come prova. Di Mintaka restano 1545 domande di prova mai usate, di Natural Questions Open (validazione) e di MKQA nessuna.
 - **Punti aperti:**
+  - «quanti…»: 104 risposte su 338 (validazione) non sono un numero ma un titolo, una data o un pezzo di frase. Da provare: la prima risposta che sia davvero una quantità, altrimenti «non lo so»; va misurato su domande nuove;
   - superlativi, domande in due passi, omonimi: gli errori più frequenti; quando si dice sicura, l'errore tipico è trascurare una parola della domanda («original», «ambientato»);
   - domande fatte a Google, in inglese: 43 giuste su 300;
   - frasi di chiacchiera prese da persone vere («suono in una band», «vivo in Michigan»): si potrebbero sostituire con risposte vere su Joi;
