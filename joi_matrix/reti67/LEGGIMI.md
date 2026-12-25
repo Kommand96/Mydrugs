@@ -54,7 +54,16 @@ Rispetto alla 6.6: 2613 risposte giuste guadagnate, nessuna persa. La regola sem
 - I numeri assoluti sono bassi perché il modulo dei fatti risponde a una domanda di ConvMix su otto anche quando è scritta intera. Conta la distanza dall'ultima colonna, che qui è zero: ma la 6.7 ci arriva rispondendo più spesso, e quindi **sbagliando più spesso** (ultima riga). Succede perché, se la cosa più probabile non ha quel dato, prova la seguente («dove è nato?» dopo «chi ha scritto I promessi sposi?»: il libro no, Manzoni sì).
 - **Quanto è cieca.** La prima versione congelata (commit `bbc20e6`) è stata provata qui una volta sola e dava 8,8%. Poi ho cambiato la rete per difetti visti nella pagina, non in questo test, e l'ho riprovata ogni volta che la congelavo: 8,7%, 8,7%, 8,6%, 9,2%, 9,4%. Il test non ha mai deciso una scelta, ma per la versione finale non è più una prima lettura.
 
-(Catena intera, con la lettura dei testi: prova in corso.)
+**Con tutta la catena, lettura dei testi compresa** (`filo_capo.js … tutto 24`, `SEME=11`): 24 domande di seguito del test, estratte a caso da 24 conversazioni, ognuna nelle sette lingue.
+
+| | 6.6 | regola semplice | **6.7** | domanda completata da una persona |
+|---|---|---|---|---|
+| risposte giuste | 4,2% | 16,7% | **28,0%** | 37,5% |
+
+- Guadagno sulla 6.6: 23,8 punti, intervallo al 95% da 10,7 a 38,7, calcolato sulle 24 domande e non sulle 168 risposte, perché le sette lingue ripetono le stesse domande. Sulla regola semplice: 11,3 punti (da 0,6 a 24,4).
+- Resta sotto la domanda completata da una persona di 9,5 punti (da 0,6 a 19,6).
+- Il campione è piccolo, e l'ho letto una volta sola, con la versione congelata. Le stesse domande erano però già nella prova dei soli fatti qui sopra.
+- Joi risponde al 96% di queste domande: **più di due risposte su tre non sono quelle attese**, spesso date come incerte. ConvMix è difficile anche per la domanda scritta intera.
 
 **I due difetti trovati nella pagina e corretti** (misure di sviluppo, `dati/filo_prove_finali.txt`):
 
