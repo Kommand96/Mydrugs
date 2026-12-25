@@ -6,7 +6,7 @@
 (function (root) {
   'use strict';
   const J = () => root.JoiLettura, NX = 22, NQ = 6, NV = 192; let P = null, REL = null, GENERICI = new Set(); const FILO = new Map(), CFG = { soglia: 0.5,      // si riscrive quando P(si regge da sola) è sotto la soglia
-     turni: 12, lontano: 2, forte: 5, altri: .1 };
+     turni: 12, lontano: 2, forte: 5, altri: .03 };
   /** pesi: { tipi: {nome: posto}, nx, reti: [{ t, v, bv, c0, bc0, c1, bc1, n0, bn0, n1, bn1 }] } in Float32Array per righe */
   function usa(p, rel) { P = p; REL = rel; }
   /** blocco j670_filo: lunghezza dell'intestazione (4 byte), intestazione JSON { tipi, rel, reti, forme }, poi i pesi in float32 */
