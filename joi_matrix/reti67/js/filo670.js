@@ -62,9 +62,12 @@
   }
   // ---------- la conversazione ----------
   const filo = c => { let T = FILO.get(c); if (!T) FILO.set(c, T = []); return T; }, suo = d => { const p = d.filter(x => x.propri).sort((a, b) => b.s - a.s)[0] || d[0]; return p ? p.e : null; };
+  /** «chi è X?», «che cos'è X?»: la cosa è già tutta nella domanda, qualunque cosa si dicesse prima */
+  const DEF = new Set("chi è era sono cos'è cos'era cos che cosa cosa'è cosè cos’è qual who is was are what who's what's quién quien qué que es fue era son qui est était qu'est ce c'est quoi quel quelle wer was ist war sind wie wat was zijn wie's quem o a é foi são".split(' '));
+  const definizione = (t, l, dom) => { const u = t.replace(/[’‘`´]/g, "'").match(/[\p{L}\p{N}\p{M}]+(?:'[\p{L}\p{N}\p{M}]+)*/gu) || [], w = u.map(x => x.toLowerCase()), L = LISTE[l] || {}, g = dom.filter(x => x.propri).sort((a, b) => b.s - a.s)[0]; return !!g && g.i > 0 && /^(?:\p{L}')?[\p{Lu}\p{N}]/u.test(u[g.i] || '') && !(L.poss && r(L.poss).test(t)) && w.every((x, k) => k >= g.i && k < g.j || DEF.has(x)); };
   /** legge la domanda insieme ai turni di prima: { e, nome, p, testo, varianti } se parla di una cosa già nominata, altrimenti null */
   async function leggi(testo, l, T, u) {
-    if (!P || !T.length) return null; u = u || await J().capisci(testo); const dom = cerca(testo, l), C = candidati(T, { dom }, u.A, u.H); if (!C.length) return null; const mx = X => X.reduce((s, x) => Math.max(s, x.s), 0);
+    if (!P || !T.length) return null; u = u || await J().capisci(testo); const dom = cerca(testo, l); if (definizione(testo, l, dom)) return { e: null, p: 1, sola: 1, dom }; const C = candidati(T, { dom }, u.A, u.H); if (!C.length) return null; const mx = X => X.reduce((s, x) => Math.max(s, x.s), 0);
     const q = [mx(dom) / 8, mx(dom.filter(x => x.propri)) / 8, dom.length / 8, u.sa, testo.split(/\s+/).filter(Boolean).length / 10, T.length === 1 ? 1 : 0], p = scegli(C, q, u.v); let k = 1; for (let i = 2; i < p.length; i++) if (p[i] > p[k]) k = i; if (p[0] >= CFG.soglia) return { e: null, p: p[0], sola: p[0], dom };
     const c = C[k - 1], g = dom.find(x => scheda(c.e).t.some(y => y.split(':')[1] === String(x.q))); return { e: c.e, nome: c.lab, p: p[k], sola: p[0], dom, sa: u.sa, varianti: riscrivi(testo, l, c.lab, g ? g.j : 0) };
   }
@@ -91,5 +94,5 @@
   const chiede = (t, l) => /[?？]\s*$/.test(t.trim()) || !!(root.JoiSapere && root.JoiSapere.chiede && root.JoiSapere.chiede(t));
   const linea = () => { const u = CFG.ultimo; return !P ? 'si carica alla prima domanda di seguito' : u ? '«' + u.prima + '» letta come «' + u.dopo + '» (' + Math.round(100 * u.p) + '%)' : 'l’ultima domanda si reggeva da sola'; };
   const dimentica = c => c === undefined ? FILO.clear() : FILO.delete(c);
-  root.JoiFilo = { persone, usa, daBlocco, prepara, linea, completa, osserva, dimentica, leggi, riscrivi, candidati, scegli, cerca, suo, filo, CFG, pronto: () => !!P, serializza: () => [...FILO.entries()].slice(-20), ripristina: x => { FILO.clear(); for (const [k, v] of x || []) FILO.set(k, v); } };
+  root.JoiFilo = { definizione, persone, usa, daBlocco, prepara, linea, completa, osserva, dimentica, leggi, riscrivi, candidati, scegli, cerca, suo, filo, CFG, pronto: () => !!P, serializza: () => [...FILO.entries()].slice(-20), ripristina: x => { FILO.clear(); for (const [k, v] of x || []) FILO.set(k, v); } };
 })(typeof window !== 'undefined' ? window : globalThis);
