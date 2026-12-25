@@ -7,7 +7,7 @@
   'use strict';
   const MAC = root.JoiMAC.MutualAdaptiveCalibrationV2, AGENTI = ['scelta', 'lettoreGrande', 'lettorePiccolo', 'brani', 'campata', 'trovatore', 'grafo', 'tipo', 'fatti'], GENERI = ['persona', 'luogo', 'opera', 'numero', 'data', 'altro', 'fatto', 'dato'], LINGUE = ['it', 'en', 'es', 'fr', 'de', 'nl', 'pt'];
   // opzioni di MAC scelte sulla validazione (PROTOCOLLO.md). Memoria lunga perché l'esperienza è ferma; contesto per genere di domanda e per chi dà l'esito, così ciò che dice la persona pesa subito, ma solo sul genere di cui parla
-  const OPZIONI = { contextFeatures: ['genere', 'chi'], windowSize: 6000, calibrationWindow: 6000, contextWindow: 1500, recencyHalfLife: 4000, peerTemperature: .01, peerInfluence: 1, maxPeerInfluence: 1, minContextSamples: 10, minContextMetaSamples: 10, minContextWeightSamples: 10 }, FERMO = 20, TETTO = .85, MAX_DIARIO = 400;
+  const OPZIONI = { contextFeatures: ['genere', 'chi'], windowSize: 6000, calibrationWindow: 6000, contextWindow: 1500, recencyHalfLife: 4000, peerTemperature: .01, peerInfluence: 1, maxPeerInfluence: 1, minContextSamples: 10, minContextMetaSamples: 10, minContextWeightSamples: 10 }, FERMO = 5, TETTO = .85, MAX_DIARIO = 400;
   class Motore extends MAC { observe(t, y) { this.zitto = true; try { return super.observe(t, y); } finally { this.zitto = false; } } getReport() { return this.zitto ? null : super.getReport(); } }      // il resoconto si calcola solo quando serve
   const sg = x => 1 / (1 + Math.exp(-x)), c01 = x => Math.max(0, Math.min(1, x)), lo = p => { const q = Math.max(.005, Math.min(.995, p)); return Math.log(q / (1 - q)); };
   // ---------- che genere di cosa si chiede: dalla testa che riconosce i tipi, quindi uguale in tutte le lingue ----------
@@ -37,16 +37,20 @@
   const refit = m => { const S = m._weightedMetaSamples(); m.metaModel = root.JoiMAC.fitIsotonic(S, m.options.minMetaSamples); };
   // ---------- giudicare ----------
   const chiave = g => JSON.stringify({ genere: g, chi: 'utente' }), personali = (m, g) => (m.contextMeta.get(chiave(g)) || []).length;
+  /** quanto pesa ciò che MAC ha imparato dalla persona, in un genere di domande: niente se le previsioni fatte così sono state peggiori della base, sempre di più se sono state migliori.
+   *  gara: di quanto (in log-verosimiglianza) il modello personale ha previsto meglio della base, prima di vedere ogni esito; si parte credendo alla base 4 a 1 */
+  const quanto = (m, g, n) => n / (n + FERMO) / (1 + 4 * Math.exp(-((m._gara || {})[g] || 0)));
+  function impara(m, x, y) { const l = p => Math.log(Math.max(.02, y ? p : 1 - p)); m._gara ||= {}; m._gara[x.genere] = Math.max(-3, Math.min(8, (m._gara[x.genere] || 0) + (x.n ? l(x.mia) - l(x.base) : 0))); m.observe(x.token, y); }
   /** stime dei componenti -> probabilità che la risposta sia giusta.
-   *  base: MAC con l'esperienza di partenza, a metà (in log-quote) con la fiducia addestrata della 6.5.9 (prima). Con gli esiti detti dalla persona in quel genere di domande pesa sempre di più ciò che MAC ha imparato da lei.
+   *  base: una copia di MAC che resta com'era alla partenza (m._base), così chi dà esiti a caso non rovina ciò che è stato misurato. È MAC con l'esperienza di partenza, a metà (in log-quote) con la fiducia addestrata della 6.5.9 (prima). Con gli esiti detti dalla persona in quel genere di domande pesa sempre di più ciò che MAC ha imparato da lei.
    *  Una persona può togliere sicurezza a Joi quanto vuole; dargliene di più sì, ma «sicura» resta solo ciò che lo è anche per la base: chi dice sempre «giusto» non deve renderla sicura di cose sbagliate */
   function valuta(m, s, g, prima, chi = 'utente') {
-    const b = m.predict(s, { genere: g, chi: 'studio' }), base = sg(.5 * lo(b.probability) + .5 * lo(prima)); if (chi === 'studio') return { p: base, base, prima, genere: g, s, token: b.token, d: b, n: 0 };
-    const n = personali(m, g); m.pending.delete(b.token); const r = m.predict(s, { genere: g, chi: 'utente' }), w = FERMO / (FERMO + n); let p = n ? sg(w * lo(base) + (1 - w) * lo(r.probability)) : base; if (p > base && base < TETTO) p = Math.max(base, Math.min(p, TETTO - .001)); return { p, base, prima, genere: g, s, token: r.token, d: n ? r : b, n };
+    const B = m._base || m, b = B.predict(s, { genere: g, chi: 'studio' }), base = sg(.5 * lo(b.probability) + .5 * lo(prima)); if (chi === 'studio') return { p: base, base, prima, genere: g, s, token: b.token, d: b, n: 0 };
+    const n = personali(m, g); B.pending.delete(b.token); const r = m.predict(s, { genere: g, chi: 'utente' }), w = quanto(m, g, n); let p = n ? sg((1 - w) * lo(base) + w * lo(r.probability)) : base; if (p > base && base < TETTO) p = Math.max(base, Math.min(p, TETTO - .001)); return { p, base, prima, genere: g, s, token: r.token, d: n ? r : b, n, w, mia: r.probability };
   }
   let motore = null, carico = null, salvato = null, ultimo = null, detto = null, tieni = false, acceso = true; const recenti = [], stato = { giudicate: 0, esiti: 0, ms: 0, errore: null }, diario = [];
-  function prepara() { if (!carico) carico = root.JoiSFT.blocco('j660_esperienza').then(async u => { const m = allarga(u); if (salvato) { let k = 0; for (const e of salvato) { applica(m, e); if (++k % 15 === 0) await new Promise(r => setTimeout(r, 0)); } } motore = m; return m; }).catch(e => { carico = null; stato.errore = String(e && e.message || e); throw e; }); return carico; }
-  const applica = (m, e) => { try { const r = valuta(m, e.s, e.g, .5); m.observe(r.token, e.y); diario.push(e); if (diario.length > MAX_DIARIO) diario.shift(); } catch (x) { console.warn('meta660: esito salvato non leggibile', x); } };
+  function prepara() { if (!carico) carico = root.JoiSFT.blocco('j660_esperienza').then(async u => { const m = allarga(u); m._base = allarga(u); if (salvato) { let k = 0; for (const e of salvato) { applica(m, e); if (++k % 15 === 0) await new Promise(r => setTimeout(r, 0)); } } motore = m; return m; }).catch(e => { carico = null; stato.errore = String(e && e.message || e); throw e; }); return carico; }
+  const applica = (m, e) => { try { const r = valuta(m, e.s, e.g, e.f); impara(m, r, e.y); diario.push(e); if (diario.length > MAX_DIARIO) diario.shift(); } catch (x) { console.warn('meta660: esito salvato non leggibile', x); } };
   /** chiamata da cerca659 dopo aver trovato le risposte: rivede la fiducia della lettura (a.f) e del fatto (f) */
   async function giudica({ testo, r, g, fatti, ff }) {
     if (!acceso || !g.length && !fatti) return null; const t0 = performance.now(); let m; try { m = await prepara(); } catch (e) { console.warn('meta660', e); return null; } const Sc = root.JoiScelta, a = g[0], o = { testo, lettura: null, fatto: null };
@@ -61,9 +65,9 @@
     const k = fonte.intento !== undefined ? 'fatto' : 'lettura', o = recenti.findLast(o => o[k] && o[k].p === fonte.fiducia); return detto = o ? { ...o[k], conv, lingua: fonte.lingua, livello: fonte.livello, esito: null } : null;
   }
   /** la persona dice se la risposta era giusta (1) o sbagliata (0) */
-  function esito(x, y) { if (!x || x.esito !== null || !motore || !motore.pending.has(x.token)) return false; motore.observe(x.token, y); x.esito = y; stato.esiti++; diario.push({ s: x.s, g: x.genere, y }); if (diario.length > MAX_DIARIO) diario.shift(); return true; }
-  root.JoiMeta = { AGENTI, GENERI, LINGUE, OPZIONI, TETTO, Motore, genere, stime, stimeFatto, stringi, allarga, valuta, prepara, giudica, detta, esito, personali, stato, diario, sg, lo,
+  function esito(x, y) { if (!x || x.esito !== null || !motore || !motore.pending.has(x.token)) return false; impara(motore, x, y); x.esito = y; stato.esiti++; diario.push({ s: x.s, g: x.genere, f: x.prima, y }); if (diario.length > MAX_DIARIO) diario.shift(); return true; }
+  root.JoiMeta = { AGENTI, GENERI, LINGUE, OPZIONI, TETTO, Motore, genere, stime, stimeFatto, stringi, allarga, valuta, impara, prepara, giudica, detta, esito, personali, stato, diario, sg, lo,
     tieni: () => { tieni = true; }, accendi: x => { acceso = x; }, get motore() { return motore; }, get detto() { return detto; }, get ultimo() { return ultimo; },
-    avvia: s => { salvato = s && s.v === 1 && Array.isArray(s.diario) ? s.diario.filter(e => e && e.s && GENERI.includes(e.g) && (e.y === 0 || e.y === 1)).slice(-MAX_DIARIO) : null; stato.esiti = salvato ? salvato.length : 0; },
+    avvia: s => { salvato = s && s.v === 1 && Array.isArray(s.diario) ? s.diario.filter(e => e && e.s && e.f >= 0 && GENERI.includes(e.g) && (e.y === 0 || e.y === 1)).slice(-MAX_DIARIO) : null; stato.esiti = salvato ? salvato.length : 0; },
     serializza: () => ({ v: 1, diario: motore ? diario : salvato || [] }) };
 })(typeof window !== 'undefined' ? window : globalThis);
