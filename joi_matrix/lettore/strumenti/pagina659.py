@@ -60,10 +60,10 @@ def main():
     # 1. domande aperte che cominciano con una preposizione: mai da sì o no
     rep('/* Joi 6.4 — mondo64.js:', ''.join(rd(os.path.join(SEDE, 'js', f)) for f in ('domande659.js', 'farmaci659.js', 'salute659.js')) + '/* Joi 6.4 — mondo64.js:')
     # 1b. veleni, sintomi che non aspettano, dosi di farmaci, neonati e gravidanza, animali: subito dopo la crisi e prima di tutto il resto. E una dose pescata in un testo non si dà
-    rep("const crisi656 = JoiPsi.crisi(text, 'it', activeConvId);", "const crisi656 = JoiPsi.crisi(text, 'it', activeConvId) || JoiSalute659.guarda(text, 'it');")
-    rep("{ const c656 = JoiPsi.crisi(text, li.lang, activeConvId);", "{ const c656 = JoiPsi.crisi(text, li.lang, activeConvId) || JoiSalute659.guarda(text, li.lang);")
-    rep("  const selfVec = textEmbed(respText, brain.inputDim);", "  respText = JoiSalute659.cauto(text, respText, 'it');   // 6.5.9\n  const selfVec = textEmbed(respText, brain.inputDim);")
-    rep("  const selfDiag = brain.step(textEmbed(respText, brain.inputDim), 0);", "  respText = JoiSalute659.cauto(text, respText, li.lang);   // 6.5.9\n  const selfDiag = brain.step(textEmbed(respText, brain.inputDim), 0);")
+    rep("const crisi656 = JoiPsi.crisi(text, 'it', activeConvId);", "const crisi656 = JoiPsi.crisi(text, 'it', activeConvId) || JoiSalute659.guarda(text, 'it', langInfo.probs);")
+    rep("{ const c656 = JoiPsi.crisi(text, li.lang, activeConvId);", "{ const c656 = JoiPsi.crisi(text, li.lang, activeConvId) || JoiSalute659.guarda(text, li.lang, li.probs);")
+    rep("  const selfVec = textEmbed(respText, brain.inputDim);", "  respText = JoiSalute659.cauto(text, respText, 'it', fonte658);   // 6.5.9\n  const selfVec = textEmbed(respText, brain.inputDim);")
+    rep("  const selfDiag = brain.step(textEmbed(respText, brain.inputDim), 0);", "  respText = JoiSalute659.cauto(text, respText, li.lang, fonte658);   // 6.5.9\n  const selfDiag = brain.step(textEmbed(respText, brain.inputDim), 0);")
     for a, b in (('const sn = this.analizzaSN(t);', 'const sn = apertaConPrep659(t) ? null : this.analizzaSN(t);'), ('const sn = EN.analizzaSN.call(this, t);', 'const sn = apertaConPrep659(t) ? null : EN.analizzaSN.call(this, t);'),
                  ('const sn = R.analizzaSN.call(this, t);', 'const sn = apertaConPrep659(t) ? null : R.analizzaSN.call(this, t);'), ('const sn = R.analizzaSN.call(this, lo, og);', 'const sn = apertaConPrep659(lo) ? null : R.analizzaSN.call(this, lo, og);')): rep(a, b)
     # 2. la fonte si mostrava solo se la risposta era identica: in italiano la prima lettera diventa maiuscola («Ferro») e il collegamento spariva
