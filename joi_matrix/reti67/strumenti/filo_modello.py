@@ -13,7 +13,7 @@ def luoghi(l, s):
     R = [json.loads(a) for f in sorted(glob.glob(f'{CART}/luoghi_{l}_{s}.[0-9].jsonl')) for a in open(f)]
     for r in R: r['C'] = [{} for _ in r['T']]; r['L'] = l
     return R
-def altre(l, s, quali=('umane', 'canard')):
+def altre(l, s, quali=('umane', 'canard', 'salti')):
     """6.8: domande di seguito ricavate da domande umane nelle sette lingue (grafo68/strumenti/ellissi.js) e conversazioni di CANARD, in inglese (grafo68/strumenti/canard.js)"""
     if not os.environ.get('ALTRE'): return []
     R = [json.loads(a) for k in quali for f in sorted(glob.glob(f'{CART}/{k}_{l}_{s}.[0-9].jsonl')) for a in open(f)]
@@ -178,7 +178,7 @@ def decidi_l(a):
     if Z:
         with torch.no_grad(): X = fascio(Z); z = (sum(torch.softmax(M(*X[:6]), 1) for M in Ms) / len(Ms)).numpy()
         for so in (.5, .3, .2, .1): v['sole'][so] = round(float(np.mean(z[:, 0] < so)), 4)      # riscritte per sbaglio, se si riscrive quando P(si regge da sola) < so
-    LU = luoghi(l, s); v['luoghi'] = voto(LU, decidi(Ms, LU))['giusto_legato'] if LU else None; [v.update({k: voto(X, decidi(Ms, X))}) for k in ('umane', 'canard') for X in [altre(l, s, (k,))] if X]; KA = catene(l, s); PK = decidi(Ms, KA) if KA else {}; v['catene'] = {so: round(float(np.mean([x[2] < so for x in PK.values()])), 4) for so in (.5, .3, .2, .1, .05)} if KA else {}      # domande intere in fila riscritte per sbaglio
+    LU = luoghi(l, s); v['luoghi'] = voto(LU, decidi(Ms, LU))['giusto_legato'] if LU else None; [v.update({k: voto(X, decidi(Ms, X))}) for k in ('umane', 'canard', 'salti') for X in [altre(l, s, (k,))] if X]; KA = catene(l, s); PK = decidi(Ms, KA) if KA else {}; v['catene'] = {so: round(float(np.mean([x[2] < so for x in PK.values()])), 4) for so in (.5, .3, .2, .1, .05)} if KA else {}      # domande intere in fila riscritte per sbaglio
     c = {so: [0, 0, 0] for so in (.5, .3, .2, .1, .05)}
     for n, r in enumerate(R):
         for i in range(1, len(r['T'])):

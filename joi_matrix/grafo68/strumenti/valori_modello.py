@@ -1,22 +1,22 @@
 # Joi 6.8 — nella riga scelta ci sono più valori («film diretti: A (1998), B (2001)…»): quale risponde alla domanda? «il primo», «l'ultimo», il più noto, quello con lo stesso ruolo. GPL-3.0.
 # Uso: python3 valori_modello.py cartella uscita.pt [giri]      legge le righe giuste con più valori scritte da righe_estrai.js
 import sys, os, json, glob, collections, numpy as np, torch, torch.nn as nn, torch.nn.functional as F
-U, OUT = sys.argv[1:3]; GIRI = int(sys.argv[3]) if len(sys.argv) > 3 else 6; LL = 'it,en,es,fr,de,nl,pt'.split(','); torch.manual_seed(1); torch.set_num_threads(4); MX = 80; NF = 11
-def indizi(V):
+U, OUT = sys.argv[1:3]; GIRI = int(sys.argv[3]) if len(sys.argv) > 3 else 6; LL = 'it,en,es,fr,de,nl,pt'.split(','); torch.manual_seed(1); torch.set_num_threads(int(os.environ.get('FILI', 4))); MX = 80; NF = 12
+def indizi(V, ap):
     """V: [giusto, anno, notorietà, parole in comune] per valore → indizi"""
     n = len(V); an = np.array([np.nan if v[1] is None else v[1] for v in V], float); no = np.array([v[2] for v in V], float); X = np.zeros((n, NF), np.float32); k = np.isfinite(an)
     if k.any():
         u = np.sort(an[k]); m = len(u); lo, hi = np.searchsorted(u, an[k], 'left'), np.searchsorted(u, an[k], 'right'); X[k, 0] = lo / m; X[k, 1] = lo == 0; X[k, 2] = hi == m; X[k, 3] = np.clip((an[k] - 1960) / 60, -3, 1.2); X[k, 4] = 1; X[k, 9] = lo == 1; X[k, 10] = hi == m - 1
-    X[:, 5] = (no.max() - no) / 30; X[:, 6] = no / 60; X[:, 7] = [v[3] for v in V]; X[:, 8] = np.arange(n) / 20; return X
+    X[:, 5] = (no.max() - no) / 30; X[:, 6] = no / 60; X[:, 7] = [v[3] for v in V]; X[:, 8] = np.arange(n) / 20; X[:, 11] = ap; return X      # 11: vale ancora («2024–»)
 def leggi(s, st):
     Q, X, P, Y, D = [], [], [], [], []
     for d in ('cm', 'tv', 'sg'):
         for L in LL:
             for f in sorted(glob.glob(f'{U}/x_{d}_{s}_{L}.*.q')):
                 q = np.fromfile(f, '<i2').reshape(-1, 576)
-                for i, l in enumerate(open(f[:-2] + '.j')):
-                    for s_, p, V in json.loads(l)['v'][:3]:
-                        if 1 < len(V) <= MX and 0 < sum(v[0] for v in V) < len(V): Q.append(q[i]); X.append(indizi(V)); P.append(p); Y.append([v[0] for v in V]); D.append((d, L))
+                for i, (l, m) in enumerate(zip(open(f[:-2] + '.j'), open(f[:-2] + '.a'))):
+                    for (s_, p, V), ap in list(zip(json.loads(l)['v'], json.loads(m)))[:3]:
+                        if 1 < len(V) <= MX and 0 < sum(v[0] for v in V) < len(V): Q.append(q[i]); X.append(indizi(V, ap)); P.append(p); Y.append([v[0] for v in V]); D.append((d, L))
     q = np.array(Q, np.float32); q[:, :192] /= 32767 / 14; q[:, 192:] /= 1000
     if st is None: st = (q[:, 192:].mean(0), q[:, 192:].std(0) + 1e-3)
     q[:, 192:] = (q[:, 192:] - st[0]) / st[1]; return torch.from_numpy(q), X, P, Y, D, st

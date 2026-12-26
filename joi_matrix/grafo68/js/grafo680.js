@@ -5,7 +5,7 @@
  * Addestrata (strumenti/righe_modello.py, valori_modello.py) su ConvMix (Christmann, Saha Roy, Weikum, CC BY 4.0, tradotto in locale con OPUS-MT, CC BY 4.0), Mintaka (Amazon, CC BY 4.0) e MKQA (Apple, CC BY-SA 3.0). Nella pagina ci sono solo i pesi. Fatti: Wikidata, CC0. */
 (function (root) {
   'use strict';
-  const J = () => root.JoiLettura; let R = null, V = null, prep = null; const CFG = { cose: 7, altri: .03, peso: 1, soglia: .5, taglio: 3, uno: .5, cosa: .1, certa: .3 }, stato = { usi: 0, ultimo: null };
+  const J = () => root.JoiLettura; let R = null, V = null, prep = null; const CFG = { cose: 7, altri: .03, peso: 1, soglia: .5, taglio: 3, uno: .5, cosa: .1, certa: .3, tace: .2, sicura: .8, fiducia: null }, stato = { usi: 0, ultimo: null };
   const erf = x => { const t = 1 / (1 + .3275911 * Math.abs(x)), y = 1 - ((((1.061405429 * t - 1.453152027) * t + 1.421413741) * t - .284496736) * t + .254829592) * t * Math.exp(-x * x); return x < 0 ? -y : y; }, gelu = x => x * .5 * (1 + erf(x / Math.SQRT2));
   const lin = (W, b, x) => { const n = b.length, m = x.length, o = new Float64Array(n); for (let i = 0; i < n; i++) { let s = b[i]; for (let j = 0, k = i * m; j < m; j++) s += W[k + j] * x[j]; o[i] = s; } return o; };
   /** blocco j680_grafo: lunghezza dell'intestazione (4 byte), intestazione JSON, poi i pesi in int8 con una scala per riga (float32) */
@@ -38,7 +38,7 @@
     const G = J().G, S = root.JoiSFT, sp = r.sp.slice(0, 80), n = sp.length; if (n === 1) return [{ s: sp[0], p: 1 }]; const g = new Set(S.gettoni(domanda).map(nudo));
     const A = sp.map(([, z, f]) => { const m = r.t.slice(z).match(/^ \(([^)]*)\)/), co = m ? m[1] : '', e2 = f < 0 ? -1 : r.p < 0 ? G.sog[f] : (G.ko[f] & 3) === 0 ? G.x[f] : -1, an = (co.match(/-?\d{3,4}/) || [null])[0], w = S.gettoni(co + (e2 >= 0 ? ' ' + J().nome(e2, l) : '')).map(nudo).filter(y => y.length > 2); return [an === null ? (f >= 0 && r.p > 0 && (G.ko[f] & 3) === 2 ? G.dy[G.x[f]] : null) : +an, e2 >= 0 ? G.noto[e2] : -1, w.length ? w.filter(y => g.has(y)).length / w.length : 0]; });
     const an = A.map(a => a[0]).filter(a => a !== null).sort((a, b) => a - b), m = an.length, no = Math.max(...A.map(a => a[1])), w = V.w, q = [...lin(w['q.weight'], w['q.bias'], entrata(u, V)).map(Math.tanh), ...w['p.weight'].subarray((V.P[r.p] || 0) * 12, (V.P[r.p] || 0) * 12 + 12)], ww = lin(w['w.weight'], w['w.bias'], q);
-    const z = A.map(([a, b, c], i) => { const X = new Float64Array(11); if (a !== null) { const lo = an.filter(y => y < a).length, hi = an.filter(y => y <= a).length; X[0] = lo / m; X[1] = lo === 0 ? 1 : 0; X[2] = hi === m ? 1 : 0; X[3] = Math.max(-3, Math.min(1.2, (a - 1960) / 60)); X[4] = 1; X[9] = lo === 1 ? 1 : 0; X[10] = hi === m - 1 ? 1 : 0; } X[5] = (no - b) / 30; X[6] = b / 60; X[7] = c; X[8] = i / 20; let s = lin(w['b.weight'], w['b.bias'], lin(w['a.weight'], w['a.bias'], [...X, ...q]).map(gelu))[0]; for (let j = 0; j < 11; j++) s += ww[j] * X[j]; return s; });
+    const z = A.map(([a, b, c], i) => { const X = new Float64Array(12); if (a !== null) { const lo = an.filter(y => y < a).length, hi = an.filter(y => y <= a).length; X[0] = lo / m; X[1] = lo === 0 ? 1 : 0; X[2] = hi === m ? 1 : 0; X[3] = Math.max(-3, Math.min(1.2, (a - 1960) / 60)); X[4] = 1; X[9] = lo === 1 ? 1 : 0; X[10] = hi === m - 1 ? 1 : 0; } X[5] = (no - b) / 30; X[6] = b / 60; X[7] = c; X[8] = i / 20; X[11] = /^ \([^)]*–\)/.test(r.t.slice(sp[i][1])) ? 1 : 0; let s = lin(w['b.weight'], w['b.bias'], lin(w['a.weight'], w['a.bias'], [...X, ...q]).map(gelu))[0]; for (let j = 0; j < 12; j++) s += ww[j] * X[j]; return s; });
     const M = Math.max(...z); let T = 0; for (const x of z) T += Math.exp(x - M); return sp.map((s, i) => ({ s, p: Math.exp(z[i] - M) / T })).sort((a, b) => b.p - a.p);
   }
   /** ciò che risponde, prima di metterlo in parole: { e, r, vv: [{ s, p }], p } dove p = probabilità che la riga scelta risponda.
@@ -56,5 +56,21 @@
   }
   /** quanti valori dire: fino a tre tutti; se sono di più, il migliore da solo quando è chiaro, se no i tre più probabili */
   const detti = c => { const n = c.r.sp.length, v = c.vv; return n <= CFG.taglio ? v : v[0].p >= CFG.uno ? v.slice(0, 1) : v.slice(0, 3); };
-  root.JoiGrafo = { daBlocco, cerca, diSeguito, detti, prepara, punteggi, valori, CFG, stato, pronto: () => !!R };
+  const LO = p => { const q = Math.max(.003, Math.min(.997, p)); return Math.log(q / (1 - q)); };
+  /** probabilità che la riga c risponda, sapendo che cosa dicono la lettura (fl, ac) e i fatti (ff, af). Gli indizi sono quelli di strumenti/fiducia680.py, nello stesso ordine */
+  function indizi(c, { fl, ff, ac, af, sa, co }) {
+    const nv = c.r.sp.length, a = [...ac, 0, 0, 0], p2 = c.altre[0] ? c.altre[0].p : 0, b = x => x ? 1 : 0; return [LO(c.p), c.p, c.nessuna, b(c.seguito), nv > 1 ? Math.log(Math.max(c.vv[0].p, .01)) : 0, b(nv === 1), Math.log1p(Math.min(80, nv)), b(nv <= 3), Math.log((c.p + 1e-4) / (p2 + 1e-4)), b(fl), fl, b(a[0] === 1), fl * b(a[0] === 1), fl * b(a[0] === -1), b(a[0] !== 1 && (a[1] === 1 || a[2] === 1)), b(af === 1), ff * b(af === -1), sa, co, J().G.noto[c.e] / 57];
+  }
+  function fiducia(c, x) { const K = CFG.fiducia; if (!K) return c.p; let z = K.b + (K.rel[c.r.p] || 0); indizi(c, x).forEach((v, i) => { z += K.w[i] * v; }); return 1 / (1 + Math.exp(-z)); }
+  const valoreDi = (c, s, l) => root.JoiRisposta.valore(s[2], c.r.p, l) || c.r.t.slice(s[0], s[1]), dette = (c, l) => detti(c).map(v => valoreDi(c, v.s, l));
+  /** chiamata da cerca659 quando fatti (ff) e lettura (a) hanno già detto la loro: { t, f, e, lista } se la riga del grafo è più credibile di tutti e due, altrimenti null */
+  async function giudica({ testo, l, a, g, fatti, ff, sa }) {
+    const t0 = performance.now(); try {
+      await prepara(); if (!R || !root.JoiRisposta) return null; const F = root.JoiFilo, u = F && F.CFG.ultimo, c = u && u.dopo === testo && u.grafo ? u.grafo : await cerca(testo, l, null); if (!c) return null;
+      const Sc = root.JoiScelta, d = dette(c, l), t = d.join(', '), falso = { testo: 'x, y: ' + t }, fl = a ? a.f : 0, x = { fl, ff: fatti ? ff : 0, ac: (g || []).slice(0, 3).map(y => Sc.accordo(falso, y.t)), af: fatti ? Sc.accordo(fatti, d[0]) : 0, sa, co: c.u.co || 0 }, f = fiducia(c, x); stato.ultimo = { t, f, p: c.p }; stato.ms = performance.now() - t0;
+      if (!t || f < CFG.tace || f <= Math.max(fl, fatti ? ff : 0) || fatti && x.af === 1) return null; stato.usi++; return { t, f, e: c.e, p: c.r.p, lista: d.length > 1 };      // se il fatto dice la stessa cosa, la sua frase è più completa
+    } catch (e) { console.warn('grafo680', e); return null; }
+  }
+  const linea = () => !R ? 'si carica alla prima domanda' : `${stato.usi} risposte` + (stato.ultimo ? ` · ultima riga: «${stato.ultimo.t}» (${stato.ultimo.f.toFixed(2)})` : '');
+  root.JoiGrafo = { indizi, fiducia, dette, giudica, linea, daBlocco, cerca, diSeguito, detti, prepara, punteggi, valori, CFG, stato, pronto: () => !!R };
 })(typeof window !== 'undefined' ? window : globalThis);
