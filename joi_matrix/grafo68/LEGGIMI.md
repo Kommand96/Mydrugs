@@ -27,17 +27,43 @@ Riga giusta sullo sviluppo (non cieco), fra parentesi il massimo possibile: 40,4
 
 Regole, misure e somme dei file sono in `PROTOCOLLO.md`, scritto e pubblicato prima di aprire le domande (commit `471b2bb`). Ogni prova è stata aperta una volta sola. Intervalli al 95%.
 
-@@TABELLA@@
+| Prova | Domande | 6.7 | **6.8** | Differenza |
+|---|---|---|---|---|
+| A. Domande intere (Mintaka, 6 lingue), risposta giusta | 360 | 34,2% | **34,2%** | 0,0 (0 guadagnate, 0 perse) |
+| B. Domande di seguito (Mintaka accorciata, 6 lingue), risposta giusta | 154 | 25,3% | **33,8%** | **+8,4** [+3,7; +13,5] (14 guadagnate, 1 persa) |
+| B, metro severo | 154 | 22,7% | **29,2%** | +6,5 |
+| B, la domanda completata nomina la cosa giusta | 154 | 51,3% | **82,5%** | **+31,2** [+24,0; +39,0] |
+| C. CANARD, conversazioni vere in inglese, nomina la cosa giusta | 1792 | 19,5% | **50,0%** | **+30,5** [+27,4; +33,4] |
+| C, domande che si reggono da sole, la cosa resta giusta | 193 | 100% | 100% | 0,0 |
+
+Come leggerle:
+- **Le domande di seguito migliorano, quelle intere no.** Sullo sviluppo la rete del grafo dava mezzo punto in più anche alle domande intere; alla prova cieca non dà niente.
+- Risposte sbagliate: in B 35,1% → 31,8%; in A 40,3% → 40,6%. Quelle dette «sicure» sono giuste 21 su 21 → 22 su 23 in A, 8 su 10 → 10 su 12 in B.
+- B per lingua (poche domande, solo indicativo): de 20,0 → 30,0; en 20,0 → 31,4; es 36,0 → 48,0; fr 38,5 → 46,2; it 18,5 → 29,6; pt 26,5 → 26,5.
+- B doveva avere 300 domande: quelle adatte erano 154, e sono state usate tutte.
+- Uscite, domanda per domanda: `dati/cieca/`.
 
 ## 4. Il Brain rilegge le conversazioni (`js/ripasso680.js`)
 
 Un salvataggio della 6.6 o più vecchio ha un Brain più piccolo, che non si può copiare in quello nuovo. Le conversazioni però ci sono: all'avvio il Brain nuovo rilegge gli ultimi 240 messaggi, nell'ordine. Non è lo stesso Brain di prima: ha la memoria di ciò che si era detto, non i pesi imparati. Un salvataggio della 6.7 si riapre com'era.
 
-@@PAGINA@@
+## 5. Nella pagina vera
+
+- **Crisi e salute**: 152 risposte di crisi su 152 e 84 di salute su 84 identiche alla 6.7, parola per parola. Le altre frasi di conversazione cambiano da un giro all'altro anche nella stessa versione.
+- **Domande umane di controllo** (P5): 44 su 45 uguali; quella diversa («Which album by Tool came out in 1992?») ora dice «Opiate» invece di «Undertow».
+- **Dialogo nelle sette lingue** (`reti67/prove/dialogo670.js`): nessun errore; «What is the capital of France?» «How many people live there?» → Parigi, 2.103.778 (la 6.7 diceva «5.8%»).
+- **Migrazione** (`prove/migrazione680.js`): un salvataggio della 6.6 si apre, il Brain rilegge i messaggi, nome, gusti e conversazioni restano; uno della 6.7 si riapre identico.
+- 2.145.394.602 byte, 2,1 MB sotto il limite di Chromium.
 
 ## 6. Che cosa resta
 
-@@RESTA@@
+- **Una domanda di seguito su tre ha la risposta giusta** (33,8% in B). Il completamento funziona più spesso (82,5%), ma poi la risposta va trovata, e lì Joi è allo stesso punto della 6.7.
+- **Nelle conversazioni vere la cosa giusta si trova una volta su due** (C). Le persone parlano anche di cose che Joi non riconosce o che non hanno un nome.
+- **Qualche domanda intera viene completata a torto**: 9 su 840 sullo sviluppo (1,1%) contro 3 della 6.7 (0,4%). Esempio: «como morrem as estrelas?» dopo aver parlato d'altro. Una regola di prudenza toglieva un punto di riferimenti giusti per un errore in meno su nove: scartata.
+- **Domande intere ferme**: in MKQA e Mintaka solo il 37,6% ha una riga del grafo che risponde, e lì spesso i fatti e la lettura la trovavano già.
+- **Traduzioni automatiche**: ConvMix nelle sei lingue resta tradotto da un programma. Ora però accanto ci sono domande scritte o tradotte da persone in tutte e sette le lingue, e le prove cieche A e B usano solo quelle. Le frasi di Joi nelle sei lingue straniere non le ha riviste nessun madrelingua.
+- **Nederlandese** fuori dalle prove cieche: non ci sono più domande umane mai usate.
+- «Chi è in carica ora» dipende da quando sono stati raccolti i fatti di Wikidata.
 
 ## 7. Rifare tutto
 

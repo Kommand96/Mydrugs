@@ -741,6 +741,14 @@ Tutto il resto, limiti compresi: `metacognizione/LEGGIMI.md`.
 
 Tutto il resto, limiti compresi: `reti67/LEGGIMI.md`.
 
+## 22. Joi 6.8: la rete del grafo e le domande di seguito
+
+Cartella `grafo68/` (`LEGGIMI.md`, `PROTOCOLLO.md`). Pagina ricavata dalla 6.7, che resta com'è.
+- Una piccola rete sceglie, fra le righe delle schede di Wikidata, quella che risponde alla domanda; un'altra sceglie il valore giusto quando sono tanti. Parla solo se è più credibile dei fatti e della lettura.
+- Il filo del discorso è riaddestrato su domande di persone in sette lingue e su conversazioni vere (CANARD). «Lì» può essere la risposta appena data: «capitale della Francia?» «Parigi» «quanta gente ci abita?» parla di Parigi.
+- Un salvataggio della 6.6 o più vecchio: il Brain nuovo rilegge le conversazioni salvate.
+- Prove cieche (protocollo scritto prima): domande di seguito giuste 25,3% → 33,8%; domande intere 34,2% → 34,2%, nessun cambiamento; in CANARD la cosa di cui si parla è giusta nel 50,0% dei casi contro il 19,5%.
+
 ## Ricostruire
 
 ```
@@ -774,6 +782,8 @@ python3 lettore/strumenti/pagina659.py Joi_6_5_8_domande_vere_fatti_emozioni_gpl
 python3 metacognizione/strumenti/pagina660.py Joi_6_5_9_lettura_onesta_gpl-3.0.html Joi_6_6_metacognizione_gpl-3.0.html metacognizione/dati/esperienza.bin.gz
 # 14) Joi 6.7: Brain a 4096 neuroni, rete di contesto, filo del discorso (reti67/LEGGIMI.md, «Rifare tutto»)
 python3 reti67/strumenti/pagina670.py Joi_6_6_metacognizione_gpl-3.0.html Joi_6_7_brain4096_filo_del_discorso_gpl-3.0.html reti67/dati/filo670.bin.gz
+# 15) Joi 6.8: rete del grafo, filo riaddestrato, ripasso del Brain (grafo68/LEGGIMI.md, «Rifare tutto»)
+python3 grafo68/strumenti/pagina680.py Joi_6_7_brain4096_filo_del_discorso_gpl-3.0.html Joi_6_8_grafo_dei_fatti_gpl-3.0.html
 ```
 
 ## Licenze
@@ -801,4 +811,5 @@ python3 reti67/strumenti/pagina670.py Joi_6_6_metacognizione_gpl-3.0.html Joi_6_
   (CC BY-SA 3.0), Aya Dataset (Apache 2.0), Natural Questions Open di Google (CC BY-SA 3.0; solo la parte di validazione, per tarare la fiducia dei fatti e per la prova P4; quella di addestramento è esclusa, perché MKQA viene da lì).
 - `metacognizione/js/mac2.js` (6.6): MAC 2.1.0, fornito dall'utente senza licenza dichiarata nel file; distribuito con il progetto sotto GPL-3.0. Esperienza di partenza: solo numeri ricavati da Mintaka (CC BY 4.0), MKQA e Natural Questions Open (CC BY-SA 3.0).
 - Filo del discorso (6.7): nella pagina ci sono solo i pesi, addestrati su ConvMix di Christmann, Saha Roy e Weikum (CC BY 4.0; selezionato, tradotto con OPUS-MT, CC BY 4.0), MKQA (CC BY-SA 3.0), Mintaka (CC BY 4.0), Hannah-Datasets (CC BY 4.0) e dialoghi costruiti da Wikidata (CC0).
+- Rete del grafo e filo riaddestrato (6.8): nella pagina ci sono solo i pesi, addestrati su ConvMix (CC BY 4.0), MKQA (CC BY-SA 3.0), Mintaka (CC BY 4.0), CANARD di Elgohary, Peskov e Boyd-Graber (2019, CC BY-SA 4.0) e dialoghi costruiti da Wikidata (CC0).
 - Le licenze della parte 6.4 restano quelle del README della 6.4.

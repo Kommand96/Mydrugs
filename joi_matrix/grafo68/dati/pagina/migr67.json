@@ -1,0 +1,82 @@
+{
+ "prima": [
+  "Piacere di conoscerti, Luca! Io sono Joi.",
+  "Bello! Da quanto tempo ti piace la pizza?",
+  "Mi dispiace che tu abbia passato tutto questo. Puoi dirmi un po' di più su quello che è successo e perché è stato così importante per te?",
+  "Se ho capito bene la domanda: I promessi sposi, autore: Alessandro Manzoni."
+ ],
+ "v0": {
+  "d": 1024,
+  "t": 8,
+  "ricordi": 8,
+  "ricreato": false,
+  "riletti": null,
+  "finito": true,
+  "messaggi": 9,
+  "impronta": [
+   -0.06657,
+   0.50313,
+   -0.28085,
+   -0.35757,
+   0.00226,
+   -0.31222
+  ]
+ },
+ "avvio": 45598,
+ "v1": {
+  "d": 1024,
+  "t": 8,
+  "ricordi": 8,
+  "ricreato": false,
+  "riletti": 0,
+  "finito": true,
+  "messaggi": 9,
+  "impronta": [
+   -0.06657,
+   0.50313,
+   -0.28085,
+   -0.35757,
+   0.00226,
+   -0.31222
+  ]
+ },
+ "nome": "Ti chiami Luca.",
+ "gusti": "Ti piace la pizza (100%). Le percentuali sono la probabilità a posteriori che il ricordo sia giusto.",
+ "v2": {
+  "d": 1024,
+  "t": 12,
+  "ricordi": 12,
+  "ricreato": false,
+  "riletti": 0,
+  "finito": true,
+  "messaggi": 13,
+  "impronta": [
+   -0.50985,
+   0.1355,
+   -0.57128,
+   -0.42694,
+   -0.03731,
+   -0.55096
+  ]
+ },
+ "v3": {
+  "d": 1024,
+  "t": 12,
+  "ricordi": 12,
+  "ricreato": false,
+  "riletti": 0,
+  "finito": true,
+  "messaggi": 13,
+  "impronta": [
+   -0.50985,
+   0.1355,
+   -0.57128,
+   -0.42694,
+   -0.03731,
+   -0.55096
+  ]
+ },
+ "nome2": "Ti chiami Luca.",
+ "err": [],
+ "ok": true
+}

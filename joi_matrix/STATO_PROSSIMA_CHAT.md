@@ -1,6 +1,6 @@
 # Stato del progetto Joi (MATRIX) — per riprendere nella prossima chat
 
-Aggiornato il 25/12/2026 (Joi 6.6) sul branch `claude/wizardly-volta-3v2388`; la 6.5 era al commit `6fb70f6`.
+Aggiornato il 26/12/2026 (Joi 6.8) sul branch `claude/wizardly-volta-3v2388`; la 6.5 era al commit `6fb70f6`.
 
 ## Regole di lavoro
 - Rispondere in italiano.
@@ -225,3 +225,13 @@ Aggiornato il 25/12/2026 (Joi 6.6) sul branch `claude/wizardly-volta-3v2388`; la
 - **Filo, catena intera** (24 domande di ConvMix per 7 lingue): giuste 28,0% contro 4,2% della 6.6 e 37,5% con la domanda completata da una persona; campione piccolo.
 - **Attenzione:** per provare il filo non bastano le domande di seguito. Servono anche domande intere in fila (`prove/filo_intere.js`) e argomenti fuori da ConvMix (`prove/filo_generi.js`): la prima versione passava il test e sbagliava lì. In JavaScript non usare `s * 1103515245 % 2**31` come generatore: perde cifre e ripete pochi valori.
 - **Punti aperti:** nazioni e città lasciate com'è in un caso su tre o quattro; frasi delle sei lingue straniere tradotte in automatico; nessuna prova con persone vere; il predittore dell'ingresso del Brain non prevede (errore 0,99); un giorno la memoria del Brain potrebbe servire dove manca un elenco esatto (tono, argomento), non provato.
+
+## Joi 6.8 (26/12/2026): la rete del grafo e le domande di seguito
+- **Richiesta:** «Procedi nel miglioramento dove ci sono i limiti elencati» (quelli della 6.7: domande di seguito, nazioni e città, prova davvero cieca, traduzioni automatiche, Brain che riparte da zero). Pagina nuova, la 6.7 resta intatta.
+- **Pagina:** `Joi_6_8_grafo_dei_fatti_gpl-3.0.html`, 2.145.394.602 byte, SHA-256 `4f4e349234c91b182c04ba9df82f50cff858730bfef919771d89dc04ba0a270a`, dalla 6.7 con `python3 grafo68/strumenti/pagina680.py <pagina 6.7> <uscita>`. Restano 2,1 MB sotto il limite di Chromium. Non è nel repository né su Hugging Face (la pubblica l'utente). Nella sessione stava in `/home/user/joi65/`, i dati in `/home/user/v680/`.
+- **Dove sta il lavoro:** cartella `grafo68/` con `LEGGIMI.md` e `PROTOCOLLO.md` (scritto prima di aprire le prove cieche); sezione 22 di `joi65/README_6_5.md`.
+- **Che cosa c'è di nuovo:** (1) una rete che sceglie la riga delle schede di Wikidata che risponde, con fiducia tarata; (2) il filo del discorso riaddestrato su domande umane, su CANARD e su dialoghi in cui «lì» è la risposta appena data, e che decide insieme al grafo; (3) «there/lì» riscritto bene («in Paris»); (4) il Brain nuovo rilegge le conversazioni di un salvataggio vecchio.
+- **Prove cieche, aperte una volta sola:** domande di seguito giuste 25,3% → 33,8% (+8,4 [+3,7; +13,5], 154 domande, 6 lingue); in CANARD la cosa giusta 19,5% → 50,0% (1792 domande vere, inglese); **domande intere nessun cambiamento** (34,2% → 34,2%, 360).
+- **Controlli:** 152 risposte di crisi su 152 e 84 di salute su 84 identiche alla 6.7; migrazione dalla 6.6 e dalla 6.7 a posto; nessun errore di pagina.
+- **Attenzione:** le domande umane mai usate stanno finendo. Della parte di prova di Mintaka ne restano 1031 con risposta utilizzabile (vanno bene solo come domande intere: quelle da accorciare sono finite); per il nederlandese non ce ne sono. Due addestramenti insieme si bloccano: uno alla volta, con `PROC=2` per il filo.
+- **Punti aperti:** una domanda di seguito su tre ha la risposta giusta: il limite ora è trovare la risposta, non capire di che cosa si parla; 1,1% di domande intere completate a torto (0,4% nella 6.7); frasi delle sei lingue straniere non riviste da madrelingua; nessuna prova con persone vere che parlano con Joi.
