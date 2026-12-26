@@ -1,0 +1,10 @@
+{
+ "filo670": [
+  ["const { s, ...c } = await riscrittura(x, l); CFG.ultimo = { prima: testo, dopo: s, ...c }; return s;",
+   "const z = root.JoiGrafo ? await root.JoiGrafo.diSeguito(testo, l, x) : { x, c: null }, { s, ...c } = await riscrittura(z.x, l); CFG.ultimo = { prima: testo, dopo: s, ...c, grafo: z.c && z.c.seguito && z.c.e === c.e ? z.c : null }; return s;      // 6.8: di che cosa si parla lo dice anche la riga del grafo che risponde"]
+ ],
+ "cerca659": [
+  ["    if (fatti) {   // fatti e lettura:",
+   "    const g680 = root.JoiGrafo ? await root.JoiGrafo.giudica({ testo, l, a, g, r, fatti, ff: fatti ? (m660 ? m660.f : ff660) : 0, sa }) : null; if (g680) { const livello = g680.f >= root.JoiGrafo.CFG.sicura && !nuovo(testo) && !g680.lista ? 'sicura' : g680.f >= .5 ? 'incerta' : 'debole'; if (livello === 'debole' && certa) return ignota(); fine(g680.t, g680.f, livello); const frase = livello === 'sicura' ? maiuscola(g680.t).replace(/\\.$/, '') + '.' : (livello === 'incerta' ? INCERTA : DEBOLE)[l](g680.t); return { testo: frase, sentences: [frase], titolo: J.nome(g680.e, l), url: 'https://www.wikidata.org/wiki/Q' + J.G.qid[g680.e], tipo: 'fatto', fiducia: g680.f, s: g680.f, livello, lingua: l, risposta: g680.t, altre: [], grafo: true }; }      // 6.8: la riga del grafo, quando è più credibile dei fatti e della lettura\n    if (fatti) {   // fatti e lettura:"]
+ ]
+}

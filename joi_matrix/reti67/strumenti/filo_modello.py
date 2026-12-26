@@ -117,8 +117,9 @@ def addestra(O, brain, seme, giri=6):
     """O: esempi già in tensori (fascio di tutti), così i giri costano poco"""
     torch.manual_seed(seme); M = Rete(NX, 6, brain); X = O; buoni = torch.nonzero(X[6].sum(1) > 0).squeeze(1); lun = X[5].sum(1); n = len(buoni); lotto = 128; op = torch.optim.AdamW(M.parameters(), 3e-3, weight_decay=.02); sch = torch.optim.lr_scheduler.OneCycleLR(op, 5e-3, total_steps=giri * (n // lotto + 1)); g = torch.Generator().manual_seed(seme)
     for _ in range(giri):
-        for ix in buoni[torch.randperm(n, generator=g)].split(lotto):
-            k = max(1, int(lun[ix].max())); M.train(); T = X[2][ix, :k].long(); T = T.masked_fill((torch.rand(T.shape[:2], generator=g) < CADE)[..., None], 120); z = torch.log_softmax(M(X[0][ix, :k], X[1][ix, :k], T, X[3][ix], X[4][ix], X[5][ix, :k]), 1); l = -torch.logsumexp(z.masked_fill(X[6][ix, :k + 1] == 0, -1e9), 1).mean(); op.zero_grad(); l.backward(); op.step(); sch.step()
+        pm = buoni[torch.randperm(n, generator=g)]; pm = torch.cat([z[lun[z].argsort()] for z in pm.split(lotto * 40)]); LO = list(pm.split(lotto))      # lotti di storie lunghe uguali: meno posti vuoti, metà del tempo
+        for ix in (LO[i] for i in torch.randperm(len(LO), generator=g).tolist()):
+            k = max(1, int(lun[ix].max())); M.train(); T = X[2][ix, :k].long(); T = T.masked_fill((torch.rand(T.shape[:2], generator=g) < CADE)[..., None], 120); z = torch.log_softmax(M(X[0][ix, :k].float(), X[1][ix, :k].float(), T, X[3][ix].float(), X[4][ix].float(), X[5][ix, :k]), 1); l = -torch.logsumexp(z.masked_fill(X[6][ix, :k + 1] == 0, -1e9), 1).mean(); op.zero_grad(); l.backward(); op.step(); sch.step()
     return M.eval()
 def decidi(Ms, R):
     """in sequenza, con le proprie decisioni come storia; torna { (conv, i): (scelta o None, probabilità, che si regge) }"""
@@ -163,7 +164,7 @@ def unisci(V):
     return O
 def lavoro(a):
     global TIPI
-    l, sc, tipi = a; TIPI = tipi; torch.set_num_threads(1); R = leggi(l, 'train') + luoghi(l, 'train') + altre(l, 'train'); O = crea(R, sc, 1, sole(l, 'train'), catene(l, 'train')); X = fascio(O); X[2] = X[2].to(torch.uint8); X[1] = X[1] if os.environ.get('BRAIN', '1') == '1' else X[1][:, :1]; return [x.numpy() for x in X], [x['k'][0] % 2 for x in O]      # i dati di tutte le lingue stanno in memoria insieme: numeri piccoli in un byte, indizi del Brain solo se servono
+    l, sc, tipi = a; TIPI = tipi; torch.set_num_threads(1); R = leggi(l, 'train') + luoghi(l, 'train') + altre(l, 'train'); O = crea(R, sc, 1, sole(l, 'train'), catene(l, 'train')); k = [x['k'][0] % 2 for x in O]; X = fascio(O); del O, R; X[0] = X[0].half(); X[3] = X[3].half(); X[4] = X[4].half(); X[6] = X[6].half(); X[2] = X[2].to(torch.uint8); X[1] = X[1] if os.environ.get('BRAIN', '1') == '1' else X[1][:, :1]; return [x.numpy() for x in X], k      # i dati di tutte le lingue stanno in memoria insieme: numeri piccoli in un byte, indizi del Brain solo se servono
 def decidi_l(a):
     global TIPI
     l, S, tipi, brain, s = a; TIPI = tipi; torch.set_num_threads(1); R = leggi(l, s) + (luoghi(l, s) + altre(l, s) if s == 'train' else []); Ms = []
@@ -187,7 +188,7 @@ def decidi_l(a):
     json.dump({f'{n}_{i}': (int(P[(n, i)][0] in (oro(r, i, candidati(r, i)) or [])) if oro(r, i, candidati(r, i)) is not None else -1, round(P[(n, i)][1], 4), P[(n, i)][0] is not None) for n, r in enumerate(R) for i in range(1, len(r['T']))}, open(f'{CART}/esiti_{int(brain)}{NOME}_{l}_{s}.json', 'w'))
     v['riscritte'] = {so: (round(b / a, 3), round(d / max(1, b), 3)) for so, (a, b, d) in c.items()}; return l, v      # quota riscritta, quota giusta fra le riscritte
 if __name__ == '__main__':
-    from multiprocessing import get_context; GIRI = int(os.environ.get('GIRI', 6)); PO = get_context('spawn').Pool(4); TR = sum([leggi(l, 'train') + luoghi(l, 'train') + altre(l, 'train') for l in LINGUE], []); TIPI = vocab(TR); json.dump(TIPI, open(f'{CART}/tipi.json', 'w')); nt = len(TR); del TR
+    from multiprocessing import get_context; GIRI = int(os.environ.get('GIRI', 6)); PO = get_context('spawn').Pool(int(os.environ.get('PROC', 3)), maxtasksperchild=1); TR = sum([leggi(l, 'train') + luoghi(l, 'train') + altre(l, 'train') for l in LINGUE], []); TIPI = vocab(TR); json.dump(TIPI, open(f'{CART}/tipi{NOME}_tutti.json', 'w')); nt = len(TR); del TR
     def dati(sc=None):
         V, lato = [], []
         for v, k in PO.imap(lavoro, [(l, sc and sc[l], TIPI) for l in LINGUE], 1): V.append([torch.from_numpy(x) for x in v]); lato += k
