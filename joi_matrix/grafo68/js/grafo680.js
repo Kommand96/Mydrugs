@@ -63,11 +63,13 @@
   }
   function fiducia(c, x) { const K = CFG.fiducia; if (!K) return c.p; let z = K.b + (K.rel[c.r.p] || 0); indizi(c, x).forEach((v, i) => { z += K.w[i] * v; }); return 1 / (1 + Math.exp(-z)); }
   const valoreDi = (c, s, l) => root.JoiRisposta.valore(s[2], c.r.p, l) || c.r.t.slice(s[0], s[1]), dette = (c, l) => detti(c).map(v => valoreDi(c, v.s, l));
+  /** «chi è l'allenatore del Bayern?»: se la riga dice chi lo è ancora («Vincent Kompany (2024–)») la risposta è quella, non chi lo è stato. Le domande di addestramento sono di qualche anno fa e questo non lo possono insegnare: qui la risposta è giusta se lo è la riga (p), e la fiducia non è tarata su esempi */
+  const IN_CORSO = /^ \([^)]*–\)/, attuale = c => { const a = c.vv.filter(v => IN_CORSO.test(c.r.t.slice(v.s[1]))); if (!a.length || a.length > 2 || a.length === c.vv.length) return c; const b = a.map(v => ({ ...v, p: .9 / a.length })), z = c.vv.filter(v => !a.includes(v)); return { ...c, ora: true, vv: [...b, ...z.map(v => ({ ...v, p: .1 / z.length }))] }; };
   /** chiamata da cerca659 quando fatti (ff) e lettura (a) hanno già detto la loro: { t, f, e, lista } se la riga del grafo è più credibile di tutti e due, altrimenti null */
-  async function giudica({ testo, l, a, g, fatti, ff, sa }) {
+  async function giudica({ testo, l, a, g, fatti, ff, sa, carica }) {
     const t0 = performance.now(); try {
-      await prepara(); if (!R || !root.JoiRisposta) return null; const F = root.JoiFilo, u = F && F.CFG.ultimo, c = u && u.dopo === testo && u.grafo ? u.grafo : await cerca(testo, l, null); if (!c) return null;
-      const Sc = root.JoiScelta, d = dette(c, l), t = d.join(', '), falso = { testo: 'x, y: ' + t }, fl = a ? a.f : 0, x = { fl, ff: fatti ? ff : 0, ac: (g || []).slice(0, 3).map(y => Sc.accordo(falso, y.t)), af: fatti ? Sc.accordo(fatti, d[0]) : 0, sa, co: c.u.co || 0 }, f = fiducia(c, x); stato.ultimo = { t, f, p: c.p }; stato.ms = performance.now() - t0;
+      await prepara(); if (!R || !root.JoiRisposta) return null; const F = root.JoiFilo, u = F && F.CFG.ultimo, c0 = u && u.dopo === testo && u.grafo ? u.grafo : await cerca(testo, l, null), c = c0 && carica ? attuale(c0) : c0; if (!c) return null;
+      const Sc = root.JoiScelta, d = dette(c, l), t = d.join(', '), falso = { testo: 'x, y: ' + t }, fl = a ? a.f : 0, x = { fl, ff: fatti ? ff : 0, ac: (g || []).slice(0, 3).map(y => Sc.accordo(falso, y.t)), af: fatti ? Sc.accordo(fatti, d[0]) : 0, sa, co: c.u.co || 0 }, f = c.ora ? Math.max(fiducia(c, x), .9 * c.p) : fiducia(c, x); stato.ultimo = { t, f, p: c.p }; stato.ms = performance.now() - t0;
       if (!t || f < CFG.tace || f <= Math.max(fl, fatti ? ff : 0) || fatti && x.af === 1) return null; stato.usi++; return { t, f, e: c.e, p: c.r.p, lista: d.length > 1 };      // se il fatto dice la stessa cosa, la sua frase è più completa
     } catch (e) { console.warn('grafo680', e); return null; }
   }
