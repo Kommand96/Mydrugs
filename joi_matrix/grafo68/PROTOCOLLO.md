@@ -50,3 +50,9 @@ ff84d1e463e2967032878ba6af9886d1efa8296ee47915e3c3a2d9197016a5bb  reti67/dati/fi
 ```
 
 Per riferimento, sullo sviluppo (168 domande di seguito, 12 per lingua e genere, catena intera): ConvMix 26,2% → 29,8%, ellissi 33,3% → 35,7%; risposte sbagliate 33,3% → 36,9% e 21,4% → 28,6%, quasi tutte dette al livello «debole» («non lo so di preciso…»).
+
+## Dopo l'apertura
+
+- A, B, C e D aperte una volta sola, con i pezzi qui sopra (ricontrollati prima di D). Esiti in `LEGGIMI.md`, sezione 3.
+- B: le domande adatte erano 154, non 300. D: `strumenti/convquestions_cieca.py`, scritto dopo il congelamento perché il formato del dataset non si conosceva; senza guardare le domande.
+- Dopo A, B e C ho provato una regola di prudenza contro le domande intere completate a torto, sullo sviluppo: non conveniva, scartata. La versione consegnata è quella congelata.

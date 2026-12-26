@@ -35,12 +35,17 @@ Regole, misure e somme dei file sono in `PROTOCOLLO.md`, scritto e pubblicato pr
 | B, la domanda completata nomina la cosa giusta | 154 | 51,3% | **82,5%** | **+31,2** [+24,0; +39,0] |
 | C. CANARD, conversazioni vere in inglese, nomina la cosa giusta | 1792 | 19,5% | **50,0%** | **+30,5** [+27,4; +33,4] |
 | C, domande che si reggono da sole, la cosa resta giusta | 193 | 100% | 100% | 0,0 |
+| D. ConvQuestions, conversazioni vere in inglese, catena intera, risposta giusta | 240 | 40,4% | **45,0%** | **+4,6** [+0,4; +9,0] (15 guadagnate, 4 perse) |
+| D, solo fatti e rete del grafo, domande di seguito | 6768 | 11,3% | **14,8%** | **+3,4** [+1,5; +5,6] (232 guadagnate, 0 perse) |
+| D, solo fatti e rete del grafo, prime domande | 1888 | 24,6% | 25,4% | +0,8 [0,0; +2,7]: non dimostrata |
 
 Come leggerle:
 - **Le domande di seguito migliorano, quelle intere no.** Sullo sviluppo la rete del grafo dava mezzo punto in più anche alle domande intere; alla prova cieca non dà niente.
 - Risposte sbagliate: in B 35,1% → 31,8%; in A 40,3% → 40,6%. Quelle dette «sicure» sono giuste 21 su 21 → 22 su 23 in A, 8 su 10 → 10 su 12 in B.
 - B per lingua (poche domande, solo indicativo): de 20,0 → 30,0; en 20,0 → 31,4; es 36,0 → 48,0; fr 38,5 → 46,2; it 18,5 → 29,6; pt 26,5 → 26,5.
 - B doveva avere 300 domande: quelle adatte erano 154, e sono state usate tutte.
+- In D (catena intera) le risposte sbagliate restano dove erano: 34,2% → 35,0%. Le «sicure» passano da 30 giuste su 31 a 33 su 37.
+- D ha 2240 conversazioni su 67 cose di partenza: per gli intervalli l'unità è la cosa di partenza. Fuori le domande sì/no e 128 conversazioni con una domanda uguale a una di ConvMix. La prova è di anni fa: a «Who is the head coach of the Orlando City SC?», chiesta in 16 modi, la 6.8 dice «sicura» chi lo è adesso secondo la scheda (Óscar Pareja), il dataset dice chi lo era allora (Jason Kreis). Contate come sbagliate.
 - Uscite, domanda per domanda: `dati/cieca/`.
 
 ## 4. Il Brain rilegge le conversazioni (`js/ripasso680.js`)
@@ -57,7 +62,7 @@ Un salvataggio della 6.6 o più vecchio ha un Brain più piccolo, che non si pu�
 
 ## 6. Che cosa resta
 
-- **Una domanda di seguito su tre ha la risposta giusta** (33,8% in B). Il completamento funziona più spesso (82,5%), ma poi la risposta va trovata, e lì Joi è allo stesso punto della 6.7.
+- **Le domande di seguito restano sbagliate o senza risposta più di una volta su due** (giuste 33,8% in B, 45,0% in D). Il completamento funziona più spesso (82,5%), ma poi la risposta va trovata, e lì Joi è allo stesso punto della 6.7.
 - **Nelle conversazioni vere la cosa giusta si trova una volta su due** (C). Le persone parlano anche di cose che Joi non riconosce o che non hanno un nome.
 - **Qualche domanda intera viene completata a torto**: 9 su 840 sullo sviluppo (1,1%) contro 3 della 6.7 (0,4%). Esempio: «como morrem as estrelas?» dopo aver parlato d'altro. Una regola di prudenza toglieva un punto di riferimenti giusti per un errore in meno su nove: scartata.
 - **Domande intere ferme**: in MKQA e Mintaka solo il 37,6% ha una riga del grafo che risponde, e lì spesso i fatti e la lettura la trovavano già.
@@ -86,4 +91,4 @@ python3 strumenti/cieche680.py cartella 360 300; VERS=67|68 node prove/cieca.js 
 
 ## Licenze
 
-ConvMix (Christmann, Saha Roy, Weikum 2022, CC BY 4.0), tradotto in locale con OPUS-MT (CC BY 4.0); Mintaka (Amazon, CC BY 4.0); MKQA (Apple, CC BY-SA 3.0); CANARD (Elgohary, Peskov, Boyd-Graber 2019, CC BY-SA 4.0); Wikidata (CC0). Nella pagina ci sono solo i pesi delle reti.
+Per le prove: ConvQuestions (Christmann e altri 2019, CC BY 4.0). Per addestrare: ConvMix (Christmann, Saha Roy, Weikum 2022, CC BY 4.0), tradotto in locale con OPUS-MT (CC BY 4.0); Mintaka (Amazon, CC BY 4.0); MKQA (Apple, CC BY-SA 3.0); CANARD (Elgohary, Peskov, Boyd-Graber 2019, CC BY-SA 4.0); Wikidata (CC0). Nella pagina ci sono solo i pesi delle reti.

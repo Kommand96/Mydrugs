@@ -747,7 +747,7 @@ Cartella `grafo68/` (`LEGGIMI.md`, `PROTOCOLLO.md`). Pagina ricavata dalla 6.7, 
 - Una piccola rete sceglie, fra le righe delle schede di Wikidata, quella che risponde alla domanda; un'altra sceglie il valore giusto quando sono tanti. Parla solo se è più credibile dei fatti e della lettura.
 - Il filo del discorso è riaddestrato su domande di persone in sette lingue e su conversazioni vere (CANARD). «Lì» può essere la risposta appena data: «capitale della Francia?» «Parigi» «quanta gente ci abita?» parla di Parigi.
 - Un salvataggio della 6.6 o più vecchio: il Brain nuovo rilegge le conversazioni salvate.
-- Prove cieche (protocollo scritto prima): domande di seguito giuste 25,3% → 33,8%; domande intere 34,2% → 34,2%, nessun cambiamento; in CANARD la cosa di cui si parla è giusta nel 50,0% dei casi contro il 19,5%.
+- Prove cieche (protocollo scritto prima): domande di seguito giuste 25,3% → 33,8%; conversazioni vere in inglese (ConvQuestions) 40,4% → 45,0%; domande intere 34,2% → 34,2%, nessun cambiamento; in CANARD la cosa di cui si parla è giusta nel 50,0% dei casi contro il 19,5%.
 
 ## Ricostruire
 
