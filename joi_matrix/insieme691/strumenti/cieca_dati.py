@@ -17,7 +17,8 @@ if COSA == 'varie':
         if t and t not in gia: K.append(t)
     g.shuffle(K); O = [dict(m='ascolto', q=t) for t in meta(V[1], 300)] + [dict(m='chiacchiera', q=t) for t in meta(V[0], 300)] + [dict(m='conoscenza', q=t) for t in K[:150]]
     json.dump([[o] for o in O], open(f'{U}/vario_cieca_{l}.json', 'w'), ensure_ascii=False); print(l, collections.Counter(o['m'] for o in O)); sys.exit()
-import estrai as T6, traduci_corpus as TC; from traduci import Traduttore
+import importlib.util, traduci_corpus as TC; from traduci import Traduttore
+_s = importlib.util.spec_from_file_location('estrai656', os.path.join(QUI, '../../psico/strumenti/estrai.py')); T6 = importlib.util.module_from_spec(_s); _s.loader.exec_module(T6)      # ce n'è un altro con lo stesso nome in sft/
 usati = set()      # dialoghi già aperti in qualunque lingua
 for f in glob.glob(f'{V69}/test_*.json'): usati |= {x.get('d') for c in json.load(open(f)) if isinstance(c, list) for x in c}
 estratte = {json.loads(x)['id'].rsplit('-', 1)[0] for n in ('conversazioni', 'conversazioni_extra_en') for x in open(f'{P}/{n}.jsonl') if '"cactus' in x}

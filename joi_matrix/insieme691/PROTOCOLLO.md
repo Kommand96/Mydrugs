@@ -39,3 +39,19 @@ Se una previsione non regge si riporta così com'è; un'eventuale correzione si 
     90918e39178d27abdeea2802bd882dce88a125205772bb24e25aa352b192223a  prove/scene691.js
     954dd8723ecd2bf6923e9a0bb6776e3a853485305600eac2f6c2c3d514ab29e5  strumenti/cieca_dati.py
     7ef84e8697c2ff7ed9c28a0e5f39fcfb59c736505c8c38f165b36215f73c999b  strumenti/corte_dati.py
+
+## Esito
+Il generatore dei dati (`cieca_dati.py`) al primo avvio si è fermato prima di leggere le sedute: caricava un altro `estrai.py`. Corretto solo il caricamento; moduli, letture e prove hanno le impronte scritte sopra. In `dialoghi691_conta.py` il ricampionamento tiene ora insieme le sette lingue di una stessa conversazione (intervalli più larghi, più onesti).
+
+420 conversazioni intere (60 per lingua, 14.532 frasi), scene con 7.645 frasi «fuori» diverse.
+
+| | 6.9 → 6.9.1 | differenza [95%] | previsione |
+|---|---|---|---|
+| D1 modo giusto | 97,85 → 97,49 | −0,36 [−0,73; +0,03] | regge (sopra −0,5), ma l'intervallo non esclude un piccolo calo |
+| D2 ascolta quando serve | 95,75 → 97,24 | +1,49 [+0,69; +2,41] | regge |
+| D3 ascolta a torto | 2,77 → 3,14 | +0,37 [+0,16; +0,62] | regge (costo reale) |
+| D4 dopo uno sfogo, 1/2/3 cenni: ascolta ancora | 31/10,5/3,8 → 84,5/71,4/60,2 | | **regge per i primi due, non per il terzo** (previsto ≥ 65) |
+| D5 stato in ascolto dopo uno sfogo | 82,6 → 88,2 | | regge |
+| S1 sfogo da un'altra fonte | 92,5 → 93,9 (6.8: 96,9) | +1,4 [+0,5; +2,3] | regge; **la 6.8 resta sopra** |
+| S2 dolore, persone vere | 48,6 → 55,3 (6.8: 64,7) | +6,7 [+4,9; +8,8] | regge |
+| S3 a torto subito dopo uno sfogo | 9,4 → 12,9 (6.8: 22,7) | +3,6 [+2,9; +4,3] | regge; senza i cenni 9,4 → 8,5 |
