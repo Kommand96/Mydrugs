@@ -18,6 +18,7 @@ def tutti(blocco):
     prima("  Joi654.avvia(saved ? saved.rsa654 : null);", "  JoiRelazione.avvia(saved ? saved.relazione692 : null);   // 6.9.2\n"),
     prima("  semanticMemory.clear(); lastUserIntent = 'affermazione';", "  JoiRelazione.dimentica();\n"), ("associazioni semantiche? Il genoma", "associazioni semantiche e ciò che hai raccontato di te? Il genoma"),
     prima("    ['conversazione (6.4)', lastDialogo", "    ['relazione (6.9.2)', JoiRelazione.linea()],\n"),
+    ("metti('it', 'chi cosa dove quale", "metti('it', 'mandami dammi dimmi fammi raccontami chi cosa dove quale"),      # «mandami una foto» era presa per spagnolo
     ("<title>Joi 6.9.1 — ", "<title>Joi 6.9.2 — affetto sincero: dice sempre di essere un programma, ricorda ciò che le racconti, protegge chi è minorenne; "), ("<h1>🧬 Joi 6.9.1</h1>", "<h1>🧬 Joi 6.9.2</h1>")]
 if __name__ == '__main__':
     A, B = sys.argv[1:3]; assert os.path.abspath(A) != os.path.abspath(B)
