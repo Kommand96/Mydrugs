@@ -22,11 +22,13 @@
   const usate = new Map(), CFG = { domanda: .15, chiacchiera: .4, chiaro: .9 };
   /** una ripresa non ancora detta in questa conversazione; poi si ricomincia dalla meno recente */
   function ripresa(testo, l, id) { const F = T[l]; if (!F) return null; const G = F[/[?？]\s*$/.test(testo) ? 'dom' : SI[l].test(String(testo).trim()) ? 'si' : 'altro'], k = id + '|' + l, U = usate.get(k) || []; let x = G.find(t => !U.includes(t)); if (!x) x = G.slice().sort((a, b) => U.lastIndexOf(a) - U.lastIndexOf(b))[0]; U.push(x); usate.set(k, U.slice(-20)); return x; }
-  const buona = (testo, l) => !!(BUONA[l] && BUONA[l].test(testo));
+  const NEGA = /(?<!\p{L})(non|mai|senza|not|never|\p{L}+n['’]t|no|nunca|jamás|sin|ne|pas|jamais|sans|n['’]\p{L}+|nicht|nie|kein\p{L}*|ohne|niet|nooit|geen|zonder|não|sem)\s+(\p{L}+\s+){0,2}$/iu;      // «non sono stato promosso» non è una buona notizia
+  function buona(testo, l) { const m = BUONA[l] && BUONA[l].exec(testo); return !!m && !NEGA.test(testo.slice(0, m.index)); }
   /** la frase fissa «che bella notizia» (o quella sui gusti) lascia il posto all'ascolto? Sì se la frase racconta una difficoltà, o se si è dentro un ascolto; una buona notizia vera resta una buona notizia */
   function cede(dlg, testo, l, id) {
-    if (!dlg || dlg.atto !== 'gioia' && dlg.atto !== 'interesse' || buona(testo, l)) return false; const m = root.JoiPsi.meta(); if (!m || !m.soglia_disagio[l]) return false;
-    const P = root.JoiPsi.teste(testo)[0], t = root.JoiInsieme.tiene(id); return dlg.atto === 'gioia' ? t || P >= m.soglia_disagio[l] : t && P >= m.soglia_seguito[l];
+    if (!dlg || dlg.atto !== 'gioia' && dlg.atto !== 'interesse') return false; const m = root.JoiPsi.meta(); if (!m || !m.soglia_disagio[l]) return false;
+    const P = root.JoiPsi.teste(testo)[0], t = root.JoiInsieme.tiene(id); if ((P < m.soglia_disagio[l] || testo.trim().split(/\s+/).length <= 8) && buona(testo, l)) return false;      // detta dentro uno sfogo («mi sono laureato e da allora non trovo niente») non è una festa
+    return dlg.atto === 'gioia' ? t || P >= m.soglia_disagio[l] : t && P >= m.soglia_seguito[l];
   }
   /** dentro un ascolto tenuto dallo stato comune: questa frase ne fa parte? Le affermazioni sì; una domanda solo se nessun modulo la legge come richiesta di conoscenza */
   async function resta(testo, l, id) {

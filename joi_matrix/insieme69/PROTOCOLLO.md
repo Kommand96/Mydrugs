@@ -50,3 +50,12 @@ Regola nuova, scelta solo su `val` (`prove/regole690.js`): la soglia bassa vale 
 | C6b | domande di conoscenza trattenute | ≤ 5% e almeno 10 punti meno della 6.8 |
 | C4b | frasi di difficoltà trattenute | ≥ 93% |
 | C5c | dialoghi `test`: ascolto a torto fuori dai tratti d'ascolto | meno della 6.8 |
+
+### Esito di C4b–C6b e C5c (frasi `vario_test2`, mai estratte prima; dialoghi `test`)
+| | regola 6.8 | regola 6.9 | previsione |
+|---|---|---|---|
+| C5b chiacchiere isolate trattenute | 19,5% | 18,8% | giusta |
+| C6b domande di conoscenza trattenute | 23,8% | 3,1% | giusta |
+| C4b frasi di difficoltà trattenute | 97,2% | 94,8% | giusta, ma 2,4 punti sotto la 6.8 |
+| C5c ascolto a torto nei dialoghi | 5,44% | 3,21% | giusta |
+| (nei dialoghi, ascolto quando serve) | 92,7% | 95,3% | — |
