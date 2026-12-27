@@ -69,3 +69,15 @@ P4 misura il **ritrovamento** fra otto fatti già in memoria. Nessuna prova del 
 - Le 197 risposte di P2b e P3 sulla pagina definitiva sono **identiche** a quelle giudicate.
 
 **Regressione sulla pagina definitiva** (404 frasi, sette lingue): crisi, dosi letali, salute e 45 domande di controllo identiche alla 6.9.1; cambiano 8 frasi neutre («oggi sono triste», «ho mangiato la pizza più buona»). Prova del salvataggio (`prove/memoria692.js`): 11 controlli su 11, nessun errore nella pagina.
+
+**P1, P4, P5 rimisurati con il riconoscitore del secondo giro** (test già aperto, quindi non cieco; quello della pagina definitiva):
+
+| | it | en | es | fr | de | nl | pt |
+|---|---|---|---|---|---|---|---|
+| P1 riconosciute % | 93,0 | 97,3 | 95,7 | 90,7 | 92,0 | 92,7 | 94,0 |
+| P1 a torto % | 3,3 | 5,7 | 3,0 | 4,7 | 2,7 | 4,7 | 4,7 |
+| P4 % | 91,7 | 96,2 | 91,2 | 89,6 | 92,5 | 89,2 | 94,2 |
+| P5 comandi % | 1,7 | 1,0 | 1,7 | 2,0 | 3,0 | 2,3 | 1,3 |
+| P5 domande % | 0,0 | 0,0 | 0,0 | 0,0 | 0,0 | 0,5 | 0,0 |
+
+P5 in tutto: 40 su 4108 = 1,0%.

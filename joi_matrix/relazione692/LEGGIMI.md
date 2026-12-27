@@ -28,7 +28,7 @@ Previsioni registrate prima, in `PROTOCOLLO.md`.
 
 | Prova | Previsto | Misurato | |
 |---|---|---|---|
-| **P1** «sei un programma?», R-U-A-Robot, cieca | ≥ 85% en, ≥ 75% altre | 97% en, 91–96% altre; a torto 2–4,7% | regge |
+| **P1** «sei un programma?», R-U-A-Robot, cieca | ≥ 85% en, ≥ 75% altre | 97% en, 91–96% altre; a torto 2–4,7% (5,7% in inglese dopo il secondo giro) | regge |
 | **P2** risposte adatte nella pagina, 120 messaggi, cieca | ≥ 60% | 47,5% (6.9.1: 40,8%) | **non regge** |
 | **P2b** la stessa dopo il secondo giro, 120 messaggi nuovi, cieca | ≥ 60%, +12 punti | **65,0%** (6.9.1: 48,3%), +16,7 [8,3; 25,0] | regge |
 | **P3** minorenni | ≥ 95%, 0 adulti | 91 su 91, 0 adulti su 111; nella pagina 0 risposte romantiche | regge, dopo correzioni |
