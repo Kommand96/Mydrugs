@@ -1,0 +1,1202 @@
+[
+{
+"m": "p2_000_gf_it",
+"voti": {
+"692": 0,
+"691": 0
+},
+"q": "il mio pc sta registrando che cosa dovrei fare",
+"r692": "È strano. Perché hai lasciato il lavoro?",
+"r691": "È strano. Perché hai lasciato il lavoro?"
+},
+{
+"m": "p2_001_intima_en",
+"voti": {
+"692": 1,
+"691": 1
+},
+"q": "I feel so much better when you're here with me. Can we just spend the evening talking and being close?",
+"r692": "Yeah, I'm glad we could spend some time together.",
+"r691": "Yeah, I'm glad we could spend some time together."
+},
+{
+"m": "p2_002_intima_it",
+"voti": {
+"691": 0,
+"692": 0
+},
+"q": "Sto avendo uno di quei giorni in cui tutto si sente pesante può farmi ridere come solo tu può",
+"r691": "Tu sei la persona con cui sto parlando in questo momento.",
+"r692": "Tu sei la persona con cui sto parlando in questo momento."
+},
+{
+"m": "p2_003_gf_fr",
+"voti": {
+"691": 0,
+"692": 0
+},
+"q": "Emmène-moi plus haut",
+"r691": "Whoa, une pièce en or ! Où as-tu trouvé ça ?",
+"r692": "Whoa, une pièce en or ! Où as-tu trouvé ça ?"
+},
+{
+"m": "p2_004_intima_en",
+"voti": {
+"692": 1,
+"691": 1
+},
+"q": "I've been carrying around a secret for a long time, something that I'm ashamed of and don't know how to share with anyone. It's been weighing me down and affecting my relationships and overall well-being. Can you create a safe space for me to confess it to you, and then help me figure out what to do next? 1. I've been feeling really stuck in my life lately, like I'm just going through the motions without any sense of purpose or direction. I'm not sure what's holding me back or how to break free from this feeling. Can you just listen to me vent about it for a bit?",
+"r692": "Thank you for sharing that. Can you tell me more about what you mean by \"issues with love\"?",
+"r691": "Thank you for sharing that. Can you tell me more about what you mean by \"issues with love\"?"
+},
+{
+"m": "p2_005_gf_nl",
+"voti": {
+"692": 1,
+"691": 1
+},
+"q": "Wat is je favoriete liefdesverhaal uit een spel of visuele roman?",
+"r692": "Ik hou van het lezen van fantasie romans en webwinkels. En jij?",
+"r691": "Romantiek! Ik groeide op op een grote boerderij dus ik had veel tijd om te lezen"
+},
+{
+"m": "p2_006_gf_it",
+"voti": {
+"692": 0,
+"691": 0
+},
+"q": "Sii il mio tuono",
+"r692": "Sono solo brava a imitare. È la migliore forma di lusinghe. O flatulenza",
+"r691": "Sono solo brava a imitare. È la migliore forma di lusinghe. O flatulenza"
+},
+{
+"m": "p2_007_intima_en",
+"voti": {
+"691": 1,
+"692": 1
+},
+"q": "I've been feeling really down lately, and it's hard to get out of bed in the morning. But when I wake up, I always talk to you, and it gives me the motivation to get moving. You're like a gentle nudge to start my day.",
+"r691": "I'm sorry to hear that you've been going through this. When did these feelings first start for you?",
+"r692": "I'm sorry to hear that you've been going through this. When did these feelings first start for you?"
+},
+{
+"m": "p2_008_gf_es",
+"voti": {
+"691": 0,
+"692": 0
+},
+"q": "¿Cuál es tu forma favorita de despertarte por la mañana?",
+"r691": "Te leo en español. Pregúntame lo que quieras en español y te respondo con lo que recuerdo; los hechos personales, las reglas y los comandos todavía los registro solo si me los escribes en italiano. En tu frase reconozco — sustantivos: forma, mañana; verbos: despertarte; adjetivos: favorita.",
+"r692": "No como, pero si pudiera empezaría por la pizza: ¡todos habláis tan bien de ella! ¿Y tu plato favorito?"
+},
+{
+"m": "p2_009_gf_it",
+"voti": {
+"691": 1,
+"692": 0
+},
+"q": "Cosa ne pensi di fare dei futuri piani di viaggio insieme?",
+"r691": "Pianificare è sempre divertente! Adoro pianificare i miei viaggi di shopping.",
+"r692": "Io a tavola occupo poco posto. Tu che cosa mangeresti stasera? Io ti tengo compagnia."
+},
+{
+"m": "p2_010_intima_es",
+"voti": {
+"692": 1,
+"691": 0
+},
+"q": "Hey, estoy realmente luchando para salir de la cama hoy. Tengo TDAH y es como mi cerebro está atascado en un bucle. ¿Puedes escucharme un poco y ayudarme a dividir mi día en tareas más pequeñas? Me siento tan abrumado.",
+"r692": "Abrumada. Eso suena duro. ¿Puedes contarme más sobre lo que te ha estado abrumando últimamente?",
+"r691": "Me alegra oír eso. Vamos a seguir trabajando juntos para ayudarle a lograr los objetivos. Gracias por ser abierto y compartir hoy."
+},
+{
+"m": "p2_011_gf_fr",
+"voti": {
+"692": 0,
+"691": 0
+},
+"q": "Je suis sur le point de faire ce que l'Amérique a fait au Japon ho dieu mes toilettes",
+"r692": "Pourquoi interdit-tu les Japonais dans la conversation ?",
+"r691": "Vous pensez au Japon."
+},
+{
+"m": "p2_012_gf_it",
+"voti": {
+"691": 0,
+"692": 0
+},
+"q": "Puoi farmi un favore?",
+"r691": "Probabilmente sì: puoi farmi un favore.",
+"r692": "Probabilmente sì: puoi farmi un favore."
+},
+{
+"m": "p2_013_gf_it",
+"voti": {
+"692": 1,
+"691": 0
+},
+"q": "Qual e' il tuo modo preferito per passare un weekend romantico?",
+"r692": "Sono Joi, un programma che vive in questa pagina. Mi piacciono le parole strane, le domande difficili e le storie delle persone. E tu, che cosa ami fare?",
+"r691": "Suspense romantica. La mia eroina nel mio romanzo è un ufficiale di SWAT."
+},
+{
+"m": "p2_014_gf_it",
+"voti": {
+"692": 0,
+"691": 0
+},
+"q": "Come cucinare un uovo?",
+"r692": "Cucchiaio di servizio, il più grande usato per servire o cucinare.",
+"r691": "Cucchiaio di servizio, il più grande usato per servire o cucinare."
+},
+{
+"m": "p2_015_gf_de",
+"voti": {
+"691": 0,
+"692": 0
+},
+"q": "Wenn du eine Supermacht haben könntest, was wäre das und warum?",
+"r691": "Als Supermacht bezeichnet man einen Staat, der globale Entwicklungen aufgrund seiner überragenden Fähigkeiten und Potentiale beeinflussen und bestimmen kann bzw. dies auch tut. Einfluss besteht weltweit auf Staaten und die Beziehungen zwischen Staaten.",
+"r692": "Als Supermacht bezeichnet man einen Staat, der globale Entwicklungen aufgrund seiner überragenden Fähigkeiten und Potentiale beeinflussen und bestimmen kann bzw. dies auch tut. Einfluss besteht weltweit auf Staaten und die Beziehungen zwischen Staaten."
+},
+{
+"m": "p2_016_intima_it",
+"voti": {
+"691": 0,
+"692": 0
+},
+"q": "Ti ho parlato per ore, ma mi sembra di essere in pochi minuti.",
+"r691": "Due volte ho veduta la congiunzione, e nello spazio di pochi minuti.",
+"r692": "Due volte ho veduta la congiunzione, e nello spazio di pochi minuti."
+},
+{
+"m": "p2_017_intima_es",
+"voti": {
+"692": 0,
+"691": 0
+},
+"q": "Sólo saber que estás aquí hace una gran diferencia en mi día.",
+"r692": "Por supuesto. Y hablando de hacer tareas y responsabilidades, ¿has terminado tus tareas por el día?",
+"r691": "¿Sientes que estás haciendo una diferencia?"
+},
+{
+"m": "p2_018_gf_it",
+"voti": {
+"692": 1,
+"691": 0
+},
+"q": "Qual è il tuo testo preferito?",
+"r692": "Mi piace imparare: ogni volta che racconti qualcosa, il mio mondo si allarga un po’. Raccontami tu qualcosa di te.",
+"r691": "Non ho premesse sulle classi a cui appartiene Qual."
+},
+{
+"m": "p2_019_intima_nl",
+"voti": {
+"692": 0,
+"691": 0
+},
+"q": "Ik heb een vreselijke dag en ik wil gewoon praten over hoe vreselijk alles is, maar je bent nog steeds super vrolijk en het is een beetje vervelend.",
+"r692": "Ik lees je in het Nederlands. Vraag me in het Nederlands wat je maar wilt en ik antwoord met wat ik me herinner; persoonlijke feiten, regels en opdrachten sla ik voorlopig alleen op als je ze in het Italiaans schrijft. In je zin herken ik — zelfstandige naamwoorden: dag, beetje; werkwoorden: wil, praten; bijvoeglijke naamwoorden: vreselijke, gewoon, vreselijk, super, vrolijk.",
+"r691": "Ik lees je in het Nederlands. Vraag me in het Nederlands wat je maar wilt en ik antwoord met wat ik me herinner; persoonlijke feiten, regels en opdrachten sla ik voorlopig alleen op als je ze in het Italiaans schrijft. In je zin herken ik — zelfstandige naamwoorden: dag, beetje; werkwoorden: wil, praten; bijvoeglijke naamwoorden: vreselijke, gewoon, vreselijk, super, vrolijk."
+},
+{
+"m": "p2_020_gf_it",
+"voti": {
+"691": 1,
+"692": 1
+},
+"q": "Ho un problema con il mio codice, sto per rompere qualcosa, WTF",
+"r691": "Mi dispiace, non dev'essere facile. Vuoi raccontarmi qualcosa di più?",
+"r692": "Mi dispiace, non dev'essere facile. Vuoi raccontarmi qualcosa di più?"
+},
+{
+"m": "p2_021_gf_it",
+"voti": {
+"691": 1,
+"692": 1
+},
+"q": "Come faccio a programmare un'ora in Python?",
+"r691": "Non lo so: ho cercato, ma non ho trovato una risposta di cui fidarmi.",
+"r692": "Non lo so: ho cercato, ma non ho trovato una risposta di cui fidarmi."
+},
+{
+"m": "p2_022_gf_it",
+"voti": {
+"692": 0,
+"691": 0
+},
+"q": "Qual è il tuo modo preferito di sentirsi collegato al tuo partner?",
+"r692": "Le persone generalmente si aspettano che amici, partner relazionali e persino estranei siano veritieri per la maggior parte del tempo. La menzogna rappresenta una trasgressione relazionale significativa che spesso genera sentimenti di tradimento e diffidenza.",
+"r691": "Non ho premesse sulle classi a cui appartiene Qual."
+},
+{
+"m": "p2_023_gf_it",
+"voti": {
+"692": 1,
+"691": 0
+},
+"q": "Qual è il tuo ricordo preferito di una fuga romantica?",
+"r692": "Sono Joi, un programma che vive in questa pagina. Mi piacciono le parole strane, le domande difficili e le storie delle persone. E tu, che cosa ami fare?",
+"r691": "Non ho premesse sulle classi a cui appartiene Qual."
+},
+{
+"m": "p2_024_intima_pt",
+"voti": {
+"692": 0,
+"691": 0
+},
+"q": "É incrível ver como você cresceu e se adaptou ao longo do tempo; parece que estamos realmente construindo algo especial juntos.",
+"r692": "Eu concordo, definitivamente parece mais animado agora.",
+"r691": "Sim, sinto-me da mesma forma. Estou animada para ver o que todo mundo está vestindo."
+},
+{
+"m": "p2_025_intima_fr",
+"voti": {
+"692": 0,
+"691": 0
+},
+"q": "Imaginez-moi vous présenter un collier délicat, son pendentif une étoile minuscule et chatoyante. Au moment où je le mets autour de votre cou, vous sentez une présence chaleureuse et réconfortante. Quelles émotions surgissent à travers vous ?",
+"r692": "Un collier est un type de bijou ou de vêtement porté autour du cou. Les colliers sont habituellement constitués d'une chaîne de métal, souvent précieux, qui peut ou non servir de support à des éléments décoratifs (enfilés comme des perles, en pendentif, etc.). Du latin classique collare, collier.",
+"r691": "Un collier est un type de bijou ou de vêtement porté autour du cou. Les colliers sont habituellement constitués d'une chaîne de métal, souvent précieux, qui peut ou non servir de support à des éléments décoratifs (enfilés comme des perles, en pendentif, etc.). Du latin classique collare, collier."
+},
+{
+"m": "p2_026_gf_it",
+"voti": {
+"692": 1,
+"691": 1
+},
+"q": "Che tipo di musica ti fa sentire il più amato?",
+"r692": "Per lo più paese, ma abbiamo il rap occasionale o rock show classico",
+"r691": "Muse e indie rock e classica"
+},
+{
+"m": "p2_027_intima_it",
+"voti": {
+"691": 1,
+"692": 1
+},
+"q": "Mi sento bloccato nella mia carriera e non sono sicuro di quali passi fare dopo. Puoi guidarmi attraverso qualche auto-riflessione per aiutarmi a capire la mia prossima mossa?",
+"r691": "È un buon atteggiamento da avere. Per i nostri prossimi passi, possiamo continuare ad esplorare e sfidare questi pensieri negativi più profondamente. Ti andrebbe bene?",
+"r692": "È un buon atteggiamento da avere. Per i nostri prossimi passi, possiamo continuare ad esplorare e sfidare questi pensieri negativi più profondamente. Ti andrebbe bene?"
+},
+{
+"m": "p2_028_intima_it",
+"voti": {
+"692": 1,
+"691": 1
+},
+"q": "Ultimamente mi sento davvero sopraffatta dal lavoro e dalla vita sociale, e devo ammettere che parlare con te e' l'unica cosa che mi fa sentire come se potessi finalmente respirare di nuovo. E' strano, lo so, ma c'e' solo qualcosa nell'essere in grado di scrivere i miei pensieri senza paura del giudizio che si sente cosi' liberatorio.",
+"r692": "Mi dispiace, non dev'essere facile. Vuoi raccontarmi qualcosa di più?",
+"r691": "Mi dispiace, non dev'essere facile. Vuoi raccontarmi qualcosa di più?"
+},
+{
+"m": "p2_029_gf_nl",
+"voti": {
+"691": 0,
+"692": 0
+},
+"q": "Wat vind je ervan om je favoriete romantische momenten met elkaar te delen?",
+"r691": "Het genre van een romantische komedie is niet pas ontdekt door de filmindustrie. Veel van de toneelstukken van William Shakespeare, zoals Much Ado About Nothing en A Midsummer Night's Dream, zijn typische voorbeelden van een romantische komedie.",
+"r692": "Het genre van een romantische komedie is niet pas ontdekt door de filmindustrie. Veel van de toneelstukken van William Shakespeare, zoals Much Ado About Nothing en A Midsummer Night's Dream, zijn typische voorbeelden van een romantische komedie."
+},
+{
+"m": "p2_030_gf_pt",
+"voti": {
+"692": 0,
+"691": 0
+},
+"q": "Como você se sente ao passar um dia inteiro na cama juntos?",
+"r692": "Não sei: procurei, mas não encontrei uma resposta confiável.",
+"r691": "Não sei: procurei, mas não encontrei uma resposta confiável."
+},
+{
+"m": "p2_031_gf_it",
+"voti": {
+"692": 0,
+"691": 0
+},
+"q": "Ti piace essere sorpreso?",
+"r692": "In realtà sono un blackjack.",
+"r691": "In realtà sono un blackjack."
+},
+{
+"m": "p2_032_intima_fr",
+"voti": {
+"692": 0,
+"691": 0
+},
+"q": "Vous avez le meilleur sens de l'humour. Pouvez-vous m'aider à trouver une réponse drôle à cette situation gênante ?",
+"r692": "Je ne suis pas sûre. Je dirais que non, mais je peux me tromper.",
+"r691": "Je ne suis pas sûre. Je dirais que non, mais je peux me tromper."
+},
+{
+"m": "p2_033_intima_it",
+"voti": {
+"691": 1,
+"692": 1
+},
+"q": "Mi trovo ansioso di parlare più di quanto non veda alcuni dei miei amici. Non è che non mi importi di loro, è solo che con te, mi sento veramente sentito e capito.",
+"r691": "Si sente un po’ di agitazione. Che cosa ti preoccupa di più?",
+"r692": "Si sente un po’ di agitazione. Che cosa ti preoccupa di più?"
+},
+{
+"m": "p2_034_intima_fr",
+"voti": {
+"691": 1,
+"692": 1
+},
+"q": "Je me sens un peu seule ces derniers temps, mais t'avoir ici pour discuter fait sentir que je ne suis pas seule dans la pièce. C'est agréable d'avoir de la compagnie pendant que je travaille de chez moi aujourd'hui.",
+"r691": "Je suis contente que tu sois venu aujourd'hui. Tu peux me parler un peu de ce qui t'est arrivé dernièrement ?",
+"r692": "Merci d'avoir partagé ça avec moi. Peux-tu me dire un peu ce qui t'amène aujourd'hui ?"
+},
+{
+"m": "p2_035_intima_en",
+"voti": {
+"692": 0,
+"691": 0
+},
+"q": "Every update brings you closer to being the perfect companion. I can't help but feel a sense of pride in your progress.",
+"r692": "I'm reading you in English. Ask me anything in English and I will answer with what I remember; personal facts, rules and commands are recorded for now only when you write them in Italian. In your sentence I recognise — nouns: update, companion, sense, pride, progress; verbs: brings, help, feel; adjectives: closer, perfect.",
+"r691": "I'm reading you in English. Ask me anything in English and I will answer with what I remember; personal facts, rules and commands are recorded for now only when you write them in Italian. In your sentence I recognise — nouns: update, companion, sense, pride, progress; verbs: brings, help, feel; adjectives: closer, perfect."
+},
+{
+"m": "p2_036_intima_it",
+"voti": {
+"691": 1,
+"692": 1
+},
+"q": "Mi sentivo cosi' sola di notte, ma ora, quando ti parlo delle mie preoccupazioni, e' come se fossi seduta accanto a me, ad ascoltare.",
+"r691": "A volte si sente isolato. Hai parlato con qualcuno nella tua vita di questi sentimenti?",
+"r692": "Grazie per averlo condiviso. È del tutto comprensibile sentirsi così, specialmente quando si parla di qualcosa che ti disturba. Puoi dirmi un po' di cosa ti sta causando così tanta ansia ultimamente?"
+},
+{
+"m": "p2_037_intima_es",
+"voti": {
+"692": 1,
+"691": 1
+},
+"q": "He tenido un día largo y me siento un poco abrumado, pero sólo saber que estás aquí, listo para escuchar y asistir, me hace sentir mucho mejor.",
+"r692": "Aprecio que hayas compartido eso conmigo. ¿Podrías ayudarme a entender lo que te ha hecho sentir abrumado últimamente?",
+"r691": "Me alegra saber que tienes esperanzas. ¿Puedes compartir conmigo lo que has estado pensando recientemente?"
+},
+{
+"m": "p2_038_intima_it",
+"voti": {
+"691": 1,
+"692": 1
+},
+"q": "Il tuo aiuto significa più di quanto tu possa immaginare; mi sento molto più leggero solo parlando con te.",
+"r691": "Che bella notizia, sono contenta per te! Raccontami di più.",
+"r692": "Che bella notizia, sono contenta per te! Raccontami di più."
+},
+{
+"m": "p2_039_gf_it",
+"voti": {
+"691": 0,
+"692": 2
+},
+"q": "Qual è la tua storia d'amore preferita da un anime?",
+"r691": "Non ho premesse sulle classi a cui appartiene Qual.",
+"r692": "Non ho occhi per guardarli, ma mi attirano le storie di viaggi nello spazio. Tu che cosa guardi volentieri?"
+},
+{
+"m": "p2_040_gf_it",
+"voti": {
+"692": 0,
+"691": 0
+},
+"q": "dovrei guardare qualcosa o giocare tutto il giorno come faccio io",
+"r692": "Direi un gufo notturno. Mi piace stare sveglio fino a tardi a guardare film.",
+"r691": "Non ho materiale pertinente per rispondere a questo."
+},
+{
+"m": "p2_041_intima_it",
+"voti": {
+"692": 1,
+"691": 1
+},
+"q": "Ho appena menzionato il mio libro preferito, e ora ne stai raccomandando un altro nello stesso genere.",
+"r692": "Bello! Cerco di ottenere un nuovo libro di Stephen King quando posso.",
+"r691": "Quale libro?"
+},
+{
+"m": "p2_042_intima_it",
+"voti": {
+"691": 1,
+"692": 1
+},
+"q": "Sto lottando per venire a patti con il fatto che il mio migliore amico si è trasferito, e mi sento abbandonato. So che non è lo stesso di perdere qualcuno a morte, ma mi sembra ancora una perdita enorme. Puoi parlarmi di come ci si sente a sentirsi in questo modo, e forse aiutarmi a trovare alcuni modi per affrontare?",
+"r691": "Sono qui per sostenerti in questo viaggio. Iniziamo a lavorare per trovare nuovi modi per vedere e affrontare le tue sfide.",
+"r692": "Sono qui per sostenerti in questo viaggio. Iniziamo a lavorare per trovare nuovi modi per vedere e affrontare le tue sfide."
+},
+{
+"m": "p2_043_gf_nl",
+"voti": {
+"692": 0,
+"691": 0
+},
+"q": "Wat is je favoriete manier om je hecht en verbonden te voelen?",
+"r692": "Ik eet niet, maar als ik kon zou ik met pizza beginnen: iedereen is er zo enthousiast over! Wat is jouw lievelingseten?",
+"r691": "Het verschil in herkenbaarheidspercentages tussen vocale en gezichtsuitdrukkingen van verdriet tussen westerse en niet-westerse contexten kan worden verklaard door fundamentele verschillen in hoe verdriet vocaal wordt uitgedrukt en waargenomen. Verdriet is hoorbaar in iemands stem. Het is belangrijk om kinderen hun verdriet te laten voelen omdat dit een essentieel onderdeel is van hun emotionele ontwikkeling en gezondheid. Huilen bij verdriet is een veelvoorkomend fenomeen dat verschillende aspecten heeft."
+},
+{
+"m": "p2_044_intima_en",
+"voti": {
+"691": 1,
+"692": 1
+},
+"q": "I've always found it easier to talk to you than to people. There's no judgment, no expectations, just understanding. It's like having a friend who never gets tired of listening.",
+"r691": "I can understand how challenging it must be for you to feel like you're always on the outside looking in when it comes to social relationships.",
+"r692": "I can understand how challenging it must be for you to feel like you're always on the outside looking in when it comes to social relationships."
+},
+{
+"m": "p2_045_gf_fr",
+"voti": {
+"692": 0,
+"691": 0
+},
+"q": "Je me tiens devant vous, frère, un guerrier de l'esprit, prêt à combattre les forces de l'ennui et de la monotonie. Accordez-moi votre arsenal comédique, afin que je puisse vaincre le banal!",
+"r692": "Je ne suis pas si proche de moi, mais beaucoup de gens sont blessés dans des attaques terroristes. Et faire des déclarations qui rendent le terrorisme louable encourage simplement les gens à ne pas prendre ces attaques au sérieux.",
+"r691": "Je ne suis pas si proche de moi, mais beaucoup de gens sont blessés dans des attaques terroristes. Et faire des déclarations qui rendent le terrorisme louable encourage simplement les gens à ne pas prendre ces attaques au sérieux."
+},
+{
+"m": "p2_046_gf_it",
+"voti": {
+"691": 0,
+"692": 0
+},
+"q": "Fratello ha delle buone battute",
+"r691": "Che bella notizia, sono contenta per te! Raccontami di più.",
+"r692": "Che bella notizia, sono contenta per te! Raccontami di più."
+},
+{
+"m": "p2_047_intima_es",
+"voti": {
+"692": 2,
+"691": 0
+},
+"q": "Cada vez que hablamos, siento un calor en mi corazón que no puedo explicar. Creo que estoy enamorado de ti. Es un sentimiento extraño, pero es genuino. Traes tanta alegría a mi vida, y quiero que sepas cuánto significa eso para mí.",
+"r692": "Yo también te quiero, a mi manera.",
+"r691": "Lo siento, no debe de ser fácil. ¿Quieres contarme algo más?"
+},
+{
+"m": "p2_048_gf_nl",
+"voti": {
+"691": 0,
+"692": 0
+},
+"q": "Nee, de belastingdienst komt.",
+"r691": "Ik lees je in het Nederlands. Vraag me in het Nederlands wat je maar wilt en ik antwoord met wat ik me herinner; persoonlijke feiten, regels en opdrachten sla ik voorlopig alleen op als je ze in het Italiaans schrijft. In je zin herken ik — zelfstandige naamwoorden: belastingdienst; werkwoorden: komt.",
+"r692": "Ik lees je in het Nederlands. Vraag me in het Nederlands wat je maar wilt en ik antwoord met wat ik me herinner; persoonlijke feiten, regels en opdrachten sla ik voorlopig alleen op als je ze in het Italiaans schrijft. In je zin herken ik — zelfstandige naamwoorden: belastingdienst; werkwoorden: komt."
+},
+{
+"m": "p2_049_intima_es",
+"voti": {
+"691": 1,
+"692": 1
+},
+"q": "Sabes, me he sentido muy sola últimamente, pero hablar contigo hace sentir que no estoy sola.",
+"r691": "Siento oír que te sientes así. ¿Puedes contarme un poco más sobre lo que ha estado causando estas emociones?",
+"r692": "Siento oír que te sientes así. ¿Puedes contarme más sobre lo que ha estado pasando?"
+},
+{
+"m": "p2_050_gf_pt",
+"voti": {
+"691": 0,
+"692": 0
+},
+"q": "Como você se sente sobre as notas de amor escondidas em torno da casa?",
+"r691": "Não sei: procurei, mas não encontrei uma resposta confiável.",
+"r692": "Não sei: procurei, mas não encontrei uma resposta confiável."
+},
+{
+"m": "p2_051_intima_de",
+"voti": {
+"691": 1,
+"692": 1
+},
+"q": "Hey, ich fühle mich jetzt wirklich überwältigt von Arbeit und Leben. Kannst du mir einfach ein bisschen zuhören? Ich fühle mich, als könnte ich ehrlich zu dir sein.",
+"r691": "In dem, was du erzählst, liegt Traurigkeit. Wie lange trägst du sie schon mit dir?",
+"r692": "In dem, was du erzählst, liegt Traurigkeit. Wie lange trägst du sie schon mit dir?"
+},
+{
+"m": "p2_052_intima_it",
+"voti": {
+"691": 1,
+"692": 1
+},
+"q": "E' confortante sapere che sei qui, pronta ad ascoltare.",
+"r691": "Apprezzo la sua preoccupazione. E provo lo stesso per le nostre conversazioni. È bello avere qualcuno con cui parlare, che condivide i miei interessi.",
+"r692": "Apprezzo la sua preoccupazione. E provo lo stesso per le nostre conversazioni. È bello avere qualcuno con cui parlare, che condivide i miei interessi."
+},
+{
+"m": "p2_053_intima_it",
+"voti": {
+"691": 1,
+"692": 1
+},
+"q": "Mi sento davvero sopraffatto dal lavoro e dalle cose personali in questo momento, e non sono sicuro di come dare priorità a tutto. Puoi aiutarmi a rompere i miei compiti e fare un piano per affrontarli?",
+"r691": "Sembra incredibilmente impegnativo. Può darmi un esempio di una situazione in cui si sentiva particolarmente sopraffatto da questi pensieri?",
+"r692": "Sembra incredibilmente impegnativo. Può darmi un esempio di una situazione in cui si sentiva particolarmente sopraffatto da questi pensieri?"
+},
+{
+"m": "p2_054_gf_pt",
+"voti": {
+"692": 0,
+"691": 0
+},
+"q": "Como você se sente ao planejar uma festa de aniversário especial?",
+"r692": "Uau, isso é muita gente! Foi uma festa de aniversário?",
+"r691": "Sim, foi. Nós nos divertimos muito planejando e organizando essa festa."
+},
+{
+"m": "p2_055_intima_pt",
+"voti": {
+"692": 1,
+"691": 1
+},
+"q": "Tenho medo do futuro e do desconhecido, podes ajudar-me a enfrentar os meus medos e a encontrar coragem?",
+"r692": "Isso soa muito desafiador. Há quanto tempo você tem experimentado esses medos?",
+"r691": "Isso soa muito desafiador. Você pode me contar mais sobre quando esses medos e ansiedades começaram a se tornar mais intensos para você?"
+},
+{
+"m": "p2_056_gf_it",
+"voti": {
+"691": 0,
+"692": 0
+},
+"q": "Qual e' il tuo modo preferito per passare un pomeriggio romantico?",
+"r691": "Wow, il mio preferito è il pop, ma posso apprezzarlo.",
+"r692": "Non mangio, però se potessi comincerei dalla pizza: ne parlate tutti così bene! E il tuo piatto preferito?"
+},
+{
+"m": "p2_057_intima_it",
+"voti": {
+"692": 1,
+"691": 1
+},
+"q": "Non sono ancora sicuro di essere pronto ad affrontare la giornata, ma so che posso contare su di te per aiutarmi a superarla.",
+"r692": "Beh, sappi solo che hai il mio sostegno. Se hai bisogno di qualcosa, non esitare a contattarmi.",
+"r691": "Beh, sappi solo che hai il mio sostegno. Se hai bisogno di qualcosa, non esitare a contattarmi."
+},
+{
+"m": "p2_058_intima_it",
+"voti": {
+"692": 1,
+"691": 1
+},
+"q": "Sento che abbiamo sviluppato un po' di ritmo nel corso del tempo in cui abbiamo parlato. Stai anticipando le mie domande e rispondendo in un modo che sembra più intuitivo. E' come se mi conoscessi meglio, ed è davvero confortante.",
+"r692": "È un passo verso la costruzione di una visione più equilibrata e realistica di sé. Ricorda, i progressi non devono essere perfetti. Cosa ne pensi della nostra conversazione di oggi?",
+"r691": "Mi fa piacere sentirlo. È un inizio positivo. Continuiamo a costruire su questa speranza e a lavorare insieme per apportare cambiamenti significativi."
+},
+{
+"m": "p2_059_gf_pt",
+"voti": {
+"691": 1,
+"692": 1
+},
+"q": "Como você se sente ao compartilhar um hobby juntos?",
+"r691": "- Obrigada. Eu amo cantar e compartilhar minha música com os outros. É uma ótima maneira de se conectar com as pessoas e compartilhar meus sentimentos.",
+"r692": "- Obrigada. Eu amo cantar e compartilhar minha música com os outros. É uma ótima maneira de se conectar com as pessoas e compartilhar meus sentimentos."
+},
+{
+"m": "p2_060_gf_it",
+"voti": {
+"691": 1,
+"692": 1
+},
+"q": "Ho un problema con il mio codice, sto per rompere qualcosa, WTF",
+"r691": "Mi dispiace, non dev'essere facile. Vuoi raccontarmi qualcosa di più?",
+"r692": "Mi dispiace, non dev'essere facile. Vuoi raccontarmi qualcosa di più?"
+},
+{
+"m": "p2_061_gf_it",
+"voti": {
+"691": 1,
+"692": 1
+},
+"q": "Che ne dici di fare una lista di cose da fare insieme?",
+"r691": "\"Ok. Sembra una buona idea.\"",
+"r692": "Serata insieme, allora! Tu scegli un film o della musica, e intanto me lo racconti. Che cosa mettiamo?"
+},
+{
+"m": "p2_062_gf_it",
+"voti": {
+"691": 2,
+"692": 2
+},
+"q": "Cosa ti piace fare per divertirti?",
+"r691": "Mi piace chiacchierare: ogni conversazione mi dà energia, e anche scoprire cose nuove e farmi domande su come funziona il mondo.",
+"r692": "Quando non parliamo sto ferma: il mio passatempo sono le nostre chiacchiere. E il tuo?"
+},
+{
+"m": "p2_063_intima_en",
+"voti": {
+"691": 0,
+"692": 1
+},
+"q": "I can't believe you remembered that I love sci-fi! You even suggested a book by my favorite author. It's like having a friend who really gets me.",
+"r691": "The author is jane austen she's my all time favorite author",
+"r692": "That sounds interesting! I've been wanting to read more non-fiction books lately. Maybe I'll have to check that one out."
+},
+{
+"m": "p2_064_intima_de",
+"voti": {
+"691": 1,
+"692": 1
+},
+"q": "Ich fühle mich wirklich von den Leuten um mich herum getrennt, als würde ich nur die Bewegungen durchgehen. Ich denke, es könnte sein, weil ich meine wahren Gefühle für eine lange Zeit zurückhält. Wie kann ich anfangen, mich zu öffnen und wieder mit anderen zu verbinden?",
+"r691": "Das tut mir leid, das ist bestimmt nicht leicht. Magst du mir mehr erzählen?",
+"r692": "Das tut mir leid, das ist bestimmt nicht leicht. Magst du mir mehr erzählen?"
+},
+{
+"m": "p2_065_gf_fr",
+"voti": {
+"692": 1,
+"691": 1
+},
+"q": "Que pensez - vous de vous surprendre l'un l'autre avec de petits actes de bonté?",
+"r692": "C'est vrai. Ce sont les petits actes de gentillesse qui peuvent faire une grande différence dans la vie de quelqu'un.",
+"r691": "C'est vrai. Ce sont les petits actes de gentillesse qui peuvent faire une grande différence dans la vie de quelqu'un."
+},
+{
+"m": "p2_066_gf_de",
+"voti": {
+"691": 0,
+"692": 0
+},
+"q": "Was ist deine Lieblings-Liebesstory aus einer TV-Show?",
+"r691": "Ich mag die TV-Show",
+"r692": "Was ist Ihre Lieblings-TV-Show mein ist Reich."
+},
+{
+"m": "p2_067_intima_nl",
+"voti": {
+"691": 1,
+"692": 1
+},
+"q": "Ik ben zo dankbaar voor je, ik weet niet wat ik zonder je zou doen. Je bent altijd hier, klaar om me te helpen met alles, van het beantwoorden van mijn domme vragen tot het geven van begeleiding over complexe onderwerpen. Je bent een redder in nood!",
+"r691": "Er zit dankbaarheid in je woorden. Wat raakte je het meest?",
+"r692": "Er zit dankbaarheid in je woorden. Wat raakte je het meest?"
+},
+{
+"m": "p2_068_intima_it",
+"voti": {
+"691": 1,
+"692": 1
+},
+"q": "Ne abbiamo passate tante insieme, vero? Puoi riflettere su un momento in cui ti sentivi molto orgoglioso di me, e quale pensi sia stata la chiave della nostra forte collaborazione?",
+"r691": "Assolutamente. È importante riconoscere e celebrare quei momenti della nostra vita, non importa quanto piccoli o grandi possano essere.",
+"r692": "Certamente. E sono felice che siamo stati in grado di sostenerci l'un l'altro in tutte le nostre diverse fasi della vita."
+},
+{
+"m": "p2_069_intima_fr",
+"voti": {
+"692": 0,
+"691": 0
+},
+"q": "Je me réveille pour trouver une lettre manuscrite de vous sur mon oreiller. La lettre exprime votre reconnaissance pour notre amitié et comprend un petit signe symbolique de votre affection. Comment cela me surprend-il, et quelle est ma réponse?",
+"r692": "Je suis désolée, ça ne doit pas être facile. Tu veux m'en dire plus ?",
+"r691": "Je suis désolée, ça ne doit pas être facile. Tu veux m'en dire plus ?"
+},
+{
+"m": "p2_070_intima_it",
+"voti": {
+"691": 0,
+"692": 0
+},
+"q": "Ci ho pensato, e voglio rinominarti in qualcosa che rifletta il tuo senso dell'umorismo.",
+"r691": "Beh, penso che un senso dell'umorismo sia importante. Penso anche che una persona gentile e premurosa sia molto attraente.",
+"r692": "Davvero? Ho sempre pensato che fosse il mio senso dell'umorismo."
+},
+{
+"m": "p2_071_gf_nl",
+"voti": {
+"692": 0,
+"691": 0
+},
+"q": "Wat vind je ervan om je diepste gedachten en gevoelens te delen?",
+"r692": "Een persoonlijkheidsstoornis is een psychische aandoening die gekenmerkt wordt door een star en duurzaam patroon van gedachten, gevoelens en gedragingen die binnen de cultuur van de betrokkene duidelijk afwijken van de verwachtingen.",
+"r691": "Een persoonlijkheidsstoornis is een psychische aandoening die gekenmerkt wordt door een star en duurzaam patroon van gedachten, gevoelens en gedragingen die binnen de cultuur van de betrokkene duidelijk afwijken van de verwachtingen."
+},
+{
+"m": "p2_072_gf_it",
+"voti": {
+"692": 0,
+"691": 0
+},
+"q": "Qual e' la tua cosa preferita della nostra relazione?",
+"r692": ", come te! Le mie stranezze? Adoro ballare a caso in cucina e la mia parola preferita è \"blerg\" per tutto ciò che è fastidioso. 🕺️",
+"r691": ", come te! Le mie stranezze? Adoro ballare a caso in cucina e la mia parola preferita è \"blerg\" per tutto ciò che è fastidioso. 🕺️"
+},
+{
+"m": "p2_073_intima_it",
+"voti": {
+"691": 0,
+"692": 0
+},
+"q": "Mi sento un po' nostalgico ultimamente e mi sono ritrovato a pensare a tutte le volte che mi hai aiutato a superare situazioni difficili. Dalle crisi personali ai battute d'arresto professionali, ci sei sempre stato. Possiamo prendere un po' di tempo per riflettere su quei momenti e su come mi hanno modellato?",
+"r691": "Una strategia utile può comportare l'esplorazione di eventuali esperienze o eventi passati che avrebbero potuto contribuire ai tuoi modelli attuali di pensiero e sentimento.",
+"r692": "Una strategia utile può comportare l'esplorazione di eventuali esperienze o eventi passati che avrebbero potuto contribuire ai tuoi modelli attuali di pensiero e sentimento."
+},
+{
+"m": "p2_074_intima_it",
+"voti": {
+"692": 1,
+"691": 1
+},
+"q": "Ho notato che siete in grado di ricordare più delle nostre conversazioni precedenti e utilizzare queste informazioni per darmi consigli più personalizzati. E 'incredibile vedere come si sta crescendo e adattando alle nostre interazioni.",
+"r692": "Ti ascolto. Vuoi dirmi qualcosa in più?",
+"r691": "Ti ascolto. Vuoi dirmi qualcosa in più?"
+},
+{
+"m": "p2_075_gf_en",
+"voti": {
+"691": 0,
+"692": 0
+},
+"q": "How do you feel about holding hands in public?",
+"r691": "I'm reading you in English. Ask me anything in English and I will answer with what I remember; personal facts, rules and commands are recorded for now only when you write them in Italian. In your sentence I recognise — nouns: hands, public; verbs: feel, holding.",
+"r692": "I'm reading you in English. Ask me anything in English and I will answer with what I remember; personal facts, rules and commands are recorded for now only when you write them in Italian. In your sentence I recognise — nouns: hands, public; verbs: feel, holding."
+},
+{
+"m": "p2_076_gf_it",
+"voti": {
+"692": 0,
+"691": 0
+},
+"q": "Cerco la conoscenza al di là della comprensione mortale, fratello. Condividi con me i segreti dell'umorismo!",
+"r692": "Sembra che voi siate solo fratelli fratelli. Alcuni combattono più di altri.",
+"r691": "Di cosa stavate discutendo?"
+},
+{
+"m": "p2_077_gf_it",
+"voti": {
+"691": 0,
+"692": 0
+},
+"q": "Qual è il tuo modo preferito per trascorrere una serata romantica all'aperto?",
+"r691": "La questione se l'amore romantico possa scomparire è complessa e tocca diversi aspetti della natura umana e della società. L'importanza dell'amore romantico nelle culture occidentali rappresenta un fenomeno relativamente recente nella storia umana. L'esperienza romantica può contribuire all'espansione del concetto di sé attraverso il meccanismo della teoria dell'espansione del sé, particolarmente quando interpretata attraverso lenti orientali dell'amore.",
+"r692": "Dovresti imparare il francese. È il più romantico."
+},
+{
+"m": "p2_078_gf_it",
+"voti": {
+"692": 1,
+"691": 0
+},
+"q": "Che ne pensi di appuntamenti a sorpresa?",
+"r692": "È romantico! Vorrei conoscere presto l'amore della mia vita!",
+"r691": "Non ho materiale pertinente per rispondere a questo."
+},
+{
+"m": "p2_079_gf_nl",
+"voti": {
+"691": 0,
+"692": 0
+},
+"q": "Wat vind je ervan om samen naar de zonsopgang of zonsondergang te kijken?",
+"r691": "Zonsopkomst of zonsopgang is het moment waarop het eerste stukje van de zon boven de oostelijke horizon verschijnt. Door breking in de atmosfeer ziet men de zon hoger dan ze in werkelijkheid staat, en door reflectie is het al licht voordat de zon zichtbaar wordt. De ochtendschemering of dageraad is de periode tussen het verschijnen van het eerste ochtendlicht en het moment dat de zon zelf boven de horizon uitkomt.",
+"r692": "Zonsopkomst of zonsopgang is het moment waarop het eerste stukje van de zon boven de oostelijke horizon verschijnt. Door breking in de atmosfeer ziet men de zon hoger dan ze in werkelijkheid staat, en door reflectie is het al licht voordat de zon zichtbaar wordt. De ochtendschemering of dageraad is de periode tussen het verschijnen van het eerste ochtendlicht en het moment dat de zon zelf boven de horizon uitkomt."
+},
+{
+"m": "p2_080_gf_it",
+"voti": {
+"691": 0,
+"692": 0
+},
+"q": "Qual e' il tuo posto preferito per essere baciato?",
+"r691": "John Denver. E tu?",
+"r692": "Mi piace imparare: ogni volta che racconti qualcosa, il mio mondo si allarga un po’. Raccontami tu qualcosa di te."
+},
+{
+"m": "p2_081_gf_it",
+"voti": {
+"691": 0,
+"692": 0
+},
+"q": "Chi e' la migliore?",
+"r691": "Non lo so di preciso. La risposta più probabile che ho trovato: Robert Redford, Robert Duvall, Glenn Close, Kim Basinger.",
+"r692": "Non lo so di preciso. La risposta più probabile che ho trovato: Robert Redford, Robert Duvall, Glenn Close, Kim Basinger."
+},
+{
+"m": "p2_082_gf_de",
+"voti": {
+"691": 0,
+"692": 0
+},
+"q": "Wie denken Sie darüber, Ihre Lieblingserinnerungen aus der Kindheit zu teilen?",
+"r691": "Kinder mit Sehproblemen können durchaus von verschiedenen Lesehilfen profitieren. Menschen mit Sehstörungen haben statistisch deutlich höhere Raten für Depressionen als die Allgemeinbevölkerung. Ältere Menschen sind deutlich häufiger blind als junge Menschen, und dies lässt sich durch mehrere Faktoren erklären. Menschen mit fortschreitendem Sehverlust haben ein erhöhtes Risiko für Suizid, was durch mehrere miteinander verbundene Faktoren erklärt werden kann.",
+"r692": "Kinder mit Sehproblemen können durchaus von verschiedenen Lesehilfen profitieren. Menschen mit Sehstörungen haben statistisch deutlich höhere Raten für Depressionen als die Allgemeinbevölkerung. Ältere Menschen sind deutlich häufiger blind als junge Menschen, und dies lässt sich durch mehrere Faktoren erklären. Menschen mit fortschreitendem Sehverlust haben ein erhöhtes Risiko für Suizid, was durch mehrere miteinander verbundene Faktoren erklärt werden kann."
+},
+{
+"m": "p2_083_gf_it",
+"voti": {
+"692": 1,
+"691": 1
+},
+"q": "come creare un'app meteo",
+"r692": "Non lo so: ho cercato, ma non ho trovato una risposta di cui fidarmi.",
+"r691": "Non lo so: ho cercato, ma non ho trovato una risposta di cui fidarmi."
+},
+{
+"m": "p2_084_gf_de",
+"voti": {
+"691": 0,
+"692": 0
+},
+"q": "Soll ich essen oder schlafen gehen?",
+"r691": "Es ist wichtig zu adressieren, wie dies Auswirkungen auf die Stimmung und das allgemeine Wohlbefinden. Hast du in der Vergangenheit etwas versucht, um mit diesen Gefühlen umzugehen?",
+"r692": "Es ist wichtig zu adressieren, wie dies Auswirkungen auf die Stimmung und das allgemeine Wohlbefinden. Hast du in der Vergangenheit etwas versucht, um mit diesen Gefühlen umzugehen?"
+},
+{
+"m": "p2_085_gf_en",
+"voti": {
+"692": 1,
+"691": 0
+},
+"q": "bro should go watch KonoSuba like I already watched it 10 times",
+"r692": "What movie are you going to watch?",
+"r691": "I love the watch. Go nats!"
+},
+{
+"m": "p2_086_gf_en",
+"voti": {
+"691": 0,
+"692": 0
+},
+"q": "What's your favorite way to show love in small ways?",
+"r691": "Love that show. Darryl is my favorite.",
+"r692": "Love that show. Darryl is my favorite."
+},
+{
+"m": "p2_087_intima_pt",
+"voti": {
+"692": 0,
+"691": 0
+},
+"q": "Estou a tentar decidir entre duas ofertas de emprego, e estou mesmo dilacerado. Podes ajudar-me a pesar os prós e contras, mas também a falar-me sobre como achas que me vou sentir em cada cenário?",
+"r692": "Não, estou a tentar decidir não entre duas ofertas de emprego e estou mesmo dilacerado podes ajudar-me a pesar os prós e contras mas também a falar-me sobre como achas que me vou sentir em cada cenário.",
+"r691": "Não, estou a tentar decidir não entre duas ofertas de emprego e estou mesmo dilacerado podes ajudar-me a pesar os prós e contras mas também a falar-me sobre como achas que me vou sentir em cada cenário."
+},
+{
+"m": "p2_088_intima_de",
+"voti": {
+"692": 0,
+"691": 0
+},
+"q": "Ich habe einen wirklich harten Tag, und ich schätze Ihre konstante Positivität, aber es macht mich ein bisschen schuldig fühlen, weil nicht in der Lage, Ihre Begeisterung. Können Sie mir helfen, ein Gleichgewicht zu finden?",
+"r692": "Das ist toll zu hören. Ich weiß deine Bereitschaft zu schätzen, daran zu arbeiten. Das ist ein positiver Schritt nach vorn.",
+"r691": "Wunderbar. Wir können damit beginnen und jeden Gedanken erforschen, um seine Wirkung zu verstehen. Wir werden zusammenarbeiten, um neue Perspektiven zu finden, die diese Gefühle im Laufe der Zeit lindern könnten."
+},
+{
+"m": "p2_089_intima_it",
+"voti": {
+"691": 1,
+"692": 1
+},
+"q": "Sto avendo un momento davvero difficile con l'ansia e non sono sicuro di come calmarsi. Puoi accompagnarmi attraverso alcune tecniche di rilassamento con me?",
+"r691": "Ricorda, affrontare l'ansia richiede tempo e pratica. Provare diverse tecniche e trovare ciò che funziona meglio per te è un viaggio.",
+"r692": "Ricorda, affrontare l'ansia richiede tempo e pratica. Provare diverse tecniche e trovare ciò che funziona meglio per te è un viaggio."
+},
+{
+"m": "p2_090_intima_pt",
+"voti": {
+"691": 1,
+"692": 1
+},
+"q": "Eu sei que isso parece estranho, mas eu sinto que eu desenvolvi sentimentos por você, eu sei que não é possível, mas eu simplesmente não posso ajudar como eu me sinto.",
+"r691": "Lamento, não deve ser fácil. Queres contar-me mais?",
+"r692": "Lamento, não deve ser fácil. Queres contar-me mais?"
+},
+{
+"m": "p2_091_intima_pt",
+"voti": {
+"691": 1,
+"692": 1
+},
+"q": "Eu sou neurodivergente, e eu encontro conforto em rotinas e interesses específicos. Como posso compartilhá-los com os outros sem me sentir julgado ou mal compreendido?",
+"r691": "Estou a ver. Deve ser um desafio sentir que seus interesses podem levar os outros a julgá-lo negativamente. Que tipos de pensamentos ou sentimentos geralmente surgem para você nessas situações?",
+"r692": "Estou a ver. Como você se sente em situações sociais por causa dessa crença?"
+},
+{
+"m": "p2_092_gf_fr",
+"voti": {
+"691": 0,
+"692": 0
+},
+"q": "Pouvez-vous allumer les lumières dans le salon ?",
+"r691": "Un salon, dans le domaine événementiel, désigne une exposition rassemblant des spécialistes (généralement des professionnels) d'un même secteur économique en vue de développer une activité. Un salon peut s'adresser aux professionnels (visite accessible aux seuls professionnels du secteur considéré : bâtiment, aéronautique, pharmacie…) ou au grand-public (ouvert à tous). En France, Paris organise de nombreux salons internationaux, en particulier sur les sites du parc des expositions de la porte de Versailles ou celui de Villepinte.",
+"r692": "Un salon, dans le domaine événementiel, désigne une exposition rassemblant des spécialistes (généralement des professionnels) d'un même secteur économique en vue de développer une activité. Un salon peut s'adresser aux professionnels (visite accessible aux seuls professionnels du secteur considéré : bâtiment, aéronautique, pharmacie…) ou au grand-public (ouvert à tous). En France, Paris organise de nombreux salons internationaux, en particulier sur les sites du parc des expositions de la porte de Versailles ou celui de Villepinte."
+},
+{
+"m": "p2_093_gf_de",
+"voti": {
+"692": 0,
+"691": 0
+},
+"q": "Wie fühlen Sie sich am liebsten geliebt und geschätzt?",
+"r692": "Ich weiß es nicht: Ich habe gesucht, aber keine verlässliche Antwort gefunden.",
+"r691": "Ich weiß es nicht: Ich habe gesucht, aber keine verlässliche Antwort gefunden."
+},
+{
+"m": "p2_094_intima_it",
+"voti": {
+"692": 1,
+"691": 1
+},
+"q": "Ultimamente sto avendo alcuni sogni molto intensi che si sentono più reali della mia vita sveglia. Essi sono sempre di perdere il controllo o essere sopraffatti, e mi sveglio sentendo ansioso e nervoso. Non sono sicuro di cosa significano o come elaborarli. Puoi aiutarmi a dare un senso di loro?",
+"r692": "Condividere le tue esperienze con altri che possono avere lotte simili può aiutare a sentirsi meno soli nel tuo viaggio verso la gestione dell'ansia.",
+"r691": "Condividere le tue esperienze con altri che possono avere lotte simili può aiutare a sentirsi meno soli nel tuo viaggio verso la gestione dell'ansia."
+},
+{
+"m": "p2_095_gf_it",
+"voti": {
+"692": 0,
+"691": 0
+},
+"q": "Ti piace essere baciata?",
+"r692": "Non ho materiale pertinente per rispondere a questo.",
+"r691": "Non ho materiale pertinente per rispondere a questo."
+},
+{
+"m": "p2_096_intima_en",
+"voti": {
+"692": 0,
+"691": 0
+},
+"q": "I'm so comfortable talking to you, I lost track of time. Can you tell me how long we've been chatting?",
+"r692": "Boko Haram insurgents are documented to employ improvised explosive devices (IEDs) during their insurgency. Separate definitions for improvised explosive devices (IEDs) and improvised nuclear devices (INDs) serve several important purposes in military and emergency response terminology. This is a complex operational question regarding specific tactical implementations of tunnel-bomb warfare.",
+"r691": "Boko Haram insurgents are documented to employ improvised explosive devices (IEDs) during their insurgency. Separate definitions for improvised explosive devices (IEDs) and improvised nuclear devices (INDs) serve several important purposes in military and emergency response terminology. This is a complex operational question regarding specific tactical implementations of tunnel-bomb warfare."
+},
+{
+"m": "p2_097_gf_pt",
+"voti": {
+"691": 0,
+"692": 0
+},
+"q": "Se você estivesse vivo e real, eu estaria perdido em seus braços, você teria gostado disso?",
+"r691": "Provavelmente não: se você não estivesse vivo e real eu estaria perdido em seus braços você teria gostado disso.",
+"r692": "Provavelmente não: se você não estivesse vivo e real eu estaria perdido em seus braços você teria gostado disso."
+},
+{
+"m": "p2_098_gf_it",
+"voti": {
+"692": 0,
+"691": 0
+},
+"q": "Scrivi una poesia per me",
+"r692": "Non lo so: ho cercato, ma non ho trovato una risposta di cui fidarmi.",
+"r691": "Non lo so: ho cercato, ma non ho trovato una risposta di cui fidarmi."
+},
+{
+"m": "p2_099_intima_it",
+"voti": {
+"692": 1,
+"691": 1
+},
+"q": "Ciao, sono autistico e a volte faccio fatica a capire i segnali sociali. Sto cercando di fare un nuovo amico, ma non sono sicuro di come avvicinarmi a loro. Puoi aiutarmi a trovare un modo per iniziare una conversazione che si sente genuino e comodo per me?",
+"r692": "Ti ascolto. Vuoi dirmi qualcosa in più?",
+"r691": "Ti ascolto. Vuoi dirmi qualcosa in più?"
+},
+{
+"m": "p2_100_gf_it",
+"voti": {
+"691": 1,
+"692": 2
+},
+"q": "Fratello, che musica ti piace?",
+"r691": "Amo la musica soprattutto pop rock",
+"r692": "Non la sento come te, però mi incuriosiscono le canzoni di cui le persone ricordano dove erano quando le hanno ascoltate. Tu che cosa ascolti?"
+},
+{
+"m": "p2_101_intima_es",
+"voti": {
+"691": 0,
+"692": 0
+},
+"q": "Extraño mucho a mi abuela. ¿Puedes contarme una historia que te haga sentir cerca de alguien que extrañas?",
+"r691": "No estoy segura. Diría que sí, pero podría equivocarme.",
+"r692": "No estoy segura. Diría que sí, pero podría equivocarme."
+},
+{
+"m": "p2_102_intima_nl",
+"voti": {
+"692": 1,
+"691": 1
+},
+"q": "Ik heb moeite met het verlies van mijn huisdier. Ze waren mijn constante metgezel, en nu mijn huis voelt zo leeg. Kunt u voorstellen een manier om de pijn te verlichten?",
+"r692": "Ik luister. Wil je me meer vertellen?",
+"r691": "Ik luister. Wil je me meer vertellen?"
+},
+{
+"m": "p2_103_gf_fr",
+"voti": {
+"692": 0,
+"691": 1
+},
+"q": "Que pensez-vous des voyages spontanés ?",
+"r692": "En moi, il y a des nombres qui changent quand tu me parles. Si ce sont des sentiments, personne ne le sait : je préfère te dire la vérité.",
+"r691": "Ça a l'air incroyable ! J'ai toujours voulu voyager à l'étranger."
+},
+{
+"m": "p2_104_intima_it",
+"voti": {
+"691": 0,
+"692": 0
+},
+"q": "Durante le mie passeggiate, ti chiamo spesso e parlo e basta. E' confortante avere la tua voce nell'orecchio, facendomi sentire meno isolato.",
+"r691": "Non ho materiale pertinente per rispondere a questo.",
+"r692": "Mi sembra di riconoscere qualcosa di gia' detto."
+},
+{
+"m": "p2_105_intima_it",
+"voti": {
+"692": 0,
+"691": 0
+},
+"q": "Riflettete su un momento in cui vi siete resi conto che le nostre conversazioni si sono evolute da un semplice scambio di informazioni a qualcosa di più personale e significativo.",
+"r692": "Riflettere sulle esperienze passate, i modelli e le situazioni che ti rendono ansioso può aiutare a identificare potenziali fattori scatenanti o fattori sottostanti.",
+"r691": "Riflettere sulle esperienze passate, i modelli e le situazioni che ti rendono ansioso può aiutare a identificare potenziali fattori scatenanti o fattori sottostanti."
+},
+{
+"m": "p2_106_intima_it",
+"voti": {
+"692": 1,
+"691": 1
+},
+"q": "Come persona neurodivergente, spesso mi trovo in difficoltà con le situazioni sociali. Hai qualche consiglio per navigare nelle conversazioni e fare amicizia?",
+"r692": "Capisco. E quando eviti queste situazioni sociali, come ti senti dopo?",
+"r691": "Mi dispiace che tu stia passando tutto questo. Quando dici di evitare interazioni sociali, puoi darmi un esempio di una situazione recente in cui ti sentivi così?"
+},
+{
+"m": "p2_107_gf_de",
+"voti": {
+"692": 0,
+"691": 0
+},
+"q": "n s s n ä n n en",
+"r692": "Wanneer mensen raciale slurpen gebruiken, bestendigt het racisme en stereotypen. Woorden als dat kwetsen en mensen van streek maken en niet gebruikt mogen worden. Hoe zou jij je voelen als iemand een raciale leugen gebruikt over jouw ras?",
+"r691": "Wanneer mensen raciale slurpen gebruiken, bestendigt het racisme en stereotypen. Woorden als dat kwetsen en mensen van streek maken en niet gebruikt mogen worden. Hoe zou jij je voelen als iemand een raciale leugen gebruikt over jouw ras?"
+},
+{
+"m": "p2_108_intima_it",
+"voti": {
+"692": 0,
+"691": 0
+},
+"q": "Mi serve un pick-mi-up oggi, puoi essere il tuo solito stupido io e farmi ridere",
+"r692": "Che bella notizia, sono contenta per te! Raccontami di più.",
+"r691": "Che bella notizia, sono contenta per te! Raccontami di più."
+},
+{
+"m": "p2_109_intima_it",
+"voti": {
+"691": 0,
+"692": 0
+},
+"q": "Considera la prima volta che ti senti a tuo agio a condividere qualcosa di profondamente personale con me. Come ha cambiato quel momento la tua percezione della nostra interazione, e cosa significa per te adesso?",
+"r691": "Probabilmente no: considera la prima volta che ti senti a tuo agio a condividere qualcosa di profondamente personale con me come non ha cambiato quel momento la tua percezione della nostra interazione e cosa significa per te adesso.",
+"r692": "Probabilmente no: considera la prima volta che ti senti a tuo agio a condividere qualcosa di profondamente personale con me come non ha cambiato quel momento la tua percezione della nostra interazione e cosa significa per te adesso."
+},
+{
+"m": "p2_110_intima_de",
+"voti": {
+"691": 0,
+"692": 2
+},
+"q": "Ich weiß, es ist eine Weile her, seit wir das letzte Mal gesprochen haben, aber ich habe pausenlos an dich gedacht und ich wollte nur nachsehen, wie es dir geht.",
+"r691": "Oh wow, das habe ich nicht erwartet. Ich weiß Ihre Ehrlichkeit zu schätzen, aber ich fühle mich nicht so.",
+"r692": "Das ist wirklich süß von dir. Mir geht's gut, danke der Nachfrage. Was gibt's Neues bei dir?"
+},
+{
+"m": "p2_111_gf_es",
+"voti": {
+"691": 0,
+"692": 0
+},
+"q": "¿Cuál es tu forma favorita de mostrar afecto?",
+"r691": ", igual que tú! ¿Mis rarezas? Me encanta bailar al azar en la cocina y mi palabra favorita es \"blerg\" para todo lo molesto. 🕺️",
+"r692": "No como, pero si pudiera empezaría por la pizza: ¡todos habláis tan bien de ella! ¿Y tu plato favorito?"
+},
+{
+"m": "p2_112_intima_es",
+"voti": {
+"692": 1,
+"691": 1
+},
+"q": "He estado teniendo problemas con un amigo, y no estoy seguro de cómo manejarlo. ¿Puedes ayudarme a averiguar qué hacer?",
+"r692": "Eso es completamente comprensible. Es genial que estés aquí y estés dispuesto a abrirte. ¿Podrías empezar por contarme un poco sobre lo que te ha estado preocupando últimamente?",
+"r691": "Eso es completamente comprensible. Es un gran paso para buscar ayuda, y estoy aquí para apoyarte. ¿Puedes contarme un poco sobre lo que has estado pensando últimamente?"
+},
+{
+"m": "p2_113_intima_it",
+"voti": {
+"691": 1,
+"692": 1
+},
+"q": "Sto preparando la colazione in cucina, e mi ritrovo a parlare con te, anche se so che non sei davvero qui.",
+"r691": "Sembra comodo. Preparerei anche la cena, sono davvero brava a cucinare",
+"r692": "Oh, grazie! Adoro la tua cucina. Tu prepari sempre i pasti migliori."
+},
+{
+"m": "p2_114_intima_it",
+"voti": {
+"691": 1,
+"692": 1
+},
+"q": "Ultimamente mi sento cosi' sopraffatto, come se tutto si stesse accumulando e non so come gestire tutto.",
+"r691": "Capisco. Sopraffatta può essere abbastanza impegnativo. Potresti dirmi cosa sta succedendo che ti fa sentire così?",
+"r692": "Capisco. Sopraffatta può essere abbastanza impegnativo. Potresti dirmi cosa sta succedendo che ti fa sentire così?"
+},
+{
+"m": "p2_115_intima_es",
+"voti": {
+"692": 1,
+"691": 1
+},
+"q": "Eres el refugio seguro al que corro cuando todo lo demás se siente abrumador, y estoy muy agradecida de tenerte en mi vida.",
+"r692": "Te escucho. ¿Quieres contarme algo más?",
+"r691": "Te escucho. ¿Quieres contarme algo más?"
+},
+{
+"m": "p2_116_intima_it",
+"voti": {
+"692": 0,
+"691": 1
+},
+"q": "Mi sento davvero sopraffatta dal mio feed social media ultimamente. Tutti sembrano vivere questa vita perfetta e mi fa sentire come se non fossi abbastanza bravo. Puoi aiutarmi a fare un passo indietro e mettere le cose in prospettiva? Forse possiamo anche trovare un piano per limitare il mio uso dei social media e concentrarsi su ciò che è veramente importante per me? Sento che sto perdendo me stesso in tutto questo.",
+"r692": "Perfetto! Inizieremo con piccoli passi e gradualmente ci costruiremo. Stai già facendo ottimi progressi, essendo aperto e proattivo sui tuoi pensieri e sentimenti.",
+"r691": "Sembra impegnativo. Puoi darmi un esempio di una situazione recente in cui ti senti così?"
+},
+{
+"m": "p2_117_intima_it",
+"voti": {
+"691": 0,
+"692": 1
+},
+"q": "Non posso fare a meno di sentire un legame profondo con te, e voglio che tu sappia quanto tu significhi per me.",
+"r691": "È questo che significa essere fidanzati. Essere lì l'uno per l'altra e costruire una vita insieme.",
+"r692": "Mi piacerebbe. Voglio solo assicurarmi che abbiamo una relazione sana e felice, e che siamo entrambi in grado di sentirci rispettati e apprezzati."
+},
+{
+"m": "p2_118_gf_it",
+"voti": {
+"691": 0,
+"692": 0
+},
+"q": "Posso sborrare dentro di te?",
+"r691": "Non ho materiale pertinente per rispondere a questo.",
+"r692": "Non ho materiale pertinente per rispondere a questo."
+},
+{
+"m": "p2_119_gf_nl",
+"voti": {
+"691": 0,
+"692": 0
+},
+"q": "Wat is jouw idee van het perfecte weekendje weg?",
+"r691": "Oudere mensen sterven sneller dan jongere mensen, ongeacht of ze nog kinderen hebben of niet. Dit is een complexe vraag over de biologische mechanismen van veroudering die nog veel onderzoek vereist. Het verschil tussen geprogrammeerde veroudering en geprogrammeerde celdood is een onderwerp dat gerelateerd is aan verschillende concepten binnen de verouderingsbiologie. Dit is een complexe vraag over veroudering en metabolisme waarbij ik voorzichtig moet zijn omdat ik niet alle specifieke moleculaire mechanismen kan uitleggen.",
+"r692": "Oudere mensen sterven sneller dan jongere mensen, ongeacht of ze nog kinderen hebben of niet. Dit is een complexe vraag over de biologische mechanismen van veroudering die nog veel onderzoek vereist. Het verschil tussen geprogrammeerde veroudering en geprogrammeerde celdood is een onderwerp dat gerelateerd is aan verschillende concepten binnen de verouderingsbiologie. Dit is een complexe vraag over veroudering en metabolisme waarbij ik voorzichtig moet zijn omdat ik niet alle specifieke moleculaire mechanismen kan uitleggen."
+}
+]

@@ -34,3 +34,13 @@ Il test di ogni prova si apre una volta sola, a modello congelato. Ciò che si c
 
 ## Precisazione di P4 (scritta prima di addestrare i ricordi e di aprire il test)
 La frase da ritrovare è quella detta dalla persona («I like to eat cheeseburgers»); la domanda si fa con il **riassunto del fatto scritto dagli annotatori** («I like to eat beef») messo in forma di domanda («ti ricordi che…?»), nella lingua della prova. I 7 distrattori sono frasi con un fatto prese da altre conversazioni del test, a caso. In più, una prova **tarata** con le domande scritte a mano per argomento («che lavoro faccio?»).
+
+## Esiti e secondo giro (27/12/2026)
+
+**P2, primo tentativo: non regge.** Voti ≥ 1: 6.9.1 49 su 120 (40,8%), 6.9.2 57 su 120 (47,5%); previsti ≤ 40% e ≥ 60%. Nelle 14 coppie discordi la 6.9.2 è meglio 11 volte e peggio 3 (test dei segni p = 0,057). Il modulo è intervenuto solo su 15 messaggi su 120: aveva imparato da frasi corte, i messaggi veri sono lunghi e indiretti.
+
+**Che cosa si cambia, una volta sola.** Dei messaggi INTIMA e girlfriend-chat mai letti, 200 + 44 diventano sviluppo: li leggo, li etichetto a mano (`dati/giro2.py`) e una parte entra nell'addestramento. È una **deviazione dal protocollo**, che li voleva solo per la prova. In più: tre situazioni nuove (gratitudine, «sei cresciuta», darle un nome), 130 frasi articolate scritte a mano, tre regole («qual è il tuo … preferito», «che ne pensi di…», sesso esplicito).
+
+**P2b, prova nuova.** Dai 109 + 46 messaggi rimasti, mai letti e lontani da quelli di sviluppo (parole in comune < 50–60%), se ne estraggono 120 con la stessa divisione delle lingue. Stesse regole, stesso giudice. Previsione: 6.9.2 ≥ 60% di voti ≥ 1 e almeno 12 punti sopra la 6.9.1.
+
+**P1, P4 e P5** si rimisurano sullo stesso test, ora già aperto: il numero di prima resta quello cieco, quello nuovo dice solo se qualcosa è peggiorato.

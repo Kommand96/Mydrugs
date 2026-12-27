@@ -3,7 +3,7 @@
 # Uso: python3 esporta692.py situazioni.npz ricordi.npz uscita.bin.gz
 import json, gzip, struct, sys, os, collections, numpy as np
 QUI = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [QUI, os.path.join(QUI, '..', 'dati')]
-from maschera_regole import motivi, dolce; from risposte692_a import A; from risposte692_b import B; from gusti692 import GUSTI; from ricordi692 import PAROLE; from frasi692 import CLASSI
+from maschera_regole import motivi, dolce; from risposte692_a import A; from risposte692_b import B; from gusti692 import GUSTI; from giro2 import RIS2; from ricordi692 import PAROLE; from frasi692 import CLASSI
 LG = ['it', 'en', 'es', 'fr', 'de', 'nl', 'pt']; S, R = np.load(sys.argv[1]), np.load(sys.argv[2]); M, dati = [], []
 def f4(n, x): x = np.asarray(x, np.float32); M.append([n, 'f4', list(x.shape)]); dati.append(x.tobytes())
 def u1(n, x): M.append([n, 'u1', [len(x)]]); dati.append(np.asarray(x, np.uint8).tobytes())
@@ -17,5 +17,5 @@ for l in LG:
     C = collections.Counter(); m, d = [], []
     for t in b['testi']: e = t if l == 'en' else inv.get(t); k = motivi(l, t, e); C.update(k); m.append(bool(k)); d.append(dolce(l, t, e))
     u1('m_' + l, np.packbits(m, bitorder='little')); u1('d_' + l, np.packbits(d, bitorder='little')); conto[l] = dict(banca=len(m), nascoste=sum(m), dolci=sum(d), **C)
-h = json.dumps(dict(v='6.9.2', classi=CLASSI, argomenti=list(PAROLE), risposte={**A, **B}, gusti=GUSTI, matrici=M), ensure_ascii=False, separators=(',', ':')).encode(); u = struct.pack('<I', len(h)) + h + b''.join(dati); z = gzip.compress(u, 9, mtime=0); open(sys.argv[3], 'wb').write(z)
+h = json.dumps(dict(v='6.9.2', classi=CLASSI, argomenti=list(PAROLE), risposte={l: {**v, **RIS2[l]} for l, v in {**A, **B}.items()}, gusti=GUSTI, matrici=M), ensure_ascii=False, separators=(',', ':')).encode(); u = struct.pack('<I', len(h)) + h + b''.join(dati); z = gzip.compress(u, 9, mtime=0); open(sys.argv[3], 'wb').write(z)
 json.dump(conto, open(os.path.join(QUI, '..', 'dati', 'maschere.json'), 'w'), ensure_ascii=False, indent=1); print('blocco', len(u), 'gz', len(z), 'base64', (len(z) + 2) // 3 * 4); [print(l, c) for l, c in conto.items()]
