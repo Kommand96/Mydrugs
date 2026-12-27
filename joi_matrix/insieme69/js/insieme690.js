@@ -8,17 +8,17 @@
 (function (root) {
   'use strict';
   const MODULI = ['attenzione', 'memoria', 'corpo', 'emozione', 'dialogo'], MODI = ['chiacchiera', 'ascolto', 'conoscenza'], NM = 5, GIRO = [[0, 1, 0], [0, 0, 1], [1, 0, 0]], TRE = [[0, .5, .5], [.5, 0, .5], [.5, .5, 0]];
-  const CFG = { nr: 64, ns: 16, passo: [.9, .95, 1.12, 1, 1.05], cv: .3, Kr: 1.6, tempi: { tipo: 'misto', q: .8, corto: .25, lungo: 4, cv: .2 }, Ks: 1.35, sparsi: .05, beta: .5, T: 6, porta: 1, secondo: 1, massimo: 300, seme: 690, orologio: () => Date.now(), ascolto: .5, acceso: true };
-  let X = null, W = null, tU = 0, conv = null, f = null, ultimo = null, giro = 0, conta = { turni: 0, cambi: 0 }; const memorie = new Map(), film = [], onde = [];
+  const CFG = { nr: 64, ns: 16, passo: [.9, .95, 1.12, 1, 1.05], cv: .3, Kr: 1.6, tempi: { tipo: 'misto', q: .8, corto: .25, lungo: 4, cv: .2 }, Ks: 1.35, sparsi: .05, beta: .5, T: 6, porta: 1, secondo: 1, massimo: 300, seme: 690, orologio: () => Date.now(), ascolto: .5, cenni: 7, cenno: .2, acceso: true };
+  let X = null, W = null, tU = 0, conv = null, f = null, ultimo = null, giro = 0, conta = { turni: 0, cambi: 0 }, pronto = false; const memorie = new Map(), film = [], onde = [];
   const D = () => root.JoiDinamica, norma3 = v => { const m = Math.max(...v), e = v.map(x => Math.exp(x - m)), s = e[0] + e[1] + e[2]; return e.map(x => x / s); };
   // ---- le letture: che cosa vede ogni modulo nella frase
-  const NUMERI = [192, 192, 0, 40, 11], IO = { it: /\b(io|mi|me|mio|mia|miei|mie|sono|ho|sto|posso|devo)\b|\w+(armi|ermi|irmi)\b/i, en: /\b(i|i'm|i've|i'd|i'll|im|me|my|myself)\b/i, es: /\b(yo|me|mí|mi|mis|soy|estoy|tengo|he|puedo|debo)\b/i, fr: /\b(je|me|moi|mon|ma|mes)\b|\b[jm]['’]/i, de: /\b(ich|mir|mich|mein\w*)\b/i, nl: /\b(ik|me|mij|mijn)\b/i, pt: /\b(eu|me|mim|meu|minha|meus|minhas|estou|sou|tenho|posso|devo)\b|-me\b/i };
+  const NUMERI = [192, 192, 0, 42, 11], IO = { it: /\b(io|mi|me|mio|mia|miei|mie|sono|ho|sto|posso|devo)\b|\w+(armi|ermi|irmi)\b/i, en: /\b(i|i'm|i've|i'd|i'll|im|me|my|myself)\b/i, es: /\b(yo|me|mí|mi|mis|soy|estoy|tengo|he|puedo|debo)\b/i, fr: /\b(je|me|moi|mon|ma|mes)\b|\b[jm]['’]/i, de: /\b(ich|mir|mich|mein\w*)\b/i, nl: /\b(ik|me|mij|mijn)\b/i, pt: /\b(eu|me|mim|meu|minha|meus|minhas|estou|sou|tenho|posso|devo)\b|-me\b/i };
   function forma(q, l) { const w = q.trim().split(/\s+/); return [Math.log(w.length), /[?？]\s*$/.test(q) ? 1 : 0, IO[l] && IO[l].test(q) ? 1 : 0, root.JoiSFT.rivoltaAJoi(q, l) ? 1 : 0, /!/.test(q) ? 1 : 0, (q.match(/[.!?…]+/g) || []).length / 3, w.slice(1).filter(x => /^\p{Lu}/u.test(x) && !/^I\b/.test(x)).length / w.length * (l === 'de' ? .5 : 1), /\d/.test(q) ? 1 : 0, /,/.test(q) ? 1 : 0, w.length <= 3 ? 1 : 0, /^(s[iìí]|no|ok|okay|yes|yeah|oui|non|ja|nee|nein|sim|não)\b/i.test(q.trim()) ? 1 : 0]; }
   /** i numeri che ogni modulo legge nella frase; null dove il modello non è ancora pronto. gist: ciò che la memoria tiene della conversazione fin qui */
   async function leggi(q, l, gist) {
     q = String(q).slice(0, 600); const O = [null, null, null, null, forma(q, l)]; let v = null; try { v = Float32Array.from((await root.JoiLettura.capisci(q)).v); } catch (_) { v = null; }
     if (v) { O[0] = v; const m = new Float32Array(192), n = gist && gist.length === 192; for (let i = 0; i < 192; i++) m[i] = n ? .7 * gist[i] + .3 * v[i] : v[i]; O[1] = m; }
-    try { const e = root.JoiEmozioni.probabilita(q), P = root.JoiPsi.teste(q), z = new Float32Array(40), lg = p => Math.log((p + .01) / (1.01 - p)) / 2; for (let i = 0; i < 28; i++) z[i] = lg(e[i]); for (let i = 0; i < 12 && i < P.length; i++) z[28 + i] = lg(P[i]); O[3] = z; } catch (_) { }
+    try { const e = root.JoiEmozioni.probabilita(q), P = root.JoiPsi.teste(q), z = new Float32Array(42), S = root.JoiPsi.meta && root.JoiPsi.meta(), g = S && S.soglia_disagio[l], lg = p => Math.log((p + .01) / (1.01 - p)) / 2; for (let i = 0; i < 28; i++) z[i] = lg(e[i]); for (let i = 0; i < 12 && i < P.length; i++) z[28 + i] = lg(P[i]); if (g) { z[40] = Math.max(0, lg(P[0]) - lg(g)); z[41] = P[0] >= g ? 1 : 0; } O[3] = z; } catch (_) { }
     return O;
   }
   /** pesi: { m, s, w } per modulo (media, scala, 3 colonne più il termine noto), in un solo Float32Array */
@@ -47,14 +47,16 @@
   function recupera() { const t = CFG.orologio(), s = Math.max(0, t - tU) / 1000 * CFG.secondo; tU = t; if (s > .05) vivi(Math.min(s, CFG.massimo)); }
   /** una frase della persona: letture → stati, con l'influenza. Torna le poche grandezze comuni che il resto di Joi può leggere */
   async function turno(q, l, id) {
-    if (!CFG.acceso || !D() || !W) return (ultimo = null); if (!X) nasci(); recupera();
+    if (!CFG.acceso || !pronto || !D() || !W) return (ultimo = null); if (!X) nasci(); recupera();
     if (id !== conv) { conv = id; if (!memorie.has(id)) { memorie.set(id, { gist: null, quote: null }); riparti(); } else riparti(memorie.get(id).quote); }
-    const m = memorie.get(id), O = await leggi(q, l, m.gist); m.gist = O[1]; return passo(voti(O), m);
+    const m = memorie.get(id), O = await leggi(q, l, m.gist); m.gist = O[1]; return passo(voti(O), m, forza(q, l));
   }
-  function passo(V, m) {
+  /** «sì, posso farlo» segue il discorso, non dice di che discorso si tratta: spinge poco gli stati */
+  const forza = (q, l) => root.JoiRiprese && root.JoiRiprese.cenno(q, l, CFG.cenni) ? CFG.cenno : 1;
+  function passo(V, m, spinta = 1) {
     const prima = quote(f), s = [0, 0, 0]; let n = 0; for (const v of V) if (v) { n++; for (let k = 0; k < 3; k++) s[k] += v[k]; } const detta = norma3(n ? s.map(x => x / Math.sqrt(n)) : [0, 0, 0]);
-    const E = V.map(v => v); vivi(CFG.T, E); const q = quote(f), c = ritmo(f), modo = q.indexOf(Math.max(...q)), era = prima.indexOf(Math.max(...prima)); conta.turni++; if (modo !== era && m && m.quote) conta.cambi++;
-    if (m) m.quote = q; return (ultimo = { modo: MODI[modo], quote: q, detta, coerenza: c.r, fase: c.fase, novita: m && m.nuova === false ? detta.reduce((a, p, k) => a + p * (1 - prima[k]), 0) : .5, voti: V }, m && (m.nuova = false), ultimo);
+    vivi(CFG.T, V.map(v => v && v.map(x => x * spinta))); const q = quote(f), c = ritmo(f), modo = q.indexOf(Math.max(...q)), era = prima.indexOf(Math.max(...prima)); conta.turni++; if (modo !== era && m && m.quote) conta.cambi++;
+    if (m) { m.quote = q; if (q[1] < CFG.ascolto) m.aperta = false; } return (ultimo = { modo: MODI[modo], quote: q, detta, coerenza: c.r, fase: c.fase, novita: m && m.nuova === false ? detta.reduce((a, p, k) => a + p * (1 - prima[k]), 0) : .5, voti: V }, m && (m.nuova = false), ultimo);
   }
   /** una conversazione nuova comincia senza un modo; una ripresa ritrova il suo */
   function riparti(q) { const s = X.v('s'), a = X.v('eta'), g = D().casuale(CFG.seme + conta.turni * 31 + 7), o = NM * CFG.nr; for (let i = o; i < X.N; i++) { const x = g(); s[i] = q ? x < q[0] ? 0 : x < q[0] + q[1] ? 1 : 2 : Math.floor(x * 3); a[i] = g() * .5; } vivi(.2); }
@@ -66,8 +68,15 @@
   }
   /** aggancio di fase fra i moduli e velocità comune, sulle ultime onde */
   function aggancio(O = onde) { const n = O.length; if (n < 100) return null; let s = 0, c = 0, r = 0, giri = 0; for (let a = 0; a < NM; a++) for (let b = a + 1; b < NM; b++) { let x = 0, y = 0; for (const o of O) { x += Math.cos(o[2][a] - o[2][b]); y += Math.sin(o[2][a] - o[2][b]); } s += Math.hypot(x, y) / n; c++; } for (let t = 0; t < n; t++) { r += O[t][0] / n; if (t) { let d = O[t][1] - O[t - 1][1]; d -= 2 * Math.PI * Math.round(d / (2 * Math.PI)); giri += d; } } return { fra: s / c, r, giri: Math.abs(giri) / (2 * Math.PI) / (n * OGNI * D().DT), libero: CFG.passo.reduce((x, t) => x + 1 / t, 0) / NM / 3 }; }
-  const inAscolto = () => !!(ultimo && ultimo.quote[1] >= CFG.ascolto), istantanea = () => ultimo && { modo: ultimo.modo, quote: ultimo.quote.map(x => +x.toFixed(3)), detta: ultimo.detta.map(x => +x.toFixed(3)), coerenza: +ultimo.coerenza.toFixed(3), novita: +ultimo.novita.toFixed(3) };
-  function linea() { if (!X || !W) return 'non ancora accesa'; const a = aggancio(), d = dimensione(), n = X.N, v = x => x.toFixed(2).replace('.', ','); return (ultimo ? 'modo comune: ' + ultimo.modo + ' (' + Math.round(100 * Math.max(...ultimo.quote)) + '% delle unità) · ' : '') + (a ? 'ritmi agganciati ' + v(a.fra) + ' (1 = del tutto), ' + v(a.giri / a.libero) + ' della velocità dei moduli da soli · ' : '') + (d ? 'dimensione effettiva ' + v(d) + ' su ' + 2 * n + ' · ' : '') + conta.cambi + ' cambi di modo in ' + conta.turni + ' messaggi · dinamica fra moduli, non coscienza'; }
-  root.JoiInsieme = { MODULI, MODI, NUMERI, CFG, leggi, forma, usaPesi, voti, turno, passo, vivi, nasci, riparti, recupera, quote, ritmo, dimensione, aggancio, inAscolto, istantanea, linea, get ultimo() { return ultimo; }, get X() { return X; }, get f() { return f; }, film, onde, conta, memorie };
+  // ---- l'ascolto: lo apre una difficoltà raccontata (JoiPsi), lo tiene aperto lo stato comune
+  const inAscolto = () => !!(ultimo && ultimo.quote[1] >= CFG.ascolto), apri = id => { const m = memorie.get(id); if (m) m.aperta = true; };
+  /** vero se in questa conversazione si stava ascoltando una difficoltà e i moduli insieme dicono che si è ancora lì */
+  const tiene = id => !!(ultimo && conv === id && inAscolto() && memorie.get(id) && memorie.get(id).aperta);
+  function accendi() { if (!W) return false; if (!X) nasci(); return (pronto = true); }
+  const salva = () => ({ conta, memorie: [...memorie].slice(-60).map(([id, m]) => [id, { quote: m.quote, aperta: !!m.aperta, gist: m.gist && Array.from(m.gist, x => +x.toFixed(4)) }]) });
+  function riprendi(s) { memorie.clear(); conv = null; ultimo = null; if (!s || !Array.isArray(s.memorie)) return; for (const [id, m] of s.memorie) if (m && (!m.quote || m.quote.length === 3)) memorie.set(id, { quote: m.quote || null, aperta: !!m.aperta, gist: m.gist && m.gist.length === 192 ? Float32Array.from(m.gist) : null, nuova: !m.quote }); if (s.conta) conta = { turni: +s.conta.turni || 0, cambi: +s.conta.cambi || 0 }; }
+  const istantanea = () => ultimo && { modo: ultimo.modo, quote: ultimo.quote.map(x => +x.toFixed(3)), detta: ultimo.detta.map(x => +x.toFixed(3)), coerenza: +ultimo.coerenza.toFixed(3), novita: +ultimo.novita.toFixed(3) };
+  function linea() { if (!X || !W || !pronto) return 'non ancora accesa: aspetta che gli altri moduli siano letti'; recupera(); const a = aggancio(), d = dimensione(), n = X.N, v = x => x.toFixed(2).replace('.', ','); return (ultimo ? 'modo comune: ' + ultimo.modo + ' (' + Math.round(100 * Math.max(...ultimo.quote)) + '% delle unità) · ' : '') + (a ? 'ritmi agganciati ' + v(a.fra) + ' (1 = del tutto), ' + v(a.giri / a.libero) + ' della velocità dei moduli da soli · ' : '') + (d ? 'dimensione effettiva ' + v(d) + ' su ' + 2 * n + ' · ' : '') + conta.cambi + ' cambi di modo in ' + conta.turni + ' messaggi · dinamica fra moduli, non coscienza'; }
+  root.JoiInsieme = { MODULI, MODI, NUMERI, CFG, leggi, forma, forza, usaPesi, voti, turno, passo, vivi, nasci, riparti, recupera, quote, ritmo, dimensione, aggancio, inAscolto, apri, tiene, accendi, salva, riprendi, istantanea, linea, get ultimo() { return ultimo; }, get X() { return X; }, get f() { return f; }, get conta() { return conta; }, film, onde, memorie };
   if (typeof module !== 'undefined') module.exports = root.JoiInsieme;
 })(typeof window !== 'undefined' ? window : globalThis);
