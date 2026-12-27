@@ -9,7 +9,7 @@
 (function (root) {
   'use strict';
   const MODULI = ['attenzione', 'memoria', 'corpo', 'emozione', 'dialogo'], MODI = ['chiacchiera', 'ascolto', 'conoscenza'], NM = 5, GIRO = [[0, 1, 0], [0, 0, 1], [1, 0, 0]], TRE = [[0, .5, .5], [.5, 0, .5], [.5, .5, 0]];
-  const CFG = { nr: 64, ns: 16, passo: [.9, .95, 1.12, 1, 1.05], cv: .3, Kr: 1.6, tempi: { tipo: 'misto', q: .8, corto: .25, lungo: 4, cv: .2 }, Ks: 1.35, sparsi: .05, beta: .5, T: 6, porta: 1, secondo: 1, massimo: 300, seme: 690, orologio: () => Date.now(), ascolto: .5, soglia: 0, richiamo: .5, cenno: .5, conferma: .15, acceso: true };
+  const CFG = { nr: 64, ns: 16, passo: [.9, .95, 1.12, 1, 1.05], cv: .3, Kr: 1.6, tempi: { tipo: 'misto', q: .8, corto: .25, lungo: 4, cv: .2 }, Ks: 1.35, sparsi: .05, beta: .5, T: 6, porta: 1, secondo: 1, massimo: 300, seme: 690, orologio: () => Date.now(), ascolto: .5, soglia: 0, richiamo: .5, cenno: .5, conferma: .15, apertura: .25, acceso: true };
   let X = null, W = null, W2 = null, tU = 0, conv = null, f = null, ultimo = null, giro = 0, conta = { turni: 0, cambi: 0 }, pronto = false; const memorie = new Map(), film = [], onde = [];
   const D = () => root.JoiDinamica, norma3 = v => { const m = Math.max(...v), e = v.map(x => Math.exp(x - m)), s = e[0] + e[1] + e[2]; return e.map(x => x / s); };
   // ---- le letture: che cosa vede ogni modulo nella frase
@@ -71,7 +71,7 @@
       if (P >= s1) { if (tr) { tr.k++; tr.da = 0; tr.mx = Math.max(tr.mx, lgP(P) - lgP(s1)); tr.freddi = 0; } else m.tratto = { k: 1, da: 0, mx: lgP(P) - lgP(s1), a: O[0], freddi: 0 }; }
       else if (tr) { if (resta) { tr.k++; tr.da++; tr.freddi = 0; } else if (++tr.freddi >= 2) m.tratto = null; }
     }
-    const r = passo(V, m, cen >= CFG.cenno ? 0 : 1 - cen, z === null ? 0 : CFG.richiamo * Math.max(-2, Math.min(2, z - CFG.soglia))); r.cenno = cen; r.resta = resta; return r;
+    const r = passo(V, m, cen >= CFG.cenno ? 0 : 1 - cen, P != null && P >= s1 ? CFG.apertura : z === null ? 0 : CFG.richiamo * Math.max(-2, Math.min(2, z - CFG.soglia))); r.cenno = cen; r.resta = resta; return r;
   }
   const leggere = V => { const s = [0, 0, 0]; let n = 0; for (const v of V) if (v) { n++; for (let k = 0; k < 3; k++) s[k] += v[k]; } return norma3(n ? s.map(x => x / Math.sqrt(n)) : [0, 0, 0]); };
   /** spinta: quanto la frase entra negli stati (0 per un cenno). richiamo: la lettura «resta nell'ascolto» spinge gli stati dalla stessa parte, così ciò che Joi fa e lo stato comune vanno insieme */
