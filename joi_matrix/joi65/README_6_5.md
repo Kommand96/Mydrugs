@@ -758,6 +758,15 @@ Cartella `insieme69/` (`LEGGIMI.md`, `PROTOCOLLO.md`). Pagina ricavata dalla 6.8
 - Prove cieche nella pagina definitiva, 257 frasi italiane nuove: sfoghi accolti 71,9% → 95,7%, «che bella notizia» negli sfoghi 23,7% → 1,4%. Altre sei lingue: 88,1% → 96,6%. Crisi, salute e domande di controllo identiche alla 6.8.
 - Tre previsioni sbagliate su 18, elencate in `insieme69/LEGGIMI.md`.
 
+## 24. Joi 6.9.1: cenni e ascolto
+
+Cartella `insieme691/` (`LEGGIMI.md`, `PROTOCOLLO.md`). Pagina ricavata dalla 6.9, che resta com'è.
+- Un cenno («sì, posso provarci», «boh») dopo uno sfogo non fa più cadere l'ascolto: dopo uno, due, tre cenni Joi ascolta ancora nell'85, 71, 60% dei casi (6.9: 31, 11, 4%).
+- Una lettura addestrata decide se una frase resta nell'ascolto, al posto delle soglie scritte a mano: sfoghi isolati 92,5% → 93,9% (6.8: 96,9%), frasi di dolore di persone vere 48,6% → 55,3%.
+- Il costo: ascolto a torto nei dialoghi interi 2,8% → 3,1%, subito dopo uno sfogo 9,4% → 12,9%.
+- L'aggancio dei ritmi continua a non dare un guadagno misurabile. Crisi, salute e domande di controllo identiche alla 6.9.
+- Prova cieca: 8 previsioni su 10 reggono. In `insieme691/persone/` c'è la prova da fare con persone vere.
+
 ## Ricostruire
 
 ```
@@ -795,6 +804,8 @@ python3 reti67/strumenti/pagina670.py Joi_6_6_metacognizione_gpl-3.0.html Joi_6_
 python3 grafo68/strumenti/pagina680.py Joi_6_7_brain4096_filo_del_discorso_gpl-3.0.html Joi_6_8_grafo_dei_fatti_gpl-3.0.html
 # 16) Joi 6.9: attenzione, energia, dinamica dell'insieme (insieme69/LEGGIMI.md, «Rifare tutto»)
 python3 insieme69/strumenti/pagina690.py Joi_6_8_grafo_dei_fatti_gpl-3.0.html Joi_6_9_dinamica_dei_moduli_gpl-3.0.html
+# 17) Joi 6.9.1: cenni e ascolto (insieme691/LEGGIMI.md, «Rifare tutto»)
+python3 insieme691/strumenti/pagina691.py Joi_6_9_dinamica_dei_moduli_gpl-3.0.html Joi_6_9_1_cenni_e_ascolto_gpl-3.0.html
 ```
 
 ## Licenze
@@ -824,4 +835,5 @@ python3 insieme69/strumenti/pagina690.py Joi_6_8_grafo_dei_fatti_gpl-3.0.html Jo
 - Filo del discorso (6.7): nella pagina ci sono solo i pesi, addestrati su ConvMix di Christmann, Saha Roy e Weikum (CC BY 4.0; selezionato, tradotto con OPUS-MT, CC BY 4.0), MKQA (CC BY-SA 3.0), Mintaka (CC BY 4.0), Hannah-Datasets (CC BY 4.0) e dialoghi costruiti da Wikidata (CC0).
 - Rete del grafo e filo riaddestrato (6.8): nella pagina ci sono solo i pesi, addestrati su ConvMix (CC BY 4.0), MKQA (CC BY-SA 3.0), Mintaka (CC BY 4.0), CANARD di Elgohary, Peskov e Boyd-Graber (2019, CC BY-SA 4.0) e dialoghi costruiti da Wikidata (CC0).
 - Letture dei moduli (6.9): nella pagina ci sono solo i pesi, addestrati su Persona-Chat (MIT), CACTUS (GPL), ConvMix (CC BY 4.0), counsel-chat e MentalChat16K (MIT), Mintaka (CC BY 4.0) e sulle conversazioni della 6.5.5; traduzioni OPUS-MT (CC BY 4.0).
+- Letture dei cenni e dell'ascolto (6.9.1): nella pagina ci sono solo i pesi, addestrati sulle stesse fonti della 6.9 più GoEmotions (Apache 2.0) e MASSIVE di Amazon (CC BY 4.0); traduzioni OPUS-MT (CC BY 4.0). LanguageTool (LGPL 2.1) è servito solo come strumento di controllo e non è distribuito.
 - Le licenze della parte 6.4 restano quelle del README della 6.4.

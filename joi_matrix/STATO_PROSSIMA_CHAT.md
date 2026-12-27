@@ -1,6 +1,6 @@
 # Stato del progetto Joi (MATRIX) — per riprendere nella prossima chat
 
-Aggiornato il 27/12/2026 (Joi 6.9) sul branch `claude/wizardly-volta-3v2388`; la 6.5 era al commit `6fb70f6`.
+Aggiornato il 27/12/2026 (Joi 6.9.1) sul branch `claude/wizardly-volta-3v2388`; la 6.5 era al commit `6fb70f6`.
 
 ## Regole di lavoro
 - Rispondere in italiano.
@@ -254,3 +254,15 @@ Aggiornato il 27/12/2026 (Joi 6.9) sul branch `claude/wizardly-volta-3v2388`; la
 - **Attenzione:** chiamarla «dinamica fra moduli», mai «coscienza». La taratura della regola d'ascolto è chiusa: l'utente ha già segnalato un ciclo di rifiniture senza fine.
 - **Punti aperti:** sfoghi isolati trattenuti un po' meno (94,8% contro 97,2%); «I want to end this job» riceve un testo di diritto; l'aggancio dei ritmi non dà un guadagno misurabile; frasi delle sette lingue non riviste da madrelingua; nessuna prova con persone vere.
 - **Consegna:** in quattro parti più la pagina che le riunisce (`Joi_6_9`), mandate il 27/12/2026.
+
+## Joi 6.9.1 (27/12/2026): cenni e ascolto
+- **Richiesta:** «Procedi con le migliorie nei limiti elencati» (i quattro della 6.9). La 6.9 resta intatta.
+- **Pagina:** `Joi_6_9_1_cenni_e_ascolto_gpl-3.0.html`, 2.145.453.445 byte, SHA-256 `0f2ba22822355c8b5856b30b473ef670884b63f3956d6c30250bff9493e49306`, dalla 6.9 con `python3 insieme691/strumenti/pagina691.py <pagina 6.9> <uscita>`. Restano 2,0 MB sotto il limite di Chromium. Non è nel repository né su Hugging Face (la pubblica l'utente). Nella sessione stava in `/home/user/joi65/`, i dati in `/home/user/v691/`.
+- **Dove sta il lavoro:** cartella `insieme691/` con `LEGGIMI.md` e `PROTOCOLLO.md`; sezione 24 di `joi65/README_6_5.md`.
+- **Che cosa c'è di nuovo:** due piccole letture addestrate: una riconosce i cenni («sì, posso provarci»), che non fanno più cadere l'ascolto; l'altra decide se una frase resta nell'ascolto, al posto delle soglie a mano.
+- **Prova cieca:** 8 previsioni su 10 reggono. Dopo uno, due, tre cenni Joi ascolta ancora 85, 71, 60% (6.9: 31, 11, 4); sfoghi isolati 92,5% → 93,9% (6.8: 96,9%). Non reggono il terzo cenno (previsto 65) e i cenni accolti nella pagina (63%, previsto 70). Costo: ascolto a torto 2,8% → 3,1% nei dialoghi interi, 9,4% → 12,9% subito dopo uno sfogo. Crisi 152 su 152, salute 84 su 84, P5 45 su 45 identiche alla 6.9.
+- **Ritmo comune:** cercato un guadagno e non trovato; il disaccordo fra moduli non prevede gli errori (AUC 0,519). Non riprovarci senza un'idea nuova.
+- **Prova con persone:** pronta in `insieme691/persone/pronte/` (la pagina da mandare e quella dei risultati, con la chiave). Se l'utente porta i file dei risultati, si leggono con la seconda pagina.
+- **Dati di prova consumati:** `cieca_*`, `vario_cieca_*`, `persone_cieca_*`, `cenni_cieca_*`. Restano circa 1.450 sedute CACTUS mai estratte con pensieri mai visti (divisione «test»).
+- **Punti aperti:** «Voglio chiudere con questo lavoro» dopo uno sfogo non viene ascoltato in italiano e spagnolo (in inglese sì); il cenno dopo uno sfogo lieve si perde; la frase d'ascolto scelta a volte non c'entra; frasi non riviste da madrelingua; nessuna prova con persone ancora fatta.
+- **Consegna:** in quattro parti più la pagina che le riunisce (`Joi_6_9_1`), mandate il 27/12/2026.
