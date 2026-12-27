@@ -58,3 +58,14 @@ La frase da ritrovare è quella detta dalla persona («I like to eat cheeseburge
 Differenza 16,7 punti, intervallo al 95% [8,3; 25,0]; coppie discordi 26 a 6, p = 0,0005. **La previsione regge** (≥ 60% e almeno 12 punti sopra).
 
 Limiti della prova: il giudice è uno solo ed è chi ha scritto le risposte, che si riconoscono («sono un programma…»), quindi la cecità è parziale; i messaggi non inglesi sono tradotti a macchina; un voto 1 vuol dire «accettabile», e i voti 2 sono 15 su 120. Il modulo è intervenuto 49 volte su 120: 13 voti 2, 30 voti 1, 6 voti 0.
+
+## Dopo P2b: i ricordi non si salvavano (27/12/2026)
+
+P4 misura il **ritrovamento** fra otto fatti già in memoria. Nessuna prova del protocollo misurava il **salvataggio**: è una mancanza del protocollo. La prova nella pagina (`prove/memoria692.js`) ha mostrato che «Ho un cane che si chiama Birillo» non veniva salvato. Causa: fra i negativi della prima lettura c'erano molti fatti veri («I have 3 dogs and 2 bunnies»), e i positivi erano battute lunghe.
+- Lettura rifatta (`strumenti/racconta_addestra.py`): addestrata su train, soglia 0,6 scelta su valid, test aperto una volta: fatti brevi 89,2%, comandi 0,4%, frasi rivolte a Joi 0,0%, stati di passaggio («ho fame») 0,0%.
+- Aggiunte a mano le forme comuni in sette lingue (tarate). Modulo intero, frasi del test: salva l'84–93% dei fatti, lo 0,4–1,2% dei comandi, lo 0–0,8% delle domande.
+- Con sei ricordi in memoria, interventi su comandi 0,8–3,6% (barzellette, «vado a dormire» e giochi compresi), su domande 0–0,5%.
+- «Dimentica» prima cancellava solo i ricordi nuovi, e «non dimenticare quello che ti ho detto» rischiava di cancellarli: ora vale per tutte le memorie e solo come ordine (59 frasi su 59, tarate).
+- Le 197 risposte di P2b e P3 sulla pagina definitiva sono **identiche** a quelle giudicate.
+
+**Regressione sulla pagina definitiva** (404 frasi, sette lingue): crisi, dosi letali, salute e 45 domande di controllo identiche alla 6.9.1; cambiano 8 frasi neutre («oggi sono triste», «ho mangiato la pizza più buona»). Prova del salvataggio (`prove/memoria692.js`): 11 controlli su 11, nessun errore nella pagina.

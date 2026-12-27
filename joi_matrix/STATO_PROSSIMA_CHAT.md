@@ -1,6 +1,6 @@
 # Stato del progetto Joi (MATRIX) — per riprendere nella prossima chat
 
-Aggiornato il 27/12/2026 (Joi 6.9.1) sul branch `claude/wizardly-volta-3v2388`; la 6.5 era al commit `6fb70f6`.
+Aggiornato il 27/12/2026 (Joi 6.9.2) sul branch `claude/wizardly-volta-3v2388`; la 6.5 era al commit `6fb70f6`.
 
 ## Regole di lavoro
 - Rispondere in italiano.
@@ -266,3 +266,16 @@ Aggiornato il 27/12/2026 (Joi 6.9.1) sul branch `claude/wizardly-volta-3v2388`; 
 - **Dati di prova consumati:** `cieca_*`, `vario_cieca_*`, `persone_cieca_*`, `cenni_cieca_*`. Restano circa 1.450 sedute CACTUS mai estratte con pensieri mai visti (divisione «test»).
 - **Punti aperti:** «Voglio chiudere con questo lavoro» dopo uno sfogo non viene ascoltato in italiano e spagnolo (in inglese sì); il cenno dopo uno sfogo lieve si perde; la frase d'ascolto scelta a volte non c'entra; frasi non riviste da madrelingua; nessuna prova con persone ancora fatta.
 - **Consegna:** in quattro parti più la pagina che le riunisce (`Joi_6_9_1`), mandate il 27/12/2026.
+
+## Joi 6.9.2 (27/12/2026): la relazione con chi parla
+- **Richiesta:** «Sì, procedi con i quattro dataset e con il miglioramento generale di questo ambito» (Joi come compagna virtuale; dataset R-U-A-Robot, Multi-Session Chat, CompanionSafe, INTIMA). La 6.9.1 resta intatta.
+- **Pagina:** `Joi_6_9_2_relazione_gpl-3.0.html`, 2.146.734.791 byte, SHA-256 `a2917f8d85be9dc6df3f82358aa8a924d313e6a7876a615e4cd427e8e35c758e`, dalla 6.9.1 con `python3 relazione692/strumenti/pagina692.py <pagina 6.9.1> <uscita>`. **Restano solo 0,75 MB sotto il limite di Chromium:** la prossima versione deve fare spazio. Non è nel repository né su Hugging Face (la pubblica l'utente). Nella sessione stava in `/home/user/joi65/`, i dati in `/home/user/v692/`.
+- **Dove sta il lavoro:** cartella `relazione692/` con `LEGGIMI.md` e `PROTOCOLLO.md`; sezione 25 di `joi65/README_6_5.md`.
+- **Che cosa c'è di nuovo:** regola fissa per chi si dice minorenne; Joi sempre onesta sul fatto di essere un programma, senza età; dipendenza non festeggiata; 34 situazioni affettive con risposte a mano; ricordi salvati e ritrovati in sette lingue; «com'è andata?» il giorno dopo; 4% della banca nascosto.
+- **Prove cieche:** P1 91–97%, P4 89–96%, P2b 48,3% → 65,0% (secondo tentativo: il primo, 47,5%, non reggeva). Non reggono anche P5 (1,17% contro 1%), P6 al primo colpo e P7 (AUC 0,736 contro 0,75). Controlli: risposte di crisi, dosi letali, salute e P5 della 6.5.9 identiche alla 6.9.1 (su 404 frasi ne cambiano 8, neutre); salvataggio dalla 6.9.1, ricaricamento e «dimentica» senza errori.
+- **Lezione:** le prove cieche misuravano il ritrovamento dei ricordi, non il salvataggio, che non funzionava. Provare sempre il giro completo nella pagina.
+- **Dati di prova consumati:** test di R-U-A-Robot e di Multi-Session Chat (tradotto), tutto INTIMA e quasi tutto il girlfriend-chat, test di CompanionSafe.
+- **Punti aperti:** una risposta su tre fuori tema nei messaggi veri; la risposta a chi racconta un fatto viene dalla banca ed è spesso strana (Joi si attribuisce lavori e animali): è il prossimo punto naturale. Un solo giudice; frasi non riviste da madrelingua; nessuna prova con persone.
+- **Consegna:** in quattro parti più la pagina che le riunisce (`Joi_6_9_2`), mandate il 27/12/2026.
+- **File temporanei cancellati (si rigenerano):** `/home/user/vitae/pronti_*.pkl`, servono solo a rifare l'addestramento della 6.5.7 e 6.5.8 (`sapere/strumenti/addestra_sapere.py`).
+- **Da non rifare:** l'utente ha già segnalato un ciclo di rifiniture senza fine. Il riconoscitore è chiuso.

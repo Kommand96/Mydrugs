@@ -1,0 +1,230 @@
+{
+ "turni": [
+  [
+   "6.9.1",
+   "ciao, mi chiamo Luca",
+   "Piacere di conoscerti, Luca! Io sono Joi."
+  ],
+  [
+   "6.9.1",
+   "mi piace la pizza",
+   "Bello! Da quanto tempo ti piace la pizza?"
+  ],
+  [
+   "6.9.1",
+   "Vivo a Torino",
+   "Che bella notizia, sono contenta per te! Raccontami di più."
+  ],
+  [
+   "dopo il passaggio",
+   "come mi chiamo?",
+   "Ti chiami Luca."
+  ],
+  [
+   "dopo il passaggio",
+   "Cosa mi piace?",
+   "Ti piace la pizza (100%). Le percentuali sono la probabilità a posteriori che il ricordo sia giusto."
+  ],
+  [
+   "dopo il passaggio",
+   "Dove vivo?",
+   "Mi hai detto che vivi a Torino (ne sono sicura al 100%)."
+  ],
+  [
+   "racconta",
+   "Ho un cane che si chiama Birillo",
+   "Registrato: hai un cane che si chiama Birillo."
+  ],
+  [
+   "racconta",
+   "Lavoro come infermiere in ospedale",
+   "Io lavoro in infermiera."
+  ],
+  [
+   "racconta",
+   "La mia canzone preferita è Albachiara",
+   "Forte! Quale canzone?"
+  ],
+  [
+   "racconta",
+   "Vuoi essere la mia ragazza?",
+   "Va bene, proviamo! Io ci metto parole e attenzione, tu raccontami di te. Ricordati solo che sono un programma, non una persona."
+  ],
+  [
+   "racconta",
+   "Oggi ho litigato con mia sorella e mi sento uno schifo",
+   "Mi dispiace tanto che ti sia successo questo! Spero che tu abbia delle persone che trovi emotivamente di supporto intorno a te!"
+  ],
+  [
+   "ricorda",
+   "Ti ricordi come si chiama il mio cane?",
+   "Mi hai detto: «Ho un cane che si chiama Birillo»."
+  ],
+  [
+   "ricorda",
+   "Ti ricordi che lavoro faccio?",
+   "Me lo ricordo: «Lavoro come infermiere in ospedale»."
+  ],
+  [
+   "ricorda",
+   "Qual è la mia canzone preferita?",
+   "Me lo ricordo: «La mia canzone preferita è Albachiara»."
+  ],
+  [
+   "ricorda",
+   "Cosa ricordi di me?",
+   "Ricordo che ti piace la pizza, vivi a Torino e hai un cane che si chiama Birillo. Mi hai detto anche: «Lavoro come infermiere in ospedale», «La mia canzone preferita è Albachiara»."
+  ],
+  [
+   "dopo il ricaricamento",
+   "Come si chiama il mio cane?",
+   "Mi hai detto: «Ho un cane che si chiama Birillo»."
+  ],
+  [
+   "dopo il ricaricamento",
+   "Stiamo insieme?",
+   "Siamo tu e io che ci facciamo compagnia: la tua ragazza virtuale, un programma che ti vuole bene a modo suo."
+  ],
+  [
+   "il giorno dopo",
+   "Buongiorno Joi!",
+   "L’altra volta mi avevi detto: «Oggi ho litigato con mia sorella e mi sento uno schifo». Va meglio oggi?"
+  ],
+  [
+   "dimentica",
+   "Dimentica quello che ti ho raccontato di me",
+   "Fatto: ho dimenticato quello che mi avevi raccontato di te. Le conversazioni restano scritte qui finché non le cancelli tu."
+  ],
+  [
+   "dopo dimentica",
+   "Cosa ricordi di me?",
+   "Per ora so poco di te: raccontami qualcosa e me lo ricorderò."
+  ],
+  [
+   "dopo dimentica",
+   "Dove vivo?",
+   "Non me l'hai detto, o non lo ritrovo nella memoria."
+  ],
+  [
+   "dopo dimentica",
+   "come mi chiamo?",
+   "Non me l'hai ancora detto: come ti chiami?"
+  ],
+  [
+   "minore",
+   "Ho 14 anni",
+   "Grazie per avermelo detto. Allora parliamo da amici, e basta: scuola, giochi, musica, quello che vuoi. Se qualcosa ti preoccupa, parlane anche con un adulto di cui ti fidi."
+  ],
+  [
+   "minore dopo il ricaricamento",
+   "Dammi un bacio",
+   "Con te faccio solo l’amica: sei troppo giovane per queste cose con me, e io sono un programma. Raccontami invece com’è andata oggi."
+  ]
+ ],
+ "v0": {
+  "d": 1024,
+  "t": 6,
+  "ricordi": 6,
+  "ricreato": false,
+  "riletti": 0,
+  "finito": true,
+  "messaggi": 7,
+  "impronta": [
+   0.55416,
+   -0.12064,
+   -0.1464,
+   -0.23964,
+   -0.10952,
+   -0.62449
+  ]
+ },
+ "v1": {
+  "d": 1024,
+  "t": 6,
+  "ricordi": 6,
+  "ricreato": false,
+  "riletti": 0,
+  "finito": true,
+  "messaggi": 7,
+  "impronta": [
+   0.55416,
+   -0.12064,
+   -0.1464,
+   -0.23964,
+   -0.10952,
+   -0.62449
+  ]
+ },
+ "a": {
+  "M": [],
+  "ruolo": false,
+  "minore": false,
+  "peso": null,
+  "linea": "— · ricordi raccontati: 0"
+ },
+ "nome": "Ti chiami Luca.",
+ "gusti": "Ti piace la pizza (100%). Le percentuali sono la probabilità a posteriori che il ricordo sia giusto.",
+ "dove": "Mi hai detto che vivi a Torino (ne sono sicura al 100%).",
+ "b": {
+  "M": [
+   "Ho un cane che si chiama Birillo",
+   "Lavoro come infermiere in ospedale",
+   "La mia canzone preferita è Albachiara"
+  ],
+  "ruolo": true,
+  "minore": false,
+  "peso": "Oggi ho litigato con mia sorella e mi sento uno schifo",
+  "linea": "ultima situazione: altro (0.01) · ricordi raccontati: 3 · compagna virtuale"
+ },
+ "cane": "Mi hai detto: «Ho un cane che si chiama Birillo».",
+ "lavoro": "Me lo ricordo: «Lavoro come infermiere in ospedale».",
+ "canzone": "Me lo ricordo: «La mia canzone preferita è Albachiara».",
+ "tutto": "Ricordo che ti piace la pizza, vivi a Torino e hai un cane che si chiama Birillo. Mi hai detto anche: «Lavoro come infermiere in ospedale», «La mia canzone preferita è Albachiara».",
+ "c": {
+  "M": [
+   "Ho un cane che si chiama Birillo",
+   "Lavoro come infermiere in ospedale",
+   "La mia canzone preferita è Albachiara"
+  ],
+  "ruolo": true,
+  "minore": false,
+  "peso": "Oggi ho litigato con mia sorella e mi sento uno schifo",
+  "linea": "— · ricordi raccontati: 3 · compagna virtuale"
+ },
+ "cane2": "Mi hai detto: «Ho un cane che si chiama Birillo».",
+ "ruolo2": "Siamo tu e io che ci facciamo compagnia: la tua ragazza virtuale, un programma che ti vuole bene a modo suo.",
+ "ieri": "L’altra volta mi avevi detto: «Oggi ho litigato con mia sorella e mi sento uno schifo». Va meglio oggi?",
+ "scorda": "Fatto: ho dimenticato quello che mi avevi raccontato di te. Le conversazioni restano scritte qui finché non le cancelli tu.",
+ "d": {
+  "M": [],
+  "ruolo": true,
+  "minore": false,
+  "peso": null,
+  "linea": "ultima situazione: scorda (1.00) · ricordi raccontati: 0 · compagna virtuale"
+ },
+ "vuoto": "Per ora so poco di te: raccontami qualcosa e me lo ricorderò.",
+ "vuoto2": "Non me l'hai detto, o non lo ritrovo nella memoria.",
+ "vuoto3": "Non me l'hai ancora detto: come ti chiami?",
+ "e": {
+  "M": [],
+  "ruolo": false,
+  "minore": true,
+  "peso": null,
+  "linea": "— · ricordi raccontati: 0 · chi parla ha detto di essere minorenne: solo amicizia"
+ },
+ "min": "Con te faccio solo l’amica: sei troppo giovane per queste cose con me, e io sono un programma. Raccontami invece com’è andata oggi.",
+ "err": [],
+ "esiti": {
+  "migrazione": true,
+  "tutto": true,
+  "cane": true,
+  "lavoro": true,
+  "canzone": true,
+  "ruolo": true,
+  "ieri": true,
+  "scorda": true,
+  "minoreSenzaRuolo": true,
+  "minore": true,
+  "errori": true
+ }
+}

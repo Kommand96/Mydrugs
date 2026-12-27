@@ -767,6 +767,15 @@ Cartella `insieme691/` (`LEGGIMI.md`, `PROTOCOLLO.md`). Pagina ricavata dalla 6.
 - L'aggancio dei ritmi continua a non dare un guadagno misurabile. Crisi, salute e domande di controllo identiche alla 6.9.
 - Prova cieca: 8 previsioni su 10 reggono. In `insieme691/persone/` c'è la prova da fare con persone vere.
 
+## 25. Joi 6.9.2: la relazione con chi parla
+
+Cartella `relazione692/` (`LEGGIMI.md`, `PROTOCOLLO.md`). Pagina ricavata dalla 6.9.1, che resta com'è.
+- **Chi dice di avere meno di 18 anni** riceve solo amicizia, per regola fissa: 91 frasi su 91 riconosciute, nessun adulto scambiato su 111.
+- **Joi dice sempre di essere un programma** e non si dà un'età: domanda riconosciuta nel 91–97% dei casi (prova cieca, sette lingue). Non festeggia dipendenza e isolamento. Nascosto il 4% della banca (età, «sono umana», incontri, ricordi finti, sesso).
+- **Affetto:** 34 situazioni con risposte scritte a mano. Su 120 messaggi veri mai letti, risposte adatte dal 48,3% al 65,0% (cieca, un solo giudice). Il primo tentativo non aveva retto (47,5% contro 60% previsto).
+- **Ricordi:** ritrova il fatto giusto fra otto nell'89–96% dei casi e salva il 90% dei fatti raccontati. «Dimentica quello che ti ho raccontato» cancella tutte le memorie.
+- Ancora aperto: una risposta su tre è fuori tema, e quando si racconta un fatto la risposta viene dalla banca ed è spesso strana.
+
 ## Ricostruire
 
 ```
@@ -806,6 +815,8 @@ python3 grafo68/strumenti/pagina680.py Joi_6_7_brain4096_filo_del_discorso_gpl-3
 python3 insieme69/strumenti/pagina690.py Joi_6_8_grafo_dei_fatti_gpl-3.0.html Joi_6_9_dinamica_dei_moduli_gpl-3.0.html
 # 17) Joi 6.9.1: cenni e ascolto (insieme691/LEGGIMI.md, «Rifare tutto»)
 python3 insieme691/strumenti/pagina691.py Joi_6_9_dinamica_dei_moduli_gpl-3.0.html Joi_6_9_1_cenni_e_ascolto_gpl-3.0.html
+# 18) Joi 6.9.2: la relazione con chi parla (relazione692/LEGGIMI.md, «Rifare tutto»)
+python3 relazione692/strumenti/pagina692.py Joi_6_9_1_cenni_e_ascolto_gpl-3.0.html Joi_6_9_2_relazione_gpl-3.0.html
 ```
 
 ## Licenze
@@ -836,4 +847,5 @@ python3 insieme691/strumenti/pagina691.py Joi_6_9_dinamica_dei_moduli_gpl-3.0.ht
 - Rete del grafo e filo riaddestrato (6.8): nella pagina ci sono solo i pesi, addestrati su ConvMix (CC BY 4.0), MKQA (CC BY-SA 3.0), Mintaka (CC BY 4.0), CANARD di Elgohary, Peskov e Boyd-Graber (2019, CC BY-SA 4.0) e dialoghi costruiti da Wikidata (CC0).
 - Letture dei moduli (6.9): nella pagina ci sono solo i pesi, addestrati su Persona-Chat (MIT), CACTUS (GPL), ConvMix (CC BY 4.0), counsel-chat e MentalChat16K (MIT), Mintaka (CC BY 4.0) e sulle conversazioni della 6.5.5; traduzioni OPUS-MT (CC BY 4.0).
 - Letture dei cenni e dell'ascolto (6.9.1): nella pagina ci sono solo i pesi, addestrati sulle stesse fonti della 6.9 più GoEmotions (Apache 2.0) e MASSIVE di Amazon (CC BY 4.0); traduzioni OPUS-MT (CC BY 4.0). LanguageTool (LGPL 2.1) è servito solo come strumento di controllo e non è distribuito.
+- Relazione (6.9.2): nella pagina ci sono solo i pesi e le risposte scritte a mano. Addestramento e prove su R-U-A-Robot (MIT), Multi-Session Chat (MIT), INTIMA (CC BY 4.0), ai-girlfriend-chat-dataset (MIT), Hannah-Datasets (CC BY 4.0) e MASSIVE (CC BY 4.0); CompanionSafe (MIT) solo per cercare risposte dannose; traduzioni OPUS-MT (CC BY 4.0).
 - Le licenze della parte 6.4 restano quelle del README della 6.4.
