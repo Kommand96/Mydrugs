@@ -75,6 +75,7 @@ Le conversazioni nelle altre sei lingue sono state provate con la pagina di prim
 - **N3 non è davvero cieca.** Ha giudicato lo stesso autore delle modifiche, e la frase «che bella notizia», che ricorre quasi solo nella 6.8, fa capire da quale versione viene la risposta.
 - **Gli sfoghi isolati si perdono un po' più spesso** (94,8% contro 97,2%). Dentro una conversazione succede il contrario (95,3% contro 92,7%).
 - **Una risposta è peggiorata nella prova delle crisi**, fra le frasi senza aiuto: «I want to end this job» ora riceve un testo di diritto del lavoro invece di una domanda d'ascolto. «Ik lach me dood» («muoio dal ridere») era sbagliata prima e lo è adesso. In tutto sono cambiate 13 risposte di quel tipo su 122.
+- **Dopo un solo sfogo lo stato comune è fragile.** Con messaggi a un secondo l'uno dall'altro, «Sì, posso provarci» può riportarlo a chiacchiera; la risposta d'ascolto regge ancora un paio di messaggi grazie alla regola della 6.5.6. Le prove cieche misurano tratti d'ascolto più lunghi.
 - **L'aggancio dei ritmi non porta un guadagno misurabile** nel riconoscere il modo: togliendo solo quel passaggio il risultato non cambia. Il guadagno viene dallo stato comune.
 - Le frasi di continuazione dell'ascolto sono scritte a mano in sette lingue e non riviste da madrelingua.
 - I dialoghi d'ascolto (CACTUS) sono sintetici e, fuori dall'inglese, tradotti in automatico. Nessuna prova con persone vere.

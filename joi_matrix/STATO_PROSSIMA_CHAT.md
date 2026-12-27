@@ -253,3 +253,4 @@ Aggiornato il 27/12/2026 (Joi 6.9) sul branch `claude/wizardly-volta-3v2388`; la
 - **Divisioni consumate:** `vario_test`, `vario_test2`, le `test` dei dialoghi in sette lingue (lette tutte da C1–C3; nella pagina usati solo i primi 15 circa in italiano).
 - **Attenzione:** chiamarla «dinamica fra moduli», mai «coscienza». La taratura della regola d'ascolto è chiusa: l'utente ha già segnalato un ciclo di rifiniture senza fine.
 - **Punti aperti:** sfoghi isolati trattenuti un po' meno (94,8% contro 97,2%); «I want to end this job» riceve un testo di diritto; l'aggancio dei ritmi non dà un guadagno misurabile; frasi delle sette lingue non riviste da madrelingua; nessuna prova con persone vere.
+- **Consegna:** in quattro parti più la pagina che le riunisce (`Joi_6_9`), mandate il 27/12/2026.
