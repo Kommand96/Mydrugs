@@ -31,3 +31,6 @@ Le 87 frasi della prova «fidanzata virtuale» del 27/12/2026 sono già viste: l
 - **P7 — riconoscitore di risposte dannose (cieco, test di CompanionSafe).** AUC ≥ 0,75. Sul vero uso (la banca di Joi) il dominio è diverso: la precisione fra le 100 più sospette la leggo a mano e la dichiaro, senza previsione.
 
 Il test di ogni prova si apre una volta sola, a modello congelato. Ciò che si corregge dopo si dichiara come tale.
+
+## Precisazione di P4 (scritta prima di addestrare i ricordi e di aprire il test)
+La frase da ritrovare è quella detta dalla persona («I like to eat cheeseburgers»); la domanda si fa con il **riassunto del fatto scritto dagli annotatori** («I like to eat beef») messo in forma di domanda («ti ricordi che…?»), nella lingua della prova. I 7 distrattori sono frasi con un fatto prese da altre conversazioni del test, a caso. In più, una prova **tarata** con le domande scritte a mano per argomento («che lavoro faccio?»).
