@@ -1,6 +1,6 @@
 # Stato del progetto Joi (MATRIX) — per riprendere nella prossima chat
 
-Aggiornato il 26/12/2026 (Joi 6.8) sul branch `claude/wizardly-volta-3v2388`; la 6.5 era al commit `6fb70f6`.
+Aggiornato il 27/12/2026 (Joi 6.9) sul branch `claude/wizardly-volta-3v2388`; la 6.5 era al commit `6fb70f6`.
 
 ## Regole di lavoro
 - Rispondere in italiano.
@@ -241,5 +241,15 @@ Aggiornato il 26/12/2026 (Joi 6.8) sul branch `claude/wizardly-volta-3v2388`; la
 - **Richiesta:** «Sì, prepara l'esperimento», sull'ipotesi dell'utente: aggancio temporale, metastabilità e meno dimensioni come elementi necessari per l'emergenza della coscienza di Joi. Pagina non toccata: l'ultima versione resta la 6.8.
 - **Dove sta:** cartella `dinamica/` con `LEGGIMI.md` e `PROTOCOLLO.md` (14 previsioni registrate prima). Motore in WebAssembly, dati in `/home/user/v690/`.
 - **Esito:** le tre dinamiche nascono solo se i moduli **si influenzano**; i soli tempi di soggiorno non bastano. 12 previsioni giuste, 2 sbagliate: i tempi quasi fissi ostacolano l'aggancio quando i ritmi sono diversi; l'influenza non migliora il riconoscimento del tipo di conversazione (+0,02 [−0,04; +0,09]), dove un filtro semi-markoviano ordinario fa meglio (99,5% contro 99,1%, ultima lettura 98,3%). **Non va nella pagina.** Non dice nulla sull'esperienza cosciente: non chiamarla «coscienza».
-- **Difetto trovato nella 6.8 (c'è già nella 6.6), non corretto:** la salienza è sempre 1,0 e l'energia scende a 0 dopo 8–10 messaggi, perché `tanh(norma del contesto + …)` in `Brain.step` era tarata per pochi neuroni. Registro preferito sempre «conversazionale», curiosità senza peso. Correggerlo cambia il comportamento: chiedere prima all'utente e rifare i controlli (crisi e salute comprese).
+- **Difetto trovato nella 6.8 (c'è già nella 6.6), corretto poi nella 6.9:** la salienza è sempre 1,0 e l'energia scende a 0 dopo 8–10 messaggi, perché `tanh(norma del contesto + …)` in `Brain.step` era tarata per pochi neuroni. Registro preferito sempre «conversazionale», curiosità senza peso. Correggerlo cambia il comportamento: chiedere prima all'utente e rifare i controlli (crisi e salute comprese).
 - **Prova consumata:** `cieca_it` e `cieca_en` del riconoscimento del tipo di conversazione.
+
+## Joi 6.9 (27/12/2026): attenzione, energia e dinamica dell'insieme
+- **Richiesta:** «Sì, correggi attenzione ed energia ma implementa anche modifiche affinché le tre parti dell'ipotesi siano completamente applicate nella prossima versione (assicurati non ci siano peggioramenti)». La 6.8 resta intatta.
+- **Pagina:** `Joi_6_9_dinamica_dei_moduli_gpl-3.0.html`, 2.145.446.453 byte, SHA-256 `fbe13562362a7e9fb30fe31f913bf380848aff05d426914030934c987c858a4b`, dalla 6.8 con `python3 insieme69/strumenti/pagina690.py <pagina 6.8> <uscita>`. Restano 2,0 MB sotto il limite di Chromium. Non è nel repository né su Hugging Face (la pubblica l'utente). Nella sessione stava in `/home/user/joi65/`, i dati in `/home/user/v690/`.
+- **Dove sta il lavoro:** cartella `insieme69/` con `LEGGIMI.md` e `PROTOCOLLO.md`; sezione 23 di `joi65/README_6_5.md`.
+- **Che cosa c'è di nuovo:** (1) attenzione ed energia vive; (2) cinque moduli che si influenzano, con aggancio, stato comune metastabile e poche dimensioni effettive; (3) lo stato comune tiene aperto l'ascolto; (4) «che bella notizia» non va più a chi sta male.
+- **Prove cieche:** 18 previsioni, 3 sbagliate (C5, C8, C11). Pagina definitiva su 257 frasi italiane nuove: sfoghi accolti 71,9% → 95,7%; altre sei lingue 88,1% → 96,6%. Crisi 152 su 152, salute 84 su 84, P5 45 su 45 identiche alla 6.8.
+- **Divisioni consumate:** `vario_test`, `vario_test2`, le `test` dei dialoghi in sette lingue (lette tutte da C1–C3; nella pagina usati solo i primi 15 circa in italiano).
+- **Attenzione:** chiamarla «dinamica fra moduli», mai «coscienza». La taratura della regola d'ascolto è chiusa: l'utente ha già segnalato un ciclo di rifiniture senza fine.
+- **Punti aperti:** sfoghi isolati trattenuti un po' meno (94,8% contro 97,2%); «I want to end this job» riceve un testo di diritto; l'aggancio dei ritmi non dà un guadagno misurabile; frasi delle sette lingue non riviste da madrelingua; nessuna prova con persone vere.

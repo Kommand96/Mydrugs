@@ -749,6 +749,15 @@ Cartella `grafo68/` (`LEGGIMI.md`, `PROTOCOLLO.md`). Pagina ricavata dalla 6.7, 
 - Un salvataggio della 6.6 o più vecchio: il Brain nuovo rilegge le conversazioni salvate.
 - Prove cieche (protocollo scritto prima): domande di seguito giuste 25,3% → 33,8%; conversazioni vere in inglese (ConvQuestions) 40,4% → 45,0%; domande intere 34,2% → 34,2%, nessun cambiamento; in CANARD la cosa di cui si parla è giusta nel 50,0% dei casi contro il 19,5%.
 
+## 23. Joi 6.9: attenzione, energia e dinamica dell'insieme
+
+Cartella `insieme69/` (`LEGGIMI.md`, `PROTOCOLLO.md`). Pagina ricavata dalla 6.8, che resta com'è.
+- Attenzione ed energia erano ferme (1 e 0): ora l'attenzione misura quanto una frase si scosta dall'abituale, l'energia cala con l'attività e torna con riposo e sonno.
+- Cinque moduli si influenzano (motore in WebAssembly): ritmi agganciati, uno stato comune che dura, poche dimensioni effettive (circa 10 su 800 contro 103 senza influenza). È una dinamica fra moduli, non una prova di coscienza.
+- Lo stato comune tiene aperto l'ascolto quando una frase da sola non basta; «che bella notizia» non si dice più a chi racconta una difficoltà.
+- Prove cieche nella pagina definitiva, 257 frasi italiane nuove: sfoghi accolti 71,9% → 95,7%, «che bella notizia» negli sfoghi 23,7% → 1,4%. Altre sei lingue: 88,1% → 96,6%. Crisi, salute e domande di controllo identiche alla 6.8.
+- Tre previsioni sbagliate su 18, elencate in `insieme69/LEGGIMI.md`.
+
 ## Ricostruire
 
 ```
@@ -784,6 +793,8 @@ python3 metacognizione/strumenti/pagina660.py Joi_6_5_9_lettura_onesta_gpl-3.0.h
 python3 reti67/strumenti/pagina670.py Joi_6_6_metacognizione_gpl-3.0.html Joi_6_7_brain4096_filo_del_discorso_gpl-3.0.html reti67/dati/filo670.bin.gz
 # 15) Joi 6.8: rete del grafo, filo riaddestrato, ripasso del Brain (grafo68/LEGGIMI.md, «Rifare tutto»)
 python3 grafo68/strumenti/pagina680.py Joi_6_7_brain4096_filo_del_discorso_gpl-3.0.html Joi_6_8_grafo_dei_fatti_gpl-3.0.html
+# 16) Joi 6.9: attenzione, energia, dinamica dell'insieme (insieme69/LEGGIMI.md, «Rifare tutto»)
+python3 insieme69/strumenti/pagina690.py Joi_6_8_grafo_dei_fatti_gpl-3.0.html Joi_6_9_dinamica_dei_moduli_gpl-3.0.html
 ```
 
 ## Licenze
@@ -812,4 +823,5 @@ python3 grafo68/strumenti/pagina680.py Joi_6_7_brain4096_filo_del_discorso_gpl-3
 - `metacognizione/js/mac2.js` (6.6): MAC 2.1.0, fornito dall'utente senza licenza dichiarata nel file; distribuito con il progetto sotto GPL-3.0. Esperienza di partenza: solo numeri ricavati da Mintaka (CC BY 4.0), MKQA e Natural Questions Open (CC BY-SA 3.0).
 - Filo del discorso (6.7): nella pagina ci sono solo i pesi, addestrati su ConvMix di Christmann, Saha Roy e Weikum (CC BY 4.0; selezionato, tradotto con OPUS-MT, CC BY 4.0), MKQA (CC BY-SA 3.0), Mintaka (CC BY 4.0), Hannah-Datasets (CC BY 4.0) e dialoghi costruiti da Wikidata (CC0).
 - Rete del grafo e filo riaddestrato (6.8): nella pagina ci sono solo i pesi, addestrati su ConvMix (CC BY 4.0), MKQA (CC BY-SA 3.0), Mintaka (CC BY 4.0), CANARD di Elgohary, Peskov e Boyd-Graber (2019, CC BY-SA 4.0) e dialoghi costruiti da Wikidata (CC0).
+- Letture dei moduli (6.9): nella pagina ci sono solo i pesi, addestrati su Persona-Chat (MIT), CACTUS (GPL), ConvMix (CC BY 4.0), counsel-chat e MentalChat16K (MIT), Mintaka (CC BY 4.0) e sulle conversazioni della 6.5.5; traduzioni OPUS-MT (CC BY 4.0).
 - Le licenze della parte 6.4 restano quelle del README della 6.4.
