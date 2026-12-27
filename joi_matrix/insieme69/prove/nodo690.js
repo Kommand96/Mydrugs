@@ -1,0 +1,7 @@
+/* Joi 6.9 — i moduli che servono all'insieme, fuori dalla pagina: codificatore, emozioni, disagio, dinamica. GPL-3.0. */
+'use strict'; const fs = require('fs'), path = require('path'), vm = require('vm'), zlib = require('zlib'), R = path.join(__dirname, '../..'), gz = f => { const b = zlib.gunzipSync(fs.readFileSync(f)), u = new Uint8Array(b.length); u.set(b); return u; };
+module.exports = function (completo = true) {
+  const D = require('../../dinamica/js/dinamica690.js'); D.avvia(fs.readFileSync(path.join(R, 'dinamica/js/motore690.b64'), 'utf8')); const I = require('../js/insieme690.js');
+  if (completo) { const { carica } = require('../../lettore/prove/nodo659.js'), S = require('../../sapere/prove/nodo.js'); S.J.usaModello(S.J.daBuffer(gz('/home/user/vitae/esportato/modello.bin.gz'))); for (const f of ['vere/js/emozioni658.js', 'psico/js/crisi656.js', 'psico/js/apri656.js', 'psico/js/psi656.js']) vm.runInThisContext(fs.readFileSync(path.join(R, f), 'utf8'), { filename: f }); globalThis.JoiEmozioni.usaModello(gz('/home/user/vere/esportato/emozioni.bin.gz')); globalThis.JoiPsi.usaModello(globalThis.JoiPsi.daBuffer(gz('/home/user/psico/esportato/modello.bin.gz'))); carica(['it'], { solo: undefined }); }
+  const p = path.join(__dirname, '../dati/letture690.bin'); if (fs.existsSync(p)) { const b = fs.readFileSync(p); I.usaPesi(new Uint8Array(b.buffer.slice(b.byteOffset, b.byteOffset + b.length))); } return I;
+};
