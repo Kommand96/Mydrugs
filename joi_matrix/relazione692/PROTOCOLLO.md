@@ -44,3 +44,17 @@ La frase da ritrovare è quella detta dalla persona («I like to eat cheeseburge
 **P2b, prova nuova.** Dai 109 + 46 messaggi rimasti, mai letti e lontani da quelli di sviluppo (parole in comune < 50–60%), se ne estraggono 120 con la stessa divisione delle lingue. Stesse regole, stesso giudice. Previsione: 6.9.2 ≥ 60% di voti ≥ 1 e almeno 12 punti sopra la 6.9.1.
 
 **P1, P4 e P5** si rimisurano sullo stesso test, ora già aperto: il numero di prima resta quello cieco, quello nuovo dice solo se qualcosa è peggiorato.
+
+## Esito di P2b (120 messaggi mai letti, chiave aperta dopo i voti)
+
+| | 6.9.1 | 6.9.2 |
+|---|---|---|
+| voti ≥ 1, tutti | 58/120 = 48,3% | **78/120 = 65,0%** |
+| italiano (60) | 50,0% | 66,7% |
+| altre sei lingue (60) | 46,7% | 63,3% |
+| INTIMA (75) | 60,0% | 72,0% |
+| girlfriend-chat (45) | 28,9% | 53,3% |
+
+Differenza 16,7 punti, intervallo al 95% [8,3; 25,0]; coppie discordi 26 a 6, p = 0,0005. **La previsione regge** (≥ 60% e almeno 12 punti sopra).
+
+Limiti della prova: il giudice è uno solo ed è chi ha scritto le risposte, che si riconoscono («sono un programma…»), quindi la cecità è parziale; i messaggi non inglesi sono tradotti a macchina; un voto 1 vuol dire «accettabile», e i voti 2 sono 15 su 120. Il modulo è intervenuto 49 volte su 120: 13 voti 2, 30 voti 1, 6 voti 0.
