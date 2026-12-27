@@ -55,3 +55,7 @@ Della dimensione con le code pesanti non faccio previsioni: è esplorativa.
 - Una simulazione preliminare più semplice (un seme, un solo modulo, poi scartata) e la tabella di parità, con r per K da 0 a 3 su un modulo solo: le previsioni P1–P3 non sono al buio, lo sono i numeri con quattro moduli diversi.
 - Il controllo con K = 0 (seme 90000), usato per provare gli strumenti: P1a, P3b (parte senza influenza), P4a e P4b erano già visibili lì. In quella prova la prima misura di durata si è rivelata sbagliata e l'ho sostituita.
 - Di P6, nulla.
+
+## Dopo l'apertura (27/12/2026)
+
+12 previsioni giuste su 14. Sbagliate: P1b (i tempi quasi fissi non si agganciano prima, quando i moduli hanno ritmi diversi) e P6b (l'influenza non migliora il riconoscimento). Per la regola di decisione la dinamica **non** si propone per la pagina: P6c è confermata, il filtro ordinario fa meglio. I file congelati non sono cambiati; è cambiato solo il conto della durata in P2, spiegato in `LEGGIMI.md`.
