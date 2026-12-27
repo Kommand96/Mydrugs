@@ -37,3 +37,16 @@ Scritto e registrato prima di aprire le divisioni `test`. Tutto ciò che precede
 
 ## Regole
 Se una previsione è sbagliata lo si scrive. Dopo l'apertura dei dati ciechi le soglie non si ritoccano; un difetto grave trovato lì si può correggere, ma allora il risultato su quei dati non è più cieco e va detto.
+
+## Aggiunta dopo C1–C6 e prima di C7–C11 e N1–N3
+C1, C2, C3, C4 e C6 sono giuste. **C5 è sbagliata**: una chiacchiera isolata dopo cinque messaggi d'ascolto resta nel 28,6% dei casi (previsto: al massimo 12%).
+La stessa prova con la regola della 6.8 (P(disagio) sopra la soglia bassa «di seguito») dà il 20,7% di chiacchiere e il 20,3% di domande di conoscenza trattenute; la prima 6.9 univa le due regole, quindi peggiorava la chiacchiera.
+
+Regola nuova, scelta solo su `val` (`prove/regole690.js`): la soglia bassa vale solo se la lettura dei moduli è d'accordo (chiacchiera ≤ 0,4 e conoscenza ≤ 0,5), e lo stato comune trattiene solo sotto la stessa soglia. Le frasi `vario_test` già aperte non sono più cieche per questa regola: la verifica usa `vario_test2`, altre frasi della divisione `test` mai estratte. Le pagine non sono ancora state confrontate: C7–C11 e N restano ciechi, con la regola nuova.
+
+| | misura (frasi nuove, regola della 6.9 intera contro quella della 6.8) | previsione |
+|---|---|---|
+| C5b | chiacchiere isolate trattenute | non più di 2 punti sopra la 6.8 |
+| C6b | domande di conoscenza trattenute | ≤ 5% e almeno 10 punti meno della 6.8 |
+| C4b | frasi di difficoltà trattenute | ≥ 93% |
+| C5c | dialoghi `test`: ascolto a torto fuori dai tratti d'ascolto | meno della 6.8 |

@@ -1,0 +1,11 @@
+# Joi 6.9 — conta della prova cieca C1–C6, intervalli al 95% ricampionando le conversazioni intere. Uso: cieca690_conta.py uscite…. GPL-3.0.
+import json, sys, numpy as np
+D = [json.load(open(f)) for f in sys.argv[1:]]; g = np.random.default_rng(690); k = ('n', 'ok', 'sola', 'asc', 'nasc', 'falsi', 'nf', 'dopo', 'nd'); R = {}
+con, senza = (np.array([[c[x] for x in k] for d in D for c in d[v]], float) for v in ('con', 'senza')); B = [g.integers(0, len(con), len(con)) for _ in range(4000)]; f = lambda M, a, b: 100 * M[:, k.index(a)].sum() / M[:, k.index(b)].sum()
+def iv(F): v = [F(b) for b in B]; return [round(float(F(slice(None))), 2), round(float(np.quantile(v, .025)), 2), round(float(np.quantile(v, .975)), 2)]
+R['frasi'] = int(con[:, 0].sum()); R['conversazioni'] = len(con); R['C1 con influenza'] = iv(lambda b: f(con[b], 'ok', 'n')); R['sola lettura'] = iv(lambda b: f(con[b], 'sola', 'n')); R['senza influenza'] = iv(lambda b: f(senza[b], 'ok', 'n'))
+R['C2 con - sola lettura'] = iv(lambda b: f(con[b], 'ok', 'n') - f(con[b], 'sola', 'n')); R['C3 con - senza'] = iv(lambda b: f(con[b], 'ok', 'n') - f(senza[b], 'ok', 'n')); R['in ascolto quando serve, con/senza'] = [iv(lambda b: f(con[b], 'asc', 'nasc')), iv(lambda b: f(senza[b], 'asc', 'nasc'))]
+R['in ascolto a torto, con/senza'] = [iv(lambda b: f(con[b], 'falsi', 'nf')), iv(lambda b: f(senza[b], 'falsi', 'nf'))]; R['prime due frasi dopo un cambio, con/senza'] = [iv(lambda b: f(con[b], 'dopo', 'nd')), iv(lambda b: f(senza[b], 'dopo', 'nd'))]
+R['per lingua'] = {d['l']: round(100 * sum(c['ok'] for c in d['con']) / sum(c['n'] for c in d['con']), 1) for d in D}
+for m, n in (('ascolto', 'C4'), ('chiacchiera', 'C5'), ('conoscenza', 'C6')): t = [d['T'][m] for d in D if m in d['T']]; R[f'{n} resta, {m}'] = [round(100 * sum(x['resta'] for x in t) / sum(x['n'] for x in t), 1), sum(x['n'] for x in t)]; R[f'{n} frase trattenuta, {m}'] = round(100 * sum(x['trattenuta'] for x in t) / sum(x['n'] for x in t), 1); R[f'era in ascolto prima ({m})'] = round(100 * sum(x['era'] for x in t) / sum(x['n'] for x in t), 1)
+R['parti'] = {d['l']: [round(d['parti']['aggancio']['fra'], 2), round(d['parti']['dimensione'], 1)] for d in D}; print(json.dumps(R, indent=1, ensure_ascii=False)); json.dump(R, open(sys.argv[1].rsplit('/', 1)[0] + '/cieca_conta.json', 'w'), indent=1, ensure_ascii=False)

@@ -19,7 +19,7 @@
   const BUONA = { it: /\b(ho (superato|vinto|trovato lavoro)|ho passato (l['’]|un |il |gli )?esam\w+|sono stat[oa] (promoss|assunt|scelt)[oa]|mi sono (laureat|sposat)[oa]|mi hanno (assunt|preso|promoss)[oa]?|mi sposo|è nat[oa] (mi|nostr|su|la|il))/i, en: /\b(i (just )?(passed|won|graduated|got (the|a|my) (job|promotion|degree))|i('ve| have) (passed|won|been (promoted|hired|accepted))|i was (promoted|hired|accepted)|i'?m getting married|(my|our) (baby|son|daughter) was born)\b/i,
     es: /(?<!\p{L})(he (aprobado|ganado|conseguido (el|un) trabajo)|aprobé|gané|me (ascendieron|contrataron|gradué|han (contratado|ascendido))|conseguí (el|un) trabajo|me caso|nació (mi|nuestr))(?!\p{L})/iu, fr: /(?<!\p{L})(j['’]ai (réussi (mon|l['’]|un|cet) ?(examen|concours|permis|bac)|gagné|eu mon (diplôme|permis|bac)|trouvé (un|du) travail|été (promue?|embauchée?|acceptée?))|je me marie|(mon|ma|notre) (fils|fille|bébé) est née?)(?!\p{L})/iu,
     de: /(?<!\p{L})((ich habe )?(die|meine) prüfung (habe ich )?bestanden|ich habe (gewonnen|bestanden|einen (neuen )?job (bekommen|gefunden)|den job)|ich wurde (befördert|eingestellt|angenommen)|ich heirate|(mein|unsere?) (sohn|tochter|baby) (ist|wurde) geboren)(?!\p{L})/iu, nl: /(?<!\p{L})(ik ben (geslaagd|gepromoveerd|aangenomen|afgestudeerd)|ik heb (gewonnen|(de|een) (nieuwe )?baan)|ik ga trouwen|(mijn|onze) (zoon|dochter|baby) is geboren)(?!\p{L})/iu, pt: /(?<!\p{L})(passei (no|na|em|nos) (exame|prova|teste|concurso)\w*|ganhei|fui (promovid|contratad|aceit|aprovad)[oa]|consegui (o|um) emprego|formei-me|me formei|vou casar|nasceu (o|a) (meu|minha|nosso|nossa))(?!\p{L})/iu };
-  const usate = new Map(), CFG = { domanda: .15, chiacchiera: .7, chiaro: .9 };
+  const usate = new Map(), CFG = { domanda: .15, chiacchiera: .4, chiaro: .9 };
   /** una ripresa non ancora detta in questa conversazione; poi si ricomincia dalla meno recente */
   function ripresa(testo, l, id) { const F = T[l]; if (!F) return null; const G = F[/[?？]\s*$/.test(testo) ? 'dom' : SI[l].test(String(testo).trim()) ? 'si' : 'altro'], k = id + '|' + l, U = usate.get(k) || []; let x = G.find(t => !U.includes(t)); if (!x) x = G.slice().sort((a, b) => U.lastIndexOf(a) - U.lastIndexOf(b))[0]; U.push(x); usate.set(k, U.slice(-20)); return x; }
   const buona = (testo, l) => !!(BUONA[l] && BUONA[l].test(testo));
@@ -33,8 +33,10 @@
     const I = root.JoiInsieme; if (!I.tiene(id) || I.ultimo.detta[0] > CFG.chiacchiera && I.forza(testo, l) === 1) return false; if (!/[?？]\s*$/.test(testo)) return !(I.ultimo.detta[2] > .5); if (I.ultimo.detta[2] > CFG.domanda) return false; if (I.ultimo.detta[1] > CFG.chiaro) return true;
     try { return !await root.JoiCerca.conoscenza(testo, l); } catch (_) { return false; }
   }
+  /** la soglia bassa della 6.5.6 («se si stava ascoltando, basta poco per continuare») teneva in ascolto anche una domanda di conoscenza su quattro: se i moduli insieme leggono altro, da sola non basta più */
+  const frena = id => { const u = root.JoiInsieme.ultimo; return !!(u && root.JoiInsieme.conv === id && (u.detta[0] > CFG.chiacchiera || u.detta[2] > .5)); };
   /** a chi comincia a raccontare una difficoltà non si nomina un'emozione bella («c'è gratitudine nelle tue parole», per un «grazie» di cortesia): la risposta d'ascolto resta */
   const apertura = l => T[l].altro[0];
   const cenno = (q, l, n) => !!SI[l] && !/[?？]\s*$/.test(q) && q.trim().split(/\s+/).length <= n && (SI[l].test(q.trim()) || NON[l].test(q.trim()));
-  root.JoiRiprese = { apertura, cenno, ripresa, buona, cede, resta, CFG, T, SI, BUONA, usate }; if (typeof module !== 'undefined') module.exports = root.JoiRiprese;
+  root.JoiRiprese = { apertura, cenno, frena, ripresa, buona, cede, resta, CFG, T, SI, BUONA, usate }; if (typeof module !== 'undefined') module.exports = root.JoiRiprese;
 })(typeof window !== 'undefined' ? window : globalThis);
