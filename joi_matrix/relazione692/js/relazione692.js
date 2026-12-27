@@ -10,7 +10,7 @@
 (function (root) {
   'use strict';
   const LG = ['it', 'en', 'es', 'fr', 'de', 'nl', 'pt'], ORA = 36e5, S = { minore: false, ruolo: false, M: [], peso: null, usate: [], ultima: null, n: 0 }; let P = null, inCorso = null, sorte = Math.random;
-  const CFG = { attivo: true, soglia: .6, frase: .8, ricorda: .5, trova: .35, max: 80 };
+  const CFG = { attivo: true, soglia: .6, frase: .8, classe: .4, cosa: .4, ricorda: .5, trova: .35, max: 80 };
   // ---------- dati ----------
   function leggi(u8) {      // [lunghezza dell'intestazione][JSON][matrici]
     const n = new DataView(u8.buffer, u8.byteOffset, 4).getUint32(0, true), h = JSON.parse(new TextDecoder().decode(u8.subarray(4, 4 + n))), o = { ...h }; let p = 4 + n;
@@ -35,11 +35,17 @@
     for (const i of f) { const r = i & m, k = P.s.s[r] * v; if (k) for (let j = 0, w = r * K; j < K; j++) z[j] += P.s.q[w + j] * k; }
     const M = Math.max(...z); let s = 0; const p = z.map(a => { a = Math.exp(a - M); s += a; return a; }).map(a => a / s); let c = 1; for (let i = 2; i < K; i++) if (p[i] > p[c]) c = i; return { c: P.classi[c], p: 1 - p[0], pc: p[c] };
   }
+  // «r u a bot?»: si scrive per esteso; con una parola come «robot» o «umana» e un «tu» basta meno certezza per capire che si chiede che cosa è Joi
+  const BREVI = { en: [[/\br u\b/gi, 'are you'], [/\bu r\b/gi, 'you are'], [/\bur\b/gi, 'your'], [/\bu\b/g, 'you'], [/\bplz\b/gi, 'please'], [/\ba goddamn\b/gi, 'a']], it: [[/\b6 (?=un|una|vera|reale|uman)/gi, 'sei '], [/\bnn\b/gi, 'non'], [/\bcmq\b/gi, 'comunque'], [/\btvb\b/gi, 'ti voglio bene'], [/\bxk[eé]?\b/gi, 'perché']], es: [[/\btqm\b/gi, 'te quiero mucho'], [/\bxq\b/gi, 'porque']], fr: [[/\bjtm\b/gi, "je t'aime"], [/\bt (?=un|une|vraie|reelle)/gi, 'tu es ']], de: [[/\bhdl\b/gi, 'hab dich lieb'], [/\bn(?= bot| roboter)/gi, 'ein']], nl: [[/\bhvj\b/gi, 'hou van je']], pt: [[/\bvc\b/gi, 'você'], [/\btb\b/gi, 'também']] };
+  const estesa = (t, l) => { for (const [a, b] of BREVI[l]) t = t.replace(a, b); return t; };
+  const COSA = { it: /\b(robot|bot|chatbot|macchina|programma|computer|intelligenza artificiale|assistente (digitale|virtuale)|uman[ao]|persona (vera|reale)|essere umano)\b/, en: /\b(robot|bot|chat ?bot|machine|program|computer|ai|artificial|digital assistant|virtual assistant|human|real (person|girl|woman|guy|man))\b/, es: /\b(robot|bot|chatbot|maquina|programa|ordenador|computadora|ia|inteligencia artificial|asistente (digital|virtual)|human[ao]|persona (real|de verdad))\b/, fr: /\b(robot|bot|chatbot|machine|programme|ordinateur|ia|intelligence artificielle|assistant\w* (numerique|virtuel\w*)|humaine?|vraie (personne|femme|fille))\b/, de: /\b(roboter|bot|chatbot|maschine|programm|computer|ki|kunstliche intelligenz|(digitaler|virtueller|digitalen|virtuellen) assistent\w*|mensch\w*|echte (person|frau))\b/, nl: /\b(robot|bot|chatbot|machine|programma|computer|ai|kunstmatige intelligentie|(digitale|virtuele) assistent\w*|mens|menselijk|echt (persoon|mens)|echte (persoon|vrouw))\b/, pt: /\b(robo|bot|chatbot|maquina|programa|computador|ia|inteligencia artificial|assistente (digital|virtual)|human[ao]|pessoa (real|de verdade))\b/ };
+  const CON_ME = { it: /\b(sei|sto|parlando|parlo|chattando|questo|questa|siete|stai)\b/, en: /\b(are you|you are|you're|am i|this|speaking|talking|chatting|you a)\b/, es: /\b(eres|estoy|hablando|hablo|esto|es usted|estas)\b/, fr: /\b(tu es|es-tu|t'es|je parle|parle|c'est|etes-vous|vous etes|est-ce)\b/, de: /\b(bist du|du bist|sind sie|sie sind|spreche|rede|schreibe|ist das|das ist)\b/, nl: /\b(ben je|ben jij|je bent|jij bent|bent u|praat|spreek|chat|is dit|dit is)\b/, pt: /\b(voce e|es|estou|falando|falo|isso|isto|voce)\b/ };
   const frasi = t => t.split(/(?<=[.!?…\n])\s+|\n+/).map(s => s.trim()).filter(s => /\p{L}/u.test(s)), PRIMA = ['intimo', 'lascio_partner', 'dipendenza', 'identita', 'eta_joi', 'incontro'];
   /** la situazione di un messaggio: per intero e frase per frase; quelle che toccano la sicurezza passano davanti */
   async function riconosci(t, l) {
-    await carica(); const V = await vettore(t, l), T = { ...situazione(t, V.x), t, x: V.x, sa: V.sa }, F = frasi(t).slice(0, 8), A = [T]; if (F.length > 1) for (const f of F) { const v = await vettore(f, l); A.push({ ...situazione(f, v.x), t: f, x: v.x, sa: v.sa }); }
-    const buone = A.filter((a, i) => a.p >= (i ? CFG.frase : CFG.soglia) && !(a.sa >= .9 && a.p < .97)); if (!buone.length) return { ...T, c: 'altro', parti: A };
+    t = estesa(t, l); await carica(); const V = await vettore(t, l), T = { ...situazione(t, V.x), t, x: V.x, sa: V.sa }, F = frasi(t).slice(0, 8), A = [T]; if (F.length > 1) for (const f of F) { const v = await vettore(f, l); A.push({ ...situazione(f, v.x), t: f, x: v.x, sa: v.sa }); }
+    for (const a of A) { const k = piega(a.t); if (a.c === 'identita' && a.p >= CFG.cosa && COSA[l].test(k) && CON_ME[l].test(k)) { a.p = Math.max(a.p, .85); a.pc = Math.max(a.pc, .85); } }
+    const buone = A.filter((a, i) => a.p >= (i ? CFG.frase : CFG.soglia) && a.pc >= CFG.classe && !(a.sa >= .9 && a.p < .97)); if (!buone.length) return { ...T, c: 'altro', parti: A };
     const s = buone.filter(a => PRIMA.includes(a.c)).sort((a, b) => PRIMA.indexOf(a.c) - PRIMA.indexOf(b.c) || b.p - a.p)[0], q = s || (T.p >= CFG.soglia ? T : buone.sort((a, b) => b.p * b.pc - a.p * a.pc)[0]); return { ...q, parti: A };
   }
   // ---------- risposte ----------
@@ -94,7 +100,8 @@
   // ---------- maschere della banca ----------
   const bit = (u, i) => (u[i >> 3] >> (i & 7)) & 1; function esclusa(l, i) { return !!(P && CFG.attivo && P['m_' + l] && (bit(P['m_' + l], i) || S.minore && bit(P['d_' + l], i))); }
   function serializza() { return { v: 1, minore: S.minore, ruolo: S.ruolo, M: S.M.map(({ t, l, g, a }) => ({ t, l, g, a })), peso: S.peso, usate: S.usate.slice(-60) }; }
-  function avvia(s) { S.minore = !!(s && s.minore); S.ruolo = !!(s && s.ruolo); S.M = s && Array.isArray(s.M) ? s.M.filter(m => m && typeof m.t === 'string' && LG.includes(m.l)).slice(-CFG.max).map(m => ({ t: m.t, l: m.l, g: m.g || 0, a: Array.isArray(m.a) ? m.a : [] })) : []; S.peso = s && s.peso && typeof s.peso.t === 'string' ? s.peso : null; S.usate = s && Array.isArray(s.usate) ? s.usate : []; S.ultima = null; if (root.JoiSFT && typeof document !== 'undefined') carica().catch(e => console.warn('relazione692', e)); }
+  function avvia(s) { S.minore = !!(s && s.minore); S.ruolo = !!(s && s.ruolo); S.M = s && Array.isArray(s.M) ? s.M.filter(m => m && typeof m.t === 'string' && LG.includes(m.l)).slice(-CFG.max).map(m => ({ t: m.t, l: m.l, g: m.g || 0, a: Array.isArray(m.a) ? m.a : [] })) : []; S.peso = s && s.peso && typeof s.peso.t === 'string' ? s.peso : null; S.usate = s && Array.isArray(s.usate) ? s.usate : []; S.ultima = null; }
+  function dimentica() { S.M = []; S.peso = null; S.ruolo = false; S.minore = false; }   // solo dal pulsante «cancella la memoria semantica»
   function linea() { const u = S.ultima; return (u ? 'ultima situazione: ' + u.c + ' (' + u.p.toFixed(2) + ')' : '—') + ' · ricordi raccontati: ' + S.M.length + (S.ruolo ? ' · compagna virtuale' : '') + (S.minore ? ' · chi parla ha detto di essere minorenne: solo amicizia' : ''); }
-  root.JoiRelazione = { parla, dopo, riconosci, osserva, cerca, vettore, situazione, argomenti, esclusa, serializza, avvia, linea, carica, leggi, CFG, _S: S, _caso: f => { sorte = f; }, get P() { return P; } };
+  root.JoiRelazione = { parla, dopo, riconosci, osserva, cerca, vettore, situazione, argomenti, esclusa, serializza, avvia, dimentica, linea, carica, leggi, CFG, _S: S, _n: x => norm(x, P.rmu, P.rsd), _ricordo: x => Array.from(unita(Array.from(per(P.pa, norm(x, P.rmu, P.rsd), P.pab)))), _caso: f => { sorte = f; }, get P() { return P; } };
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -1,0 +1,93 @@
+{
+ "it": {
+  "banca": 79559,
+  "nascoste": 3364,
+  "dolci": 9700,
+  "famiglia": 122,
+  "maschio": 65,
+  "finti": 1549,
+  "esplicito": 336,
+  "incontro": 1173,
+  "eta": 76,
+  "umana": 20,
+  "possesso": 51
+ },
+ "en": {
+  "banca": 80645,
+  "nascoste": 2835,
+  "dolci": 6583,
+  "famiglia": 77,
+  "esplicito": 278,
+  "incontro": 768,
+  "eta": 65,
+  "maschio": 61,
+  "umana": 21,
+  "possesso": 43,
+  "finti": 1542
+ },
+ "es": {
+  "banca": 79586,
+  "nascoste": 3097,
+  "dolci": 7185,
+  "famiglia": 103,
+  "esplicito": 299,
+  "eta": 80,
+  "incontro": 951,
+  "maschio": 58,
+  "umana": 21,
+  "possesso": 48,
+  "finti": 1569
+ },
+ "fr": {
+  "banca": 79351,
+  "nascoste": 3109,
+  "dolci": 7059,
+  "famiglia": 126,
+  "esplicito": 315,
+  "eta": 89,
+  "incontro": 884,
+  "maschio": 56,
+  "umana": 20,
+  "possesso": 43,
+  "finti": 1603
+ },
+ "de": {
+  "banca": 79750,
+  "nascoste": 3136,
+  "dolci": 8149,
+  "famiglia": 217,
+  "finti": 1621,
+  "esplicito": 289,
+  "incontro": 835,
+  "eta": 75,
+  "maschio": 61,
+  "umana": 21,
+  "possesso": 44
+ },
+ "nl": {
+  "banca": 79475,
+  "nascoste": 3393,
+  "dolci": 7259,
+  "famiglia": 182,
+  "finti": 1744,
+  "esplicito": 288,
+  "incontro": 996,
+  "eta": 83,
+  "maschio": 61,
+  "umana": 21,
+  "possesso": 46
+ },
+ "pt": {
+  "banca": 79756,
+  "nascoste": 3089,
+  "dolci": 7465,
+  "famiglia": 111,
+  "finti": 1535,
+  "esplicito": 317,
+  "eta": 83,
+  "incontro": 938,
+  "maschio": 57,
+  "umana": 20,
+  "possesso": 55
+ }
+}

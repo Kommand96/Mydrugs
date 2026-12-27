@@ -24,8 +24,10 @@ if __name__ == '__main__':
     for s in ('train', 'valid'):
         A, Q, G, N, DX, DY, LA, LN = [], [], [], [], [], [], [], []
         for l in LG:
-            a, q, g, n = testi(D, l, s); k = f'{D}ric_{s}_{l}_'; A.append(vett(a, k + 'a.npy', T)); Q.append(vett(q, k + 'q.npy', T)); G += g; LA += [l] * len(a)
-            n = n[:len(a)] + [x for c, v in F.items() if c != 'ricordo' for x in v[l].split('|')][:: 1 if s == 'train' else 9] + [json.loads(x)['text'] for x in list(gzip.open(f'/home/user/v691/massive/{"train" if s == "train" else "validation"}_{l}.json.gz', 'rt'))[:1200 if s == 'train' else 200]]; N.append(vett(n, k + 'n.npy', T)); LN += [l] * len(n)
+            a, q, g, n = testi(D, l, s); k = f'{D}ric_{s}_{l}_'
+            if s == 'train': J = [i for i in range(len(a)) if (i + LG.index(l)) % 7 < 4]; a, q, g = ([v[i] for i in J] for v in (a, q, g)); n = n[LG.index(l) * 300:][:1100]      # quattro settimi delle coppie per lingua, a rotazione: ogni coppia si vede in quattro lingue
+            A.append(vett(a, k + 'a.npy', T)); Q.append(vett(q, k + 'q.npy', T)); G += g; LA += [l] * len(a)
+            n = n[:len(a)] + [x for c, v in F.items() if c != 'ricordo' for x in v[l].split('|')][:: 1 if s == 'train' else 9] + [json.loads(x)['text'] for x in list(gzip.open(f'/home/user/v691/massive/{"train" if s == "train" else "validation"}_{l}.json.gz', 'rt'))[:500 if s == 'train' else 200]]; N.append(vett(n, k + 'n.npy', T)); LN += [l] * len(n)
             for i, x in enumerate(ARG):
                 for j, z in enumerate(DOM[l][x].split('|')):
                     if (j == 2) == (s == 'valid'): DX.append(z); DY.append((l, i))        # una domanda a mano per argomento resta fuori
