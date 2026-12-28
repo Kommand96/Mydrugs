@@ -1,0 +1,6 @@
+it: frasi di memoria 270674, prove 11297  articolo giusto 95.1%  (parola già vista 96%: 96.5%; parola nuova, dalla forma: 64.0%)  sempre «la»: 29.1%
+es: frasi di memoria 270674, prove 8825  articolo giusto 95.9%  (parola già vista 95%: 97.0%; parola nuova, dalla forma: 75.7%)  sempre «la»: 41.4%
+fr: frasi di memoria 270674, prove 11598  articolo giusto 94.8%  (parola già vista 95%: 95.8%; parola nuova, dalla forma: 73.7%)  sempre «la»: 28.6%
+de: frasi di memoria 270674, prove 10263  articolo giusto 74.6%  (parola già vista 93%: 77.6%; parola nuova, dalla forma: 33.9%)  sempre «das»: 44.0%
+nl: frasi di memoria 270674, prove 10675  articolo giusto 94.5%  (parola già vista 94%: 96.3%; parola nuova, dalla forma: 65.0%)  sempre «het»: 63.8%
+pt: frasi di memoria 270674, prove 12201  articolo giusto 95.9%  (parola già vista 96%: 97.2%; parola nuova, dalla forma: 69.1%)  sempre «a»: 44.3%

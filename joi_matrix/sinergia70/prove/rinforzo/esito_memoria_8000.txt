@@ -1,0 +1,20 @@
+righe 4073 messaggi 1126 tratti in 0 s
+it coppie nella memoria 144445 usate 8000 36 s
+en coppie nella memoria 95261 usate 8000 48 s
+es coppie nella memoria 144445 usate 8000 61 s
+fr coppie nella memoria 144445 usate 8000 76 s
+de coppie nella memoria 144445 usate 8000 89 s
+nl coppie nella memoria 144445 usate 8000 102 s
+pt coppie nella memoria 144445 usate 8000 121 s
+totale coppie 961931
+solo memoria, nessuna etichetta: apertura 0.06 chiusura 0.115 | sempre il nodo più comune: apertura 0.21 chiusura 0.494
+solo etichette (oggi)                                apertura 0.501 tutte e due 0.375 (130 s)
+memoria ×0.3, poi etichette                          apertura 0.501 tutte e due 0.371 (134 s)
+memoria ×1.0, poi etichette                          apertura 0.499 tutte e due 0.376 (137 s)
+solo etichette, metà                                 apertura 0.458 tutte e due 0.328 (139 s)
+memoria ×1, poi metà etichette                       apertura 0.458 tutte e due 0.328 (142 s)
+solo etichette (oggi) differenza 0.0 [0. 0.]
+memoria ×0.3, poi etichette differenza -0.004 [-0.018  0.011]
+memoria ×1.0, poi etichette differenza 0.002 [-0.015  0.02 ]
+solo etichette, metà differenza 0.0 [0. 0.]
+memoria ×1, poi metà etichette differenza 0.0 [-0.018  0.018]
