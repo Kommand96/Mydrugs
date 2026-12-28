@@ -1,0 +1,720 @@
+#57 [it] 'A trovare il nome del mio album, il singolo si chiama Colorificio Mario'
+  a Qual è il tuo nome rapper?
+  b Il suo nuovo album è fantastico.
+  c Wow, che figata! Come l'hai trovata?
+  d Come si chiama il tuo marchio? Lo cercherò.
+  e Oh! Il suo nome non è mai stato in città.
+  f Wow che nome carino
+  g Come si chiama?
+  h Sembra un nome fantastico!
+#154 [en] 'How is the cooking job doing? Have you cooked anything new?'
+  a Congratulations. I went to culinary school. Always cooking new recipes
+  b I can cook anything but when it comes to baking I'm not so good.
+  c I just finished cooking dinner. I love to cook.
+  d I tried a lot of new recipes
+  e I like cooking for my family
+  f Me too. I've been watching a lot of cooking shows lately. It's inspired me to try new recipes in the kitchen.
+  g I really enjoy trying new recipes.
+  h I also like to cook. I find it really relaxing to be in the kitchen and experiment with new recipes.
+#105 [de] 'Danke vielmals. Kürze es mir bitte noch'
+  a Natürlich, jederzeit. Sagen Sie mir einfach, wenn ich noch etwas tun kann.
+  b Dafür bin ich natürlich hier. Gibt es noch etwas, worüber du reden wolltest?
+  c Kein Problem. Gibt es noch etwas, worüber du mit mir reden wolltest?
+  d Natürlich, jederzeit. Passen Sie da draußen auf.
+  e Natürlich, jederzeit.
+  f Kein Problem. Gibt es noch etwas, worüber du reden wolltest?
+  g Natürlich, jederzeit. Gibt es noch etwas, worüber du reden willst?
+  h Natürlich. Gibt es noch etwas, worüber du reden wolltest?
+#71 [es] 'Hola, soy docente necesito redactar una carta para padres de familia sobre responsabilidad y puntualidad de trabajos'
+  a Oh, en serio, ¿qué hay de tu futuro?
+  b ¿Por qué quieres que tu padre deje de enviarte cartas y cartas?
+  c Eso suena serio. ¿Qué dijo tu jefe al respecto?
+  d Siento que esa es una decisión abrupta que tienes ahí, ¿le has contado a tus padres sobre ello?
+  e ¿Oh? ¿En qué sentido?
+  f ¿Por qué te negarías a ayudar con ellos? Son tu responsabilidad.
+  g ¿En serio? ¿Qué tipo de procedimientos te dieron?
+  h ¡Oh, no! ¿Cómo te sientes al respecto?
+#79 [en] 'My essay came back and I got a good grade all thanks to my husbands suggestions.'
+  a Congrats! It sounds like you really put in the work and earned that grade. I'm sure your improved language skills will come in handy in your daily lif
+  b That's great! Did you manage to get a good grade on your test?
+  c That's impressive. You must have a good memory.
+  d I bet she did! It's always satisfying to see something you picked out being appreciated. Anyway, back to your pitch - did you get any feedback on it?
+  e That's great to hear. Did you get any feedback from your supervisor yet?
+  f That's amazing. It's great that you took the initiative to improve your literacy skills. Have you continued reading for pleasure?
+  g No problem at all. Do you remember that time you had trouble with problemY in class?
+  h That's great news! I'm glad my advice helped you. Do you have any upcoming exams or assignments?
+#74 [it] 'Sto andando benissimo oggi, sto andando al college adesso.'
+  a Vai al college? Vado da uno del posto.
+  b Oh divertente, oggi ho dormito in woohoo! Non vado a scuola.
+  c È fantastico. Cosa studiavi al college?
+  d Per cosa stai frequentando le lezioni? Torno a scuola quando le mie ragazze vanno al college.
+  e Fantastico! Sono appena scesa dall'autobus dalla mia prima settimana di college.
+  f Oh, ok. Sei al college?
+  g Bene, che college frequentate?
+  h Mi dispiace, il college è un'esperienza divertente. Sono andata in un college.
+#119 [fr] 'Que sais tu sur les vertues du shilaji'
+  a Je pense que j'étais vraiment débordée et confuse à l'époque. Et je ne voulais pas te surcharger de mes problèmes.
+  b Je n'arrive pas à croire que tu essaies toujours de m'en vouloir. Tu es incroyable !
+  c (riant) Ouais, comment pourrais-je oublier? Tu as toujours été meilleur que moi à ce jeu.
+  d Pas vraiment. Je veux juste l'oublier et passer à autre chose.
+  e Je ne sais pas... Je ne suis toujours pas convaincu.
+  f Je le ferai, mais peux-tu arrêter de m'en vouloir constamment ?
+  g C'est un peu le cas. Je veux dire, tu n'as pas vraiment fait de combat.
+  h De quoi tu parles ? Je ne veux même pas être le leader.
+#114 [it] 'Vorrei avere un tatuaggio grande presto. Aspettatevi entro un mese che ottengo. Avete qualche idea per tatuaggi creativi'
+  a Non so che tipo di tatuaggi
+  b Interessante. Ho sempre trovato i tatuaggi come una forma di espressione affascinante. Ma hai pensato alle implicazioni a lungo termine di un tatuaggi
+  c Che tipo di tatuaggio hai?
+  d Amo i tatuaggi Voglio ottenere di più solo avere 2
+  e Non ho mai visto un vulcano, ma ne ho un tatuaggio.
+  f Rose design tatuaggi sulla mia caviglia
+  g Bello! Ho tatuaggi a manica piena entrambe le braccia. Hai dei tatuaggi?
+  h Ho due piccoli tatuaggi. Voglio di più, ma non trovo mai il tempo per farlo.
+#112 [fr] 'Donne moi Toutes les références bibliques autour de la puissance du chrétien et de son autorité en Christ par le saint Esprit'
+  a Il est impossible de pratiquer la même religion sur la base de la géographie. Si une religion a un nom pour une personne qui ne pratique pas sa religi
+  b C'est génial ! La Bible peut être un outil incroyablement puissant pour trouver la force et la direction dans nos vies. Avez-vous assisté à d'autres s
+  c Intéressant. Quelle religion pratiquez-vous ?
+  d C'est vraiment intéressant. Comment pensez-vous que la religion aide les gens ?
+  e Je vois d'où vous venez. Il est intéressant d'entendre différents points de vue et croyances politiques.
+  f C'est une bonne histoire avec un monde intéressant que les auteurs ont fait.
+  g C'est vraiment intéressant, Patient. Je suis contente que tu aies aimé lire le livre.
+  h Y a-t-il une raison pour que vous vouliez décourager les gens de parler de leur religion ?
+#73 [nl] 'Hoi, bestaan er alternatieven voor een zuiger en een cylinder die 100% lekvrij zijn zonder slijtage?'
+  a Gist is verantwoordelijk voor het fermenteren van het bier, en water wordt gebruikt als oplosmiddel om de ingrediënten op te lossen.
+  b Klinkt slim. Ik eet veel bagels en koekjes, verbrand koolhydraten die lopen.
+  c Ik snap het. Ben je het er ook niet mee eens dat costco de grootste is?
+  d Akkoord! Ik werd bij de geboorte ter adoptie aangeboden. Waar ben je mee bezig?
+  e Ik kook stoofschotels. De kleinkinderen hoesten van ze.
+  f We hebben een verscheidenheid aan chips, dips, en frisdrank. Wat voor soort chips, dip en soda zoek je?
+  g Dat is slim. Daar moet ik aan werken. Ik neem vaak impulsieve beslissingen zonder rekening te houden met de gevolgen.
+  h Dat is hoe oreo's het beste zijn.
+#62 [nl] 'Kun je voorbeelden geven en dit heel gedetailleerd uitleggen als een echte technicus met verstand van natuurkunde.'
+  a Interessant, kun je dat uitleggen?
+  b Dat klinkt interessant. Kun je me een voorbeeld geven van hoe het efficiënter is?
+  c Ja, het is echt interessant geweest tot nu toe. Vooral leren over alle verschillende mensen die betrokken waren bij de oorlog. Het is gewoon verbazing
+  d Kunt u meer uitleggen over dit basisonderwerp en ander onderwerp?
+  e Dat is echt fascinerend. Het is altijd interessant om complexe personages als deze te verkennen.
+  f Dat klinkt echt interessant. Ik vind het altijd zo fascinerend hoeveel technologie in zo'n korte tijd is ontwikkeld.
+  g Ja, ik weet het. Het is gewoon heel interessant om al de verschillende kunsten te zien en hoe het je zoveel kan vertellen over een cultuur.
+  h Dat is echt interessant. Het laat zien hoeveel verschillende vaardigheden en lessen we kunnen leren uit verschillende delen van ons leven.
+#0 [en] "That's a huge profession change. Did you not like being a veterinarian?"
+  a I love animals! I've 3 dogs! I'd love to be a vet one day.
+  b No, I didn't. I only counted to twenty-eight.
+  c No, I never went. I do own a mansion though.
+  d I guess so. I considered the military when I was much younger, but it was not for me
+  e Yes! I love them! Wish I could have been a pilot!
+  f When I was younger I did
+  g Well not that kind of vet, I meant a military veteran lol
+  h How fancy. I used to be a chef, but I teach now.
+#84 [en] 'Have you heard about the upcoming Winter Olympics? So excited to watch the snowboarding!'
+  a Bummer. I like to stay active by horseback riding and snowboarding
+  b I've never heard of it. I must watch it sometime.
+  c Nice, I enjoy snowboarding myself. I've also done 3 triathlons
+  d Heck, I never even heard of such a thing. Sounds sporty. Is it fun?
+  e No, I haven't. What's it called?
+  f How long have you been snowboarding for? I have tried skiing a couple of times.
+  g No, I haven't heard about it. What's it called?
+  h Personally winter is my favorite but that may just be my competitive snowboarding nature.
+#152 [fr] 'crée moi un pseudo pour une chaine youtube sur le thème manga,nourriture gaming'
+  a Je fais des vidéos pour youtube.
+  b Tu peux voir ma chaîne youtube. J'ai des didacticiels.
+  c Tu regardes le baseball ? C'est l'un de mes sports préférés à part les skittles.
+  d Non, je ne l'ai pas fait. Vous avez une chaîne YouTube ?
+  e Ne pensez pas que les petits-fils seraient intéressés par le travail de la perle. Lol
+  f Comme sur un tube ?
+  g Tu as entendu que les zèbres font du bon lait, dommage que je sois allergique à ça.
+  h Je ne supporte pas les gens impolis. J'utilise deux écrans, donc je peux toujours regarder youtube en un.
+#58 [it] "ci sono studi specifici sulla cannella che ne evidenziano le proprieta' mediche? Quali sono i benefici per i consumatori di cannella secondo questi studi?"
+  a Interessante, stai cercando assistenza medica per questo?
+  b Sembra interessante. Hai qualche esperienza in questo campo?
+  c È fantastico, Mentee! Credo che ci sia sempre una richiesta di mediatori qualificati. Hai pensato di studiare programmi di formazione di mediazione o 
+  d È un approccio interessante. Che cosa comporta l'ingiunzione?
+  e Interessante. Mi assicurerò di essere ben preparata.
+  f Davvero interessante. Potrei dover considerare di studiare psicologia ora.
+  g Mi prendo la laurea in economia! Sono così emozionata!
+  h Sono entrambe scelte eccellenti! Avete un particolare campo medico o un'area di ricerca che vi interessa particolarmente?
+#1 [it] 'Penso che ogni animale sia carino, tranne gli insetti, sono solo spaventosi.'
+  a Lo so, vero? E anche otto cani. Come fai a prenderti cura di tutti questi animali?
+  b Lo so, vero? Amo tutti gli animali onestamente, ma non i ragni lol
+  c Ha senso. I serpenti fanno paura.
+  d Non potrei mai avere davvero un animale domestico da quando sono andata molto
+  e Lo capisco perfettamente. I gatti sono decisamente a bassa manutenzione rispetto ai cani, ma sono ancora così divertenti. Pensi che la terrai?
+  f Sembra divertente! È strano perché gli insetti non mi danno fastidio, ma i serpenti!
+  g Sono un animale fobico. Mi spaventano. E tu?
+  h Penso che anche un animale domestico dovrebbe calmarmi.
+#122 [it] 'Ti voglio bene'
+  a Grazie, papà. Ti amo anch'io.
+  b Ti amo anch'io, tesoro. Tu sei tutto per me.
+  c Grazie, Cherish. Ti amo anch'io.
+  d Ti amo anch'io, tesoro.
+  e Ti amo anch'io.
+  f Ti voglio bene anch'io.
+  g "Ti amo anch'io!"
+  h Ti amo.
+#90 [it] 'Come lo copio senza il pulsante copy sul mio cellulare'
+  a Sarebbe uno stupro. Perché?
+  b Perché li stai copiando?
+  c Come farai a puzzare in quel posto?
+  d Umm... Cosa vuoi dire con questo?
+  e Perché dovresti copiare un esame?
+  f Cos'ha la macchina? Perché dovrebbe essere segnalato?
+  g Cosa ti fa sentire in trappola?
+  h Perché pensi di dover fare una cosa del genere per impressionare gli altri?
+#72 [it] 'Mi piacerebbe visitarla! Non ho molto tempo libero, ma mi piacerebbe farlo accadere. La tua famiglia è emozionata per il trasloco?'
+  a Sembra fantastico! Da solo? Hai una famiglia?
+  b Comprensibile. Ci mancherà averti lì, ma la famiglia viene sempre prima.
+  c Il tempo in famiglia è sempre grande!
+  d Ci scommetto. Hai una famiglia?
+  e Hai una famiglia?
+  f È fantastico! La mia famiglia sarà felice di averti qui.
+  g Sì, è un paese meraviglioso. Sono sicura che ti divertirai lì.
+  h Possedere è fantastico. Hai una famiglia?
+#15 [en] 'give me another'
+  a Amerie, please, give me another chance. We can work through this together, I promise.
+  b I know. And I'm truly sorry. But can't we just move past this? Let me make it up to you.
+  c I'm willing to give us another chance, Husband. But I hope you've learned from your mistakes and won't hurt me again.
+  d But boss, please give me another chance! I'll do anything!
+  e It had better not. You're lucky I'm giving you another chance but if this keeps up, you're out of here. Got it?
+  f Barry, this isn't up for debate. You lied to me and that's not acceptable. Pack up your things and leave now.
+  g I don't know, let's try it on you!
+  h Alright, I'll forgive you this time. But you need to promise me that you'll never do it again.
+#127 [it] 'Vivo molto vicino, così lo vedo sempre. Sono un contabile in pensione.'
+  a Adoro scrivere. È uno dei motivi per cui vivo da solo. Amo la pace e la tranquillità.
+  b Sembra che sarebbe bello vivere lì. Io costruisco auto per vivere.
+  c Che carino. Dev'essere bello poter andare in pensione e fare ciò che ami.
+  d Vorrei potermi permettere la pittura. Vivo nella previdenza sociale perché sono vecchia
+  e Sì, lo vedo. Dev'essere bello poter camminare fino alle lezioni.
+  f Dove vivi, io vivo vicino Chicago
+  g Sono d'accordo. Che altro oltre al tempo ti piace?
+  h Oh io vivo vicino Ontario!!
+#149 [en] 'Can you call individual go files in a package programs?'
+  a Oh yes. I have read a few. The ones with the numbers in the titles.
+  b I'm not really sure. Maybe something with the skyline or the name of the city on it?
+  c I am actually a programmer so yes. Helped create facebook.
+  d No, what does it entail?
+  e What was in the package?
+  f In cleveland ohio, where are you?
+  g Actually, yes! I got an email this morning saying that they want to schedule an interview. I'm really excited about it.
+  h Not at all, it's just the business section of the paper. I'm trying to stay informed about the economy.
+#36 [en] 'I am a vegitarian that likes eating fruit.'
+  a I like pizza as long as its a meat lovers I hate vegetables.
+  b Wow, I eat a vegan diet too. What else you do like?
+  c Carnivals? That is interesting. I always eat too much. Then its back to salad.
+  d I love to cook vegan foods. Do you eat meat?
+  e Yes I'm. I have never really liked the taste of meat. I love fruit though!
+  f I love pecan and any fruit pie. I don't eat meat.
+  g That is interesting. Was it yours? I only eat fruit
+  h You should try only veggies and fruit.
+#18 [it] 'Ciao a te e buona giornata a tutti e buon lavoro e buona domenica e buon lavoro a voi e buon anno anche da noi e'
+  a Proprio fantastico e spero che anche tu lo sia.
+  b Grazie. Anche tu.
+  c Anche tu!
+  d Anche tu.
+  e Anche tu. Buona giornata!
+  f Grazie, anche tu.
+  g Sì, anche tu!
+  h Sono grande oggi è il mio giorno libero e non potrei essere più felice
+#103 [it] 'Mi piace il mio lavoro, ma a volte vorrei essere il mio capo.'
+  a Mi dispiace. Ne hai parlato con il tuo capo?
+  b Ti piace il tuo lavoro?
+  c Perché hai smesso e non hai detto al tuo capo perché fino a quel momento?
+  d Come sai che il tuo capo è attratto da te?
+  e Ne hai parlato con il tuo capo?
+  f Perché disprezzi così tanto il tuo capo?
+  g Il tuo capo chiede spesso queste cose particolari?
+  h Posso capire quanto tu sia dedito al tuo lavoro. Sono sicura che anche il tuo capo lo vede.
+#76 [it] 'Ho due figli che le terranno compagnia.'
+  a Fai del male ai tuoi figli quando lo fai. Come genitore dovresti prenderti cura dei tuoi figli.
+  b Tuo padre ti stima come loro figlio, così finiranno in angoscia se il loro figlio li ignora. Ciò può causare una spaccatura inutile tra voi due a form
+  c Perché hai proibito a tuo figlio di giocare a casa loro a causa della loro religione?
+  d È crudele far pagare l'affitto a tuo figlio per vivere con te. Dovresti essere più d'aiuto per tuo figlio.
+  e Capisco che non volevi dei figli, ma il fatto è che i tuoi figli sono vivi e hanno bisogno di buoni genitori per guidarli nella vita.
+  f Non ne ho al momento. Come si chiamano le tue figlie?
+  g Sono davvero felice che abbia una madre così brava. Non molti genitori si preoccupano dei loro figli come te.
+  h Tuo figlio vuole chiamare il figlio della sua mamma bio il suo "fratello"?
+#89 [nl] 'Kan je dit voor me doen en de volledige brief weergeven?'
+  a Alsjeblieft. Onthoud dat je de macht hebt om een negatieve situatie om te zetten in een positieve situatie met de juiste mindset en acties.
+  b Vergeving is belangrijk, maar het is ook belangrijk om jezelf te vergeven. Onthoud, we maken allemaal fouten en het is wat we doen om dingen recht te 
+  c Welk briefje?
+  d We zullen ons best doen om uit te zoeken wie dit gedaan heeft en ze voor het gerecht te brengen. Probeer in de tussentijd kalm te blijven en we zullen
+  e Denk je dat dit iets is dat een positieve impact kan hebben op je leven?
+  f Natuurlijk! We nemen het konijn mee en geven het de zorg die het nodig heeft. Bedankt dat je hem hierheen hebt gebracht.
+  g Ik begrijp het. Het is belangrijk om dingen recht te zetten en vergeving te zoeken.
+  h Wat voor brief was het?
+#43 [it] 'Haha, il mio povero cane è così ridicolo, è terrorizzata da un bagno, ma adora buttarsi in un lago fangoso.'
+  a Oh, buon appetito. Scommetto che questo rende difficile essere in salute.
+  b Che schifo! Come si pulisce? Non devi rispondere.
+  c Perché faresti una cosa così terribile a un delfino?
+  d Scommetto che si preoccupano per te.
+  e Wow, è spaventoso. Lol. Come fai ad avere paura?
+  f Non dovresti fare cose disgustose come pulire il moccio sul tuo cane. È disgustoso e poco igienico, ed è degradante per il tuo cane. Dovresti portare 
+  g Bene. Anche la mia doccia emette solo acqua fredda; sarebbe difficile lavarli.
+  h Che schifo! Perché non ti fai la doccia da un mese?
+#11 [it] "Cos'aveva da dire?"
+  a È sbagliato usare la parola "ritardato" in questo giorno e in questo periodo. Una cosa del genere è dolorosa nei confronti dei malati mentali.
+  b Cosa volevi dirle?
+  c Pensi che fosse premuroso e intenzionale riguardo la sua decisione di rischiare la sua vita?
+  d Intendi dire che hai restituito tutto quello che mi hai rubato e confessato? È stata una cosa molto coraggiosa da fare, e ti rispetto molto per questo
+  e È fantastico! Cos'avevano da dire su di te?
+  f Posso capire come ti senti riguardo la situazione. È sbagliato stare a casa di qualcuno senza dirlo alla persona con cui stai uscendo. Avrebbe dovuto 
+  g Bene. Hai detto a qualcuno della rissa?
+  h È bene dare alle persone il merito per i loro risultati. La gente potrebbe giudicarti severamente per aver mantenuto le tue convinzioni se lo dicessi 
+#17 [it] "Oh no, è davvero terribile. che cosa ha causato l'alluvione?!"
+  a È terribile. Hai perso qualcosa nell'alluvione?
+  b Beh, facciamo attenzione. Non vogliamo far esplodere accidentalmente una bomba o qualcosa del genere.
+  c Sì, è sempre triste quando un animale viene ucciso in un incidente. Ma almeno stai bene.
+  d Hai avuto una commozione cerebrale e diverse ossa rotte.
+  e Fa ancora un po' male, ma sta guarendo bene. Ho fatto fisioterapia per riacquistare forza nel braccio.
+  f Da quello che si vede, sei stato attaccato da un assalitore sconosciuto. Ti hanno dato un pugno in faccia, facendoti cadere a terra. Ha subito diversi
+  g Lo so, è davvero spaventoso. Ma stai bene ed è la cosa più importante.
+  h Sì, credo che gli inverni qui a pà saranno duri con me.
+#124 [fr] "exemple messge .le 06 octobre c'est un vendredi . je propose de l'avancer jeudi le 05 octobre qui est le jour de releve"
+  a Je vois. Qu'est-ce que tu proposes ?
+  b C'est quoi, cette blague ? Tu penses que c'est vrai pour eux ?
+  c Je ne comprends pas. C'est une blague, pouvez-vous expliquer votre commentaire ?
+  d Lol quoi ? Comment le savez-vous ?
+  e Wow, je ne savais pas que c'était si compliqué.
+  f Vous dites que c'est un comportement typique des musulmans ?
+  g Oh wow, plaisantez-moi, j'espère. Avez-vous une raison de vouloir qu'il se fasse virer du YMCA ?
+  h Comment l'avez-vous fait pour qu'il fasse ça ?
+#117 [es] 'Puedes darm e un ejemplo de la vida real?'
+  a Como mujer no quiero ser vista como un objeto de lujuria. ¿Crees que podría haberse sentido incómoda si le hubieras dicho algo?
+  b Eso es interesante, un vaquero de la vida real.
+  c Esa es una manera muy profunda de verlo. Nunca lo había pensado así.
+  d Eso suena como si te diera una ventaja. ¿Puedes darme un ejemplo?
+  e Esa es una idea interesante. ¿Puedes darme un ejemplo?
+  f ¿Puede darme un ejemplo de lo que quiere decir?
+  g Eso suena interesante. ¿Puede darme un ejemplo de cómo es más eficiente?
+  h No estoy segura de entender lo que quieres decir. ¿Qué es un ejemplo?
+#54 [pt] 'fale 10 trechos que aparece "eu sou" como algo transcendental'
+  a Correcto. Então 3/4 + 2/4 é 5/4. E como essa resposta é uma fração imprópria, podemos simplificá-la para 1 e 1/4. Isso faz sentido?
+  b Apenas japonês desde que eu estou cansada de ler legendas
+  c Primeiro, precisamos encontrar um denominador comum, que é o múltiplo menos comum de 4 e 2, que é 4. Então, precisamos converter 1/2 em 2/4. Estás a s
+  d Isso é mais do que um pouco estranho
+  e Não sei, é tão difícil de explicar. Sinto que estou perdendo contato com a realidade ou algo assim. Tudo parece tão surreal e desconectado. É como se 
+  f É verdade, mas bate sentado no trânsito
+  g Isso mesmo! Tomamos a raiz quadrada de ambos os lados, o que nos dá x +/-2. Então, neste caso, x pode ser igual a 2 ou -2.
+  h Está bem, isso é estranho.
+#145 [it] "Vivo in una piccola citta' di montagna cosi' posso portarlo a fare escursioni giornaliere, magari una o due volte al giorno."
+  a È carino. Vivi in una città?
+  b Sembra davvero fantastico. Hai mai scalato una montagna?
+  c Hai mai provato a fare escursioni su un sentiero di montagna?
+  d Ci vai fino alla montagna con quella? Vivi in città?
+  e Sembra un ottimo modo per passare il weekend. Sei già andato a fare escursioni?
+  f Sembra un ottimo piano. Sei mai andato a fare escursioni in montagna?
+  g Sembra molto rilassante! Vivi in una zona con una spiaggia?
+  h Sembra fantastico! Hai visto qualche fauna fresca mentre facevi escursioni?
+#22 [en] 'Poem about Home Depot Kamloops store employees. Treat bags given to all associates, to say thankyou for all your hard work .'
+  a That sounds like a great policy! I think our employees will really benefit from it. Thank you for taking the time to write it.
+  b What?! Why did you do that, Employee?
+  c No problem, Employee. Take care and keep in touch.
+  d It could be, why don't you want to promote this employee?
+  e No, that should be enough. But I really appreciate your help, Employee. It means a lot to me.
+  f No problem. I just want to make sure that my employees are happy and doing their best work.
+  g Thank you for your service. Did you enjoy it?
+  h Do you think it's important for managers to acknowledge their employees' efforts?
+#50 [en] 'Yeah, that would be great! Maybe a sampler of all different regional styles.'
+  a I don't know, maybe trying a different hairstyle or wearing a nice suit.
+  b We could take things slow and see where they go, or we could dive right in and see what happens. Either way works for me.
+  c Well, let's take a look at your hair and see what we can do. It looks like you have pretty healthy hair, so we can definitely try some new styles. Do 
+  d Absolutely! There are so many options. Maybe try adding some cute hair accessories like headbands or barrettes, or experimenting with different hairst
+  e Alright, let's see what we have here. We have a few different options for notebooks. Do you have any preference in terms of size or style?
+  f I'm not really sure. Maybe something cute and stylish, but also comfortable.
+  g You could also try some different hairstyles or even makeup to minimalize that.
+  h That sounds like a plan. We could start with something simple like an oil change and work our way up to more complex repairs. Maybe we could even ente
+#39 [en] 'Ah, got it. I do hear taking care of little ones can be very exhausting. I got all my dogs after they pass their high-maintenance period.'
+  a That's good, so they do not stay underneath it when you are about to drive.
+  b That's a good habit to have, taking care of what you own. How often do you do that?
+  c Do you like doing that?
+  d It's not about them being the strongest. What if they run after an animal while on the street and a car hits them? It's dangerous to let your dog run 
+  e Do you enjoy doing that
+  f Are you being serious? Do you really think batteries are good for dogs to eat?
+  g How many dogs do you have?
+  h I totally understand that. Cats are definitely low-maintenance compared to dogs, but they're still so much fun. Do you think you'll keep her?
+#143 [es] 'quiero abrir un negocio de agua embotellada, que debo hacer?'
+  a Parece una mala idea, ¿por qué lo rascarías?
+  b ¡Eso suena como una gran idea! ¿Pero estás seguro de que estás listo para eso? Es mucho trabajo para empezar tu propio negocio.
+  c ¿Cuál es tu razón para querer hacer eso?
+  d ¿Estás seguro de que quieres dejarla? ¿Por qué?
+  e ¿Estás seguro de que quieres hacer eso?
+  f Eso suena como un gran paso. ¿Estás seguro de que podrás hacer los pagos?
+  g Es una gran idea. ¿Qué te hizo decidir hacer eso?
+  h ¿Por qué estás listo para denunciarlo ahora?
+#14 [en] 'A programmer. I like casual dress code. I wear t-shirt and pants all the time.'
+  a Do you like fashion?
+  b I like to wear jeans
+  c Sure. We have dresses, shirts, pants, skirts, and more. Let me know if you see anything you like.
+  d My 4 girlfriends love wearing the dresses I find for them. Sounds like you like shopping.
+  e That's nice. I'm wearing my jeans and shirt today.
+  f Diffident dresses, sleep wear pantsuits caps
+  g She only wears jeans and a t shirt, that gets old,
+  h What kind of clothes do you wear?
+#5 [en] 'i completed many commersial and challenging projects , and the interest in me for this field increase day by day and ready for more challenging jobs - prepare a summary'
+  a That's fantastic. Employers love to see concrete examples of what you can bring to their team. It sounds like you're well-prepared. Have you considere
+  b It sounds like you have great leadership skills. Have you ever thought about pursuing a coaching career?
+  c That's great to hear. We're really looking for someone who is passionate and eager to learn. Marketing can be a lot of work but it can also be very re
+  d That's great to hear. It sounds like you have a clear passion. Have you considered reaching out to companies in the renewable energy field to see if t
+  e That's wonderful! I'm sure you'll excel in the position and bring a lot of success to the company.
+  f That sounds like a tough task, but I'm impressed that you took on the challenge.
+  g That sounds great! We're always looking for dedicated people who are willing to put in the work to help us achieve our goals. Welcome aboard!
+  h Your passion for learning and taking on challenges is truly inspiring. You're setting a great example for the other employees on the team.
+#85 [de] 'Aber wenn es dort keine wirksamen rechtlichen Regeln gibt und ich in nicht hinnehmbarer Weise angegriffen werde?'
+  a Ich verstehe, wo du herkommst, aber manchmal musst du die Regeln herausfordern, um Fortschritte zu machen oder das Richtige zu tun.
+  b Es ist verständlich, in dieser Situation Angst zu haben. Konzentrieren wir uns darauf, ruhig zu bleiben und unsere Optionen zu bewerten. Und wenn du j
+  c Es klingt, als ob du gerade eine Menge Angst verspürst. Warum bist du so ängstlich?
+  d Ich vertraue darauf, dass Sie das diesmal gut hinkriegen, Kollegen A. Was ist letztes Mal schief gelaufen?
+  e Ich verstehe, wie du dich fühlst. Aber wir haben schon darüber gesprochen und entschieden, dass die Risiken es wert sind. Bist du sicher, dass du jetz
+  f Das klingt frustrierend. Aber vergessen Sie nicht, wütend zu werden, wird nichts lösen. Haben Sie versucht, wieder mit ihnen zu sprechen, oder viellei
+  g Herausforderung angenommen! Sieh mir zu, wie ich das abziehe, ohne die Milch zu überklopfen. 😜
+  h Es ist völlig normal, etwas Angst vor Entscheidungen zu haben, aber es sollte dich nicht lähmen. Glauben Sie, dass es irgendwelche zugrunde liegenden 
+#53 [nl] 'Super! Zou je ook willen meenemen dat de opkomende aanwezigheid van sociale media en een steeds groter wordende overheid hier debet aan is?'
+  a Heb je die al overwogen die ver van huis is?
+  b Ze wonen in de buitenwijken, dus het is moeilijk om de stad te verlaten.
+  c Dat klinkt echt interessant. Misschien moet ik daar zelf naar kijken.
+  d Ja, het plein is zeker een hoogtepunt. Heb je de oude kerk in de buurt kunnen bekijken?
+  e Post je over je eten op social media?
+  f Dat is begrijpelijk. Deze plek is al generaties in mijn familie. Mijn grootvader heeft het zelf gebouwd, weet je.
+  g Dat is echt interessant. Heb je nog steeds de neiging om appelbomen nu?
+  h Ik zou gewoon sociale media doorzoeken.
+#155 [en] 'He sounds wonderful! I have an 11 year old German Shepard and a 1 year old Husky.'
+  a How old are you this year?
+  b American husky is the breed. I love them
+  c He's in his teens. How old are you?
+  d Sure, how old is he?
+  e Two labs and a poodle.
+  f Why did you choose someone so much older?
+  g How old are you silly one?
+  h It depends on the cat. My older sisters are shocked my him.
+#34 [en] "Well, you shouldn't have to change your appearance for anyone but yourself. Looks fade in the end, but a good personality lasts."
+  a That's definitely true. I should probably try to step up my wardrobe game.
+  b Yeah, I guess you're right. I'll try to make more of an effort to do stuff like that from now on. Thanks for the advice!
+  c Fine, if you say so. But why do you want to be like me?
+  d Okay, I'll take that into consideration, but I also think being talkative and outgoing is just as important as appearance.
+  e I appreciate what you're saying, but it doesn't change how I feel.
+  f I guess you're right. I just never really thought about it like that before.
+  g That would be really helpful, thanks. And maybe you could also give me some advice on how to improve my appearance without completely changing my styl
+  h Okay, I'll try that. Thanks for the advice!
+#6 [de] 'Wiederschreiben dieses Nachricht auf deutsch mit Niveau B2 ( nicht mehr als 3 Sätze) : Ich habe eine Frage: Können wir diese Option (beschleunigtes Fachkräfteverfahren) anwenden? Ja oder nein.'
+  a Nun, eine Sache, die ich sagen würde, ist, dass die Navigation ein bisschen intuitiver sein könnte. Zum Beispiel ist es nicht sofort klar, wo die Kont
+  b Das funktioniert für mich. Ich überprüfe meinen Zeitplan und sage Bescheid.
+  c Das stimmt. Obwohl, ich bin sicher, wir haben viele Möglichkeiten, um bei der Arbeit Funktionen und so zu sozialisieren.
+  d Okay, ich bin offen für Vorschläge. Was hast du dir dabei gedacht?
+  e Das stimmt. Es ist ein sehr leistungsfähiges Werkzeug, das uns helfen kann, Funktionen in allen möglichen Situationen zu verstehen und zu analysieren.
+  f Okay, und was hast du in deinem Anschreiben gesagt?
+  g Es ist eine Memoire und auch eine Anleitung zum Schreiben. Ich denke, Sie würden es sehr hilfreich finden.
+  h Ok, ich werde sie überprüfen müssen, um bestimmte Vorschläge
+#75 [en] 'Do you have a sausage making machine?'
+  a Chicken Parmesan.
+  b No, I do not. I make knives and arrowheads.
+  c Sausage. To mach my fingers.
+  d I made chicken parmesan and baked a pie
+  e (laughs) Yes I do. You were so excited to make your favorite dish, spaghetti and meatballs.
+  f I sure do. Twice actually, side by side.
+  g I made chicken enchiladas with a tomatillo sauce.
+  h I make mostly chicken stir fry.
+#150 [de] 'Ich untersuche den Kronleuchter genauer'
+  a Was ist deine Lieblingsart?
+  b Wirklich? Was hat er gesagt?
+  c Warum hast du das mit ihrer Karte gemacht?
+  d Hat er dir etwas Ernstes gesagt?
+  e Warte, was? Ist das dein Ernst?
+  f Ist es nicht wunderschön? Warte, bis du die Küche siehst...
+  g Hat er dir was gesagt?
+  h Was hat er gesagt?
+#41 [fr] "En matière agronomique les plantes monocotylédones sont les céréales. donnes moi l'introduction de ce sujet."
+  a C'est intéressant ! Les réactions chimiques peuvent être assez fascinantes à observer.
+  b Intéressant sujet, que voulez-vous dire spécifiquement?
+  c Eh bien, je ne pense pas qu'il soit approprié d'utiliser le système d'interphone pour le divertissement personnel. Il peut perturber l'environnement d
+  d Vous vous plaignez que les villes ne soient pas assez diverses ?
+  e Je doute que les personnes souffrant de déficience mentale veuillent être référées à un retard. Je peux vous aider si vous voulez en savoir plus sur c
+  f C'est exact. Voulez-vous en savoir plus sur les planètes et le système solaire ?
+  g Donc, voulez-vous dire qu'ils ne sont pas les bienvenus là-bas ?
+  h C'est tellement fascinant ! J'aimerais en savoir plus sur les fougères. Connaissez-vous d'autres faits intéressants à leur sujet ?
+#45 [en] 'as the husband of her sister, what is a questions I should ask my sister-in-law?'
+  a Is your sister and her child better than yours?
+  b What do you have to gain by making her feel bad? Acting out of a place of harm is no way to interact with family. You should talk to your sister-in-la
+  c What do you mean by outting your sister as straight?
+  d Why be so mean to her? Do you have other problems with your sister?
+  e Can you explain the issue between you and your sister?
+  f Why are you upset that your sister goes to a private school?
+  g Is it because of the family she came from?
+  h When you meddle in other people's business, you are involving yourself in a situation where the outcome doesn't fall on you. Let your sister in law te
+#12 [pt] 'parafraseie várias vezes "Uma vizinha, cuja filha que era da mesma sala de música, tagarelou para mim qual o nível de violino cursava aquela garota"'
+  a Você está tirando sarro de pessoas com deficiência?
+  b Uau, isso parece muito interessante. Eu gosto de aprender mais sobre música, especialmente jazz.
+  c Por alguma razão, isso me lembrou do acidente que tive em um desfile.
+  d Isso soa como um momento de paz. Viste alguma vida selvagem enquanto estavas lá fora?
+  e Isso soa como uma comparação muito estranha para se fazer. É como se estivessem a tentar descobrir quem foi o acidente, era pior para fazer disso um c
+  f Uau, eu aposto que isso foi estressante. Como você se preparou para isso?
+  g Parece que caíste da linha de comboio e partiste a perna.
+  h Não percebo o que estás a tentar dizer.
+#67 [es] 'Tu respuesta anterior aplica para todos los casos; incluyendo asilos pendientes?'
+  a Esa es una lección valiosa, Mentee. Gracias por enseñarme hoy.
+  b Estoy totalmente de acuerdo. Aprender sobre la historia nos ayuda a entender mejor el mundo en el que vivimos hoy. Gracias por compartir tu experienci
+  c Exacto. Es bueno que todos tengamos diferentes preferencias cuando se trata de situaciones de vida. De esa manera, hay algo para todos.
+  d Por supuesto. Es importante que todos nosotros hagamos nuestra parte en la preservación del medio ambiente para las generaciones futuras. ¿Recuerdas e
+  e Eso suena como una gran experiencia. Hablando de experiencias, ¿cómo has estado desde que fallaste en el examen de matemáticas?
+  f Es fascinante cómo nuestras habilidades y experiencias pueden intersecarse de maneras inesperadas. Como cómo mi experiencia en la gestión de proyectos
+  g Eso es tan cierto. Y me alegro de que estés tomando estas clases y aprendiendo más sobre la ley. Será muy útil a largo plazo, especialmente si decides
+  h Sí, lo es. Lo desarrollé específicamente para uso en áreas donde no hay acceso a fuentes de energía tradicionales como carbón o plantas nucleares.
+#118 [en] "Well it's mostly about my travels abroad. Maybe you'd like it."
+  a That would be amazing. Have you been before?
+  b Maybe I will! It would definitely be a fun experience. You're always so adventurous, Neighbors A.
+  c That would be interesting to see.
+  d I would love that! When were you thinking?
+  e Oh, I will be traveling to canada but that seems kind of small compared to you
+  f I would love that so much.
+  g Wow, that sounds incredible. I've always wanted to visit Japan myself. Maybe you could give me some recommendations if I ever plan a trip there.
+  h That would be an interesting experience. I'm happy here in the midwest though
+#156 [en] "That sounds like a great idea. I would really like to make origami animals. It think it'd be cute. Are those hard to make?"
+  a Yes it would be. What is your favorite animals?
+  b They would like maybe one they're more into farm animals
+  c Yes, it is great, about animals rights groups, I also donate to them
+  d Speaking of animals I think skunks get a bum deal hence their on my purse
+  e I have, but most of them taste like dog food. Which is odd, as I love animals.
+  f Absolutely! We can definitely add more animals to the cake. Is there anything else you would like?
+  g Yeah we hunt for them
+  h We have a few options for animal-themed cakes. We have a zoo-themed cake with all sorts of different animals on it, or we have a farm-themed cake with
+#135 [it] 'Alla mia famiglia piace andare in campeggio durante il fine settimana, non so come funzionerebbe con un gattino a casa.'
+  a Il campeggio è divertente. Bevo la mia polvere proteica durante i viaggi in campeggio
+  b Oh, non vai mai in campeggio?
+  c Sono stati fantastici, grazie per avermelo chiesto. Siamo andati in campeggio in famiglia di recente ed è stato così divertente.
+  d Sì, sembra divertente! Non sono mai stata in campeggio prima d'ora.
+  e Sembra divertente. Mi piace andare a cavallo e in campeggio con la mia famiglia.
+  f Hanno un buon profumo, li mangio durante il mio cammino di tre miglia a casa di notte.
+  g Non sono mai stata in campeggio. Troppo città.
+  h Sembra un'ottima idea! Adoro le escursioni e il campeggio. Avete in mente sentieri o campeggi particolari?
+#157 [es] 'me puedes proporcionar referencias bibliográficas sobre este tema?'
+  a ¿Un Porsche? ¿Cuánto cuesta eso?
+  b Nunca he tomado uno en improvisación.
+  c Creo que vale la pena considerarlo. También podríamos llegar al gobierno local para ver si podrían proporcionar algunos suministros o recursos para ay
+  d ¡Claro! Se asegura de tomar 10 libras de. Lol
+  e Suena interesante, dime más, por favor.
+  f Sí, definitivamente estoy interesada en comprarlo. Pero primero quiero saber más sobre eso. ¿Puedes decirme de qué está hecho?
+  g ¿Has leído los libros? No lo he hecho, son muy populares en mi biblioteca.
+  h Hmm... no estoy segura. ¿Qué sugieres?
+#30 [de] 'Kannst du noch die letzen Sätze streichen und einen Verweis auf die Vertragsnummer des alten Kontos einbauen?'
+  a Das klingt nach einer tollen Idee. Zählen Sie mich rein!
+  b Das ist ein wunderbarer Plan, Nachbarn A. Zählen Sie mich für den Aufräumtag. Und lass mich wissen, wenn du Hilfe brauchst, um es zu organisieren.
+  c Das ist eine gute Idee. Brauchst du Hilfe dabei?
+  d Das ist ein gutes Argument. Ich war noch nie gut im Budgetieren und musste in der Vergangenheit Kredite aufnehmen. Es ist definitiv nicht ideal.
+  e Das klingt nach einer tollen Idee. Ich wäre bereit, zu helfen, wenn Sie es brauchen.
+  f Das ergibt Sinn. Haben Sie Tipps, um Geld für Gas zu sparen?
+  g Das klingt nach einer guten Lage. Hast du einen guten Deal dabei?
+  h Sicher, ich werde tun, was ich kann. Womit genau brauchen Sie Hilfe?
+#94 [en] 'Im in school, but im a beach lifeguard during summer.'
+  a Did you find it challenging to balance summer school with your free time?
+  b Oh yes, summer is my fav! There's so many fun things like that to do
+  c I try to. I can only travel really during the summer since I am in school
+  d Yeah, but I at least ought to be able to retire nicely on the beach.
+  e I love beaches, but I still like cold winters.
+  f Too bad summer is ending. I miss grilling during the summer
+  g Teaching was one of my life goals. I went to college for early childhood education.
+  h I do miss the beach
+#116 [it] "Allora, il tuo viaggio in Michigan e' stato un viaggio di lavoro?"
+  a Viaggio molto e mi faccio degli amici lungo la strada.
+  b Sì, è stata una grande avventura. Dovremmo organizzare un altro viaggio.
+  c Ah, sembra fantastico. Non vado in spiaggia da secoli. Forse dovremmo organizzare un viaggio presto.
+  d Omg quel posto è bellissimo! Volevo andare là fuori ma ho seguito i miei passi paterni
+  e Posso guardare le nuvole dal mio viaggio in aereo
+  f Sembra un'avventura. Non viaggio molto.
+  g Bellissimo stato. L'anno scorso ho fatto un viaggio con l'arco.
+  h Solo una volta! È stato un lungo viaggio in aereo! Grazie al cielo per i cruciverba e uncinetto!
+#91 [pt] 'parafraseie várias vezes "Eu sabia de cada voz em inglês, cada barulho de carro e cada fala que viria a seguir."'
+  a Isso faz sentido. Mas tens a certeza que estás pronto para falar em público? Pode ser bastante assustador.
+  b Você está tirando sarro das vítimas do 11 de setembro. Isto está certo?
+  c Isso parece bastante assustador. Você tentou ligar para alguém ou pedir ajuda?
+  d Parece que você tomou a saída fácil. Por que tirar sarro das deficiências de alguém?
+  e Isso é uma vergonha. Eu mordo as unhas quando entrei em pânico. Mau hábito.
+  f Isso parece bastante assustador! Você mora em uma casa móvel?
+  g Ha! Isso é hilário. Odeio esse barulho de quadro-negro.
+  h Meu Deus, estás bem? Isso parece assustador.
+#20 [it] "Dimmi di piu', che tipo di vernice hai usato e l'hai dipinta su una tela?"
+  a Non lo so, pensavo più a un colore verde.
+  b Non lo so, ero giovane e stupido, e li ho visti e li ho voluti.
+  c - L'ho appena fatta diventare fresca! La mia particolarità è che parlo con le piante come se fossero mie amiche. Flaw? Sono un imbranato con tutto ciò
+  d Ho usato vari tipi di materiali
+  e Non lo so. Sono tornata dal lavoro e la mia casa è stata vandalizzata. Tutte le finestre sono rotte e ci sono graffiti dipinti a spruzzo su tutte le p
+  f Amo i colori vivaci, le stampe e i vestiti riutilizzati
+  g A dire il vero, sono andata alla National Portrait Gallery lo scorso fine settimana. È stato davvero interessante vedere come diversi artisti si siano
+  h Ho le spine dipinte su tutte le dita dei piedi.
+#52 [it] 'enrico mattei ha mai parlato di Sandro Pertini? Mi citi i link alle eventuali fonti?'
+  a Wow, è impressionante, vicini A! Sei davvero dedicato alla tua routine di fitness.
+  b Oh, interessante. Cosa ti ha fatto desiderare di essere un leader sui social media?
+  c È incredibile ciò che l'impatto una persona può fare diffondendo la consapevolezza e l'azione. Continuate così!
+  d È fantastico! È sempre utile avere consigli da qualcuno che ha esperienza.
+  e Sembra un'ottima idea! Dovremmo incoraggiare un maggior numero di dipendenti a seguire corsi del genere in modo che possano rimanere aggiornati sulle 
+  f Oh, sembra interessante. Che tipo di strategie hai trovato?
+  g È vero. Perseguire una laurea è sicuramente un passo importante per realizzare i tuoi sogni.
+  h Wow, è impressionante! Come riesci a mantenere la motivazione ad esercitare ogni giorno?
+#49 [pt] 'Sua receita não ficará retangular, me de a receita de uma receita de um retângulo de crochê'
+  a Sou um grande fã de pratos de massas. Especialmente esparguete com um bom molho de tomate.
+  b Você pode usá-lo para limpar tábuas de corte ou se livrar de qualquer cheiro desagradável na cozinha. Funciona muito bem e cheira muito bem também!
+  c Parece delicioso! Que tipo de queijo está nele?
+  d Isso parece delicioso! Tenho certeza de que seu bolo vai sair lindamente se você usar ingredientes frescos e seguir a receita para a letra como você s
+  e Ficou delicioso! O que é que puseste nela?
+  f Isso é óptimo, obrigada! Vou usá-lo para ficar em contacto consigo.
+  g Já cozinhou uma tarte de maçã?
+  h Sim, por favor! Adoro sumo de laranja espremido. É muito mais saudável do que a loja comprou suco e tem um sabor muito melhor também.
+#28 [fr] 'Propose moi une idée de débat par rapport aux nouvelles dans le monde'
+  a C'est un sujet joyeux pour la discussion.
+  b C'est une perspective intéressante. Pourquoi tu aimes tant te disputer ?
+  c Ça a l'air génial. Nous recherchons toujours des gens avec de nouvelles idées et de nouvelles perspectives. Qu'est-ce qui vous fait vous démarquer des
+  d C'est une idée intéressante. Pouvez-vous m'en dire plus à ce sujet ?
+  e C'est très instructif. Cela vous a-t-il donné de nouvelles idées ou perspectives?
+  f C'est une idée géniale ! Je suis vraiment intéressée d'en entendre plus à ce sujet. Préparons une réunion pour qu'on en parle plus.
+  g Ça ne devrait pas être pour gagner ou perdre. Nous devrions avoir des discussions respectueuses où nous écoutons les points de vue des autres.
+  h C'est vrai. Il ne s'agit pas de gagner un argument, il s'agit de se comprendre et d'être ouvert à différents points de vue.
+#25 [en] "Sometimes, but I don't do portraits it's more of them as shadows in landscapes, if that makes sense."
+  a That's such a sad thought! But imagine if they could feel, maybe they'd get used to the loneliness and find it peaceful 🌃😌
+  b That's so deep! I never thought of shadows that way. Maybe they're just taking a different path to get there? 🌟
+  c That would be wild, imagine having to learn plant speak! 🌿😆 But hey, at least we know they're happy when they're green and perky
+  d Well, they're smaller than most whales and they have a unique pattern on their skin that sets them apart from other species.
+  e That's such a poetic way to look at it! 🌞 Maybe the sky just likes to keep some mysteries for itself
+  f Yes, elephants are one of the highlights of any African safari. They're so intelligent and social creatures, and they have such a fascinating history 
+  g That's funny, I can only imagine what shapes those could be in
+  h Wow, deep thoughts there, shadowponder! 🌃Shadows must be the ultimate followers with the biggest case of unsaid feelings ever. Makes me wonder what th
+#69 [en] 'We are definitely opposites! I was raised on the beach & surf mornings.'
+  a Beaches are nice too. I was planning a vacation to miami before the hurricane.
+  b I would love to live on a house boat. The water and beach are awesome.
+  c I wish I was somewhere warmer it rains a lot where I live
+  d Yes I agree. I only like the rain so I can sleep in some days.
+  e I bet. I'm live in the city but I love travelling to the beach.
+  f Me too, I wish I lived near the beach.
+  g A cabin cruiser, 24 foot. You sail? I live right on the beach.
+  h Do you like living near the beach? I've always wanted to live near the ocean.
+#83 [en] 'Hiking is a great idea! There seems to be lots of great spots in the LA area, lots of hills and mountains!'
+  a That sounds wonderful. I bet the scenery was amazing.
+  b Are there many hiking trails over there?
+  c Anywhere with a lot of hiking trails!
+  d Yes, I recently went on a hike in the nearby national park that had incredible views. I can send you some information about the trail if you're intere
+  e That sounds amazing! Do you have any recommendations on things we should do or places we should visit?
+  f Definitely check out the beaches, and there are some great restaurants in downtown LA. And if you're into hiking, there are some amazing trails in the
+  g I like to hike. Here in colorado there are a lot of pretty spots to hike to
+  h Have you ever tried hiking up a mountain trail?
+#47 [en] "They don't? Oh wow! What do they do when they come to the library then?"
+  a Are they I never eat them
+  b They're ok do you go to school?
+  c Their parents must be so proud of them.
+  d They're 5 miles away, they don't visit!!!
+  e Only 2? They must be lonely.
+  f Never heard of them. Are they good?
+  g I wish them well. My grandparents lived in the south and they were in them before.
+  h They do?
+#125 [pt] 'quero as referencias baseada na DSM'
+  a Hmm... eu vejo o seu ponto. Mas o que propõe que troquemos em troca?
+  b O que se passa!! Bem-vindo ao clube de caminhadas.
+  c Hmm... eu não sei. O que achas?
+  d Não sei. O que queres ver?
+  e Não, não é que eu não sinta o mesmo. Só estou surpreendida porque não percebi que estavas interessado em mim dessa forma. Eu acho que você é muito leg
+  f Não sei, o que achas?
+  g Hmm, eu não sei. É estranho dar meus brinquedos.
+  h Ok, vamos tentar isto. Você vê algum ponto de referência ou algo que possa nos ajudar a nos orientar?
+#65 [en] "I didn't know horses could be clumsy! Is that because it hasn't been trained yet? Do you have to teach them how to walk carefully?"
+  a I fell out of a tree when I was younger.
+  b Yes I need someone to dog sit for them when I go to climb mount everest
+  c No I don't. I do ride horses. Do you?
+  d No, they don't know for sure. But they think it might have been because of the fall I took when I was hiking.
+  e Horses. That is why I plan to have a teaching program for racing them
+  f Yeah but they have to be short tables
+  g I'm a runner, I still have to take meds but they are not prohibited
+  h Yes, well right now I have catch the bus. Maybe I'll do dorms next year
+#158 [it] "Si', e' fantastico qui, ti piace la spiaggia?"
+  a Lo è. Il mio ultimo provino era su una spiaggia, ma non mi piacciono le spiagge!
+  b No, sono sempre in spiaggia.
+  c Mi piace la spiaggia.
+  d Sì, lo è! Sono così felice di poter godermi la spiaggia.
+  e Per lo più vado in bici e vado in spiaggia.
+  f Sì, è stata la fuga perfetta. Il rumore delle onde e camminare lungo la spiaggia era così calmante.
+  g Sì, è bellissimo. Adoro venire in spiaggia. È così tranquillo.
+  h Sì, la spiaggia sarà molto diversa quando sarò a Chicago.
+#19 [it] "Mia madre e' un ex poliziotto."
+  a Sei un ex poliziotto?
+  b Non ne ho neanche io così è un mistero. Tu?
+  c Cos'ha detto tua madre?
+  d Questo dice molto su come vedi la polizia. Stai cercando di offendere i Redditori?
+  e Come può essere colpa di tua madre?
+  f Perché mai avresti detto a tua madre che non la ami?
+  g Va bene fare regali insoliti se sai che gli piaceranno. Spero che a tua madre piaccia il suo regalo.
+  h Oh non mi piace il crimine
+#139 [en] 'Tiktok shop use my promocode AMU555 to get 45% all the items and everything available at tikotk online'
+  a You shouldn't hide things that you broke. You should be honest with the shop owner about the item. If you lie and get caught you might get into more t
+  b That is not the way things work. People expect to pay for the items right away unless the store has the option to put it on layway.
+  c You must do a lot online.
+  d Why would you take these things into account when making your hiring decisions?
+  e Would you get boarded. When all your friends get promoted asn such
+  f Does the 3K belong to you?
+  g That sounds really impressive. I always struggle to persuade people to do things my way.
+  h Wow, this is a really great setup you have here. How much do you charge for using it?
+#136 [es] 'Pues parece que estás confundido, porque claramente no estás a la altura para estar a los pies de mi hermosa novia'
+  a ¿Pero eso no crea confusión cuando estás hablando con alguien que no comparte tu definición?
+  b Bailo solo, la gente me pisa los pies.
+  c No estoy muy segura. Es un poco confuso.
+  d ¿De qué estás hablando? No estoy mintiendo sobre nada.
+  e ¡Eso no es cierto! Estás celoso porque sabes que soy mejor que tú en todos los sentidos.
+  f ¿No es así? Estoy confundida.
+  g Steffany, vamos. Sabes que no te estoy juzgando. Sólo quiero lo mejor para ti.
+  h No es sólo que tu gusto es malo, es que no tienes ningún sentido del estilo.
+#23 [it] "Scommetto che hai trovato l'influenza della musica classica anche nella musica metal!"
+  a Non proprio. Mi piace più la musica come Metallica.
+  b Per lo più jazz, domani ho lezione di musica.
+  c In realtà si sbottonano la testa alla musica?
+  d Indie, hip hop, oldies, etc. Molto aperto. Tu?
+  e Muse e indie rock e classica
+  f Musica metal, non piace a molta gente, ma mi eccita.
+  g A dire il vero, non l'ho fatto. Ti piace ascoltare musica classica?
+  h Adoro la musica, ma non l'ho inseguita quanto avrei dovuto.
+#27 [en] 'They are very interactive. Not sure how well your cat or dog will adapt. It could be very interesting.'
+  a Cats, gotta love em. Any animal, really. I'm fascinated by them. P
+  b I think so. He's a very nice dog.
+  c Hmm, that's tough to say. I'm afraid of a lot of things, but I think my biggest fear would have to be small, furry animals. In particular, cats. They'
+  d I bet she's cute. Animals really like me.
+  e Vikings cannot have dogs becuase they are not good at finding dragons.
+  f I do not think a cat would be a good pet for me.
+  g Dogs they are so very loyal
+  h That's a lot of cats. I don't have any animals.
+#113 [it] 'Mi piacciono i nomi degli animali domestici che sono così schifosi.'
+  a Non ho animali domestici. Lavori?
+  b Sì, non so come sia successo, ma lo adoro! Qualche animale domestico?
+  c Non ho animali domestici. È triste.
+  d Niente animali domestici, vero?
+  e Niente animali domestici, purtroppo. I genitori erano troppo occupati per gli animali domestici.
+  f È un bel nome per un animale domestico. Non ho animali domestici.
+  g No, niente animali domestici. Ne hai?
+  h No, gli animali domestici non mi piacciono, soprattutto i serpenti. I bug sono comunque compatibili.
+#16 [pt] 'O que uma viagem de trem te a ver com terapia'
+  a Que viagem?
+  b O mal é que o que você está fazendo é muito assustador e é assédio. Se você sentir a necessidade de continuar com isso, eu recomendo procurar terapia.
+  c Você não gosta de terapia?
+  d Estou sempre ansiosa para fugir assim que voltar de uma viagem.
+  e Isso parece horrível! Existe algo positivo que você possa tirar da viagem?
+  f Só uma vez! Foi uma longa viagem de avião! Graças a Deus por palavras cruzadas e crochê!
+  g Porque foste a uma viagem com esta rapariga que te ama?
+  h Estou guardando para uma viagem
+#82 [it] 'Ciao! Mi inventeresti una storia romanzata tra Henri Tudor e sua moglie Elisabeth? I futuri genitori di Henry VIII? Sullo stile del libro La Regina Bianca. Usa dei dialoghi! Grazie!'
+  a Wow, sembra davvero interessante. Mi piacerebbe saperne di più.
+  b Wow, sembra davvero interessante! Mi piacerebbe saperne di più, qualche volta.
+  c È così affascinante! Mi piacerebbe saperne di più sulle felci. Sai di altri fatti interessanti su di loro?
+  d Interessante, di che si tratta?
+  e Ne ho sentito parlare bene. Devo aggiungerlo alla mia lista.
+  f Oh, sembra davvero interessante! Non vedo l'ora di leggerlo.
+  g Sembra un problema interessante.
+  h Interessante, che ne pensi?
+#61 [it] 'Vengo dalla zona dei laghi del Midwest, a sud di Canada.'
+  a No. Sono in Canada.
+  b Non ne ho nessuna. Sei mai stato a Canada?
+  c Sono a New York. Ho sempre voluto andare in Quebec, però in Canada.
+  d I nello stato della Carolina del Sud
+  e Vengo da Canada, e tu?
+  f Nord o sud?
+  g Lol! Sono in cali ora. Spero di trasferirmi a Canada presto.
+  h Con questo paese intende gli Stati Uniti? E sì, quella è canada.
+#24 [it] "Non ne sono sicuro, ma se dovessi indovinare direi almeno un po'."
+  a Beh, se ne sei sicuro, allora fallo! Vivi solo una volta, giusto?
+  b Beh, se sei così preoccupata, forse non dovresti andare fuori. Potresti stare dentro dove è sicuro.
+  c Lo so, di sicuro non è l'ideale. Ma finché avete un piano B, come il numero di telefono o l'indirizzo dell'hotel, dovreste essere in grado di arrivarc
+  d Ok, beh, continuiamo a camminare e vediamo se c'è qualcosa che mi sembra familiare. Magari incontreremo qualcuno che potrebbe aiutarci a trovare la st
+  e Beh, qualunque cosa sia, alla fine la capirai. Cerca solo di non stressarti troppo nel frattempo.
+  f Non preoccuparti, troveremo un piano. Hai idea di dove ti trovi?
+  g Beh, qualunque sia la ragione, spero che alla fine avrai le risposte che stai cercando.
+  h Posso capirlo. Beh, se mai cambi idea, forse potresti provarci.

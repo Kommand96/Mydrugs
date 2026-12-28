@@ -1,0 +1,31 @@
+messaggi 80
+banca, la prima (ordine attuale)                           media 0.34  fuori luogo 75%  adatte 9%   | dialogo 0.60  wild 0.25
+banca, a caso fra 8                                        media 0.28  fuori luogo 43%  adatte 0%   | dialogo 0.50  wild 0.20
+TETTO: la migliore fra 8                                   media 0.76  fuori luogo 43%  adatte 19%   | dialogo 1.32  wild 0.57
+banca, la prima, vita inventata = 0                        media 0.27  fuori luogo 81%  adatte 8%   | dialogo 0.33  wild 0.25
+TETTO senza vita inventata                                 media 0.66  fuori luogo 49%  adatte 16%   | dialogo 0.93  wild 0.57
+grafo 7.0 (voto della prova cieca)                         media 1.02  fuori luogo 34%  adatte 37%   | dialogo 0.80  wild 1.10
+6.9.2 (voto della prova cieca)                             media 0.26  fuori luogo 78%  adatte 4%   | dialogo 0.38  wild 0.23
+TETTO insieme: la migliore fra banca (onesta) e grafo      media 1.29  fuori luogo 16%  adatte 45%   | dialogo 1.25  wild 1.30
+ordine attuale AUC 0.557 su 717 coppie
+apre    κ=10 β= 0  AUC 0.622  media 0.38  onesta 0.34  dialogo 0.62
+apre    κ=10 β=20  AUC 0.593  media 0.31  onesta 0.23  dialogo 0.70
+apre    κ=20 β= 0  AUC 0.604  media 0.34  onesta 0.30  dialogo 0.62
+apre    κ=20 β=20  AUC 0.580  media 0.28  onesta 0.23  dialogo 0.60
+apre    κ=40 β= 0  AUC 0.598  media 0.31  onesta 0.28  dialogo 0.57
+apre    κ=40 β=20  AUC 0.572  media 0.31  onesta 0.26  dialogo 0.65
+coppia  κ=10 β= 0  AUC 0.559  media 0.34  onesta 0.28  dialogo 0.70
+coppia  κ=10 β=20  AUC 0.562  media 0.30  onesta 0.23  dialogo 0.68
+coppia  κ=20 β= 0  AUC 0.536  media 0.27  onesta 0.21  dialogo 0.62
+coppia  κ=20 β=20  AUC 0.540  media 0.29  onesta 0.21  dialogo 0.62
+coppia  κ=40 β= 0  AUC 0.530  media 0.24  onesta 0.19  dialogo 0.53
+coppia  κ=40 β=20  AUC 0.556  media 0.29  onesta 0.21  dialogo 0.62
+max     κ=10 β= 0  AUC 0.573  media 0.38  onesta 0.33  dialogo 0.70
+max     κ=10 β=20  AUC 0.582  media 0.24  onesta 0.15  dialogo 0.57
+max     κ=20 β= 0  AUC 0.570  media 0.36  onesta 0.31  dialogo 0.70
+max     κ=20 β=20  AUC 0.580  media 0.26  onesta 0.19  dialogo 0.60
+max     κ=40 β= 0  AUC 0.576  media 0.31  onesta 0.26  dialogo 0.57
+max     κ=40 β=20  AUC 0.573  media 0.29  onesta 0.21  dialogo 0.62
+grafo − tetto banca 0.26 [0.01 0.52]
+dialogo il grafo è fuori luogo 13 volte; in quante la banca ha una candidata onesta adatta 8 , qualunque 11
+wild il grafo è fuori luogo 14 volte; in quante la banca ha una candidata onesta adatta 7 , qualunque 7
