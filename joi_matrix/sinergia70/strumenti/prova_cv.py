@@ -8,7 +8,10 @@ def traduci(T):
         f = f'{W}_agg_{L}.json'; TR[L].update(json.load(open(f)) if os.path.exists(f) else {}); m = [t for t in dict.fromkeys(T) if t not in TR[L]]
         if m: json.dump(m, open(W + '_m.json', 'w')); subprocess.run([sys.executable, os.path.join(Q, '..', '..', 'relazione692', 'strumenti', 'traduci.py'), W + '_m.json', L, f], check=True, capture_output=True); TR[L].update(json.load(open(f)))
 def carica(quali='hctu'):
-    O = json.load(open(W + 'pool.json')); E = etichette('etichette_pool.txt'); O += [{}] * (1000 - len(O)) + json.load(open(W + 'pool2.json')); E.update({1000 + i: v for i, v in etichette('etichette_pool2.txt').items()}); R = []   # (gruppo, lingua, testo, aperture, chiusure, vera)
+    O = json.load(open(W + 'pool.json')); E = etichette('etichette_pool.txt'); O += [{}] * (1000 - len(O)) + json.load(open(W + 'pool2.json')); E.update({1000 + i: v for i, v in etichette('etichette_pool2.txt').items()})
+    if not os.environ.get('PRIMO'):      # secondo giro: altri 220 messaggi e i 160 della prima prova cieca, ormai letti
+        O += [{}] * (2000 - len(O)) + json.load(open(W + 'pool3.json')); E.update({2000 + i: v for i, v in etichette('etichette_pool3.txt').items()}); O += [{}] * (3000 - len(O)) + [dict(f=x['f'], L=x['L'], q=x['q'], **({'en': x['q']} if x['L'] == 'en' else {})) for x in json.load(open(os.path.join(D, '..', 'prove', 'cieca_voti.json')))]; E.update({3000 + i: v for i, v in etichette('etichette_cieca1.txt').items()})
+    R = []   # (gruppo, lingua, testo, aperture, chiusure, vera)
     X = esempi(); traduci([x[0] for x in X] + [O[i]['en'] for i in E if O[i].get('en')])
     for k, (t, a, c) in enumerate(X): R += [(-1 - k, L, t if L == 'en' else TR[L][t], a, c, False) for L in LINGUE]
     import random; dm = random.Random(7).sample(json.load(open('/home/user/v659/dom_tv.json')), int(os.environ.get('DOM', 250)))      # domande vere di conoscenza (MKQA, parti di addestramento): la parola resta a Joi

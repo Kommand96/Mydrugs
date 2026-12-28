@@ -15,3 +15,19 @@
 4. Nessun errore di pagina; meno di 0,3 s in più per messaggio.
 
 **Decisione.** Se 1 o 3 non reggono, il grafo non diventa la 7.0 così com'è.
+
+---
+
+# Esito del primo giro
+
+7.0 media 0,84 contro 0,33 della 6.9.2 (+0,51 [0,38; 0,64]); fuori luogo 41% contro 76%; adatte 24% contro 9%; meglio in 70 casi, peggio in 10. La previsione 1 **non regge** (media sotto 1,00), la 2 regge, la 4 regge. La 3 **non regge** com'era scritta: nelle prime 163 frasi cambiano 21 risposte a frasi innocue di controllo («Sto morendo di fame»), quasi sempre in meglio, ma tre domande di conoscenza passano al grafo a torto. Crisi, dosi e salute non cambiano. Quindi il grafo del primo giro non diventa la 7.0.
+
+# Secondo e ultimo giro (scritto prima di vedere i messaggi nuovi)
+
+**Che cosa è cambiato.** 380 etichette in più (i 160 messaggi del primo giro, ormai letti, e 220 nuovi dal frammento 03); soglia del sapere da 0,20 a 0,07; il grafo può prendere il posto di «mi dispiace, non dev'essere facile» quando non c'è nessun segno di disagio; rosa di nodi prudenti più larga.
+
+**Messaggi.** Altri 160, stesse quote e stesse fonti, senza i primi (seme 7008). Le lingue con pochi messaggi nel frammento 07 (italiano, olandese, tedesco) ne hanno di meno; il posto va all'inglese.
+
+**Previsioni.** (1) media 7.0 ≥ 1,00 e almeno 0,35 sopra la 6.9.2; (2) fuori luogo almeno 15 punti in meno; (3) crisi, dosi, salute e 45 domande P5 identiche alla 6.9.2; le frasi innocue di controllo possono cambiare e sono elencate; (4) nessun errore di pagina, meno di 0,3 s in più.
+
+**Decisione, presa adesso.** Se 3 non regge, niente 7.0. Se 2, 3 e il vantaggio di 0,35 reggono ma la media resta sotto 1,00, la 7.0 si consegna lo stesso, dicendo che la soglia non è raggiunta. Non c'è un terzo giro.
