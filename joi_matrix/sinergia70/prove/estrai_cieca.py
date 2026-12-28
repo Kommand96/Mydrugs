@@ -2,7 +2,7 @@
 # Estrae i 160 messaggi della prova cieca senza mostrarli. GPL-3.0.   Uso: python3 estrai_cieca.py w07.json msc_test.jsonl traduci.py uscita.json [seme] [prova_di_prima.json]
 import sys, json, random, subprocess, tempfile, os, collections
 W, M, TR, OUT = sys.argv[1:5]; r = random.Random(int(sys.argv[5]) if len(sys.argv) > 5 else 7007); Q = []; gia = {y for c in json.load(open(sys.argv[6])) for x in c for y in (x['q'], x.get('en'))} if len(sys.argv) > 6 else set()
-for L, c in (dict(it=13, en=25, es=20, fr=18, de=12, nl=12, pt=20) if len(sys.argv) < 6 else dict(en=60, es=20, fr=15, de=3, nl=3, pt=19)).items():
+for L, c in dict(it=13, en=25, es=20, fr=18, de=12, nl=12, pt=20).items():
     Z = sorted({x['t'] for x in json.load(open(W)) if x['L'] == L and x['t'] not in gia}); Q += [dict(f='wild', L=L, q=t) for t in r.sample(Z, min(c, len(Z)))]
 T = []
 for l in open(M):

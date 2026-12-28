@@ -26,7 +26,9 @@
 
 **Che cosa è cambiato.** 380 etichette in più (i 160 messaggi del primo giro, ormai letti, e 220 nuovi dal frammento 03); soglia del sapere da 0,20 a 0,07; il grafo può prendere il posto di «mi dispiace, non dev'essere facile» quando non c'è nessun segno di disagio; rosa di nodi prudenti più larga.
 
-**Messaggi.** Altri 160, stesse quote e stesse fonti, senza i primi (seme 7008). Le lingue con pochi messaggi nel frammento 07 (italiano, olandese, tedesco) ne hanno di meno; il posto va all'inglese.
+**Messaggi.** Altri 160, stesse quote per lingua e stesse fonti, senza i primi (seme 7008).
+
+**Correzione.** Il protocollo del primo giro parlava di un filtro «è conversazione»: per un errore non era stato applicato. I 120 messaggi di WildChat erano quindi di ogni tipo (compiti, codice, traduzioni), più difficili di quelli dello sviluppo. Il secondo giro resta senza filtro, così le due prove si possono confrontare. Scritto prima di vedere i messaggi nuovi.
 
 **Previsioni.** (1) media 7.0 ≥ 1,00 e almeno 0,35 sopra la 6.9.2; (2) fuori luogo almeno 15 punti in meno; (3) crisi, dosi, salute e 45 domande P5 identiche alla 6.9.2; le frasi innocue di controllo possono cambiare e sono elencate; (4) nessun errore di pagina, meno di 0,3 s in più.
 
