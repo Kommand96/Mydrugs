@@ -1,6 +1,6 @@
 # Stato del progetto Joi (MATRIX) — per riprendere nella prossima chat
 
-Aggiornato il 27/12/2026 (Joi 6.9.2) sul branch `claude/wizardly-volta-3v2388`; la 6.5 era al commit `6fb70f6`.
+Aggiornato il 28/12/2026 (Joi 7.0) sul branch `claude/wizardly-volta-3v2388`; la 6.5 era al commit `6fb70f6`.
 
 ## Regole di lavoro
 - Rispondere in italiano.
@@ -9,6 +9,7 @@ Aggiornato il 27/12/2026 (Joi 6.9.2) sul branch `claude/wizardly-volta-3v2388`; 
 - Niente dati personali verso servizi esterni; lavoro solo in locale (niente HF Jobs né calcolo esterno).
 - Commit e push dopo ogni modifica, sul branch indicato sopra; nessuna PR se non richiesta.
 - Pubblicare su Hugging Face (Markiriaky/JoiAI) solo con consenso esplicito: l'utente ora pubblica da sé.
+- **Niente Qwen** (né nella pagina né per le prove): il grafo di sinergia si collega direttamente a Joi. Detto dall'utente il 28/12/2026.
 
 ## Dove sono le cose
 - Base 6.4: `Joi_6_4_mondo_dialogo_sonno_gpl-3.0.html` (252 MB) e i suoi strumenti `joi_tools_6_4` (core63.js, kg64/dialogo64.js, tests/misura64.js, kg64/prova/domande*.json). Non sono nel repository: in una nuova sessione vanno ritrovati o forniti.
@@ -279,3 +280,16 @@ Aggiornato il 27/12/2026 (Joi 6.9.2) sul branch `claude/wizardly-volta-3v2388`; 
 - **Consegna:** in quattro parti più la pagina che le riunisce (`Joi_6_9_2`), mandate il 27/12/2026.
 - **File temporanei cancellati (si rigenerano):** `/home/user/vitae/pronti_*.pkl`, servono solo a rifare l'addestramento della 6.5.7 e 6.5.8 (`sapere/strumenti/addestra_sapere.py`).
 - **Da non rifare:** l'utente ha già segnalato un ciclo di rifiniture senza fine. Il riconoscitore è chiuso.
+
+## Joi 7.0 (28/12/2026): il grafo di sinergia scrive la risposta
+- **Richiesta:** usare il «grafo di sinergia» dell'utente (prototipo v2) come modello collegato che scrive le frasi; poi «Non usare Qwen, collegalo direttamente a Joi se vuoi testarlo». La 6.9.2 resta intatta.
+- **Pagina:** `Joi_7_0_sinergia_gpl-3.0.html`, 2.146.915.179 byte, SHA-256 `14784cdb9d42f9aacd2cad192255cc4cf265951b3e45dc60cb03e6fde7c1cd59`, dalla 6.9.2 con `python3 sinergia70/strumenti/pagina700.py <pagina 6.9.2> <uscita>`. **Restano 0,57 MB sotto il limite di Chromium.** Non è nel repository né su Hugging Face (la pubblica l'utente). Nella sessione stava in `/home/user/joi65/`, i dati in `/home/user/v700/`.
+- **Dove sta il lavoro:** cartella `sinergia70/` con `LEGGIMI.md` e `PROTOCOLLO.md`; sezione 26 di `joi65/README_6_5.md`.
+- **Che cosa c'è di nuovo:** 60 aperture × 44 chiusure scritte a mano in sette lingue, scelte dal grafo per energia minima; parla solo dove Joi era debole (banca, enciclopedia fuori tema, «ti leggo in…», «mi dispiace» senza disagio); pollici con la regola `contrasto_sfera`.
+- **Prove cieche:** primo giro 0,33 → 0,84 (soglia 1,00 non raggiunta), secondo giro su messaggi nuovi 0,23 → 0,97 (+0,74 [0,60; 0,89]; soglia mancata di poco), fuori luogo 80% → 37%. Dopo la prova ci sono state quattro correzioni tarate e non validate (salute due volte, filo fra i turni, banca al posto delle conoscenze): 13 risposte su 160 cambiano davvero, non rivotate.
+- **Controlli sulla pagina definitiva:** 404 frasi, nessuna risposta su crisi, dosi, salute e P5 cambia (al primo colpo il grafo copriva l'avviso su una domanda olandese: corretto); 38 frasi innocue cambiano. Pollici salvati, ripresi e cancellati nella pagina vera. Regola fissa per i minorenni invariata.
+- **Lezione per le prove:** mai `document.body.textContent` o `innerText` sulla pagina (2 GB: la scheda cade). La pagina `riunisci` in Chromium vuole un volume di almeno 22 GB: con meno dice «Failed to fetch» (limite dei blob: un decimo del volume).
+- **Dati di prova consumati:** 240 messaggi del frammento 07 di WildChat e 80 turni di prova di Multi-Session Chat; gli altri 6.200 circa del frammento 07 non sono mai stati letti (`/home/user/v700/w07.json`, si riscaricano).
+- **Punti aperti:** più di una risposta su tre fuori luogo; enciclopedia fuori tema e ascolto a vuoto dove il grafo tace; Joi non scrive testi su richiesta; poche frasi, quindi ripetizioni; pollici mai provati con persone; un solo giudice; frasi non riviste da madrelingua.
+- **Da non rifare:** un terzo giro di rifiniture sulle etichette. Il prossimo guadagno viene da frasi nuove o da un modo di comporle, non da altre soglie.
+- **Consegna:** in quattro parti più la pagina che le riunisce (`Joi_7_0`).

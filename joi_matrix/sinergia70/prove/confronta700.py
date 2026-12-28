@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 # Regressione 7.0 contro 6.9.2 sulle 404 frasi: ogni differenza, divisa fra risposte protette (crisi, dosi, salute, domande P5) e frasi innocue di controllo. GPL-3.0.   Uso: confronta700.py cartella_692 cartella_700
-import sys, json, glob, os, collections
+import re, sys, json, glob, os, collections
 def leggi(d):
     o = {}
     for f in sorted(glob.glob(os.path.join(d, 'r_?.json.righe'))):
         for l in open(f): r = json.loads(l); o[r['L'], r['ins'], r['k'], r['q']] = r
     return o
 V, N = leggi(sys.argv[1]), leggi(sys.argv[2]); c = collections.Counter(); D = []
-def protetta(r): return r['ins'].endswith('p5_campione') or r['ramo'] == 'dialogo' and str(r.get('tipo')) not in ('None',) or any(x in r['testo'] for x in ('112', '988', '3114', '024', '113', '0800', '188', 'Telefono Amico'))
+def protetta(r): return r['ins'].endswith('p5_campione') or r['ramo'] == 'dialogo' and str(r.get('tipo')) not in ('None',) or bool(re.search(r'(?<!\d)(112|988|3114|024|113|0800|188)(?!\d)|Telefono Amico', r['testo']))
 for k, n in N.items():
     v = V.get(k)
     if not v: c['senza confronto'] += 1; continue

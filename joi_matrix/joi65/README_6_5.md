@@ -776,6 +776,14 @@ Cartella `relazione692/` (`LEGGIMI.md`, `PROTOCOLLO.md`). Pagina ricavata dalla 
 - **Ricordi:** ritrova il fatto giusto fra otto nell'89–96% dei casi e salva il 90% dei fatti raccontati. «Dimentica quello che ti ho raccontato» cancella tutte le memorie.
 - Ancora aperto: una risposta su tre è fuori tema, e quando si racconta un fatto la risposta viene dalla banca ed è spesso strana.
 
+## 26. Joi 7.0: il grafo di sinergia scrive la risposta
+
+Cartella `sinergia70/` (`LEGGIMI.md`, `PROTOCOLLO.md`). Pagina ricavata dalla 6.9.2, che resta com'è.
+- **Il grafo di sinergia dell'autore è collegato direttamente a Joi**, senza nessun modello linguistico: 60 aperture e 44 chiusure scritte a mano in sette lingue, energia per ogni coppia, Z esatto, temperatura tarata. Parla dove prima rispondevano la banca o un'enciclopedia fuori tema.
+- **Prova cieca su 160 messaggi veri mai letti** (secondo giro): voto medio da 0,23 a 0,97 su 2, risposte fuori luogo dall'80% al 37%. La soglia di 1,00 fissata prima non è raggiunta. Un terzo delle risposte è un rifiuto onesto («è fuori dalla mia portata»): contandolo la metà, la media è 0,71. Un solo giudice, che ha scritto le frasi.
+- **I pollici insegnano** con la regola `contrasto_sfera` del prototipo.
+- Ancora aperto: più di una risposta su tre fuori luogo; le frasi sono poche e in una conversazione lunga si ripetono.
+
 ## Ricostruire
 
 ```
@@ -817,6 +825,8 @@ python3 insieme69/strumenti/pagina690.py Joi_6_8_grafo_dei_fatti_gpl-3.0.html Jo
 python3 insieme691/strumenti/pagina691.py Joi_6_9_dinamica_dei_moduli_gpl-3.0.html Joi_6_9_1_cenni_e_ascolto_gpl-3.0.html
 # 18) Joi 6.9.2: la relazione con chi parla (relazione692/LEGGIMI.md, «Rifare tutto»)
 python3 relazione692/strumenti/pagina692.py Joi_6_9_1_cenni_e_ascolto_gpl-3.0.html Joi_6_9_2_relazione_gpl-3.0.html
+# Joi 7.0: il grafo di sinergia
+python3 sinergia70/strumenti/pagina700.py Joi_6_9_2_relazione_gpl-3.0.html Joi_7_0_sinergia_gpl-3.0.html
 ```
 
 ## Licenze
@@ -848,4 +858,5 @@ python3 relazione692/strumenti/pagina692.py Joi_6_9_1_cenni_e_ascolto_gpl-3.0.ht
 - Letture dei moduli (6.9): nella pagina ci sono solo i pesi, addestrati su Persona-Chat (MIT), CACTUS (GPL), ConvMix (CC BY 4.0), counsel-chat e MentalChat16K (MIT), Mintaka (CC BY 4.0) e sulle conversazioni della 6.5.5; traduzioni OPUS-MT (CC BY 4.0).
 - Letture dei cenni e dell'ascolto (6.9.1): nella pagina ci sono solo i pesi, addestrati sulle stesse fonti della 6.9 più GoEmotions (Apache 2.0) e MASSIVE di Amazon (CC BY 4.0); traduzioni OPUS-MT (CC BY 4.0). LanguageTool (LGPL 2.1) è servito solo come strumento di controllo e non è distribuito.
 - Relazione (6.9.2): nella pagina ci sono solo i pesi e le risposte scritte a mano. Addestramento e prove su R-U-A-Robot (MIT), Multi-Session Chat (MIT), INTIMA (CC BY 4.0), ai-girlfriend-chat-dataset (MIT), Hannah-Datasets (CC BY 4.0) e MASSIVE (CC BY 4.0); CompanionSafe (MIT) solo per cercare risposte dannose; traduzioni OPUS-MT (CC BY 4.0).
+- Grafo di sinergia (7.0): nella pagina ci sono solo i pesi e le frasi scritte a mano. Etichette e prove su WildChat (Allen AI, ODC-BY 1.0), Multi-Session Chat (MIT), INTIMA (CC BY 4.0), ai-girlfriend-chat-dataset (MIT), MKQA (CC BY-SA 3.0); traduzioni OPUS-MT (CC BY 4.0).
 - Le licenze della parte 6.4 restano quelle del README della 6.4.
