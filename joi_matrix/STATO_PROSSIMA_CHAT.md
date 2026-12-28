@@ -293,3 +293,8 @@ Aggiornato il 28/12/2026 (Joi 7.0) sul branch `claude/wizardly-volta-3v2388`; la
 - **Punti aperti:** più di una risposta su tre fuori luogo; enciclopedia fuori tema e ascolto a vuoto dove il grafo tace; Joi non scrive testi su richiesta; poche frasi, quindi ripetizioni; pollici mai provati con persone; un solo giudice; frasi non riviste da madrelingua.
 - **Da non rifare:** un terzo giro di rifiniture sulle etichette. Il prossimo guadagno viene da frasi nuove o da un modo di comporle, non da altre soglie.
 - **Consegna:** in quattro parti più la pagina che le riunisce (`Joi_7_0`).
+
+## Ripartenza dalla 6.9.2 (28/12/2026)
+- **Richiesta:** «Ripartiamo dalla 6.9.2: prova a pensare a nuova implementazioni avanzate per questa versione guardando a bioinformatica e neuroscienze». La base torna la 6.9.2 (rimandata all'utente, stessa impronta); la 7.0 resta da parte.
+- **Grafo come reranker della banca** (proposta dell'utente): misurato in `sinergia70/prove/reranker/`; da solo non basta (tetto della banca 0,76 contro 1,02 del grafo), insieme c'è spazio (1,29).
+- **Idee provate in piccolo:** `idee_bio/LEGGIMI.md`. Proposte all'utente, in attesa di risposta.

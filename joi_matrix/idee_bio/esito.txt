@@ -1,0 +1,22 @@
+coseno (oggi)                            AUC nel messaggio 0.555   media 0.32  dialogo 0.60
+fondo per frase (z, BLAST)               AUC nel messaggio 0.469   media 0.26  dialogo 0.45
+CSLS (contro le frasi buone per tutto)   AUC nel messaggio 0.473   media 0.27  dialogo 0.47
+E-value empirico                         AUC nel messaggio 0.474   media 0.35  dialogo 0.65
+consenso fra 20                          AUC nel messaggio 0.570   media 0.33  dialogo 0.62
+coseno+consenso                          AUC nel messaggio 0.597   media 0.35  dialogo 0.65
+csls+consenso                            AUC nel messaggio 0.536   media 0.31  dialogo 0.50
+
+la prima frase è buona? (tacere o no)  buone 26 su 80
+  coseno (oggi)          AUC 0.735   solo wild 0.775   solo dialogo 0.614
+  z per frase            AUC 0.593   solo wild 0.641   solo dialogo 0.489
+  E-value empirico       AUC 0.574   solo wild 0.571   solo dialogo 0.540
+  z nella banca          AUC 0.610   solo wild 0.675   solo dialogo 0.531
+  consenso medio         AUC 0.731   solo wild 0.788   solo dialogo 0.584
+  stacco dalle altre     AUC 0.603   solo wild 0.671   solo dialogo 0.469
+  lunghezza −            AUC 0.497   solo wild 0.643   solo dialogo 0.350
+vita inventata: 72 su 183 · AUC fuori campione 0.901
+togliendone il 90% si perdono buone: 30%
+parlare o trattenersi: AUC fuori campione 0.715 (solo coseno 0.735)
+  tenendo il 92% delle risposte buone si fermano il 35% di quelle fuori luogo
+  tenendo il 81% delle risposte buone si fermano il 46% di quelle fuori luogo
+  tenendo il 73% delle risposte buone si fermano il 61% di quelle fuori luogo
