@@ -6,20 +6,20 @@ QUI = os.path.dirname(os.path.abspath(__file__)); LIMITE = 2147483647; nuovo = l
 def tutti(blocco):
     b64 = base64.b64encode(open(blocco, 'rb').read()).decode(); prima = lambda a, b: (a, b + a); dopo = lambda a, b: (a, a + b)
     seduta = "{ const s = JoiPsi._sedute.get(activeConvId); return !!(s && s.attiva); }"
-    return [prima("/* 6.9: l'insieme legge la frase prima del Brain;", nuovo('js', 'sinergia700.js')),
+    return [prima("/* 6.9: l'insieme legge la frase prima del Brain;", nuovo('js', 'sinergia700.js') + "/** 7.0: l'ultima frase di Joi in questa conversazione */\nfunction prima700() { const v = document.querySelectorAll('#chat .msg.ai'), u = v[v.length - 1]; return u && u.firstChild ? u.firstChild.textContent : ''; }\n"),
     prima('<script type="application/octet-stream" id="j655_modello"', '<script type="application/octet-stream" id="j700_grafo" data-gz="1">' + b64 + '</script>\n'),
     # italiano: il ramo è già scelto; il grafo può prendere il posto soltanto dei rami deboli
-    prima("  respText = JoiSalute659.cauto(text, respText, 'it', fonte658);   // 6.5.9", """  if (!(lastKnowledge && lastKnowledge.kind !== 'kb')) {   // 7.0: il grafo di sinergia (mai sopra crisi, salute, relazione, ricordi, comandi e conti)
-    const g700 = await JoiSinergia.scrivi(text, 'it', { risposta: respText, tipo: smKind, atto: dlg && dlg.atto, seduta: seduta700, minore: JoiRelazione._S.minore }).catch(e => { console.warn('sinergia700', e); return null; });
+    prima("  respText = JoiSalute659.cauto(text, respText, 'it', fonte658);   // 6.5.9", """  if (!(lastKnowledge && lastKnowledge.kind !== 'kb') && JoiSalute659.cauto(text, respText, 'it', fonte658) === respText) {   // 7.0: il grafo di sinergia (mai sopra crisi, salute, relazione, ricordi, comandi e conti)
+    const g700 = await JoiSinergia.scrivi(text, 'it', { risposta: respText, tipo: smKind, atto: dlg && dlg.atto, seduta: seduta700, minore: JoiRelazione._S.minore, prima: prima700() }).catch(e => { console.warn('sinergia700', e); return null; });
     if (g700) { respText = g700.testo; smKind = lastSmKind = 'sinergia'; respRegister = 'naturale'; lastDialogo = g700; lastKnowledge = null; mondoR = null; }
   }
 """),
     prima("  const isCmd64 = !!(lastReasoning && lastReasoning.isJoiCommand);", "  const seduta700 = (() => " + seduta + ")();   // 7.0: l'ascolto era già cominciato prima di questo messaggio\n"),
     # altre lingue
-    prima("  respText = JoiSalute659.cauto(text, respText, li.lang, fonte658);   // 6.5.9", """  if (Lingue64 && Lingue64.lingue.includes(li.lang)) {   // 7.0
+    prima("  respText = JoiSalute659.cauto(text, respText, li.lang, fonte658);   // 6.5.9", """  if (Lingue64 && Lingue64.lingue.includes(li.lang) && JoiSalute659.cauto(text, respText, li.lang, fonte658) === respText) {   // 7.0: dove la salute mette o cambia una parola, il grafo non parla
     const vuota = respText.includes(mlReplyText(li.lang, li.variant && li.variant.determined ? li.variant.code : null, 'lead'));
     const tipo = lastDialogo ? 'dialogo' : lastKnowledge && lastKnowledge.kind === 'kb' ? 'knowledge' : lastMondo670 !== lastMondo && lastMondo ? 'mondo' : sftX && respText === sftX.testo ? 'sft' : vuota ? 'debole' : 'altro';
-    const g700 = await JoiSinergia.scrivi(text, li.lang, { risposta: respText, tipo, atto: lastDialogo && lastDialogo.atto, seduta: seduta700, minore: JoiRelazione._S.minore }).catch(e => { console.warn('sinergia700', e); return null; });
+    const g700 = await JoiSinergia.scrivi(text, li.lang, { risposta: respText, tipo, atto: lastDialogo && lastDialogo.atto, seduta: seduta700, minore: JoiRelazione._S.minore, prima: prima700() }).catch(e => { console.warn('sinergia700', e); return null; });
     if (g700) { respText = g700.testo; lastDialogo = g700; lastKnowledge = null; lastMondo = lastMondo670; }
   }
 """),
