@@ -1,0 +1,17 @@
+messaggi 80 · richieste di fare o spiegare qualcosa: 35 di cui wild 34 su 40
+  modulo dia: propone 12 volte, adatta o passabile 6, adatta 0
+  modulo asc: propone 66 volte, adatta o passabile 16, adatta 0
+  modulo emo: propone 7 volte, adatta o passabile 3, adatta 1
+  modulo mon: propone 33 volte, adatta o passabile 2, adatta 0
+  modulo sap: propone 43 volte, adatta o passabile 7, adatta 1
+  modulo con: propone 79 volte, adatta o passabile 2, adatta 0
+6.9.2 com’è (prova cieca)                                          0.26 | dialogo 0.38  wild 0.23 | fuori luogo 78%
+arbitro PERFETTO fra i moduli, senza banca                         0.38 | dialogo 0.53  wild 0.33 | fuori luogo 65%
+arbitro PERFETTO fra moduli e banca onesta (8 candidati)           0.83 | dialogo 1.07  wild 0.75 | fuori luogo 35%
+  … più «non so farlo» detto al momento giusto                     1.11 | dialogo 1.07  wild 1.12 | fuori luogo 7%
+frasi scritte a mano della 7.0 (com’è, non perfetto)               1.02 | dialogo 0.80  wild 1.10 | fuori luogo 34%
+arbitro PERFETTO fra tutto questo                                  1.46 | dialogo 1.32  wild 1.50 | fuori luogo 2%
+arbitro PERFETTO senza banca (moduli, onestà, frasi 7.0)           1.34 | dialogo 0.93  wild 1.48 | fuori luogo 6%
+6.9.2 + ammette il limite quando riconosce una richiesta (ammetterlo vale 1) 0.69 | dialogo 0.38  wild 0.80 | fuori luogo 35%
+   guadagno 0.43 [0.30; 0.56], peggiorate 0, migliorate 23
+7.0 + lo stesso                                                    1.16 | dialogo 0.75  wild 1.30 | fuori luogo 20%

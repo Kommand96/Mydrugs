@@ -1,0 +1,22 @@
+
+fatti di chi scrive, letti come frasi: senza ricordi MRR 0.463, prima giusta 33.2%
+  episodio                         λ  0.1  MRR 0.465  prima giusta 33.5%  differenza +0.0015 ± 0.0035
+  quadro                           λ    0  MRR 0.463  prima giusta 33.2%  differenza +0.0000 ± 0.0000
+  solo la parte prevedibile        λ    0  MRR 0.463  prima giusta 33.2%  differenza +0.0000 ± 0.0000
+  richiamo                         λ    0  MRR 0.463  prima giusta 33.2%  differenza +0.0000 ± 0.0000
+  controllo: il quadro di un altro λ    0  MRR 0.463  prima giusta 33.2%  differenza +0.0000 ± 0.0000
+
+fatti di chi scrive, letti come messaggi a cui rispondere: senza ricordi MRR 0.462, prima giusta 33.0%
+  episodio                         λ  0.2  MRR 0.465  prima giusta 33.4%  differenza +0.0027 ± 0.0044
+  quadro                           λ  0.1  MRR 0.461  prima giusta 32.7%  differenza -0.0017 ± 0.0026
+  solo la parte prevedibile        λ    0  MRR 0.462  prima giusta 33.0%  differenza +0.0000 ± 0.0000
+  richiamo                         λ  0.1  MRR 0.462  prima giusta 33.0%  differenza +0.0001 ± 0.0029
+  controllo: il quadro di un altro λ    0  MRR 0.462  prima giusta 33.0%  differenza +0.0000 ± 0.0000
+
+CONTROLLO POSITIVO: fatti di chi risponde: senza ricordi MRR 0.458, prima giusta 32.4%
+  episodio                         λ  0.1  MRR 0.463  prima giusta 33.2%  differenza +0.0053 ± 0.0035
+  quadro                           λ    0  MRR 0.458  prima giusta 32.4%  differenza +0.0000 ± 0.0000
+  solo la parte prevedibile        λ    0  MRR 0.458  prima giusta 32.4%  differenza +0.0000 ± 0.0000
+  richiamo                         λ 0.05  MRR 0.461  prima giusta 32.9%  differenza +0.0025 ± 0.0020
+  controllo: il quadro di un altro λ    0  MRR 0.458  prima giusta 32.4%  differenza +0.0000 ± 0.0000
+14 s

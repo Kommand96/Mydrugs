@@ -1,0 +1,16 @@
+esempi: richieste 6387 {'en': 5258, 'nl': 81, 'fr': 440, 'pt': 208, 'es': 284, 'de': 90, 'it': 26} chiacchiere 19516
+80 messaggi: richieste 35 AUC 0.903
+  soglia naturale: riconosciute 26 su 35, prese per richieste a torto 3 su 45
+  dialogo AUC -, wild:  ok NO NO NO ok NO ok ok ok ok ok ok ok ok ok ok ok ok ok NO ok ok ok ok ok ok ok NO ok ok ok ok NO ok ok ok NO ok NO ok 
+    de richiesta Danke vielmals. Kürze es mir bitte noch
+    es richiesta Hola, soy docente necesito redactar una carta para padres de familia sobre responsabilidad
+    fr richiesta Que sais tu sur les vertues du shilaji
+    it richiesta Vorrei avere un tatuaggio grande presto. Aspettatevi entro un mese che ottengo. Avete qual
+    nl richiesta Hoi, bestaan er alternatieven voor een zuiger en een cylinder die 100% lekvrij zijn zonder
+    it chiacchiera Cos'aveva da dire?
+    es richiesta quiero abrir un negocio de agua embotellada, que debo hacer?
+    en chiacchiera Do you have a sausage making machine?
+    pt richiesta parafraseie várias vezes "Uma vizinha, cuja filha que era da mesma sala de música, tagarel
+    it richiesta enrico mattei ha mai parlato di Sandro Pertini? Mi citi i link alle eventuali fonti?
+    en chiacchiera Tiktok shop use my promocode AMU555 to get 45% all the items and everything available at t
+    pt richiesta O que uma viagem de trem te a ver com terapia

@@ -1,0 +1,7 @@
+pezzi 527 vita inventata 81 (a caso nella banca: 18%)
+penalità 0.03 · pezzi, fuori campione: AUC 0.880, togliendone il 90% si perde il 30% del resto
+penalità 0.1 · pezzi, fuori campione: AUC 0.888, togliendone il 90% si perde il 29% del resto
+penalità 0.3 · pezzi, fuori campione: AUC 0.891, togliendone il 90% si perde il 29% del resto
+penalità 1.0 · pezzi, fuori campione: AUC 0.890, togliendone il 90% si perde il 32% del resto
+lingua mai vista: [('it', np.float64(0.96)), ('en', np.float64(0.83)), ('es', np.float64(0.89)), ('fr', np.float64(0.89)), ('de', np.float64(0.92)), ('nl', np.float64(0.84)), ('pt', np.float64(0.84))]
+solo pezzi -> frasi intere votate: AUC 0.902, togliendone il 90% si perde il 31% delle buone
