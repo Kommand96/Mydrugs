@@ -310,3 +310,5 @@ Aggiornato il 29/12/2026 (Joi 6.9.3) sul branch `claude/wizardly-volta-3v2388`; 
 - **Punti aperti:** vg nel sonno conta solo con più di dieci ricordi circa, e che i legami siano migliori non è dimostrato; l'agente dell'iniziativa ha imparato da persone simulate; «ricordami di mandarti…» non viene girato dal punto di vista di Joi; nessuna notifica a pagina chiusa.
 - **Dati di prova consumati:** scene B della memoria prospettica; 28 chat di prova di Multi-Session Chat (semi 6930 e 6931 di `prove/estrai_conv.py`).
 - **Memoria del computer:** pagina aperta più tre simulazioni del corpo hanno esaurito i 16 GB durante una ricarica; le prove del corpo vanno fatte senza browser, o due alla volta al massimo.
+- **Difetti trovati dopo la consegna, ancora da correggere:** `cpp/varianti.hpp` alterna spesso due sole forme (sceglie i pezzi meno usati, non le frasi); «tra 20 minuti» può arrivare fino a 59 secondi prima; il mazzo delle frasi fisse può ripetere l'ultima al cambio di mazzo.
+- **Prova senza vg:** `moduli693/prove/senza_vg/ESITO.md`. Una lista fa lo stesso lavoro di vg con metà del modulo. Togliere vg dalla pagina lo decide l'utente, che l'aveva chiesto.

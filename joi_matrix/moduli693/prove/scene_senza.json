@@ -1,0 +1,75 @@
+[
+ {
+  "nome": "fisse",
+  "passi": [
+   "Buongiorno Joi",
+   "Ti voglio bene",
+   "Mi annoio",
+   "Sei bellissima",
+   "Buonanotte Joi",
+   "Buongiorno Joi",
+   "Ti voglio bene",
+   "Mi annoio",
+   "Sei bellissima",
+   "Buonanotte Joi",
+   "Buongiorno Joi",
+   "Ti voglio bene",
+   "Mi annoio",
+   "Sei bellissima",
+   "Buonanotte Joi",
+   "Buongiorno Joi",
+   "Ti voglio bene",
+   "Mi annoio",
+   "Sei bellissima",
+   "Buonanotte Joi",
+   "Buongiorno Joi",
+   "Ti voglio bene",
+   "Mi annoio",
+   "Sei bellissima",
+   "Buonanotte Joi",
+   "Buongiorno Joi",
+   "Ti voglio bene",
+   "Mi annoio",
+   "Sei bellissima",
+   "Buonanotte Joi",
+   "Buongiorno Joi",
+   "Ti voglio bene",
+   "Mi annoio",
+   "Sei bellissima",
+   "Buonanotte Joi",
+   "Buongiorno Joi",
+   "Ti voglio bene",
+   "Mi annoio",
+   "Sei bellissima",
+   "Buonanotte Joi"
+  ]
+ },
+ {
+  "nome": "impegni ripetuti",
+  "passi": [
+   "Ricordami di comprare il latte domani alle 10",
+   "Ricordami di chiamare il medico domani alle 11",
+   "Ricordami di pagare la bolletta domani alle 12",
+   "Ricordami di annaffiare le piante domani alle 13",
+   "Ricordami di portare fuori il cane domani alle 14",
+   "Ricordami di spedire il pacco domani alle 15",
+   "Ricordami di prenotare il treno domani alle 16",
+   "Ricordami di lavare la macchina domani alle 17"
+  ]
+ },
+ {
+  "nome": "chiacchierata libera",
+  "passi": [
+   "Ciao, sono tornato adesso dal lavoro",
+   "Oggi è stata una giornata lunga",
+   "Ho litigato con un collega",
+   "Stasera cucino la pasta al forno",
+   "Tu che cosa fai quando sono via?",
+   "Mi consigli un film?",
+   "Domani vado a trovare mia nonna",
+   "Mi sento un po’ solo",
+   "Che cos’è la fotosintesi?",
+   "Grazie, sei gentile"
+  ]
+ }
+]
