@@ -13,7 +13,7 @@
       else if (q.battito) { const k = await conta(); await p.evaluate(() => JoiModuli.battito()); ultimi = await detti(k); r.passi.push({ battito: 1, r: ultimi }); }
       else if (q.sonno) r.passi.push({ sonno: await p.evaluate(() => JoiModuli.sonno()) });
       else if (q.nuova) { await p.click('#btnMenu').catch(() => 0); await p.evaluate(() => document.getElementById('btnNewConv').click()); r.passi.push(q); }
-      else if (q.ricarica) { await p.waitForTimeout(1500); const t = Date.now(); await p.reload({ timeout: 900000 }); await pronta(); await p.waitForTimeout(3000); ultimi = (await detti(0)).slice(-2); r.passi.push({ ricarica: Math.round((Date.now() - t) / 1000) + ' s', r: ultimi }); }
+      else if (q.ricarica) { await p.waitForTimeout(1500); const t = Date.now(); await p.reload({ timeout: 900000 }); await pronta(); await p.waitForTimeout(12000); /* il battito dei promemoria è ogni 10 s */ ultimi = (await detti(0)).slice(-2); r.passi.push({ ricarica: Math.round((Date.now() - t) / 1000) + ' s', r: ultimi }); }
       else if (q.js) { const v = await p.evaluate(q.js); r.passi.push({ js: q.js.slice(0, 80), v }); ultimi = [String(typeof v === 'object' ? JSON.stringify(v) : v)]; }
       else if (q.attesa) { const ok = new RegExp(q.attesa, 'i').test(ultimi.join(' ¶ ')); r.passi.push({ attesa: q.attesa, ok }); }
       else if (q.mai) { const ok = !new RegExp(q.mai, 'i').test(ultimi.join(' ¶ ')); r.passi.push({ mai: q.mai, ok }); }

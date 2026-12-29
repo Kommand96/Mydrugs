@@ -53,9 +53,11 @@ Le ultime due righe sono la misura pulita (`prove/problema_frasi.tsv`, liste `ci
 
 Quando le due letture sono d'accordo Joi non pesca più una correzione scritta per un altro fatto: usa le frasi `brutta` (quasi certa) e `brutta_forse` («Forse ho capito male, ma…») di `dati/frasi_b.txt`, che dicono il disaccordo senza inventare che cosa è successo. Corretto anche un errore: per certe strade il cancello guardato era quello del messaggio precedente.
 
-**Dopo la prova cieca** ho corretto quindi quattro cose: le domande non rivolte a Joi, il modo di ridire ciò che piace, le frasi prese per problematiche, le risposte a quelle problematiche davvero. La prova non è stata rivotata: sulle stesse 89 battute, @BIS@
+**Dopo la prova cieca** ho corretto quindi quattro cose: le domande non rivolte a Joi, il modo di ridire ciò che piace, le frasi prese per problematiche, le risposte a quelle problematiche davvero. La prova non è stata rivotata: sulle stesse 89 battute, 83 risposte hanno lo stesso tipo e argomento di prima (le parole cambiano, perché le frasi si pescano a caso) e 6 no: due non danno più per scontato un fatto mai detto, una risposta buona è peggiorata («ma fille… a laissé tomber les œufs» presa per problematica), le altre tre restano deboli.
 
-**Memoria del computer:** come la 6.9.3. Circa 7 GB all'apertura, 6 dopo, fino a 8,2 GB dopo aver parlato in tutte e sette le lingue nella stessa seduta.
+**Controlli sulla pagina definitiva** (stessa impronta di quella consegnata): 404 frasi di riferimento, 0 delle 275 risposte protette (crisi, dosi, salute, conoscenze) cambiate rispetto alla 6.9.3 e 13 delle altre 129; scene 160 verifiche su 163, 0 errori della pagina. Le tre rosse sono dichiarate fra i limiti. Promemoria scaduto a pagina chiusa: compare entro un secondo dalla riapertura, 3 volte su 3; dopo una ricarica, entro 10 secondi.
+
+**Memoria del computer:** come la 6.9.3. Circa 7 GB all'apertura, 6 dopo, fino a 8,2 GB dopo aver parlato in tutte e sette le lingue nella stessa seduta. Ricaricare la stessa scheda (F5) arriva a 10,7 GB per qualche istante, perché la pagina vecchia e la nuova convivono: con 16 GB e altri programmi aperti il browser può chiudere la scheda. Meglio chiuderla e riaprirla.
 
 ## Limiti
 - Ha votato una persona sola, l'autore delle modifiche; lo stile delle frasi nuove si riconosce, quindi la prova è cieca solo in parte. Le conversazioni nelle sei lingue diverse dall'inglese sono tradotte da un programma; le frasi non sono riviste da madrelingua.
