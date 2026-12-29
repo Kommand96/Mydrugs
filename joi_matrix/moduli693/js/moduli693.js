@@ -5,7 +5,7 @@
  * Misure e limiti: moduli693/LEGGIMI.md. */
 (function (root) {
   'use strict';
-  const LG = ['it', 'en', 'es', 'fr', 'de', 'nl', 'pt'], CFG = { attivo: true, domande: true, pensieri: true, promemoria: true, mosca: true, battito: 30000, tardi: 5, pena: .1, dose: .05, forza: 0 };
+  const LG = ['it', 'en', 'es', 'fr', 'de', 'nl', 'pt'], CFG = { attivo: true, domande: true, pensieri: true, promemoria: true, mosca: true, battito: 10000, tardi: 5, pena: .1, dose: .05, forza: 0 };
   const S = { pensiero: null, pensati: [], vigilie: [], ultimo: 0, lingua: 'it', giudizi: 0, frasi: 0, domande: 0, sogni: 0, notte: '', ultimaAzione: 0, novita: null, sessione: true, pausa: 0 }; let M = null, inCorso = null, salvato = null, ag = -1, N = null, W = null, X = null, sorte = Math.random, errore = null, timer = null;
   // ---------- caricamento ----------
   const byte = o => o instanceof Uint8Array ? o : o && typeof o === 'object' ? Uint8Array.from(Object.values(o)) : null;
@@ -37,12 +37,13 @@
   /** torna la risposta se il messaggio riguarda un promemoria (o «basta domande»); gli eventi raccontati li registra in silenzio */
   function prima(testo, l, rel) {
     S.risposta = 0; S.detta = false; S.evento = false; if (!CFG.attivo || !M || !LG.includes(l)) return null; const o = ora(), fissa = rel && /minore|scorda/.test(rel.atto || ''); if (rel && /scorda/.test(rel.atto || '')) return null;
-    const att = c('c_attesa'), b0 = c('c_basta'); S.att = att; S.risposta = c('c_leggi', testo, l, o); if (fissa) return null;
-    const E = t('p_leggi', testo, l, o).split('\x1d'), che = E[0], R = che === 'quando' ? [] : righe(E[1]), r = R[0], a = s => { S.detta = true; return { atto: 'promemoria', testo: s, modulo693: true }; };
+    const att = c('c_attesa'), b0 = c('c_basta'); S.att = att; S.risposta = c('c_leggi', testo, l, o); if (fissa && rel.atto !== 'relazione_minore') return null;   // chi dice la sua età in un promemoria: prima la risposta fissa, poi il promemoria
+   
+    const E = t('p_leggi', testo, l, o).split('\x1d'), che = E[0], R = che === 'quando' ? [] : righe(E[1]), r = R[0], a = s => { S.detta = true; return fissa ? { ...rel, testo: rel.testo + ' ' + s } : { atto: 'promemoria', testo: s, modulo693: true }; };
     S.evento = che === 'evento'; if (che === 'quando') return a(dici('quando', l, { x: E[1] })); if (che === 'vuoto') return a(dici('vuoto', l)); if (che === 'annullati') return a(dici('annullati', l)); if (che === 'elenco') return a(R.length ? dici('elenco', l, { x: R.map(r => r.x + (r.tipo < 2 ? ' (' + quando(r, l, o) + ')' : '')).join('; ') }) : dici('vuoto', l));
-    if (che === 'nuovo' && r) { let s = r.tipo === 3 ? dici('tema', l, { x: r.x }) : r.tipo === 2 ? dici('sess', l, { x: r.x }) : dici('preso', l, { x: r.x, q: quando(r, l, o) }); if (r.tipo === 0 && !S.nota) { S.nota = true; s += ' ' + dici('nota', l); } return a(s); }
+    if (che.startsWith('nuovo') && r) { let s = r.tipo === 3 ? dici('tema', l, { x: r.x }) : r.tipo === 2 ? dici('sess', l, { x: r.x }) : dici('preso', l, { x: r.x, q: quando(r, l, o) }); if (r.tipo === 0 && !S.nota) { S.nota = true; s += ' ' + dici('nota', l); } return a(s); }
     if (che === 'spostato' && r) return a(r.tipo === 1 ? dici('spostatoe', l, { q: quando(r, l, o) }) : dici('spostato', l, { x: r.x, q: quando(r, l, o) })); if (che === 'annullato' && r && r.tipo !== 1) return a(dici('annullato', l, { x: r.x })); if (che === 'fatto' && r && r.tipo !== 1) return a(dici('fatto', l));
-    if (c('c_basta') !== b0) return a(dici('basta', l)); if (att >= 0 && S.risposta === -2) return a(dici('rifiuto', l)); return null;
+    if (c('c_basta') !== b0) return a(dici('basta', l)); if (att >= 0 && S.risposta === -2 && !fissa) return a(dici('rifiuto', l)); return null;
   }
   /** nelle altre lingue, quando nessun modulo ha una risposta e la persona ha raccontato un impegno */
   const evento = l => M && S.evento && LG.includes(l) ? dici('evento', l) : null;
@@ -56,10 +57,10 @@
     const w = testo.trim().split(/\s+/).length, dom = /[?？]/.test(testo), out = CFG.promemoria && !d.triste ? scaduti(o, nuova, testo, l, false) : []; S.sessione = false;
     if (S.att >= 0 && S.risposta === 1 && w < 30 && root.JoiRelazione) ricorda(S.domanda, testo.trim(), l); 
     if (!out.length && nuova && !d.triste && CFG.promemoria) for (const r of righe(t('p_vicini', o, 1440))) if (!S.vigilie.includes(r.id) && Math.floor(r.creato / 1440) < Math.floor(o / 1440)) { S.vigilie.push(r.id); out.push({ tipo: 4, testo: dici('vigilia', LG.includes(r.l) ? r.l : l, { x: r.frase }) }); break; }
-    if (S.pausa > 0) S.pausa--; if (S.att >= 0 && S.risposta !== 1) S.pausa = S.risposta === -2 ? 6 : 3;   // a chi non vuole rispondere, o lascia cadere la domanda, per qualche turno non si chiede altro
+    if (S.pausa > 0) S.pausa--; if (S.att >= 0 && S.risposta !== 1) S.pausa = S.risposta === -2 ? 6 : 3; if (d.triste) S.pausa = Math.max(S.pausa, 4);   // a chi non vuole rispondere, o lascia cadere la domanda, per qualche turno non si chiede altro
     // l'agente: rispondere e basta, fare una domanda, raccontare un pensiero
-    const minore = !!(root.JoiRelazione && root.JoiRelazione._S.minore), q = CFG.domande ? c('c_scegli', testo, l, o, minore ? 1 : 0, sorte()) : -1, per = q >= 0 && c('c_pertinente'), basta = c('c_basta'), pens = S.pensiero && S.pensiero.l === l && CFG.pensieri && !(basta && o - basta < 43200), libera = S.pausa <= 0 && !out.length && !S.detta && !d.triste && !d.fisso && !/[?？]\s*["»”)]*\s*$/.test(risposta), am = 1 | (libera && q >= 0 ? 2 : 0) | (libera && pens ? 4 : 0);
-    const ris = S.ultimaAzione === 1 ? (S.risposta || -1) : S.ultimaAzione === 2 ? (!dom && w >= 2 ? 1 : -1) : 0; let a = c('i_turno', ag, dom ? 1 : 0, d.triste ? 1 : 0, Math.min(1, w / 20), ris, per ? 1 : 0, nov, pens ? 1 : 0, am, 1) % 1000; if (CFG.forza && (am | (CFG.forza === 1 && q >= 0 ? 2 : 0)) >> CFG.forza & 1) a = CFG.forza;   // forza: solo per le prove
+    const minore = !!(root.JoiRelazione && root.JoiRelazione._S.minore), q = CFG.domande ? c('c_scegli', testo, l, o, minore ? 1 : 0, sorte()) : -1, per = q >= 0 && c('c_pertinente'), basta = c('c_basta'), pens = S.pensiero && S.pensiero.l === l && CFG.pensieri && !(basta && o - basta < 43200), libera = (S.pausa <= 0 || CFG.forza) && !out.length && !S.detta && !d.triste && !d.fisso && !/[?？]\s*["»”)]*\s*$/.test(risposta), am = 1 | (libera && q >= 0 ? 2 : 0) | (libera && pens ? 4 : 0);
+    const ris = S.ultimaAzione === 1 ? (S.risposta || -1) : S.ultimaAzione === 2 ? (!dom && w >= 2 ? 1 : -1) : 0; let a = c('i_turno', ag, dom ? 1 : 0, d.triste ? 1 : 0, Math.min(1, w / 20), ris, per ? 1 : 0, nov, pens ? 1 : 0, am, 1) % 1000; if (CFG.forza && am >> CFG.forza & 1) a = CFG.forza;   // forza: solo per le prove
     c('i_fatto', a); S.ultimaAzione = a;
     S.risposta = 0; S.att = -1;
     if (a === 1) { const k = 'q_' + t('c_att', q); let s = dici(k, l); S.domanda = su(s); s = per ? su(s) : dici('ponte', l) + s; c('c_fatta', q, o); S.domande++; out.push({ tipo: 5, testo: s, domanda: true }); }

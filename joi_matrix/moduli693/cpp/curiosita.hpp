@@ -34,7 +34,7 @@ struct Curiosita {
   /** la domanda da fare adesso, o -1. forza: quanto l'energia della domanda scelta sta sotto quella media (per l'agente) */
   int scegli(const std::string& s, const std::string& lg, long ora, bool minore, float caso, bool* per = nullptr, float* info = nullptr) {
     if (basta && ora - basta < 30L * 1440) return -1; int l = qui_(lg.c_str()); auto P = parole(s); float H[16], S[16], z = 0, m = -1e9; entropie(H); std::vector<int> A;
-    for (int a = 0; a < 16; a++) { if (nota[a] != -1 || volte[a] >= 2 || (volte[a] && ora - chiesta[a] < 14L * 1440) || (minore && !strcmp(CU_ATT[a], "luogo"))) continue; A.push_back(a); S[a] = CU_TH[0] * H[a] + CU_TH[3] * pertinente(a, P, l); m = std::max(m, S[a]); }
+    for (int a = 0; a < 16; a++) { if (nota[a] != -1 || volte[a] >= 2 || (volte[a] && ora - chiesta[a] < 14L * 1440) || (minore && (!strcmp(CU_ATT[a], "luogo") || !strcmp(CU_ATT[a], "lavoro")))) continue; A.push_back(a); S[a] = CU_TH[0] * H[a] + CU_TH[3] * pertinente(a, P, l); m = std::max(m, S[a]); }
     if (A.empty()) return -1; for (int a : A) z += S[a] = std::exp(S[a] - m); float u = caso * z; int b = A.back(); for (int a : A) if ((u -= S[a]) <= 0) { b = a; break; } if (per) *per = pertinente(b, P, l); if (info) *info = H[b]; return b;
   }
   void fatta(int a, long ora) { attesa = a; chiesta[a] = ora; volte[a]++; fatte++; }

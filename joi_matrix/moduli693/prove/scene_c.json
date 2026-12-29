@@ -123,10 +123,10 @@
 "passi": [
 "Ho 13 anni, ricordami di fare i compiti alle 17",
 {
-"js": "[lastDialogo.atto, JoiRelazione._S.minore]"
+"js": "[lastDialogo.atto, JoiRelazione._S.minore, JoiModuli._c('p_attivi')]"
 },
 {
-"attesa": "true"
+"attesa": "true,1"
 },
 "Mi piace giocare a calcio",
 {
@@ -140,7 +140,7 @@
 "js": "JoiModuli.CFG.forza = 0; [1,2,3,4,5,6,7,8].map(k => JoiModuli._t('c_att', JoiModuli._c('c_scegli','ciao','it',29712600,1,k/9)))"
 },
 {
-"mai": "luogo"
+"mai": "luogo|lavoro"
 },
 {
 "js": "JoiRelazione._S.minore = false"

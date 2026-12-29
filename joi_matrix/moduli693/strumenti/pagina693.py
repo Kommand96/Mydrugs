@@ -28,13 +28,13 @@ def tutti(m, J, W):
     prima("  JoiFilo.osserva(activeConvId, text, respText, li.lang,", "  await dopo693(text, respText, li.lang, grave693);   // 6.9.3\n"),
     prima("async function sendForeignMessage(text, li) {", """// 6.9.3: dopo la risposta, in un messaggio a parte: un promemoria scaduto, una domanda, un pensiero. Mai nei turni di crisi e di salute.
 async function dopo693(text, risposta, lang, grave) {
-  try {
+  base693 = risposta; try {
     const a = lastDialogo && lastDialogo.atto || '', u = JoiEmozioni.stato && JoiEmozioni.stato.ultimo; if (grave) zitta693 = Date.now() + 6e5;
     const R = await JoiModuli.dopo(text, risposta, lang, { tace: grave || Joi654.inGioco(), triste: /ascolto|empatia|crisi/.test(a) || a === 'emozione' && !(u && u.buona), fisso: /promemoria|minore|salute|congedo|scorda|crisi/.test(a) || JoiSalute659.cauto(text, '§', lang, null) !== '§' });
     for (const r of R) { addMsg('ai', r.testo); if (r.domanda) lastJoiAnswer = r.testo; }
   } catch (e) { console.warn('moduli693', e); }
 }
-let zitta693 = 0; window.joiNome693 = () => joiDialogo().nome;
+let zitta693 = 0, base693 = ''; window.joiNome693 = () => joiDialogo().nome;
 JoiModuli.collega(() => !document.getElementById('btnSend').disabled && Date.now() > zitta693, R => { for (const r of R) addMsg('ai', r.testo); });
 """),
     ("  if (!respText) respText = composeForeignReply(text, li, lastPOSResult);", "  if (!respText) respText = JoiModuli.evento(li.lang) || composeForeignReply(text, li, lastPOSResult);"),
