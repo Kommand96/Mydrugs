@@ -27,6 +27,7 @@ struct Rete {      // in -> h -> h -> out, ReLU
 };
 struct CTCS {
   int nOmeo, nEst, nZ, nA, H; float dt = 1, gamma = .99f, eps = .3f, lrJ = 1e-3f, lrF = 1e-3f, drop = .1f; bool intero = false; Caso caso; std::vector<float> x0, scala, peso; Rete F, J;
+  std::vector<long> prove;      // se non e' vuoto: quante volte ha provato ogni azione; quando esplora sceglie fra le meno provate (aggiunta di Joi: con 10 azioni e poche ore una poteva restare mai provata)
   struct Passo { std::vector<float> z, z2; int a; }; std::vector<Passo> reg; size_t maxReg = 2048, ireg = 0;
   std::vector<float> a1, h1, a2, h2, t1, t2, m1, m2, d1, d2, e1, e2, xf, uf;
   static Caso conSeme(uint64_t s) { Caso c; c.seme(s); return c; }
@@ -48,7 +49,7 @@ struct CTCS {
   int scegli(const float* z, uint32_t ammesse, float* punti = nullptr, bool* esplora = nullptr) {
     std::vector<int> A; for (int a = 0; a < nA; a++) if (ammesse >> a & 1) A.push_back(a); if (A.empty()) return -1; std::vector<float> g(nZ), z2(nZ); valore(z, nullptr, nullptr, g.data()); int b = A[0]; float mb = INFINITY;
     for (int a : A) { dinamica(z, a, uf.data()); float s = 0; for (int i = 0; i < nZ; i++) { z2[i] = z[i] + uf[i] * dt; s += g[i] * uf[i]; } s += spinta(z2.data()); if (punti) punti[a] = s; if (s < mb) { mb = s; b = a; } }
-    bool e = caso.u() < eps; if (esplora) *esplora = e; return e ? A[caso.fra(A.size())] : b;
+    bool e = caso.u() < eps; if (esplora) *esplora = e; if (!e) return b; if (prove.empty()) return A[caso.fra(A.size())]; long m = prove[A[0]]; for (int a : A) m = std::min(m, prove[a]); std::vector<int> B; for (int a : A) if (prove[a] == m) B.push_back(a); return B[caso.fra(B.size())];
   }
   float perdF = 0, perdJ = 0;
   void passo(const float* z, int a, const float* z2) {      // un passo dell'algoritmo 1
@@ -62,7 +63,7 @@ struct CTCS {
     for (int i = 0; i < H; i++) { G[J.o4 + i] += au * h2[i] + at * t2[i]; d2[i] = a2[i] > 0 ? au * J.W3[i] * m2[i] : 0; e2[i] = a2[i] > 0 ? at * J.W3[i] * m2[i] : 0; } G[J.o5] += au;
     Rete::acc(G + J.o2, d2.data(), h1.data(), H, H); Rete::acc(G + J.o2, e2.data(), t1.data(), H, H); for (int i = 0; i < H; i++) G[J.o3 + i] += d2[i]; Rete::perT(J.W2, d2.data(), d1.data(), H, H); Rete::perT(J.W2, e2.data(), e1.data(), H, H); for (int i = 0; i < H; i++) { d1[i] = a1[i] > 0 ? d1[i] * m1[i] : 0; e1[i] = a1[i] > 0 ? e1[i] * m1[i] : 0; } Rete::acc(G, d1.data(), z, H, nZ); Rete::acc(G, e1.data(), f, H, nZ); for (int i = 0; i < H; i++) G[J.o1 + i] += d1[i];
   }
-  void impara(const float* z, int a, const float* z2) { Passo p{std::vector<float>(z, z + nZ), std::vector<float>(z2, z2 + nZ), a}; if (reg.size() < maxReg) reg.push_back(p); else { reg[ireg] = p; ireg = (ireg + 1) % maxReg; } passo(z, a, z2); }
+  void impara(const float* z, int a, const float* z2) { Passo p{std::vector<float>(z, z + nZ), std::vector<float>(z2, z2 + nZ), a}; if (!prove.empty()) prove[a]++; if (reg.size() < maxReg) reg.push_back(p); else { reg[ireg] = p; ireg = (ireg + 1) % maxReg; } passo(z, a, z2); }
   int ripassa(int n) { if (reg.empty()) return 0; for (int i = 0; i < n; i++) { auto& p = reg[caso.fra(reg.size())]; passo(p.z.data(), p.a, p.z2.data()); } return n; }
 };
 }

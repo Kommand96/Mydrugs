@@ -5,7 +5,7 @@
   class AgenteCTCS693 {
     constructor(M, { variabili, azioni, gamma = 0.95, eps = 0.3, nNeuroni = 128, lr = 1e-3, dropout = 0.1, seme = 693 }) {
       this.M = M; this.variabili = variabili; this.nOmeo = variabili.length; this.nZeta = this.nOmeo; this.azioni = azioni; this.nAzioni = azioni.length;
-      this.i = M._a_crea(this.nOmeo, 0, this.nAzioni, nNeuroni, seme, gamma, eps, lr, dropout); this._eps = eps;
+      this.i = M._a_crea(this.nOmeo, 0, this.nAzioni, nNeuroni, seme, gamma, eps, lr, dropout); this._eps = eps; M._a_equa(this.i);
       this.setPoint = Float64Array.from(variabili.map(v => v.setPoint)); this.scala = Float64Array.from(variabili.map(v => v.scala)); this.peso = Float64Array.from(variabili.map(v => v.peso));
       this.J = { avanti: z => { this._z(z); return M._a_valore(this.i); } };
     }
