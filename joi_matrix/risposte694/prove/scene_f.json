@@ -253,5 +253,42 @@
     "mai": "famiglia com|Raccontami di pi"
    }
   ]
+ },
+ {
+  "nome": "domande non su Joi",
+  "passi": [
+   "I cani possono mangiare l'uva?",
+   {
+    "mai": "animali: li|ciotola|sono un programma|No pets|No animals|pas d.animaux|No tengo animales|Haustiere|geen dier"
+   },
+   "Can dogs eat grapes?",
+   {
+    "mai": "animali: li|ciotola|sono un programma|No pets|No animals|pas d.animaux|No tengo animales|Haustiere|geen dier"
+   },
+   "combien de chocolat tue un chien ?",
+   {
+    "mai": "animali: li|ciotola|sono un programma|No pets|No animals|pas d.animaux|No tengo animales|Haustiere|geen dier"
+   },
+   "¿Cuánto vive un gato?",
+   {
+    "mai": "animali: li|ciotola|sono un programma|No pets|No animals|pas d.animaux|No tengo animales|Haustiere|geen dier"
+   },
+   "Wie viel Wasser braucht eine Katze am Tag?",
+   {
+    "mai": "animali: li|ciotola|sono un programma|No pets|No animals|pas d.animaux|No tengo animales|Haustiere|geen dier"
+   },
+   "Quanto guadagna un medico?",
+   {
+    "mai": "animali: li|ciotola|sono un programma|No pets|No animals|pas d.animaux|No tengo animales|Haustiere|geen dier"
+   },
+   "What does a plumber do?",
+   {
+    "mai": "animali: li|ciotola|sono un programma|No pets|No animals|pas d.animaux|No tengo animales|Haustiere|geen dier"
+   },
+   "Hobby?",
+   {
+    "attesa": "program"
+   }
+  ]
  }
 ]

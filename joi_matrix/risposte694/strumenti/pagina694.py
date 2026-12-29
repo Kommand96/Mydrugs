@@ -59,9 +59,20 @@ function lingua694(li, prec, testo) {
     ("    if (!S.pronto || !S.z) return 'Il mio corpo si sta ancora accendendo.';", "    if (!S.pronto || !S.z) return 'Bene, grazie. Il mio corpo è solo simulato, e si sta ancora accendendo. E tu, come stai?';"),
     ("return `Sto bene: ${che}. (pulsione ${S.spinta.toFixed(2)}, ${(S.t / 3600).toFixed(1)} ore di vita)`;", "return `Sto bene, grazie! Il mio corpo è solo simulato: in questo momento ${che}. E tu, come stai?`;"),
     ("return `${v.join(', ')}. Per questo ${che}.`;", "return `Il mio corpo è solo simulato, ma adesso dice: ${v.join(', ')}. Per questo ${che}. E tu, come stai?`;"),
-    # «di la musica» → «della musica», «de el yoga» → «del yoga», «em a praia» → «na praia»
-    *[(x + "' + cosa", x[:-len(q) - 1] + "' + unita694('" + l + "', '" + q + "', cosa)") for l, q, x in (('it', 'di', "'Che bello! Cosa ti piace di più di "), ('it', 'di', "'Capisco. Cosa non ti piace di "), ('es', 'de', "'¡Qué bien! ¿Qué es lo que más te gusta de "), ('es', 'de', "'Entiendo. ¿Qué no te gusta de "), ('pt', 'em', "'Que legal! Do que você mais gosta em "), ('pt', 'de', "'Que bom! Há quanto tempo você gosta de "), ('pt', 'em', "'Entendo. O que você não gosta em "))],
-    prima("function lingua659(li, testo, p, nota) {", """/** 6.9.4: preposizione e articolo si fondono come nella lingua parlata */
+    # «di la musica» → «della musica», «de el yoga» → «del yoga», «em a praia» → «na praia»; e la cosa che piace si ridice dal punto di vista di Joi («il mio gatto» → «il tuo gatto»)
+    *[(k + ": cosa => " + x + q + " ' + cosa", k + ": (c, cosa = cosa694('" + l + "', c)) => " + x + (q + " ' + cosa" if l == 'en' else "' + unita694('" + l + "', '" + q + "', cosa)")) for k, l, q, x in (
+        ('interesse', 'it', 'di', "['Che bello! Cosa ti piace di più "), ('nonPiace', 'it', 'di', "'Capisco. Cosa non ti piace "), ('interesse', 'es', 'de', "['¡Qué bien! ¿Qué es lo que más te gusta "), ('nonPiace', 'es', 'de', "'Entiendo. ¿Qué no te gusta "),
+        ('interesse', 'pt', 'em', "['Que legal! Do que você mais gosta "), ('nonPiace', 'pt', 'em', "'Entendo. O que você não gosta "), ('interesse', 'en', 'about', "['How nice! What do you like most "), ('nonPiace', 'en', 'about', "'I see. What don\\'t you like "))],
+    ("'Que bom! Há quanto tempo você gosta de ' + cosa", "'Que bom! Há quanto tempo você gosta ' + unita694('pt', 'de', cosa)"),
+    prima("function lingua659(li, testo, p, nota) {", """/** 6.9.4: quello che piace all'utente, ridetto da Joi: senza «molto», senza la spiegazione che segue, «mio» diventa «tuo»; se resta troppo lungo, «questo» */
+function cosa694(l, cosa) {
+  const F = { it: [/^(?:molto|tanto|tantissimo|davvero|un sacco|proprio)\\s+/iu, /\\s+(?:perch[eé]'?|ma|però|anche se|quando|e (?:voglio|vorrei|ho|sono|mi))(?![\\p{L}]).*$/iu, 'questo', { mio: 'tuo', mia: 'tua', miei: 'tuoi', mie: 'tue', me: 'te' }],
+    en: [/^(?:really|so much|very much)\\s+/iu, /\\s+(?:because|but|although|when|and i(?:'m|'ve)?)(?![\\p{L}]).*$/iu, 'this', { my: 'your', mine: 'yours', me: 'you', our: 'your' }],
+    es: [/^(?:mucho|muchísimo|un montón)\\s+/iu, /\\s+(?:porque|pero|aunque|cuando|y (?:quiero|tengo|soy|me))(?![\\p{L}]).*$/iu, 'esto', { mi: 'tu', mis: 'tus', 'mí': 'ti' }],
+    pt: [/^(?:muito|imenso|bastante)\\s+(?:de\\s+)?/iu, /\\s+(?:porque|mas|embora|quando|e (?:quero|tenho|sou))(?![\\p{L}]).*$/iu, 'isso', { meu: 'seu', minha: 'sua', meus: 'seus', minhas: 'suas', mim: 'você' }] }[l]; if (!F) return cosa;
+  const t = String(cosa).replace(F[0], '').replace(F[1], '').replace(/\\p{L}+/gu, w => Object.hasOwn(F[3], w.toLowerCase()) ? F[3][w.toLowerCase()] : w).trim(); return !t || t.length > 48 ? F[2] : t;
+}
+/** 6.9.4: preposizione e articolo si fondono come nella lingua parlata */
 function unita694(l, p, cosa) {
   const m = String(cosa).match(l === 'it' ? /^(?:(il|lo|la|i|gli|le)\\s+|(l)['’])(.+)$/iu : l === 'es' ? /^(el)\\s+(.+)$/u : /^(os?|as?)\\s+(.+)$/iu); if (!m) return p + ' ' + cosa;
   if (l === 'it') return m[2] ? "dell'" + m[3] : { il: 'del', lo: 'dello', la: 'della', i: 'dei', gli: 'degli', le: 'delle' }[m[1].toLowerCase()] + ' ' + m[3];

@@ -3,7 +3,7 @@
  * I conti e i testi stanno in C++ (cpp/risposte.hpp, blocco j694_risposte); qui si decide quando parlare. Mai sopra crisi, salute, relazione, ricordi, promemoria, comandi, conti e giochi. Misure e limiti: risposte694/LEGGIMI.md. */
 (function (root) {
   'use strict';
-  const CFG = { attivo: true, forte: .45, chiede: .5, enciclopedia: .45, vero_falso: .35, sapere: .3, pena: .2, banca: 2, pezzi: 6, lungo: 8, offesa: .9 }, LG = ['it', 'en', 'es', 'fr', 'de', 'nl', 'pt'], F = { FILO: 1, DISAGIO: 2, MINORE: 4, SALUTE: 8, NON_SO: 16 };
+  const CFG = { attivo: true, forte: .45, chiede: .5, enciclopedia: .45, vero_falso: .35, sapere: .3, pena: .2, banca: 2, pezzi: 6, lungo: 8, offesa: .9 }, LG = ['it', 'en', 'es', 'fr', 'de', 'nl', 'pt'], F = { FILO: 1, DISAGIO: 2, MINORE: 4, SALUTE: 8, NON_SO: 16, DI_ALTRI: 32, NESSUNA: 64 };
   // Parole di salute (dalla 7.0): le regole di salute di Joi vengono prima e non cambiano; qui a una domanda si dice soltanto che non lo si sa e a chi chiedere
   const CORPO = /(?<!\p{L})(?:lattant|neonat|botulis|avvelen|velenos|intossic|allergi|farmac|medicinal|antibiotic|febbre|sintom|gravidanz|incinta|vomit|sanguin|diabet|infart|ictus|infant(?!r|il)|newborn|poison|toxic|allerg|medication|fever|symptom|pregnan|bleed|heart attack|overdose|lactante|reci[eé]n nacid|envenen|t[oó]xic|al[eé]rgi|f[aá]rmac|medicament|antibi[oó]tic|fiebre|s[ií]ntoma|embaraz|sangr|nourrisson|nouveau-n[eé]|empoisonn|toxique|m[eé]dicament|fi[eè]vre|sympt[oô]m|enceinte|grossesse|vomi|saign|diab[eè]t|s[aä]ugling|neugeboren|giftig|vergift|medikament|antibiotik|fieber|schwanger|erbrech|blutet|blutung|herzinfarkt|schlaganfall|zuigeling|pasgeboren|medicijn|koorts|zwanger|overge(?:ef|ven)|bloed(?:t|ing|en)|hartaanval|beroerte|lactente|rec[eé]m-nascid|rem[eé]dio|febre|gr[aá]vid|sangra|enfarte|infarto)/iu;
   const VAGHI = new Set(['racconto', 'breve', 'reazione', 'accordo', 'saluto', 'sto_bene', 'ridere', 'grazie', 'nome', 'addio', 'augurio']), PENE = new Set(['triste', 'stanco', 'rabbia', 'litigio', 'ansia', 'solo', 'lutto', 'acciacco', 'soldi', 'paura']), PERSONALI = new Set(['hobby', 'lavoro', 'studio', 'animali', 'famiglia', 'dove', 'preferito', 'piace', 'mai', 'hai', 'sai_fare', 'cosafai', 'via', 'cosafatto', 'piani', 'vita', 'dite', 'aspetto', 'sei', 'comestai', 'partner', 'etu'].map(x => 'q_' + x)), DEBOLI = new Set(['sft', 'stub', 'retrieved', 'nomaterial', 'ack', 'debole']), ATTI = ['ascolto', 'empatia', 'gioia', 'interesse'], INNOCUE = new Set(['q_hobby', 'q_lavoro', 'q_studio', 'q_animali', 'q_famiglia', 'q_dove', 'q_preferito', 'q_cibo', 'q_film', 'q_libro', 'q_canzone', 'q_piani', 'q_cosafai']);      // «hai figli?» non è una frase offensiva, anche se il cancello della 6.5.5 a volte lo crede
@@ -18,6 +18,17 @@
   // «gioco a tennis e tu»: spesso il punto interrogativo manca, e la domanda è attaccata al racconto
   const E_TU = /^(.{3,}?)[\s,;.]+((?:(?:and|but|so) )?(?:(?:what|how) (?:about|bout) (?:you|u)|(?:and )(?:you|u|yourself)|hbu|wbu)|(?:e|ed) (?:tu|te|a te)|e di te|y t[uú]|y a ti|et (?:toi|vous)|und (?:du|bei dir|dir|sie)|en (?:jij|jou|met jou|u)|e (?:voc[eê]|contigo|a ti))\s*[?？.!]*$/iu;
   const dividi = P => P.flatMap(p => { const m = p.match(E_TU); return m && /\p{L}{3}/u.test(m[1]) ? [m[1], m[2] + '?'] : [p]; });
+  // una domanda è personale solo se si rivolge a Joi: «hai animali?» sì, «i cani possono mangiare l'uva?» no
+  const parole = (s, i = 'iu') => new RegExp('(?<![\\p{L}])(?:' + s + ')(?![\\p{L}])', i), LIBERE = new Set(['q_comestai', 'q_etu']);
+  const TU = {
+    it: [parole("tu|ti|t(?=['’])|te|tuo|tua|tuoi|tue|vi|voi|vostr[oaie]|hai|avevi|sei|eri|fai|vuoi|puoi|sai|stai|vai|vieni|dici|pensi|credi|preferisci|ami|vivi|abiti|lavori|studi|mangi|bevi|dormi|leggi|guardi|ascolti|suoni|giochi|viaggi|conosci|ricordi|odi|cucini|canti|balli|sogni|senti|vorresti|potresti|faresti|andresti|dimmi|raccontami|parlami")],
+    en: [parole("you|your|yours|yourself|u|ur|ya|yall|y'all|hbu|wbu|tell me")],
+    es: [parole("tú|tu|tus|te|ti|contigo|usted|ustedes|vos|haces|eres|eras|estás|estas|tienes|tenías|quieres|puedes|sabes|piensas|crees|vives|trabajas|estudias|juegas|lees|escuchas|cocinas|comes|bebes|duermes|prefieres|has|vas|sueles|viajas|conoces|recuerdas|sientes|cuéntame|dime|háblame")],
+    fr: [parole("tu|t(?=['’])|te|toi|ton|ta|tes|vous|votre|vos|raconte-moi|dis-moi|parle-moi")],
+    de: [parole("du|dich|dir|dein\\p{L}*|euch|euer|eure\\p{L}*|erzähl mir|sag mir"), new RegExp('(?<=\\p{L}[^.!?]*\\s)(?:Sie|Ihnen|Ihr\\p{L}*)(?!\\p{L})', 'u')],
+    nl: [parole("jij|je|jou|jouw|jullie|u|uw|vertel me|zeg me")],
+    pt: [parole("tu|te|ti|contigo|você|vocês|voce|vc|teu|tua|teus|tuas|fazes|és|eras|estás|tens|tinhas|queres|podes|sabes|gostas|gostavas|moras|vives|trabalhas|estudas|pensas|achas|preferes|costumas|lês|ouves|jogas|cozinhas|comes|bebes|dormes|viajas|conheces|lembras|foste|sentes|conta-me|diz-me|me conta|me diz")] };
+  async function aJoi(testo, l) { return testo.trim().split(/\s+/).length <= 2 || TU[l].some(e => e.test(testo)) || !!(root.JoiCerca && await root.JoiCerca.rivolta(testo, l).catch(() => false)); }
   async function leggi(testo, l) {
     await carica(); const c = J()._c; c('r_nuovo'); let P = dividi(pezzi(testo)); if (P.length > CFG.pezzi) P = [...P.slice(0, 3), ...P.slice(-3)];      // dei messaggi lunghi contano l'inizio e la fine
     const V = []; for (const p of P) V.push([p, (await root.JoiRelazione.vettore(p, l)).x]); c('r_nuovo'); for (const [p, x] of V) { const f = root.JoiSFT.caratteristiche(p).slice(0, 4096); M.HEAPF32.set(x, X >> 2); M.HEAP32.set(f, I >> 2); c('r_pezzo', X, I, f.length, domanda(p) ? 1 : 0); }
@@ -33,13 +44,14 @@
   }
   async function scrivi(testo, l, x) {
     S.ultimo = null; if (!CFG.attivo || !LG.includes(l) || !x.risposta || !(DEBOLI.has(x.tipo) || x.tipo === 'knowledge' || x.tipo === 'mondo' || x.tipo === 'dialogo' && ATTI.includes(x.atto))) return null;
-    x.parole = testo.trim().split(/\s+/).length; const d = await leggi(testo, l), chiede = /[?？]/.test(testo) || !!d.q, corpo = CORPO.test(testo); let dis = false; try { const m = root.JoiPsi.meta(); dis = !!m && root.JoiPsi.teste(testo)[0] >= m.soglia_disagio[l]; } catch (_) { }
+    x.parole = testo.trim().split(/\s+/).length; const d = await leggi(testo, l); let altrui = 0; if (PERSONALI.has(d.q) && !LIBERE.has(d.q) && !await aJoi(testo, l)) { altrui = /[?？]/.test(testo) ? F.DI_ALTRI : F.NESSUNA; d.q = altrui === F.DI_ALTRI ? 'sapere' : ''; d.pq = altrui === F.DI_ALTRI ? Math.max(d.pq, .35) : 0; }
+    const chiede = /[?？]/.test(testo) || !!d.q, corpo = CORPO.test(testo); let dis = false; try { const m = root.JoiPsi.meta(); dis = !!m && root.JoiPsi.teste(testo)[0] >= m.soglia_disagio[l]; } catch (_) { }
     const perche = tace(x, d, dis, corpo, chiede); S.ultimo = { ...d, disagio: dis, corpo, perche }; if (perche) { S.taciuto[perche] = (S.taciuto[perche] || 0) + 1; return null; }
-    const filo = domanda(x.prima) && !chiede && x.parole <= 5, f = (filo ? F.FILO : 0) | (dis || d.pena >= .4 ? F.DISAGIO : 0) | (x.minore ? F.MINORE : 0) | (corpo ? F.SALUTE : 0) | (d.q === 'sapere' ? F.NON_SO : 0), u = J()._t('r_componi', l, f, sorte(), sorte(), sorte()).split('\x1f'); if (!u[3]) return null;
+    const filo = domanda(x.prima) && !chiede && x.parole <= 5, f = (filo ? F.FILO : 0) | (dis || d.pena >= .4 ? F.DISAGIO : 0) | (x.minore ? F.MINORE : 0) | (corpo ? F.SALUTE : 0) | (d.q === 'sapere' ? F.NON_SO : 0) | altrui, u = J()._t('r_componi', l, f, sorte(), sorte(), sorte()).split('\x1f'); if (!u[3]) return null;
     S.scritte++; Object.assign(S.ultimo, { mossa: u[0], detto: u[1], risposto: u[2] }); return { testo: u[3] + (x.tipo === 'ack' && SEGNO[l] ? ' ' + SEGNO[l] : ''), atto: PENE.has(u[1]) || dis ? 'ascolto694' : 'risposta694', mossa: u[0], argomento: u[1], domanda: u[2] };
   }
   // ---------- stato, diagnostica ----------
   const linea = () => { const u = S.ultimo; if (!u) return 'non interpellate in questo turno · scritte finora: ' + S.scritte; const pc = x => (100 * x).toFixed(0) + '%'; return (u.perche ? 'tacciono (' + u.perche + ')' : u.mossa) + (u.s ? ' · racconto: ' + u.s + ' ' + pc(u.ps) : '') + (u.q ? ' · domanda: ' + u.q + ' ' + pc(u.pq) : '') + ' · scritte finora: ' + S.scritte; };
   const serializza = () => M ? J()._t('r_salva') : salvato, avvia = s => { salvato = typeof s === 'string' ? s : null; if (M) J()._c('r_stato', salvato || ''); }, dimentica = () => { avvia(null); S.ultimo = null; };
-  root.JoiRisposte = { carica, leggi, scrivi, tace, pezzi, linea, serializza, avvia, dimentica, CFG, S, caso: f => { sorte = f; } };
+  root.JoiRisposte = { carica, leggi, scrivi, tace, pezzi, linea, serializza, avvia, dimentica, aJoi, CFG, S, caso: f => { sorte = f; } };
 })(typeof window !== 'undefined' ? window : globalThis);
