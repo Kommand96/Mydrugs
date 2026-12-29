@@ -1,0 +1,7 @@
+// Scene della memoria prospettica: legge righe «id \t lingua \t passo…», scrive che cosa Joi direbbe e quando. Uso: prospettiva_prova < righe.tsv     GPL-3.0.
+#include "../cpp/prospettiva.hpp"
+#include <iostream>
+#include <sstream>
+using namespace joi;
+int main(int n, char** v) { bool solo = n > 1; std::string r; const long T0 = giorni_da(2026, 12, 29) * 1440 + 600; while (std::getline(std::cin, r)) { std::stringstream f(r); std::string id, l, p; std::getline(f, id, '\t'); std::getline(f, l, '\t'); Prospettiva Q; long t = T0; std::string log; auto detti = [&](const std::vector<int>& V, long q) { for (int i : V) { auto* e = Q.di(i); std::string st; for (auto& x : e->stem) st += x + " "; std::cout << id << "\tdice\t" << e->tipo << "\t" << (e->tipo < 2 ? e->quando : q) - T0 / 1440 * 1440 << "\t" << e->etichetta << "\t" << st << "\t" << e->frase << "\n"; e->stato = DETTO; } };
+    while (std::getline(f, p, '\t')) { long q = t; bool s = false; if (p[0] == '@') { size_t k = p.find(' '); if (p[1] == 's') { q = t + 1440; s = true; } else q = t + atol(p.c_str() + 2); p = p.substr(k + 1); } detti(Q.scaduti(q, s, "", l), q); t = q; auto E = Q.leggi(p, l, t); std::cout << id << "\tpasso\t" << E.che << "\t" << E.id.size() << "\t" << p << "\n"; if (E.che == "niente" || E.che == "evento") detti(Q.scaduti(t, false, p, l), t); } if (!solo) detti(Q.scaduti(t + 60L * 1440, false, "", l), t + 60L * 1440); } }
