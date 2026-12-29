@@ -784,6 +784,15 @@ Cartella `sinergia70/` (`LEGGIMI.md`, `PROTOCOLLO.md`). Pagina ricavata dalla 6.
 - **I pollici insegnano** con la regola `contrasto_sfera` del prototipo.
 - Ancora aperto: più di una risposta su tre fuori luogo; le frasi sono poche e in una conversazione lunga si ripetono.
 
+## 27. Joi 6.9.4: risposte a tema
+
+Dettagli in `risposte694/LEGGIMI.md`. Parte dalla 6.9.2 con i moduli in C++ della 6.9.3 (`moduli693/LEGGIMI.md`), senza vg.
+
+- **Che cosa fa:** una rete riconosce fra 106 argomenti di che cosa parla ogni frase e che cosa si chiede a Joi; la risposta si compone con frasi scritte a mano in sette lingue. Prende il posto della banca di frasi e delle risposte di ripiego, mai di crisi, salute, relazione, ricordi e promemoria.
+- **Prova cieca:** voto medio 0,52 → 1,12 su 2 (+0,61 [0,37; 0,82]); risposte in cui Joi parla come una persona da 28 a 1 su 89; fatti dati per scontati invariati (4 → 5).
+- **Promemoria:** mai in anticipo, al più 59 secondi dopo.
+- **Peso:** circa 108 MB in meno, perché i testi della banca scartati non ci sono più.
+
 ## Ricostruire
 
 ```
@@ -827,6 +836,8 @@ python3 insieme691/strumenti/pagina691.py Joi_6_9_dinamica_dei_moduli_gpl-3.0.ht
 python3 relazione692/strumenti/pagina692.py Joi_6_9_1_cenni_e_ascolto_gpl-3.0.html Joi_6_9_2_relazione_gpl-3.0.html
 # Joi 7.0: il grafo di sinergia
 python3 sinergia70/strumenti/pagina700.py Joi_6_9_2_relazione_gpl-3.0.html Joi_7_0_sinergia_gpl-3.0.html
+# Joi 6.9.4: risposte a tema, dalla 6.9.2 (risposte694/LEGGIMI.md, «Ricostruire»)
+python3 risposte694/strumenti/pagina694.py Joi_6_9_2_relazione_gpl-3.0.html Joi_6_9_4_risposte_gpl-3.0.html <cartella con modulo, rete e banca>
 ```
 
 ## Licenze
@@ -859,4 +870,5 @@ python3 sinergia70/strumenti/pagina700.py Joi_6_9_2_relazione_gpl-3.0.html Joi_7
 - Letture dei cenni e dell'ascolto (6.9.1): nella pagina ci sono solo i pesi, addestrati sulle stesse fonti della 6.9 più GoEmotions (Apache 2.0) e MASSIVE di Amazon (CC BY 4.0); traduzioni OPUS-MT (CC BY 4.0). LanguageTool (LGPL 2.1) è servito solo come strumento di controllo e non è distribuito.
 - Relazione (6.9.2): nella pagina ci sono solo i pesi e le risposte scritte a mano. Addestramento e prove su R-U-A-Robot (MIT), Multi-Session Chat (MIT), INTIMA (CC BY 4.0), ai-girlfriend-chat-dataset (MIT), Hannah-Datasets (CC BY 4.0) e MASSIVE (CC BY 4.0); CompanionSafe (MIT) solo per cercare risposte dannose; traduzioni OPUS-MT (CC BY 4.0).
 - Grafo di sinergia (7.0): nella pagina ci sono solo i pesi e le frasi scritte a mano. Etichette e prove su WildChat (Allen AI, ODC-BY 1.0), Multi-Session Chat (MIT), INTIMA (CC BY 4.0), ai-girlfriend-chat-dataset (MIT), MKQA (CC BY-SA 3.0); traduzioni OPUS-MT (CC BY 4.0).
+- Risposte a tema (6.9.4): nella pagina ci sono solo i pesi e le frasi scritte a mano. Addestramento su Persona-Chat (MIT), SODA, Conversation Chronicles e Hannah-Datasets (CC BY 4.0), Mintaka (CC BY 4.0) e MKQA (CC BY-SA 3.0); prove su Multi-Session Chat (MIT); traduzioni OPUS-MT (CC BY 4.0). Emscripten (MIT), parti di musl (MIT) e libc++ (Apache 2.0 con eccezione LLVM) nel modulo compilato.
 - Le licenze della parte 6.4 restano quelle del README della 6.4.

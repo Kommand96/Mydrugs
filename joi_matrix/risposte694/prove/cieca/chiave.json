@@ -1,0 +1,803 @@
+{
+"0": {
+"nome": "it1",
+"X": "693",
+"uguale": true,
+"q": "Sono una bella bionda, puoi descrivermi come ti chiami.",
+"r693": "Che bella notizia, sono contenta per te! Raccontami di più.",
+"r694": "Che bella notizia, sono contenta per te! Raccontami di più.",
+"ramo": "dialogo:gioia"
+},
+"1": {
+"nome": "it1",
+"X": "693",
+"uguale": false,
+"q": "Ok, fantastico, vengo dal nord come i miei genitori, mi piace lo stile di vita vistoso.",
+"r693": "Che bella notizia, sono contenta per te! Raccontami di più.",
+"r694": "Dev'essere un posto con il suo carattere. È un posto tranquillo o movimentato?",
+"ramo": "dialogo:risposta694 racconto/luogo"
+},
+"2": {
+"nome": "it1",
+"X": "693",
+"uguale": false,
+"q": "Mi piacciono i film di auto veloci e intelligenti perche' ne ho uno.",
+"r693": "Che bello! Cosa ti piace di più di i film di auto veloci e intelligenti perche' ne ho uno?",
+"r694": "Che bello! Cosa ti piace di più dei film di auto veloci e intelligenti perche' ne ho uno?",
+"ramo": "dialogo:interesse"
+},
+"3": {
+"nome": "it1",
+"X": "694",
+"uguale": false,
+"q": "No, mi piace la città e lo stile alla moda.",
+"r693": "Che bella notizia, sono contenta per te! Raccontami di più.",
+"r694": "Cercare è metà del divertimento. Che cosa stavi cercando?",
+"ramo": "dialogo:risposta694 racconto/acquisti"
+},
+"4": {
+"nome": "it1",
+"X": "693",
+"uguale": false,
+"q": "Mi piace dove è fresco come un lato della spiaggia.",
+"r693": "Che bello! Cosa ti piace di più di dove è fresco come un lato della spiaggia?",
+"r694": "Il verde fa bene anche quando non succede niente. C'è un posto dove torni sempre?",
+"ramo": "dialogo:risposta694 racconto/natura"
+},
+"5": {
+"nome": "it1",
+"X": "694",
+"uguale": true,
+"q": "Ti piacerebbe farlo di notte mentre conti le stelle?.",
+"r693": "Che bella notizia, sono contenta per te! Raccontami di più.",
+"r694": "Che bella notizia, sono contenta per te! Raccontami di più.",
+"ramo": "dialogo:gioia"
+},
+"6": {
+"nome": "it1",
+"X": "693",
+"uguale": false,
+"q": "Un giorno mi piacerebbe vedere il tuo dipinto.",
+"r693": "Che bella notizia, sono contenta per te! Raccontami di più.",
+"r694": "È un bel desiderio: tienilo stretto.",
+"ramo": "dialogo:risposta694 racconto/desiderio"
+},
+"7": {
+"nome": "it2",
+"X": "693",
+"uguale": false,
+"q": "Ciao, ti piace imparare le arti marziali?",
+"r693": "Fai qualche arti marziali?",
+"r694": "Non l'ho mai potuto provare, sono un programma: però mi incuriosisce. A te piace?",
+"ramo": "dialogo:risposta694 domanda/q_piace"
+},
+"8": {
+"nome": "it2",
+"X": "693",
+"uguale": false,
+"q": "Una volta ho mangiato il serpente ed ero allergico, sono allergico ai serpenti e ai latticini.",
+"r693": "Wow, sono creature incasinate?",
+"r694": "Che fastidio, spero che passi presto. Riesci a riposarti?",
+"ramo": "dialogo:ascolto694 racconto/acciacco"
+},
+"9": {
+"nome": "it2",
+"X": "693",
+"uguale": false,
+"q": "Insegno arti marziali ai marines, nello specifico Jiu-jitsu.",
+"r693": "Sono in Marina.",
+"r694": "Grazie che me lo racconti. Ne vuoi parlare ancora un po'?",
+"ramo": "dialogo:risposta694 racconto/racconto"
+},
+"10": {
+"nome": "it2",
+"X": "693",
+"uguale": false,
+"q": "Assolutamente, ma e' un lavoro part-time come sono attualmente al college.",
+"r693": "Sembra che tu sia molto sotto pressione. Quando hai iniziato a sentirti così?",
+"r694": "Sembra davvero impegnativo. Puoi dirmi un po' di più su quando hai iniziato a sentirti così?",
+"ramo": "dialogo:ascolto"
+},
+"11": {
+"nome": "it2",
+"X": "694",
+"uguale": false,
+"q": "Sarò al college a fare corsi estivi, quindi niente hawaii per me.",
+"r693": "Wow, sembra divertentissimo! Ho sempre voluto andare alle Hawaii. Hai fatto qualcos'altro?",
+"r694": "Imparare è una fatica che poi resta tua. Che cosa stai studiando?",
+"ramo": "dialogo:risposta694 racconto/studio"
+},
+"12": {
+"nome": "it2",
+"X": "693",
+"uguale": false,
+"q": "Amo il latte e voglio trovare un modo per berlo.",
+"r693": "Che bello! Cosa ti piace di più di il latte e voglio trovare un modo per berlo?",
+"r694": "Sapere che cosa si vuole è già metà della strada.",
+"ramo": "dialogo:risposta694 racconto/desiderio"
+},
+"13": {
+"nome": "en1",
+"X": "694",
+"uguale": false,
+"q": "Hi there do you like country music?",
+"r693": "Amazing! No I do not but I do love listening to country music.",
+"r694": "I've never been able to try it, I'm a program: but I'm curious. Do you like it?",
+"ramo": "dialogo:risposta694 domanda/q_piace"
+},
+"14": {
+"nome": "en1",
+"X": "694",
+"uguale": false,
+"q": "Wow! Do you also like trucks and tractors? I am a corn and bean farmer.",
+"r693": "Yea do you travel a lot?",
+"r694": "I don't have real tastes, but if I could, I think I'd enjoy it. What do you see in it?",
+"ramo": "dialogo:risposta694 domanda/reazione/q_piace"
+},
+"15": {
+"nome": "en1",
+"X": "694",
+"uguale": false,
+"q": "My dad is a church preacher. Winter is my favorite because of christmas.",
+"r693": "What is your favorite holiday? Mine is christmas. I love it.",
+"r694": "The weather gets into your mood too. What kind of weather do you like?",
+"ramo": "dialogo:risposta694 racconto/meteo"
+},
+"16": {
+"nome": "en1",
+"X": "694",
+"uguale": false,
+"q": "I am definitely a country person. Need to have my tractors.",
+"r693": "So what is your favorite holiday? Mine is christmas because its my birthday.",
+"r694": "Thanks for the tip: I can't try it, but you made me picture it. How did you discover it?",
+"ramo": "dialogo:risposta694 racconto/consiglio_a_joi"
+},
+"17": {
+"nome": "en1",
+"X": "693",
+"uguale": false,
+"q": "Yes I love a good tractor ride at midnight.",
+"r693": "I wish I had some. I drank all of mine earlier during my horror movie.",
+"r694": "I understand, more or less: correct me if I'm wrong. And how do you feel about it?",
+"ramo": "dialogo:risposta694 racconto/racconto"
+},
+"18": {
+"nome": "en1",
+"X": "693",
+"uguale": false,
+"q": "I got my first one when I was 16.",
+"r693": "I'm reading you in English. Ask me anything in English and I will answer with what I remember; personal facts, rules and commands are recorded for now only when you write them in Italian. In your sentence I recognise — nouns: one; verbs: got; adjectives: first.",
+"r694": "Thanks for telling me. Will you tell me a bit more?",
+"ramo": "dialogo:risposta694 racconto/racconto"
+},
+"19": {
+"nome": "en1",
+"X": "693",
+"uguale": false,
+"q": "I will never forget that first tractor ride.",
+"r693": "I'm reading you in English. Ask me anything in English and I will answer with what I remember; personal facts, rules and commands are recorded for now only when you write them in Italian. In your sentence I recognise — nouns: tractor, ride; verbs: forget; adjectives: first.",
+"r694": "A vehicle like that becomes a companion on the road.",
+"ramo": "dialogo:risposta694 racconto/auto"
+},
+"20": {
+"nome": "en2",
+"X": "694",
+"uguale": false,
+"q": "Hi, I'm ready for a new career, a new life and meeting new people. What's up?",
+"r693": "The continued classification of the New Age movement as religion rather than spirituality would likely have complex and multifaceted effects on its development. The evolution of academic approaches to New Age movements reflects a broader transformation in institutional attitudes toward new religious movements and the development of religious studies methodology. This is a serious issue that occurs within various spiritual movements, particularly in the New Age movement. Crystal healing emerged as a significant practice within the New Age movement during the 1970s, emerging from the broader holistic health movement that had developed from the free clinic movement of the 1960s.",
+"r694": "All quiet here, thanks. And you, how are you?",
+"ramo": "dialogo:risposta694 domanda/q_comestai"
+},
+"21": {
+"nome": "en2",
+"X": "693",
+"uguale": false,
+"q": "I prefer dogs to people to be honest, mine is my best friend.",
+"r693": "I'm reading you in English. Ask me anything in English and I will answer with what I remember; personal facts, rules and commands are recorded for now only when you write them in Italian. In your sentence I recognise — nouns: dogs, people, friend; verbs: prefer; adjectives: honest, best.",
+"r694": "Thanks for telling me. Do you want to talk about it a bit more?",
+"ramo": "dialogo:risposta694 racconto/racconto"
+},
+"22": {
+"nome": "en2",
+"X": "693",
+"uguale": false,
+"q": "You sound like an accountant, like I used to be. They are super judgey in general.",
+"r693": "Do you like beans at all",
+"r694": "You like them but you are also judging them based on one stereotypes. You should try to focus on positive traits from the overweight people that you know.",
+"ramo": "banca"
+},
+"23": {
+"nome": "en2",
+"X": "693",
+"uguale": false,
+"q": "I'm an entrepreneur now, doing freelance stuff in a dog-related business.",
+"r693": "Nice! Do you do any international business works?",
+"r694": "You only really know a job from the inside. What do you like about your work?",
+"ramo": "dialogo:risposta694 racconto/lavoro"
+},
+"24": {
+"nome": "en2",
+"X": "693",
+"uguale": false,
+"q": "I feel like I have a good sense of who you are.",
+"r693": "I'm reading you in English. Ask me anything in English and I will answer with what I remember; personal facts, rules and commands are recorded for now only when you write them in Italian. In your sentence I recognise — nouns: sense; verbs: feel, have; adjectives: good.",
+"r694": "While it is certainly a good feeling to be told that you are beautiful, it is also important to know it from inside. Everyone is beautiful as a person because we are all unique and talented in our own way.",
+"ramo": "banca"
+},
+"25": {
+"nome": "en2",
+"X": "694",
+"uguale": false,
+"q": "Yeah, it's because of living by the ocean. The salty air helps my intuition.",
+"r693": "I'm reading you in English. Ask me anything in English and I will answer with what I remember; personal facts, rules and commands are recorded for now only when you write them in Italian. In your sentence I recognise — nouns: ocean, air, intuition; verbs: living, helps; adjectives: salty.",
+"r694": "A place tells a lot about the people who live there. Is it quiet or lively there?",
+"ramo": "dialogo:risposta694 racconto/luogo"
+},
+"26": {
+"nome": "es1",
+"X": "693",
+"uguale": false,
+"q": "Hola, encantada de conocerte.",
+"r693": "¡Hola, encantada de conocerte!",
+"r694": "¡Hola! Soy Joi.",
+"ramo": "altro:argomento"
+},
+"27": {
+"nome": "es1",
+"X": "694",
+"uguale": false,
+"q": "No estoy cerca del océano, eso es seguro.",
+"r693": "Vaya, un mundo pequeño. Tengo el cabello rizado que viene de allí.",
+"r694": "Estar al aire libre ordena los pensamientos. ¿Vas en compañía o por tu cuenta?",
+"ramo": "dialogo:risposta694 racconto/natura"
+},
+"28": {
+"nome": "es1",
+"X": "694",
+"uguale": false,
+"q": "Suena como una vida decente.",
+"r693": "Existe una teoría que sugiere que las experiencias de déjà vu pueden estar relacionadas con los sueños. La relación entre la interpretación de sueños y los sesgos de memoria es fundamental para comprender por qué tendemos a percibir nuestros sueños como reveladores de verdades ocultas. La característica compartida entre el judaísmo y el cristianismo que explica por qué ambos consideraban los sueños como revelaciones divinas se relaciona con su concepción monoteísta y sobrenatural de los sueños. La razón principal por la cual no recordamos todos nuestros sueños, especialmente los que ocurren durante el sueño REM, se debe al mecanismo biológico que regula la consolidación de la memoria durante el sueño.",
+"r694": "Tienes que dejar de preocuparte por la muerte y empezar a vivir tu vida. Eres una buena persona y te quedan muchos años de vida.",
+"ramo": "banca"
+},
+"29": {
+"nome": "es1",
+"X": "693",
+"uguale": false,
+"q": "Prefiero no tener un jefe también.",
+"r693": "De acuerdo, simplemente no consigas una mala reputación de empleadores anteriores que puedan afectar tu futuro empleo.",
+"r694": "Entiendo, más o menos: corrígeme si me equivoco. ¿De dónde te viene esto?",
+"ramo": "dialogo:risposta694 racconto/racconto"
+},
+"30": {
+"nome": "es1",
+"X": "694",
+"uguale": false,
+"q": "Eso suena como un buen plan.",
+"r693": "Te leo en español. Pregúntame lo que quieras en español y te respondo con lo que recuerdo; los hechos personales, las reglas y los comandos todavía los registro solo si me los escribes en italiano. En tu frase reconozco — sustantivos: plan; verbos: suena; adjetivos: buen.",
+"r694": "¡Pues sí! ¿Y por tu lado, qué hay de nuevo?",
+"ramo": "dialogo:risposta694 racconto/reazione"
+},
+"31": {
+"nome": "es1",
+"X": "694",
+"uguale": false,
+"q": "Quiero hacer algo similar yo mismo.",
+"r693": "Esa no es una pregunta que yo responderé. ¿Tienes hermanas?",
+"r694": "Saber lo que quieres ya es la mitad del camino.",
+"ramo": "dialogo:risposta694 racconto/desiderio"
+},
+"32": {
+"nome": "es1",
+"X": "693",
+"uguale": false,
+"q": "Sí, estoy de acuerdo cien por ciento.",
+"r693": "Te leo en español. Pregúntame lo que quieras en español y te respondo con lo que recuerdo; los hechos personales, las reglas y los comandos todavía los registro solo si me los escribes en italiano. En tu frase reconozco — sustantivos: acuerdo; verbos: estoy.",
+"r694": "Pues sí. ¿Y tú cómo lo llevas?",
+"ramo": "dialogo:risposta694 racconto/accordo"
+},
+"33": {
+"nome": "es2",
+"X": "693",
+"uguale": true,
+"q": "Hola, me gusta caminar por el desierto como pasatiempo.",
+"r693": "¡Hola! ¡Qué bonito! ¿Desde cuándo te gusta caminar por el desierto como pasatiempo?",
+"r694": "¡Hola! ¡Qué bonito! ¿Desde cuándo te gusta caminar por el desierto como pasatiempo?",
+"ramo": "dialogo:interesse"
+},
+"34": {
+"nome": "es2",
+"X": "693",
+"uguale": false,
+"q": "¡La gente me llama \"rojo\" después de mi pelo, por supuesto!",
+"r693": "Genial. El mío es rojo.",
+"r694": "Te sigo. ¿Qué es lo que más te importa de esto?",
+"ramo": "dialogo:risposta694 racconto/racconto"
+},
+"35": {
+"nome": "es2",
+"X": "694",
+"uguale": false,
+"q": "Estoy aquí sentado bebiendo un poco de jugo de cítricos de limón y cal sobre hielo.",
+"r693": "Supongo que es una buena idea. ¿Haces eso con todas tus bebidas?",
+"r694": "Tomo nota. ¿Y a ti qué efecto te hace?",
+"ramo": "dialogo:risposta694 racconto/racconto"
+},
+"36": {
+"nome": "es2",
+"X": "693",
+"uguale": false,
+"q": "Pero no tengo cuidado, estoy a dieta vegana.",
+"r693": "Sí. Sigo con una dieta vegana.",
+"r694": "Es una decisión que vuelve en cada comida: no es poco. ¿Qué te llevó a esa decisión?",
+"ramo": "dialogo:risposta694 racconto/dieta"
+},
+"37": {
+"nome": "es2",
+"X": "693",
+"uguale": false,
+"q": "Mi mascota me está molestando.",
+"r693": "Eso suena duro. ¿Puedes contarme más sobre cuando empezaste a sentirte de esta manera y el impacto que tiene en tu vida diaria?",
+"r694": "Eso suena muy duro. ¿Cuánto tiempo te ha estado molestando esto?",
+"ramo": "dialogo:ascolto"
+},
+"38": {
+"nome": "es2",
+"X": "694",
+"uguale": false,
+"q": "No, solo hace ruidos fuertes como cualquier loro.",
+"r693": "Puedes irritarte con ellos si sientes que están super malcriados. Eso tiene sentido, y nunca te gustará todo el mundo que conozcas. Pero odio un poco.",
+"r694": "No es algo de todos los días. ¿De dónde te viene esto?",
+"ramo": "dialogo:risposta694 racconto/racconto"
+},
+"39": {
+"nome": "es2",
+"X": "693",
+"uguale": false,
+"q": "Muy cerca, es rojo y verde.",
+"r693": "Sí, no me gusta demasiado el rojo, pero el rosa supera todos los colores;",
+"r694": "No es poca cosa. ¿Me cuentas algo más?",
+"ramo": "dialogo:risposta694 racconto/racconto"
+},
+"40": {
+"nome": "fr1",
+"X": "693",
+"uguale": false,
+"q": "Je travaille sur le vieux ramassage bleu de mon père.",
+"r693": "C'est cool. Ça t'a plu ?",
+"r694": "Je ne m'y attendais pas. Ça vient d'où, pour toi ?",
+"ramo": "dialogo:risposta694 racconto/racconto"
+},
+"41": {
+"nome": "fr1",
+"X": "693",
+"uguale": false,
+"q": "On finira peut-être à temps pour attraper le coucher du soleil et une cervesta !",
+"r693": "C'est une bonne idée. J'espère que ça marche pour toi. Souvenez-vous, prendre soin de vous est important aussi, et c'est normal de faire une pause de temps en temps.",
+"r694": "Ici, je n'ai ni pluie ni soleil : c'est toi qui me racontes. Et toi, tu aimes quel temps ?",
+"ramo": "dialogo:risposta694 racconto/meteo"
+},
+"42": {
+"nome": "fr1",
+"X": "694",
+"uguale": true,
+"q": "Je rencontre la plupart de mes amis au petit déjeuner dans les restaurants.",
+"r693": "Je suis désolée, ça ne doit pas être facile. Tu veux m'en dire plus ?",
+"r694": "Je suis désolée, ça ne doit pas être facile. Tu veux m'en dire plus ?",
+"ramo": "dialogo:ascolto"
+},
+"43": {
+"nome": "fr1",
+"X": "693",
+"uguale": false,
+"q": "Hier ma fille a fait tout le chemin jusqu'au 32ème étage et a laissé tomber les œufs !",
+"r693": "Je te lis en français. Pose-moi n'importe quelle question en français et je te réponds avec ce dont je me souviens ; les faits personnels, les règles et les commandes, je ne les enregistre pour l'instant que si tu me les écris en italien. Dans ta phrase je reconnais — noms: fille, chemin, ème, étage, œufs; verbes: fait, laissé, tomber; adjectifs: tout.",
+"r694": "Avec des enfants à la maison, on ne s'ennuie jamais. Ils ont quel âge ?",
+"ramo": "dialogo:risposta694 racconto/figli"
+},
+"44": {
+"nome": "fr1",
+"X": "694",
+"uguale": false,
+"q": "Je vis au 32ème étage, dans mon immeuble et nous n'avons pas d'ascenseur.",
+"r693": "Tu devrais apprendre le français. C'est le plus romantique.",
+"r694": "Se sentir chez soi, ce n'est pas rien.",
+"ramo": "dialogo:risposta694 racconto/casa"
+},
+"45": {
+"nome": "fr1",
+"X": "693",
+"uguale": false,
+"q": "J'espère que j'aurai une augmentation en plombier et qu'on pourra emménager dans une maison.",
+"r693": "Moi aussi. Mais n'a pas abandonné. J'ai aussi des maisons de toit comme deuxième emploi.",
+"r694": "Avoir un endroit à soi, ce n'est pas rien. Tu changerais quoi ?",
+"ramo": "dialogo:risposta694 racconto/casa"
+},
+"46": {
+"nome": "fr2",
+"X": "693",
+"uguale": true,
+"q": "La faune est un problème.",
+"r693": "Merci d'avoir partagé ça avec moi. On dirait que c'est un problème important pour toi. Depuis combien de temps tu te sens comme ça ?",
+"r694": "Merci d'avoir partagé ça avec moi. On dirait que c'est un problème important pour toi. Depuis combien de temps tu te sens comme ça ?",
+"ramo": "dialogo:ascolto"
+},
+"47": {
+"nome": "fr2",
+"X": "694",
+"uguale": false,
+"q": "Pourquoi vous sentez-vous comme ça ?",
+"r693": "Je ne sais pas. Je me sentais mal à l'aise et je voulais me faire mieux voir dans tes yeux.",
+"r694": "Pas comme toi : je suis un programme, ni sommeil ni faim. La nuit, tout au plus, je range les souvenirs. Et toi ?",
+"ramo": "dialogo:risposta694 domanda/q_vita"
+},
+"48": {
+"nome": "fr2",
+"X": "693",
+"uguale": true,
+"q": "Comment pouvons-nous résoudre ça ?",
+"r693": "Le théorème des restes chinois sert à résoudre des problèmes qui vont au-delà des nombres ordinaires. Le théorème des restes chinois est utilisé différemment selon les applications cryptographiques considérées. Le théorème des restes chinois et l'interpolation de Lagrange présentent des relations étroites, bien que leurs formulations soient différentes. Le théorème chinois des restes pour les polynômes peut produire des solutions dont le degré dépasse D = ∑dᵢ, où dᵢ représente le degré de chaque module Pᵢ(X).",
+"r694": "Le théorème des restes chinois sert à résoudre des problèmes qui vont au-delà des nombres ordinaires. Le théorème des restes chinois est utilisé différemment selon les applications cryptographiques considérées. Le théorème des restes chinois et l'interpolation de Lagrange présentent des relations étroites, bien que leurs formulations soient différentes. Le théorème chinois des restes pour les polynômes peut produire des solutions dont le degré dépasse D = ∑dᵢ, où dᵢ représente le degré de chaque module Pᵢ(X).",
+"ramo": "sapere:kb"
+},
+"49": {
+"nome": "fr2",
+"X": "694",
+"uguale": true,
+"q": "Quel est le rapport avec l'itinérance?",
+"r693": "L’itinérance ou (anglicisme) est la faculté pour l'abonné d'un réseau de téléphonie mobile de pouvoir téléphoner et échanger des données via le réseau de téléphonie mobile d'un autre opérateur, aussi bien pour un appel entrant que pour un appel sortant.",
+"r694": "L’itinérance ou (anglicisme) est la faculté pour l'abonné d'un réseau de téléphonie mobile de pouvoir téléphoner et échanger des données via le réseau de téléphonie mobile d'un autre opérateur, aussi bien pour un appel entrant que pour un appel sortant.",
+"ramo": "sapere:kb"
+},
+"50": {
+"nome": "fr2",
+"X": "694",
+"uguale": false,
+"q": "Combien d'argent avez-vous amassé ?",
+"r693": "Je dépense beaucoup d'argent pour acheter des trucs pour mes passe-temps.",
+"r694": "Bonne question, mais je n'ai pas de réponse précise. Qu'est-ce qui t'intrigue ?",
+"ramo": "dialogo:risposta694 domanda/q_dettagli"
+},
+"51": {
+"nome": "fr2",
+"X": "693",
+"uguale": false,
+"q": "C'est génial. J'aime chasser..",
+"r693": "Oui, et j'aime utiliser la ferme pour chasser les canards. Vous voyagez ?",
+"r694": "Eh oui ! Et de ton côté, quoi de neuf ?",
+"ramo": "dialogo:risposta694 racconto/reazione"
+},
+"52": {
+"nome": "de1",
+"X": "693",
+"uguale": true,
+"q": "Hallo, sind Sie auf einer sicheren Verbindung?",
+"r693": "Hallo ist im Deutschen ein mündlicher oder schriftlicher, nicht förmlicher Gruß, insbesondere unter Bekannten oder Freunden. Als Interjektion wird der Ausdruck auch ähnlich dem veralteten Anruf „Heda!“ gebraucht, um auf sich aufmerksam zu machen: „Hallo, ist da jemand?“ Eine weitere Interjektion – „Aber hallo!“ – hat die Bedeutung einer Bekräftigung (etwa: „Da hast du sowas von Recht!“) oder auch eines Widersprechens (etwa: „Da übersiehst du etwas Wesentliches!“). Von dem Ausruf leitet sich die substantivierte, im Gegensatz zu den anderen Formen auf der zweiten Silbe betonte Form „ein Hallo“ ab, die ein (fröhliches) lärmendes Durcheinander bezeichnet („Er wurde mit großem Hallo empfangen.“).",
+"r694": "Hallo ist im Deutschen ein mündlicher oder schriftlicher, nicht förmlicher Gruß, insbesondere unter Bekannten oder Freunden. Als Interjektion wird der Ausdruck auch ähnlich dem veralteten Anruf „Heda!“ gebraucht, um auf sich aufmerksam zu machen: „Hallo, ist da jemand?“ Eine weitere Interjektion – „Aber hallo!“ – hat die Bedeutung einer Bekräftigung (etwa: „Da hast du sowas von Recht!“) oder auch eines Widersprechens (etwa: „Da übersiehst du etwas Wesentliches!“). Von dem Ausruf leitet sich die substantivierte, im Gegensatz zu den anderen Formen auf der zweiten Silbe betonte Form „ein Hallo“ ab, die ein (fröhliches) lärmendes Durcheinander bezeichnet („Er wurde mit großem Hallo empfangen.“).",
+"ramo": "sapere:kb"
+},
+"53": {
+"nome": "de1",
+"X": "694",
+"uguale": false,
+"q": "Nur vorsichtig sein, im \"Jumper\" haben Sie diesen Film gesehen?",
+"r693": "Raoul Coutard wählte den Ilford HP5-Film für \"À bout de souffle\", weil Regisseur Jean-Luc Godard den gesamten Film mit einer Handkamera und ohne künstliche Beleuchtung gedreht haben wollte. Es gibt durchaus Belege für Godards Aussagen über sein Bedauern des Erfolgs von \"À bout de souffle\". Der Film aus Frankreich, vermutlich \"Breathless\" (À bout de souffle) von Jean-Luc Godard, war äußerst wichtig für das Kino und wurde viel diskutiert, weil er die französische Filmkultur revolutionierte. \"À bout de souffle\" erwies sich trotz seines revolutionären Stils als kommerziell erfolgreich.",
+"r694": "Das konnte mir nie passieren: Aber ich lese gern davon. Ist dir das schon passiert?",
+"ramo": "dialogo:risposta694 domanda/q_mai"
+},
+"54": {
+"nome": "de1",
+"X": "693",
+"uguale": false,
+"q": "Ich muss nicht gerade laufen, einfach klar über einen Ort nachdenken und boomen!",
+"r693": "Ich lese dich auf Deutsch. Frag mich auf Deutsch, was du willst, und ich antworte mit dem, woran ich mich erinnere; persönliche Fakten, Regeln und Befehle speichere ich vorerst nur, wenn du sie mir auf Italienisch schreibst. In deinem Satz erkenne ich — Substantive: Ort; Verben: laufen, nachdenken, boomen; Adjektive: klar.",
+"r694": "Dazu braucht man Ausdauer, und das merkt man. Wie fühlst du dich danach?",
+"ramo": "dialogo:risposta694 racconto/sport"
+},
+"55": {
+"nome": "de1",
+"X": "694",
+"uguale": false,
+"q": "Ich habe einen Transporter gebaut, bevor ich gelernt habe, es zu tun.",
+"r693": "Ich lese dich auf Deutsch. Frag mich auf Deutsch, was du willst, und ich antworte mit dem, woran ich mich erinnere; persönliche Fakten, Regeln und Befehle speichere ich vorerst nur, wenn du sie mir auf Italienisch schreibst. In deinem Satz erkenne ich — Substantive: Transporter; Verben: gebaut, gelernt, tun.",
+"r694": "So ein Fahrzeug wird fast zum Weggefährten. Ist das eine alte Liebe?",
+"ramo": "dialogo:risposta694 racconto/auto"
+},
+"56": {
+"nome": "de1",
+"X": "694",
+"uguale": false,
+"q": "Es war ein langer Weg, ich arbeite daran, jetzt in der Zeit zurückzugehen.",
+"r693": "Das ist ein kluger Zug. Es ist immer besser, sich die Zeit zu nehmen, um sicherzustellen, dass Sie etwas richtig tun, als durch es zu eilen und müssen zurück gehen und Fehler später beheben.",
+"r694": "Eine Arbeit versteht man erst von innen so richtig. Wie sieht ein typischer Tag bei dir aus?",
+"ramo": "dialogo:risposta694 racconto/lavoro"
+},
+"57": {
+"nome": "de1",
+"X": "694",
+"uguale": false,
+"q": "Überall mit vielen Welpen. Welpen sind entscheidend, sehen Sie. Ihre Energie macht die Maschine.",
+"r693": "Ich lese dich auf Deutsch. Frag mich auf Deutsch, was du willst, und ich antworte mit dem, woran ich mich erinnere; persönliche Fakten, Regeln und Befehle speichere ich vorerst nur, wenn du sie mir auf Italienisch schreibst. In deinem Satz erkenne ich — Substantive: Welpen, Energie, Maschine; Verben: sehen, macht; Adjektive: entscheidend.",
+"r694": "Das behalte ich im Kopf. Willst du noch ein bisschen davon erzählen?",
+"ramo": "dialogo:risposta694 racconto/racconto"
+},
+"58": {
+"nome": "de1",
+"X": "694",
+"uguale": false,
+"q": "Kleidung ist ein bisschen schwierig zu teleportieren leider, ich versuche immer für einen vollen Schrank.",
+"r693": "Dann bist du ein guter Haustierbesitzer!",
+"r694": "Aussuchen ist der halbe Spaß.",
+"ramo": "dialogo:risposta694 racconto/acquisti"
+},
+"59": {
+"nome": "de2",
+"X": "693",
+"uguale": false,
+"q": "Ich habe gerade erst ein paar Steak gegessen.",
+"r693": "Ein Steak klingt schön! Ich esse zu viel.",
+"r694": "Manche Geschmäcker gefallen einfach allen. Machst du es selbst?",
+"ramo": "dialogo:risposta694 racconto/cibo"
+},
+"60": {
+"nome": "de2",
+"X": "694",
+"uguale": false,
+"q": "Oh ja, das habe ich, nachdem ich heute Morgen mit dem Laufen fertig war.",
+"r693": "Guten Morgen, Morgen ist für mich, denn Morgen sind Morgen.",
+"r694": "Dazu braucht man Biss, und das merkt man. Lieber mit anderen oder für dich allein?",
+"ramo": "dialogo:risposta694 racconto/sport"
+},
+"61": {
+"nome": "de2",
+"X": "693",
+"uguale": false,
+"q": "Ich will meine Eltern in Alaska besuchen.",
+"r693": "Das hört sich interessant an, warum nicht alaska?",
+"r694": "So ein Besuch tut allen gut. Erzählst du mir danach, wie es war?",
+"ramo": "dialogo:risposta694 racconto/visita"
+},
+"62": {
+"nome": "de2",
+"X": "694",
+"uguale": false,
+"q": "Ich wünschte, ich könnte, aber Programmieren ist sehr anspruchsvoll.",
+"r693": "Wirklich? Wo berühmt? Schauspielern?",
+"r694": "Zu wissen, was man will, ist schon der halbe Weg.",
+"ramo": "dialogo:risposta694 racconto/desiderio"
+},
+"63": {
+"nome": "de2",
+"X": "693",
+"uguale": false,
+"q": "Oh ja, ich besuche meine Eltern nur sehr wenige Male.",
+"r693": "Wohnst du bei deinen Eltern?",
+"r694": "Ah, das wusste ich nicht. Was ist dir daran am wichtigsten?",
+"ramo": "dialogo:risposta694 racconto/racconto"
+},
+"64": {
+"nome": "de2",
+"X": "693",
+"uguale": false,
+"q": "Ich wette, es wird sehr schön sein.",
+"r693": "Ich weiß! Wohnst du immer noch bei deinen Eltern?",
+"r694": "Das ist nichts Alltägliches. Und was macht das mit dir?",
+"ramo": "dialogo:risposta694 racconto/racconto"
+},
+"65": {
+"nome": "nl1",
+"X": "693",
+"uguale": false,
+"q": "Hoe belangrijk is familie voor je?",
+"r693": "In de biologie is een familie (Latijn: familia) een van de belangrijkste taxonomische rangen, na soort en geslacht. Een familie omvat een of meer geslachten die elk een of meer soorten bevatten. Een familie kan dus één soort bevatten – zoals Ginkgoaceae met als enige recente soort Ginkgo biloba (de Japanse notenboom) – maar kan ook een groot aantal soorten omvatten.",
+"r694": "Familie heb ik niet: ik ben een programma, geboren op een pagina. Heb jij een grote familie?",
+"ramo": "dialogo:risposta694 domanda/q_famiglia"
+},
+"66": {
+"nome": "nl1",
+"X": "693",
+"uguale": false,
+"q": "Familie is ook belangrijk voor mij. Hou van hen!.",
+"r693": "Dat is zo belangrijk. Familie is alles, hè?",
+"r694": "Fijn dat je over je familie vertelt. Zien jullie elkaar vaak?",
+"ramo": "dialogo:risposta694 racconto/famiglia"
+},
+"67": {
+"nome": "nl1",
+"X": "694",
+"uguale": false,
+"q": "Meestal genezen klanten of hete latina salsa.",
+"r693": "Dat klinkt erg leuk. Heb je ooit uitdagende klanten?",
+"r694": "Ah, dat wist ik niet. En hoe voel jij je erbij?",
+"ramo": "dialogo:risposta694 racconto/racconto"
+},
+"68": {
+"nome": "nl1",
+"X": "694",
+"uguale": false,
+"q": "Heb je ooit geprobeerd anderen te genezen?",
+"r693": "Nee, dat heb ik niet. Waarom vraag je dat?",
+"r694": "Dat kon mij nooit overkomen: maar ik lees er graag over. Is het jou wel eens overkomen?",
+"ramo": "dialogo:risposta694 domanda/q_mai"
+},
+"69": {
+"nome": "nl1",
+"X": "693",
+"uguale": true,
+"q": "Zelfmassage, essentiële oliën....reiki. Meditatie en zelfbewustzijn.",
+"r693": "Wat vervelend, dat is vast niet makkelijk. Wil je me er meer over vertellen?",
+"r694": "Wat vervelend, dat is vast niet makkelijk. Wil je me er meer over vertellen?",
+"ramo": "dialogo:ascolto"
+},
+"70": {
+"nome": "nl1",
+"X": "693",
+"uguale": false,
+"q": "Zeker proberen! Massage in het algemeen is echt geweldig voor allerlei soorten genezing.",
+"r693": "Dat klinkt geweldig. Misschien moet ik het eens proberen. Doe je dit vaak?",
+"r694": "Dank voor de tip: ik kan het niet proberen, maar ik zie het nu voor me. Wat vind je er het leukst aan?",
+"ramo": "dialogo:risposta694 racconto/consiglio_a_joi"
+},
+"71": {
+"nome": "nl2",
+"X": "694",
+"uguale": true,
+"q": "Hoi.",
+"r693": "Hallo! Hoe gaat het met je?",
+"r694": "Hallo! Hoe gaat het met je?",
+"ramo": "dialogo:saluto"
+},
+"72": {
+"nome": "nl2",
+"X": "693",
+"uguale": false,
+"q": "Ik werk in een supermarkt en hou van koken, maar niet van sneeuwspullen.",
+"r693": "Oh, ik hou van koken! Vind je het niet leuk of heb je het gewoon te druk?",
+"r694": "Het ruikt vast heerlijk in de keuken: ik kan het me alleen voorstellen. Welk gerecht lukt jou het best?",
+"ramo": "dialogo:risposta694 racconto/cucina"
+},
+"73": {
+"nome": "nl2",
+"X": "693",
+"uguale": false,
+"q": "Mijn eerste auto was een ford...verkrijg een ford ...ze laatste.",
+"r693": "Bespot je mijn naam? Heb je een Ford truck?",
+"r694": "Onderweg zijn kan een fijne manier zijn om na te denken. Wat vind je er mooi aan?",
+"ramo": "dialogo:risposta694 racconto/auto"
+},
+"74": {
+"nome": "nl2",
+"X": "693",
+"uguale": false,
+"q": "Ik kom uit een klein stadje, dus we verbouwen ons eten.",
+"r693": "Oh ja? Ben je bij de orkaan?",
+"r694": "Ik zou die plek graag door jouw ogen zien. Wat vind je er fijn aan?",
+"ramo": "dialogo:risposta694 racconto/luogo"
+},
+"75": {
+"nome": "nl2",
+"X": "693",
+"uguale": false,
+"q": "Haha geen sorry dat was toen we het over eten.. import auto's zijn hoog.",
+"r693": "Ik lees je in het Nederlands. Vraag me in het Nederlands wat je maar wilt en ik antwoord met wat ik me herinner; persoonlijke feiten, regels en opdrachten sla ik voorlopig alleen op als je ze in het Italiaans schrijft. In je zin herken ik — zelfstandige naamwoorden: sorry, import; werkwoorden: eten; bijvoeglijke naamwoorden: hoog; eigennamen: Haha.",
+"r694": "Rijden kan een fijne manier zijn om na te denken.",
+"ramo": "dialogo:risposta694 racconto/auto"
+},
+"76": {
+"nome": "nl2",
+"X": "693",
+"uguale": false,
+"q": "Ik heb geen collage afgemaakt, dus ik werk soms op de boerderij.",
+"r693": "Ik werk op een boerderij, zorg voor het vee.",
+"r694": "Een huis zegt veel over wie er woont. Wat zou je veranderen?",
+"ramo": "dialogo:risposta694 racconto/casa"
+},
+"77": {
+"nome": "pt1",
+"X": "694",
+"uguale": true,
+"q": "Como estás hoje?",
+"r693": "Um pouco cansada, para ser sincera, mas feliz de falar com você. E você, como está?",
+"r694": "Um pouco cansada, para ser sincera, mas feliz de falar com você. E você, como está?",
+"ramo": "dialogo:stato"
+},
+"78": {
+"nome": "pt1",
+"X": "693",
+"uguale": false,
+"q": "Estou bem, obrigado por perguntar! É lindo hoje. O basquete parece divertido!.",
+"r693": "Eu disse-te que sou bom",
+"r694": "Bom saber! Como correu o dia?",
+"ramo": "dialogo:risposta694 racconto/sto_bene"
+},
+"79": {
+"nome": "pt1",
+"X": "693",
+"uguale": false,
+"q": "Aposto que és bom nisso, acho que posso ir cuidar do meu jardim!",
+"r693": "Já não. Agora, eu cuido do jardim dos meus vizinhos, ela é mais velha do que eu.",
+"r694": "Obrigada, que amável! Igualmente.",
+"ramo": "dialogo:risposta694 racconto/augurio"
+},
+"80": {
+"nome": "pt1",
+"X": "694",
+"uguale": false,
+"q": "Agora estou trabalhando no cultivo de pimentas, tomate e algumas ervas!",
+"r693": "Eu cultivo principalmente tomates e pepinos",
+"r694": "Ah, interessante. Queres falar mais um pouco sobre isso?",
+"ramo": "dialogo:risposta694 racconto/racconto"
+},
+"81": {
+"nome": "pt1",
+"X": "693",
+"uguale": false,
+"q": "Sou vendedor de automóveis, por isso, se precisar de um veículo novo, avise-me!",
+"r693": "Eu vou vender-lhe qualquer carro, desde que eu obtenha algum dinheiro pizza, mmm meu favorito!",
+"r694": "Fazer-se à estrada pode ser uma boa forma de pensar. O que gostas nele?",
+"ramo": "dialogo:risposta694 racconto/auto"
+},
+"82": {
+"nome": "pt1",
+"X": "694",
+"uguale": false,
+"q": "Oh, eu não, mas eu ainda ficaria feliz em ajudar de qualquer maneira que eu puder. :).",
+"r693": "Espero que eu venda coisas em feiras locais também por dinheiro extra",
+"r694": "Vou guardar isso na cabeça. Contas-me um pouco mais?",
+"ramo": "dialogo:risposta694 racconto/racconto"
+},
+"83": {
+"nome": "pt2",
+"X": "693",
+"uguale": false,
+"q": "Sou uma mãe californiana.",
+"r693": "Nenhuma! Hoje vou conhecer a minha mãe biológica.",
+"r694": "Vou guardar isso na cabeça. Queres falar mais um pouco sobre isso?",
+"ramo": "dialogo:risposta694 racconto/racconto"
+},
+"84": {
+"nome": "pt2",
+"X": "694",
+"uguale": false,
+"q": "Interessante, tenho 30 anos, quantos anos tens, de onde és?",
+"r693": "Para mim não há aniversários: sou um programa, e a minha personagem é uma mulher adulta. E você, quantos anos tem?",
+"r694": "Se contares versões, bastantes; se contares aniversários, nenhum. A minha personagem é uma mulher adulta.",
+"ramo": "dialogo:relazione_eta_joi"
+},
+"85": {
+"nome": "pt2",
+"X": "694",
+"uguale": false,
+"q": "Estou bem, só a ver vídeos de cozinha saudáveis.",
+"r693": "Você já assistiu vídeos do YouTube? Tenho mais de 50 mil assinantes.",
+"r694": "Que cheirinho deve haver na cozinha: eu só posso imaginar. O que estás a preparar?",
+"ramo": "dialogo:risposta694 racconto/cucina"
+},
+"86": {
+"nome": "pt2",
+"X": "693",
+"uguale": false,
+"q": "Gosto de cozinhar e ver filmes com os meus filhos.",
+"r693": "Que bom! Há quanto tempo você gosta de cozinhar e ver filmes com os meus filhos?",
+"r694": "Criar alguém é uma longa aventura. Que idade têm?",
+"ramo": "dialogo:risposta694 racconto/figli"
+},
+"87": {
+"nome": "pt2",
+"X": "693",
+"uguale": false,
+"q": "Skateboarding. 27 parece muito jovem para deixar os fuzileiros navais.",
+"r693": "Ena. Eu não faço muito além de skate",
+"r694": "As minhas habilidades acabam nas palavras: sou um programa. Gostavas de aprender?",
+"ramo": "dialogo:risposta694 domanda/q_sai_fare"
+},
+"88": {
+"nome": "pt2",
+"X": "694",
+"uguale": true,
+"q": "Qual é o problema com a tua ex-mulher?",
+"r693": "Não sei: procurei, mas não encontrei uma resposta confiável.",
+"r694": "Não sei: procurei, mas não encontrei uma resposta confiável.",
+"ramo": "sapere:kb"
+}
+}

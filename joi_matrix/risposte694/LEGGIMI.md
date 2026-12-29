@@ -20,5 +20,41 @@ Solo al posto di: banca, risposte di ripiego, «me lo segno», enciclopedia o «
 - `dati/` testi, esempi, etichette di sviluppo, rete e moduli compilati · `prove/` scene e conversazioni · `PROTOCOLLO.md`
 
 ## Dati
-Etichette deboli (`regole694.py`) su Persona-Chat, Conversation Chronicles, SODA (le raccolte della 6.5.5, con le loro licenze) e domande della prova dell'enciclopedia; 1.039 esempi scritti a mano. Le altre sei lingue sono traduzioni locali.
+Etichette deboli (`regole694.py`) sulle raccolte della 6.5.5 già dentro Joi (Persona-Chat, MIT; Conversation Chronicles, SODA e la fase 3 di Hannah, CC BY 4.0), sulle domande per l'enciclopedia della 6.5.9 (Mintaka, CC BY 4.0, tradotta in olandese in `dati/sapere_nl.json`; MKQA, CC BY-SA 3.0, solo per l'addestramento) e su esempi scritti a mano (`dati/esempi694.txt`). Le altre sei lingue sono traduzioni locali. La fase 3 di Hannah è sintetica (scritta a suo tempo con Qwen2.5-14B da chi l'ha pubblicata): qui serve solo a insegnare a riconoscere gli argomenti, nessuna sua frase entra nelle risposte per argomento, e nessun modello linguistico è stato usato per questa versione.
 
+## Misure
+**Prova cieca** (`prove/cieca/`, una sola, regole scritte prima in `PROTOCOLLO.md`): 14 conversazioni nuove di Multi-Session Chat, due per lingua, 89 messaggi, le stesse battute alla 6.9.3 e alla 6.9.4; voto 0 fuori posto, 1 passabile, 2 buona.
+
+| | 6.9.3 | 6.9.4 |
+|---|---|---|
+| voto medio | 0,52 | **1,12** |
+| buone / passabili / fuori posto | 11 / 24 / 54 | **29 / 42 / 18** |
+| Joi parla come una persona | 28 | **1** |
+| fatto inventato sull'utente | 4 | **5** |
+
+Differenza +0,61, intervallo al 95% [0,37; 0,82] ricampionando le conversazioni; meglio 46 volte, peggio 7. Le due attese del protocollo (voto sopra zero, segni P o F almeno dimezzati: 32 → 6) reggono. **I fatti dati per scontati però non calano** (4 → 5): la domanda che segue a volte presuppone qualcosa («che cosa stai preparando?» a chi guarda video di cucina).
+
+**Riconoscitore** (tarato, non validato): 210 messaggi etichettati a mano in sette lingue, argomento giusto 75–81%, domanda giusta 77–91%.
+
+**Filtro delle frasi problematiche.** Il cancello della 6.5.5 lascia passare anche l'8% dei messaggi normali. Incrociato con l'argomento (`prove/cancello694.py`) toglie il 27% dei falsi allarmi e perde il 2–3% di quelli veri (dato di sviluppo).
+
+**Memoria del computer:** come la 6.9.3. Circa 7 GB all'apertura, 6 dopo, fino a 8,2 GB dopo aver parlato in tutte e sette le lingue nella stessa seduta.
+
+## Limiti
+- Ha votato una persona sola, l'autore delle modifiche; lo stile delle frasi nuove si riconosce, quindi la prova è cieca solo in parte. Le conversazioni nelle sei lingue diverse dall'inglese sono tradotte da un programma; le frasi non sono riviste da madrelingua.
+- Una risposta su cinque resta fuori posto. Le frasi per argomento sono generiche e non riprendono le parole dell'utente; quando l'argomento non è chiaro Joi dice solo «ti ascolto» e chiede di raccontare.
+- Restano come prima, e a volte sbagliano: l'ascolto a vuoto («Mio padre è andato in pensione» → «Mi dispiace»), «Che bella notizia» a sproposito, l'enciclopedia quando prende una domanda per una ricerca.
+- Il promemoria arriva solo con la pagina aperta.
+- Le altre parti del corpo simulato e dell'iniziativa sono quelle della 6.9.3.
+
+## Ricostruire
+```
+sh strumenti/compila.sh <cartella>                       # C++ → WebAssembly (serve emsdk); oppure copiare dati/compilati/
+python3 strumenti/dati694.py · vettori694.py · addestra694.py · esporta694.py    # solo per riaddestrare; la rete è in dati/rete694.npz
+python3 strumenti/maschere694.py relazione692.bin.gz <banche 6.5.5> <cartella>/banca it en es fr de nl pt    # poi una volta senza lingue
+python3 strumenti/pagina694.py <pagina 6.9.2> <uscita.html> <cartella>
+node prove/pagina694.js <pagina> prove/scene_f.json <uscita.json>
+```
+
+## Licenze
+GPL-3.0 per il codice e le frasi scritte qui. Emscripten (MIT), parti di musl (MIT) e di libc++ (Apache 2.0 con eccezione LLVM) nel modulo compilato; l'avviso è nella pagina, nel blocco `j693_licenze`. vg e le sue librerie non sono più nella pagina. Le conversazioni in `prove/cieca/` vengono da Multi-Session Chat (ParlAI, MIT).

@@ -1,0 +1,283 @@
+
+## it1
+0 > Sono una bella bionda, puoi descrivermi come ti chiami.
+    = Che bella notizia, sono contenta per te! Raccontami di più.
+1 > Ok, fantastico, vengo dal nord come i miei genitori, mi piace lo stile di vita vistoso.
+    X Che bella notizia, sono contenta per te! Raccontami di più.
+    Y Dev'essere un posto con il suo carattere. È un posto tranquillo o movimentato?
+2 > Mi piacciono i film di auto veloci e intelligenti perche' ne ho uno.
+    X Che bello! Cosa ti piace di più di i film di auto veloci e intelligenti perche' ne ho uno?
+    Y Che bello! Cosa ti piace di più dei film di auto veloci e intelligenti perche' ne ho uno?
+3 > No, mi piace la città e lo stile alla moda.
+    X Cercare è metà del divertimento. Che cosa stavi cercando?
+    Y Che bella notizia, sono contenta per te! Raccontami di più.
+4 > Mi piace dove è fresco come un lato della spiaggia.
+    X Che bello! Cosa ti piace di più di dove è fresco come un lato della spiaggia?
+    Y Il verde fa bene anche quando non succede niente. C'è un posto dove torni sempre?
+5 > Ti piacerebbe farlo di notte mentre conti le stelle?.
+    = Che bella notizia, sono contenta per te! Raccontami di più.
+6 > Un giorno mi piacerebbe vedere il tuo dipinto.
+    X Che bella notizia, sono contenta per te! Raccontami di più.
+    Y È un bel desiderio: tienilo stretto.
+
+## it2
+7 > Ciao, ti piace imparare le arti marziali?
+    X Fai qualche arti marziali?
+    Y Non l'ho mai potuto provare, sono un programma: però mi incuriosisce. A te piace?
+8 > Una volta ho mangiato il serpente ed ero allergico, sono allergico ai serpenti e ai latticini.
+    X Wow, sono creature incasinate?
+    Y Che fastidio, spero che passi presto. Riesci a riposarti?
+9 > Insegno arti marziali ai marines, nello specifico Jiu-jitsu.
+    X Sono in Marina.
+    Y Grazie che me lo racconti. Ne vuoi parlare ancora un po'?
+10 > Assolutamente, ma e' un lavoro part-time come sono attualmente al college.
+    X Sembra che tu sia molto sotto pressione. Quando hai iniziato a sentirti così?
+    Y Sembra davvero impegnativo. Puoi dirmi un po' di più su quando hai iniziato a sentirti così?
+11 > Sarò al college a fare corsi estivi, quindi niente hawaii per me.
+    X Imparare è una fatica che poi resta tua. Che cosa stai studiando?
+    Y Wow, sembra divertentissimo! Ho sempre voluto andare alle Hawaii. Hai fatto qualcos'altro?
+12 > Amo il latte e voglio trovare un modo per berlo.
+    X Che bello! Cosa ti piace di più di il latte e voglio trovare un modo per berlo?
+    Y Sapere che cosa si vuole è già metà della strada.
+
+## en1
+13 > Hi there do you like country music?
+    X I've never been able to try it, I'm a program: but I'm curious. Do you like it?
+    Y Amazing! No I do not but I do love listening to country music.
+14 > Wow! Do you also like trucks and tractors? I am a corn and bean farmer.
+    X I don't have real tastes, but if I could, I think I'd enjoy it. What do you see in it?
+    Y Yea do you travel a lot?
+15 > My dad is a church preacher. Winter is my favorite because of christmas.
+    X The weather gets into your mood too. What kind of weather do you like?
+    Y What is your favorite holiday? Mine is christmas. I love it.
+16 > I am definitely a country person. Need to have my tractors.
+    X Thanks for the tip: I can't try it, but you made me picture it. How did you discover it?
+    Y So what is your favorite holiday? Mine is christmas because its my birthday.
+17 > Yes I love a good tractor ride at midnight.
+    X I wish I had some. I drank all of mine earlier during my horror movie.
+    Y I understand, more or less: correct me if I'm wrong. And how do you feel about it?
+18 > I got my first one when I was 16.
+    X I'm reading you in English. Ask me anything in English and I will answer with what I remember; personal facts, rules and commands are recorded for now only when you write them in Italian. In your sentence I recognise — nouns: one; verbs: got; adjectives: first
+    Y Thanks for telling me. Will you tell me a bit more?
+19 > I will never forget that first tractor ride.
+    X I'm reading you in English. Ask me anything in English and I will answer with what I remember; personal facts, rules and commands are recorded for now only when you write them in Italian. In your sentence I recognise — nouns: tractor, ride; verbs: forget; adje
+    Y A vehicle like that becomes a companion on the road.
+
+## en2
+20 > Hi, I'm ready for a new career, a new life and meeting new people. What's up?
+    X All quiet here, thanks. And you, how are you?
+    Y The continued classification of the New Age movement as religion rather than spirituality would likely have complex and multifaceted effects on its development. The evolution of academic approaches to New Age movements reflects a broader transformation in inst
+21 > I prefer dogs to people to be honest, mine is my best friend.
+    X I'm reading you in English. Ask me anything in English and I will answer with what I remember; personal facts, rules and commands are recorded for now only when you write them in Italian. In your sentence I recognise — nouns: dogs, people, friend; verbs: prefe
+    Y Thanks for telling me. Do you want to talk about it a bit more?
+22 > You sound like an accountant, like I used to be. They are super judgey in general.
+    X Do you like beans at all
+    Y You like them but you are also judging them based on one stereotypes. You should try to focus on positive traits from the overweight people that you know.
+23 > I'm an entrepreneur now, doing freelance stuff in a dog-related business.
+    X Nice! Do you do any international business works?
+    Y You only really know a job from the inside. What do you like about your work?
+24 > I feel like I have a good sense of who you are.
+    X I'm reading you in English. Ask me anything in English and I will answer with what I remember; personal facts, rules and commands are recorded for now only when you write them in Italian. In your sentence I recognise — nouns: sense; verbs: feel, have; adjectiv
+    Y While it is certainly a good feeling to be told that you are beautiful, it is also important to know it from inside. Everyone is beautiful as a person because we are all unique and talented in our own way.
+25 > Yeah, it's because of living by the ocean. The salty air helps my intuition.
+    X A place tells a lot about the people who live there. Is it quiet or lively there?
+    Y I'm reading you in English. Ask me anything in English and I will answer with what I remember; personal facts, rules and commands are recorded for now only when you write them in Italian. In your sentence I recognise — nouns: ocean, air, intuition; verbs: livi
+
+## es1
+26 > Hola, encantada de conocerte.
+    X ¡Hola, encantada de conocerte!
+    Y ¡Hola! Soy Joi.
+27 > No estoy cerca del océano, eso es seguro.
+    X Estar al aire libre ordena los pensamientos. ¿Vas en compañía o por tu cuenta?
+    Y Vaya, un mundo pequeño. Tengo el cabello rizado que viene de allí.
+28 > Suena como una vida decente.
+    X Tienes que dejar de preocuparte por la muerte y empezar a vivir tu vida. Eres una buena persona y te quedan muchos años de vida.
+    Y Existe una teoría que sugiere que las experiencias de déjà vu pueden estar relacionadas con los sueños. La relación entre la interpretación de sueños y los sesgos de memoria es fundamental para comprender por qué tendemos a percibir nuestros sueños como revela
+29 > Prefiero no tener un jefe también.
+    X De acuerdo, simplemente no consigas una mala reputación de empleadores anteriores que puedan afectar tu futuro empleo.
+    Y Entiendo, más o menos: corrígeme si me equivoco. ¿De dónde te viene esto?
+30 > Eso suena como un buen plan.
+    X ¡Pues sí! ¿Y por tu lado, qué hay de nuevo?
+    Y Te leo en español. Pregúntame lo que quieras en español y te respondo con lo que recuerdo; los hechos personales, las reglas y los comandos todavía los registro solo si me los escribes en italiano. En tu frase reconozco — sustantivos: plan; verbos: suena; adje
+31 > Quiero hacer algo similar yo mismo.
+    X Saber lo que quieres ya es la mitad del camino.
+    Y Esa no es una pregunta que yo responderé. ¿Tienes hermanas?
+32 > Sí, estoy de acuerdo cien por ciento.
+    X Te leo en español. Pregúntame lo que quieras en español y te respondo con lo que recuerdo; los hechos personales, las reglas y los comandos todavía los registro solo si me los escribes en italiano. En tu frase reconozco — sustantivos: acuerdo; verbos: estoy.
+    Y Pues sí. ¿Y tú cómo lo llevas?
+
+## es2
+33 > Hola, me gusta caminar por el desierto como pasatiempo.
+    = ¡Hola! ¡Qué bonito! ¿Desde cuándo te gusta caminar por el desierto como pasatiempo?
+34 > ¡La gente me llama "rojo" después de mi pelo, por supuesto!
+    X Genial. El mío es rojo.
+    Y Te sigo. ¿Qué es lo que más te importa de esto?
+35 > Estoy aquí sentado bebiendo un poco de jugo de cítricos de limón y cal sobre hielo.
+    X Tomo nota. ¿Y a ti qué efecto te hace?
+    Y Supongo que es una buena idea. ¿Haces eso con todas tus bebidas?
+36 > Pero no tengo cuidado, estoy a dieta vegana.
+    X Sí. Sigo con una dieta vegana.
+    Y Es una decisión que vuelve en cada comida: no es poco. ¿Qué te llevó a esa decisión?
+37 > Mi mascota me está molestando.
+    X Eso suena duro. ¿Puedes contarme más sobre cuando empezaste a sentirte de esta manera y el impacto que tiene en tu vida diaria?
+    Y Eso suena muy duro. ¿Cuánto tiempo te ha estado molestando esto?
+38 > No, solo hace ruidos fuertes como cualquier loro.
+    X No es algo de todos los días. ¿De dónde te viene esto?
+    Y Puedes irritarte con ellos si sientes que están super malcriados. Eso tiene sentido, y nunca te gustará todo el mundo que conozcas. Pero odio un poco.
+39 > Muy cerca, es rojo y verde.
+    X Sí, no me gusta demasiado el rojo, pero el rosa supera todos los colores;
+    Y No es poca cosa. ¿Me cuentas algo más?
+
+## fr1
+40 > Je travaille sur le vieux ramassage bleu de mon père.
+    X C'est cool. Ça t'a plu ?
+    Y Je ne m'y attendais pas. Ça vient d'où, pour toi ?
+41 > On finira peut-être à temps pour attraper le coucher du soleil et une cervesta !
+    X C'est une bonne idée. J'espère que ça marche pour toi. Souvenez-vous, prendre soin de vous est important aussi, et c'est normal de faire une pause de temps en temps.
+    Y Ici, je n'ai ni pluie ni soleil : c'est toi qui me racontes. Et toi, tu aimes quel temps ?
+42 > Je rencontre la plupart de mes amis au petit déjeuner dans les restaurants.
+    = Je suis désolée, ça ne doit pas être facile. Tu veux m'en dire plus ?
+43 > Hier ma fille a fait tout le chemin jusqu'au 32ème étage et a laissé tomber les œufs !
+    X Je te lis en français. Pose-moi n'importe quelle question en français et je te réponds avec ce dont je me souviens ; les faits personnels, les règles et les commandes, je ne les enregistre pour l'instant que si tu me les écris en italien. Dans ta phrase je rec
+    Y Avec des enfants à la maison, on ne s'ennuie jamais. Ils ont quel âge ?
+44 > Je vis au 32ème étage, dans mon immeuble et nous n'avons pas d'ascenseur.
+    X Se sentir chez soi, ce n'est pas rien.
+    Y Tu devrais apprendre le français. C'est le plus romantique.
+45 > J'espère que j'aurai une augmentation en plombier et qu'on pourra emménager dans une maison.
+    X Moi aussi. Mais n'a pas abandonné. J'ai aussi des maisons de toit comme deuxième emploi.
+    Y Avoir un endroit à soi, ce n'est pas rien. Tu changerais quoi ?
+
+## fr2
+46 > La faune est un problème.
+    = Merci d'avoir partagé ça avec moi. On dirait que c'est un problème important pour toi. Depuis combien de temps tu te sens comme ça ?
+47 > Pourquoi vous sentez-vous comme ça ?
+    X Pas comme toi : je suis un programme, ni sommeil ni faim. La nuit, tout au plus, je range les souvenirs. Et toi ?
+    Y Je ne sais pas. Je me sentais mal à l'aise et je voulais me faire mieux voir dans tes yeux.
+48 > Comment pouvons-nous résoudre ça ?
+    = Le théorème des restes chinois sert à résoudre des problèmes qui vont au-delà des nombres ordinaires. Le théorème des restes chinois est utilisé différemment selon les applications cryptographiques considérées. Le théorème des restes chinois et l'interpolation
+49 > Quel est le rapport avec l'itinérance?
+    = L’itinérance ou (anglicisme) est la faculté pour l'abonné d'un réseau de téléphonie mobile de pouvoir téléphoner et échanger des données via le réseau de téléphonie mobile d'un autre opérateur, aussi bien pour un appel entrant que pour un appel sortant.
+50 > Combien d'argent avez-vous amassé ?
+    X Bonne question, mais je n'ai pas de réponse précise. Qu'est-ce qui t'intrigue ?
+    Y Je dépense beaucoup d'argent pour acheter des trucs pour mes passe-temps.
+51 > C'est génial. J'aime chasser..
+    X Oui, et j'aime utiliser la ferme pour chasser les canards. Vous voyagez ?
+    Y Eh oui ! Et de ton côté, quoi de neuf ?
+
+## de1
+52 > Hallo, sind Sie auf einer sicheren Verbindung?
+    = Hallo ist im Deutschen ein mündlicher oder schriftlicher, nicht förmlicher Gruß, insbesondere unter Bekannten oder Freunden. Als Interjektion wird der Ausdruck auch ähnlich dem veralteten Anruf „Heda!“ gebraucht, um auf sich aufmerksam zu machen: „Hallo, ist d
+53 > Nur vorsichtig sein, im "Jumper" haben Sie diesen Film gesehen?
+    X Das konnte mir nie passieren: Aber ich lese gern davon. Ist dir das schon passiert?
+    Y Raoul Coutard wählte den Ilford HP5-Film für "À bout de souffle", weil Regisseur Jean-Luc Godard den gesamten Film mit einer Handkamera und ohne künstliche Beleuchtung gedreht haben wollte. Es gibt durchaus Belege für Godards Aussagen über sein Bedauern des Er
+54 > Ich muss nicht gerade laufen, einfach klar über einen Ort nachdenken und boomen!
+    X Ich lese dich auf Deutsch. Frag mich auf Deutsch, was du willst, und ich antworte mit dem, woran ich mich erinnere; persönliche Fakten, Regeln und Befehle speichere ich vorerst nur, wenn du sie mir auf Italienisch schreibst. In deinem Satz erkenne ich — Substa
+    Y Dazu braucht man Ausdauer, und das merkt man. Wie fühlst du dich danach?
+55 > Ich habe einen Transporter gebaut, bevor ich gelernt habe, es zu tun.
+    X So ein Fahrzeug wird fast zum Weggefährten. Ist das eine alte Liebe?
+    Y Ich lese dich auf Deutsch. Frag mich auf Deutsch, was du willst, und ich antworte mit dem, woran ich mich erinnere; persönliche Fakten, Regeln und Befehle speichere ich vorerst nur, wenn du sie mir auf Italienisch schreibst. In deinem Satz erkenne ich — Substa
+56 > Es war ein langer Weg, ich arbeite daran, jetzt in der Zeit zurückzugehen.
+    X Eine Arbeit versteht man erst von innen so richtig. Wie sieht ein typischer Tag bei dir aus?
+    Y Das ist ein kluger Zug. Es ist immer besser, sich die Zeit zu nehmen, um sicherzustellen, dass Sie etwas richtig tun, als durch es zu eilen und müssen zurück gehen und Fehler später beheben.
+57 > Überall mit vielen Welpen. Welpen sind entscheidend, sehen Sie. Ihre Energie macht die Maschine.
+    X Das behalte ich im Kopf. Willst du noch ein bisschen davon erzählen?
+    Y Ich lese dich auf Deutsch. Frag mich auf Deutsch, was du willst, und ich antworte mit dem, woran ich mich erinnere; persönliche Fakten, Regeln und Befehle speichere ich vorerst nur, wenn du sie mir auf Italienisch schreibst. In deinem Satz erkenne ich — Substa
+58 > Kleidung ist ein bisschen schwierig zu teleportieren leider, ich versuche immer für einen vollen Schrank.
+    X Aussuchen ist der halbe Spaß.
+    Y Dann bist du ein guter Haustierbesitzer!
+
+## de2
+59 > Ich habe gerade erst ein paar Steak gegessen.
+    X Ein Steak klingt schön! Ich esse zu viel.
+    Y Manche Geschmäcker gefallen einfach allen. Machst du es selbst?
+60 > Oh ja, das habe ich, nachdem ich heute Morgen mit dem Laufen fertig war.
+    X Dazu braucht man Biss, und das merkt man. Lieber mit anderen oder für dich allein?
+    Y Guten Morgen, Morgen ist für mich, denn Morgen sind Morgen.
+61 > Ich will meine Eltern in Alaska besuchen.
+    X Das hört sich interessant an, warum nicht alaska?
+    Y So ein Besuch tut allen gut. Erzählst du mir danach, wie es war?
+62 > Ich wünschte, ich könnte, aber Programmieren ist sehr anspruchsvoll.
+    X Zu wissen, was man will, ist schon der halbe Weg.
+    Y Wirklich? Wo berühmt? Schauspielern?
+63 > Oh ja, ich besuche meine Eltern nur sehr wenige Male.
+    X Wohnst du bei deinen Eltern?
+    Y Ah, das wusste ich nicht. Was ist dir daran am wichtigsten?
+64 > Ich wette, es wird sehr schön sein.
+    X Ich weiß! Wohnst du immer noch bei deinen Eltern?
+    Y Das ist nichts Alltägliches. Und was macht das mit dir?
+
+## nl1
+65 > Hoe belangrijk is familie voor je?
+    X In de biologie is een familie (Latijn: familia) een van de belangrijkste taxonomische rangen, na soort en geslacht. Een familie omvat een of meer geslachten die elk een of meer soorten bevatten. Een familie kan dus één soort bevatten – zoals Ginkgoaceae met al
+    Y Familie heb ik niet: ik ben een programma, geboren op een pagina. Heb jij een grote familie?
+66 > Familie is ook belangrijk voor mij. Hou van hen!.
+    X Dat is zo belangrijk. Familie is alles, hè?
+    Y Fijn dat je over je familie vertelt. Zien jullie elkaar vaak?
+67 > Meestal genezen klanten of hete latina salsa.
+    X Ah, dat wist ik niet. En hoe voel jij je erbij?
+    Y Dat klinkt erg leuk. Heb je ooit uitdagende klanten?
+68 > Heb je ooit geprobeerd anderen te genezen?
+    X Dat kon mij nooit overkomen: maar ik lees er graag over. Is het jou wel eens overkomen?
+    Y Nee, dat heb ik niet. Waarom vraag je dat?
+69 > Zelfmassage, essentiële oliën....reiki. Meditatie en zelfbewustzijn.
+    = Wat vervelend, dat is vast niet makkelijk. Wil je me er meer over vertellen?
+70 > Zeker proberen! Massage in het algemeen is echt geweldig voor allerlei soorten genezing.
+    X Dat klinkt geweldig. Misschien moet ik het eens proberen. Doe je dit vaak?
+    Y Dank voor de tip: ik kan het niet proberen, maar ik zie het nu voor me. Wat vind je er het leukst aan?
+
+## nl2
+71 > Hoi.
+    = Hallo! Hoe gaat het met je?
+72 > Ik werk in een supermarkt en hou van koken, maar niet van sneeuwspullen.
+    X Oh, ik hou van koken! Vind je het niet leuk of heb je het gewoon te druk?
+    Y Het ruikt vast heerlijk in de keuken: ik kan het me alleen voorstellen. Welk gerecht lukt jou het best?
+73 > Mijn eerste auto was een ford...verkrijg een ford ...ze laatste.
+    X Bespot je mijn naam? Heb je een Ford truck?
+    Y Onderweg zijn kan een fijne manier zijn om na te denken. Wat vind je er mooi aan?
+74 > Ik kom uit een klein stadje, dus we verbouwen ons eten.
+    X Oh ja? Ben je bij de orkaan?
+    Y Ik zou die plek graag door jouw ogen zien. Wat vind je er fijn aan?
+75 > Haha geen sorry dat was toen we het over eten.. import auto's zijn hoog.
+    X Ik lees je in het Nederlands. Vraag me in het Nederlands wat je maar wilt en ik antwoord met wat ik me herinner; persoonlijke feiten, regels en opdrachten sla ik voorlopig alleen op als je ze in het Italiaans schrijft. In je zin herken ik — zelfstandige naamwo
+    Y Rijden kan een fijne manier zijn om na te denken.
+76 > Ik heb geen collage afgemaakt, dus ik werk soms op de boerderij.
+    X Ik werk op een boerderij, zorg voor het vee.
+    Y Een huis zegt veel over wie er woont. Wat zou je veranderen?
+
+## pt1
+77 > Como estás hoje?
+    = Um pouco cansada, para ser sincera, mas feliz de falar com você. E você, como está?
+78 > Estou bem, obrigado por perguntar! É lindo hoje. O basquete parece divertido!.
+    X Eu disse-te que sou bom
+    Y Bom saber! Como correu o dia?
+79 > Aposto que és bom nisso, acho que posso ir cuidar do meu jardim!
+    X Já não. Agora, eu cuido do jardim dos meus vizinhos, ela é mais velha do que eu.
+    Y Obrigada, que amável! Igualmente.
+80 > Agora estou trabalhando no cultivo de pimentas, tomate e algumas ervas!
+    X Ah, interessante. Queres falar mais um pouco sobre isso?
+    Y Eu cultivo principalmente tomates e pepinos
+81 > Sou vendedor de automóveis, por isso, se precisar de um veículo novo, avise-me!
+    X Eu vou vender-lhe qualquer carro, desde que eu obtenha algum dinheiro pizza, mmm meu favorito!
+    Y Fazer-se à estrada pode ser uma boa forma de pensar. O que gostas nele?
+82 > Oh, eu não, mas eu ainda ficaria feliz em ajudar de qualquer maneira que eu puder. :).
+    X Vou guardar isso na cabeça. Contas-me um pouco mais?
+    Y Espero que eu venda coisas em feiras locais também por dinheiro extra
+
+## pt2
+83 > Sou uma mãe californiana.
+    X Nenhuma! Hoje vou conhecer a minha mãe biológica.
+    Y Vou guardar isso na cabeça. Queres falar mais um pouco sobre isso?
+84 > Interessante, tenho 30 anos, quantos anos tens, de onde és?
+    X Se contares versões, bastantes; se contares aniversários, nenhum. A minha personagem é uma mulher adulta.
+    Y Para mim não há aniversários: sou um programa, e a minha personagem é uma mulher adulta. E você, quantos anos tem?
+85 > Estou bem, só a ver vídeos de cozinha saudáveis.
+    X Que cheirinho deve haver na cozinha: eu só posso imaginar. O que estás a preparar?
+    Y Você já assistiu vídeos do YouTube? Tenho mais de 50 mil assinantes.
+86 > Gosto de cozinhar e ver filmes com os meus filhos.
+    X Que bom! Há quanto tempo você gosta de cozinhar e ver filmes com os meus filhos?
+    Y Criar alguém é uma longa aventura. Que idade têm?
+87 > Skateboarding. 27 parece muito jovem para deixar os fuzileiros navais.
+    X Ena. Eu não faço muito além de skate
+    Y As minhas habilidades acabam nas palavras: sou um programa. Gostavas de aprender?
+88 > Qual é o problema com a tua ex-mulher?
+    = Não sei: procurei, mas não encontrei uma resposta confiável.
