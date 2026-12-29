@@ -63,5 +63,5 @@ E const char* s_notte(const float* X, int m, int d, const float* sal, double sem
 static Risposte RI; E int r_carica(const uint8_t* p) { RI.leggi(p); return RI.K; } E int r_ingressi() { return RI.D; } E void r_nuovo() { RI.P.clear(); } E void r_pezzo(const float* x, const int* i, int n, int chiede) { RI.pezzo(x, i, n, chiede); }
 E const char* r_decidi() { auto m = RI.decidi(); return da(unisci({m.s, n(m.ps), m.q, n(m.pq), n(m.sapere), n(m.pena)}, '\x1f')); }
 E const char* r_componi(const char* l, int f, double a, double b, double c) { auto u = RI.componi(l, f, a, b, c); return da(unisci({u.mossa, u.s, u.q, u.testo}, '\x1f')); }
-E const char* r_salva() { return da(RI.salva()); } E void r_stato(const char* s) { RI.carica(s); } E void r_soglie(double q, double s, double f) { RI.TQ = q; RI.TS = s; RI.TF = f; }
+E const char* r_salva() { return da(RI.salva()); } E void r_stato(const char* s) { RI.carica(s); } E void r_soglie(double q, double s, double f) { RI.TQ = q; RI.TS = s; RI.TR = f; }
 E const char* r_forme(const char* l) { S o; for (auto& k : RI.T[l]) for (auto* v : {&k.second.r, &k.second.d}) for (auto& x : v->F) o += k.first + (v == &k.second.d ? "?" : "") + "\x1f" + x + "\x1e"; return da(o); }

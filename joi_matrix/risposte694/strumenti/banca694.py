@@ -18,6 +18,8 @@ FATTI = re.compile(r"\b(?:did|were|have|are|do|had|was|would|could|should|won|ca
 RUOLO = re.compile(r"\b(?:sir|ma'?am|madam|mister|miss|mrs?\.?|ms\.?|doctor|dr\.?|officer|professor|coach|boss|mom|mommy|mum|dad|daddy|grandma|grandpa|son|kiddo|bro|dude|man|guys|everyone|everybody|folks|class|team|ladies|gentlemen|buddy|pal|kids|captain|detective|mentor|mentee|neighbou?r|teacher|student|classmates?|patient|customer|client)\b[,.!?]|\b(?:welcome to (?:the|our)|how may i|for sale|in stock|appointment)\b", re.I)
 REAZ = re.compile(r"\?|\b(?:you|your|that's|thats|that sounds|sounds|that is|that must|wow|congrat\w*|good luck|nice|great|awesome|cool|amazing|well done|oh no|sorry|hope|enjoy|take care|of course|sure|thanks|thank|interesting|wonderful|fantastic|lovely|good for|haha|lol|fun|exciting|tell me|fair enough|absolutely|exactly|agree)\b", re.I)
 FISICO = re.compile(r"\b(?:cuddl\w+|hugs? you|hold you|snuggl\w+|netflix|movie (?:night|tonight)|celebrate|dinner|date|kiss\w*|bed|couch|sofa|come over|drink|coffee|tea|cook(?:ing)?|bak(?:e|ing)|pick up|grab|together|wear\w*|outfit|laundry|gym|shower)\b", re.I)
+MANCA = re.compile(r"^(?:just|mostly|mainly|not (?:much|really|yet|often)|nothing|only|about|around|usually|sometimes|probably|been|gonna|going|trying|working|thinking|watching|reading|cooking|playing|listening|looking forward|hospital|this company|speaking of|good (?:morning|afternoon|evening|night)|hello|hi|hey|classmates?|neighbou?rs?|as (?:a|an)|yes|yeah|yep|yup|no|nope|nah|never|both|neither|either)\b(?!.*\?)|^\W*\(|^\W*[\"“]|\b[ub]\?$|\bhbu\b|\bwbu\b|\b[A-Z]\.$|#|\*|_|:\s", re.I)      # comincia come la risposta a una domanda che nessuno ha fatto, o è un pezzo di dialogo scritto
+DOPO = re.compile(r"\byou(?:'re| are) (?:very |most |so |quite )?welcome\b|\b(?:thank you|thanks)\b|\bproud of you\b|\bdefinitely got\b|\bappreciate\b|\bcongrat\w*|\bhow are you\b|\bnice to meet\b|\bbye\b|\bsee you\b|\bsorry for your loss\b|\bthose kids\b", re.I)      # vale solo dopo qualcosa di preciso (un grazie, una perdita, un successo), e quel caso lo coprono altri moduli
 def motivi(e, fonte):
     if fonte == 'prosocial': return []
     if not e: return ['senza originale']
@@ -26,4 +28,6 @@ def motivi(e, fonte):
     if LORO.search(t) or TUO.search(t) or FATTI.search(t): o.append('fatti')
     if not REAZ.search(t): o.append('frammento')
     if RUOLO.search(t): o.append('ruolo')
+    if MANCA.search(t.strip()): o.append('manca')
+    if DOPO.search(t): o.append('dopo')
     return o

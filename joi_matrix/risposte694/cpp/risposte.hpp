@@ -11,7 +11,7 @@ namespace joi {
 struct Risposte {
   using S = std::string; int K = 0, D = 0, H = 0, B = 0; std::vector<S> C; std::vector<float> mu, sd, ab, bb, sa, sb, ss; std::vector<int8_t> a, b, s; std::vector<char> dom, rich, vago;
   struct Testo { Varianti r, d; }; std::map<S, std::map<S, Testo>> T; struct Pezzo { std::vector<float> p; bool chiede; }; std::vector<Pezzo> P; S tema, prima; int fila = 0;
-  float TQ = .35f, TS = .4f, TF = .5f;      // soglie: domanda, racconto, racconto quando la persona sta rispondendo a Joi
+  float TQ = .35f, TS = .4f, TR = .6f;      // soglie: domanda, racconto; quanto deve sembrare una domanda una frase senza punto interrogativo
   static bool in(const S& x, const char* l) { S q = l; size_t i = q.find(" " + x + " "); return i != S::npos; }
   // ---------- blocco: K D H B, nomi, mu sd ab bb, a b s (scale poi numeri in 8 bit), testi ----------
   void leggi(const uint8_t* p) {
@@ -37,12 +37,12 @@ struct Risposte {
     Mossa M; M.pezzi = P.size(); float val = -1;
     for (auto& z : P) {
       float mq = 0, pena = 0; int jq = -1, js = -1; for (int j = 0; j < K; j++) { if (dom[j]) { mq += z.p[j]; if (jq < 0 || z.p[j] > z.p[jq]) jq = j; } else if (js < 0 || z.p[j] > z.p[js]) js = j; if (in(C[j], " triste stanco rabbia litigio ansia solo lutto ")) pena += z.p[j]; if (C[j] == "sapere") M.sapere = std::max(M.sapere, z.p[j]); }
-      M.pena = std::max(M.pena, pena); if (z.chiede || mq > .75f) { M.q = C[jq]; M.pq = z.p[jq] / std::max(mq, 1e-9f); } else { float v = z.p[js] / std::max(1 - mq, 1e-9f), w = v * (vago[js] ? .5f : 1.f); if (w > val) { val = w; M.s = C[js]; M.ps = v; } }
+      M.pena = std::max(M.pena, pena); if (z.chiede || mq > TR) { M.q = C[jq]; M.pq = z.p[jq] / std::max(mq, 1e-9f); } else { float v = z.p[js] / std::max(1 - mq, 1e-9f), w = v * (vago[js] ? .5f : 1.f); if (w > val) { val = w; M.s = C[js]; M.ps = v; } }
     }
     return M;
   }
   // ---------- la risposta ----------
-  enum { FILO = 1, DISAGIO = 2, MINORE = 4, SALUTE = 8 };
+  enum { FILO = 1, DISAGIO = 2, MINORE = 4, SALUTE = 8, NON_SO = 16 };      // FILO: poche parole subito dopo una domanda di Joi su un argomento
   bool c_e(const S& l, const S& k) const { auto i = T.find(l); return i != T.end() && i->second.count(k); }
   S di(const S& l, const S& k, bool domanda, double caso) { if (!c_e(l, k)) return ""; auto& t = T[l][k]; auto& v = domanda ? t.d : t.r; return v.forme() ? v.scegli(caso, prima.empty() ? std::vector<S>{} : std::vector<S>{prima}) : ""; }
   static S unisci(const S& a, const S& b) { return a.empty() ? b : b.empty() ? a : a + " " + b; }
@@ -52,17 +52,18 @@ struct Risposte {
   Uscita componi(const S& l, int f, double c1, double c2, double c3) {
     Mossa M = decidi(); Uscita U; S s = M.ps >= TS ? M.s : "", q = M.pq >= TQ ? M.q : ""; bool chiede = !M.q.empty(), vs = s.empty() || in(s, " racconto breve reazione accordo saluto sto_bene ridere grazie nome addio augurio ");
     if (f & SALUTE) { if (!chiede) { if (s != "acciacco") s = "racconto"; } else q = "q_salute"; }
+    if (f & NON_SO && q == "sapere") q = "q_salute";      // chiede un'informazione che le conoscenze non hanno: «non lo so»
     if (f & DISAGIO && in(s, " bella successo ridere reazione accordo sto_bene compleanno piani viaggio partner insieme curioso relax piace ")) s = "racconto", vs = true;
     if (f & MINORE) { if (in(s, " partner insieme ")) s = "racconto", vs = true; if (q == "q_partner") q = "q_sei"; }
     if (q == "sapere") { U.mossa = "sapere"; U.q = q; return U; }
     if (chiede) {
-      if (q == "q_etu") q = e_tu(s); if (q.empty()) q = "q_dettagli"; if (!c_e(l, q)) q = "q_dettagli"; bool rich_ = in(q, " compito non_posso storia q_salute ");
-      if (!vs && !rich_ && P.size() > 1) { U.mossa = "racconto+domanda"; U.testo = unisci(di(l, s, false, c1), di(l, q, false, c2)); tema = s; }      // prima ciò che ha raccontato, poi la risposta onesta; niente domanda in coda
+      if (q == "q_etu") q = e_tu(s); if (q.empty()) q = "q_dettagli"; if (!c_e(l, q)) q = "q_dettagli"; bool rich_ = in(q, " compito non_posso storia ");
+      if (!vs && !rich_ && q != "q_salute" && P.size() > 1) { U.mossa = "racconto+domanda"; U.testo = unisci(di(l, s, false, c1), di(l, q, false, c2)); tema = ""; }      // prima ciò che ha raccontato, poi la risposta onesta; niente domanda in coda
       else { U.mossa = "domanda"; if (in(s, " saluto sto_bene ")) s = ""; U.testo = unisci(di(l, q, false, c1), di(l, q, true, c2)); }
-      U.s = s; U.q = q; fila = 0;
+      U.s = s; U.q = q; fila = 0; if (U.mossa == "domanda") tema = "";
     } else {
-      bool filo = f & FILO && (vs || M.ps < TF) && !tema.empty() && !in(s, " grazie addio augurio saluto nome "); if (s.empty()) s = "racconto";
-      if (filo) { U.mossa = "filo"; U.testo = unisci(di(l, c3 < .5 ? "breve" : "racconto", false, c1), di(l, tema, true, c2)); } else { U.mossa = "racconto"; S r = di(l, s, false, c1), d = fila >= 3 && !vs ? "" : di(l, s, true, c2); fila = d.empty() ? 0 : fila + 1; U.testo = unisci(r, d); if (!vs) tema = s; }
+      bool filo = f & FILO && vs && !tema.empty() && !in(s, " grazie addio augurio saluto nome "); if (s.empty()) s = f & FILO ? "breve" : "racconto";
+      if (filo) { U.mossa = "filo"; U.testo = unisci(di(l, c3 < .5 ? "breve" : "racconto", false, c1), di(l, tema, true, c2)); tema = ""; } else { U.mossa = "racconto"; S r = di(l, s, false, c1), d = fila >= 3 && !vs ? "" : di(l, s, true, c2); fila = d.empty() ? 0 : fila + 1; U.testo = unisci(r, d); tema = vs || d.empty() ? "" : s; }
       U.s = s;
     }
     prima = U.testo; return U;

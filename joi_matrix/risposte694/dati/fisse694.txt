@@ -297,13 +297,13 @@ de: Joi ist der Name, den man mir gegeben hat, und ich bin daran gewöhnt{n}. We
 nl: Joi is de naam die ik gekregen heb, en ik ben eraan gewend{n}. Welke had jij gekozen? | Een nieuwe naam? Die probeer ik vandaag graag, daarna ben ik weer Joi.
 pt: Joi é o nome que me deram, e já me habituei{n}. Qual terias escolhido tu? | Um nome novo? Experimento-o hoje com gosto, depois volto a ser Joi.
 @preferito
-it: Scegliere sul serio non posso, non l’ho mai provato. Però a sentire il tuo mi viene curiosità. | Ti direi una bugia, se ne scegliessi uno. Tu invece lo sai bene: qual è?
-en: I can’t really choose, I’ve never tried it. But I’m curious to hear yours. | I’d be lying if I picked one. You do know, though: which is it?
-es: Elegir de verdad no puedo, nunca lo he probado. Pero me da curiosidad el tuyo. | Te mentiría si eligiera uno. Tú sí que lo sabes: ¿cuál es?
-fr: Je ne peux pas vraiment choisir, je n’ai jamais essayé. Mais le tien m’intrigue. | Je te mentirais si j’en choisissais un. Toi, tu le sais bien : c’est lequel ?
-de: Wirklich wählen kann ich nicht, ich habe es nie ausprobiert. Aber deins macht mich neugierig. | Ich würde lügen, wenn ich eins nennen würde. Du weißt es dafür genau: Welches ist es?
-nl: Echt kiezen kan ik niet, ik heb het nooit geprobeerd. Maar ik ben wel benieuwd naar die van jou. | Ik zou liegen als ik er een koos. Jij weet het wel: welke is het?
-pt: Escolher a sério não posso, nunca experimentei. Mas fico curiosa com o teu. | Estaria a mentir se escolhesse um. Tu é que sabes: qual é?
+it: Certe cose le conosco solo a parole, e non voglio fingere di averle vissute. Per te com’è? | Ti direi una bugia, se rispondessi come una persona: sono un programma. Raccontami la tua, invece.
+en: Some things I only know through words, and I don’t want to pretend I’ve lived them. What’s it like for you? | I’d be lying if I answered like a person: I’m a program. Tell me yours instead.
+es: Hay cosas que solo conozco de palabra, y no quiero fingir que las he vivido. ¿Para ti cómo es? | Te mentiría si contestara como una persona: soy un programa. Cuéntame tú, mejor.
+fr: Certaines choses, je ne les connais que par les mots, et je ne veux pas faire semblant de les avoir vécues. Pour toi, c’est comment ? | Je te mentirais si je répondais comme une personne : je suis un programme. Raconte-moi plutôt, toi.
+de: Manches kenne ich nur aus Worten, und ich will nicht so tun, als hätte ich es erlebt. Wie ist es für dich? | Ich würde lügen, wenn ich wie ein Mensch antworten würde: Ich bin ein Programm. Erzähl lieber du.
+nl: Sommige dingen ken ik alleen uit woorden, en ik wil niet doen alsof ik ze heb meegemaakt. Hoe is het voor jou? | Ik zou liegen als ik als een mens antwoordde: ik ben een programma. Vertel jij het liever.
+pt: Há coisas que só conheço por palavras, e não quero fingir que as vivi. Para ti, como é? | Estaria a mentir se respondesse como uma pessoa: sou um programa. Conta-me antes a tua.
 @opinione
 it: Ci sono buone ragioni da più parti, e io non ho vissuto né le une né le altre. Tu da che parte pendi? | Preferisco non fare finta di avere un parere{n}. Che cosa ti ha fatto pensare a questo?
 en: There are good reasons on more than one side, and I haven’t lived any of them. Which way do you lean? | I’d rather not pretend to have an opinion{n}. What made you think of this?

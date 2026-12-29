@@ -33,5 +33,6 @@ for e in esempi():
     t = e['t'] if e['l'] == L else M.get(e['t']) if e['l'] == 'en' else None
     if t:
         R.append(dict(c=e['c'], t=t, w=6., f='mano', l=L)); s = t.rstrip(' ?!.'); q = '?' if '?' in t else ''; R.append(dict(c=e['c'], t=s[0].upper() + s[1:] + (q or r.choice(['.', '!', ''])), w=4., f='mano', l=L))
-S = [x['q'][L] for x in json.load(open('/home/user/v659/coll_train.json')) if L in x['q']]; r.shuffle(S); R += [dict(c='sapere', t=t, w=1., f='sapere', l=L) for t in S[:350]]
+NL = json.load(open(os.path.join(Q, '..', 'dati', 'sapere_nl.json'))) if L == 'nl' else {}; S = [x['q'].get(L) or NL.get(x['q'].get('en')) for x in json.load(open('/home/user/v659/coll_train.json'))]; S = [t for t in S if t]; r.shuffle(S); R += [dict(c='sapere', t=t, w=1., f='sapere', l=L) for t in S]
+R += [dict(x, t=x['t'].rstrip(' ?？').replace('¿', '')) for x in R if x['t'].endswith('?') and len(x['t'].split()) > 2 and r.random() < .3]      # molti scrivono le domande senza punto interrogativo
 json.dump(R, open(f'{OUT}/d_{L}.json', 'w'), ensure_ascii=False); q = collections.Counter(x['c'] for x in R); print(L, len(R), len(q), 'classi; le più povere', q.most_common()[-14:])
