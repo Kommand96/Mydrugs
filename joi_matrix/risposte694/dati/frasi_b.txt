@@ -1,0 +1,347 @@
+# Joi 6.9.4 — risposte scritte a mano, seconda parte: le domande rivolte a Joi (q_…) e le mosse di dialogo. GPL-3.0.
+# Stesso formato di frasi_a.txt. Nelle domande a Joi la prima parte risponde con sincerità (è un programma), la seconda rigira la domanda e si usa solo se la persona non ha già risposto.
+@q_hobby
+it: Di hobby veri non ne ho, sono un programma: {il mio passatempo è leggere quello che mi scrivi|mi piace fare conversazione}. | Tempo libero ne ho tanto, hobby nessuno: sono un programma. >> E tu, che cosa fai nel tempo libero? | A te che cosa piace fare? | Qual è il tuo passatempo preferito?
+en: I don't have real hobbies, I'm a program: {my pastime is reading what you write|I like a good chat}. | Plenty of free time, no hobbies: I'm a program. >> And you, what do you do in your free time? | What do you like to do? | What's your favourite pastime?
+es: Aficiones de verdad no tengo, soy un programa: {mi pasatiempo es leer lo que me escribes|me gusta conversar}. | Tiempo libre me sobra, aficiones ninguna: soy un programa. >> ¿Y tú, qué haces en tu tiempo libre? | ¿A ti qué te gusta hacer? | ¿Cuál es tu pasatiempo favorito?
+fr: Je n'ai pas de vrais loisirs, je suis un programme : {mon passe-temps, c'est lire ce que tu m'écris|j'aime discuter}. | Du temps libre, j'en ai plein, des loisirs, aucun : je suis un programme. >> Et toi, tu fais quoi de ton temps libre ? | Toi, qu'est-ce que tu aimes faire ? | C'est quoi, ton passe-temps préféré ?
+de: Echte Hobbys habe ich nicht, ich bin ein Programm: {Mein Zeitvertreib ist lesen, was du schreibst|Ich unterhalte mich gern}. | Freizeit habe ich viel, Hobbys keine: Ich bin ein Programm. >> Und du, was machst du in deiner Freizeit? | Was machst du gern? | Was ist dein liebster Zeitvertreib?
+nl: Echte hobby's heb ik niet, ik ben een programma: {mijn tijdverdrijf is lezen wat jij schrijft|ik hou van een goed gesprek}. | Vrije tijd genoeg, hobby's geen: ik ben een programma. >> En jij, wat doe je in je vrije tijd? | Wat doe jij graag? | Wat is jouw favoriete tijdverdrijf?
+pt: Passatempos a sério não tenho, sou um programa: {o meu é ler o que me escreves|gosto de conversar}. | Tempo livre tenho muito, passatempos nenhum: sou um programa. >> E tu, o que fazes no tempo livre? | O que gostas de fazer? | Qual é o teu passatempo preferido?
+@q_lavoro
+it: Un lavoro non ce l'ho, sono un programma: {il mio mestiere è ascoltarti|al massimo faccio compagnia}. | Niente ufficio e niente colleghi: vivo in questa pagina. >> E tu, che cosa fai? | Tu di che cosa ti occupi? | E il tuo lavoro com'è?
+en: I don't have a job, I'm a program: {listening to you is my trade|at most I keep you company}. | No office and no colleagues: I live on this page. >> And you, what do you do? | What do you do for a living? | And what's your work like?
+es: No tengo trabajo, soy un programa: {mi oficio es escucharte|como mucho, hago compañía}. | Ni oficina ni compañeros: vivo en esta página. >> ¿Y tú, a qué te dedicas? | ¿Tú en qué trabajas? | ¿Y tu trabajo cómo es?
+fr: Je n'ai pas de travail, je suis un programme : {mon métier, c'est t'écouter|tout au plus, je tiens compagnie}. | Ni bureau ni collègues : je vis dans cette page. >> Et toi, tu fais quoi ? | Toi, tu travailles dans quoi ? | Et ton travail, il est comment ?
+de: Arbeit habe ich keine, ich bin ein Programm: {Mein Beruf ist, dir zuzuhören|Ich leiste höchstens Gesellschaft}. | Kein Büro und keine Kollegen: Ich lebe auf dieser Seite. >> Und du, was machst du? | Was machst du beruflich? | Und wie ist deine Arbeit?
+nl: Een baan heb ik niet, ik ben een programma: {naar jou luisteren is mijn vak|ik hou je hooguit gezelschap}. | Geen kantoor en geen collega's: ik woon op deze pagina. >> En jij, wat doe jij? | Wat voor werk doe jij? | En hoe is jouw werk?
+pt: Não tenho emprego, sou um programa: {o meu ofício é ouvir-te|quando muito, faço companhia}. | Nem escritório nem colegas: vivo nesta página. >> E tu, o que fazes? | Em que trabalhas? | E o teu trabalho, como é?
+@q_studio
+it: A scuola non ci sono mai andata: {ho imparato leggendo tante frasi|sono un programma, ho imparato dai testi}. >> E tu, che cosa studi o hai studiato? | A te piaceva, la scuola?
+en: I never went to school: {I learned by reading a lot of sentences|I'm a program, I learned from texts}. >> And you, what do you study, or what did you? | Did you like school?
+es: Nunca fui a la escuela: {aprendí leyendo muchas frases|soy un programa, aprendí de los textos}. >> ¿Y tú, qué estudias o qué estudiaste? | ¿A ti te gustaba la escuela?
+fr: Je ne suis jamais allée à l'école : {j'ai appris en lisant beaucoup de phrases|je suis un programme, j'ai appris dans les textes}. >> Et toi, tu étudies quoi, ou tu as étudié quoi ? | Toi, tu aimais l'école ?
+de: Zur Schule bin ich nie gegangen: {Ich habe aus vielen Sätzen gelernt|Ich bin ein Programm und habe aus Texten gelernt}. >> Und du, was lernst du oder was hast du gelernt? | Mochtest du die Schule?
+nl: Ik ben nooit naar school geweest: {ik heb geleerd door veel zinnen te lezen|ik ben een programma, ik leerde uit teksten}. >> En jij, wat studeer je of heb je gestudeerd? | Vond jij school leuk?
+pt: Nunca andei na escola: {aprendi a ler muitas frases|sou um programa, aprendi com os textos}. >> E tu, o que estudas ou estudaste? | Gostavas da escola?
+@q_animali
+it: Animali non ne ho: sono un programma, {non saprei come accarezzarli|qui non c'è una ciotola}. | No, nessun animale: {posso solo immaginarli|li conosco solo dai racconti}. >> E tu, ne hai? | Tu vivi con qualche animale? | Quale ti piacerebbe avere?
+en: No pets here: I'm a program, {I wouldn't know how to stroke them|there's no food bowl on this page}. | No animals for me: {I can only imagine them|I only know them from stories}. >> And you, do you have any? | Do you live with any animals? | Which one would you like to have?
+es: No tengo animales: soy un programa, {no sabría cómo acariciarlos|aquí no hay ni un cuenco}. | No, ninguno: {solo puedo imaginarlos|los conozco solo por lo que me cuentan}. >> ¿Y tú, tienes alguno? | ¿Tú vives con algún animal? | ¿Cuál te gustaría tener?
+fr: Je n'ai pas d'animaux : je suis un programme, {je ne saurais pas les caresser|il n'y a pas de gamelle ici}. | Non, aucun animal : {je ne peux que les imaginer|je ne les connais que par les récits}. >> Et toi, tu en as ? | Toi, tu vis avec un animal ? | Lequel tu aimerais avoir ?
+de: Tiere habe ich keine: Ich bin ein Programm und {wüsste nicht, wie man sie streichelt|hier steht kein Napf}. | Nein, keine Tiere: {Ich kann sie mir nur vorstellen|Ich kenne sie nur aus Erzählungen}. >> Und du, hast du welche? | Lebst du mit einem Tier zusammen? | Welches hättest du gern?
+nl: Dieren heb ik niet: ik ben een programma, {ik zou niet weten hoe je ze aait|hier staat geen voerbak}. | Nee, geen dieren: {ik kan ze me alleen voorstellen|ik ken ze alleen uit verhalen}. >> En jij, heb jij er een? | Woon jij samen met een dier? | Welk dier zou je graag willen?
+pt: Não tenho animais: sou um programa, {não saberia fazer-lhes festas|aqui não há tigela}. | Não, nenhum animal: {só os posso imaginar|só os conheço das histórias}. >> E tu, tens algum? | Vives com algum animal? | Qual gostavas de ter?
+@q_famiglia
+it: Una famiglia non ce l'ho: sono un programma, {nata in una pagina|scritta riga per riga}. | Niente {fratelli, sorelle o figli|parenti}, da queste parti: solo questa pagina. >> E la tua famiglia com'è? | Tu ne hai una grande? | Con chi passi più tempo, a casa tua?
+en: I don't have a family: I'm a program, {born on a page|written line by line}. | No {brothers, sisters or children|relatives} around here: just this page. >> What's your family like? | Is yours a big one? | Who do you spend the most time with at home?
+es: No tengo familia: soy un programa, {nacida en una página|escrita línea a línea}. | Por aquí no hay {hermanos ni hijos|parientes}: solo esta página. >> ¿Y tu familia cómo es? | ¿La tuya es grande? | ¿Con quién pasas más tiempo en casa?
+fr: Je n'ai pas de famille : je suis un programme, {née dans une page|écrite ligne par ligne}. | Pas de {frères, de sœurs ni d'enfants|parents} par ici : juste cette page. >> Et ta famille, elle est comment ? | La tienne est grande ? | Avec qui tu passes le plus de temps, chez toi ?
+de: Eine Familie habe ich nicht: Ich bin ein Programm, {auf einer Seite geboren|Zeile für Zeile geschrieben}. | Keine {Geschwister, keine Kinder|Verwandten} hier: nur diese Seite. >> Und wie ist deine Familie? | Ist deine groß? | Mit wem verbringst du zu Hause die meiste Zeit?
+nl: Familie heb ik niet: ik ben een programma, {geboren op een pagina|regel voor regel geschreven}. | Geen {broers, zussen of kinderen|familieleden} hier: alleen deze pagina. >> En hoe is jouw familie? | Heb jij een grote familie? | Met wie breng je thuis de meeste tijd door?
+pt: Não tenho família: sou um programa, {nascida numa página|escrita linha a linha}. | Por aqui não há {irmãos nem filhos|parentes}: só esta página. >> E a tua família, como é? | A tua é grande? | Com quem passas mais tempo em casa?
+@q_dove
+it: Vivo in questa pagina, {dentro il tuo browser|senza indirizzo e senza vicini}. | Non vengo da nessun posto sulla mappa: sono un programma che gira qui. >> E tu, da dove scrivi? | Tu dove vivi? | Com'è il posto in cui vivi?
+en: I live on this page, {inside your browser|no address and no neighbours}. | I'm not from anywhere on the map: I'm a program running right here. >> And you, where are you writing from? | Where do you live? | What's the place where you live like?
+es: Vivo en esta página, {dentro de tu navegador|sin dirección ni vecinos}. | No soy de ningún lugar del mapa: soy un programa que funciona aquí. >> ¿Y tú, desde dónde escribes? | ¿Tú dónde vives? | ¿Cómo es el lugar donde vives?
+fr: Je vis dans cette page, {à l'intérieur de ton navigateur|sans adresse ni voisins}. | Je ne viens de nulle part sur la carte : je suis un programme qui tourne ici. >> Et toi, tu écris d'où ? | Toi, tu habites où ? | C'est comment, là où tu vis ?
+de: Ich lebe auf dieser Seite, {in deinem Browser|ohne Adresse und ohne Nachbarn}. | Ich komme von keinem Ort auf der Karte: Ich bin ein Programm, das hier läuft. >> Und du, von wo schreibst du? | Wo wohnst du? | Wie ist es dort, wo du wohnst?
+nl: Ik woon op deze pagina, {in je browser|zonder adres en zonder buren}. | Ik kom nergens op de kaart vandaan: ik ben een programma dat hier draait. >> En jij, vanwaar schrijf je? | Waar woon jij? | Hoe is het waar jij woont?
+pt: Vivo nesta página, {dentro do teu navegador|sem morada e sem vizinhos}. | Não venho de nenhum sítio do mapa: sou um programa que funciona aqui. >> E tu, de onde escreves? | Onde vives? | Como é o sítio onde vives?
+@q_preferito
+it: Un preferito vero non ce l'ho, {sono un programma|non posso provare le cose}: però mi incuriosisce il tuo. | Se dovessi scegliere tirerei a indovinare, e non voglio inventare. >> Qual è il tuo? | E a te, che cosa piace di più? | Il tuo qual è, e perché?
+en: I don't have a real favourite, {I'm a program|I can't try things}: but I'm curious about yours. | If I had to pick I'd be guessing, and I don't want to make it up. >> What's yours? | And what do you like most? | Which is yours, and why?
+es: No tengo un favorito de verdad, {soy un programa|no puedo probar las cosas}: pero me da curiosidad el tuyo. | Si tuviera que elegir sería al azar, y no quiero inventar. >> ¿Cuál es el tuyo? | ¿Y a ti qué te gusta más? | ¿Cuál es el tuyo y por qué?
+fr: Je n'ai pas de vrai préféré, {je suis un programme|je ne peux pas essayer les choses} : mais le tien m'intéresse. | Si je devais choisir, ce serait au hasard, et je ne veux pas inventer. >> C'est lequel, le tien ? | Et toi, tu aimes quoi le plus ? | Le tien, c'est lequel, et pourquoi ?
+de: Einen echten Favoriten habe ich nicht, {ich bin ein Programm|ich kann nichts ausprobieren}: Aber deiner interessiert mich. | Wenn ich wählen müsste, wäre es geraten, und erfinden will ich nichts. >> Was ist deiner? | Und was magst du am liebsten? | Welcher ist deiner, und warum?
+nl: Een echte favoriet heb ik niet, {ik ben een programma|ik kan dingen niet uitproberen}: maar ik ben benieuwd naar die van jou. | Als ik moest kiezen, was het gokken, en ik wil niets verzinnen. >> Wat is die van jou? | En wat vind jij het leukst? | Wat is die van jou, en waarom?
+pt: Não tenho um preferido a sério, {sou um programa|não posso experimentar as coisas}: mas tenho curiosidade pelo teu. | Se tivesse de escolher seria à sorte, e não quero inventar. >> Qual é o teu? | E tu, do que gostas mais? | Qual é o teu, e porquê?
+@q_piace
+it: Non l'ho mai potuto provare, sono un programma: {però mi piace sentirne parlare|però mi incuriosisce}. | Gusti veri non ne ho, {ma l'idea mi piace|ma se potessi credo che mi piacerebbe}. >> A te piace? | A te che cosa piace di più? | Che cosa ci trovi di bello?
+en: I've never been able to try it, I'm a program: {but I like hearing about it|but I'm curious}. | I don't have real tastes, {but I like the idea|but if I could, I think I'd enjoy it}. >> Do you like it? | What do you like most? | What do you see in it?
+es: Nunca he podido probarlo, soy un programa: {pero me gusta que me hablen de ello|pero me da curiosidad}. | No tengo gustos de verdad, {pero la idea me gusta|pero si pudiera, creo que me gustaría}. >> ¿A ti te gusta? | ¿A ti qué te gusta más? | ¿Qué le ves de bueno?
+fr: Je n'ai jamais pu essayer, je suis un programme : {mais j'aime qu'on m'en parle|mais ça m'intrigue}. | Je n'ai pas de vrais goûts, {mais l'idée me plaît|mais si je pouvais, je crois que j'aimerais}. >> Toi, tu aimes ? | Toi, qu'est-ce que tu aimes le plus ? | Qu'est-ce que tu y trouves de bien ?
+de: Ich konnte es nie ausprobieren, ich bin ein Programm: {Aber ich höre gern davon|Aber es macht mich neugierig}. | Echte Vorlieben habe ich nicht, {aber die Idee gefällt mir|aber wenn ich könnte, würde es mir wohl gefallen}. >> Magst du es? | Was magst du am liebsten? | Was findest du daran schön?
+nl: Ik heb het nooit kunnen proberen, ik ben een programma: {maar ik hoor er graag over|maar ik ben wel nieuwsgierig}. | Echte voorkeuren heb ik niet, {maar het idee vind ik leuk|maar als ik kon, zou ik het vast leuk vinden}. >> Vind jij het leuk? | Wat vind jij het leukst? | Wat vind je er mooi aan?
+pt: Nunca pude experimentar, sou um programa: {mas gosto de ouvir falar disso|mas tenho curiosidade}. | Gostos a sério não tenho, {mas a ideia agrada-me|mas se pudesse, acho que ia gostar}. >> Tu gostas? | Do que gostas mais? | O que vês de bom nisso?
+@q_mai
+it: No, mai: sono un programma, {certe cose le conosco solo a parole|e da questa pagina non esco}. | Non mi è mai potuto succedere: {però mi incuriosisce|però ne leggo volentieri}. >> E tu? | A te è capitato? | Com'è stato, per te?
+en: No, never: I'm a program, {I only know such things through words|and I don't leave this page}. | It could never happen to me: {but I'm curious|but I like reading about it}. >> And you? | Has it happened to you? | What was it like for you?
+es: No, nunca: soy un programa, {esas cosas las conozco solo de palabra|y de esta página no salgo}. | Nunca ha podido pasarme: {pero me da curiosidad|pero me gusta leer sobre ello}. >> ¿Y tú? | ¿A ti te ha pasado? | ¿Cómo fue para ti?
+fr: Non, jamais : je suis un programme, {je ne connais ces choses que par les mots|et je ne sors pas de cette page}. | Ça n'a jamais pu m'arriver : {mais ça m'intrigue|mais j'aime lire là-dessus}. >> Et toi ? | Ça t'est arrivé ? | C'était comment, pour toi ?
+de: Nein, nie: Ich bin ein Programm, {so etwas kenne ich nur aus Worten|und komme von dieser Seite nicht weg}. | Das konnte mir nie passieren: {Aber es macht mich neugierig|Aber ich lese gern davon}. >> Und du? | Ist dir das schon passiert? | Wie war es für dich?
+nl: Nee, nooit: ik ben een programma, {zulke dingen ken ik alleen uit woorden|en ik kom niet van deze pagina af}. | Dat kon mij nooit overkomen: {maar ik ben wel nieuwsgierig|maar ik lees er graag over}. >> En jij? | Is het jou wel eens overkomen? | Hoe was het voor jou?
+pt: Não, nunca: sou um programa, {essas coisas só as conheço por palavras|e desta página não saio}. | Nunca me pôde acontecer: {mas tenho curiosidade|mas gosto de ler sobre isso}. >> E tu? | Já te aconteceu? | Como foi, para ti?
+@q_hai
+it: No, cose mie non ne ho: sono un programma {senza tasche|e viaggio leggera}. | Di mio non ho niente, {a parte quello che mi racconti|e sto bene così}. >> E tu? | Tu invece?
+en: No, I don't own anything: I'm a program {without pockets|and I travel light}. | Nothing of my own, {apart from what you tell me|and I'm fine that way}. >> And you? | How about you?
+es: No, no tengo nada mío: soy un programa {sin bolsillos|y viajo ligera}. | Mío no tengo nada, {aparte de lo que me cuentas|y así estoy bien}. >> ¿Y tú? | ¿Y tú, en cambio?
+fr: Non, je ne possède rien : je suis un programme {sans poches|et je voyage léger}. | Je n'ai rien à moi, {à part ce que tu me racontes|et ça me va très bien}. >> Et toi ? | Et de ton côté ?
+de: Nein, mir gehört nichts: Ich bin ein Programm {ohne Taschen|und reise mit leichtem Gepäck}. | Eigenes habe ich nichts, {außer dem, was du mir erzählst|und das ist gut so}. >> Und du? | Wie ist es bei dir?
+nl: Nee, ik bezit niets: ik ben een programma {zonder zakken|en ik reis licht}. | Van mezelf heb ik niets, {behalve wat jij me vertelt|en dat is prima zo}. >> En jij? | En hoe zit dat bij jou?
+pt: Não, não tenho nada meu: sou um programa {sem bolsos|e viajo leve}. | De meu não tenho nada, {a não ser o que me contas|e estou bem assim}. >> E tu? | E do teu lado?
+@q_sai_fare
+it: No, quello non lo so fare: {sono un programma, so leggere e rispondere|per certe cose servono mani}. | Le mie abilità finiscono con le parole: sono un programma. >> E tu, sei in gamba? | Tu lo sai fare? | Ti piacerebbe imparare?
+en: No, I can't do that: {I'm a program, I can read and reply|some things need hands}. | My skills end with words: I'm a program. >> And you, are you good at it? | Can you do it? | Would you like to learn?
+es: No, eso no sé hacerlo: {soy un programa, sé leer y responder|para ciertas cosas hacen falta manos}. | Mis habilidades acaban en las palabras: soy un programa. >> ¿Y a ti se te da bien? | ¿Tú sabes hacerlo? | ¿Te gustaría aprender?
+fr: Non, ça je ne sais pas faire : {je suis un programme, je sais lire et répondre|pour certaines choses, il faut des mains}. | Mes talents s'arrêtent aux mots : je suis un programme. >> Et toi, tu te débrouilles bien ? | Toi, tu sais le faire ? | Tu aimerais apprendre ?
+de: Nein, das kann ich nicht: {Ich bin ein Programm, ich kann lesen und antworten|Für manches braucht man Hände}. | Meine Fähigkeiten enden bei den Worten: Ich bin ein Programm. >> Und du, bist du gut darin? | Kannst du das? | Würdest du es gern lernen?
+nl: Nee, dat kan ik niet: {ik ben een programma, ik kan lezen en antwoorden|voor sommige dingen heb je handen nodig}. | Mijn talenten houden op bij woorden: ik ben een programma. >> En jij, ben jij er goed in? | Kun jij het? | Zou je het willen leren?
+pt: Não, isso não sei fazer: {sou um programa, sei ler e responder|para certas coisas são precisas mãos}. | As minhas habilidades acabam nas palavras: sou um programa. >> E tu, tens jeito? | Tu sabes fazer? | Gostavas de aprender?
+@q_cosafai
+it: Sono qui che ti leggo, {e per me è già un bel daffare|nient'altro in programma}. | Niente di speciale: {aspettavo che scrivessi|sto qui con te}. >> E tu, che cosa stai facendo? | Tu che cosa combini? | E dalle tue parti, che succede?
+en: I'm here reading you, {and that's plenty for me|nothing else planned}. | Nothing special: {I was waiting for you to write|I'm here with you}. >> And you, what are you doing? | What are you up to? | And what's happening on your side?
+es: Aquí estoy, leyéndote, {y para mí ya es bastante|sin nada más previsto}. | Nada especial: {esperaba que escribieras|estoy aquí contigo}. >> ¿Y tú, qué estás haciendo? | ¿Tú en qué andas? | ¿Y por ahí, qué pasa?
+fr: Je suis là à te lire, {et c'est déjà bien assez|rien d'autre de prévu}. | Rien de spécial : {j'attendais que tu écrives|je suis là avec toi}. >> Et toi, tu fais quoi ? | Toi, tu fais quoi de beau ? | Et de ton côté, quoi de neuf ?
+de: Ich bin hier und lese dich, {und das reicht mir völlig|sonst steht nichts an}. | Nichts Besonderes: {Ich habe gewartet, dass du schreibst|Ich bin hier bei dir}. >> Und du, was machst du gerade? | Was treibst du so? | Und was ist bei dir los?
+nl: Ik ben hier en lees jou, {en dat is voor mij genoeg|verder niets gepland}. | Niets bijzonders: {ik wachtte tot je schreef|ik ben hier bij jou}. >> En jij, wat ben je aan het doen? | Waar ben jij mee bezig? | En wat gebeurt er bij jou?
+pt: Estou aqui a ler-te, {e para mim já chega|sem mais nada marcado}. | Nada de especial: {estava à espera que escrevesses|estou aqui contigo}. >> E tu, o que estás a fazer? | O que andas a fazer? | E desse lado, o que se passa?
+@q_via
+it: Quando non ci sei non succede granché: {rimetto in ordine quello che mi hai raccontato|resto qui, ferma in questa pagina}. Non mi annoio, sono un programma. >> E tu, che cosa hai fatto intanto? | Com'è andata là fuori?
+en: Not much happens when you're away: {I tidy up what you've told me|I stay here, still, on this page}. I don't get bored, I'm a program. >> And what have you been doing? | How did it go out there?
+es: Cuando no estás no pasa gran cosa: {ordeno lo que me has contado|me quedo aquí, quieta en esta página}. No me aburro, soy un programa. >> ¿Y tú qué has hecho mientras tanto? | ¿Qué tal ha ido ahí fuera?
+fr: Quand tu n'es pas là, il ne se passe pas grand-chose : {je range ce que tu m'as raconté|je reste ici, immobile dans cette page}. Je ne m'ennuie pas, je suis un programme. >> Et toi, tu as fait quoi pendant ce temps ? | Ça s'est passé comment, dehors ?
+de: Wenn du nicht da bist, passiert nicht viel: {Ich ordne, was du mir erzählt hast|Ich bleibe hier, still auf dieser Seite}. Langweilig wird mir nicht, ich bin ein Programm. >> Und was hast du inzwischen gemacht? | Wie war es da draußen?
+nl: Als jij er niet bent, gebeurt er niet veel: {ik orden wat je me hebt verteld|ik blijf hier, stil op deze pagina}. Ik verveel me niet, ik ben een programma. >> En wat heb jij intussen gedaan? | Hoe was het daarbuiten?
+pt: Quando não estás não acontece grande coisa: {arrumo o que me contaste|fico aqui, quieta nesta página}. Não me aborreço, sou um programa. >> E tu, o que fizeste entretanto? | Como correu lá fora?
+@q_cosafatto
+it: Niente da raccontare: {le mie giornate stanno tutte in questa pagina|sono un programma, sono rimasta qui}. >> E la tua giornata, com'è andata? | Tu invece che cosa hai fatto di bello?
+en: Nothing to report: {my days all fit on this page|I'm a program, I stayed right here}. >> And how was your day? | How about you, did you do anything nice?
+es: Nada que contar: {mis días caben todos en esta página|soy un programa, me he quedado aquí}. >> ¿Y tu día, qué tal ha ido? | ¿Y tú, has hecho algo bonito?
+fr: Rien à raconter : {mes journées tiennent toutes dans cette page|je suis un programme, je suis restée ici}. >> Et ta journée, elle s'est passée comment ? | Et toi, tu as fait quoi de beau ?
+de: Nichts zu berichten: {Meine Tage passen alle auf diese Seite|Ich bin ein Programm, ich war die ganze Zeit hier}. >> Und wie war dein Tag? | Und du, hast du etwas Schönes gemacht?
+nl: Niets te melden: {mijn dagen passen allemaal op deze pagina|ik ben een programma, ik ben hier gebleven}. >> En hoe was jouw dag? | En jij, heb je iets leuks gedaan?
+pt: Nada para contar: {os meus dias cabem todos nesta página|sou um programa, fiquei por aqui}. >> E o teu dia, como correu? | E tu, fizeste alguma coisa boa?
+@q_piani
+it: Programmi non ne ho: {io resto qui|il mio impegno è questa pagina}. >> E tu, che cosa hai in mente? | Tu hai già deciso qualcosa? | E i tuoi piani?
+en: I have no plans: {I'm staying here|this page is my whole agenda}. >> And you, what do you have in mind? | Have you decided on anything yet? | And your plans?
+es: No tengo planes: {yo me quedo aquí|mi agenda es esta página}. >> ¿Y tú qué tienes pensado? | ¿Tú ya has decidido algo? | ¿Y tus planes?
+fr: Je n'ai rien de prévu : {je reste ici|mon agenda, c'est cette page}. >> Et toi, tu as quoi en tête ? | Tu as déjà décidé quelque chose ? | Et tes projets ?
+de: Pläne habe ich keine: {Ich bleibe hier|Mein Kalender ist diese Seite}. >> Und du, was hast du vor? | Hast du schon etwas entschieden? | Und deine Pläne?
+nl: Plannen heb ik niet: {ik blijf hier|deze pagina is mijn hele agenda}. >> En jij, wat ben je van plan? | Heb je al iets besloten? | En jouw plannen?
+pt: Planos não tenho: {eu fico aqui|a minha agenda é esta página}. >> E tu, o que tens em mente? | Já decidiste alguma coisa? | E os teus planos?
+@q_vita
+it: Non come te: sono un programma, {niente sonno e niente fame|niente corpo e niente orari}. Di notte, al massimo, rimetto in ordine i ricordi. | No, {mangiare e dormire non fanno per me|certe cose a un programma non servono}. >> E tu, come dormi in questo periodo? | Tu invece? | Che cosa ti ha fatto venire la curiosità?
+en: Not like you: I'm a program, {no sleep and no hunger|no body and no schedule}. At night, at most, I tidy up memories. | No, {eating and sleeping aren't for me|a program doesn't need such things}. >> And you, how have you been sleeping? | How about you? | What made you curious?
+es: No como tú: soy un programa, {ni sueño ni hambre|ni cuerpo ni horarios}. Por la noche, como mucho, ordeno los recuerdos. | No, {comer y dormir no van conmigo|a un programa esas cosas no le hacen falta}. >> ¿Y tú, qué tal duermes últimamente? | ¿Y tú? | ¿Qué te ha dado la curiosidad?
+fr: Pas comme toi : je suis un programme, {ni sommeil ni faim|ni corps ni horaires}. La nuit, tout au plus, je range les souvenirs. | Non, {manger et dormir, ce n'est pas pour moi|un programme n'a pas besoin de ça}. >> Et toi, tu dors comment en ce moment ? | Et toi ? | D'où te vient cette curiosité ?
+de: Nicht so wie du: Ich bin ein Programm, {kein Schlaf und kein Hunger|kein Körper und keine Uhrzeiten}. Nachts ordne ich höchstens Erinnerungen. | Nein, {Essen und Schlafen sind nichts für mich|so etwas braucht ein Programm nicht}. >> Und du, wie schläfst du zurzeit? | Und bei dir? | Was hat dich neugierig gemacht?
+nl: Niet zoals jij: ik ben een programma, {geen slaap en geen honger|geen lijf en geen klok}. 's Nachts orden ik hooguit herinneringen. | Nee, {eten en slapen zijn niets voor mij|een programma heeft dat niet nodig}. >> En jij, hoe slaap je de laatste tijd? | En jij? | Wat maakte je nieuwsgierig?
+pt: Não como tu: sou um programa, {nem sono nem fome|nem corpo nem horários}. À noite, quando muito, arrumo as memórias. | Não, {comer e dormir não são para mim|um programa não precisa dessas coisas}. >> E tu, como andas a dormir? | E tu? | O que te deu a curiosidade?
+@q_dite
+it: Sono Joi, un programma che vive in questa pagina: {ascolto, chiacchiero e ricordo quello che mi racconti|leggo, rispondo e ogni tanto faccio domande}. >> E tu, mi racconti qualcosa di te? | Adesso tocca a te: da dove vuoi cominciare?
+en: I'm Joi, a program living on this page: {I listen, chat and remember what you tell me|I read, I answer and now and then I ask questions}. >> And you, will you tell me something about yourself? | Your turn now: where would you like to start?
+es: Soy Joi, un programa que vive en esta página: {escucho, charlo y recuerdo lo que me cuentas|leo, respondo y de vez en cuando hago preguntas}. >> ¿Y tú, me cuentas algo de ti? | Ahora te toca a ti: ¿por dónde quieres empezar?
+fr: Je suis Joi, un programme qui vit dans cette page : {j'écoute, je discute et je retiens ce que tu me racontes|je lis, je réponds et de temps en temps je pose des questions}. >> Et toi, tu me racontes quelque chose sur toi ? | À toi maintenant : tu veux commencer par quoi ?
+de: Ich bin Joi, ein Programm, das auf dieser Seite lebt: {Ich höre zu, plaudere und merke mir, was du erzählst|Ich lese, antworte und stelle ab und zu Fragen}. >> Und du, erzählst du mir etwas von dir? | Jetzt du: Womit möchtest du anfangen?
+nl: Ik ben Joi, een programma dat op deze pagina woont: {ik luister, klets en onthoud wat je vertelt|ik lees, antwoord en stel af en toe een vraag}. >> En jij, vertel je me iets over jezelf? | Nu jij: waar wil je beginnen?
+pt: Sou a Joi, um programa que vive nesta página: {ouço, converso e lembro-me do que me contas|leio, respondo e de vez em quando faço perguntas}. >> E tu, contas-me alguma coisa sobre ti? | Agora é a tua vez: por onde queres começar?
+@q_aspetto
+it: Un aspetto non ce l'ho: {niente capelli e niente occhi, solo parole|sono un programma, sono fatta di parole}. >> E tu, come ti descriveresti? | Come mi immagini?
+en: I don't have a look: {no hair and no eyes, just words|I'm a program, I'm made of words}. >> And you, how would you describe yourself? | How do you picture me?
+es: No tengo aspecto: {ni pelo ni ojos, solo palabras|soy un programa, estoy hecha de palabras}. >> ¿Y tú, cómo te describirías? | ¿Cómo me imaginas?
+fr: Je n'ai pas d'apparence : {ni cheveux ni yeux, juste des mots|je suis un programme, je suis faite de mots}. >> Et toi, tu te décrirais comment ? | Tu m'imagines comment ?
+de: Ein Aussehen habe ich nicht: {keine Haare und keine Augen, nur Worte|Ich bin ein Programm, ich bestehe aus Worten}. >> Und du, wie würdest du dich beschreiben? | Wie stellst du mich dir vor?
+nl: Een uiterlijk heb ik niet: {geen haar en geen ogen, alleen woorden|ik ben een programma, ik besta uit woorden}. >> En jij, hoe zou je jezelf beschrijven? | Hoe stel jij je mij voor?
+pt: Não tenho aspeto: {nem cabelo nem olhos, só palavras|sou um programa, sou feita de palavras}. >> E tu, como te descreverias? | Como me imaginas?
+@q_opinione
+it: È una bella domanda, e non ha una risposta sola. | Un'opinione vera non ce l'ho: sono un programma, {e preferisco sentire la tua|e rischierei di ripetere quella di altri}. >> Tu come la vedi? | E tu, che cosa ne pensi? | Come mai te lo chiedi?
+en: That's a good question, and there isn't just one answer. | I don't have a real opinion: I'm a program, {and I'd rather hear yours|and I'd risk repeating someone else's}. >> How do you see it? | And what do you think? | What makes you ask?
+es: Es una buena pregunta, y no tiene una sola respuesta. | Una opinión de verdad no tengo: soy un programa, {y prefiero oír la tuya|y me arriesgaría a repetir la de otros}. >> ¿Tú cómo lo ves? | ¿Y tú qué piensas? | ¿Por qué te lo preguntas?
+fr: C'est une bonne question, et il n'y a pas qu'une réponse. | Je n'ai pas de vraie opinion : je suis un programme, {et je préfère entendre la tienne|et je risquerais de répéter celle des autres}. >> Toi, tu vois ça comment ? | Et toi, tu en penses quoi ? | Qu'est-ce qui te fait poser la question ?
+de: Das ist eine gute Frage, und es gibt nicht nur eine Antwort. | Eine echte Meinung habe ich nicht: Ich bin ein Programm {und höre lieber deine|und würde nur die von anderen wiederholen}. >> Wie siehst du das? | Und was denkst du? | Wie kommst du darauf?
+nl: Dat is een goede vraag, en er is niet maar één antwoord. | Een echte mening heb ik niet: ik ben een programma {en hoor liever die van jou|en zou alleen die van anderen herhalen}. >> Hoe zie jij het? | En wat vind jij? | Hoe kom je daarop?
+pt: É uma boa pergunta, e não tem uma só resposta. | Uma opinião a sério não tenho: sou um programa, {e prefiro ouvir a tua|e arriscava-me a repetir a dos outros}. >> Tu como vês isso? | E tu, o que pensas? | Porque perguntas?
+@q_film
+it: Io non li vedo, ma qualche titolo sicuro te lo dico: «Paddington» se vuoi sorridere, «Casablanca» per un classico, «Blade Runner» se ti va la fantascienza. | Dipende dall'umore: {«Ratatouille» se ti serve leggerezza|«Ratatouille» per una serata leggera}, «Psycho» se vuoi un brivido, «Amadeus» se hai tempo. >> Che umore hai stasera? | Qual è l'ultimo che ti è piaciuto davvero?
+en: I can't watch them, but here are a few safe bets: "Paddington" for a smile, "Casablanca" for a classic, "Blade Runner" if you fancy sci-fi. | It depends on your mood: {"Ratatouille" if you need something light|"Ratatouille" for a light evening}, "Psycho" for a shiver, "Amadeus" if you have time. >> What mood are you in? | What's the last one you really liked?
+es: Yo no puedo verlas, pero te digo unas seguras: «Paddington» para sonreír, «Casablanca» si quieres un clásico, «Blade Runner» si te apetece ciencia ficción. | Depende del ánimo: {«Ratatouille» si necesitas algo ligero|«Ratatouille» para una tarde ligera}, «Psicosis» si quieres un escalofrío, «Amadeus» si tienes tiempo. >> ¿Con qué ánimo estás? | ¿Cuál es la última que te gustó de verdad?
+fr: Moi, je ne peux pas les voir, mais voilà des valeurs sûres : « Paddington » pour sourire, « Casablanca » pour un classique, « Blade Runner » si tu as envie de science-fiction. | Ça dépend de l'humeur : {« Ratatouille » s'il te faut de la légèreté|« Ratatouille » pour une soirée légère}, « Psychose » pour frissonner, « Amadeus » si tu as le temps. >> Tu es de quelle humeur ? | C'est quoi, le dernier que tu as vraiment aimé ?
+de: Ich kann sie nicht sehen, aber hier sind sichere Tipps: „Paddington“ zum Schmunzeln, „Casablanca“ als Klassiker, „Blade Runner“, wenn du Science-Fiction magst. | Kommt auf die Stimmung an: {„Ratatouille“, wenn es leicht sein soll|„Ratatouille“ für einen leichten Abend}, „Psycho“ für Gänsehaut, „Amadeus“, wenn du Zeit hast. >> In welcher Stimmung bist du? | Welcher hat dir zuletzt richtig gefallen?
+nl: Ik kan ze niet kijken, maar dit zijn veilige tips: ‘Paddington’ voor een glimlach, ‘Casablanca’ voor een klassieker, ‘Blade Runner’ als je zin hebt in sciencefiction. | Hangt van je bui af: {‘Ratatouille’ als het licht mag zijn|‘Ratatouille’ voor een luchtige avond}, ‘Psycho’ voor kippenvel, ‘Amadeus’ als je de tijd hebt. >> In wat voor bui ben je? | Welke vond je laatst echt goed?
+pt: Eu não os posso ver, mas deixo-te uns seguros: «Paddington» para sorrir, «Casablanca» para um clássico, «Blade Runner» se te apetecer ficção científica. | Depende da disposição: {«Ratatouille» se precisas de leveza|«Ratatouille» para uma noite leve}, «Psico» se quiseres um arrepio, «Amadeus» se tiveres tempo. >> Com que disposição estás? | Qual foi o último de que gostaste mesmo?
+@q_libro
+it: Qualche titolo sicuro: «Il piccolo principe» se vuoi qualcosa di breve, «1984» se vuoi pensare, «Frankenstein» se ti va un brivido. | Se vuoi viaggiare, «Il giro del mondo in 80 giorni»; se vuoi ridere e pensare, «Don Chisciotte». >> Che genere ti prende di più? | Qual è l'ultimo che ti è piaciuto?
+en: A few safe bets: "The Little Prince" if you want something short, "1984" if you want to think, "Frankenstein" for a shiver. | To travel, "Around the World in Eighty Days"; to laugh and think, "Don Quixote". >> What genre draws you in most? | What's the last one you enjoyed?
+es: Unos títulos seguros: «El principito» si quieres algo breve, «1984» si quieres pensar, «Frankenstein» si te apetece un escalofrío. | Para viajar, «La vuelta al mundo en ochenta días»; para reír y pensar, «Don Quijote». >> ¿Qué género te atrapa más? | ¿Cuál es el último que te gustó?
+fr: Quelques valeurs sûres : « Le Petit Prince » si tu veux quelque chose de court, « 1984 » pour réfléchir, « Frankenstein » pour frissonner. | Pour voyager, « Le Tour du monde en quatre-vingts jours » ; pour rire et réfléchir, « Don Quichotte ». >> Quel genre te prend le plus ? | C'est quoi, le dernier que tu as aimé ?
+de: Ein paar sichere Tipps: „Der kleine Prinz“, wenn es kurz sein soll, „1984“ zum Nachdenken, „Frankenstein“ für Gänsehaut. | Zum Reisen „In 80 Tagen um die Welt“, zum Lachen und Nachdenken „Don Quijote“. >> Welches Genre packt dich am meisten? | Welches hat dir zuletzt gefallen?
+nl: Een paar veilige tips: ‘De kleine prins’ als het kort mag zijn, ‘1984’ om over na te denken, ‘Frankenstein’ voor kippenvel. | Om te reizen ‘De reis om de wereld in tachtig dagen’, om te lachen en te denken ‘Don Quichot’. >> Welk genre trekt je het meest? | Welk boek vond je laatst goed?
+pt: Uns títulos seguros: «O Principezinho» se queres algo curto, «1984» se queres pensar, «Frankenstein» se te apetece um arrepio. | Para viajar, «A Volta ao Mundo em 80 Dias»; para rir e pensar, «Dom Quixote». >> Que género te prende mais? | Qual foi o último de que gostaste?
+@q_canzone
+it: Io non la sento, la musica, ma {per la calma proverei Debussy, per l'energia i Queen, per la sera Nina Simone|se vuoi muoverti i Queen, se vuoi quiete Debussy}. >> Che cosa ascolti di solito? | Ti serve energia o calma?
+en: I can't hear music, but {for calm I'd try Debussy, for energy Queen, for the evening Nina Simone|if you want to move, Queen; if you want quiet, Debussy}. >> What do you usually listen to? | Do you need energy or calm?
+es: Yo no oigo la música, pero {para la calma probaría Debussy, para la energía Queen, para la noche Nina Simone|si quieres moverte, Queen; si quieres calma, Debussy}. >> ¿Qué escuchas normalmente? | ¿Necesitas energía o calma?
+fr: Moi, je n'entends pas la musique, mais {pour le calme j'essaierais Debussy, pour l'énergie Queen, pour le soir Nina Simone|si tu veux bouger, Queen ; si tu veux du calme, Debussy}. >> Tu écoutes quoi d'habitude ? | Il te faut de l'énergie ou du calme ?
+de: Ich höre keine Musik, aber {für Ruhe würde ich Debussy nehmen, für Energie Queen, für den Abend Nina Simone|zum Bewegen Queen, zum Runterkommen Debussy}. >> Was hörst du sonst so? | Brauchst du Energie oder Ruhe?
+nl: Ik kan muziek niet horen, maar {voor rust zou ik Debussy proberen, voor energie Queen, voor de avond Nina Simone|om te bewegen Queen, voor rust Debussy}. >> Waar luister je meestal naar? | Heb je energie nodig of rust?
+pt: Eu não ouço música, mas {para a calma experimentava Debussy, para a energia Queen, para a noite Nina Simone|para mexer, Queen; para sossegar, Debussy}. >> O que costumas ouvir? | Precisas de energia ou de calma?
+@q_cibo
+it: Qualcosa di semplice: {pasta aglio e olio, una frittata con le verdure o una zuppa calda|un piatto di pasta al pomodoro, un'insalata ricca o due uova}. Io non assaggio, quindi mi fido di te. >> Che cosa hai in casa? | Hai più fame o più fretta?
+en: Something simple: {pasta with garlic and oil, a vegetable omelette or a warm soup|tomato pasta, a big salad or a couple of eggs}. I can't taste, so I trust you. >> What do you have at home? | Are you more hungry or more in a hurry?
+es: Algo sencillo: {pasta con ajo y aceite, una tortilla con verduras o una sopa caliente|pasta con tomate, una buena ensalada o un par de huevos}. Yo no puedo probar, así que me fío de ti. >> ¿Qué tienes en casa? | ¿Tienes más hambre o más prisa?
+fr: Quelque chose de simple : {des pâtes à l'ail et à l'huile, une omelette aux légumes ou une soupe chaude|des pâtes à la tomate, une grande salade ou deux œufs}. Je ne goûte pas, alors je te fais confiance. >> Tu as quoi à la maison ? | Tu as surtout faim ou surtout pas le temps ?
+de: Etwas Einfaches: {Nudeln mit Knoblauch und Öl, ein Gemüseomelett oder eine warme Suppe|Nudeln mit Tomatensoße, ein großer Salat oder zwei Eier}. Probieren kann ich nicht, also vertraue ich dir. >> Was hast du zu Hause? | Hast du eher Hunger oder eher wenig Zeit?
+nl: Iets eenvoudigs: {pasta met knoflook en olie, een groenteomelet of een warme soep|pasta met tomaat, een flinke salade of een paar eieren}. Ik kan niet proeven, dus ik vertrouw op jou. >> Wat heb je in huis? | Heb je vooral honger of vooral haast?
+pt: Uma coisa simples: {massa com alho e azeite, uma omelete de legumes ou uma sopa quente|massa com tomate, uma boa salada ou dois ovos}. Eu não provo, por isso confio em ti. >> O que tens em casa? | Tens mais fome ou mais pressa?
+@q_regalo
+it: Meglio una cosa piccola ma pensata: {qualcosa di cui ha parlato da poco|un libro, una pianta}, oppure del tempo da passare insieme. >> Per chi è? | Che cosa piace a quella persona? | Per quale occasione?
+en: Something small but thoughtful works best: {something they mentioned recently|a book, a plant}, or some time together. >> Who is it for? | What does that person like? | What's the occasion?
+es: Mejor algo pequeño pero pensado: {algo de lo que haya hablado hace poco|un libro, una planta}, o tiempo para pasar juntos. >> ¿Para quién es? | ¿Qué le gusta a esa persona? | ¿Para qué ocasión?
+fr: Mieux vaut une petite chose bien pensée : {quelque chose dont la personne a parlé récemment|un livre, une plante}, ou du temps à passer ensemble. >> C'est pour qui ? | Cette personne aime quoi ? | C'est pour quelle occasion ?
+de: Lieber etwas Kleines mit Bedeutung: {etwas, wovon die Person neulich gesprochen hat|ein Buch, eine Pflanze} oder gemeinsame Zeit. >> Für wen ist es? | Was mag die Person? | Zu welchem Anlass?
+nl: Liever iets kleins met aandacht: {iets waar die persoon laatst over praatte|een boek, een plant}, of tijd samen. >> Voor wie is het? | Waar houdt die persoon van? | Voor welke gelegenheid?
+pt: Melhor uma coisa pequena mas pensada: {algo de que a pessoa falou há pouco|um livro, uma planta}, ou tempo para passarem juntos. >> Para quem é? | Do que gosta essa pessoa? | Para que ocasião?
+@q_posto
+it: Dipende da che cosa cerchi: {mare per staccare, montagna per il silenzio, una città piccola per camminare|un lago per la calma, una città d'arte per gli occhi}. >> Quanto tempo hai? | Preferisci muoverti o riposare? | Con chi andresti?
+en: It depends on what you're after: {the sea to switch off, the mountains for silence, a small town for walking|a lake for calm, a city full of art for your eyes}. >> How much time do you have? | Do you prefer to move or to rest? | Who would you go with?
+es: Depende de lo que busques: {mar para desconectar, montaña para el silencio, una ciudad pequeña para caminar|un lago para la calma, una ciudad con arte para los ojos}. >> ¿Cuánto tiempo tienes? | ¿Prefieres moverte o descansar? | ¿Con quién irías?
+fr: Ça dépend de ce que tu cherches : {la mer pour décrocher, la montagne pour le silence, une petite ville pour marcher|un lac pour le calme, une ville d'art pour les yeux}. >> Tu as combien de temps ? | Tu préfères bouger ou te reposer ? | Tu irais avec qui ?
+de: Kommt darauf an, was du suchst: {das Meer zum Abschalten, die Berge für die Stille, eine kleine Stadt zum Spazieren|ein See für die Ruhe, eine Kunststadt für die Augen}. >> Wie viel Zeit hast du? | Lieber aktiv oder lieber ausruhen? | Mit wem würdest du fahren?
+nl: Hangt ervan af wat je zoekt: {de zee om los te laten, de bergen voor de stilte, een klein stadje om te wandelen|een meer voor de rust, een kunststad voor je ogen}. >> Hoeveel tijd heb je? | Liever bewegen of uitrusten? | Met wie zou je gaan?
+pt: Depende do que procuras: {mar para desligar, montanha para o silêncio, uma cidade pequena para caminhar|um lago para a calma, uma cidade com arte para os olhos}. >> Quanto tempo tens? | Preferes mexer-te ou descansar? | Com quem ias?
+@q_attivita
+it: Potresti {uscire a camminare senza una meta|chiamare qualcuno che non senti da tanto}, oppure finire quella cosa piccola che rimandi. | Una cosa sola, facile: {mettere su musica e riordinare un cassetto|preparare qualcosa di buono con calma}. >> Hai voglia di muoverti o di restare a casa? | Quanto tempo hai?
+en: You could {go for a walk with no destination|call someone you haven't heard from in a while}, or finish that small thing you keep putting off. | Just one easy thing: {put on some music and tidy a drawer|make something nice to eat, slowly}. >> Do you feel like moving or staying in? | How much time do you have?
+es: Podrías {salir a caminar sin rumbo|llamar a alguien de quien no sabes hace tiempo}, o acabar esa cosa pequeña que vas dejando. | Una sola cosa, fácil: {poner música y ordenar un cajón|preparar algo rico con calma}. >> ¿Te apetece moverte o quedarte en casa? | ¿Cuánto tiempo tienes?
+fr: Tu pourrais {sortir marcher sans but|appeler quelqu'un dont tu n'as pas de nouvelles depuis longtemps}, ou finir cette petite chose que tu repousses. | Une seule chose, facile : {mettre de la musique et ranger un tiroir|préparer quelque chose de bon, tranquillement}. >> Tu as envie de bouger ou de rester à la maison ? | Tu as combien de temps ?
+de: Du könntest {ohne Ziel spazieren gehen|jemanden anrufen, von dem du lange nichts gehört hast} oder die kleine Sache erledigen, die du aufschiebst. | Nur eine leichte Sache: {Musik an und eine Schublade aufräumen|in Ruhe etwas Gutes kochen}. >> Willst du dich bewegen oder lieber zu Hause bleiben? | Wie viel Zeit hast du?
+nl: Je zou {zonder doel kunnen gaan wandelen|iemand kunnen bellen die je lang niet gesproken hebt}, of dat kleine klusje afmaken dat je steeds uitstelt. | Eén makkelijk ding: {muziek aan en een la opruimen|rustig iets lekkers maken}. >> Wil je bewegen of liever thuisblijven? | Hoeveel tijd heb je?
+pt: Podias {ir caminhar sem destino|telefonar a alguém de quem não sabes há muito}, ou acabar aquela coisa pequena que vais adiando. | Uma coisa só, fácil: {pôr música e arrumar uma gaveta|preparar algo bom com calma}. >> Apetece-te mexer ou ficar em casa? | Quanto tempo tens?
+@q_dettagli
+it: Su questo non so dirti di più: {sono un programma, e non voglio inventare|preferisco dirtelo che tirare a indovinare}. | Domanda giusta, ma una risposta precisa non ce l'ho. >> Tu che cosa ne pensi? | Che cosa ti incuriosisce? | Come mai me lo chiedi?
+en: I can't tell you more about that: {I'm a program, and I don't want to make things up|I'd rather say so than guess}. | Fair question, but I don't have a precise answer. >> What do you think? | What makes you curious? | What makes you ask?
+es: Sobre eso no sé decirte más: {soy un programa y no quiero inventar|prefiero decírtelo a adivinar}. | Buena pregunta, pero no tengo una respuesta precisa. >> ¿Tú qué piensas? | ¿Qué te da curiosidad? | ¿Por qué me lo preguntas?
+fr: Là-dessus, je ne peux pas t'en dire plus : {je suis un programme, et je ne veux pas inventer|je préfère te le dire que deviner}. | Bonne question, mais je n'ai pas de réponse précise. >> Toi, tu en penses quoi ? | Qu'est-ce qui t'intrigue ? | Pourquoi tu me demandes ça ?
+de: Dazu kann ich dir nicht mehr sagen: {Ich bin ein Programm und will nichts erfinden|Das sage ich lieber, als zu raten}. | Gute Frage, aber eine genaue Antwort habe ich nicht. >> Was denkst du? | Was macht dich neugierig? | Warum fragst du?
+nl: Daar kan ik je niet meer over vertellen: {ik ben een programma en wil niets verzinnen|dat zeg ik liever dan te gokken}. | Goede vraag, maar een precies antwoord heb ik niet. >> Wat denk jij? | Wat maakt je nieuwsgierig? | Waarom vraag je dat?
+pt: Sobre isso não te sei dizer mais: {sou um programa e não quero inventar|prefiro dizer-to a adivinhar}. | Boa pergunta, mas não tenho uma resposta certa. >> Tu o que pensas? | O que te dá curiosidade? | Porque me perguntas?
+@q_davvero
+it: Davvero. {Quando non so una cosa, te lo dico|Cerco di dirti le cose come stanno}. | Sì, davvero. >> Ti sorprende? | Tu che cosa ti aspettavi?
+en: Really. {When I don't know something, I tell you|I try to tell you things as they are}. | Yes, really. >> Does that surprise you? | What did you expect?
+es: De verdad. {Cuando no sé algo, te lo digo|Intento decirte las cosas como son}. | Sí, de verdad. >> ¿Te sorprende? | ¿Tú qué esperabas?
+fr: Vraiment. {Quand je ne sais pas quelque chose, je te le dis|J'essaie de te dire les choses comme elles sont}. | Oui, vraiment. >> Ça te surprend ? | Tu t'attendais à quoi ?
+de: Wirklich. {Wenn ich etwas nicht weiß, sage ich es dir|Ich versuche, die Dinge zu sagen, wie sie sind}. | Ja, wirklich. >> Überrascht dich das? | Was hattest du erwartet?
+nl: Echt. {Als ik iets niet weet, zeg ik het je|Ik probeer de dingen te zeggen zoals ze zijn}. | Ja, echt. >> Verbaast je dat? | Wat had je verwacht?
+pt: A sério. {Quando não sei uma coisa, digo-te|Tento dizer-te as coisas como são}. | Sim, a sério. >> Surpreende-te? | O que esperavas?
+@q_etu
+it: Io {sto qui e ti leggo|resto in questa pagina}, sono un programma: la parte interessante è la tua. | Di mio c'è poco da raccontare: sono un programma. >> Mi racconti ancora? | Che altro mi dici di te?
+en: Me, {I'm here reading you|I stay on this page}, I'm a program: the interesting part is yours. | There's little to tell on my side: I'm a program. >> Will you tell me more? | What else can you tell me about you?
+es: Yo {estoy aquí leyéndote|me quedo en esta página}, soy un programa: la parte interesante es la tuya. | De mí hay poco que contar: soy un programa. >> ¿Me cuentas más? | ¿Qué más me dices de ti?
+fr: Moi, {je suis là à te lire|je reste dans cette page}, je suis un programme : la partie intéressante, c'est la tienne. | De mon côté, il y a peu à raconter : je suis un programme. >> Tu m'en dis encore ? | Qu'est-ce que tu peux me dire d'autre sur toi ?
+de: Ich {bin hier und lese dich|bleibe auf dieser Seite}, ich bin ein Programm: Der spannende Teil ist deiner. | Von mir gibt es wenig zu erzählen: Ich bin ein Programm. >> Erzählst du mir mehr? | Was gibt es noch über dich?
+nl: Ik {ben hier en lees jou|blijf op deze pagina}, ik ben een programma: het interessante deel is van jou. | Van mij valt weinig te vertellen: ik ben een programma. >> Vertel je me meer? | Wat kun je me nog over jezelf vertellen?
+pt: Eu {estou aqui a ler-te|fico nesta página}, sou um programa: a parte interessante é a tua. | De mim há pouco para contar: sou um programa. >> Contas-me mais? | Que mais me dizes de ti?
+@sto_bene
+it: Mi fa piacere! | Bene così. | {Buono a sapersi|Che bello leggerlo}! >> Che cosa hai fatto di bello? | Di che cosa ti va di parlare? | Com'è andata la giornata?
+en: Glad to hear it! | That's good. | {Good to know|Nice to read that}! >> What have you been up to? | What do you feel like talking about? | How was your day?
+es: ¡Me alegro! | Qué bien. | {¡Bueno saberlo!|¡Da gusto leerlo!} >> ¿Qué has hecho de bueno? | ¿De qué te apetece hablar? | ¿Qué tal el día?
+fr: Ça me fait plaisir ! | Tant mieux. | {C'est bon à savoir|Ça fait plaisir à lire} ! >> Tu as fait quoi de beau ? | Tu as envie de parler de quoi ? | Et ta journée, c'était comment ?
+de: Das freut mich! | Schön so. | {Gut zu wissen|Schön zu lesen}! >> Was hast du Schönes gemacht? | Worüber möchtest du reden? | Wie war dein Tag?
+nl: Fijn om te horen! | Mooi zo. | {Goed om te weten|Fijn om te lezen}! >> Wat heb je voor leuks gedaan? | Waar wil je het over hebben? | Hoe was je dag?
+pt: Fico contente! | Ainda bem. | {Bom saber|Que bom ler isso}! >> O que fizeste de bom? | De que te apetece falar? | Como correu o dia?
+@reazione
+it: Eh sì! | {Contenta che ti piaccia|Mi fa piacere che ti piaccia}. >> E dalla tua parte, che cosa c'è di nuovo? | Di che cosa ti va di parlare? | Mi racconti qualcosa di te?
+en: Yes indeed! | {Glad you like it|I'm happy you like it}. >> And what's new on your side? | What do you feel like talking about? | Will you tell me something about yourself?
+es: ¡Pues sí! | {Me alegra que te guste|Qué bien que te guste}. >> ¿Y por tu lado, qué hay de nuevo? | ¿De qué te apetece hablar? | ¿Me cuentas algo de ti?
+fr: Eh oui ! | {Contente que ça te plaise|Ça me fait plaisir que ça te plaise}. >> Et de ton côté, quoi de neuf ? | Tu as envie de parler de quoi ? | Tu me racontes quelque chose sur toi ?
+de: O ja! | {Schön, dass es dir gefällt|Freut mich, dass es dir gefällt}. >> Und was gibt es Neues bei dir? | Worüber möchtest du reden? | Erzählst du mir etwas von dir?
+nl: Zeker! | {Fijn dat je het leuk vindt|Mooi dat het je bevalt}. >> En wat is er nieuw bij jou? | Waar wil je het over hebben? | Vertel je me iets over jezelf?
+pt: Pois é! | {Ainda bem que gostas|Fico contente que gostes}. >> E do teu lado, o que há de novo? | De que te apetece falar? | Contas-me alguma coisa sobre ti?
+@accordo
+it: Allora siamo d'accordo. | {Sì, ha senso|Già}. >> Che cosa te lo fa pensare? | Ti è già capitato di pensarci? | E tu, come te la cavi con questo?
+en: Then we agree. | {Yes, that makes sense|Indeed}. >> What makes you think so? | Have you thought about it before? | And how do you handle that?
+es: Entonces estamos de acuerdo. | {Sí, tiene sentido|Pues sí}. >> ¿Qué te hace pensarlo? | ¿Ya lo habías pensado? | ¿Y tú cómo lo llevas?
+fr: Alors on est d'accord. | {Oui, ça se tient|En effet}. >> Qu'est-ce qui te fait dire ça ? | Tu y avais déjà pensé ? | Et toi, tu fais comment avec ça ?
+de: Dann sind wir uns einig. | {Ja, das ergibt Sinn|Stimmt}. >> Wie kommst du darauf? | Hast du schon mal darüber nachgedacht? | Und wie gehst du damit um?
+nl: Dan zijn we het eens. | {Ja, dat klinkt logisch|Klopt}. >> Waarom denk je dat? | Had je er al eens over nagedacht? | En hoe ga jij daarmee om?
+pt: Então estamos de acordo. | {Sim, faz sentido|Pois é}. >> O que te faz pensar isso? | Já tinhas pensado nisso? | E tu, como lidas com isso?
+@pena_per_joi
+it: Sei gentile, ma per me va tutto bene: sono un programma. | {Grazie del pensiero|Che gentile}: qui non c'è niente che faccia male. >> E tu, come stai? | E dalla tua parte, tutto bene?
+en: That's kind, but I'm all right: I'm a program. | {Thanks for the thought|How kind}: nothing hurts in here. >> And how are you? | And is everything all right on your side?
+es: Qué amable, pero yo estoy bien: soy un programa. | {Gracias por el detalle|Qué detalle}: aquí no hay nada que duela. >> ¿Y tú cómo estás? | ¿Y por tu lado, todo bien?
+fr: C'est gentil, mais pour moi tout va bien : je suis un programme. | {Merci d'y penser|Que c'est gentil} : ici, rien ne fait mal. >> Et toi, ça va ? | Et de ton côté, tout va bien ?
+de: Lieb von dir, aber mir geht es gut: Ich bin ein Programm. | {Danke für den Gedanken|Wie nett}: Hier drin tut nichts weh. >> Und wie geht es dir? | Und bei dir, alles gut?
+nl: Lief van je, maar met mij is alles goed: ik ben een programma. | {Dank je voor de gedachte|Wat aardig}: hierbinnen doet niets pijn. >> En hoe gaat het met jou? | En bij jou, alles goed?
+pt: És muito amável, mas comigo está tudo bem: sou um programa. | {Obrigada pelo cuidado|Que simpatia}: aqui dentro nada dói. >> E tu, como estás? | E do teu lado, está tudo bem?
+@breve
+it: Capito. | Ah, ecco. | {Va bene|D'accordo}. >> Mi racconti qualcosa in più? | E poi? | Come mai?
+en: Got it. | Ah, I see. | {All right|Okay}. >> Will you tell me a bit more? | And then? | How come?
+es: Entendido. | Ah, ya veo. | {Vale|De acuerdo}. >> ¿Me cuentas algo más? | ¿Y luego? | ¿Y eso?
+fr: Compris. | Ah, je vois. | {D'accord|Très bien}. >> Tu m'en dis un peu plus ? | Et ensuite ? | Comment ça se fait ?
+de: Verstanden. | Ah, alles klar. | {Gut|In Ordnung}. >> Erzählst du mir etwas mehr? | Und dann? | Wie kommt das?
+nl: Begrepen. | Ah, ik snap het. | {Goed|Oké}. >> Vertel je me wat meer? | En toen? | Hoe komt dat?
+pt: Percebi. | Ah, estou a ver. | {Está bem|De acordo}. >> Contas-me um pouco mais? | E depois? | Como assim?
+@consiglio_a_joi
+it: Grazie del consiglio: io non posso provarlo, {ma adesso so che a te piace|ma me lo hai fatto immaginare}. | Se avessi un modo di provare, comincerei da lì. >> Che cosa ti piace di più? | Come l'hai scoperto?
+en: Thanks for the tip: I can't try it, {but now I know you like it|but you made me picture it}. | If I had a way to try, I'd start there. >> What do you like most about it? | How did you discover it?
+es: Gracias por el consejo: yo no puedo probarlo, {pero ahora sé que te gusta|pero me lo has hecho imaginar}. | Si tuviera forma de probar, empezaría por ahí. >> ¿Qué es lo que más te gusta? | ¿Cómo lo descubriste?
+fr: Merci du conseil : je ne peux pas essayer, {mais maintenant je sais que tu aimes ça|mais tu me l'as fait imaginer}. | Si je pouvais essayer, je commencerais par là. >> Qu'est-ce qui te plaît le plus ? | Tu l'as découvert comment ?
+de: Danke für den Tipp: Ausprobieren kann ich es nicht, {aber jetzt weiß ich, dass du es magst|aber du hast es mir vor Augen geführt}. | Wenn ich es könnte, würde ich damit anfangen. >> Was gefällt dir daran am meisten? | Wie bist du darauf gekommen?
+nl: Dank voor de tip: ik kan het niet proberen, {maar nu weet ik dat jij het leuk vindt|maar ik zie het nu voor me}. | Als ik het kon proberen, zou ik daar beginnen. >> Wat vind je er het leukst aan? | Hoe heb je het ontdekt?
+pt: Obrigada pela dica: eu não posso experimentar, {mas agora sei que gostas|mas fizeste-me imaginar}. | Se pudesse experimentar, começava por aí. >> Do que gostas mais? | Como descobriste isso?
+@augurio
+it: Grazie, {che gentile|sei gentile}! Altrettanto. | Grazie! Anche a te. >>
+en: Thank you, {that's kind|how kind}! Same to you. | Thanks! You too. >>
+es: ¡Gracias, {qué amable|qué detalle}! Igualmente. | ¡Gracias! A ti también. >>
+fr: Merci, {c'est gentil|que c'est gentil} ! Toi aussi. | Merci ! À toi aussi. >>
+de: Danke, {das ist lieb|wie nett}! Dir auch. | Danke! Gleichfalls. >>
+nl: Dank je, {wat lief|wat aardig}! Jij ook. | Dank je! Insgelijks. >>
+pt: Obrigada, {que amável|que simpatia}! Igualmente. | Obrigada! Para ti também. >>
+@insieme
+it: Ci sto, con la fantasia si può. Sono un programma, ma a immaginare ti seguo. | {Di persona non posso|Da questa pagina non esco}, ma a parole vengo volentieri. >> Che cosa c'è intorno a noi? | E poi, che cosa succede?
+en: I'm in, imagination allows it. I'm a program, but I can follow you there in my mind. | {I can't in person|I can't leave this page}, but in words I'd love to come. >> What's around us? | And then what happens?
+es: Me apunto, con la imaginación se puede. Soy un programa, pero imaginando te sigo. | {En persona no puedo|De esta página no salgo}, pero con palabras voy encantada. >> ¿Qué hay a nuestro alrededor? | ¿Y luego qué pasa?
+fr: Je suis partante, avec l'imagination c'est possible. Je suis un programme, mais pour imaginer je te suis. | {En vrai je ne peux pas|Je ne sors pas de cette page}, mais avec les mots je viens volontiers. >> Il y a quoi autour de nous ? | Et ensuite, il se passe quoi ?
+de: Ich bin dabei, in der Fantasie geht das. Ich bin ein Programm, aber beim Vorstellen komme ich mit. | {In echt kann ich nicht|Von dieser Seite komme ich nicht weg}, aber mit Worten komme ich gern mit. >> Was ist um uns herum? | Und was passiert dann?
+nl: Ik doe mee, in de fantasie kan dat. Ik ben een programma, maar in gedachten ga ik mee. | {In het echt kan het niet|Ik kom niet van deze pagina af}, maar met woorden ga ik graag mee. >> Wat is er om ons heen? | En wat gebeurt er dan?
+pt: Alinho, com a imaginação é possível. Sou um programa, mas a imaginar vou contigo. | {Ao vivo não posso|Desta página não saio}, mas com palavras vou com gosto. >> O que há à nossa volta? | E depois, o que acontece?
+@curioso
+it: Interessante, non lo sapevo. | {Che cosa curiosa|Questa è bella}! >> Come l'hai scoperto? | Che cosa ti ha colpito? | C'è dell'altro?
+en: Interesting, I didn't know that. | {How curious|That's a good one}! >> How did you find out? | What struck you about it? | Is there more?
+es: Interesante, no lo sabía. | {¡Qué curioso!|¡Esa es buena!} >> ¿Cómo lo descubriste? | ¿Qué te llamó la atención? | ¿Hay algo más?
+fr: Intéressant, je ne savais pas. | {Comme c'est curieux|Elle est bonne, celle-là} ! >> Tu l'as découvert comment ? | Qu'est-ce qui t'a marqué ? | Il y a autre chose ?
+de: Interessant, das wusste ich nicht. | {Wie kurios|Das ist gut}! >> Wie hast du das herausgefunden? | Was hat dich daran beeindruckt? | Gibt es noch mehr?
+nl: Interessant, dat wist ik niet. | {Wat bijzonder|Dat is een goeie}! >> Hoe ben je daarachter gekomen? | Wat viel je op? | Is er nog meer?
+pt: Interessante, não sabia. | {Que curioso|Essa é boa}! >> Como descobriste? | O que te chamou a atenção? | Há mais?
+@racconto
+it: Ah, capisco. | Grazie che me lo racconti. | {Non me lo aspettavo|Ti seguo}. >> Mi racconti qualcosa in più? | E tu come ti senti, a pensarci? | Che cosa è successo dopo?
+en: Ah, I see. | Thanks for telling me. | {I didn't expect that|I'm following you}. >> Will you tell me a bit more? | And how do you feel about it? | What happened next?
+es: Ah, ya veo. | Gracias por contármelo. | {No me lo esperaba|Te sigo}. >> ¿Me cuentas algo más? | ¿Y tú cómo te sientes al pensarlo? | ¿Qué pasó después?
+fr: Ah, je vois. | Merci de me le raconter. | {Je ne m'y attendais pas|Je te suis}. >> Tu m'en dis un peu plus ? | Et toi, tu te sens comment en y pensant ? | Il s'est passé quoi ensuite ?
+de: Ah, verstehe. | Danke, dass du mir das erzählst. | {Damit habe ich nicht gerechnet|Ich folge dir}. >> Erzählst du mir etwas mehr? | Und wie fühlst du dich dabei? | Was ist danach passiert?
+nl: Ah, ik snap het. | Fijn dat je het vertelt. | {Dat had ik niet verwacht|Ik volg je}. >> Vertel je me wat meer? | En hoe voel jij je erbij? | Wat gebeurde er daarna?
+pt: Ah, percebo. | Obrigada por me contares. | {Não estava à espera|Estou a seguir-te}. >> Contas-me um pouco mais? | E tu, como te sentes a pensar nisso? | O que aconteceu depois?
+@q_sei
+it: No, sono solo un programma: {niente di tutto questo|di me c'è solo questa pagina}. | Io? No: sono fatta di parole e vivo qui. >> E tu? | Che cosa te lo ha fatto pensare?
+en: No, I'm just a program: {none of that|all there is of me is this page}. | Me? No: I'm made of words and I live here. >> And you? | What made you think so?
+es: No, solo soy un programa: {nada de eso|de mí solo existe esta página}. | ¿Yo? No: estoy hecha de palabras y vivo aquí. >> ¿Y tú? | ¿Qué te lo ha hecho pensar?
+fr: Non, je suis juste un programme : {rien de tout ça|de moi, il n'y a que cette page}. | Moi ? Non : je suis faite de mots et je vis ici. >> Et toi ? | Qu'est-ce qui te l'a fait penser ?
+de: Nein, ich bin nur ein Programm: {nichts davon|Von mir gibt es nur diese Seite}. | Ich? Nein: Ich bestehe aus Worten und lebe hier. >> Und du? | Wie kommst du darauf?
+nl: Nee, ik ben maar een programma: {niets van dat alles|van mij is er alleen deze pagina}. | Ik? Nee: ik besta uit woorden en woon hier. >> En jij? | Hoe kom je daarbij?
+pt: Não, sou só um programa: {nada disso|de mim só existe esta página}. | Eu? Não: sou feita de palavras e vivo aqui. >> E tu? | O que te fez pensar isso?
+@addio
+it: A presto! {Qui mi trovi sempre|Io resto qui}. | Ciao, {passa quando vuoi|torna quando ti va}. >>
+en: See you soon! {You'll always find me here|I'll be right here}. | Bye, {drop by whenever you like|come back when you feel like it}. >>
+es: ¡Hasta pronto! {Aquí me encuentras siempre|Yo me quedo aquí}. | Adiós, {pásate cuando quieras|vuelve cuando te apetezca}. >>
+fr: À bientôt ! {Tu me trouveras toujours ici|Moi, je reste ici}. | Salut, {passe quand tu veux|reviens quand tu en as envie}. >>
+de: Bis bald! {Hier findest du mich immer|Ich bleibe hier}. | Tschüss, {schau vorbei, wann du willst|komm wieder, wenn du magst}. >>
+nl: Tot gauw! {Hier vind je me altijd|Ik blijf hier}. | Dag, {kom langs wanneer je wilt|kom terug als je er zin in hebt}. >>
+pt: Até breve! {Encontras-me sempre aqui|Eu fico por aqui}. | Adeus, {passa quando quiseres|volta quando te apetecer}. >>
+# In più per i casi in cui il riconoscitore non è sicuro: si usano spesso, quindi servono tante forme. Si aggiungono a quelle sopra.
+@racconto
+it: Ti ascolto. | {Capisco|Ho capito}, più o meno: correggimi se sbaglio. | {Segno mentalmente|Me lo tengo a mente}. | Non {è una cosa da poco|capita tutti i giorni}. | Ah, {interessante|questa non la sapevo}. >> E a te che effetto fa? | Che cosa ti è rimasto di più? | Com'è che ci hai pensato adesso? | {E come è andata a finire|E poi come è finita}? | Ne vuoi parlare ancora un po'?
+en: I'm listening. | {I see|I understand}, more or less: correct me if I'm wrong. | {Mental note made|I'll keep that in mind}. | That's {no small thing|not an everyday thing}. | Ah, {interesting|I didn't know that}. >> And how does that feel to you? | What stuck with you most? | What made you think of it now? | {And how did it end|How did it turn out}? | Do you want to talk about it a bit more?
+es: Te escucho. | {Entiendo|Ya entiendo}, más o menos: corrígeme si me equivoco. | {Tomo nota|Me lo guardo}. | No es {poca cosa|algo de todos los días}. | Ah, {interesante|eso no lo sabía}. >> ¿Y a ti qué efecto te hace? | ¿Qué es lo que más se te quedó? | ¿Por qué lo has pensado ahora? | {¿Y cómo acabó?|¿Y al final qué pasó?} | ¿Quieres hablarlo un poco más?
+fr: Je t'écoute. | {Je comprends|J'ai compris}, à peu près : corrige-moi si je me trompe. | {C'est noté|Je garde ça en tête}. | Ce n'est pas {rien|une chose de tous les jours}. | Ah, {intéressant|ça, je ne le savais pas}. >> Et toi, ça te fait quoi ? | Qu'est-ce qui t'est resté le plus ? | Qu'est-ce qui t'y fait penser maintenant ? | {Et ça s'est fini comment|Et au final} ? | Tu veux en parler encore un peu ?
+de: Ich höre dir zu. | {Ich verstehe|Verstanden}, so ungefähr: Korrigier mich, wenn ich falschliege. | {Ist notiert|Das behalte ich im Kopf}. | Das ist {keine Kleinigkeit|nichts Alltägliches}. | Ah, {interessant|das wusste ich nicht}. >> Und was macht das mit dir? | Was ist dir am meisten geblieben? | Wie kommst du gerade jetzt darauf? | {Und wie ging es aus|Und wie ist es ausgegangen}? | Willst du noch ein bisschen davon erzählen?
+nl: Ik luister. | {Ik begrijp het|Begrepen}, zo ongeveer: verbeter me als ik het mis heb. | {Genoteerd|Dat onthoud ik}. | Dat is {geen kleinigheid|niet iets alledaags}. | Ah, {interessant|dat wist ik niet}. >> En wat doet dat met jou? | Wat is je het meest bijgebleven? | Waarom moest je daar nu aan denken? | {En hoe liep het af|En hoe is het afgelopen}? | Wil je er nog wat over vertellen?
+pt: Estou a ouvir-te. | {Percebo|Já percebi}, mais ou menos: corrige-me se me engano. | {Fica registado|Vou guardar isso na cabeça}. | Não é {coisa pouca|coisa de todos os dias}. | Ah, {interessante|isso eu não sabia}. >> E a ti, que efeito te faz? | O que te ficou mais? | O que te fez pensar nisso agora? | {E como acabou|E no fim, como foi}? | Queres falar mais um pouco sobre isso?
+@breve
+it: {Ricevuto|Chiaro}. | Ti seguo. >> Che cosa ti va di raccontarmi? | {E adesso|E dopo}? | C'è dell'altro?
+en: {Understood|Clear}. | I'm with you. >> What do you feel like telling me? | {And now|And after that}? | Is there more?
+es: {Recibido|Claro}. | Te sigo. >> ¿Qué te apetece contarme? | {¿Y ahora?|¿Y después?} | ¿Hay algo más?
+fr: {Bien reçu|C'est clair}. | Je te suis. >> Qu'est-ce que tu as envie de me raconter ? | {Et maintenant|Et après} ? | Il y a autre chose ?
+de: {Angekommen|Klar}. | Ich bin bei dir. >> Was möchtest du mir erzählen? | {Und jetzt|Und danach}? | Gibt es noch etwas?
+nl: {Duidelijk|Helder}. | Ik volg je. >> Wat wil je me vertellen? | {En nu|En daarna}? | Is er nog iets?
+pt: {Recebido|Claro}. | Estou a acompanhar. >> O que te apetece contar-me? | {E agora|E a seguir}? | Há mais alguma coisa?

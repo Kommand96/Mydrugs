@@ -1,0 +1,109 @@
+# Joi 6.9.4 — esempi scritti a mano per gli argomenti rari nelle conversazioni di addestramento. GPL-3.0. Riga: argomento: frase ; frase (inglese, tradotte in locale nelle altre lingue); it!argomento: frasi scritte direttamente in italiano.
+q_via: what do you do when I'm away? ; what happens when I'm not here? ; do you miss me when I close the page? ; do you get bored when I'm gone? ; what did you do while I was at work? ; are you alone when I leave? ; do you think about me when I'm offline? ; what do you do all night? ; where do you go when I close the browser? ; did you wait for me?
+q_film: can you recommend a movie? ; what should I watch tonight? ; suggest a film for this evening ; I don't know what to watch, any ideas? ; know any good movies? ; which series should I start? ; I need a good comedy to watch ; give me a movie recommendation ; what's a good film to see with friends? ; I feel like watching something scary, what do you suggest?
+q_libro: can you recommend a book? ; what should I read next? ; suggest a good novel ; I'm looking for something to read ; any good books for the beach? ; give me a book recommendation ; which book would you give to a teenager? ; I finished my book, what now?
+q_canzone: recommend me a song ; what music should I put on? ; suggest some music for studying ; any good songs for running? ; what should I listen to tonight? ; I need a playlist for a party ; give me a song to cheer me up ; what music goes well with rain?
+q_cibo: what should I cook tonight? ; I don't know what to make for dinner ; any idea for lunch? ; what can I make with eggs and potatoes? ; suggest a quick recipe ; what should I eat? ; give me an easy dinner idea ; what can I cook for my friends on Saturday? ; I have nothing in the fridge, what do I make?
+q_regalo: what should I give my mother for her birthday? ; I need a gift for my boyfriend ; any gift ideas for a friend? ; what do you give someone who has everything? ; help me choose a present for my sister ; what can I buy my dad for Christmas? ; is a book a good gift?
+q_posto: where should I go on vacation? ; suggest a place for a weekend trip ; where can I go this summer? ; any nice place to visit? ; I want to travel but I don't know where ; beach or mountains, what do you suggest? ; where would you go if you were me?
+q_attivita: what should I do today? ; I have a free afternoon, any ideas? ; I don't know what to do tonight ; what can I do this weekend? ; give me something to do ; I'm bored, what should I do? ; how can I spend the evening? ; it's Sunday and I have nothing to do
+q_cosafai: what are you doing? ; what are you up to? ; what are you doing right now? ; what are you thinking about? ; are you busy? ; what's going on over there? ; what are you doing tonight?
+q_cosafatto: what did you do today? ; how was your day? ; what did you do yesterday? ; did you do anything fun this weekend? ; what have you been up to? ; anything new with you? ; did you sleep well? ; how was your weekend?
+q_piani: what are your plans for the weekend? ; do you have plans tonight? ; what will you do tomorrow? ; where are you going this summer? ; are you going anywhere for the holidays?
+q_vita: do you sleep? ; do you eat? ; do you dream at night? ; are you ever tired? ; do you get hungry? ; do you breathe? ; do you ever get bored? ; are you cold? ; do you get sick? ; can you feel pain?
+q_sei: are you a teacher? ; are you Italian? ; are you famous? ; are you rich? ; are you a student? ; are you a vegetarian? ; are you religious? ; are you a dancer? ; you're an author? ; are you a morning person? ; are you on the team? ; are you a mother? ; so you're a nurse? ; are you left-handed? ; are you an only child? ; are you good at sports? ; are you a fan of football? ; were you a good student?
+q_dove: where do you live? ; where are you from? ; what city are you in? ; do you live near here? ; where were you born? ; which country are you from? ; do you live in a house or an apartment? ; where are you right now?
+q_aspetto: what do you look like? ; what color are your eyes? ; how tall are you? ; do you have long hair? ; what are you wearing? ; are you blonde? ; send me a picture of you ; do you have tattoos?
+q_sai_fare: can you sing? ; can you cook? ; do you know how to dance? ; can you drive? ; do you play an instrument? ; can you swim? ; are you good at drawing? ; do you play sports? ; can you speak French? ; do you play video games? ; do you drink coffee? ; do you smoke?
+q_hai: do you have a car? ; do you have a house? ; do you have a phone? ; do you own a bike? ; have you got a TV? ; do you have many clothes? ; do you have a garden? ; how many books do you have?
+q_mai: have you ever been to Paris? ; have you ever seen the sea? ; have you ever fallen in love? ; have you seen the latest movie? ; have you ever tried sushi? ; have you been skiing? ; have you ever flown? ; did you see the game last night? ; have you read that book? ; have you ever been to a concert?
+q_piace: do you like pizza? ; do you like dogs? ; do you like music? ; do you like to travel? ; do you like the rain? ; do you enjoy cooking? ; do you like horror movies? ; do you listen to jazz? ; do you like football? ; would you like to go to the beach? ; do you like reading? ; do you like winter?
+q_preferito: what's your favourite color? ; what's your favourite food? ; who is your favourite singer? ; what kind of music do you like? ; what's your favourite movie? ; which season do you prefer? ; cats or dogs? ; sweet or salty? ; sea or mountains, which do you prefer? ; what kind of books do you read?
+q_opinione: what do you think about love? ; do you think I should call her? ; what do you think of my idea? ; do you believe in destiny? ; is money important? ; do you believe in ghosts? ; what's your opinion on social media? ; do you think people can change?
+q_animali: do you have pets? ; do you have a dog? ; do you have a cat? ; do you have any animals at home? ; any pets? ; what's your dog's name? ; how many cats do you have?
+q_famiglia: do you have brothers or sisters? ; do you have children? ; do you have a family? ; what's your mother like? ; are your parents still alive? ; do you have kids? ; do you live with your parents? ; how many siblings do you have? ; do you want children?
+q_lavoro: what's your job? ; what do you do for a living? ; do you work? ; where do you work? ; do you like your job? ; what time do you finish work? ; do you have colleagues? ; are you retired?
+q_studio: did you go to school? ; what did you study? ; are you in college? ; what grade are you in? ; do you go to university? ; were you good at math at school? ; what was your favourite subject?
+q_hobby: do you have hobbies? ; what do you do in your free time? ; what do you like to do for fun? ; what do you like doing? ; what are your interests? ; how do you spend your weekends? ; any hobbies?
+q_dite: tell me about yourself ; tell me something about you ; who are you? ; what can you tell me about you? ; introduce yourself ; I want to know more about you ; describe yourself ; talk to me about you
+q_etu: and you? ; what about you? ; how about you? ; you? ; and yours? ; do you? ; and what about yours?
+q_dettagli: why? ; how come? ; what do you mean? ; like what? ; which one? ; who is that? ; how many? ; when? ; how old are they? ; is it far? ; how long did it take? ; are they good? ; what is it called? ; is it hard? ; what happened then?
+q_davvero: really? ; seriously? ; are you sure? ; is that true? ; for real? ; no way, really? ; are you kidding?
+lavoro_fine: I just got back from work ; hi, I'm home from work ; I finally finished my shift ; I'm done working for today ; I've just left the office ; long day at work but it's over ; I just got home ; today I worked ten hours ; I'm back from the office
+visita: tomorrow I'm going to visit my grandmother ; my brother is coming to see me this weekend ; I'm having dinner at my parents' house ; I went to see my aunt today ; my cousins are visiting ; I'm going to my mum's on Sunday ; my daughter comes home tomorrow ; I spent the afternoon with my grandfather
+studio: I have an exam tomorrow ; I'm studying for my finals ; I'm in my last year of university ; I have a lot of homework ; I started a course in photography ; I'm writing my thesis ; I go to high school
+piani: this weekend I'm going to a concert ; tonight I'm going out with friends ; next week I start a new course ; tomorrow I have a dinner ; on Saturday we're going to the lake ; I'm going to a wedding ; I'm going to the dentist tomorrow ; I have a date tonight
+relax: I'm on the couch doing nothing ; I'm just relaxing ; nothing special, I'm at home ; I'm watching TV in bed ; I'm lying in the sun ; just having a quiet evening ; not much, just chilling ; I'm taking a day off
+meteo: it's raining here ; it's so hot today ; it snowed last night ; what a beautiful sunny day ; it's freezing outside ; there's a storm coming ; it's foggy this morning
+natura: I went for a walk in the woods ; I planted tomatoes in the garden ; I love going to the beach ; we went hiking on Sunday ; I'm sitting by the lake ; my roses are blooming ; I like walking in the park
+sport: I went for a run ; I just came back from the gym ; I play tennis twice a week ; I started doing yoga ; I'm training for a marathon ; I went swimming today ; I love dancing
+cibo: I love pizza ; I ate too much today ; we had sushi for dinner ; I can't live without chocolate ; I'm having a coffee ; I'm eating an ice cream ; my favourite food is lasagna
+cucina: I'm cooking dinner ; I made a cake this afternoon ; I'm making my grandmother's soup ; I baked bread for the first time ; I love cooking for my friends ; I'm trying a new recipe
+carattere: I'm quite shy ; I'm a very organized person ; I'm lazy in the morning ; I'm a night owl ; I talk too much ; I'm stubborn like my father ; I'm too sensitive ; I get bored easily
+desiderio: I would like to learn the piano ; I dream of opening a small shop ; I want to live by the sea ; I'd love to see Japan one day ; I wish I had more time ; one day I want to write a book ; I want to change my life
+acquisti: I bought a new jacket ; I went shopping today ; I finally got new shoes ; I'm looking for a new phone ; I spent too much at the mall ; I ordered a lamp online
+casa: I'm moving to a new apartment ; we painted the living room ; I live in a small house with a garden ; I'm cleaning the kitchen ; I just bought a house ; my room is a mess
+famiglia: my mother is a teacher ; I have two brothers ; my sister lives in Spain ; my dad taught me to fish ; my grandmother is ninety ; I grew up with my grandparents ; my family is big and noisy
+figli: my daughter started school today ; I have three children ; my son is five ; my kids never sleep ; my little one lost a tooth ; my son wants a dog
+partner: my husband works nights ; I've been married for ten years ; my girlfriend loves cooking ; my wife and I met at school ; my boyfriend is from Portugal
+amici: I had dinner with my best friend ; my friends are crazy ; I met an old friend today ; I made a new friend at work ; my best friend is moving away
+breve: yes ; no ; maybe ; not really ; ok ; I don't know ; not yet ; of course ; a little ; yes, a lot ; two ; the second one ; yes, always ; no, never ; tomorrow ; since last year ; at home ; with my sister ; the blue one ; in the kitchen
+racconto: I put it back where it was ; he said it would be ready by five ; then we took the other road ; it was on the table the whole time ; the door was already open ; she left it there and nobody noticed ; it happened a while ago ; we ended up waiting an hour ; that's how it went ; it depends on the day ; they changed everything again ; I had to do it twice
+curioso: did you know octopuses have three hearts ; I read that bees can count ; I learned something strange today ; they say cats dream too ; apparently coffee was once forbidden
+storia: tell me a story ; tell me something ; invent a tale for me ; tell me something funny that happened to you ; tell me a bedtime story ; make up a story about a dragon
+non_posso: what time is it? ; what's the weather like in Rome? ; call me a taxi ; order me a pizza ; send an email to my boss ; play some music ; what day is it today? ; set an alarm ; look at this photo ; open the window
+compito: write a poem about autumn ; translate this text into English ; write me a cover letter ; solve this equation ; write the code for a website ; summarize this article ; make a list of ten names ; correct my essay
+addio: goodbye ; I have to go now ; see you later ; talk to you tomorrow ; good night, I'm going to bed ; bye, take care ; I'm off, see you soon
+pena_per_joi: oh, that's sad ; I'm sorry for you ; poor you ; that must be hard for you ; that's too bad ; sorry to hear that ; I feel bad for you
+augurio: have a nice day ; good luck ; enjoy your evening ; merry Christmas ; happy new year ; have fun ; I hope you have a good night
+insieme: let's go to the beach together ; come with me to the concert ; we should have dinner together ; let's go for a walk ; join me for a coffee ; let's dance
+consiglio_a_joi: you should try yoga ; you have to see that film ; you should get a cat ; you must visit Naples ; you should read it, it's beautiful ; try it, you'll love it
+it!q_via: che fai quando non ci sono? ; ti annoi quando chiudo la pagina? ; che cosa hai fatto mentre ero via? ; tu che cosa fai quando sono via? ; ti sono mancato? ; dove vai quando spengo? ; stai sempre qui da sola?
+it!q_film: mi consigli un film? ; che film guardo stasera? ; conosci qualche bel film? ; non so cosa guardare ; hai una serie da consigliarmi? ; un film carino per stasera? ; voglio vedere qualcosa che faccia ridere
+it!q_libro: mi consigli un libro? ; che libro leggo? ; hai un bel libro da suggerirmi? ; cerco qualcosa da leggere ; un romanzo per le vacanze?
+it!q_canzone: mi consigli una canzone? ; che musica metto? ; una canzone per tirarmi su? ; cosa ascolto mentre studio?
+it!q_cibo: cosa cucino stasera? ; che cosa mangio a pranzo? ; non so cosa fare per cena ; mi dai un'idea per la cena? ; hai una ricetta veloce? ; cosa preparo con le zucchine?
+it!q_regalo: cosa regalo a mia madre? ; mi aiuti a scegliere un regalo? ; un'idea regalo per un'amica? ; che cosa posso regalare al mio ragazzo? ; non so cosa regalare a mio papà
+it!q_posto: dove vado in vacanza? ; mi consigli un posto per il fine settimana? ; dove potrei andare quest'estate? ; mare o montagna? ; un posto carino da visitare?
+it!q_attivita: cosa faccio oggi? ; che si fa stasera? ; non so cosa fare ; mi dai un'idea per il pomeriggio? ; come passo la serata? ; mi annoio, cosa posso fare?
+it!q_cosafai: che fai? ; cosa fai di bello? ; che stai facendo? ; che combini? ; a cosa pensi? ; sei occupata?
+it!q_cosafatto: che hai fatto oggi? ; com'è andata la tua giornata? ; cosa hai fatto ieri? ; novità? ; hai dormito bene? ; che mi racconti?
+it!q_vita: tu dormi? ; ma tu mangi? ; sogni la notte? ; hai mai fame? ; ti stanchi mai? ; hai freddo? ; sei stanca? ; ti annoi?
+it!q_sei: sei una studentessa? ; sei italiana? ; sei ricca? ; ma sei una maestra? ; sei brava a scuola? ; sei timida? ; sei credente? ; sei vegetariana? ; sei una mamma?
+it!q_dove: dove vivi? ; di dove sei? ; dove abiti? ; in che città stai? ; dove sei nata? ; abiti da sola? ; dove ti trovi adesso?
+it!q_aspetto: come sei fatta? ; di che colore hai gli occhi? ; quanto sei alta? ; come sei vestita? ; mi mandi una tua foto? ; hai i capelli lunghi?
+it!q_sai_fare: sai cucinare? ; sai cantare? ; suoni qualche strumento? ; sai guidare? ; giochi ai videogiochi? ; fai sport? ; bevi caffè? ; parli inglese? ; sai nuotare?
+it!q_hai: hai la macchina? ; hai una casa? ; hai il telefono? ; hai una bici? ; hai un giardino? ; hai la patente?
+it!q_mai: sei mai stata a Parigi? ; hai mai visto il mare? ; ti sei mai innamorata? ; hai visto la partita? ; hai letto quel libro? ; hai mai provato il sushi? ; hai mai viaggiato?
+it!q_piace: ti piace la pizza? ; ti piacciono i gatti? ; ti piace la musica? ; ti piace viaggiare? ; ami il mare? ; ti piacciono gli horror? ; ascolti il jazz? ; ti piace leggere? ; ti va di uscire?
+it!q_preferito: qual è il tuo colore preferito? ; che musica ascolti? ; qual è il tuo film preferito? ; preferisci il mare o la montagna? ; cani o gatti? ; che cosa ti piace mangiare? ; dolce o salato? ; chi è il tuo cantante preferito?
+it!q_opinione: cosa ne pensi dell'amore? ; secondo te dovrei chiamarla? ; che ne pensi? ; credi nel destino? ; secondo te le persone cambiano? ; credi ai fantasmi?
+it!q_animali: hai animali? ; hai un cane? ; hai un gatto? ; ma hai qualche animale in casa? ; come si chiama il tuo gatto?
+it!q_famiglia: hai fratelli? ; hai figli? ; hai una famiglia? ; com'è tua madre? ; vivi con i tuoi? ; vorresti dei bambini? ; hai una sorella?
+it!q_lavoro: che lavoro fai? ; lavori? ; di cosa ti occupi? ; dove lavori? ; ti piace il tuo lavoro? ; cosa fai nella vita?
+it!q_studio: che scuola hai fatto? ; hai studiato? ; vai all'università? ; che cosa studi? ; andavi bene a scuola?
+it!q_hobby: hai hobby? ; cosa fai nel tempo libero? ; che cosa ti piace fare? ; quali sono i tuoi passatempi? ; come passi i fine settimana?
+it!q_piani: che programmi hai per il weekend? ; cosa fai domani? ; vai da qualche parte in vacanza? ; che fai stasera?
+it!q_dite: parlami di te ; raccontami qualcosa di te ; chi sei? ; come ti descriveresti? ; voglio conoscerti meglio ; dimmi qualcosa di te
+it!q_etu: e tu? ; tu invece? ; e il tuo? ; tu no? ; e a te? ; e i tuoi?
+it!lavoro_fine: sono tornato adesso dal lavoro ; ciao, sono tornata dal lavoro ; ho appena finito di lavorare ; finalmente a casa ; ho staccato adesso ; giornata lunga in ufficio ; oggi ho lavorato dieci ore ; sono appena rientrato
+it!visita: domani vado a trovare mia nonna ; domenica pranzo dai miei ; oggi sono andata da mia zia ; viene a trovarmi mio fratello ; stasera ceno dai miei genitori ; ho passato il pomeriggio con mio nonno
+it!studio: domani ho un esame ; sto studiando per la verifica ; faccio il liceo ; sono all'ultimo anno di università ; ho un sacco di compiti ; sto scrivendo la tesi
+it!piani: stasera esco ; sabato vado a un concerto ; domani ho una cena ; questo weekend vado al mare ; la settimana prossima parto ; domani ho il dentista
+it!relax: sono sul divano ; non sto facendo niente ; mi sto rilassando un po' ; niente di che, sono a casa ; oggi giornata tranquilla ; sto guardando la tv
+it!breve: sì ; no ; forse ; boh ; non lo so ; non ancora ; certo ; un po' ; dipende ; sì, tanto ; domani ; con mia sorella ; a casa ; quello blu ; da un anno ; niente ; ok ; va bene
+it!sport: sono andato a correre ; oggi palestra ; gioco a calcetto il giovedì ; faccio nuoto ; ho ripreso a fare yoga
+it!cibo: adoro la pizza ; ho mangiato troppo ; oggi sushi ; sto bevendo un caffè ; vado matta per la cioccolata
+it!cucina: sto cucinando ; ho fatto una torta ; oggi preparo le lasagne ; sto provando una ricetta nuova
+it!animale: ho un cane ; il mio gatto dorme sempre ; abbiamo preso un cucciolo ; ho due gatti ; porto fuori il cane
+it!famiglia: mia madre è di Napoli ; ho due fratelli ; mia sorella abita lontano ; mio padre è in pensione ; siamo una famiglia numerosa
+it!figli: mia figlia ha iniziato la scuola ; ho tre figli ; mio figlio ha cinque anni ; i bambini dormono
+it!musica: ascolto sempre i Queen ; adoro la musica italiana ; sono stata a un concerto ; ho una canzone in testa
+it!film: ieri ho visto un film bellissimo ; sto guardando una serie ; adoro gli horror ; ho finito la serie che guardavo
+it!libri: sto leggendo un giallo ; ho finito il libro ; leggo prima di dormire ; adoro i romanzi storici
+it!piace: adoro l'autunno ; mi piace svegliarmi presto ; vado pazzo per i mercatini ; colleziono francobolli
+it!non_piace: odio il lunedì ; non mi piace il pesce ; non sopporto il caldo ; detesto fare la fila
+it!racconto: l'ho rimesso dov'era ; poi abbiamo preso l'altra strada ; è andata così ; dipende dai giorni ; hanno cambiato tutto di nuovo ; l'ha detto lui ; alla fine abbiamo aspettato un'ora
+it!storia: raccontami una storia ; raccontami qualcosa ; inventa una favola ; dimmi qualcosa di interessante
+it!non_posso: che ore sono? ; che tempo fa a Roma? ; ordinami una pizza ; metti un po' di musica ; che giorno è oggi? ; chiamami un taxi
+it!compito: scrivimi una poesia ; traduci questa frase in inglese ; fammi un riassunto ; scrivi una mail al mio capo ; risolvi questa equazione

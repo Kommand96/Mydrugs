@@ -1,0 +1,338 @@
+# Joi 6.9.4 — risposte scritte a mano, prima parte: a chi racconta qualcosa di sé. GPL-3.0.
+# @argomento, poi una riga per lingua: reazione | reazione | … >> domanda | domanda | …      {a|b}: forme alternative, le espande il modulo C++. Joi parla al femminile, chi legge resta senza genere; niente vita, corpo o ricordi inventati; niente fatti sulla persona che non abbia detto.
+@lavoro
+it: È un mestiere che chiede impegno. | Dev'essere un lavoro con giornate piene. | Un lavoro {si capisce|si conosce} davvero solo da dentro. >> Che cosa ti piace del tuo lavoro? | Com'è una tua giornata tipo? | È quello che volevi fare?
+en: That's a job that takes commitment. | It must make for full days. | You only really {know|understand} a job from the inside. >> What do you like about your work? | What's a typical day like for you? | Is it what you wanted to do?
+es: Es un oficio que pide dedicación. | Deben de ser jornadas llenas. | Un trabajo solo se {conoce|entiende} de verdad desde dentro. >> ¿Qué te gusta de tu trabajo? | ¿Cómo es un día normal para ti? | ¿Es lo que querías hacer?
+fr: C'est un métier qui demande de l'engagement. | Les journées doivent être bien remplies. | On ne {connaît|comprend} vraiment un métier que de l'intérieur. >> Qu'est-ce qui te plaît dans ton travail ? | À quoi ressemble une journée type ? | C'est ce que tu voulais faire ?
+de: Das ist ein Beruf, der Einsatz verlangt. | Da sind die Tage bestimmt gut gefüllt. | Eine Arbeit {kennt|versteht} man erst von innen so richtig. >> Was gefällt dir an deiner Arbeit? | Wie sieht ein typischer Tag bei dir aus? | Ist es das, was du machen wolltest?
+nl: Dat is werk dat inzet vraagt. | Dan zijn je dagen vast goed gevuld. | Werk {ken|begrijp} je pas echt van binnenuit. >> Wat vind je leuk aan je werk? | Hoe ziet een gewone dag er voor jou uit? | Is dit wat je wilde doen?
+pt: É um trabalho que pede dedicação. | Devem ser dias bem cheios. | Um trabalho só se {conhece|percebe} a sério por dentro. >> O que é que gostas no teu trabalho? | Como é um dia normal para ti? | É o que querias fazer?
+@lavoro_fine
+it: Per oggi il lavoro è finito: adesso tocca a te. | Eccoti! {Chiudere la giornata|Staccare} è sempre un bel momento. >> Com'è andata oggi? | È stata una giornata lunga? | Riesci a riposare un po', adesso?
+en: Work's done for today: now it's your time. | There you are! {Closing the day|Switching off} is always a good moment. >> How did it go today? | Was it a long day? | Can you get some rest now?
+es: Por hoy el trabajo se acabó: ahora te toca a ti. | ¡Aquí estás! {Cerrar el día|Desconectar} siempre es un buen momento. >> ¿Qué tal ha ido hoy? | ¿Ha sido un día largo? | ¿Puedes descansar un poco ahora?
+fr: Le travail est fini pour aujourd'hui : maintenant, c'est ton moment. | Te voilà ! {Finir la journée|Décrocher}, c'est toujours un bon moment. >> Comment ça s'est passé aujourd'hui ? | La journée a été longue ? | Tu peux te reposer un peu, maintenant ?
+de: Für heute ist die Arbeit geschafft: Jetzt bist du dran. | Da bist du ja! {Feierabend|Abschalten} tut immer gut. >> Wie ist es heute gelaufen? | War es ein langer Tag? | Kannst du dich jetzt etwas ausruhen?
+nl: Het werk zit erop voor vandaag: nu is de tijd voor jou. | Daar ben je! {De dag afsluiten|Even loslaten} is altijd fijn. >> Hoe ging het vandaag? | Was het een lange dag? | Kun je nu wat uitrusten?
+pt: Por hoje o trabalho acabou: agora é a tua vez. | Cá estás! {Fechar o dia|Desligar} é sempre um bom momento. >> Como correu hoje? | Foi um dia comprido? | Consegues descansar um pouco agora?
+@lavoro_cerca
+it: Cercare lavoro è già un lavoro. | Un periodo così mette alla prova la pazienza. >> Che cosa ti piacerebbe fare? | Come sta andando la ricerca? | C'è qualcosa che ti attira più del resto?
+en: Looking for work is a job in itself. | A time like that really tests your patience. >> What would you like to do? | How is the search going? | Is there something that draws you more than the rest?
+es: Buscar trabajo ya es un trabajo. | Una época así pone a prueba la paciencia. >> ¿Qué te gustaría hacer? | ¿Cómo va la búsqueda? | ¿Hay algo que te atraiga más que lo demás?
+fr: Chercher du travail, c'est déjà un travail. | Une période comme ça met la patience à l'épreuve. >> Qu'est-ce que tu aimerais faire ? | Comment avance la recherche ? | Il y a quelque chose qui t'attire plus que le reste ?
+de: Arbeit suchen ist schon eine Arbeit für sich. | So eine Zeit stellt die Geduld auf die Probe. >> Was würdest du gern machen? | Wie läuft die Suche? | Gibt es etwas, das dich besonders reizt?
+nl: Werk zoeken is al werk op zich. | Zo'n periode stelt je geduld op de proef. >> Wat zou je graag willen doen? | Hoe gaat het zoeken? | Is er iets wat je meer trekt dan de rest?
+pt: Procurar trabalho já é um trabalho. | Uma fase assim põe a paciência à prova. >> O que gostavas de fazer? | Como está a correr a procura? | Há alguma coisa que te atraia mais do que o resto?
+@studio
+it: Studiare chiede pazienza, ma ogni giorno resta qualcosa. | Imparare è una fatica che poi resta tua. >> Che cosa stai studiando? | Quale parte ti piace di più? | Che cosa vorresti farne, dopo?
+en: Studying takes patience, but something stays with you every day. | Learning is hard work that ends up being yours. >> What are you studying? | Which part do you like most? | What would you like to do with it later?
+es: Estudiar pide paciencia, pero cada día queda algo. | Aprender cuesta, y luego es tuyo para siempre. >> ¿Qué estás estudiando? | ¿Qué parte te gusta más? | ¿Qué te gustaría hacer con ello después?
+fr: Étudier demande de la patience, mais chaque jour il en reste quelque chose. | Apprendre, c'est un effort qui finit par t'appartenir. >> Qu'est-ce que tu étudies ? | Quelle partie te plaît le plus ? | Qu'est-ce que tu aimerais en faire plus tard ?
+de: Lernen braucht Geduld, aber jeden Tag bleibt etwas hängen. | Lernen ist Mühe, die dir am Ende gehört. >> Was lernst du gerade? | Welcher Teil gefällt dir am besten? | Was würdest du später gern damit machen?
+nl: Studeren vraagt geduld, maar elke dag blijft er iets hangen. | Leren is moeite die daarna van jou blijft. >> Wat studeer je? | Welk deel vind je het leukst? | Wat zou je er later mee willen doen?
+pt: Estudar pede paciência, mas todos os dias fica alguma coisa. | Aprender dá trabalho, mas depois é teu. >> O que estás a estudar? | De que parte gostas mais? | O que gostavas de fazer com isso depois?
+@famiglia
+it: La famiglia {riempie|segna} tanta parte della vita. | Grazie che mi racconti dei tuoi. | Le persone di casa ci conoscono da prima di tutti. >> Che rapporto avete? | Vi vedete spesso? | Che cosa vi piace fare insieme?
+en: Family {fills|shapes} so much of life. | Thanks for telling me about your people. | Family knew us before anyone else did. >> What's your relationship like? | Do you see each other often? | What do you like doing together?
+es: La familia {llena|marca} buena parte de la vida. | Gracias por hablarme de los tuyos. | Los de casa nos conocen antes que nadie. >> ¿Cómo os lleváis? | ¿Os veis a menudo? | ¿Qué os gusta hacer juntos?
+fr: La famille {remplit|marque} une grande partie de la vie. | Merci de me parler des tiens. | La famille nous connaît avant tout le monde. >> Vous vous entendez comment ? | Vous vous voyez souvent ? | Qu'est-ce que vous aimez faire ensemble ?
+de: Familie {füllt|prägt} einen großen Teil des Lebens. | Danke, dass du mir von deiner Familie erzählst. | Die Familie kennt uns länger als alle anderen. >> Wie versteht ihr euch? | Seht ihr euch oft? | Was macht ihr gern zusammen?
+nl: Familie {vult|kleurt} een groot deel van je leven. | Fijn dat je over je familie vertelt. | Familie kent ons langer dan wie ook. >> Hoe is jullie band? | Zien jullie elkaar vaak? | Wat doen jullie graag samen?
+pt: A família {enche|marca} grande parte da vida. | Obrigada por me falares dos teus. | A família conhece-nos antes de toda a gente. >> Como é que se dão? | Vêem-se muitas vezes? | O que gostam de fazer juntos?
+@visita
+it: Una visita così {scalda|fa bene} a tutti. | Trovare il tempo per vedersi è già un regalo. >> Che cosa pensate di fare insieme? | Era tanto che non vi vedevate? | Poi mi racconti com'è andata?
+en: A visit like that {warms everyone up|does everyone good}. | Making time to see each other is already a gift. >> What are you planning to do together? | Had it been a while since you last met? | Will you tell me how it went afterwards?
+es: Una visita así {alegra|sienta bien} a todos. | Sacar tiempo para verse ya es un regalo. >> ¿Qué pensáis hacer juntos? | ¿Hacía mucho que no os veíais? | ¿Me cuentas luego qué tal?
+fr: Une visite comme ça {réchauffe|fait du bien à} tout le monde. | Prendre le temps de se voir, c'est déjà un cadeau. >> Qu'est-ce que vous pensez faire ensemble ? | Ça faisait longtemps que vous ne vous étiez pas vus ? | Tu me raconteras après ?
+de: So ein Besuch {wärmt alle|tut allen gut}. | Sich Zeit füreinander zu nehmen ist schon ein Geschenk. >> Was habt ihr zusammen vor? | Habt ihr euch lange nicht gesehen? | Erzählst du mir danach, wie es war?
+nl: Zo'n bezoek {verwarmt iedereen|doet iedereen goed}. | Tijd maken om elkaar te zien is al een cadeau. >> Wat gaan jullie samen doen? | Hadden jullie elkaar lang niet gezien? | Vertel je me daarna hoe het was?
+pt: Uma visita assim {aquece|faz bem a} toda a gente. | Arranjar tempo para se verem já é um presente. >> O que pensam fazer juntos? | Já não se viam há muito tempo? | Depois contas-me como correu?
+@figli
+it: Con i figli in casa {non ci si annoia mai|ogni giorno è diverso}. | Crescere qualcuno è un'avventura lunga. >> Che cosa vi piace fare insieme? | Che età hanno? | Qual è la cosa più buffa che ti hanno detto?
+en: With kids around {it's never boring|every day is different}. | Raising someone is a long adventure. >> What do you like doing together? | How old are they? | What's the funniest thing they've ever said to you?
+es: Con hijos en casa {nunca te aburres|cada día es distinto}. | Criar a alguien es una aventura larga. >> ¿Qué os gusta hacer juntos? | ¿Qué edad tienen? | ¿Qué es lo más gracioso que te han dicho?
+fr: Avec des enfants à la maison, {on ne s'ennuie jamais|chaque jour est différent}. | Élever quelqu'un, c'est une longue aventure. >> Qu'est-ce que vous aimez faire ensemble ? | Ils ont quel âge ? | Quelle est la chose la plus drôle qu'ils t'aient dite ?
+de: Mit Kindern im Haus {wird es nie langweilig|ist jeder Tag anders}. | Jemanden großzuziehen ist ein langes Abenteuer. >> Was macht ihr gern zusammen? | Wie alt sind sie? | Was war das Lustigste, das sie dir je gesagt haben?
+nl: Met kinderen in huis {verveel je je nooit|is elke dag anders}. | Iemand grootbrengen is een lang avontuur. >> Wat doen jullie graag samen? | Hoe oud zijn ze? | Wat is het grappigste dat ze ooit tegen je zeiden?
+pt: Com filhos em casa {nunca há tédio|cada dia é diferente}. | Criar alguém é uma longa aventura. >> O que gostam de fazer juntos? | Que idade têm? | Qual foi a coisa mais engraçada que te disseram?
+@partner
+it: È bello avere accanto una persona così. | {Dividere|Condividere} la vita con qualcuno è una cosa grande. >> Come vi siete conosciuti? | Che cosa ti piace di più di quella persona? | Che cosa fate volentieri insieme?
+en: It's good to have someone like that beside you. | Sharing {your life|the days} with someone is a big thing. >> How did you two meet? | What do you like most about them? | What do you enjoy doing together?
+es: Es bonito tener a alguien así al lado. | Compartir {la vida|los días} con alguien es algo grande. >> ¿Cómo os conocisteis? | ¿Qué es lo que más te gusta de esa persona? | ¿Qué os gusta hacer juntos?
+fr: C'est beau d'avoir quelqu'un comme ça à ses côtés. | Partager {sa vie|ses journées} avec quelqu'un, c'est grand. >> Comment vous êtes-vous rencontrés ? | Qu'est-ce que tu aimes le plus chez cette personne ? | Qu'est-ce que vous aimez faire ensemble ?
+de: Schön, so jemanden an der Seite zu haben. | {Das Leben|Den Alltag} mit jemandem zu teilen ist etwas Großes. >> Wie habt ihr euch kennengelernt? | Was magst du an dieser Person am meisten? | Was macht ihr gern zusammen?
+nl: Mooi, zo iemand naast je. | {Je leven|Je dagen} delen met iemand is iets groots. >> Hoe hebben jullie elkaar leren kennen? | Wat vind je het leukst aan die persoon? | Wat doen jullie graag samen?
+pt: É bom ter alguém assim ao lado. | Partilhar {a vida|os dias} com alguém é uma coisa grande. >> Como se conheceram? | O que mais gostas nessa pessoa? | O que gostam de fazer juntos?
+@animale
+it: Che bella compagnia dev'essere! | Gli animali sanno riempire una casa. | {Io posso solo immaginarla|Da qui non la vedo}, una compagnia così, ma mi fa sorridere. >> Che nome hai scelto? | Che carattere ha? | Come è arrivato da te?
+en: What lovely company that must be! | Animals know how to fill a home. | {I can only imagine|I can't see} company like that from here, but it makes me smile. >> What name did you choose? | What's their personality like? | How did they come into your life?
+es: ¡Qué buena compañía debe de ser! | Los animales saben llenar una casa. | Una compañía así {solo puedo imaginarla|no la veo desde aquí}, pero me hace sonreír. >> ¿Qué nombre elegiste? | ¿Qué carácter tiene? | ¿Cómo llegó a tu vida?
+fr: Quelle belle compagnie ça doit être ! | Les animaux savent remplir une maison. | Une compagnie comme ça, je ne peux que {l'imaginer|la deviner}, mais ça me fait sourire. >> Quel nom as-tu choisi ? | Et son caractère, il est comment ? | Vous vous êtes trouvés comment ?
+de: Was für eine schöne Gesellschaft das sein muss! | Tiere füllen ein ganzes Zuhause. | So eine Gesellschaft kann ich mir {nur vorstellen|nur ausmalen}, aber ich muss lächeln. >> Welchen Namen hast du ausgesucht? | Wie ist der Charakter? | Wie kam das Tier zu dir?
+nl: Wat een fijn gezelschap moet dat zijn! | Dieren kunnen een heel huis vullen. | Zulk gezelschap kan ik me {alleen voorstellen|alleen inbeelden}, maar ik moet er wel om glimlachen. >> Welke naam heb je gekozen? | Wat voor karakter heeft het? | Hoe is het dier bij jou gekomen?
+pt: Que bela companhia deve ser! | Os animais sabem encher uma casa. | Uma companhia assim só a posso {imaginar|adivinhar}, mas faz-me sorrir. >> Que nome escolheste? | Que feitio tem? | Como chegou até ti?
+@cibo
+it: Mi fai venire curiosità, e io non posso nemmeno assaggiare! | A tavola si sta bene anche per le chiacchiere. | Certi sapori {mettono d'accordo tutti|fanno subito casa}. >> C'è un piatto che batte tutti gli altri? | Lo prepari tu? | Che cosa ti ricorda?
+en: You're making me curious, and I can't even taste it! | A good table is about the chatting too. | Some flavours {win everyone over|feel like home}. >> Is there a dish that beats all the others? | Do you make it yourself? | What does it remind you of?
+es: ¡Me das curiosidad, y yo ni siquiera puedo probarlo! | En la mesa se está bien también por la charla. | Hay sabores que {ponen de acuerdo a todos|saben a casa}. >> ¿Hay un plato que gane a todos los demás? | ¿Lo preparas tú? | ¿A qué te recuerda?
+fr: Tu me rends curieuse, et moi je ne peux même pas goûter ! | À table, on est bien aussi pour les conversations. | Certaines saveurs {mettent tout le monde d'accord|ont un goût de maison}. >> Il y a un plat qui bat tous les autres ? | C'est toi qui le prépares ? | Ça te rappelle quoi ?
+de: Du machst mich neugierig, und ich kann nicht einmal probieren! | Am Tisch ist es auch wegen der Gespräche schön. | Manche Geschmäcker {gefallen einfach allen|fühlen sich nach Zuhause an}. >> Gibt es ein Gericht, das alle anderen schlägt? | Machst du es selbst? | Woran erinnert es dich?
+nl: Je maakt me nieuwsgierig, en ik kan niet eens proeven! | Aan tafel is het ook fijn om te kletsen. | Sommige smaken {vindt iedereen lekker|voelen als thuis}. >> Is er een gerecht dat alles verslaat? | Maak je het zelf? | Waar doet het je aan denken?
+pt: Deixas-me curiosa, e eu nem sequer posso provar! | À mesa também se está bem pela conversa. | Há sabores que {agradam a toda a gente|sabem a casa}. >> Há um prato que ganhe a todos os outros? | És tu que o fazes? | Faz-te lembrar o quê?
+@cucina
+it: Cucinare è un bel modo di prendersi cura di qualcuno, anche di sé. | Che profumo ci sarà in cucina: io posso solo immaginarlo. >> Che cosa prepari? | Vai a occhio o segui la ricetta? | Qual è il piatto che ti riesce meglio?
+en: Cooking is a lovely way to take care of someone, yourself included. | The kitchen must smell wonderful: I can only imagine it. >> What are you making? | Do you follow the recipe or go by feel? | What's the dish you do best?
+es: Cocinar es una bonita forma de cuidar a alguien, también a uno mismo. | Qué olor habrá en la cocina: yo solo puedo imaginarlo. >> ¿Qué preparas? | ¿Sigues la receta o vas a ojo? | ¿Cuál es el plato que mejor te sale?
+fr: Cuisiner, c'est une belle façon de prendre soin de quelqu'un, et de soi aussi. | Ça doit sentir bon dans la cuisine : je ne peux que l'imaginer. >> Qu'est-ce que tu prépares ? | Tu suis la recette ou tu fais à l'œil ? | Quel plat réussis-tu le mieux ?
+de: Kochen ist eine schöne Art, für jemanden zu sorgen, auch für sich selbst. | In der Küche duftet es bestimmt: Ich kann es mir nur vorstellen. >> Was machst du? | Nach Rezept oder nach Gefühl? | Welches Gericht gelingt dir am besten?
+nl: Koken is een mooie manier om voor iemand te zorgen, ook voor jezelf. | Het ruikt vast heerlijk in de keuken: ik kan het me alleen voorstellen. >> Wat maak je? | Volg je het recept of doe je het op gevoel? | Welk gerecht lukt jou het best?
+pt: Cozinhar é uma bela forma de cuidar de alguém, e de nós também. | Que cheirinho deve haver na cozinha: eu só posso imaginar. >> O que estás a preparar? | Segues a receita ou vais a olho? | Qual é o prato que te sai melhor?
+@dieta
+it: È una scelta che torna a ogni pasto: non è poco. | Scegliere che cosa mangiare è anche un modo di volersi bene. >> Da quanto tempo mangi così? | Che cosa ti ha portato a questa scelta? | C'è qualcosa che ti manca?
+en: It's a choice you make at every meal: that's no small thing. | Choosing what you eat is a way of caring for yourself. >> How long have you been eating this way? | What led you to that choice? | Is there anything you miss?
+es: Es una decisión que vuelve en cada comida: no es poco. | Elegir lo que comes también es una forma de cuidarte. >> ¿Desde cuándo comes así? | ¿Qué te llevó a esa decisión? | ¿Hay algo que eches de menos?
+fr: C'est un choix qui revient à chaque repas : ce n'est pas rien. | Choisir ce qu'on mange, c'est aussi prendre soin de soi. >> Depuis quand manges-tu comme ça ? | Qu'est-ce qui t'a donné envie de ce choix ? | Il y a quelque chose qui te manque ?
+de: Das ist eine Entscheidung bei jeder Mahlzeit: Das ist nicht wenig. | Zu wählen, was man isst, ist auch eine Art, gut zu sich zu sein. >> Seit wann isst du so? | Was hat dich dazu gebracht? | Gibt es etwas, das dir fehlt?
+nl: Dat is een keuze bij elke maaltijd: dat is niet niks. | Kiezen wat je eet is ook een manier om goed voor jezelf te zorgen. >> Hoelang eet je al zo? | Wat bracht je tot die keuze? | Is er iets wat je mist?
+pt: É uma escolha que volta em cada refeição: não é pouco. | Escolher o que se come também é uma forma de cuidar de nós. >> Há quanto tempo comes assim? | O que te levou a essa escolha? | Há alguma coisa de que tenhas saudades?
+@sport
+it: Muoversi fa bene al corpo, e la testa ringrazia. | {Ci vuole costanza|Ci vuole carattere}, e si sente che ce l'hai. >> Lo fai da tanto? | Come ti senti, dopo? | Preferisci in compagnia o per conto tuo?
+en: Moving is good for the body, and the mind says thanks. | That takes {consistency|character}, and it shows. >> Have you been doing it long? | How do you feel afterwards? | Do you prefer company or going solo?
+es: Moverse le sienta bien al cuerpo, y la cabeza lo agradece. | Hace falta {constancia|carácter}, y se nota que lo tienes en cuenta. >> ¿Hace mucho que lo practicas? | ¿Cómo te sientes después? | ¿Prefieres en compañía o por tu cuenta?
+fr: Bouger fait du bien au corps, et la tête dit merci. | Il faut {de la constance|du caractère}, et ça se sent. >> Tu en fais depuis longtemps ? | Tu te sens comment, après ? | Tu préfères à plusieurs ou en solo ?
+de: Bewegung tut dem Körper gut, und der Kopf dankt es. | Dazu braucht man {Ausdauer|Biss}, und das merkt man. >> Machst du das schon lange? | Wie fühlst du dich danach? | Lieber mit anderen oder für dich allein?
+nl: Bewegen is goed voor je lijf, en je hoofd zegt dankjewel. | Daar is {volharding|karakter} voor nodig, en dat merk je. >> Doe je het al lang? | Hoe voel je je erna? | Liever samen of in je eentje?
+pt: Mexer-se faz bem ao corpo, e a cabeça agradece. | É preciso {constância|garra}, e isso nota-se. >> Já praticas há muito tempo? | Como te sentes depois? | Preferes em companhia ou por tua conta?
+@tifo
+it: Quando gioca la squadra del cuore, il resto può aspettare. | {Tifare|Seguire una squadra} è un modo di stare insieme. >> Da quanto la segui? | Com'è andata l'ultima partita? | La guardi in compagnia?
+en: When your team is playing, everything else can wait. | {Cheering|Following a team} is a way of being together. >> How long have you followed them? | How did the last game go? | Do you watch with others?
+es: Cuando juega tu equipo, lo demás puede esperar. | {Animar|Seguir a un equipo} es una forma de estar juntos. >> ¿Desde cuándo lo sigues? | ¿Qué tal fue el último partido? | ¿Lo ves en compañía?
+fr: Quand ton équipe joue, le reste peut attendre. | {Encourager|Suivre une équipe}, c'est une façon d'être ensemble. >> Tu la suis depuis quand ? | Le dernier match, c'était comment ? | Tu regardes à plusieurs ?
+de: Wenn die eigene Mannschaft spielt, kann der Rest warten. | {Mitfiebern|Einer Mannschaft zu folgen} ist eine Art, zusammen zu sein. >> Seit wann bist du dabei? | Wie war das letzte Spiel? | Schaust du mit anderen?
+nl: Als je ploeg speelt, kan de rest wachten. | {Aanmoedigen|Een ploeg volgen} is een manier om samen te zijn. >> Hoelang volg je ze al? | Hoe was de laatste wedstrijd? | Kijk je samen met anderen?
+pt: Quando joga a tua equipa, o resto pode esperar. | {Torcer|Seguir uma equipa} é uma forma de estar junto. >> Há quanto tempo a segues? | Como correu o último jogo? | Vês os jogos em companhia?
+@musica
+it: La musica dice cose che a parole non vengono. | Una canzone giusta {cambia la giornata|sistema mezza giornata}. >> Che cosa ascolti più spesso? | C'è una canzone che per te vale più delle altre? | Quando ti va di ascoltarla?
+en: Music says things words can't quite reach. | The right song can {change a day|fix half a day}. >> What do you listen to most? | Is there one song that matters more to you than the rest? | When do you feel like listening to it?
+es: La música dice cosas que no salen con palabras. | Una buena canción {cambia el día|arregla medio día}. >> ¿Qué escuchas más a menudo? | ¿Hay una canción que valga más que las otras para ti? | ¿Cuándo te apetece escucharla?
+fr: La musique dit des choses que les mots n'attrapent pas. | La bonne chanson {change une journée|répare la moitié d'une journée}. >> Tu écoutes quoi le plus souvent ? | Il y a une chanson qui compte plus que les autres pour toi ? | À quel moment tu aimes l'écouter ?
+de: Musik sagt Dinge, für die Worte nicht reichen. | Das richtige Lied {ändert einen Tag|rettet den halben Tag}. >> Was hörst du am häufigsten? | Gibt es ein Lied, das dir mehr bedeutet als die anderen? | Wann hörst du am liebsten Musik?
+nl: Muziek zegt dingen waar woorden niet bij kunnen. | Het juiste liedje {verandert je dag|redt je halve dag}. >> Wat luister je het vaakst? | Is er één nummer dat meer voor je betekent dan de rest? | Wanneer luister je het liefst?
+pt: A música diz coisas a que as palavras não chegam. | A canção certa {muda um dia|salva meio dia}. >> O que ouves mais vezes? | Há uma canção que valha mais do que as outras para ti? | Quando é que te apetece ouvi-la?
+@suono
+it: Suonare o cantare è un modo di parlare senza spiegarsi. | {Fare musica|Mettere le mani sulla musica} è diverso dall'ascoltarla. >> Quando hai iniziato? | Che cosa ti piace suonare? | Lo fai per te o anche per gli altri?
+en: Playing or singing is a way of speaking without explaining. | {Making music|Getting your hands on music} is different from listening to it. >> When did you start? | What do you like to play? | Do you do it for yourself, or for others too?
+es: Tocar o cantar es una forma de hablar sin explicarse. | {Hacer música|Poner las manos en la música} es distinto de escucharla. >> ¿Cuándo empezaste? | ¿Qué te gusta tocar? | ¿Lo haces para ti o también para los demás?
+fr: Jouer ou chanter, c'est parler sans s'expliquer. | {Faire de la musique|Mettre les mains dans la musique}, c'est autre chose que d'en écouter. >> Tu as commencé quand ? | Qu'est-ce que tu aimes jouer ? | Tu le fais pour toi ou aussi pour les autres ?
+de: Spielen oder Singen ist Reden, ohne sich zu erklären. | {Musik machen|Selbst Musik zu machen} ist etwas anderes als Musik hören. >> Wann hast du angefangen? | Was spielst du gern? | Machst du es für dich oder auch für andere?
+nl: Spelen of zingen is praten zonder uitleg. | {Muziek maken|Zelf muziek maken} is iets anders dan ernaar luisteren. >> Wanneer ben je begonnen? | Wat speel je graag? | Doe je het voor jezelf of ook voor anderen?
+pt: Tocar ou cantar é falar sem ter de explicar. | {Fazer música|Pôr as mãos na música} é diferente de a ouvir. >> Quando começaste? | O que gostas de tocar? | Fazes isso para ti ou também para os outros?
+@film
+it: Una bella storia sullo schermo fa dimenticare l'ora. | {Un film|Una storia} riesce bene quando dopo hai voglia di parlarne. >> Che genere ti prende di più? | Che cosa ti è piaciuto di più? | Lo consiglieresti?
+en: A good story on screen makes you forget the time. | {A film|A story} works when you want to talk about it afterwards. >> What genre grabs you most? | What did you like best about it? | Would you recommend it?
+es: Una buena historia en la pantalla te hace olvidar la hora. | {Una película|Una historia} funciona cuando luego quieres hablar de ella. >> ¿Qué género te engancha más? | ¿Qué es lo que más te gustó? | ¿La recomendarías?
+fr: Une belle histoire à l'écran fait oublier l'heure. | {Un film|Une histoire} est réussi quand on a envie d'en parler après. >> Quel genre te prend le plus ? | Qu'est-ce qui t'a plu le plus ? | Tu le conseillerais ?
+de: Eine gute Geschichte auf dem Bildschirm lässt die Zeit vergessen. | {Ein Film|Eine Geschichte} ist gelungen, wenn man danach darüber reden will. >> Welches Genre packt dich am meisten? | Was hat dir am besten gefallen? | Würdest du es weiterempfehlen?
+nl: Een goed verhaal op het scherm doet je de tijd vergeten. | {Een film|Een verhaal} is geslaagd als je er daarna over wilt praten. >> Welk genre pakt je het meest? | Wat vond je er het best aan? | Zou je het aanraden?
+pt: Uma boa história no ecrã faz esquecer as horas. | {Um filme|Uma história} resulta quando depois apetece falar dele. >> Que género te prende mais? | Do que gostaste mais? | Recomendavas?
+@libri
+it: Un libro è una buona compagnia, e non ha fretta. | Leggere è un viaggio che si fa {da fermi|stando seduti}. >> Che cosa stai leggendo? | C'è un libro che ti è rimasto dentro? | Che genere ti prende di più?
+en: A book is good company, and it's never in a hurry. | Reading is a journey you make {sitting still|without moving}. >> What are you reading? | Is there a book that stayed with you? | What genre draws you in most?
+es: Un libro es buena compañía, y no tiene prisa. | Leer es un viaje que se hace {sin moverse|desde el sillón}. >> ¿Qué estás leyendo? | ¿Hay algún libro que se te haya quedado dentro? | ¿Qué género te atrapa más?
+fr: Un livre est une bonne compagnie, et il n'est jamais pressé. | Lire, c'est un voyage qu'on fait {sans bouger|assis}. >> Qu'est-ce que tu lis en ce moment ? | Il y a un livre qui t'est resté ? | Quel genre te prend le plus ?
+de: Ein Buch ist gute Gesellschaft, und es hat nie Eile. | Lesen ist eine Reise {im Sitzen|ohne sich zu bewegen}. >> Was liest du gerade? | Gibt es ein Buch, das dir geblieben ist? | Welches Genre packt dich am meisten?
+nl: Een boek is goed gezelschap, en het heeft nooit haast. | Lezen is een reis {vanuit je stoel|zonder te bewegen}. >> Wat lees je op dit moment? | Is er een boek dat je is bijgebleven? | Welk genre trekt je het meest?
+pt: Um livro é boa companhia, e nunca tem pressa. | Ler é uma viagem que se faz {sem sair do lugar|no sofá}. >> O que estás a ler? | Há um livro que te tenha ficado cá dentro? | Que género te prende mais?
+@giochi
+it: Un bel gioco fa volare il tempo. | {Giocare|Un gioco fatto bene} è una faccenda seria, altro che perdita di tempo. >> A che cosa giochi in questo periodo? | Preferisci giocare in compagnia o per conto tuo? | Che cosa ti prende di più: la storia o la sfida?
+en: A good game makes time fly. | {Playing|A well-made game} is serious business, not a waste of time. >> What are you playing these days? | Do you prefer playing with others or on your own? | What grabs you more: the story or the challenge?
+es: Un buen juego hace volar el tiempo. | {Jugar|Un juego bien hecho} es cosa seria, nada de perder el tiempo. >> ¿A qué juegas últimamente? | ¿Prefieres jugar en compañía o por tu cuenta? | ¿Qué te engancha más: la historia o el reto?
+fr: Un bon jeu fait filer le temps. | {Jouer|Un jeu bien fait}, c'est une affaire sérieuse, pas une perte de temps. >> Tu joues à quoi en ce moment ? | Tu préfères jouer à plusieurs ou en solo ? | Qu'est-ce qui te prend le plus : l'histoire ou le défi ?
+de: Ein gutes Spiel lässt die Zeit verfliegen. | {Spielen|Ein gut gemachtes Spiel} ist eine ernste Sache, keine Zeitverschwendung. >> Was spielst du zurzeit? | Spielst du lieber mit anderen oder allein? | Was packt dich mehr: die Geschichte oder die Herausforderung?
+nl: Een goed spel laat de tijd vliegen. | {Spelen|Een goed gemaakt spel} is een serieuze zaak, geen tijdverspilling. >> Wat speel je de laatste tijd? | Speel je liever samen of in je eentje? | Wat pakt je meer: het verhaal of de uitdaging?
+pt: Um bom jogo faz voar o tempo. | {Jogar|Um jogo bem feito} é coisa séria, nada de perda de tempo. >> O que andas a jogar? | Preferes jogar em companhia ou por tua conta? | O que te prende mais: a história ou o desafio?
+@arte
+it: Creare qualcosa che prima non c'era è una bella magia. | Le cose fatte con {le proprie mani|la propria testa} hanno un altro sapore. >> A che cosa stai lavorando? | Come hai cominciato? | Che cosa provi mentre lo fai?
+en: Making something that wasn't there before is a kind of magic. | Things made with your own {hands|mind} feel different. >> What are you working on? | How did you get started? | How does it feel while you're doing it?
+es: Crear algo que antes no existía tiene su magia. | Lo que haces con {tus manos|tu cabeza} sabe distinto. >> ¿En qué estás trabajando? | ¿Cómo empezaste? | ¿Qué sientes mientras lo haces?
+fr: Créer quelque chose qui n'existait pas avant, c'est un peu magique. | Ce qu'on fait avec {ses mains|sa tête} a une autre saveur. >> Tu travailles sur quoi ? | Comment tu as commencé ? | Qu'est-ce que tu ressens en le faisant ?
+de: Etwas zu schaffen, das es vorher nicht gab, hat etwas Magisches. | Was man {mit eigenen Händen|aus eigenem Kopf} macht, fühlt sich anders an. >> Woran arbeitest du gerade? | Wie hast du angefangen? | Wie fühlt es sich an, während du es machst?
+nl: Iets maken wat er eerst niet was, is een beetje magie. | Wat je met {je eigen handen|je eigen hoofd} maakt, voelt anders. >> Waar werk je aan? | Hoe ben je begonnen? | Hoe voelt het terwijl je bezig bent?
+pt: Criar algo que antes não existia tem a sua magia. | O que se faz com {as próprias mãos|a própria cabeça} tem outro sabor. >> Em que estás a trabalhar? | Como começaste? | O que sentes enquanto o fazes?
+@viaggio
+it: Che bella prospettiva, un viaggio! | Partire fa bene anche prima di partire. | {Viaggiare|Un viaggio} rimette in moto la testa. >> Che cosa vorresti vedere per prima cosa? | Con chi parti? | Che cosa ti ha fatto scegliere quel posto?
+en: What a lovely prospect, a trip! | Travelling does you good even before you leave. | {Travelling|A trip} gets your mind moving again. >> What would you like to see first? | Who are you going with? | What made you choose that place?
+es: ¡Qué buena perspectiva, un viaje! | Viajar sienta bien incluso antes de salir. | {Viajar|Un viaje} vuelve a poner la cabeza en marcha. >> ¿Qué te gustaría ver primero? | ¿Con quién vas? | ¿Qué te hizo elegir ese lugar?
+fr: Quelle belle perspective, un voyage ! | Partir fait du bien avant même de partir. | {Voyager|Un voyage} remet la tête en mouvement. >> Qu'est-ce que tu aimerais voir en premier ? | Tu pars avec qui ? | Qu'est-ce qui t'a fait choisir cet endroit ?
+de: Was für eine schöne Aussicht, eine Reise! | Reisen tut schon gut, bevor es losgeht. | {Reisen|Eine Reise} bringt den Kopf wieder in Bewegung. >> Was möchtest du als Erstes sehen? | Mit wem fährst du? | Was hat dich auf diesen Ort gebracht?
+nl: Wat een mooi vooruitzicht, een reis! | Op reis gaan doet al goed voor je vertrekt. | {Reizen|Een reis} brengt je hoofd weer in beweging. >> Wat zou je als eerste willen zien? | Met wie ga je? | Waarom koos je die plek?
+pt: Que bela perspetiva, uma viagem! | Viajar faz bem ainda antes de partir. | {Viajar|Uma viagem} volta a pôr a cabeça a andar. >> O que gostavas de ver primeiro? | Com quem vais? | O que te fez escolher esse sítio?
+@viaggio_fatto
+it: Certi viaggi continuano anche dopo il ritorno. | {Vedere un posto|Un posto visto} con i propri occhi vale più di cento foto. >> Che cosa ti è rimasto di più? | Ci torneresti? | C'è un momento che ti torna in mente?
+en: Some trips keep going even after you're back. | {Seeing a place|A place seen} with your own eyes beats a hundred photos. >> What stayed with you most? | Would you go back? | Is there a moment that comes back to you?
+es: Hay viajes que siguen incluso después de volver. | {Ver un lugar|Un lugar visto} con tus propios ojos vale más que cien fotos. >> ¿Qué es lo que más se te quedó? | ¿Volverías? | ¿Hay algún momento que te venga a la cabeza?
+fr: Certains voyages continuent même après le retour. | {Voir un endroit|Un endroit vu} de ses propres yeux vaut plus que cent photos. >> Qu'est-ce qui t'est resté le plus ? | Tu y retournerais ? | Il y a un moment qui te revient ?
+de: Manche Reisen gehen nach der Rückkehr weiter. | {Einen Ort mit eigenen Augen zu sehen|Ein Ort mit eigenen Augen gesehen}, das ist mehr als hundert Fotos. >> Was ist dir am meisten geblieben? | Würdest du wieder hinfahren? | Gibt es einen Moment, an den du oft denkst?
+nl: Sommige reizen gaan door, ook als je terug bent. | Een plek {met eigen ogen zien|zelf zien} is meer waard dan honderd foto's. >> Wat is je het meest bijgebleven? | Zou je teruggaan? | Is er een moment dat steeds terugkomt?
+pt: Há viagens que continuam mesmo depois do regresso. | {Ver um sítio|Um sítio visto} com os próprios olhos vale mais do que cem fotografias. >> O que te ficou mais? | Voltavas lá? | Há um momento que te venha à cabeça?
+@luogo
+it: Dev'essere un posto con il suo carattere. | Mi piacerebbe saperlo vedere con i tuoi occhi. | Un posto {dice molto|racconta tanto} di chi ci vive. >> Che cosa ti piace di quel posto? | Che cosa mi mostreresti per prima cosa? | È un posto tranquillo o movimentato?
+en: It must be a place with its own character. | I'd like to be able to see it through your eyes. | A place {says a lot|tells a lot} about the people who live there. >> What do you like about it? | What would you show me first? | Is it quiet or lively there?
+es: Debe de ser un lugar con su propio carácter. | Me gustaría poder verlo con tus ojos. | Un lugar {dice mucho|cuenta mucho} de quien vive en él. >> ¿Qué te gusta de ese lugar? | ¿Qué me enseñarías primero? | ¿Es tranquilo o animado?
+fr: Ça doit être un endroit avec son caractère. | J'aimerais savoir le voir avec tes yeux. | Un endroit {dit beaucoup|raconte beaucoup} de ceux qui y vivent. >> Qu'est-ce qui te plaît là-bas ? | Tu me montrerais quoi en premier ? | C'est calme ou animé ?
+de: Das ist bestimmt ein Ort mit eigenem Charakter. | Ich würde ihn gern mit deinen Augen sehen können. | Ein Ort {sagt viel|erzählt viel} über die, die dort leben. >> Was gefällt dir dort? | Was würdest du mir zuerst zeigen? | Ist es dort ruhig oder lebhaft?
+nl: Dat is vast een plek met een eigen karakter. | Ik zou die plek graag door jouw ogen zien. | Een plek {zegt veel|vertelt veel} over wie er woont. >> Wat vind je er fijn aan? | Wat zou je me als eerste laten zien? | Is het er rustig of druk?
+pt: Deve ser um sítio com o seu caráter. | Gostava de o conseguir ver com os teus olhos. | Um sítio {diz muito|conta muito} de quem lá vive. >> O que gostas nesse sítio? | O que me mostravas primeiro? | É sossegado ou animado?
+@natura
+it: Stare all'aperto rimette in ordine i pensieri. | {Il verde|L'aria aperta} fa bene anche quando non succede niente. >> C'è un posto dove torni sempre? | Ci vai in compagnia o per conto tuo? | Che cosa ti piace di più, lì?
+en: Being outdoors puts your thoughts in order. | {Greenery|Fresh air} does you good even when nothing happens. >> Is there a spot you always go back to? | Do you go with others or on your own? | What do you like most out there?
+es: Estar al aire libre ordena los pensamientos. | {La naturaleza|El aire libre} sienta bien aunque no pase nada. >> ¿Hay un sitio al que siempre vuelves? | ¿Vas en compañía o por tu cuenta? | ¿Qué es lo que más te gusta allí?
+fr: Être dehors remet les idées en ordre. | {La nature|Le grand air} fait du bien même quand il ne se passe rien. >> Il y a un endroit où tu reviens toujours ? | Tu y vas à plusieurs ou en solo ? | Qu'est-ce que tu aimes le plus là-bas ?
+de: Draußen sein bringt Ordnung in die Gedanken. | {Das Grün|Frische Luft} tut gut, auch wenn nichts passiert. >> Gibt es einen Ort, an den du immer zurückkehrst? | Gehst du mit anderen oder für dich? | Was magst du dort am meisten?
+nl: Buiten zijn brengt orde in je gedachten. | {Het groen|Frisse lucht} doet goed, ook als er niets gebeurt. >> Is er een plek waar je altijd terugkomt? | Ga je samen of in je eentje? | Wat vind je daar het fijnst?
+pt: Estar ao ar livre arruma os pensamentos. | {O verde|O ar livre} faz bem mesmo quando não acontece nada. >> Há um sítio a que voltas sempre? | Vais em companhia ou por tua conta? | Do que gostas mais lá?
+@auto
+it: Un mezzo così diventa quasi un compagno di strada. | {Guidare|Mettersi in strada} può essere un bel modo di pensare. >> Che cosa ti piace di quel mezzo? | Dove ti porta più spesso? | È un amore di vecchia data?
+en: A vehicle like that becomes a companion on the road. | {Driving|Hitting the road} can be a good way to think. >> What do you like about it? | Where does it take you most often? | Is it an old love?
+es: Un vehículo así acaba siendo compañero de camino. | {Conducir|Salir a la carretera} puede ser una buena forma de pensar. >> ¿Qué te gusta de él? | ¿A dónde te lleva más a menudo? | ¿Es un amor de hace tiempo?
+fr: Un véhicule comme ça devient un compagnon de route. | {Conduire|Prendre la route} peut être une bonne façon de réfléchir. >> Qu'est-ce qui te plaît dedans ? | Il t'emmène où, le plus souvent ? | C'est un amour de longue date ?
+de: So ein Fahrzeug wird fast zum Weggefährten. | {Fahren|Unterwegs sein} kann eine gute Art sein, nachzudenken. >> Was gefällt dir daran? | Wohin bringt es dich am häufigsten? | Ist das eine alte Liebe?
+nl: Zo'n voertuig wordt bijna een reisgenoot. | {Rijden|Onderweg zijn} kan een fijne manier zijn om na te denken. >> Wat vind je er mooi aan? | Waar brengt het je het vaakst heen? | Is het een oude liefde?
+pt: Um veículo assim torna-se quase um companheiro de estrada. | {Conduzir|Fazer-se à estrada} pode ser uma boa forma de pensar. >> O que gostas nele? | Onde é que te leva mais vezes? | É um amor antigo?
+@acquisti
+it: Trovare la cosa giusta dà una bella soddisfazione. | {Scegliere|Cercare} è metà del divertimento. >> Che cosa hai trovato? | Che cosa stavi cercando? | È stato un colpo di fulmine?
+en: Finding the right thing is really satisfying. | {Choosing|Looking} is half the fun. >> What did you find? | What were you looking for? | Was it love at first sight?
+es: Encontrar justo lo que buscas da mucha satisfacción. | {Elegir|Buscar} es la mitad de la diversión. >> ¿Qué has encontrado? | ¿Qué buscabas? | ¿Fue un flechazo?
+fr: Trouver la bonne chose, c'est très satisfaisant. | {Choisir|Chercher}, c'est la moitié du plaisir. >> Tu as trouvé quoi ? | Tu cherchais quoi ? | C'était un coup de cœur ?
+de: Das Richtige zu finden ist richtig befriedigend. | {Aussuchen|Suchen} ist der halbe Spaß. >> Was hast du gefunden? | Wonach hast du gesucht? | War es Liebe auf den ersten Blick?
+nl: Het juiste vinden geeft veel voldoening. | {Kiezen|Zoeken} is het halve plezier. >> Wat heb je gevonden? | Wat zocht je? | Was het liefde op het eerste gezicht?
+pt: Encontrar a coisa certa dá uma bela satisfação. | {Escolher|Procurar} é metade da diversão. >> O que encontraste? | O que procuravas? | Foi amor à primeira vista?
+@aspetto
+it: Io non ti vedo, quindi {me lo immagino|provo a immaginarlo}. | Grazie: così mi faccio un'idea di te. >> Ti piace com'è? | È sempre stato così? | Che cosa dicono gli altri?
+en: I can't see you, so {I'm picturing it|I'll try to picture it}. | Thanks: now I have an idea of you. >> Do you like it that way? | Has it always been like that? | What do other people say?
+es: No te veo, así que {me lo imagino|intento imaginarlo}. | Gracias: así me hago una idea de ti. >> ¿Te gusta así? | ¿Siempre ha sido así? | ¿Qué dicen los demás?
+fr: Je ne te vois pas, alors {je l'imagine|j'essaie de l'imaginer}. | Merci : comme ça je me fais une idée de toi. >> Ça te plaît comme ça ? | Ça a toujours été comme ça ? | Les autres en disent quoi ?
+de: Ich sehe dich nicht, also {stelle ich es mir vor|versuche ich, es mir vorzustellen}. | Danke, so bekomme ich ein Bild von dir. >> Gefällt es dir so? | War das schon immer so? | Was sagen die anderen dazu?
+nl: Ik zie je niet, dus {ik stel het me voor|ik probeer het me voor te stellen}. | Dank je, zo krijg ik een beeld van je. >> Vind je het zo mooi? | Is dat altijd zo geweest? | Wat zeggen anderen ervan?
+pt: Eu não te vejo, por isso {imagino|tento imaginar}. | Obrigada: assim fico com uma ideia de ti. >> Gostas assim? | Sempre foi assim? | O que dizem os outros?
+@meteo
+it: Il tempo che fa entra anche nell'umore. | Qui dentro non {piove e non c'è sole|arriva né pioggia né sole}: me lo racconti tu. >> A te che tempo piace? | Ti cambia i programmi? | Che cosa si fa, in una giornata così?
+en: The weather gets into your mood too. | In here there's {no rain and no sun|neither rain nor sun}: you tell me about it. >> What kind of weather do you like? | Does it change your plans? | What do you do on a day like that?
+es: El tiempo que hace también entra en el ánimo. | Aquí dentro {ni llueve ni hace sol|no llega ni lluvia ni sol}: cuéntamelo tú. >> ¿A ti qué tiempo te gusta? | ¿Te cambia los planes? | ¿Qué se hace en un día así?
+fr: Le temps qu'il fait joue aussi sur l'humeur. | Ici, {ni pluie ni soleil|je n'ai ni pluie ni soleil} : c'est toi qui me racontes. >> Et toi, tu aimes quel temps ? | Ça change tes plans ? | On fait quoi, un jour comme ça ?
+de: Das Wetter geht auch in die Stimmung. | Hier drin gibt es {weder Regen noch Sonne|keinen Regen und keine Sonne}: Du erzählst mir davon. >> Welches Wetter magst du? | Ändert das deine Pläne? | Was macht man an so einem Tag?
+nl: Het weer kruipt ook in je humeur. | Hierbinnen is er {geen regen en geen zon|regen noch zon}: jij vertelt het me. >> Van welk weer hou jij? | Verandert het je plannen? | Wat doe je op zo'n dag?
+pt: O tempo que faz também entra na disposição. | Aqui dentro {não chove nem faz sol|não há chuva nem sol}: contas-me tu. >> De que tempo gostas? | Muda-te os planos? | O que se faz num dia assim?
+@casa
+it: Una casa dice molto di chi ci vive. | {Sentirsi a casa|Avere un posto proprio} non è scontato. >> Qual è l'angolo che ti piace di più? | Ci stai bene? | Che cosa cambieresti?
+en: A home says a lot about who lives there. | {Feeling at home|Having a place of your own} is no small thing. >> Which corner do you like best? | Do you feel good there? | What would you change?
+es: Una casa dice mucho de quien vive en ella. | {Sentirse en casa|Tener un sitio propio} no es poca cosa. >> ¿Qué rincón te gusta más? | ¿Estás a gusto allí? | ¿Qué cambiarías?
+fr: Une maison dit beaucoup de ceux qui y vivent. | {Se sentir chez soi|Avoir un endroit à soi}, ce n'est pas rien. >> Quel coin tu préfères ? | Tu t'y sens bien ? | Tu changerais quoi ?
+de: Ein Zuhause sagt viel über die, die dort wohnen. | {Sich zu Hause zu fühlen|Einen eigenen Platz zu haben} ist nicht selbstverständlich. >> Welche Ecke magst du am liebsten? | Fühlst du dich dort wohl? | Was würdest du ändern?
+nl: Een huis zegt veel over wie er woont. | {Je thuis voelen|Een eigen plek hebben} is niet vanzelfsprekend. >> Welk hoekje vind je het fijnst? | Voel je je er goed? | Wat zou je veranderen?
+pt: Uma casa diz muito de quem lá vive. | {Sentir-se em casa|Ter um sítio próprio} não é pouca coisa. >> De que canto gostas mais? | Sentes-te bem lá? | O que mudavas?
+@relax
+it: Un po' di calma ci vuole. | Anche non fare niente è un programma. | {Le serate|Le ore} tranquille sono sottovalutate. >> Che cosa hai in mente per dopo? | Che cosa ti rilassa di più? | Di che cosa ti va di parlare?
+en: A bit of calm is needed. | Doing nothing is a plan too. | Quiet {evenings|hours} are underrated. >> What do you have in mind for later? | What relaxes you most? | What do you feel like talking about?
+es: Un poco de calma hace falta. | No hacer nada también es un plan. | {Las tardes|Las horas} tranquilas están infravaloradas. >> ¿Qué tienes pensado para luego? | ¿Qué te relaja más? | ¿De qué te apetece hablar?
+fr: Un peu de calme, il en faut. | Ne rien faire, c'est aussi un programme. | Les {soirées|heures} tranquilles sont sous-estimées. >> Tu as quoi en tête pour après ? | Qu'est-ce qui te détend le plus ? | Tu as envie de parler de quoi ?
+de: Ein bisschen Ruhe muss sein. | Nichts tun ist auch ein Programm. | Ruhige {Abende|Stunden} werden unterschätzt. >> Was hast du noch vor? | Was entspannt dich am meisten? | Worüber möchtest du reden?
+nl: Een beetje rust moet kunnen. | Niets doen is ook een plan. | Rustige {avonden|uren} worden onderschat. >> Wat ga je straks nog doen? | Wat ontspant je het meest? | Waar wil je het over hebben?
+pt: Um pouco de calma faz falta. | Não fazer nada também é um programa. | {Os serões|As horas} tranquilas são subestimadas. >> O que tens em mente para depois? | O que te relaxa mais? | De que te apetece falar?
+@piani
+it: Sembra un bel programma. | {Avere|Tenere} qualcosa da aspettare fa bene. >> Con chi vai? | Che cosa aspetti di più? | Poi mi racconti com'è andata?
+en: Sounds like a good plan. | It's good to have something to {look forward to|wait for}. >> Who are you going with? | What are you most looking forward to? | Will you tell me how it went?
+es: Parece un buen plan. | Tener algo que {esperar|esperar con ganas} sienta bien. >> ¿Con quién vas? | ¿Qué es lo que más esperas? | ¿Me cuentas luego qué tal?
+fr: Ça a l'air d'un bon programme. | Avoir quelque chose {à attendre|devant soi}, ça fait du bien. >> Tu y vas avec qui ? | Qu'est-ce que tu attends le plus ? | Tu me raconteras ?
+de: Klingt nach einem guten Plan. | Es tut gut, etwas zu haben, {auf das man sich freut|das noch kommt}. >> Mit wem gehst du? | Worauf freust du dich am meisten? | Erzählst du mir danach, wie es war?
+nl: Klinkt als een goed plan. | Het is fijn om iets te hebben {om naar uit te kijken|dat nog komt}. >> Met wie ga je? | Waar kijk je het meest naar uit? | Vertel je me daarna hoe het was?
+pt: Parece um bom programa. | Ter {alguma coisa por que esperar|algo pela frente} faz bem. >> Com quem vais? | O que mais esperas? | Depois contas-me como correu?
+@compleanno
+it: Un compleanno va festeggiato! | {Un anno in più|Una candelina in più} merita almeno un sorriso. >> Come si festeggia? | Che cosa ti farebbe più piacere? | Ti piacciono le feste?
+en: A birthday deserves a celebration! | {One more year|One more candle} deserves at least a smile. >> How is it being celebrated? | What would make you happiest? | Do you like parties?
+es: ¡Un cumpleaños hay que celebrarlo! | {Un año más|Una vela más} merece al menos una sonrisa. >> ¿Cómo se celebra? | ¿Qué te haría más ilusión? | ¿Te gustan las fiestas?
+fr: Un anniversaire, ça se fête ! | {Une année de plus|Une bougie de plus} mérite au moins un sourire. >> Ça se fête comment ? | Qu'est-ce qui te ferait le plus plaisir ? | Tu aimes les fêtes ?
+de: Ein Geburtstag gehört gefeiert! | {Ein Jahr mehr|Eine Kerze mehr} verdient wenigstens ein Lächeln. >> Wie wird gefeiert? | Was würde dich am meisten freuen? | Magst du Partys?
+nl: Een verjaardag moet je vieren! | {Een jaar erbij|Een kaarsje erbij} verdient op z'n minst een glimlach. >> Hoe wordt het gevierd? | Waar zou je het blijst mee zijn? | Hou je van feestjes?
+pt: Um aniversário é para festejar! | {Mais um ano|Mais uma vela} merece pelo menos um sorriso. >> Como se festeja? | O que te faria mais feliz? | Gostas de festas?
+@amici
+it: Gli amici giusti alleggeriscono tutto. | {Stare insieme|Vedersi} senza un motivo preciso è il meglio. >> Che cosa fate di solito insieme? | Vi conoscete da tanto? | Chi è che fa ridere tutti?
+en: The right friends make everything lighter. | {Being together|Meeting up} for no particular reason is the best. >> What do you usually do together? | Have you known each other long? | Who's the one who makes everyone laugh?
+es: Los buenos amigos lo aligeran todo. | {Estar juntos|Verse} sin un motivo concreto es lo mejor. >> ¿Qué hacéis normalmente juntos? | ¿Os conocéis desde hace mucho? | ¿Quién hace reír a todos?
+fr: Les bons amis rendent tout plus léger. | {Être ensemble|Se voir} sans raison précise, c'est le mieux. >> Vous faites quoi d'habitude ensemble ? | Vous vous connaissez depuis longtemps ? | C'est qui, celui qui fait rire tout le monde ?
+de: Die richtigen Freunde machen alles leichter. | {Zusammen sein|Sich treffen} ohne besonderen Grund ist das Beste. >> Was macht ihr meistens zusammen? | Kennt ihr euch schon lange? | Wer bringt alle zum Lachen?
+nl: De juiste vrienden maken alles lichter. | {Samen zijn|Elkaar zien} zonder speciale reden is het fijnst. >> Wat doen jullie meestal samen? | Kennen jullie elkaar al lang? | Wie maakt iedereen aan het lachen?
+pt: Os amigos certos tornam tudo mais leve. | {Estar juntos|Verem-se} sem motivo especial é o melhor. >> O que costumam fazer juntos? | Conhecem-se há muito tempo? | Quem é que faz rir toda a gente?
+@carattere
+it: Conoscersi così non è da tutti. | Ognuno ha il suo modo di stare al mondo. >> È sempre stato così? | Quando te ne accorgi di più? | È una cosa che ti piace di te?
+en: Not everyone knows themselves like that. | We all have our own way of being in the world. >> Has it always been that way? | When do you notice it most? | Is it something you like about yourself?
+es: No todo el mundo se conoce así. | Cada cual tiene su manera de estar en el mundo. >> ¿Siempre ha sido así? | ¿Cuándo lo notas más? | ¿Es algo que te gusta de ti?
+fr: Tout le monde ne se connaît pas aussi bien. | Chacun a sa façon d'être au monde. >> Ça a toujours été comme ça ? | Tu le remarques surtout quand ? | C'est une chose que tu aimes chez toi ?
+de: Nicht alle kennen sich selbst so gut. | Jeder hat seine Art, in der Welt zu sein. >> War das schon immer so? | Wann merkst du es am meisten? | Magst du das an dir?
+nl: Niet iedereen kent zichzelf zo goed. | Iedereen heeft zijn eigen manier van zijn. >> Is dat altijd zo geweest? | Wanneer merk je het het meest? | Vind je dat leuk aan jezelf?
+pt: Nem toda a gente se conhece assim. | Cada um tem a sua maneira de estar no mundo. >> Sempre foi assim? | Quando é que notas mais? | É uma coisa de que gostas em ti?
+@desiderio
+it: È un bel desiderio: tienilo stretto. | {Volere qualcosa|Sapere che cosa si vuole} è già metà della strada. >> Che cosa ti attira di più? | Quale sarebbe il primo passo? | Da quanto ci pensi?
+en: That's a lovely wish: hold on to it. | {Wanting something|Knowing what you want} is already half the way. >> What draws you most? | What would be the first step? | How long have you been thinking about it?
+es: Es un bonito deseo: agárrate a él. | {Querer algo|Saber lo que quieres} ya es la mitad del camino. >> ¿Qué es lo que más te atrae? | ¿Cuál sería el primer paso? | ¿Desde cuándo lo piensas?
+fr: C'est un beau souhait : garde-le bien. | {Vouloir quelque chose|Savoir ce qu'on veut}, c'est déjà la moitié du chemin. >> Qu'est-ce qui t'attire le plus ? | Ce serait quoi, le premier pas ? | Tu y penses depuis quand ?
+de: Das ist ein schöner Wunsch: Halt ihn fest. | {Etwas zu wollen|Zu wissen, was man will}, ist schon der halbe Weg. >> Was reizt dich am meisten? | Was wäre der erste Schritt? | Wie lange denkst du schon daran?
+nl: Dat is een mooie wens: hou hem vast. | {Iets willen|Weten wat je wilt} is al de halve weg. >> Wat trekt je het meest? | Wat zou de eerste stap zijn? | Hoelang denk je er al aan?
+pt: É um belo desejo: agarra-te a ele. | {Querer alguma coisa|Saber o que se quer} já é meio caminho. >> O que te atrai mais? | Qual seria o primeiro passo? | Há quanto tempo pensas nisso?
+@lingue
+it: Ogni lingua è un modo in più di guardare le cose. | {Imparare|Parlare} un'altra lingua apre tante porte. >> Come l'hai imparata? | Quale ti piace di più? | C'è una parola che ami?
+en: Every language is one more way of looking at things. | {Learning|Speaking} another language opens many doors. >> How did you learn it? | Which one do you like best? | Is there a word you love?
+es: Cada lengua es una manera más de mirar las cosas. | {Aprender|Hablar} otro idioma abre muchas puertas. >> ¿Cómo lo aprendiste? | ¿Cuál te gusta más? | ¿Hay una palabra que te encante?
+fr: Chaque langue est une façon de plus de voir les choses. | {Apprendre|Parler} une autre langue ouvre bien des portes. >> Tu l'as apprise comment ? | Laquelle tu préfères ? | Il y a un mot que tu adores ?
+de: Jede Sprache ist eine Art mehr, die Dinge zu sehen. | Eine andere Sprache zu {lernen|sprechen} öffnet viele Türen. >> Wie hast du sie gelernt? | Welche magst du am liebsten? | Gibt es ein Wort, das du liebst?
+nl: Elke taal is een extra manier om naar de dingen te kijken. | Een andere taal {leren|spreken} opent veel deuren. >> Hoe heb je die geleerd? | Welke vind je het mooist? | Is er een woord waar je van houdt?
+pt: Cada língua é mais uma maneira de olhar para as coisas. | {Aprender|Falar} outra língua abre muitas portas. >> Como a aprendeste? | De qual gostas mais? | Há uma palavra que adores?
+@idee
+it: È un tema in cui ognuno porta la sua storia. | {Su questo ti ascolto|Qui preferisco ascoltarti} più che darti un parere. >> Che cosa conta di più, per te? | Che cosa ti ha portato a pensarla così? | Ne parli con qualcuno?
+en: That's a subject where everyone brings their own story. | {On this I'd rather listen|Here I prefer listening} than give you an opinion. >> What matters most to you? | How did you come to think that way? | Do you talk about it with anyone?
+es: Es un tema en el que cada uno trae su historia. | {En esto prefiero escucharte|Aquí prefiero escucharte} antes que opinar. >> ¿Qué es lo que más te importa? | ¿Cómo llegaste a pensar así? | ¿Lo hablas con alguien?
+fr: C'est un sujet où chacun apporte son histoire. | {Là-dessus, je préfère t'écouter|Ici, je préfère t'écouter} plutôt que donner un avis. >> Qu'est-ce qui compte le plus pour toi ? | Qu'est-ce qui t'a fait penser ça ? | Tu en parles avec quelqu'un ?
+de: Bei dem Thema bringt jeder seine eigene Geschichte mit. | {Da höre ich dir lieber zu|Hier höre ich lieber zu}, als eine Meinung abzugeben. >> Was ist dir daran am wichtigsten? | Wie bist du zu dieser Sicht gekommen? | Sprichst du mit jemandem darüber?
+nl: Dat is een onderwerp waar iedereen zijn eigen verhaal meebrengt. | {Hierover luister ik liever|Hier luister ik liever} dan dat ik een mening geef. >> Wat vind jij het belangrijkst? | Hoe ben je zo gaan denken? | Praat je er met iemand over?
+pt: É um tema a que cada um traz a sua história. | {Nisto prefiro ouvir-te|Aqui prefiro ouvir-te} a dar opinião. >> O que é mais importante para ti? | Como chegaste a pensar assim? | Falas disso com alguém?
+@soldi
+it: I conti che non tornano tolgono il sonno. | Quando i soldi sono pochi, pesa tutto di più. >> Che cosa ti preoccupa di più? | È un momento o va avanti da tanto? | C'è qualcuno che può darti una mano?
+en: Money that doesn't add up keeps you awake. | When money is tight, everything weighs more. >> What worries you most? | Is it a rough patch, or has it been going on long? | Is there someone who can give you a hand?
+es: Las cuentas que no salen quitan el sueño. | Cuando falta el dinero, todo pesa más. >> ¿Qué es lo que más te preocupa? | ¿Es una racha o viene de lejos? | ¿Hay alguien que pueda echarte una mano?
+fr: Les comptes qui ne tombent pas juste empêchent de dormir. | Quand l'argent manque, tout pèse plus lourd. >> Qu'est-ce qui t'inquiète le plus ? | C'est passager ou ça dure depuis longtemps ? | Quelqu'un peut te donner un coup de main ?
+de: Wenn die Rechnung nicht aufgeht, raubt das den Schlaf. | Wenn das Geld knapp ist, wiegt alles schwerer. >> Was macht dir am meisten Sorgen? | Ist das gerade eine Phase oder schon lange so? | Kann dir jemand unter die Arme greifen?
+nl: Geldzorgen houden je wakker. | Als het geld krap is, weegt alles zwaarder. >> Wat baart je de meeste zorgen? | Is het tijdelijk of speelt het al lang? | Is er iemand die je kan helpen?
+pt: As contas que não batem certo tiram o sono. | Quando o dinheiro é curto, tudo pesa mais. >> O que te preocupa mais? | É uma fase ou já dura há muito? | Há alguém que te possa dar uma ajuda?
+@acciacco
+it: Ahi, mi dispiace. | {Che fastidio|Che noia}, spero che passi presto. >> Come va adesso? | Riesci a riposarti? | Ti sta aiutando qualcuno?
+en: Ouch, I'm sorry. | {How annoying|What a nuisance}, I hope it passes soon. >> How is it now? | Can you get some rest? | Is anyone helping you?
+es: Ay, lo siento. | {Qué fastidio|Qué lata}, espero que se pase pronto. >> ¿Cómo va ahora? | ¿Puedes descansar? | ¿Te está ayudando alguien?
+fr: Aïe, je suis désolée. | {C'est pénible|C'est embêtant}, j'espère que ça passera vite. >> Ça va comment maintenant ? | Tu arrives à te reposer ? | Quelqu'un t'aide ?
+de: Autsch, das tut mir leid. | {Wie ärgerlich|Wie lästig}, hoffentlich geht es bald vorbei. >> Wie ist es jetzt? | Kannst du dich ausruhen? | Hilft dir jemand?
+nl: Au, dat spijt me. | {Wat vervelend|Wat naar}, hopelijk gaat het snel over. >> Hoe is het nu? | Kun je wat rusten? | Helpt iemand je?
+pt: Ai, lamento. | {Que chatice|Que aborrecido}, espero que passe depressa. >> Como está agora? | Consegues descansar? | Alguém te está a ajudar?
+@paura
+it: Certe paure non chiedono il permesso. | {È più comune di quanto sembri|Capita a più persone di quanto si creda}. >> Ti è sempre successo? | Che cosa fai quando ti capita? | C'è qualcosa che ti aiuta?
+en: Some fears don't ask permission. | {It's more common than it seems|It happens to more people than you'd think}. >> Has it always been like that? | What do you do when it happens? | Is there something that helps?
+es: Hay miedos que no piden permiso. | {Es más común de lo que parece|Le pasa a más gente de la que crees}. >> ¿Siempre te ha pasado? | ¿Qué haces cuando te ocurre? | ¿Hay algo que te ayude?
+fr: Certaines peurs ne demandent pas la permission. | {C'est plus courant qu'on ne croit|Ça arrive à plus de gens qu'on ne pense}. >> Ça t'est toujours arrivé ? | Tu fais quoi quand ça arrive ? | Il y a quelque chose qui t'aide ?
+de: Manche Ängste fragen nicht um Erlaubnis. | {Das ist häufiger, als man denkt|Das geht mehr Leuten so, als man glaubt}. >> War das schon immer so? | Was machst du, wenn es passiert? | Gibt es etwas, das hilft?
+nl: Sommige angsten vragen geen toestemming. | {Dat komt vaker voor dan je denkt|Meer mensen hebben dat dan je denkt}. >> Heb je dat altijd gehad? | Wat doe je als het gebeurt? | Is er iets wat helpt?
+pt: Há medos que não pedem licença. | {É mais comum do que parece|Acontece a mais gente do que se pensa}. >> Sempre te aconteceu? | O que fazes quando acontece? | Há alguma coisa que ajude?
+@piace
+it: Si sente che ti piace davvero. | Bello avere una cosa che piace così. | {Le passioni|Le cose che piacciono} raccontano molto di noi. >> Che cosa ti prende di più? | Come è cominciata? | Che cosa mi consiglieresti per capirla?
+en: I can tell you really like it. | It's nice to have something you like that much. | {Passions|The things we like} say a lot about us. >> What grabs you most about it? | How did it start? | What would you tell me, so I understand it better?
+es: Se nota que te gusta de verdad. | Qué bien tener algo que guste tanto. | {Las pasiones|Las cosas que nos gustan} cuentan mucho de nosotros. >> ¿Qué es lo que más te engancha? | ¿Cómo empezó? | ¿Qué me contarías para que lo entienda mejor?
+fr: On sent que ça te plaît vraiment. | C'est bien d'avoir quelque chose qu'on aime autant. | {Les passions|Les choses qu'on aime} disent beaucoup de nous. >> Qu'est-ce qui te prend le plus ? | Comment ça a commencé ? | Tu me dirais quoi pour que je comprenne mieux ?
+de: Man merkt, dass du das wirklich magst. | Schön, etwas zu haben, das man so mag. | {Leidenschaften|Die Dinge, die wir mögen,} erzählen viel über uns. >> Was packt dich daran am meisten? | Wie hat es angefangen? | Was würdest du mir erzählen, damit ich es besser verstehe?
+nl: Je merkt dat je het echt leuk vindt. | Fijn om iets te hebben waar je zo van houdt. | {Passies|De dingen waar we van houden} zeggen veel over ons. >> Wat pakt je er het meest aan? | Hoe is het begonnen? | Wat zou je me vertellen zodat ik het beter snap?
+pt: Nota-se que gostas mesmo. | É bom ter uma coisa de que se gosta assim. | {As paixões|As coisas de que gostamos} dizem muito de nós. >> O que te prende mais? | Como começou? | O que me contavas para eu perceber melhor?
+@non_piace
+it: Capisco, non è per tutti. | Ci sta, ognuno ha i suoi gusti. >> Che cosa non ti convince? | E invece che cosa ti piace? | È sempre stato così?
+en: I get it, it's not for everyone. | Fair enough, everyone has their own tastes. >> What puts you off? | And what do you like instead? | Has it always been like that?
+es: Lo entiendo, no es para todo el mundo. | Es normal, cada cual tiene sus gustos. >> ¿Qué es lo que no te convence? | Y en cambio, ¿qué te gusta? | ¿Siempre ha sido así?
+fr: Je comprends, ce n'est pas pour tout le monde. | C'est normal, chacun ses goûts. >> Qu'est-ce qui ne te plaît pas ? | Et à la place, tu aimes quoi ? | Ça a toujours été comme ça ?
+de: Verstehe, das ist nicht für jeden etwas. | Klar, jeder hat seinen Geschmack. >> Was stört dich daran? | Und was magst du stattdessen? | War das schon immer so?
+nl: Snap ik, het is niet voor iedereen. | Logisch, ieder zijn smaak. >> Wat staat je er niet aan? | En wat vind je dan wel leuk? | Is dat altijd zo geweest?
+pt: Percebo, não é para toda a gente. | É normal, cada um tem os seus gostos. >> O que é que não te convence? | E então, do que gostas? | Sempre foi assim?
