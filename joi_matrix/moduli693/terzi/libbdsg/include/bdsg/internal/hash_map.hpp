@@ -119,8 +119,8 @@ struct wang_hash<T*> {
 template<typename T>
 struct wang_hash<T, typename std::enable_if<std::is_integral<T>::value>::type> {
     size_t operator()(const T& x) const {
-        static_assert(sizeof(T) <= sizeof(size_t), "widest hashable type is size_t");
-        return wang_hash_64(static_cast<size_t>(x));
+        // Joi 6.9.3: con size_t a 32 bit (WebAssembly) le due meta' si ripiegano in una; a 64 bit non cambia niente
+        return wang_hash_64(sizeof(T) > sizeof(size_t) ? static_cast<size_t>(static_cast<uint64_t>(x) ^ (static_cast<uint64_t>(x) >> 32)) : static_cast<size_t>(x));
     }
 };
 

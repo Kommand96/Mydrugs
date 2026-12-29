@@ -19,7 +19,7 @@
 namespace vg {
 using namespace std;
 namespace handlealgs = handlegraph::algorithms;
-using handle_t = handlegraph::handle_t; using nid_t = handlegraph::nid_t; using path_handle_t = handlegraph::path_handle_t; using step_handle_t = handlegraph::step_handle_t; using edge_t = handlegraph::edge_t;
+using handle_t = handlegraph::handle_t; using nid_t = handlegraph::nid_t; using id_t = handlegraph::nid_t; using path_handle_t = handlegraph::path_handle_t; using step_handle_t = handlegraph::step_handle_t; using edge_t = handlegraph::edge_t;
 using HandleGraph = handlegraph::HandleGraph; using MutableHandleGraph = handlegraph::MutableHandleGraph; using PathHandleGraph = handlegraph::PathHandleGraph; using MutablePathMutableHandleGraph = handlegraph::MutablePathMutableHandleGraph;
 using handlegraph::as_integer; using handlegraph::as_handle;
 }

@@ -4,8 +4,8 @@
 //   L_f = || ζ' - ζ - f(ζ,a)·Δt ||²                                   (la dinamica si impara dall'esperienza)
 //   L_J = ( d(ζ') + ∂J/∂ζ · f(ζ,a) + ln(γ)·J(ζ) )²                    (Hamilton-Jacobi-Bellman in tempo continuo)
 // Due reti con due strati nascosti da 128 neuroni, ReLU, dropout; J esce da una softplus, quindi e' sempre positiva.
-// Differenze dalla versione in JavaScript della 6.5.3: il gradiente di L_J e' quello intero, compresa la parte che passa per ∂J/∂ζ (serve una derivata seconda mista:
-// si calcola portando avanti insieme il valore e la sua derivata lungo f); niente penalita' sul segno, che nell'articolo non c'e'; l'unita' di tempo e' la decisione.
+// Differenze dalla versione in JavaScript della 6.5.3: si puo' usare il gradiente intero di L_J (intero = true), compresa la parte che passa per ∂J/∂ζ (serve una derivata seconda mista:
+// si calcola portando avanti insieme il valore e la sua derivata lungo f). Misurato: impara peggio, quindi di norma e' spento, come nel codice degli autori. Niente penalita' sul segno, che nell'articolo non c'e'; l'unita' di tempo e' la decisione.
 // Aggiunta di Joi, dichiarata: un registro delle ultime transizioni, che si ripassano nel sonno (sonno.hpp). L'articolo non lo usa.
 #pragma once
 #include <cmath>
@@ -26,7 +26,7 @@ struct Rete {      // in -> h -> h -> out, ReLU
   void adam(float lr) { passi++; const float c1 = 1 - std::pow(.9f, passi), c2 = 1 - std::pow(.999f, passi); for (size_t i = 0; i < P.size(); i++) { M[i] = .9f * M[i] + .1f * G[i]; V[i] = .999f * V[i] + .001f * G[i] * G[i]; P[i] -= lr * (M[i] / c1) / (std::sqrt(V[i] / c2) + 1e-8f); } }
 };
 struct CTCS {
-  int nOmeo, nEst, nZ, nA, H; float dt = 1, gamma = .99f, eps = .3f, lrJ = 1e-3f, lrF = 1e-3f, drop = .1f; bool intero = true; Caso caso; std::vector<float> x0, scala, peso; Rete F, J;
+  int nOmeo, nEst, nZ, nA, H; float dt = 1, gamma = .99f, eps = .3f, lrJ = 1e-3f, lrF = 1e-3f, drop = .1f; bool intero = false; Caso caso; std::vector<float> x0, scala, peso; Rete F, J;
   struct Passo { std::vector<float> z, z2; int a; }; std::vector<Passo> reg; size_t maxReg = 2048, ireg = 0;
   std::vector<float> a1, h1, a2, h2, t1, t2, m1, m2, d1, d2, e1, e2, xf, uf;
   static Caso conSeme(uint64_t s) { Caso c; c.seme(s); return c; }

@@ -1,0 +1,12 @@
+// Joi 6.9.3 — parità: le stesse chiamate di parita.js sul codice nativo a 64 bit. Uso: parita dati/iniziativa.bin vettori.f32 < righe.tsv     GPL-3.0.
+#include "../cpp/api.cpp"
+#include <cstdio>
+#include <fstream>
+#include <iostream>
+#include <sstream>
+static S leggibile(S s) { for (char& c : s) if (c == '\x1f') c = '|'; else if (c == '\x1e') c = '#'; else if (c == '\x1d') c = '>'; return s; }
+int main(int, char** v) { const long T0 = 29712600L; S r; auto P = [](const S& s) { puts(leggibile(s).c_str()); };
+  while (std::getline(std::cin, r)) { std::stringstream f(r); S id, l, p; std::getline(f, id, '\t'); std::getline(f, l, '\t'); p_carica(""); c_carica(""); double t = T0; while (std::getline(f, p, '\t')) { if (p[0] == '@') { size_t k = p.find(' '); t = p[1] == 's' ? t + 1440 : t + atol(p.c_str() + 2); p = p.substr(k + 1); } P(id + " " + p_scaduti(t, 0, p.c_str(), l.c_str())); P(p_leggi(p.c_str(), l.c_str(), t)); int ca = c_leggi(p.c_str(), l.c_str(), t), cb = c_scegli(p.c_str(), l.c_str(), t, 0, .3); P(n(ca) + " " + n(cb) + " " + n(c_pertinente()) + " " + n(std::round(c_info() * 1000))); } P(p_vicini(t, 2880)); P(p_salva()); S q = p_salva(); p_carica(q.c_str()); if (q != p_salva()) P("!! salvataggio"); }
+  for (auto& L : frasi()) for (auto& k : L.second) for (int i = 0; i < 12; i++) P(j_frase(L.first.c_str(), k.first.c_str(), (i * 7919 % 1000) / 1000., "x=uno\x1eq=due")); for (auto& L : frasi()) { P(L.first + n(j_forme(L.first.c_str()))); for (double d : {5., 200., 1500., 4000., 20000., 600000.}) for (int c = 0; c < 2; c++) P(j_quando(L.first.c_str(), T0 + d, T0, c)); }
+  std::ifstream B(v[1], std::ios::binary); std::vector<int16_t> W(10635); B.read((char*)W.data(), 21270); int A = a_crea(4, 6, 3, 64, 1, .9, .05, 1e-3, 0); a_carica(A, W.data()); for (int i = 0; i < 300; i++) { int a = i_turno(A, i % 3 == 0, i % 17 == 0, (i * 37 % 100) / 100., i % 5 == 0, (i * 13 % 10) / 10., (i * 7 % 10) / 10., i % 4 == 0, 7, 0); i_fatto(a % 1000); P(n(a) + " " + n(std::round(a_valore(A) * 100))); }
+  std::ifstream X(v[2], std::ios::binary); std::vector<float> M(192 * 60); X.read((char*)M.data(), M.size() * 4); std::vector<float> z(192, 0), u(192, 1), s(60, 1); P(s_notte(M.data(), 60, 192, s.data(), 5)); f_crea(192, z.data(), u.data()); std::vector<float> N(60), G(60); for (int i = 0; i < 20; i++) f_vista(&M[192 * i], 0); f_dopamina(&M[192 * 3], -1); f_guarda(M.data(), 60, 0, N.data(), G.data()); for (int i = 0; i < 60; i++) P(n(std::round(N[i] * 1000)) + " " + n(std::round(G[i] * 1000))); }
