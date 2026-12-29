@@ -58,8 +58,9 @@
     if (S.att >= 0 && S.risposta === 1 && w < 30 && root.JoiRelazione) ricorda(S.domanda, testo.trim(), l); 
     if (!out.length && nuova && !d.triste && CFG.promemoria) for (const r of righe(t('p_vicini', o, 1440))) if (!S.vigilie.includes(r.id) && Math.floor(r.creato / 1440) < Math.floor(o / 1440)) { S.vigilie.push(r.id); out.push({ tipo: 4, testo: dici('vigilia', LG.includes(r.l) ? r.l : l, { x: r.frase }) }); break; }
     if (S.pausa > 0) S.pausa--; if (S.att >= 0 && S.risposta !== 1) S.pausa = S.risposta === -2 ? 6 : 3; if (d.triste) S.pausa = Math.max(S.pausa, 4);   // a chi non vuole rispondere, o lascia cadere la domanda, per qualche turno non si chiede altro
+    // una domanda che cambia argomento si fa solo dopo un messaggio breve; se è pertinente, sempre
     // l'agente: rispondere e basta, fare una domanda, raccontare un pensiero
-    const minore = !!(root.JoiRelazione && root.JoiRelazione._S.minore), q = CFG.domande ? c('c_scegli', testo, l, o, minore ? 1 : 0, sorte()) : -1, per = q >= 0 && c('c_pertinente'), basta = c('c_basta'), pens = S.pensiero && S.pensiero.l === l && CFG.pensieri && !(basta && o - basta < 43200), libera = (S.pausa <= 0 || CFG.forza) && !out.length && !S.detta && !d.triste && !d.fisso && !/[?？]\s*["»”)]*\s*$/.test(risposta), am = 1 | (libera && q >= 0 ? 2 : 0) | (libera && pens ? 4 : 0);
+    const minore = !!(root.JoiRelazione && root.JoiRelazione._S.minore), q = CFG.domande ? c('c_scegli', testo, l, o, minore ? 1 : 0, sorte()) : -1, per = q >= 0 && c('c_pertinente'), basta = c('c_basta'), pens = S.pensiero && S.pensiero.l === l && CFG.pensieri && !(basta && o - basta < 43200), libera = (S.pausa <= 0 || CFG.forza) && !PESO.test(testo) && !out.length && !S.detta && !d.triste && !d.fisso && !/[?？]\s*["»”)]*\s*$/.test(risposta), am = 1 | (libera && q >= 0 && (per || !dom && w <= 6) ? 2 : 0) | (libera && pens ? 4 : 0);
     const ris = S.ultimaAzione === 1 ? (S.risposta || -1) : S.ultimaAzione === 2 ? (!dom && w >= 2 ? 1 : -1) : 0; let a = c('i_turno', ag, dom ? 1 : 0, d.triste ? 1 : 0, Math.min(1, w / 20), ris, per ? 1 : 0, nov, pens ? 1 : 0, am, 1) % 1000; if (CFG.forza && am >> CFG.forza & 1) a = CFG.forza;   // forza: solo per le prove
     c('i_fatto', a); S.ultimaAzione = a;
     S.risposta = 0; S.att = -1;
@@ -81,7 +82,7 @@
   function detta(testo) { if (!M || !CFG.mosca) return; try { M.HEAPF32.set(tipizza(root.JoiSFT.risposta(testo), 1), X >> 2); c('f_vista', X, 0); S.frasi++; } catch (e) { console.warn('mosca693', e); } }
   function giudica(testo, valore) { if (!M || !CFG.mosca) return; try { M.HEAPF32.set(tipizza(root.JoiSFT.risposta(testo), 1), X >> 2); c('f_dopamina', X, valore); S.giudizi++; } catch (e) { console.warn('mosca693', e); } }
   // ---------- sonno ----------
-  const PESO = /\b(mort[oaie]|morire|lutto|funeral\w*|cancro|tumore|malat\w+|depress\w*|ansia|aborto|divorzi\w*|died|dead|death|dying|cancer|sick|illness|suicid\w*|abus\w*|divorc\w*|muri[oó]|muert\w*|cáncer|enferm\w*|décéd\w*|gestorben|krebs|krank\w*|overleden|kanker|ziek\w*|morreu|câncer|doen[çt]\w*|luto|deuil)\b/i;
+  const PESO = /\b(zelfdoding|zelfmoord|selbstmord\w*|selbsttötung|suizid\w*|sterbehilfe|sterben|stirbt|euthan\w*|eutan[aá]s\w*|overdos\w*|mort[oaie]|morire|lutto|funeral\w*|cancro|tumore|malat\w+|depress\w*|ansia|aborto|divorzi\w*|died|dead|death|dying|cancer|sick|illness|suicid\w*|abus\w*|divorc\w*|muri[oó]|muert\w*|cáncer|enferm\w*|décéd\w*|gestorben|krebs|krank\w*|overleden|kanker|ziek\w*|morreu|câncer|doen[çt]\w*|luto|deuil)\b/i;
   /** di notte: fra i ricordi della persona cerca due cose lontane che un percorso largo unisce (grafo di vg), prepara un pensiero e fa ripassare l'agente */
   function sonno() {
     if (!M || !CFG.attivo) return []; const L = [], R = root.JoiRelazione ? root.JoiRelazione._S : null, l = S.lingua, m = R ? R.M.filter(m => m.l === l && !m.t.includes(SEP) && !PESO.test(m.t) && m.t.split(/\s+/).length >= 3).slice(-60) : [];

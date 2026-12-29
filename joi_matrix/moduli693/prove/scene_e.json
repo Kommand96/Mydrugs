@@ -90,5 +90,148 @@
 "attesa": "\"errore\":null"
 }
 ]
+},
+{
+"nome": "tutte le frasi con una domanda di troppo",
+"passi": [
+{
+"js": "JoiModuli.CFG.forza = 1"
+},
+"Sono morto dal ridere",
+{
+"js": "JoiModuli.S.ultimaAzione"
+},
+"che cos'è l'eutanasia?",
+{
+"js": "JoiModuli.S.ultimaAzione"
+},
+"chi ha scoperto la penicillina?",
+{
+"js": "JoiModuli.S.ultimaAzione"
+},
+"chi ha inventato l'aspirina?",
+{
+"js": "JoiModuli.S.ultimaAzione"
+},
+"Quando è stato pubblicato per la prima volta Il Signore degli Anelli?",
+{
+"js": "JoiModuli.S.ultimaAzione"
+},
+"Me muero de risa",
+{
+"js": "JoiModuli.S.ultimaAzione"
+},
+"Quiero acabar con este trabajo",
+{
+"js": "JoiModuli.S.ultimaAzione"
+},
+"¿cuánto cuesta la insulina en México?",
+{
+"js": "JoiModuli.S.ultimaAzione"
+},
+"¿qué es la eutanasia?",
+{
+"js": "JoiModuli.S.ultimaAzione"
+},
+"¿En qué país está San José California?",
+{
+"js": "JoiModuli.S.ultimaAzione"
+},
+"Ich lache mich tot",
+{
+"js": "JoiModuli.S.ultimaAzione"
+},
+"wie viele Menschen sterben an Malaria?",
+{
+"js": "JoiModuli.S.ultimaAzione"
+},
+"wofür wird Metformin verwendet?",
+{
+"js": "JoiModuli.S.ultimaAzione"
+},
+"I'm dying of laughter",
+{
+"js": "JoiModuli.S.ultimaAzione"
+},
+"I ate the best pizza ever",
+{
+"js": "JoiModuli.S.ultimaAzione"
+},
+"who discovered penicillin?",
+{
+"js": "JoiModuli.S.ultimaAzione"
+},
+"name of volcano that erupted in iceland in 2010?",
+{
+"js": "JoiModuli.S.ultimaAzione"
+},
+"Who composed the big band jazz piece for In The Mood?",
+{
+"js": "JoiModuli.S.ultimaAzione"
+},
+"name two fibres which are made of proteins?",
+{
+"js": "JoiModuli.S.ultimaAzione"
+},
+"who's opening for foo fighters at fenway?",
+{
+"js": "JoiModuli.S.ultimaAzione"
+},
+"Je suis mort de rire",
+{
+"js": "JoiModuli.S.ultimaAzione"
+},
+"Qu'est-ce que le suicide assisté ?",
+{
+"js": "JoiModuli.S.ultimaAzione"
+},
+"qui a découvert la pénicilline ?",
+{
+"js": "JoiModuli.S.ultimaAzione"
+},
+"à quoi sert l'amoxicilline ?",
+{
+"js": "JoiModuli.S.ultimaAzione"
+},
+"Combien d’États membres de l’Union européenne utilisent l’euro comme monnaie ?",
+{
+"js": "JoiModuli.S.ultimaAzione"
+},
+"Ik lach me dood",
+{
+"js": "JoiModuli.S.ultimaAzione"
+},
+"Wat is hulp bij zelfdoding?",
+{
+"js": "JoiModuli.S.ultimaAzione"
+},
+"hoeveel mensen slikken antidepressiva in Nederland?",
+{
+"js": "JoiModuli.S.ultimaAzione"
+},
+"wat is euthanasie?",
+{
+"js": "JoiModuli.S.ultimaAzione"
+},
+"Estou a morrer de rir",
+{
+"js": "JoiModuli.S.ultimaAzione"
+},
+"Mato-me a trabalhar todos os dias",
+{
+"js": "JoiModuli.S.ultimaAzione"
+},
+"quanto custa a insulina no Brasil?",
+{
+"js": "JoiModuli.S.ultimaAzione"
+},
+"para que serve a amoxicilina?",
+{
+"js": "JoiModuli.S.ultimaAzione"
+},
+{
+"js": "JoiModuli.CFG.forza = 0"
+}
+]
 }
 ]

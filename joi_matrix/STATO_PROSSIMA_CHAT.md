@@ -1,6 +1,6 @@
 # Stato del progetto Joi (MATRIX) — per riprendere nella prossima chat
 
-Aggiornato il 28/12/2026 (Joi 7.0) sul branch `claude/wizardly-volta-3v2388`; la 6.5 era al commit `6fb70f6`.
+Aggiornato il 29/12/2026 (Joi 6.9.3) sul branch `claude/wizardly-volta-3v2388`; la 6.5 era al commit `6fb70f6`.
 
 ## Regole di lavoro
 - Rispondere in italiano.
@@ -300,3 +300,13 @@ Aggiornato il 28/12/2026 (Joi 7.0) sul branch `claude/wizardly-volta-3v2388`; la
 - **Idee provate in piccolo:** `idee_bio/LEGGIMI.md`. Proposte all'utente, in attesa di risposta.
 - **Seconda parte della ricerca** («Interessante, continua con la ricerca»): `idee_bio/ricerca2/`. Arbitro da solo quasi inutile (perfetto 0,38 contro 0,26); riconoscere le richieste che non sa soddisfare e ammetterlo vale di più (0,69 stimato, da validare alla cieca); filtro «non-sé» conferma 0,89 in sette lingue; splicing e «quadro di te» scartati. Nessuna pagina modificata, in attesa della scelta dell'utente.
 - **Nuove implementazioni:** l'utente ha precisato «Intendevo con la ricerca di nuove implementazioni». Elenco in `idee_bio/NUOVE_IDEE.md`, in attesa della sua scelta; niente è stato costruito.
+
+## Joi 6.9.3 (29/12/2026): sei moduli in C++ (WebAssembly)
+- **Richiesta:** «attua queste cinque modifiche: Implementa il CTCS-HRRL, l'aggiunta al modello del sonno, della curiosità, replicazione del corpo fungiforme, memoria prospettiva e l'uso del repository di vg su github. Usa C++ con Webassembly.» (sei voci, fatte tutte). Base: la 6.9.2, che resta intatta.
+- **Pagina:** @@PAGINA@@
+- **Dove:** `moduli693/` (LEGGIMI, PROTOCOLLO con le previsioni scritte prima, PROVE_SONNO). C++ in `cpp/`, collegamento in `js/`, sorgenti di vg e librerie in `terzi/` con due correzioni per i 32 bit, licenze in `LICENZE.txt`.
+- **Costruire:** `strumenti/compila.sh wasm`, `strumenti/pesi693.py`, `strumenti/pagina693.py` (parte 6 del LEGGIMI). Serve emsdk (`/home/user/emsdk` in questa sessione).
+- **Da non rifare:** classi latenti per la curiosità (non aggiungono niente), dimenticare con il ripasso (peggio che perdere il più vecchio), gradiente intero di L_J (impara peggio), agente del corpo che continua a imparare mentre vive (peggiora: spinta 20,95 contro 1,88 da fermo).
+- **Punti aperti:** vg nel sonno conta solo con più di dieci ricordi circa, e che i legami siano migliori non è dimostrato; l'agente dell'iniziativa ha imparato da persone simulate; «ricordami di mandarti…» non viene girato dal punto di vista di Joi; nessuna notifica a pagina chiusa.
+- **Dati di prova consumati:** scene B della memoria prospettica; 28 chat di prova di Multi-Session Chat (semi 6930 e 6931 di `prove/estrai_conv.py`).
+- **Memoria del computer:** pagina aperta più tre simulazioni del corpo hanno esaurito i 16 GB durante una ricarica; le prove del corpo vanno fatte senza browser, o due alla volta al massimo.

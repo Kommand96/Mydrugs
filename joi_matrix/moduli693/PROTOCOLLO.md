@@ -19,3 +19,5 @@ Già visto prima di scrivere questa pagina (quindi non è una prova cieca): il C
 | vg | tutte le forme generate dal grafo, lette una per una | nessuna sgrammaticata; mai due volte di fila la stessa |
 | tutto | 404 frasi in sette lingue, 6.9.2 contro 6.9.3 | nessuna risposta di crisi o di salute cambiata |
 | tutto | conversazioni alla cieca, 6.9.2 contro 6.9.3 | non peggio; meglio dove servono memoria e iniziativa |
+
+Aggiunto il 29/12/2026, dopo la prima prova alla cieca e prima della seconda: nella prima (14 conversazioni, seme 6930) le risposte di base della 6.9.3 sono andate meglio di quelle della 6.9.2 (+0,46 su 2 nei 37 turni diversi, [0,14; 0,78]). È un risultato più forte del previsto e può essere fortuna nelle estrazioni. Seconda prova con 14 conversazioni nuove e seme 6931: se l'intervallo della seconda, da sola, comprende lo zero, si scrive solo «non peggio». Prima della seconda prova le domande fuori argomento sono state limitate ai messaggi brevi; la risposta di base non cambia.
