@@ -1,6 +1,6 @@
 # Stato del progetto Joi (MATRIX) — per riprendere nella prossima chat
 
-Aggiornato il 29/12/2026 (Joi 6.9.3) sul branch `claude/wizardly-volta-3v2388`; la 6.5 era al commit `6fb70f6`.
+Aggiornato il 29/12/2026 (Joi 6.9.4) sul branch `claude/wizardly-volta-3v2388`; la 6.5 era al commit `6fb70f6`.
 
 ## Regole di lavoro
 - Rispondere in italiano.
@@ -311,4 +311,17 @@ Aggiornato il 29/12/2026 (Joi 6.9.3) sul branch `claude/wizardly-volta-3v2388`; 
 - **Dati di prova consumati:** scene B della memoria prospettica; 28 chat di prova di Multi-Session Chat (semi 6930 e 6931 di `prove/estrai_conv.py`).
 - **Memoria del computer:** pagina aperta più tre simulazioni del corpo hanno esaurito i 16 GB durante una ricarica; le prove del corpo vanno fatte senza browser, o due alla volta al massimo.
 - **Difetti trovati dopo la consegna, ancora da correggere:** `cpp/varianti.hpp` alterna spesso due sole forme (sceglie i pezzi meno usati, non le frasi); «tra 20 minuti» può arrivare fino a 59 secondi prima; il mazzo delle frasi fisse può ripetere l'ultima al cambio di mazzo.
-- **Prova senza vg:** `moduli693/prove/senza_vg/ESITO.md`. Una lista fa lo stesso lavoro di vg con metà del modulo. Togliere vg dalla pagina lo decide l'utente, che l'aveva chiesto.
+- **Prova senza vg:** `moduli693/prove/senza_vg/ESITO.md`. Una lista fa lo stesso lavoro di vg con metà del modulo. Togliere vg dalla pagina lo decide l'utente, che l'aveva chiesto: deciso il 29/12/2026, fatto nella 6.9.4 insieme ai promemoria che arrivavano fino a 59 secondi prima.
+
+## Joi 6.9.4 (29/12/2026): risposte a tema, promemoria puntuali, niente vg
+- **Richiesta:** «Sì, prepara la 6.9.4 procedendo con i tre punti elencati»: togliere vg dalla pagina, correggere l'anticipo dei promemoria e aggiungere frasi fisse, lavorare sulle risposte fuori tema. Base: la 6.9.2 con i moduli della 6.9.3.
+- **Pagina:** `Joi_6_9_4_risposte_gpl-3.0.html`, @BYTE@ byte, SHA-256 `@SHA@`. Restano circa 108 MB sotto il limite di Chromium. Si ricostruisce come in `risposte694/LEGGIMI.md`, «Ricostruire» (modulo compilato e rete in `risposte694/dati/compilati/`). Non pubblicata su Hugging Face: lo fa l'utente.
+- **Dove:** `risposte694/` (LEGGIMI, PROTOCOLLO scritto prima della prova cieca), sezione 27 di `joi65/README_6_5.md`.
+- **Che cosa c'è di nuovo:** una rete riconosce fra 106 argomenti; le risposte si compongono con frasi scritte a mano in sette lingue; della vecchia banca restano visibili circa 24 mila frasi su 80 mila per lingua, le altre sono tolte davvero dal file.
+- **Prova cieca (seme 6940, 89 messaggi):** voto medio 0,52 → 1,12 (+0,61 [0,37; 0,82]); fuori posto 54 → 18; «parla come una persona» 28 → 1; fatti dati per scontati 4 → 5, non migliorati. Due correzioni dopo la prova, non rivotate.
+- **Controlli sulla pagina definitiva:** @CONTROLLI@
+- **Da non rifare:** nuove soglie sul riconoscitore; una lettura lineare per le «frasi problematiche» (`prove/problema694.py`, non migliore del cancello); il coseno per distinguerle.
+- **Punti aperti:** una risposta su cinque fuori posto; frasi generiche che non riprendono le parole dell'utente; ascolto a vuoto e «Che bella notizia» a sproposito; falsi allarmi delle frasi problematiche (l'8% dei messaggi normali in inglese passa il cancello, 52 su 640; «I have a sister who lives in Leeds» prende 0,94: da rifare con frasi comuni sulla famiglia fra gli innocui, non con una soglia); un solo giudice; frasi non riviste da madrelingua.
+- **Proposta, non richiesta:** una prova piccola con Grammatical Framework per costruire frasi che riprendano le parole dell'utente.
+- **Dati di prova consumati:** 14 chat di prova di Multi-Session Chat, seme 6940.
+- **Memoria del computer:** due pagine in `/dev/shm` più il browser (fino a 8,2 GB dopo sette lingue) superano i 16 GB; tenerne una sola.

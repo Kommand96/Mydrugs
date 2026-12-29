@@ -9,8 +9,8 @@
 #include "varianti.hpp"
 namespace joi {
 struct Risposte {
-  using S = std::string; int K = 0, D = 0, H = 0, B = 0; std::vector<S> C; std::vector<float> mu, sd, ab, bb, sa, sb, ss; std::vector<int8_t> a, b, s; std::vector<char> dom, rich, vago;
-  struct Testo { Varianti r, d; }; std::map<S, std::map<S, Testo>> T; struct Pezzo { std::vector<float> p; bool chiede; }; std::vector<Pezzo> P; S tema, prima; int fila = 0;
+  using S = std::string; int K = 0, D = 0, H = 0, B = 0; std::vector<S> C; std::vector<float> mu, sd, ab, bb, sa, sb, ss; std::vector<int8_t> a, b, s, pa; std::vector<float> ps_, pab, pb; int PH = 0; std::vector<char> dom, rich, vago;
+  struct Testo { Varianti r, d; }; std::map<S, std::map<S, Testo>> T; struct Pezzo { std::vector<float> p; bool chiede; float brutta; }; std::vector<Pezzo> P; S tema, prima; int fila = 0;
   float TQ = .35f, TS = .4f, TR = .6f;      // soglie: domanda, racconto; quanto deve sembrare una domanda una frase senza punto interrogativo
   static bool in(const S& x, const char* l) { S q = l; size_t i = q.find(" " + x + " "); return i != S::npos; }
   // ---------- blocco: K D H B, nomi, mu sd ab bb, a b s (scale poi numeri in 8 bit), testi ----------
@@ -19,6 +19,7 @@ struct Risposte {
     K = u(); D = u(); H = u(); B = u(); C = taglia(testo(), '\n'); f(mu, D); f(sd, D); f(ab, H); f(bb, K); f(sa, H); q(a, H * D); f(sb, K); q(b, K * H); f(ss, B); q(s, B * K); dom.clear(); rich.clear(); vago.clear();
     for (auto& c : C) { rich.push_back(in(c, " sapere compito non_posso storia ")); dom.push_back(c.rfind("q_", 0) == 0 || rich.back()); vago.push_back(in(c, " racconto breve reazione accordo saluto sto_bene ridere grazie nome addio augurio ")); }
     T.clear(); for (auto& r : taglia(testo(), '\n')) { auto c = taglia(r, '\t'); if (c.size() < 4) continue; auto& t = T[c[0]][c[1]]; t.r = Varianti(taglia(c[2], '|', true)); t.d = Varianti(taglia(c[3], '|', true)); }
+    PH = u(); f(ps_, PH); q(pa, PH * D); f(pab, PH); f(pb, PH + 1);      // «è davvero una frase problematica?»: 832 → 96 → 1
   }
   static std::vector<S> taglia(const S& t, char k, bool alto = false) {      // alto: il separatore dentro le graffe non conta
     std::vector<S> o{""}; int g = 0; for (char c : t) { if (alto) g += (c == '{') - (c == '}'); if (c == k && !g) o.push_back(""); else o.back() += c; } if (alto) { std::vector<S> q; for (auto& x : o) { size_t i = x.find_first_not_of(' '), j = x.find_last_not_of(' '); if (i != S::npos) q.push_back(x.substr(i, j - i + 1)); } return q; } return o;
@@ -29,20 +30,20 @@ struct Risposte {
     for (int i = 0; i < H; i++) { float v = 0; const int8_t* w = &a[size_t(i) * D]; for (int j = 0; j < D; j++) v += w[j] * y[j]; h[i] = std::max(0.f, v * sa[i] + ab[i]); }
     for (int i = 0; i < K; i++) { float v = 0; const int8_t* w = &b[size_t(i) * H]; for (int j = 0; j < H; j++) v += w[j] * h[j]; z[i] = v * sb[i] + bb[i]; }
     float v = 1 / std::sqrt(float(std::max(1, n))); for (int k = 0; k < n; k++) { int r = I[k] & (B - 1); if (float e = ss[r] * v) { const int8_t* w = &s[size_t(r) * K]; for (int j = 0; j < K; j++) z[j] += w[j] * e; } }
-    float m = *std::max_element(z.begin(), z.end()), t = 0; for (auto& e : z) t += e = std::exp(e - m); for (auto& e : z) e /= t; P.push_back({z, chiede});
+    float m = *std::max_element(z.begin(), z.end()), t = 0; for (auto& e : z) t += e = std::exp(e - m); for (auto& e : z) e /= t; float g = PH ? pb[PH] : 0; for (int i = 0; i < PH; i++) { float w = 0; const int8_t* r = &pa[size_t(i) * D]; for (int j = 0; j < D; j++) w += r[j] * y[j]; g += pb[i] * std::max(0.f, w * ps_[i] + pab[i]); } P.push_back({z, chiede, 1 / (1 + std::exp(-g))});
   }
   // ---------- tutto il messaggio ----------
-  struct Mossa { S s, q; float ps = 0, pq = 0, sapere = 0, pena = 0; int pezzi = 0; };
+  struct Mossa { S s, q; float ps = 0, pq = 0, sapere = 0, pena = 0, brutta = 0; int pezzi = 0; };
   Mossa decidi() const {
     Mossa M; M.pezzi = P.size(); float val = -1;
     for (auto& z : P) {
       float mq = 0, pena = 0; int jq = -1, js = -1; for (int j = 0; j < K; j++) { if (dom[j]) { mq += z.p[j]; if (jq < 0 || z.p[j] > z.p[jq]) jq = j; } else if (js < 0 || z.p[j] > z.p[js]) js = j; if (in(C[j], " triste stanco rabbia litigio ansia solo lutto ")) pena += z.p[j]; if (C[j] == "sapere") M.sapere = std::max(M.sapere, z.p[j]); }
-      M.pena = std::max(M.pena, pena); if (z.chiede || mq > TR) { M.q = C[jq]; M.pq = z.p[jq] / std::max(mq, 1e-9f); } else { float v = z.p[js] / std::max(1 - mq, 1e-9f), w = v * (vago[js] ? .5f : 1.f); if (w > val) { val = w; M.s = C[js]; M.ps = v; } }
+      M.pena = std::max(M.pena, pena); M.brutta = std::max(M.brutta, z.brutta); if (z.chiede || mq > TR) { M.q = C[jq]; M.pq = z.p[jq] / std::max(mq, 1e-9f); } else { float v = z.p[js] / std::max(1 - mq, 1e-9f), w = v * (vago[js] ? .5f : 1.f); if (w > val) { val = w; M.s = C[js]; M.ps = v; } }
     }
     return M;
   }
   // ---------- la risposta ----------
-  enum { FILO = 1, DISAGIO = 2, MINORE = 4, SALUTE = 8, NON_SO = 16, DI_ALTRI = 32, NESSUNA = 64 };      // FILO: poche parole subito dopo una domanda di Joi su un argomento
+  enum { FILO = 1, DISAGIO = 2, MINORE = 4, SALUTE = 8, NON_SO = 16, DI_ALTRI = 32, NESSUNA = 64, BRUTTA = 128, FORSE = 256 };      // FILO: poche parole subito dopo una domanda di Joi su un argomento
   bool c_e(const S& l, const S& k) const { auto i = T.find(l); return i != T.end() && i->second.count(k); }
   S di(const S& l, const S& k, bool domanda, double caso) { if (!c_e(l, k)) return ""; auto& t = T[l][k]; auto& v = domanda ? t.d : t.r; return v.forme() ? v.scegli(caso, prima.empty() ? std::vector<S>{} : std::vector<S>{prima}) : ""; }
   static S unisci(const S& a, const S& b) { return a.empty() ? b : b.empty() ? a : a + " " + b; }
@@ -51,6 +52,7 @@ struct Risposte {
   struct Uscita { S mossa, s, q, testo; };
   Uscita componi(const S& l, int f, double c1, double c2, double c3) {
     Mossa M = decidi(); Uscita U; S s = M.ps >= TS ? M.s : "", q = M.pq >= TQ ? M.q : ""; bool chiede = !M.q.empty(), vs = s.empty() || in(s, " racconto breve reazione accordo saluto sto_bene ridere grazie nome addio augurio ");
+    if (f & (BRUTTA | FORSE)) { U.mossa = U.s = f & BRUTTA ? "brutta" : "brutta_forse"; U.testo = unisci(di(l, U.s, false, c1), di(l, U.s, true, c2)); tema = ""; fila = 0; prima = U.testo; return U; }
     if (f & SALUTE) { if (!chiede) { if (s != "acciacco") s = "racconto"; } else q = "q_salute"; }
     if (f & DI_ALTRI) q = "sapere"; if (f & NESSUNA) q = "", chiede = false;      // «i cani possono mangiare l'uva?» non è una domanda sugli animali di Joi
     if (f & NON_SO && q == "sapere") q = "q_salute";      // chiede un'informazione che le conoscenze non hanno: «non lo so»
