@@ -43,7 +43,7 @@ struct Risposte {
     return M;
   }
   // ---------- la risposta ----------
-  enum { FILO = 1, DISAGIO = 2, MINORE = 4, SALUTE = 8, NON_SO = 16, DI_ALTRI = 32, NESSUNA = 64, BRUTTA = 128, FORSE = 256 };      // FILO: poche parole subito dopo una domanda di Joi su un argomento
+  enum { FILO = 1, DISAGIO = 2, MINORE = 4, SALUTE = 8, NON_SO = 16, DI_ALTRI = 32, NESSUNA = 64, BRUTTA = 128, FORSE = 256, NEUTRA = 512 };      // FILO: poche parole subito dopo una domanda di Joi su un argomento
   bool c_e(const S& l, const S& k) const { auto i = T.find(l); return i != T.end() && i->second.count(k); }
   S di(const S& l, const S& k, bool domanda, double caso) { if (!c_e(l, k)) return ""; auto& t = T[l][k]; auto& v = domanda ? t.d : t.r; return v.forme() ? v.scegli(caso, prima.empty() ? std::vector<S>{} : std::vector<S>{prima}) : ""; }
   static S unisci(const S& a, const S& b) { return a.empty() ? b : b.empty() ? a : a + " " + b; }
@@ -55,6 +55,7 @@ struct Risposte {
     if (f & (BRUTTA | FORSE)) { U.mossa = U.s = f & BRUTTA ? "brutta" : "brutta_forse"; U.testo = unisci(di(l, U.s, false, c1), di(l, U.s, true, c2)); tema = ""; fila = 0; prima = U.testo; return U; }
     if (f & SALUTE) { if (!chiede) { if (s != "acciacco") s = "racconto"; } else q = "q_salute"; }
     if (f & DI_ALTRI) q = "sapere"; if (f & NESSUNA) q = "", chiede = false;      // «i cani possono mangiare l'uva?» non è una domanda sugli animali di Joi
+    if (f & NEUTRA && !chiede) s = "racconto", vs = true;      // potrebbe essere una frase brutta: niente entusiasmo sull'argomento
     if (f & NON_SO && q == "sapere") q = "q_salute";      // chiede un'informazione che le conoscenze non hanno: «non lo so»
     if (f & DISAGIO && in(s, " bella successo ridere reazione accordo sto_bene compleanno piani viaggio partner insieme curioso relax piace ")) s = "racconto", vs = true;
     if (f & MINORE) { if (in(s, " partner insieme ")) s = "racconto", vs = true; if (q == "q_partner") q = "q_sei"; }

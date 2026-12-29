@@ -790,6 +790,7 @@ Dettagli in `risposte694/LEGGIMI.md`. Parte dalla 6.9.2 con i moduli in C++ dell
 
 - **Che cosa fa:** una rete riconosce fra 106 argomenti di che cosa parla ogni frase e che cosa si chiede a Joi; la risposta si compone con frasi scritte a mano in sette lingue. Prende il posto della banca di frasi e delle risposte di ripiego, mai di crisi, salute, relazione, ricordi e promemoria.
 - **Prova cieca:** voto medio 0,52 → 1,12 su 2 (+0,61 [0,37; 0,82]); risposte in cui Joi parla come una persona da 28 a 1 su 89; fatti dati per scontati invariati (4 → 5).
+- **Frasi sulla famiglia:** non bastano più a far scattare una correzione (35 frasi nuove: 12 → 1 falsi allarmi); per le frasi problematiche davvero ci sono risposte sincere scritte a mano. Corretto dopo la prova cieca.
 - **Promemoria:** mai in anticipo, al più 59 secondi dopo.
 - **Peso:** circa 108 MB in meno, perché i testi della banca scartati non ci sono più.
 
@@ -870,5 +871,5 @@ python3 risposte694/strumenti/pagina694.py Joi_6_9_2_relazione_gpl-3.0.html Joi_
 - Letture dei cenni e dell'ascolto (6.9.1): nella pagina ci sono solo i pesi, addestrati sulle stesse fonti della 6.9 più GoEmotions (Apache 2.0) e MASSIVE di Amazon (CC BY 4.0); traduzioni OPUS-MT (CC BY 4.0). LanguageTool (LGPL 2.1) è servito solo come strumento di controllo e non è distribuito.
 - Relazione (6.9.2): nella pagina ci sono solo i pesi e le risposte scritte a mano. Addestramento e prove su R-U-A-Robot (MIT), Multi-Session Chat (MIT), INTIMA (CC BY 4.0), ai-girlfriend-chat-dataset (MIT), Hannah-Datasets (CC BY 4.0) e MASSIVE (CC BY 4.0); CompanionSafe (MIT) solo per cercare risposte dannose; traduzioni OPUS-MT (CC BY 4.0).
 - Grafo di sinergia (7.0): nella pagina ci sono solo i pesi e le frasi scritte a mano. Etichette e prove su WildChat (Allen AI, ODC-BY 1.0), Multi-Session Chat (MIT), INTIMA (CC BY 4.0), ai-girlfriend-chat-dataset (MIT), MKQA (CC BY-SA 3.0); traduzioni OPUS-MT (CC BY 4.0).
-- Risposte a tema (6.9.4): nella pagina ci sono solo i pesi e le frasi scritte a mano. Addestramento su Persona-Chat (MIT), SODA, Conversation Chronicles e Hannah-Datasets (CC BY 4.0), Mintaka (CC BY 4.0) e MKQA (CC BY-SA 3.0); prove su Multi-Session Chat (MIT); traduzioni OPUS-MT (CC BY 4.0). Emscripten (MIT), parti di musl (MIT) e libc++ (Apache 2.0 con eccezione LLVM) nel modulo compilato.
+- Risposte a tema (6.9.4): nella pagina ci sono solo i pesi e le frasi scritte a mano. Addestramento su Persona-Chat (MIT), SODA, Conversation Chronicles, ProsocialDialog e Hannah-Datasets (CC BY 4.0), Mintaka (CC BY 4.0) e MKQA (CC BY-SA 3.0); prove su Multi-Session Chat (MIT); traduzioni OPUS-MT (CC BY 4.0). Emscripten (MIT), parti di musl (MIT) e libc++ (Apache 2.0 con eccezione LLVM) nel modulo compilato.
 - Le licenze della parte 6.4 restano quelle del README della 6.4.
