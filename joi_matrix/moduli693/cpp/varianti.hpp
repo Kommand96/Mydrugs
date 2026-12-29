@@ -45,16 +45,18 @@ struct Varianti {
     inizio = g.get_handle_of_step(g.path_begin(g.get_path_handle("capi"))); fine = g.get_handle_of_step(g.path_back(g.get_path_handle("capi"))); valido = true;
   }
   size_t forme() const { return handlegraph::algorithms::count_walks(&g); }
-  size_t copertura(const handle_t& h) const { size_t n = 0; g.for_each_step_on_handle(h, [&](const handlegraph::step_handle_t&) { n++; }); return n; }
+  double copertura(const handle_t& h) const { double n = 0; g.for_each_step_on_handle(h, [&](const handlegraph::step_handle_t& s) { std::string p = g.get_path_name(g.get_path_handle_of_step(s)); if (p[0] == 'd') n += std::pow(.8, double(conta - 1 - atol(p.c_str() + 1))); }); return n; }   // i passaggi recenti pesano di piu'
   std::string testo(const std::vector<handle_t>& w) const { std::string o; for (auto& h : w) { std::string s = da_basi(g.get_sequence(h)); if (s != "\x01" && s != "\x02") o += s; } return o; }
   /** la forma piu' fresca: fra i k cammini piu' larghi (larghezza = freschezza del pezzo piu' usato) quello con meno pezzi gia' detti; caso decide i pari */
   std::string scegli(double caso, const std::vector<std::string>& vieta = {}, size_t K = 8) {   // vieta: segnaposto senza un valore («{n}» se il nome non si sa)
     std::vector<std::string> no; for (auto& x : vieta) no.push_back(in_basi(x));
-    auto peso = [&](const handle_t& h) { size_t c = copertura(h); auto s = g.get_sequence(h); for (auto& x : no) if (s.find(x) != std::string::npos) return 1e-9; return s == in_basi("\x01") || s == in_basi("\x02") ? 1e6 : 1.0 / (1 + c); };
+    auto peso = [&](const handle_t& h) { double c = copertura(h); auto s = g.get_sequence(h); for (auto& x : no) if (s.find(x) != std::string::npos) return 1e-9; return s == in_basi("\x01") || s == in_basi("\x02") ? 1e6 : 1.0 / (1 + c); };
     // il minimo da solo non distingue i pari: un'increspatura decisa dal caso, piccola rispetto a un passaggio in piu'
     uint32_t seme = uint32_t(caso * 4294967295.0); auto incr = [&](const handle_t& h) { uint32_t x = (uint32_t)g.get_id(h) * 2654435761u ^ seme; x ^= x >> 13; x *= 1274126177u; x ^= x >> 16; return 1 + 0.02 * (x / 4294967296.0); };
     auto V = vg::algorithms::yens_k_widest_paths(&g, inizio, fine, K, [&](const handle_t& h) { return peso(h) * incr(h); }, [](const handlegraph::edge_t&) { return 1e6; });
-    if (V.empty() || V[0].first < 1e-6) return ""; size_t b = 0; double mb = -1; for (size_t i = 0; i < V.size(); i++) { double s = 0; for (auto& h : V[i].second) { double p = peso(h); if (p < 1e5) s += std::log(p * incr(h)); } s /= V[i].second.size(); if (!i || s > mb) { mb = s; b = i; } }
+    if (V.empty() || V[0].first < 1e-6) return ""; size_t b = 0; double mb = -1e9; bool uno = false; std::string ieri; if (!detti.empty()) { g.for_each_step_in_path(g.get_path_handle(detti.back()), [&](const handlegraph::step_handle_t& s) { ieri += da_basi(g.get_sequence(g.get_handle_of_step(s))); }); }
+    for (size_t i = 0; i < V.size(); i++) { if (V[i].first < 1e-6 || (V.size() > 1 && testo(V[i].second) == ieri)) continue; double s = 0;   // mai due volte di fila la stessa
+      for (auto& h : V[i].second) { double p = peso(h); if (p < 1e5) s += std::log(p * incr(h)); } s /= V[i].second.size(); if (!uno || s > mb) { mb = s; b = i; uno = true; } }
     std::string nome = "d" + std::to_string(conta++); auto p = g.create_path_handle(nome); for (auto& h : V[b].second) if (da_basi(g.get_sequence(h)) != "\x01" && da_basi(g.get_sequence(h)) != "\x02") g.append_step(p, h);
     detti.push_back(nome); if (detti.size() > memoria) { g.destroy_path(g.get_path_handle(detti.front())); detti.pop_front(); }
     return testo(V[b].second);
