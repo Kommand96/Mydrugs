@@ -6,7 +6,7 @@ QUI = os.path.dirname(os.path.abspath(__file__)); LIMITE = 2147483647; nuovo = l
 def una(s, a, b): assert s.count(a) == 1, (s.count(a), a[:90]); return s.replace(a, b)
 def operaio(w):      # il codice del worker del corpo: agente in C++ se il modulo si carica, quello in JavaScript altrimenti
     w = una(w, "      agente = new JoiCTCS.AgenteCTCS({", "      const M693 = m.wasm693 && self.JoiModuli693 ? await JoiModuli693({ wasmBinary: m.wasm693 }).catch(() => null) : null;   // 6.9.3\n      const opz693 = {")
-    w = una(w, "        eps: m.eps === undefined ? 0.30 : m.eps, esponente: m.esponente || 1\n      });\n      if (m.pesiAgente) agente.carica(m.pesiAgente);", "        eps: m.eps === undefined ? 0.30 : m.eps, esponente: m.esponente || 1\n      };\n      agente = M693 ? new JoiCTCS693.AgenteCTCS693(M693, { ...opz693, gamma: m.gamma || 0.95, seme: Date.now() % 1e6 }) : new JoiCTCS.AgenteCTCS(opz693);\n      { const p = m.pesiAgente && !!m.pesiAgente.cpp === !!M693 ? m.pesiAgente : M693 ? m.pesi693 : null; if (p) agente.carica(p); }")
+    w = una(w, "        eps: m.eps === undefined ? 0.30 : m.eps, esponente: m.esponente || 1\n      });\n      if (m.pesiAgente) agente.carica(m.pesiAgente);", "        eps: m.eps === undefined ? 0.30 : m.eps, esponente: m.esponente || 1\n      };\n      agente = M693 ? new JoiCTCS693.AgenteCTCS693(M693, { ...opz693, gamma: m.gamma || 0.95, seme: Date.now() % 1e6, fermo: !!m.pesi693 }) : new JoiCTCS.AgenteCTCS(opz693);\n      { const p = M693 ? m.pesi693 || m.pesiAgente : m.pesiAgente && !m.pesiAgente.cpp ? m.pesiAgente : null; if (p) agente.carica(p); }")
     return una(w, "  // 3. allostasi:", "  if (zPrima && agente.ripassa && /dorm/.test(agire.nomi[azionePrima])) agente.ripassa(100);   // 6.9.3: dormendo ripassa le esperienze\n  // 3. allostasi:")
 def tutti(m, J, W):
     a, b = b'<script type="application/octet-stream" id="j653_worker_js"', b'</script>'; i = m.find(a); assert i >= 0 and m.find(a, i + 1) < 0; k = m.find(b'>', i) + 1; f = m.find(b, k); testa = m[i:k].decode(); testo = base64.b64decode(m[k:f].strip()); testo = (gzip.decompress(testo) if 'data-gz="1"' in testa else testo).decode('utf8')
@@ -30,7 +30,7 @@ def tutti(m, J, W):
 async function dopo693(text, risposta, lang, grave) {
   base693 = risposta; try {
     const a = lastDialogo && lastDialogo.atto || '', u = JoiEmozioni.stato && JoiEmozioni.stato.ultimo; if (grave) zitta693 = Date.now() + 6e5;
-    const R = await JoiModuli.dopo(text, risposta, lang, { tace: grave || Joi654.inGioco(), triste: /ascolto|empatia|crisi/.test(a) || a === 'emozione' && !(u && u.buona), fisso: /promemoria|minore|salute|congedo|scorda|crisi/.test(a) || JoiSalute659.cauto(text, '§', lang, null) !== '§' });
+    const R = await JoiModuli.dopo(text, risposta, lang, { tace: grave || Joi654.inGioco(), triste: /ascolto|empatia|crisi/.test(a) || a === 'emozione' && !(u && u.buona), fisso: /promemoria|minore|salute|congedo|scorda|crisi/.test(a) || JoiSalute659.cauto(text, '§', lang, null) !== '§' || !!lastKnowledge || !!(lastMondo && lastMondo.testo === risposta) });   // a chi chiede un'informazione si risponde e basta
     for (const r of R) { addMsg('ai', r.testo); if (r.domanda) lastJoiAnswer = r.testo; }
   } catch (e) { console.warn('moduli693', e); }
 }
