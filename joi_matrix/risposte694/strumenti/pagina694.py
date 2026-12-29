@@ -46,6 +46,28 @@ def tutti(m, D):
   }
 """),
     prima("  const lastMondo670 = lastMondo;", "  const seduta694 = (() => " + SEDUTA + ")();   // 6.9.4\n"),
+    # «Adoro la musica per pianoforte» in una chiacchierata italiana non è spagnolo: decidono le parole conosciute
+    ("langInfo = lingua659(lingua0, text, l => lingua0.probs && lingua0.probs[l] || 0, mlKnown);", "langInfo = lingua694(lingua659(lingua0, text, l => lingua0.probs && lingua0.probs[l] || 0, mlKnown), convNow && convNow.lang, text);"),
+    prima("let lingua655Prec = null;   // 6.5.5: lingua del turno precedente", """/** 6.9.4: si resta nella lingua della conversazione se ne conosce (quasi) tutte le parole e l'altra ne conosce di meno */
+function lingua694(li, prec, testo) {
+  if (!prec || li.lang === prec || /^comando/.test(li.reason || '')) return li; const w = mlWords(testo); if (w.length < 3 || w.length > 12) return li;
+  const quante = l => w.filter(x => mlKnown(l, x)).length, a = quante(prec), sicura = (li.probs && li.probs[prec] || 0) >= .95 && a >= quante(li.lang) - 1; if (!sicura && (a < .6 * w.length || a <= quante(li.lang))) return li;
+  return { ...li, lang: prec, name: ML_LANG_NAMES[prec], confidence: Math.max(.5, li.probs && li.probs[prec] || 0), reason: 'lettere e parole sono della lingua della conversazione', variant: joiDetectVariant(testo, prec) };
+}
+"""),
+    # «come stai?»: il corpo è simulato, e si dice
+    ("    if (!S.pronto || !S.z) return 'Il mio corpo si sta ancora accendendo.';", "    if (!S.pronto || !S.z) return 'Bene, grazie. Il mio corpo è solo simulato, e si sta ancora accendendo. E tu, come stai?';"),
+    ("return `Sto bene: ${che}. (pulsione ${S.spinta.toFixed(2)}, ${(S.t / 3600).toFixed(1)} ore di vita)`;", "return `Sto bene, grazie! Il mio corpo è solo simulato: in questo momento ${che}. E tu, come stai?`;"),
+    ("return `${v.join(', ')}. Per questo ${che}.`;", "return `Il mio corpo è solo simulato, ma adesso dice: ${v.join(', ')}. Per questo ${che}. E tu, come stai?`;"),
+    # «di la musica» → «della musica», «de el yoga» → «del yoga», «em a praia» → «na praia»
+    *[(x + "' + cosa", x[:-len(q) - 1] + "' + unita694('" + l + "', '" + q + "', cosa)") for l, q, x in (('it', 'di', "'Che bello! Cosa ti piace di più di "), ('it', 'di', "'Capisco. Cosa non ti piace di "), ('es', 'de', "'¡Qué bien! ¿Qué es lo que más te gusta de "), ('es', 'de', "'Entiendo. ¿Qué no te gusta de "), ('pt', 'em', "'Que legal! Do que você mais gosta em "), ('pt', 'de', "'Que bom! Há quanto tempo você gosta de "), ('pt', 'em', "'Entendo. O que você não gosta em "))],
+    prima("function lingua659(li, testo, p, nota) {", """/** 6.9.4: preposizione e articolo si fondono come nella lingua parlata */
+function unita694(l, p, cosa) {
+  const m = String(cosa).match(l === 'it' ? /^(?:(il|lo|la|i|gli|le)\\s+|(l)['’])(.+)$/iu : l === 'es' ? /^(el)\\s+(.+)$/u : /^(os?|as?)\\s+(.+)$/iu); if (!m) return p + ' ' + cosa;
+  if (l === 'it') return m[2] ? "dell'" + m[3] : { il: 'del', lo: 'dello', la: 'della', i: 'dei', gli: 'degli', le: 'delle' }[m[1].toLowerCase()] + ' ' + m[3];
+  return (l === 'es' ? 'del' : (p === 'em' ? 'n' : 'd') + m[1].toLowerCase()) + ' ' + m[2];
+}
+"""),
     # le frasi fisse: quando il mazzo ricomincia, non si ripete l'ultima detta
     ("if (!u.length) { S.usate = S.usate.filter(x => !x.startsWith(l + k)); u = I; }", "if (!u.length) { const mia = x => x.startsWith(l + k) && /^\\d+$/.test(x.slice((l + k).length)), q = S.usate.filter(mia).pop(); S.usate = S.usate.filter(x => !mia(x)); u = I.length > 1 ? I.filter(i => l + k + i !== q) : I; } /* 6.9.4: mai due volte di fila */"),
     ("if (S.usate.length > 120) S.usate.splice(0, 40);", "if (S.usate.length > 240) S.usate.splice(0, 80);")]
