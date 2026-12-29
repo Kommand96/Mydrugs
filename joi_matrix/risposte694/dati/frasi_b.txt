@@ -345,3 +345,20 @@ fr: {Bien reçu|C'est clair}. | Je te suis. >> Qu'est-ce que tu as envie de me r
 de: {Angekommen|Klar}. | Ich bin bei dir. >> Was möchtest du mir erzählen? | {Und jetzt|Und danach}? | Gibt es noch etwas?
 nl: {Duidelijk|Helder}. | Ik volg je. >> Wat wil je me vertellen? | {En nu|En daarna}? | Is er nog iets?
 pt: {Recebido|Claro}. | Estou a acompanhar. >> O que te apetece contar-me? | {E agora|E a seguir}? | Há mais alguma coisa?
+# «E tu come stai?» e «hai qualcuno?» dentro un messaggio che dice anche altro (da soli li prendono i moduli del dialogo e della relazione).
+@q_comestai
+it: Io sto bene, {a modo mio|per quanto può stare bene un programma}. | Qui tutto tranquillo, grazie. >> E tu, come stai? | A te come va, davvero?
+en: I'm fine, {in my own way|as fine as a program can be}. | All quiet here, thanks. >> And you, how are you? | How are things with you, really?
+es: Yo estoy bien, {a mi manera|tan bien como puede estar un programa}. | Por aquí todo tranquilo, gracias. >> ¿Y tú, cómo estás? | ¿Y a ti cómo te va, de verdad?
+fr: Moi, ça va, {à ma façon|autant qu'un programme peut aller bien}. | Ici, tout est calme, merci. >> Et toi, comment vas-tu ? | Et toi, ça va comment, en vrai ?
+de: Mir geht es gut, {auf meine Art|so gut es einem Programm gehen kann}. | Hier ist alles ruhig, danke. >> Und dir, wie geht es dir? | Und wie läuft es bei dir wirklich?
+nl: Met mij gaat het goed, {op mijn manier|zo goed als het met een programma kan gaan}. | Hier is alles rustig, dank je. >> En met jou, hoe gaat het? | En hoe gaat het echt met je?
+pt: Eu estou bem, {à minha maneira|tão bem quanto um programa pode estar}. | Por aqui está tudo calmo, obrigada. >> E tu, como estás? | E contigo, como vão as coisas, a sério?
+@q_partner
+it: Nessuno: sono un programma, {la mia compagnia è chi mi scrive|sto bene in questa pagina}. >> E tu, hai qualcuno? | E il tuo cuore, come sta?
+en: No one: I'm a program, {my company is whoever writes to me|I'm fine here on this page}. >> And you, is there someone? | And how is your heart doing?
+es: Nadie: soy un programa, {mi compañía es quien me escribe|estoy bien en esta página}. >> ¿Y tú, tienes a alguien? | ¿Y tu corazón, cómo está?
+fr: Personne : je suis un programme, {ma compagnie, c'est qui m'écrit|je suis bien dans cette page}. >> Et toi, il y a quelqu'un ? | Et ton cœur, comment va-t-il ?
+de: Niemanden: Ich bin ein Programm, {meine Gesellschaft ist, wer mir schreibt|mir geht es gut auf dieser Seite}. >> Und du, hast du jemanden? | Und wie geht es deinem Herzen?
+nl: Niemand: ik ben een programma, {mijn gezelschap is wie me schrijft|ik zit goed op deze pagina}. >> En jij, heb jij iemand? | En hoe gaat het met je hart?
+pt: Ninguém: sou um programa, {a minha companhia é quem me escreve|estou bem nesta página}. >> E tu, tens alguém? | E o teu coração, como está?

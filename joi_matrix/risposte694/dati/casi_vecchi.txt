@@ -19,3 +19,4 @@
 @storia = storia >> inizia_storia
 @saluto = saluto >> giornata,di_cosa_parliamo
 @nome = nome >> giornata,di_cosa_parliamo
+@q_salute = non_so >> esperto
