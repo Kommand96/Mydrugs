@@ -37,6 +37,7 @@ async function dopo693(text, risposta, lang, grave) {
 let zitta693 = 0; window.joiNome693 = () => joiDialogo().nome;
 JoiModuli.collega(() => !document.getElementById('btnSend').disabled && Date.now() > zitta693, R => { for (const r of R) addMsg('ai', r.testo); });
 """),
+    ("  if (!respText) respText = composeForeignReply(text, li, lastPOSResult);", "  if (!respText) respText = JoiModuli.evento(li.lang) || composeForeignReply(text, li, lastPOSResult);"),
     # il corpo fungiforme nella scelta delle risposte e nei pollici
     ("out.push({ testo: t, cos: s - B.lw[B.fonti[i]], punti: s, fonte: B.F[B.fonti[i]] });", "out.push({ testo: t, cos: s - B.lw[B.fonti[i]], punti: s, fonte: B.F[B.fonti[i]], i });"),
     ("      const fiducia = cand[0].cos >= soglia(lingua);\n", "      const fiducia = cand[0].cos >= soglia(lingua), primo693 = cand[0].cos; if (root.JoiModuli) root.JoiModuli.mosca(lingua, cand);   // 6.9.3: novità e giudizio dal corpo fungiforme\n"),

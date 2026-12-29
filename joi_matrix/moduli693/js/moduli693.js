@@ -5,8 +5,8 @@
  * Misure e limiti: moduli693/LEGGIMI.md. */
 (function (root) {
   'use strict';
-  const LG = ['it', 'en', 'es', 'fr', 'de', 'nl', 'pt'], CFG = { attivo: true, domande: true, pensieri: true, promemoria: true, mosca: true, battito: 30000, tardi: 5, pena: .1, dose: .05 };
-  const S = { pensiero: null, pensati: [], vigilie: [], ultimo: 0, lingua: 'it', giudizi: 0, frasi: 0, domande: 0, sogni: 0, notte: '', ultimaAzione: 0, novita: null, sessione: true }; let M = null, inCorso = null, salvato = null, ag = -1, N = null, W = null, X = null, sorte = Math.random, errore = null, timer = null;
+  const LG = ['it', 'en', 'es', 'fr', 'de', 'nl', 'pt'], CFG = { attivo: true, domande: true, pensieri: true, promemoria: true, mosca: true, battito: 30000, tardi: 5, pena: .1, dose: .05, forza: 0 };
+  const S = { pensiero: null, pensati: [], vigilie: [], ultimo: 0, lingua: 'it', giudizi: 0, frasi: 0, domande: 0, sogni: 0, notte: '', ultimaAzione: 0, novita: null, sessione: true, pausa: 0 }; let M = null, inCorso = null, salvato = null, ag = -1, N = null, W = null, X = null, sorte = Math.random, errore = null, timer = null;
   // ---------- caricamento ----------
   const byte = o => o instanceof Uint8Array ? o : o && typeof o === 'object' ? Uint8Array.from(Object.values(o)) : null;
   function c(f, ...a) { const l = [], b = a.map(x => { if (typeof x !== 'string') return x; const p = M.stringToNewUTF8(x); l.push(p); return p; }), r = M['_' + f](...b); for (const p of l) M._free(p); return r; }
@@ -28,7 +28,7 @@
   function serializza() { if (!M) return salvato; const o = { v: 1 }; for (const k of CAMPI) o[k] = S[k]; const q = c('a_pesi', ag); o.a = M.HEAPU8.slice(q, q + 2 * c('a_numeri', ag)); const z = c('i_z') >> 2; o.z = Array.from(M.HEAPF32.subarray(z, z + 10)); o.p = t('p_salva'); o.c = t('c_salva'); const f = c('f_salva'); o.f = M.HEAPU8.slice(f, f + 8000); return o; }
   function avvia(s) { salvato = s && s.v === 1 ? s : null; if (salvato) for (const k of CAMPI) if (salvato[k] !== undefined) S[k] = salvato[k]; S.sessione = true; if (!Array.isArray(S.pensati)) S.pensati = []; if (!Array.isArray(S.vigilie)) S.vigilie = []; if (M) rimetti(salvato); if (!timer) timer = setInterval(battito, CFG.battito); }
   /** «dimentica quello che ti ho raccontato», e il pulsante che cancella la memoria */
-  function dimentica() { salvato = null; Object.assign(S, { pensiero: null, pensati: [], vigilie: [], giudizi: 0, frasi: 0, domande: 0, notte: '' }); if (M) rimetti(null); }
+  function dimentica() { salvato = null; Object.assign(S, { pausa: 0, pensiero: null, pensati: [], vigilie: [], giudizi: 0, frasi: 0, domande: 0, notte: '' }); if (M) rimetti(null); }
   // ---------- testi ----------
   const nome = () => { const n = root.joiNome693 ? root.joiNome693() : null; return n && sorte() < .3 ? ', ' + String(n).replace(/^\p{L}/u, x => x.toUpperCase()) : ''; }, su = s => s.replace(/^([¿¡«„“"\s]*)(\p{L})/u, (_, a, b) => a + b.toUpperCase());
   const dici = (k, l, v = {}) => t('j_frase', l, k, sorte(), ['n=' + nome(), ...Object.entries(v).map(([a, b]) => a + '=' + b)].join('\x1e')), riga = r => { const f = r.split('\x1f'); return { id: +f[0], tipo: +f[1], stato: +f[2], quando: +f[3], creato: +f[4], l: f[5], x: f[6], frase: f[7], tema: f[9] }; }, righe = s => s ? s.split('\x1e').map(riga) : [];
@@ -36,14 +36,16 @@
   // ---------- prima della risposta: gli impegni ----------
   /** torna la risposta se il messaggio riguarda un promemoria (o «basta domande»); gli eventi raccontati li registra in silenzio */
   function prima(testo, l, rel) {
-    S.risposta = 0; S.detta = false; if (!CFG.attivo || !M || !LG.includes(l)) return null; const o = ora(), fissa = rel && /minore|scorda/.test(rel.atto || ''); if (rel && /scorda/.test(rel.atto || '')) return null;
+    S.risposta = 0; S.detta = false; S.evento = false; if (!CFG.attivo || !M || !LG.includes(l)) return null; const o = ora(), fissa = rel && /minore|scorda/.test(rel.atto || ''); if (rel && /scorda/.test(rel.atto || '')) return null;
     const att = c('c_attesa'), b0 = c('c_basta'); S.att = att; S.risposta = c('c_leggi', testo, l, o); if (fissa) return null;
     const E = t('p_leggi', testo, l, o).split('\x1d'), che = E[0], R = che === 'quando' ? [] : righe(E[1]), r = R[0], a = s => { S.detta = true; return { atto: 'promemoria', testo: s, modulo693: true }; };
-    if (che === 'quando') return a(dici('quando', l, { x: E[1] })); if (che === 'vuoto') return a(dici('vuoto', l)); if (che === 'annullati') return a(dici('annullati', l)); if (che === 'elenco') return a(R.length ? dici('elenco', l, { x: R.map(r => r.x + (r.tipo < 2 ? ' (' + quando(r, l, o) + ')' : '')).join('; ') }) : dici('vuoto', l));
+    S.evento = che === 'evento'; if (che === 'quando') return a(dici('quando', l, { x: E[1] })); if (che === 'vuoto') return a(dici('vuoto', l)); if (che === 'annullati') return a(dici('annullati', l)); if (che === 'elenco') return a(R.length ? dici('elenco', l, { x: R.map(r => r.x + (r.tipo < 2 ? ' (' + quando(r, l, o) + ')' : '')).join('; ') }) : dici('vuoto', l));
     if (che === 'nuovo' && r) { let s = r.tipo === 3 ? dici('tema', l, { x: r.x }) : r.tipo === 2 ? dici('sess', l, { x: r.x }) : dici('preso', l, { x: r.x, q: quando(r, l, o) }); if (r.tipo === 0 && !S.nota) { S.nota = true; s += ' ' + dici('nota', l); } return a(s); }
     if (che === 'spostato' && r) return a(r.tipo === 1 ? dici('spostatoe', l, { q: quando(r, l, o) }) : dici('spostato', l, { x: r.x, q: quando(r, l, o) })); if (che === 'annullato' && r && r.tipo !== 1) return a(dici('annullato', l, { x: r.x })); if (che === 'fatto' && r && r.tipo !== 1) return a(dici('fatto', l));
     if (c('c_basta') !== b0) return a(dici('basta', l)); if (att >= 0 && S.risposta === -2) return a(dici('rifiuto', l)); return null;
   }
+  /** nelle altre lingue, quando nessun modulo ha una risposta e la persona ha raccontato un impegno */
+  const evento = l => M && S.evento && LG.includes(l) ? dici('evento', l) : null;
   // ---------- dopo la risposta: ciò che è scaduto, una domanda, un pensiero ----------
   function scaduti(o, sess, testo, l, soloOra) { const out = []; for (const r of righe(t('p_scaduti', o, sess ? 1 : 0, testo, l))) { if (soloOra && r.tipo !== 0) continue; if (r.tipo === 1 && out.some(x => x.tipo === 1)) continue; c('p_segna', r.id, 1); const v = LG.includes(r.l) ? r.l : l; if (r.tipo === 1 && o - r.quando > 14 * 1440) continue; out.push({ tipo: r.tipo, testo: r.tipo === 1 ? dici('seguito', v, { x: r.frase }) : r.tipo === 0 && o - r.quando > CFG.tardi ? dici('tardi', v, { x: r.x, q: quando(r, v, o) }) : dici('ricordo', v, { x: r.x }) }); } return out; }
   /** d: { tace, triste, fisso }. Torna i messaggi in più di Joi (di solito nessuno). tace: turno di crisi, di salute o di gioco; fisso: la risposta deve restare sola */
@@ -54,9 +56,11 @@
     const w = testo.trim().split(/\s+/).length, dom = /[?？]/.test(testo), out = CFG.promemoria && !d.triste ? scaduti(o, nuova, testo, l, false) : []; S.sessione = false;
     if (S.att >= 0 && S.risposta === 1 && w < 30 && root.JoiRelazione) ricorda(S.domanda, testo.trim(), l); 
     if (!out.length && nuova && !d.triste && CFG.promemoria) for (const r of righe(t('p_vicini', o, 1440))) if (!S.vigilie.includes(r.id) && Math.floor(r.creato / 1440) < Math.floor(o / 1440)) { S.vigilie.push(r.id); out.push({ tipo: 4, testo: dici('vigilia', LG.includes(r.l) ? r.l : l, { x: r.frase }) }); break; }
+    if (S.pausa > 0) S.pausa--; if (S.att >= 0 && S.risposta !== 1) S.pausa = S.risposta === -2 ? 6 : 3;   // a chi non vuole rispondere, o lascia cadere la domanda, per qualche turno non si chiede altro
     // l'agente: rispondere e basta, fare una domanda, raccontare un pensiero
-    const minore = !!(root.JoiRelazione && root.JoiRelazione._S.minore), q = CFG.domande ? c('c_scegli', testo, l, o, minore ? 1 : 0, sorte()) : -1, per = q >= 0 && c('c_pertinente'), pens = S.pensiero && S.pensiero.l === l && CFG.pensieri, libera = !out.length && !S.detta && !d.triste && !d.fisso && !/[?？]\s*["»”)]*\s*$/.test(risposta), am = 1 | (libera && q >= 0 ? 2 : 0) | (libera && pens ? 4 : 0);
-    const ris = S.ultimaAzione === 1 ? (S.risposta || -1) : S.ultimaAzione === 2 ? (!dom && w >= 2 ? 1 : -1) : 0, a = c('i_turno', ag, dom ? 1 : 0, d.triste ? 1 : 0, Math.min(1, w / 20), ris, per ? 1 : 0, nov, pens ? 1 : 0, am, 1) % 1000; c('i_fatto', a); S.ultimaAzione = a;
+    const minore = !!(root.JoiRelazione && root.JoiRelazione._S.minore), q = CFG.domande ? c('c_scegli', testo, l, o, minore ? 1 : 0, sorte()) : -1, per = q >= 0 && c('c_pertinente'), basta = c('c_basta'), pens = S.pensiero && S.pensiero.l === l && CFG.pensieri && !(basta && o - basta < 43200), libera = S.pausa <= 0 && !out.length && !S.detta && !d.triste && !d.fisso && !/[?？]\s*["»”)]*\s*$/.test(risposta), am = 1 | (libera && q >= 0 ? 2 : 0) | (libera && pens ? 4 : 0);
+    const ris = S.ultimaAzione === 1 ? (S.risposta || -1) : S.ultimaAzione === 2 ? (!dom && w >= 2 ? 1 : -1) : 0; let a = c('i_turno', ag, dom ? 1 : 0, d.triste ? 1 : 0, Math.min(1, w / 20), ris, per ? 1 : 0, nov, pens ? 1 : 0, am, 1) % 1000; if (CFG.forza && (am | (CFG.forza === 1 && q >= 0 ? 2 : 0)) >> CFG.forza & 1) a = CFG.forza;   // forza: solo per le prove
+    c('i_fatto', a); S.ultimaAzione = a;
     S.risposta = 0; S.att = -1;
     if (a === 1) { const k = 'q_' + t('c_att', q); let s = dici(k, l); S.domanda = su(s); s = per ? su(s) : dici('ponte', l) + s; c('c_fatta', q, o); S.domande++; out.push({ tipo: 5, testo: s, domanda: true }); }
     else if (a === 2) { const p = S.pensiero; S.pensiero = null; out.push({ tipo: 6, testo: p.b ? dici('pensiero', l, { a: p.a, b: p.b }) : dici('pensierouno', l, { a: p.a }), domanda: true }); }
@@ -96,5 +100,5 @@
   }
   // ---------- il corpo: il worker usa lo stesso modulo, con i pesi già addestrati ----------
   async function perCorpo() { try { const w = await root.JoiSFT.blocco('j693_wasm'), p = leggiPesi(await root.JoiSFT.blocco('j693_pesi')); return { wasm: w, pesi: p.corpo ? { cpp: 1, pesi: p.corpo } : null }; } catch (e) { console.warn('corpo693', e); return null; } }
-  root.JoiModuli = { carica, avvia, serializza, dimentica, prima, dopo, mosca, detta, giudica, sonno, battito, linee, perCorpo, scaduti, CFG, S, ora, _c: c, _t: t, _righe: righe, pronta: () => !!M, collega: (l, f) => { libera = l; mostra = f; }, caso: f => { sorte = f; } };
+  root.JoiModuli = { carica, avvia, serializza, dimentica, prima, evento, dopo, mosca, detta, giudica, sonno, battito, linee, perCorpo, scaduti, CFG, S, ora, _c: c, _t: t, _righe: righe, pronta: () => !!M, collega: (l, f) => { libera = l; mostra = f; }, caso: f => { sorte = f; } };
 })(typeof window !== 'undefined' ? window : globalThis);

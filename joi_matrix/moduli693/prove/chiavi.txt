@@ -1,6 +1,8 @@
 de annullati
 de annullato
+de basta
 de elenco
+de evento
 de fatto
 de nota
 de pensiero
@@ -25,6 +27,7 @@ de q_strumento
 de q_viaggi
 de quando
 de ricordo
+de rifiuto
 de seguito
 de sess
 de spostato
@@ -35,7 +38,9 @@ de vigilia
 de vuoto
 en annullati
 en annullato
+en basta
 en elenco
+en evento
 en fatto
 en nota
 en pensiero
@@ -60,6 +65,7 @@ en q_strumento
 en q_viaggi
 en quando
 en ricordo
+en rifiuto
 en seguito
 en sess
 en spostato
@@ -70,7 +76,9 @@ en vigilia
 en vuoto
 es annullati
 es annullato
+es basta
 es elenco
+es evento
 es fatto
 es nota
 es pensiero
@@ -95,6 +103,7 @@ es q_strumento
 es q_viaggi
 es quando
 es ricordo
+es rifiuto
 es seguito
 es sess
 es spostato
@@ -105,7 +114,9 @@ es vigilia
 es vuoto
 fr annullati
 fr annullato
+fr basta
 fr elenco
+fr evento
 fr fatto
 fr nota
 fr pensiero
@@ -130,6 +141,7 @@ fr q_strumento
 fr q_viaggi
 fr quando
 fr ricordo
+fr rifiuto
 fr seguito
 fr sess
 fr spostato
@@ -140,7 +152,9 @@ fr vigilia
 fr vuoto
 it annullati
 it annullato
+it basta
 it elenco
+it evento
 it fatto
 it nota
 it pensiero
@@ -165,6 +179,7 @@ it q_strumento
 it q_viaggi
 it quando
 it ricordo
+it rifiuto
 it seguito
 it sess
 it spostato
@@ -175,7 +190,9 @@ it vigilia
 it vuoto
 nl annullati
 nl annullato
+nl basta
 nl elenco
+nl evento
 nl fatto
 nl nota
 nl pensiero
@@ -200,6 +217,7 @@ nl q_strumento
 nl q_viaggi
 nl quando
 nl ricordo
+nl rifiuto
 nl seguito
 nl sess
 nl spostato
@@ -210,7 +228,9 @@ nl vigilia
 nl vuoto
 pt annullati
 pt annullato
+pt basta
 pt elenco
+pt evento
 pt fatto
 pt nota
 pt pensiero
@@ -235,6 +255,7 @@ pt q_strumento
 pt q_viaggi
 pt quando
 pt ricordo
+pt rifiuto
 pt seguito
 pt sess
 pt spostato

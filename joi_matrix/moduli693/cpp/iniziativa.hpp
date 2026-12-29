@@ -16,8 +16,8 @@ struct Iniziativa {
     z[3] = .92f * z[3] + .08f * (1 - s.lung); if (ultima) { z[7] += .3f * ((s.risposta == 1) - z[7]); z[8] = 0; } else z[8] = std::min(1.f, z[8] + .1f); z[4] = s.domanda; z[5] = s.triste; z[6] = s.lung; z[9] = s.pertinenza; for (int i = 0; i < NO; i++) z[i] = std::min(1.6f, z[i]);
   }
 };
-/** persona simulata: quanto risponde, quanto scrive, quante domande fa, quanto spesso e' triste */
+/** persona simulata (pertinenza 5 % e novita' da .3 a 1: misurate su 1867 frasi vere di Multi-Session Chat, prove/segnali693.js): quanto risponde, quanto scrive, quante domande fa, quanto spesso e' triste */
 struct Persona { float risp, lung, dom, tri; Caso* c; bool triste = false;
   Persona(Caso& k, bool dura = false) : c(&k) { risp = dura ? .05f + .9f * k.u() : .15f + .8f * k.u(); lung = .15f + .7f * k.u(); dom = .1f + .4f * k.u(); tri = .2f * k.u(); }
-  Segnali turno(int azione, float pert, bool pensiero) { Segnali s; triste = triste ? c->u() < .7f : c->u() < tri; bool prima = triste; float p = risp * (prima ? .35f : 1) * (.75f + .35f * pert); s.risposta = azione ? (c->u() < p ? 1 : -1) : 0; s.domanda = c->u() < (azione && s.risposta < 0 ? std::min(1.f, dom + .3f) : dom); s.triste = triste; s.lung = std::max(0.f, std::min(1.f, lung + .3f * (c->u() - .5f) + (s.risposta == 1 ? .1f : 0))); s.pertinenza = c->u() < .3f; s.novita = c->u(); s.pensiero = pensiero; return s; } };
+  Segnali turno(int azione, float pert, bool pensiero) { Segnali s; triste = triste ? c->u() < .7f : c->u() < tri; bool prima = triste; float p = risp * (prima ? .35f : 1) * (.75f + .35f * pert); s.risposta = azione ? (c->u() < p ? 1 : -1) : 0; s.domanda = c->u() < (azione && s.risposta < 0 ? std::min(1.f, dom + .3f) : dom); s.triste = triste; s.lung = std::max(0.f, std::min(1.f, lung + .3f * (c->u() - .5f) + (s.risposta == 1 ? .1f : 0))); s.pertinenza = c->u() < .05f; s.novita = .3f + .7f * c->u(); s.pensiero = pensiero; return s; } };
 }
