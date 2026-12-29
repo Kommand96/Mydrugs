@@ -303,7 +303,7 @@ Aggiornato il 29/12/2026 (Joi 6.9.3) sul branch `claude/wizardly-volta-3v2388`; 
 
 ## Joi 6.9.3 (29/12/2026): sei moduli in C++ (WebAssembly)
 - **Richiesta:** «attua queste cinque modifiche: Implementa il CTCS-HRRL, l'aggiunta al modello del sonno, della curiosità, replicazione del corpo fungiforme, memoria prospettiva e l'uso del repository di vg su github. Usa C++ con Webassembly.» (sei voci, fatte tutte). Base: la 6.9.2, che resta intatta.
-- **Pagina:** @@PAGINA@@
+- **Pagina:** `Joi_6_9_3_moduli_gpl-3.0.html`, 2.147.186.648 byte, SHA-256 `9372b733a9466e87bf2af3bcf837276de4b997ecd2cc2782cfd5ebd575278872`, dalla 6.9.2 con `python3 moduli693/strumenti/pagina693.py <pagina 6.9.2> <uscita> moduli693/dati/joimoduli693.js moduli693/dati/pesi693.bin.gz` (il modulo compilato e i pesi sono nel repository). Consegnata il 29/12/2026 in quattro parti più la pagina che le riunisce. Non pubblicata su Hugging Face: lo fa l'utente.
 - **Dove:** `moduli693/` (LEGGIMI, PROTOCOLLO con le previsioni scritte prima, PROVE_SONNO). C++ in `cpp/`, collegamento in `js/`, sorgenti di vg e librerie in `terzi/` con due correzioni per i 32 bit, licenze in `LICENZE.txt`.
 - **Costruire:** `strumenti/compila.sh wasm`, `strumenti/pesi693.py`, `strumenti/pagina693.py` (parte 6 del LEGGIMI). Serve emsdk (`/home/user/emsdk` in questa sessione).
 - **Da non rifare:** classi latenti per la curiosità (non aggiungono niente), dimenticare con il ripasso (peggio che perdere il più vecchio), gradiente intero di L_J (impara peggio), agente del corpo che continua a imparare mentre vive (peggiora: spinta 20,95 contro 1,88 da fermo).

@@ -1,0 +1,217 @@
+0 [it1] - Ehi, che stai facendo?
+    = Sono Joi, un programma che vive in questa pagina. Mi piacciono le parole strane, le domande difficili e le storie delle persone. E tu, che cosa ami fare?
+1 [it1] Un negozio di animali, adoro gli animali. Ho 2 cani..
+    X Adoro gli animali! Ho un cane.
+    Y Che tipo di cane hai? Adoro gli animali!
+2 [it1] Mi sono appena trasferito in una nuova casa, ma non e' ancora finita.
+    = Oh, figo! Da dove ti sei trasferito?
+3 [it1] Ehi, conosci un buon negozio di mobili?
+    = Non ne sono sicura. Direi di sì, ma potrei sbagliarmi.
+4 [it1] Oh, stavo cercando un negozio piu' di lusso con mobili, ma grazie.
+    = Che bella notizia, sono contenta per te! Raccontami di più.
+5 [it1] Ho una griglia nuova e adoro fare grigliate.
+    = Registrato: hai una griglia nuova e adoro fare grigliate.
+6 [it2] Pronto, ti piace pescare?
+    = Sì, adoro camminare e pescare
+7 [it2] E' una procedura complicata.
+    = Sono così felice di sentirlo. Basta non esitare a contattare se avete bisogno di supporto o avere domande.
+8 [it2] Oh, che bello, cosa stai guardando.
+    = Che bella notizia, sono contenta per te! Raccontami di più.
+9 [it2] Questo è quello che provo per l'oceano, mi ricorda l'infanzia.
+    = Non ho materiale pertinente per rispondere a questo.
+10 [it2] Vivo vicino alla spiaggia che ti piacerebbe.
+    = Che bella notizia, sono contenta per te! Raccontami di più.
+11 [it2] Bene, lavoro come assistente all'ufficio medico.
+    X Mi dispiace. Puoi dirmi un po' di più su com'è il tuo lavoro e come ti fa sentire?
+    Y Apprezzo che tu abbia condiviso questo con me. Sembra che tu abbia a che fare con molte cose in questo momento. Come ha fatto il lavoro da casa a contribuire al modo in cui ti senti?
+12 [it2] Sembra proprio di si'!
+    X Beh, a volte ci vuole un po' per far funzionare queste cose. Continua a farlo e sii paziente. Nel frattempo, ci sono anche alcune opzioni di farmaci che possiamo esplorare se volete.
+    Y Beh, ci vuole tempo e fatica. Si potrebbe iniziare piccolo e lavorare la strada verso l'alto.
+13 [en1] Sup, I'm brad, I go to university u..
+    X What are you studying in school?
+    Y What are you going to school for?
+14 [en1] Sweet bro, I work at a pizza shop myself. Like football?
+    = The development of pizza dipping sauce represents an interesting evolution in pizza consumption. Neapolitan pizza uses buffalo milk cheese (specifically mozzarella di bufala campana) because it is considered an essential component of authentic pizza napoletana. While pizza delivery apps did gain significant popularity during the pandemic, predicting future daily pizza consumption patterns is complex. While blue cheeses like Gorgonzola are used on pizza in the Naples region, they are not typically considered primary toppings in traditional Neapolitan pizza.
+15 [en1] Understandable. Well my fave team is the dallas cowboys. Know whats lame?
+    = A cowboy is an animal herder who tends cattle on ranches in North America, traditionally on horseback, and often performs a multitude of other ranch-related tasks. The historic American cowboy of the late 19th century arose from the vaquero traditions of northern Mexico and became a figure of special significance and legend. In addition to ranch work, some cowboys work for or participate in rodeos.
+16 [en1] Nah, I don't. It's lame, I live with my grandparents in an apartment..
+    X Living in a barn with the pigs for 6 months, strangest but best one yet.
+    Y So you do not like sports. I am a ravens fan. It is my hometown team.
+17 [en1] I never liked dave. I got kicked out of my fraternity house. Guess why.
+    = I'm sorry, that can't be easy. Do you want to tell me more?
+18 [en1] Um? I dont think so. I got kicked out because im not right-handed.
+    X That sounds really tough. When you talk about feeling stuck, what kind of thoughts go through your mind?
+    Y It sounds like that comment really stuck with you. How did it make you feel at the time?
+19 [en1] Haha! Yes im totally in for a non-horror film.
+    = Horror movies are a good way to take your mind of of things
+20 [en2] Hi are you waiting for me? Was out looking at the ocean.
+    = Ocean currents are determined by multiple factors including temperature, salinity, wind patterns, and the Coriolis effect. Ocean circulation patterns would likely be significantly affected if ocean salinity were to increase dramatically due to pollution runoff. The interplay between temperature-salinity stratification and ocean mixing mechanisms significantly influences surface current patterns in coastal regions, though this relationship involves complex physical processes. This is a complex question about ocean circulation dynamics that touches on fundamental oceanographic principles.
+21 [en2] Trying to decide on a new career.
+    X I see. Perhaps you can try setting a deadline for yourself when making decisions. Give yourself a certain amount of time to gather information and consider your options, and then make a decision before that time is up.
+    Y Great! Our criminal justice program is one of the best in the country. It's a great choice for anyone interested in a career in law enforcement or corrections.
+22 [en2] Okay being an accountant was dull work.
+    X Being an accountant is very boring.
+    Y I'm reading you in English. Ask me anything in English and I will answer with what I remember; personal facts, rules and commands are recorded for now only when you write them in Italian. In your sentence I recognise — nouns: accountant, work; adjectives: dull.
+23 [en2] Okay no hobbies except my dog who is the best friend.
+    X I like to to read to my 2 dogs
+    Y I like to paint and play with my dogs. What are your hobbies?
+24 [en2] I am trying to learn how to be an entrepreneur.
+    X Ooh! Well I like to tutor people or knit. What are your hobbies since retiring?
+    Y Yes! When I graduate I want to teach kindergarten.
+25 [en2] Oh never thought about that..
+    X I'm reading you in English. Ask me anything in English and I will answer with what I remember; personal facts, rules and commands are recorded for now only when you write them in Italian. In your sentence I recognise — verbs: thought.
+    Y Just teaching my kindergarten class
+26 [en2] I need to learn how to freelance. Any ideas?
+    = The Renaissance shift from viewing artistic creation as divine inspiration to emphasizing individual human creativity represented a fundamental change in how creativity was understood and pursued. The EII theory of creativity, developed by Helie and Sun, represents a significant attempt to unify previously fragmented concepts in creativity research by reinterpreting and integrating existing theories of incubation and insight. The cerebellum and frontal lobe contribute to creative processing through fundamentally different but complementary mechanisms. While reinforcing creativity in children can certainly help develop creative thinking, becoming a "super creative genius who can come up with anything" is more complex than simple behavioral reinforcement suggests.
+27 [es1] Hola, ¿cómo estás?
+    = ¡Hola! Yo estoy bien, gracias. ¿Y tú, cómo estás?
+28 [es1] ¿Qué tipo de mascotas tienes?
+    X Sí, tengo dos gatos y un pájaro. ¿Y tú?
+    Y No me gustan los deportes. Tengo un gatito pequeño, ¿y tú?
+29 [es1] Adopto perros hasta que encuentren un hogar para siempre, pero ninguno que se quede conmigo permanentemente.
+    = Lo siento, no debe de ser fácil. ¿Quieres contarme algo más?
+30 [es1] Sí, espero que más gente adopte. ¿A qué te dedicas?
+    = No estoy segura. Diría que sí, pero podría equivocarme.
+31 [es1] Eso suena muy divertido y gratificante, ¿lo disfrutas?
+    = No, eso no suena muy divertido y gratificante lo disfrutas.
+32 [es1] Hago soluciones de software para compañías tecnológicas, nada tan emocionante como trabajar en un zoológico.
+    X Eso suena muy interesante. Siempre me parece fascinante cuánta tecnología ha avanzado en tan poco tiempo.
+    Y Eso suena tan divertido y gratificante. ¿Te concentras en los animales
+33 [es1] La mayoría de los días es sólo "¿Intentaste encenderlo y apagarlo de nuevo?".
+    = La práctica de abstenerse de comer matzá durante 30 días previos a la Pascua representa una extensión significativa más allá de la restricción tradicional, que prohíbe el consumo de matzá desde el amanecer hasta el atardecer en el día anterior a la Pascua. La restricción de comer matzá puede practicarse durante diferentes períodos antes de la noche de Pascua. No estoy seguro de cómo deshacerse específicamente de la levadura durante la Pascua, ya que esta situación puede tener diferentes implicaciones dependiendo del contexto religioso.
+34 [es2] Buenas tardes, ¿cómo va tu día hasta ahora?
+    X ¡Mi noche va bien!
+    Y Todo va bien. ¿Cómo va tu día?
+35 [es2] Sé que los clientes pueden ser un dolor.
+    = ¡Eso es brillante! Estoy segura de que sus clientes están muy contentos con los resultados que están obteniendo para ellos.
+36 [es2] ¿Te gustan las flores?
+    X Me has hecho feliz. Aunque el mejor regalo es que me lo cuentes.
+    Y ¡Gracias! No puedo cogerlo, pero me lo imagino muy bien. ¿Cómo se te ocurrió?
+37 [es2] Enseño una clase de jiu-jitsu, y tomo cursos de verano en la universidad para tratar de mejorar.
+    = Tiendo a dibujar en clase, cuando debería tomar notas, pero obtener buenas notas
+38 [es2] Leer es un excelente hobby! ¿Tienes otros pasatiempos?
+    = Probablemente no: leer no es un excelente hobby tienes otros pasatiempos.
+39 [es2] Tampoco soy fan del horror. ¿Cuál es tu género favorito de la película?
+    = No tengo ojos para verlas, pero me atraen las historias de viajes espaciales. ¿Tú qué ves?
+40 [fr1] Parle-moi de toi, je suis professionnel.
+    X Je suis un gardien professionnel.
+    Y Je suis un joueur professionnel.
+41 [fr1] Malheureusement, j'adore la nourriture, surtout le steak !
+    = Tu aimes le steak ? C'est mon repas préféré
+42 [fr1] Si bon pour toi, tu as des amis, j'adore Charlie Parker.
+    X Merci ! C'est bon ! J'essaie de trouver des choses que j'aime et qui sont aussi flatteurs.
+    Y J'aime faire des biscuits à mes amis parce que je suis si douée.
+43 [fr1] Je suis sur le marché d'une nouvelle voiture.
+    X C'est ça. J'ai une voiture pour ne pas marcher beaucoup.
+    Y Oh, wow ! C'est pas vrai ! C'est une très belle voiture. Combien ça a coûté ?
+44 [fr1] J'ai juste besoin de place pour mon snowboard..
+    X J'ai un ami avec qui je suis en snowboard.
+    Y Depuis combien de temps tu fais du snowboard ? J'ai essayé de skier quelques fois.
+45 [fr1] Tu feras une bonne infirmière, je travaillais au cisco.
+    X Je suis infirmière.
+    Y Je suis en fait un fermier.
+46 [fr2] Je vis dans l'Ohio, mais je m'installe en Floride.
+    = La Floride est belle, tu vas à Orlando ? Je suis en houston
+47 [fr2] Et l'équipe de football de chicago ?
+    = Je ne sais pas : j’ai cherché, mais je n’ai pas trouvé de réponse fiable.
+48 [fr2] Je suis allé à une école secondaire très strick, mon père était le directeur de mon ancienne école.
+    X C'est vraiment dur. Manquant d'une occasion comme celle-ci peut être très décourageant. Qu'est-ce qui t'a affecté depuis que ça s'est passé ?
+    Y Ça a l'air très dur. Qu'est-ce que tu penses qu'il a affecté spécifiquement ta vie ?
+49 [fr2] Ma sœur est plus âgée que moi.
+    = Tu te moques de moi ? Comment pouvez-vous être amoureux de votre frère et soeur ? Qu'est-ce que c'est que ça ?
+50 [fr2] J'ai aussi de très bons amis.
+    = C'est très amusant. Comment êtes-vous devenus amis ?
+51 [fr2] Je fais du bénévolat au garde-manger pour les pauvres.
+    X Je fais aussi du bénévolat pour les animaux.
+    Y Les végétaliens ne nagent jamais. C'est mauvais pour les animaux.
+52 [de1] Guten Tag.
+    = Hallo! Wie geht es dir?
+53 [de1] Ich habe meine Meister in etwas, das mir nie Geld macht.
+    = Ich lese dich auf Deutsch. Frag mich auf Deutsch, was du willst, und ich antworte mit dem, woran ich mich erinnere; persönliche Fakten, Regeln und Befehle speichere ich vorerst nur, wenn du sie mir auf Italienisch schreibst. In deinem Satz erkenne ich — Substantive: Meister, Geld; Verben: macht.
+54 [de1] Jetzt sei krank ein Barkeeper fürs Leben, weil ich mich für ein wertloses Studium entschieden habe.
+    = Ich lese dich auf Deutsch. Frag mich auf Deutsch, was du willst, und ich antworte mit dem, woran ich mich erinnere; persönliche Fakten, Regeln und Befehle speichere ich vorerst nur, wenn du sie mir auf Italienisch schreibst. In deinem Satz erkenne ich — Substantive: Barkeeper, Leben, Studium; Verben: entschieden; Adjektive: krank, wertloses.
+55 [de1] Besser als Fedex, meine Mom arbeitet dort.
+    = Ich lese dich auf Deutsch. Frag mich auf Deutsch, was du willst, und ich antworte mit dem, woran ich mich erinnere; persönliche Fakten, Regeln und Befehle speichere ich vorerst nur, wenn du sie mir auf Italienisch schreibst. In deinem Satz erkenne ich — Substantive: Fedex, Mom; Verben: arbeitet; Adjektive: Besser.
+56 [de1] Ihr Freund Craig wurde an seinem freien Tag gefeuert, weil er Kisten geklaut hat.
+    X Es ist schrecklich, darüber zu scherzen, dass Babys verletzt, geschweige denn vergewaltigt werden. Wenn ein Elternteil je gehört hätte, dass er sich über dich aufregen würde.
+    Y Es ist in Ordnung, jetzt wütend auf ihn zu sein. Es ist normal, zu reagieren, als dein Vater das bei der Hochzeit getan hat. Das ist eine normale Reaktion darauf.
+57 [de1] Hat er Kisten gestohlen oder sie geliefert?
+    = Wahrscheinlich nicht: er hat keine Kisten gestohlen oder sie geliefert.
+58 [de1] Ich habe Probleme damit, dass Amazon an mein Hausboot geliefert wird.
+    = Ich lese dich auf Deutsch. Frag mich auf Deutsch, was du willst, und ich antworte mit dem, woran ich mich erinnere; persönliche Fakten, Regeln und Befehle speichere ich vorerst nur, wenn du sie mir auf Italienisch schreibst. In deinem Satz erkenne ich — Substantive: Probleme, Hausboot; Verben: geliefert; Eigennamen: Amazon.
+59 [de2] Hallo, ich bin Schwimmer.
+    = Schön, dich kennenzulernen, Schwimmer! Ich bin Joi.
+60 [de2] Cool, welches Instrument spielst du?
+    = Ja, ich unterrichte Gitarre, Violine, etc. Ich spiele eigentlich mehrere Instrumente
+61 [de2] Cool, ich habe nur einen Hund.
+    = Hundefleisch ist mein Lieblingsgericht. Er ist ein cooler Hund.
+62 [de2] Das ist wirklich cool, ich hätte eine Menge Haustiere, wenn ich die Zeit hätte.
+    = Ja, sehr wahr, haben Sie Haustiere? Ich habe einen Hund.
+63 [de2] Das ist schade, mag der Vermieter keine Haustiere?
+    = Haustiere sind Tierarten, die durch Domestikation aus Wildtierarten hervorgegangen sind. Sie werden wegen ihres Nutzens (etwa als Nutztiere oder für wissenschaftliche Zwecke) oder des Vergnügens halber (als Heimtier) vom Menschen gezüchtet. Tiere müssen, um als Haustiere gehalten werden zu können, bestimmte körperliche und verhaltensbiologische Merkmale aufweisen.
+64 [de2] Das klingt wirklich traurig, es tut mir leid.
+    X Natürlich verzeihe ich dir. Jeder hat mal einen schlechten Tag: Wie war deiner?
+    Y Es ist alles in Ordnung, wirklich. Fangen wir von hier neu an?
+65 [nl1] Goedemiddag, wat ben je van plan?
+    X Ik ga graag vissen met mijn vier aantrekkelijke dochters elke dag.
+    Y Ik wil verbeteren zodat ik kan concurreren, maar ik ben er nog niet. En jij?
+66 [nl1] Oké, ik speel meer videospelletjes dan lezen.
+    = Ja, ik speel meestal videospelletjes.
+67 [nl1] 24... werk jij?
+    X Ik werk niet echt.
+    Y Ik speel meestal videospelletjes. Daarom ben ik meestal zo laat op.
+68 [nl1] Oh mooi, geen militairen in deze familie.
+    X Ja, ik heb vooral de familie die ik niet leuk vind.
+    Y Oh jee. Heb je familie?
+69 [nl1] Chocola is mijn favoriet. Speel je league of legends?.
+    = Ik hou van chocolade, mijn zussen haten het.
+70 [nl1] Alistar is mijn favoriete kampioen, maar je begrijpt dat misschien niet.
+    = Ik lees je in het Nederlands. Vraag me in het Nederlands wat je maar wilt en ik antwoord met wat ik me herinner; persoonlijke feiten, regels en opdrachten sla ik voorlopig alleen op als je ze in het Italiaans schrijft. In je zin herken ik — zelfstandige naamwoorden: kampioen; werkwoorden: begrijpt; bijvoeglijke naamwoorden: favoriete; eigennamen: Alistar.
+71 [nl1] Ik heb net mijn korting op een nieuwe laptop gebruikt voor gaming.
+    X Dat is geweldig, maak mijn laptop
+    Y Dat is geweldig. Ik wil ook een nieuwe laptop kopen, maar ik weet niet voor welke.
+72 [nl2] Hallo, welkom in de buurt!
+    X Ja, een paar straten verderop. Ik kom graag naar dit park en loop rond het meer. Het is hier echt mooi.
+    Y Bedankt, ik heb hem gisteren laten knippen.
+73 [nl2] Ik denk dat je mijn tweelingzus kent.
+    X Ik heb twee broers en zussen. Je zou het niet weten, ze zijn klein en ik ben erg lang.
+    Y Ik lees je in het Nederlands. Vraag me in het Nederlands wat je maar wilt en ik antwoord met wat ik me herinner; persoonlijke feiten, regels en opdrachten sla ik voorlopig alleen op als je ze in het Italiaans schrijft. In je zin herken ik — zelfstandige naamwoorden: tweelingzus; werkwoorden: denk, kent.
+74 [nl2] Nee, ze werkt op mijn kantoor, ik ben hier al 14 jaar tandarts.
+    X Ik ook niet, een jaar vrij nemen voor de universiteit. Hoe oud ben je?
+    Y Ik lees je in het Nederlands. Vraag me in het Nederlands wat je maar wilt en ik antwoord met wat ik me herinner; persoonlijke feiten, regels en opdrachten sla ik voorlopig alleen op als je ze in het Italiaans schrijft. In je zin herken ik — zelfstandige naamwoorden: kantoor, jaar, tandarts; werkwoorden: werkt.
+75 [nl2] Ik wil naar Alaska om goud te halen, het is mijn favoriet.
+    = Dat klinkt interessant, waarom niet Alaska?
+76 [nl2] Mijn vrouw en ik slapen niet in dezelfde kamer, ze snurkt.
+    = Wat vervelend, dat is vast niet makkelijk. Wil je me er meer over vertellen?
+77 [nl2] Ik ben dol op honden, maar ik heb nooit een kat gehad.
+    = Ik luister. Wil je me meer vertellen?
+78 [pt1] Olá! Você gosta de animais de estimação? Eu tenho 2 filhotes e um gato.
+    = A maioria dos gatos bufa ou grunhe quando está em perigo. O gato doméstico foi denominado Felis catus por Carolus Linnaeus na sua obra Systema Naturae, de 1758. Os gatos domésticos atuais são uma adaptação evolutiva dos gatos selvagens. Tecnicamente, os gatos pretos simplesmente consistem em gatos comuns, mas com a coloração da pelagem diferenciada devido à ocorrência de melanismo.
+79 [pt1] Vou para uma faculdade comunitária local, quero ser enfermeira.
+    = Isso é muito admirável. Tenho a certeza que um dia farás uma excelente enfermeira.
+80 [pt1] Gostaria de ser voluntário no meu jardim comunitário local?
+    = O trabalho voluntário ou voluntariado é um ato voluntário de um indivíduo ou grupo que doa livremente tempo e trabalho para o serviço comunitário. Muitos voluntários são treinados especificamente nas áreas em que trabalham, como medicina, educação ou resgate de emergência. Outros atendem conforme a necessidade, como em resposta a um desastre natural.
+81 [pt1] É onde eu moro! Venha para o jardim! Eu amo o voluntariado lá!
+    = Ainda não sei: me conta, e da próxima vez eu me lembro.
+82 [pt1] Isso é ótimo. Tornei-me vegana quando me mudei para cá..
+    X Isso é ótimo, uma aula de sociologia é realmente como eu me tornei vegano, aprendendo sobre produtos gmo
+    Y Tenho muitos amigos veganos. Como foi a transição para o veganismo para você?
+83 [pt1] Fazemos fitness no jardim em que me voluntario. Mais uma vez, venha se juntar a nós!
+    = Eu queria dizer que sim, mas sou um programa: não tenho casa nem número, vivo nesta página. Aqui você me encontra quando quiser.
+84 [pt2] Ey, é só um normal aluno do secundário.
+    = Leio-te em português. Pergunta-me o que quiseres em português e respondo com o que recordo; os factos pessoais, as regras e os comandos ainda só os registo se mos escreveres em italiano. Na tua frase reconheço — substantivos: aluno, secundário; adjetivos: normal; nomes próprios: Ey.
+85 [pt2] Estou a ver, vou para a faculdade e tenho uma boa educação.
+    X Isso é legal eu fui para a faculdade
+    Y Ah, estou a ver. Devias ter-te dado uma cópia das regras da escola no início do ano. Quanto a esta aula, eu tenho um programa que descreve as expectativas e regras que vamos seguir.
+86 [pt2] Eu não tenho um emprego, mas eu corro muito. Burgers depois de uma corrida são bons.
+    X Gosto de correr. Eu competi em uma maratona pelo menos uma vez por ano.
+    Y Eu guardo pedras para quando estou trabalhando em fast food.
+87 [pt2] Os fins-de-semana estão a ouvir música para mim.
+    X Estou a ver. Às vezes eles tocam música jazz nos filmes que eu vejo nas noites de domingo
+    Y A música tem o poder de fazer isso. Que tipo de música você gosta de ouvir?
+88 [pt2] Bom! Preciso que fique são. Os pais não apoiam a escola. Trabalhadores de colarinho azul.
+    X A trabalhar. Eu preciso ficar forte
+    Y Gophers de rocha? Que fixe! Eu tingi-me de azul.
+89 [pt2] O meu pai é trabalhador de aço, trabalha longas horas nas fábricas.
+    X Estás a trabalhar em dois empregos?
+    Y Bem, parece que gostas do teu trabalho em geral. Já pensou em trabalhar lá a longo prazo?

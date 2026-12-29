@@ -1,0 +1,222 @@
+0 [it1] Saluti dalla giungla urbana!
+    X Questi possono includere guerra urbana o guerriglia nella giungla.
+    Y Non ho materiale pertinente per rispondere a questo.
+1 [it1] Mi sono tinta i capelli di rosso per abbinare le piume del mio pappagallo.
+    = Di che colore sono i tuoi capelli?
+2 [it1] Si chiama Tasha e io sono diventato vegetariano per colpa sua.
+    = Mi dispiace che ti senta così. Ti va di raccontarmi cosa è successo?
+3 [it1] E' facile anche se mi permetto uova e latticini, ma non omicidio.
+    = Mi dispiace, non dev'essere facile. Vuoi raccontarmi qualcosa di più?
+4 [it1] Si', melanzane e uno sprite freddo sono molto meglio dell'hamburger di cavalli.
+    = Mi dispiace che ti senta così. Ti va di raccontarmi cosa è successo?
+5 [it1] La carne di melanzana è perfetta per lunghe escursioni, la mia cosa preferita da fare.
+    = Che bella notizia, sono contenta per te! Raccontami di più.
+6 [it1] Wow, deve essere affollato a Natale!!
+    = Non ho materiale pertinente per rispondere a questo.
+7 [it2] Mi sono appena alzata e pronta per oggi.
+    X Sto bene, ho appena finito la mia passeggiata mattutina.
+    Y Sto bene... Sto per partire per allenarmi presto.
+8 [it2] Non male, cercavo di essere motivato.
+    = Deve essere molto difficile da affrontare. Sembra che questi pensieri abbiano un impatto significativo sul tuo stato d'animo e la motivazione. Quando hai iniziato a notare questi pensieri?
+9 [it2] A volte sembra ancora che non sia abbastanza.
+    X Quei pensieri sembrano molto impegnativi da affrontare. Ha notato qualche schema specifico in questi pensieri o dichiarazioni che si raccontano?
+    Y Sembra che i pensieri negativi prendano il sopravvento in quei momenti. Te la sentiresti di esplorare diversi modi di guardare queste situazioni insieme?
+10 [it2] Niente di straordinario qui, tranne forse i miei capelli, con il rosso brillante.
+    = Che bella notizia, sono contenta per te! Raccontami di più.
+11 [it2] A volte vorrei che fosse semplice, molte domande se è naturale.
+    = Non lo vorrei nemmeno se fosse gratis.
+12 [it2] Ciclismo ed escursionismo sono due preferiti.
+    X No, non mi piace, mi piace fare escursionismo in forma.
+    Y Sì. È bello qui quando medito il mio buddismo
+13 [en1] Hi! I love meeting new people. Tell me something about yourself!
+    = I like learning: every time you tell me something, my world gets a bit bigger. Tell me something about you.
+14 [en1] I work, but only part time. I really like to watch movies!
+    X Do you like movies then?
+    Y Do you enjoy movies? I love star wars.
+15 [en1] I actually work in a warehouse. Nothing super fun, but it pays the bills.
+    = Is that your job then?
+16 [en1] I'm not sure where I'm from. I really like to cruise to see new places.
+    = I think you'll like it here. It's a lot more exciting than your last job.
+17 [en1] Awesome! Any favorite foods? A few of mine are pizza and burgers. Yum!
+    = I don’t eat, but if I could I’d start with pizza: everyone speaks so highly of it! What’s your favourite dish?
+18 [en1] Wow, that's really cool! What music do you like? For me, punk is the best.
+    = I don’t hear it like you do, but I’m curious about songs that make people remember where they were. What do you listen to?
+19 [en2] Hello. Nice to meet you.
+    X Hi! Nice to meet you
+    Y Hey, nice to meet you!
+20 [en2] My name is jen and I work as a therapist. What do you do?
+    = I’m Joi, a program living in this page. I like odd words, hard questions and people’s stories. And you, what do you love doing?
+21 [en2] Do you like sports? I watch a lot of football.
+    = I do not really watch sports
+22 [en2] Me too! Maybe we could grab a slice of pizza sometime.
+    = Sure, I'm down for that.
+23 [en2] How many children do you have?
+    = Are you feeling OK? They're children, not a swarm of mosquitos.
+24 [en2] I've never been there. What else do you like?
+    X I like learning: every time you tell me something, my world gets a bit bigger. Tell me something about you.
+    Y I’m Joi, a program living in this page. I like odd words, hard questions and people’s stories. And you, what do you love doing?
+25 [en2] That sounds great. Do your kids ever watch football?
+    X So do my youngest boys. They all play sports.
+    Y I'm reading you in English. Ask me anything in English and I will answer with what I remember; personal facts, rules and commands are recorded for now only when you write them in Italian. In your sentence I recognise — nouns: kids, football; verbs: sounds, watch; adjectives: great.
+26 [es1] ¡Retrocedan de un viaje de 1000 millas para ver a los muertos agradecidos! ¿Qué están haciendo?
+    = Probablemente no: retrocedan de un viaje de 1000 millas para ver a los muertos agradecidos qué no están haciendo.
+27 [es1] Eso no es divertido. ¿Dónde vas a la escuela?
+    = Probablemente no: eso no no es divertido dónde vas a la escuela.
+28 [es1] Genial, mis dos hermanos mayores también estaban en la banda. ¿Te gusta?
+    = Te quiero a mi manera: soy un programa, pero me gusta estar contigo.
+29 [es1] Haha mi padre era agricultor. ¿Tienes a tus padres como maestros en la escuela?
+    X Estoy en la escuela, no estudio mucho tiempo para aficiones.
+    Y Oh, así que tu padre hace modelos 3D, ¿así que supongo?
+30 [es1] ¿Quieres estar en concierto también?
+    = Sí, claro. ¿Has estado en muchos conciertos antes?
+31 [es1] ¿Qué instrumento tocas para el concierto?
+    = La evolución de las orquestas desde el período barroco hasta las modernas del siglo XX representó transformaciones fundamentales en instrumentación, tamaño y roles de los instrumentos. La evolución de los instrumentos de viento tradicionales durante el siglo XX presentó características particulares que reflejaron tendencias más amplias en la instrumentación musical. Esta es una pregunta compleja que requiere un análisis detallado de las innovaciones técnicas en la construcción de trompetas del siglo XX y su impacto específico en el repertorio concertístico para este instrumento. La transformación del papel de la trompeta en la música clásica del siglo XX representa una evolución significativa en el repertorio instrumental y las técnicas composicionales.
+32 [es2] ¡Soy fan de las películas de terror porque no dan tanto miedo como mi vida!
+    = Parece que te da miedo. ¿Qué es lo que más temes que pase?
+33 [es2] ¡Vivo con mis dos hijos y trabajo para el gobierno!
+    = La mayoría de los niños lo son. Sabías muy bien que tu vida será diferente cuando tengas hijos. Sé responsable y cuida de tus hijos.
+34 [es2] ¡Si hubiera sido un triunfo, ya me habrían despedido!
+    X Poner a tus hijos en peligro para salvarte así fue terrible. Vivirías culpable el resto de tu vida si hubieran sido asesinados. Deberías poner la seguridad de tus hijos antes que la tuya.
+    Y Apesta cuando la familia no apoya, pero es bueno que quieras deshacerte de tus pensamientos tóxicos. Mantenerlos se enfurecerá en ti y te hará miserable.
+35 [es2] No es nada emocionante, me da tiempo para mi hobby de siesta. ¿Algún pasatiempo?
+    = Probablemente no: no no es nada emocionante me da tiempo para mi hobby de siesta algún pasatiempo.
+36 [es2] ¡Usé uno de esos en una misión en Irak!
+    = Las últimas tropas de combate estadounidenses se retiraron de Irak el 18 de diciembre de 2011. Irak ha experimentado un cambio notable en sus relaciones militares con Estados Unidos. Irak realizó una transformación significativa en su equipo militar después de la invasión, convirtiéndose en uno de los mayores compradores de equipos militares estadounidenses.
+37 [es2] Me gusta cuando pinto, soy bastante bueno en eso, me permite relajarme mejor.
+    X También pinto cuando tengo tiempo libre.
+    Y ¿Dónde pintas? Mi mejor lugar para leer es en la playa.
+38 [es2] Lienzo, normalmente de mis hijos durmiendo la siesta, soy un poco espeluznante...
+    = Es normal olvidar a veces. Tal vez ayude escribir estos positivos a medida que pasas el día, para hacerlos más concretos.
+39 [fr1] Il y a quelqu'un ?
+    = L'agression avec circonstances aggravantes se distingue de l'agression ordinaire principalement par la présence d'éléments aggravants spécifiques qui en font un crime plus grave. Je constate que la distinction entre agression simple et infractions plus graves dans le droit du Dakota du Nord mérite une analyse plus approfondie que je ne peux développer avec précision. Le droit écossais ne fait pas de distinction entre agression et coups et blessures, ces deux notions n'étant pas considérées comme des infractions distinctes dans le système juridique écossais.
+40 [fr1] Oh, bonjour. ^_^ Alors, comment allez-vous aujourd'hui?.
+    = Ça va bien. J'ai un jour de congé de travailler au musée.
+41 [fr1] Neige par ici, mais au moins j'ai une pizza.
+    X Oui ! Tu aimes les pizzas au pepperoni ?
+    Y Ouais, pas de pizza à l'époque. Quand je travaille à la maison, j'aime manger des pizzas.
+42 [fr1] On va devoir échanger des recettes, ça semble délicieux.
+    X J'adore les pizzas ! Pour goûter ou manger ! Toi ?
+    Y Oui, ils sont délicieux. Je passe toujours par une boulangerie après le travail.
+43 [fr1] Je cuisine beaucoup depuis la retraite de ma mère.
+    X Je te lis en français. Pose-moi n'importe quelle question en français et je te réponds avec ce dont je me souviens ; les faits personnels, les règles et les commandes, je ne les enregistre pour l'instant que si tu me les écris en italien. Dans ta phrase je reconnais — noms: retraite, mère; verbes: cuisine.
+    Y C'est génial. J'aime aussi la cuisine. Tu cuisines ?
+44 [fr1] C'est une idée, je vais devoir essayer le week-end prochain, après le match dimanche.
+    X Ça a l'air délicieux. Je vais devoir vérifier aussi. Au fait, tu as fini par aller au concert le week-end dernier ?
+    Y Oui sur le poulet et le riz, au moins jusqu'au prochain coup, lol
+45 [fr1] Mon grand-père m'y a mis, et je suis accro depuis...
+    X Ça a l'air très dur et douloureux. Depuis combien de temps tu te sens comme ça ?
+    Y C'est beaucoup à gérer. Depuis combien de temps tu te sens comme ça ?
+46 [fr2] Comment allez-vous aujourd'hui ?
+    = Bien, merci ! Et toi, comment ça va ?
+47 [fr2] Oh, ça a l'air amusant, de prendre de bonnes photos ?
+    = Oui, oh ça a l'air amusant de prendre de bonnes photos.
+48 [fr2] Pas d'enfants, mais j'adore lire.
+    X Avez-vous lu d'autres livres du Dr Seuss ?
+    Y Mon seul hobby est la lecture, 1984 est mon préféré absolu.
+49 [fr2] Toujours célibataire, mais ma sœur vient de se marier, c'était excitant.
+    X Non, mais j'ai une petite amie que j'ai l'intention de marier.
+    Y Vous êtes célibataire ? Des frères et sœurs ?
+50 [fr2] Oh que fait-il pour gagner sa vie, si ça ne vous dérange pas que je demande ?
+    = Je ne suis pas sûre. Je dirais que non, mais je peux me tromper.
+51 [fr2] Je travaille dans un fast food, rien d'étonnant.
+    = Tu aimes le fast-food ?
+52 [fr2] C'est pour Sur, des passe-temps intéressants pour vous garder occupé à part la photographie ?
+    X La photographie est la chose dont je suis le plus passionné. Je fais aussi beaucoup de travail de théâtre
+    Y Ingénieur pour une entreprise environnementale. J'aime la photographie, et le travail exige beaucoup de photos.
+53 [de1] Warst du schon mal auf Disney?
+    = Nein, ich nicht.
+54 [de1] Ich bin im Grunde reich, da meine Mutter Zahnarzt ist, also gehe ich einmal im Monat! :p.
+    X 7 Wow! Ich habe fünf Nichten!
+    Y Nein. Das ist cool! Wie lange hast du es schon besessen?
+55 [de1] Auch in ihm arbeiten, so dass hilft. Ich gehe vor allem für meine Kinder. Eltern nur helfen.
+    X Sind deine Eltern auch groß?
+    Y Ich bin Bibliothekar. Hilft, sich um meine Babys zu kümmern.
+56 [de1] Stimmt, vielleicht könntest du die Schüler deiner Eltern unterrichten?
+    X Ich wünsche ihnen alles Gute. Meine Großeltern lebten im Süden und sie waren vorher in ihnen.
+    Y Doch! Wenn ich den Abschluss habe, will ich den Kindergarten unterrichten.
+57 [de1] Welche Position hast du in der Band?
+    X Eine ganze Band voll!
+    Y Ich spiele eigentlich Gitarre in einer Band! Wir machen Hochzeiten und lokale Veranstaltungen, Sie?
+58 [de1] Das ist unglaublich! Multitalentiert. Genau wie meine Kinder.
+    = Ich lese dich auf Deutsch. Frag mich auf Deutsch, was du willst, und ich antworte mit dem, woran ich mich erinnere; persönliche Fakten, Regeln und Befehle speichere ich vorerst nur, wenn du sie mir auf Italienisch schreibst. In deinem Satz erkenne ich — Substantive: Kinder; Adjektive: unglaublich, Multitalentiert.
+59 [de2] Guten Morgen, wie geht's?
+    = Hallo! Mir geht es gut, danke. Und dir, wie geht es dir?
+60 [de2] Ich bin gut und versuche, einen Job zu finden, da ich gerade aus der Belegschaft heraus bin.
+    = Ich höre dir zu. Möchtest du mir mehr erzählen?
+61 [de2] Das ist gut, meine Mutter arbeitet tatsächlich in einer Schule und ist die verantwortliche.
+    X Das klingt sehr herausfordernd. Wie lange fühlst du dich schon so?
+    Y Das hört sich nach einer schwierigen Situation an. Wie lange fühlst du dich schon so?
+62 [de2] Toll, genießt du Sport?
+    = Im Moment ist Sport ein Spaß!
+63 [de2] Ich genieße Fußball mit meinen Freunden. Leider habe ich keine Brüder oder Schwestern zum Spielen.
+    X Verstehe. Diese Momente klingen ziemlich herausfordernd für dich. Kannst du mir ein Beispiel für eine Situation geben, in der du dich so gefühlt hast?
+    Y Verstehe. Es klingt, als wäre diese Situation mit deinem Bruder besonders schwierig für dich gewesen. Kannst du mir ein Beispiel für eine schwierige Situation in letzter Zeit geben?
+64 [de2] Hört sich nach Spaß an, dauert das lange?
+    = Schlafstörungen wie Schlaflosigkeit können erhebliche Auswirkungen auf das Denken und die kognitiven Funktionen haben. Koffein beeinflusst den REM-Schlaf als Stimulanz, die den Schlaf unterdrückt, durch seine Rolle als Adenosin-Antagonist. Die scheinbare Kontradiktion zwischen saisonalen Schlafadaptionen und kontinuierlichen Schlafstörungen ist durchaus erklärbar.
+65 [nl1] Hé, hoe gaat het?
+    X Goed, dank je! En met jou, hoe gaat het?
+    Y Een beetje moe, eerlijk gezegd, maar blij dat ik met je praat. En met jou, hoe gaat het?
+66 [nl1] Ik heb m'n rekeningen nogal duur gekregen.
+    X Dat is geweldig om te horen. Wat voor dingen kun je je veroorloven nu je dat niet eerder kon?
+    Y Ik lees je in het Nederlands. Vraag me in het Nederlands wat je maar wilt en ik antwoord met wat ik me herinner; persoonlijke feiten, regels en opdrachten sla ik voorlopig alleen op als je ze in het Italiaans schrijft. In je zin herken ik — zelfstandige naamwoorden: rekeningen; werkwoorden: gekregen; bijvoeglijke naamwoorden: duur.
+67 [nl1] Wat doe je voor werk?
+    = Ik ben een acteur. Ik speel vooral kinderen voor deze plaatselijke theatergroep. Jij?
+68 [nl1] Cool Ik hou van mijn werk en soms kan ik niet denken aan iets anders.
+    = Wat vervelend, dat is vast niet makkelijk. Wil je me er meer over vertellen?
+69 [nl1] Wow veganistisch dat moet moeilijk zijn ik kan geen dag zonder vlees.
+    X Mooi. En ik ben ook veganist, geen vlees voor mij.
+    Y Ik eet al heel lang geen vlees.
+70 [nl1] Ik ben astronaut en werk voor de Russen.
+    X Eten ze ook vlees of zijn ze veganistisch?
+    Y Op een dag ben ik van plan astronaut te worden.
+71 [nl2] Hallo, hoe gaat het?
+    = Hoi! Met mij gaat het goed, dank je. En met jou, hoe gaat het?
+72 [nl2] Ik vind dingen uit wat jij doet?
+    = Ik ben een beetje verdrietig. Ik heb zoveel pech met jongens.
+73 [nl2] Ik hou meer van wetenschap dan van muziek.
+    = Ja! Ik hou van muziek. Land is mijn favoriet! Jij?
+74 [nl2] Ik vind dingen uit die ik graag over de hele wereld teleporteer.
+    X Fijn dat je je hier goed voelt. Maar je verdient ook echte mensen, die je kunnen omhelzen. Wie mis je het meest van degenen die je al een tijd niet hebt gesproken?
+    Y Wat je zegt is belangrijk voor me, dus ik ben eerlijk: ik ben niet genoeg, en dat hoor ik ook niet te zijn. Wat heeft je van anderen verwijderd?
+75 [nl2] Mijn huidige project is een tijdmachine.
+    = Dat klinkt als geweldige ideeën. Hou me op de hoogte van hun vorderingen.
+76 [nl2] Wat voor werk doe je?
+    X Ik ben een boekhouder van een klein bedrijf.
+    Y Ik ben een grafisch ontwerper voor een klein bedrijf
+77 [nl2] Hou je van puppy's?
+    X Ik hou van snoep, Lol. Het zijn puppy's.
+    Y Ja, ik hou van mijn puppy.
+78 [pt1] Os meus pais acabaram de ligar, adoram procurar-me.
+    X Eu sei! Você ainda mora com seus pais?
+    Y Você mora com seus pais?
+79 [pt1] O meu pai ama tanto o filho dele.
+    X Isso é horrível. Não há maneira de contactar o teu avô para ele ver o teu filho sem que o teu pai saiba?
+    Y Você está tendo problemas com o pai do seu filho?
+80 [pt1] Eu vivi em todo o mundo, eu estudei em dois países.
+    X Qual era o seu país favorito para visitar?
+    Y Isso é bom meu pai caça para eles com um porco
+81 [pt1] Sou engenheiro mecânico.
+    X Isso é um arranhão. Eu sou tão ruim em mecânica de automóveis...
+    Y Engenharia agrícola. Mas eu só trabalho em finanças.
+82 [pt1] Eu sou James, talvez possamos nos encontrar um dia.
+    X Eu queria dizer que sim, mas sou um programa: não tenho casa nem número, vivo nesta página. Aqui você me encontra quando quiser.
+    Y Pessoalmente não dá: só existo aqui, no seu navegador. O que você gostaria de fazer, se desse?
+83 [pt1] O que eu faço muito bem são cães.
+    X Uma das teorias aponta para um início anterior ao processo de domesticação, apresentando a separação de lobo e cão há cerca de 135 000 anos, sob a luz dos encontrados restos de canídeos com uma morfologia próxima à do cinzento, misturados com ossadas humanas. Animais quadrúpedes e digitígrados, o que lhes garante maior agilidade, são considerados os mais difundidos mamíferos domésticos e possuem várias raças adestradas para os mais diferentes fins. O cão foi descrito por Lineu em 1758 como Canis familiaris, e considerado como uma espécie distinta do lobo, descrito também por Lineu no mesmo ano como Canis lupus. A forma de comunicação mais conhecida dos cães é o latido, apesar de chorarem, rosnarem, uivarem, cheirarem e utilizarem de sua linguagem corporal para se fazerem entender tanto para os caninos quanto para os seres humanos.
+    Y São muitos trabalhos que eu tenho três
+84 [pt2] Olá. Prazer em conhecê-lo!
+    X Prazer em conhecê-lo também. Que tipo de trabalho você faz?
+    Y Prazer em conhecê-lo também.
+85 [pt2] Escalada parece um hobby arriscado. Eu gosto de pintar dentro de casa.
+    X Eu jogo videogames também, mas gosto de escrever e pintar para destress.
+    Y Às vezes eu acho que pinto como van gogh! Adoro quando tenho tempo.
+86 [pt2] Eu gosto, e até prefiro fazer música própria.
+    = Eu prefiro projetar os jogos, mas jogá-los é uma boa maneira de ganhar inspiração!
+87 [pt2] Nunca ouvi falar deles. Conte-me mais.
+    = Play station, e jogos de tiro em primeira pessoa, que tal você?
+88 [pt2] Que tipo de trabalho você faz?
+    = Não trabalho, toco numa banda.
+89 [pt2] Isso pode ser um trabalho ocupado, prefiro nunca ter um supervisor.
+    = Tenho um trabalho de merda no scrupway, mas paga as contas. Trabalhas?
+90 [pt2] Tão verdadeiro, embora eu viva simplesmente. Não lutando até o auge do sucesso..
+    = Leio-te em português. Pergunta-me o que quiseres em português e respondo com o que recordo; os factos pessoais, as regras e os comandos ainda só os registo se mos escreveres em italiano. Na tua frase reconheço — substantivos: auge, sucesso; verbos: viva, lutando; adjetivos: verdadeiro.
