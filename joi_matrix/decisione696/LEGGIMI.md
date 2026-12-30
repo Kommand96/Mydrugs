@@ -71,6 +71,23 @@ Su quelle 55 persone finte, generate con RL-ARD, il BPIC sceglie RL-ARD (3064) p
 dell'articolo, ma dice solo che il metodo sa riconoscere il modello che ha prodotto i dati. Le catene sono quasi ferme, non del tutto
 (Gelman-Rubin del gruppo 1,09 per RL-ARD).
 
+**Persone vere.** I dati degli autori (https://osf.io/ygrve/) non si sono potuti scaricare: il sito respinge i collegamenti automatici. **Cambio rispetto al protocollo
+(A.5):** al loro posto 28 persone vere, 5.280 scelte, nello stesso tipo di compito (selezione probabilistica: coppie premiate 80/20, 70/30, 60/40), distribuite
+con HDDM 1.0.1 (`hddm/examples/rlddm_data.csv`, BSD). È uno studio che l'articolo non usa. I dati non sono copiati qui (`prove/prepara_hddm.py`).
+
+| modello | BPIC, tutte le prove (più basso è meglio) | previsione dell'ultimo 30 % delle prove, mai visto (per prova, più alto è meglio) |
+|---|---|---|
+| **RL-ARD** | **9103** | −1,096 |
+| lARD (senza la somma dei valori) | 9391 | **−1,081** |
+| DDM | 9930 | −1,135 |
+| RD (senza vantaggio) | 10092 | −1,193 |
+
+* I due modelli «a vantaggio» battono gli altri in tutti e due i confronti: l'idea centrale dell'articolo regge anche su altre persone.
+* RL-ARD è primo nella spiegazione, ma nella previsione di prove mai viste lo supera di poco la versione senza la somma dei valori. Su queste persone il peso della somma viene
+  in media negativo (−0,63; nell'articolo +0,36): quel termine è il meno sicuro del modello. (Previsione delle prove finali con catene convergenti, due semi; DDM e RD con uno.)
+* **I parametri usati in Joi non descrivono queste persone** (`prove/cieca_hddm.cpp`, nessun adattamento): nella coppia facile, alla fine, Joi sceglie giusto 0,91–0,95 delle
+  volte in 0,6 s, loro 0,83 in 0,8 s. Sono i parametri degli studenti dell'esperimento 1, non di chiunque.
+
 ## Migliora Joi? (parte B)
 **Tutte le persone di queste prove sono simulate.** Tarato e verificato stanno su dati diversi.
 
@@ -104,7 +121,7 @@ persone vere non è mai stato misurato.
 
 ## Limiti
 * Il tempo della decisione è una **previsione del modello** tarata su persone, non qualcosa che Joi «sente»: Joi calcola in millisecondi e poi aspetta.
-* I parametri sono medie di gruppo degli studenti dell'esperimento 1, non di chi usa Joi. Tarati da noi sono solo i fattori che portano i punteggi di
+* I parametri sono medie di gruppo degli studenti dell'esperimento 1, non di chi usa Joi: altre persone vere sono più lente e meno precise (vedi sopra). Tarati da noi sono solo i fattori che portano i punteggi di
   Joi sulla scala del modello (K, κ), la soglia dell'iniziativa e il riferimento del sé.
 * Le persone, i pollici e i gusti sono simulati. Nessuna prova con persone vere.
 * L'articolo prova Win-All con tre alternative (esperimento 4). Con dieci, come nel sé, qui è verificata la matematica, non il confronto con persone.
@@ -120,5 +137,5 @@ persone vere non è mai stato misurato.
 
 ## File
 `cpp/` modello e API · `js/decisione696.js` chat · `js/ard696.js` il sé, nel worker del corpo · `dati/` modulo compilato · `strumenti/compila.sh` (serve emsdk),
-`pagina696.py` (6.9.5 → 6.9.6) · `prove/` `verifica.cpp` (parte A), `recupero.cpp`, `gerarchico.cpp` e `finti.cpp` (stima bayesiana), `iniziativa696.cpp`,
+`pagina696.py` (6.9.5 → 6.9.6) · `prove/` `verifica.cpp` (parte A), `recupero.cpp`, `gerarchico.cpp` e `finti.cpp` (stima bayesiana), `prepara_hddm.py` e `cieca_hddm.cpp` (persone vere), `iniziativa696.cpp`,
 `scelte696.js` (risposte), `corpo696.js` (il sé, con il corpo intero), scene.
