@@ -1,0 +1,3 @@
+[{"nome": "resta dopo la ricarica", "passi": [
+  "Mi piace suonare il pianoforte.", {"js": "(() => { JoiDecide.usata({ testo: 'prova696', fonte: 'soda', tempo: .7 }); for (let i = 0; i < 5; i++) JoiDecide.giudica('prova696', 1); saveAll(); return JoiDecide.serializza().f[1].toFixed(4); })()"}, {"attesa": "0\\.50"},
+  {"ricarica": 1}, {"js": "JoiDecide.serializza().f[1].toFixed(4)"}, {"attesa": "0\\.50"}]}]
