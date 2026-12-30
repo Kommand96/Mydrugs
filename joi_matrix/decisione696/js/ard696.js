@@ -5,7 +5,7 @@
 //   per ogni comportamento e per ogni bisogno dominante: Q non riparte da zero, corregge ciò che la rete già prevede. I pesi della rete non si toccano.
 (function (radice) {
   'use strict';
-  const CFG = { K: 2, alfa: .13, a: 2.14, t0: .11, V0: 2.46, wd: 2.25, ws: .36, impara: true, corre: true, abituale: [.93, .08, .66, .83, .63, .67, 2.77, .67, .9, .38] };      // abituale: di quanto il punteggio vissuto supera di solito quello previsto, per comportamento (572 decisioni, partenza alle 6:00)
+  const CFG = { K: 1, alfa: .13, a: 2.14, t0: .11, V0: 2.46, wd: 2.25, ws: .36, impara: true, corre: true, abituale: .67 };      // K e abituale (di quanto il punteggio vissuto supera di solito quello previsto, uguale per tutti: le differenze fra comportamenti le impara Q) tarati sulla partenza delle 6:00; gli altri sono della tabella 1, esperimento 1
   class AgenteARD696 extends radice.JoiCTCS693.AgenteCTCS693 {
     constructor(M, D, o) { super(M, o); this.D = D; this.c = Object.assign({}, CFG, o.ard); const c = this.c; this.k = D._d_nuova(this.nAzioni, 2 * this.nOmeo, c.alfa, c.a, c.t0, c.V0, c.wd, c.ws, 0); D._d_seme(o.seme || 696); this.ultima = null; }
     /** il bisogno più forte: variabile e verso */
@@ -21,6 +21,7 @@
     dopo(z) { const u = this.ultima; if (!u || !this.c.impara) return null; this.ultima = null; const b = this.c.abituale, vero = .5 + (u.d - (this.spinta(z) + this.futuro(z) - u.J - (Array.isArray(b) ? b[u.a] : b))) / this.c.K; const e = this.D._d_impara(this.k, u.cont, u.a, vero - u.atteso); return { sollievo: vero, atteso: u.atteso, errore: e }; }
     ricordi() { const n = this.D._d_quanti(this.k), q = this.D._d_Q(this.k) >> 3; return Array.from(this.D.HEAPF64.subarray(q, q + n), x => +x.toFixed(4)); }
     ricorda(q) { if (!Array.isArray(q) || q.length !== this.D._d_quanti(this.k) || !q.every(Number.isFinite)) return false; this.D.HEAPF64.set(q.map(x => Math.max(-2, Math.min(2, x))), this.D._d_Q(this.k) >> 3); return true; }
+    stato() { return Object.assign(super.stato(), { ard: this.ricordi() }); }      // si salva con i pesi, si rimette con ricorda()
     dimentica() { this.D._d_azzera(this.k); this.ultima = null; }
   }
   radice.JoiARD696 = { AgenteARD696, CFG };
