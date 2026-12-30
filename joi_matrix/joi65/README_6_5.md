@@ -794,6 +794,14 @@ Dettagli in `risposte694/LEGGIMI.md`. Parte dalla 6.9.2 con i moduli in C++ dell
 - **Promemoria:** mai in anticipo, al più 59 secondi dopo.
 - **Peso:** circa 108 MB in meno, perché i testi della banca scartati non ci sono più.
 
+## 28. Joi 6.9.5: i due corpi collegati
+
+Il corpo fisico (MuJoCo) e quello fisiologico (Physiomodel) si parlano nei due versi. I muscoli mandano i joule spesi, il ritmo e la postura; cuore, respiro, calore e
+zucchero li pagano. Indietro tornano quanto in fretta i muscoli si stancano e recuperano (ossigeno, lattato), il respiro del torace, il colore della pelle, e il
+comportamento scelto dal sé, che a scheda aperta diventa un movimento vero. Joi ripete un movimento quante volte le si chiede, in sette lingue, si ferma da sola prima di
+cadere e dice come si sente. Energia e fatica dei 416 muscoli sono in C++ (WebAssembly). Lungo la strada sono stati corretti quattro errori della 6.5.3 (pompa muscolare al contrario,
+limite di 40 W, respiro che non seguiva lo sforzo, calore e lattato). Misure, limiti e che cosa è tarato e che cosa è validato: `../corpo695/LEGGIMI.md`.
+
 ## Ricostruire
 
 ```

@@ -211,7 +211,7 @@ const respiro = { fase: 0, volume: 0, ritmo: 12, t: 0 }; let tinta = [1, 1, 1];
 const REGIONI = ['caviglie', 'ginocchia', 'anche', 'tronco', 'spalle', 'gomiti', 'mani'], v1 = (x, d = 1) => x.toFixed(d).replace('.', ',');
 function mostraVitali(v) {
   if (!v) return; respiro.ritmo = v.respiri; respiro.volume = v.respiri > 0 ? Math.min(2.5, v.ventilazione / v.respiri) : 0; tinta = v.tinta || tinta;
-  const r = [['cuore', v.battito.toFixed(0) + ' al minuto'], ['respiro', v.respiri.toFixed(0) + ' al minuto, ' + v1(respiro.volume) + ' l'], ['temperatura', v1(v.temperatura) + ' °C'], ['ossigeno nel sangue', (100 * v.sO2).toFixed(0) + '%'],
+  const r = [['cuore', v.battito.toFixed(0) + '/min'], ['respiro', v.respiri.toFixed(0) + '/min · ' + v1(respiro.volume) + ' l'], ['temperatura', v1(v.temperatura) + ' °C'], ['ossigeno nel sangue', (100 * v.sO2).toFixed(0) + '%'],
     ['lattato nei muscoli', v1(v.lattato) + ' mmol/l'], ['sforzo pagato adesso', v.watt.toFixed(0) + ' W']];
   document.getElementById('vitali').innerHTML = '<table>' + r.map(([a, b]) => `<tr><td>${a}</td><td>${b}</td></tr>`).join('') + '</table><div style="margin-top:5px;color:#8d96a3">stanchezza dei muscoli</div><table>'
     + REGIONI.map((n, i) => `<tr><td style="width:44%">${n}</td><td><div class="f"><div style="width:${Math.min(100, 100 * v.fatica[i]).toFixed(0)}%;background:${v.fatica[i] > 0.45 ? '#c9705f' : v.fatica[i] > 0.2 ? '#d3a06c' : '#7fb685'}"></div></div></td></tr>`).join('') + '</table>';

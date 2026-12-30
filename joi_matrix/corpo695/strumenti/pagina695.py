@@ -35,7 +35,10 @@ TESTI = [
     ("va il (tuo )?corpo)\\b/.test(t)) return r(come());", "va il (tuo )?corpo)\\b/.test(t)) return r(come(true));"),
     dopo("if (typeof window !== 'undefined') window.Joi653 = Joi653;\n", leggi('corpo695', 'js', 'legame695.js')),
     # --- il corpo fisico
-    ("function j65Movimento(nome, spinta) {", "function j65Movimento(nome, spinta, serie) {   // 6.9.5: serie = {n, da, periodo}"),
+    ("function j65Movimento(nome, spinta) {", "function j65Movimento(nome, spinta, serie) {   // 6.9.5: serie = {n, da, periodo}\n  JoiLegame.stato.comando = Date.now();"),
+    ("? JoiModuli.prima(text, 'it', rel692) : null;", "? JoiModuli.prima(text, 'it', rel692) || JoiLegame.prima(text, 'it', rel692) : null;"),
+    ("const pm693 = JoiModuli.prima(text, li.lang, r692), q693", "const pm693 = JoiModuli.prima(text, li.lang, r692) || JoiLegame.prima(text, li.lang, r692), q693"),
+    ("fisso: !!(lastDialogo && lastDialogo.mossa) ||", "fisso: !!(lastDialogo && lastDialogo.mossa) || a === 'corpo' && JoiLegame.occupata() ||"),
     ("    if (c) { spinta ? c.spinta(spinta) : c.avvia(nome); return; }", "    if (c) { spinta ? c.spinta(spinta) : c.avvia(nome, serie); return; }"),
     ("  j65UltimoMovimento = nome + (spinta", "  j65UltimoMovimento = (serie ? serie.n + ' × ' : '') + nome + (spinta"),
     ("Joi65.corpoEsito = (nome, e) => {", "Joi65.corpoEsito = (nome, e, m) => {"),

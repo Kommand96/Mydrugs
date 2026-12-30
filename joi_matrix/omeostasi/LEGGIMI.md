@@ -194,7 +194,12 @@ quindi per arrivarci l'agente deve scegliere «bere» di continuo: la pulsione g
 giusto così. Resta che il verso del pH (alcalosi per diluizione) è una proprietà di Physiomodel, non
 una scelta di Joi.
 
-**Limiti dell'esercizio.** Il modello regge fino a circa 40 W di `MotionWatts` e 400 W di
+> **Corretto nella 6.9.5** (`corpo695/LEGGIMI.md`): il limite di 40 W qui sotto era un difetto del modello (watt trasformati in moli
+> di zucchero con un fattore sbagliato), non una sua proprietà; con il rattoppo `rattoppi/physiomodel100_sforzo.diff` regge 300 W per 40 minuti.
+> Anche la pompa muscolare era usata al contrario: per aiutare il ritorno del sangue `Exercise_MusclePump_Effect` va sopra 1, non sotto.
+> Corretti inoltre l'anello del respiro sotto sforzo, il calore del lavoro muscolare e il consumo del lattato. A riposo non cambia niente.
+
+**Limiti dell'esercizio (6.5.3).** Il modello regge fino a circa 40 W di `MotionWatts` e 400 W di
 `TotalWatts`; oltre scoppia (a 60 W di MotionWatts: glucosio 139 mmol/l, osmolarità 348). I
 canali di `azioni.js` sono tagliati lì. La sola frequenza di contrazione e la sola pompa
 muscolare, a riposo, non si misurano.

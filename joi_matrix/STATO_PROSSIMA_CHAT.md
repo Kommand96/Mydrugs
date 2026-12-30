@@ -1,6 +1,6 @@
 # Stato del progetto Joi (MATRIX) — per riprendere nella prossima chat
 
-Aggiornato il 29/12/2026 (Joi 6.9.4) sul branch `claude/wizardly-volta-3v2388`; la 6.5 era al commit `6fb70f6`.
+Aggiornato il 30/12/2026 (Joi 6.9.5) sul branch `claude/wizardly-volta-3v2388`; la 6.5 era al commit `6fb70f6`.
 
 ## Regole di lavoro
 - Rispondere in italiano.
@@ -81,7 +81,7 @@ Aggiornato il 29/12/2026 (Joi 6.9.4) sul branch `claude/wizardly-volta-3v2388`; 
   - mondo in movimento, **600 s**, 72 h + 72 h: riposo 4,629 · **addestrato 5,247 (picco 7,3)** · non addestrato 6,439 (picco 55) · caso 10,287 (picco 123). **Qui CTCS-HRRL batte il caso di due volte**, ma perde ancora del 13 % contro lo stare fermi.
 - **Perché:** `prove/diagnosi_netf.js` (un corpo nuovo per comportamento, niente ripristino dello stato). A 10 s la pulsione vera dopo l'azione sta dentro il 7 per mille su otto comportamenti su dieci; a 600 s il ventaglio è dieci a uno. Il valore predefinito della decisione è ora 600 s. Il collo di bottiglia misurato è Net_f: sbaglia la scala della dinamica di due ordini di grandezza.
 - **Costruire il corpo:** `omeostasi/strumenti/prepara_librerie.sh` poi `costruisci_corpo.sh` (serve `EMSDK`). La cartella di lavoro usata in questa sessione era `/home/user/physio/corpo5`, fuori dal repository.
-- **Punti aperti:** Net_f (la scala della dinamica); lo scenario a 72 ore satura (tutti i bracci finiscono disidratati e senza sonno); `fmi2SetFMUstate` non è affidabile su questo modello (dopo un passo il ripristino può dare fmi2Error); il corpo fisiologico non parla ancora col corpo MuJoCo (camminare e correre non muovono i 416 muscoli); quindici segnali di setup di Physiomodel non hanno lettori; la pagina 6.5.3 esiste solo dentro il container di quella sessione: se serve, va rifatta con `omeostasi653.py` dalla 6.5.2.
+- **Punti aperti:** Net_f (la scala della dinamica); lo scenario a 72 ore satura (tutti i bracci finiscono disidratati e senza sonno); `fmi2SetFMUstate` non è affidabile su questo modello (dopo un passo il ripristino può dare fmi2Error); il corpo fisiologico non parla ancora col corpo MuJoCo (**fatto nella 6.9.5**) (camminare e correre non muovono i 416 muscoli); quindici segnali di setup di Physiomodel non hanno lettori; la pagina 6.5.3 esiste solo dentro il container di quella sessione: se serve, va rifatta con `omeostasi653.py` dalla 6.5.2.
 
 ## Ultime misure
 - Prova di fumo: 19 turni, sonno e ricarica, nessun errore.

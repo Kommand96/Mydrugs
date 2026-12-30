@@ -63,7 +63,7 @@ const JoiLegame = (function () {
       corpo({ tipo: 'sforzo', J: m.J, hz: m.hz, gambe: m.regioni[0] + m.regioni[1] + m.regioni[2], postura: 1 });
     } else if (m.tipo === 'riposo') { S.fatica = m.fatica; S.punta = m.punta; S.quando = ora(); } else if (m.tipo === 'fine') {
       S.inMoto = false; S.finita = ora(); S.quando = ora();
-      S.ultimo = { J: S.Jserie, serie: m.serie, caduta: m.esito.caduta, daSola: S.daSola, quando: ora() }; S.Jserie = 0; S.n = 0; S.fatte = 0;
+      S.ultimo = { J: S.Jserie, serie: m.serie, caduta: m.esito.caduta, daSola: S.sua, quando: ora() }; S.sua = null; S.Jserie = 0; S.n = 0; S.fatte = 0;
       if (m.esito.caduta) corpo({ tipo: 'sforzo', J: 0, hz: 0, gambe: 0, postura: 0 });      // a terra: il sangue non deve più salire
     }
   }
@@ -78,10 +78,11 @@ const JoiLegame = (function () {
     if (!si) { if (S.chiesto && !st.inCorso && ora() - S.finita > 6e4) S.chiesto = false; return; }
     if (S.daSola !== S.azione) { S.daSola = S.azione; corpo({ tipo: 'esegue', si: true }); attesa = ora() + 2e4; c.nota(f[2]); }
     recupera(); if (st.inCorso || ora() < attesa || Math.max(...S.punta) > 0.15 || pericolo()) return;
-    attesa = ora() + 6e4; const g = serie(f[0], f[1]); c.avvia(f[0], g); S.n = g.n;
+    attesa = ora() + 6e4; const g = serie(f[0], f[1]); S.sua = S.azione; c.avvia(f[0], g); S.n = g.n;
   }
 
   const serie = (nome, n) => GIRI[nome] && n > 1 ? { n: Math.min(MASSIMO, n), da: GIRI[nome].da, periodo: GIRI[nome].periodo } : null;
+  const daBottone = (nome, n) => { S.chiesto = true; S.sua = null; S.lingua = 'it'; return serie(nome, n); };      // i bottoni della scheda
   // la scheda del corpo è pronta: le si danno la fatica rimasta e gli ultimi segni vitali
   function pronto() { recupera(); return Math.max(...S.fatica) > 0.01 ? S.fatica.slice() : null; }
   function apri() { const c = scheda(); if (c && S.vitali) c.vitali({ ...S.vitali, watt: S.watt, fatica: S.punta, tinta: tinta(S.vitali) }, fisio); }
@@ -185,15 +186,15 @@ const JoiLegame = (function () {
   }
   // la lingua di un comando per il corpo: prima quella della conversazione, poi quella riconosciuta, poi le altre
   function lingua(testo, conversazione, vista) {
-    const t = pulisci(testo), soli = l => { const c = capisci(t, l); return c && c.che !== 'come' && c.che !== 'cuore' && (l === conversazione || P[l].vuole.test(t)) || c && c.che === 'ferma'; };
-    for (const l of [conversazione, vista, ...Object.keys(P)]) if (l && P[l] && soli(l)) return l; return null;
+    const t = pulisci(testo), fila = [conversazione, vista, ...Object.keys(P)].filter(l => l && P[l]), va = (l, v) => { const c = capisci(t, l); return c && (c.che === 'ferma' || c.che !== 'come' && c.che !== 'cuore' && (!v || P[l].vuole.test(t))); };
+    return fila.find(l => va(l, true)) || (va(conversazione, false) ? conversazione : null);      // «10 squat», senza verbo: la lingua in cui si stava parlando
   }
 
   function chiedi(nome, n, l) {
     const q = P[l], i = ORDINE.indexOf(nome), p = pericolo(), g = GIRI[nome]; recupera(); if (p) return q.rifiuta(q.pericolo[p[0]](num(p[1], l, 1)));
     const k = S.punta.indexOf(Math.max(...S.punta)); if (S.punta[k] > 0.40) return q.aspetta(Math.round(secondi(k, 0.2) / 60), q.muscoli([q.dove[k]], S.punta[k]));
     const sveglia = S.azione === 'dormire' ? q.sveglia : '', m = Math.min(n, MASSIMO); if (S.daSola) { corpo({ tipo: 'esegue', si: false }); S.daSola = null; const c = scheda(); if (c) c.nota(''); }
-    S.chiesto = true; S.lingua = l; const s = g && n > 1 ? serie(nome, m) : null; j65Movimento(nome, null, s); S.n = s ? m : 0;
+    S.chiesto = true; S.sua = null; S.lingua = l; const s = g && n > 1 ? serie(nome, m) : null; j65Movimento(nome, null, s); S.n = s ? m : 0;
     return sveglia + (!s ? q.faccioUno(q.uno[i]) : n > MASSIMO ? q.faccioOltre(q.molti[i], MASSIMO) : q.faccio(m, q.molti[i]));
   }
   // come sta il corpo dopo uno sforzo: pezzi di frase, vuoti se non c'è niente da dire
@@ -219,6 +220,9 @@ const JoiLegame = (function () {
     if (c.che === 'come') { const f = frase(l); return f ? di(f + q.chiudi) : null; }
     return di(c.che === 'nonSo' ? q.nonSoFare : chiedi(c.nome, c.n || 1, l));
   }
+  // subito dopo le crisi e la relazione: un comando per il corpo e una domanda sul corpo non sono frasi romantiche. Chi si è appena detto minorenne, o parla di cose serie, viene prima.
+  function prima(testo, l, altro) { if (altro && /minore|crisi|salute|scorda|congedo|limite/.test(altro.atto || '')) return null; const c = P[l] && capisci(testo, l); return c && c.che !== 'come' ? rispondi(testo, l) : null; }
+  const occupata = () => S.inMoto || ora() - (S.comando || 0) < 5000;      // mentre si muove non fa domande curiose
   function calorie(testo) {
     const t = pulisci(testo); if (!/\b(quante calorie|quanta energia) hai (bruciat|consumat|spes)[oaei]\b/.test(t)) return null;
     return di(S.J > 100 ? 'Con i movimenti fatti da quando la pagina è aperta ho speso ' + it(S.J / 1000, 1) + ' kJ in più che a riposo: circa ' + it(S.J / 4184, S.J < 41840 ? 1 : 0) + ' chilocalorie.' : 'Da quando la pagina è aperta il mio corpo non si è ancora mosso.');
@@ -236,10 +240,10 @@ const JoiLegame = (function () {
       + `; si stanca ×${it(fisio.affatica, 2)}, recupera ×${it(fisio.recupera, 2)}`;
   }
   function avvia(s) {
-    S.quando = ora(); if (s && Array.isArray(s.fatica) && s.fatica.length === 7 && s.fatica.every(x => x >= 0 && x < 1) && s.quando <= ora()) { S.fatica = s.fatica.slice(); S.punta = (s.punta || s.fatica).slice(); S.quando = s.quando; recupera(); }
+    S.quando = ora(); if (s && Array.isArray(s.fatica) && s.fatica.length === 7 && s.fatica.every(x => x >= 0 && x < 1) && s.quando <= ora()) { S.fatica = s.fatica.slice(); S.punta = (Array.isArray(s.punta) && s.punta.length === 7 && s.punta.every(x => x >= 0 && x < 1) ? s.punta : s.fatica).slice(); S.quando = s.quando; recupera(); }
   }
   const serializza = () => { recupera(); return { fatica: S.fatica.slice(), punta: S.punta.slice(), quando: S.quando }; };
-  return { daFisiologia, daMotore, pronto, scheda: apri, serie, rispondi, capisci, lingua, frase, fine, linea, avvia, serializza, effetti, stato: S };
+  return { daFisiologia, daMotore, pronto, scheda: apri, serie: daBottone, rispondi, prima, occupata, capisci, lingua, frase, fine, linea, avvia, serializza, effetti, stato: S };
 })();
 if (typeof window !== 'undefined') window.JoiLegame = JoiLegame;
 if (typeof module !== 'undefined' && module.exports) module.exports = JoiLegame;
