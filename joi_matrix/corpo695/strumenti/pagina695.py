@@ -2,7 +2,7 @@
 # Joi 6.9.5: dalla pagina della 6.9.4, i due corpi collegati: corpo fisiologico corretto, motore con energia e fatica, js/legame695.js. Il resto della pagina non cambia. GPL-3.0.
 # Uso: python3 pagina695.py <pagina 6.9.4> <uscita.html> <cartella del corpo fisiologico>      La pagina 6.9.4 si legge soltanto.
 # Nella cartella: joicorpo_pagina.js, risorse_corpo.js, corpo_variabili.json (omeostasi/strumenti/costruisci_corpo.sh).
-import sys, os, re, base64, gzip, mmap
+import sys, os, re, base64, gzip, json, mmap, struct
 QUI = os.path.dirname(os.path.abspath(__file__)); V = os.path.join(QUI, '..', '..'); sys.path.insert(0, os.path.join(V, 'moduli693', 'strumenti'))
 import pagina693 as P3
 LIMITE = 2147483647; leggi = lambda *p: open(os.path.join(V, *p), encoding='utf8').read(); una = P3.una
@@ -21,6 +21,12 @@ def blocchi(m, D):
         elif b'<' in v[:200] or id.endswith('html') and not re.fullmatch(rb'[A-Za-z0-9+/=\s]+', v[:400]): n = t; assert b'</script' not in t.replace(b'<\\/script', b'')
         else: n = base64.b64encode(t)
         B.append((i, j, n, id))
+    f = os.path.join(V, 'corpo695', 'dati', 'corpo.bin')
+    if os.path.exists(f):      # l'agente del sé riaddestrato sul corpo corretto, dentro il blocco dei pesi piccoli della 6.9.3
+        i, j, c = blocco(m, 'j693_pesi'); q = gzip.decompress(base64.b64decode(m[i:j])); k = struct.unpack('<I', q[:4])[0]; h = json.loads(q[4:4 + k]); P = {n: q[4 + k + a:4 + k + a + l] for n, (a, l) in h.items()}; assert c and list(P) == ['norme', 'iniziativa', 'corpo']
+        P['corpo'] = open(f, 'rb').read(); h, b = {}, b''
+        for n, v in P.items(): h[n] = [len(b), len(v)]; b += v + bytes(-len(v) % 4)
+        x = json.dumps(h).encode(); x += b' ' * (-len(x) % 4); B.append((i, j, gz(struct.pack('<I', len(x)) + x + b), 'j693_pesi'))
     i, j, c = blocco(m, 'j653_risorse'); B.append((i, j, r.encode(), 'j653_risorse')); return B
 TESTI = [
     ('<h1>🧬 Joi 6.9.4</h1>', '<h1>🧬 Joi 6.9.5</h1>'),

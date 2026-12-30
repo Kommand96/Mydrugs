@@ -71,7 +71,27 @@ consumo del lattato, sul dimezzamento a riposo di 21,5 ± 2,8 minuti (esce 22,8)
 | Respiro a 300 W | anidride carbonica quasi ferma | da 40 a 31–33 mmHg | **respira troppo** |
 | Ossigeno nel sangue sotto sforzo | resta 95–98% | scende a 90–93% | **scende troppo** |
 
-@TABELLE@
+I watt sono la potenza metabolica in più rispetto al riposo: uno squat continuo ne costa 60–90, una camminata circa 150.
+
+| Sforzo (15 min) | battito | gittata l/min | ventilazione l/min | CO₂ mmHg | ossigeno | lattato mmol/l | temperatura °C |
+|---|---|---|---|---|---|---|---|
+| riposo | 69 | 5,7 | 6,4 | 40,3 | 97% | 1,0 | 36,79 |
+| 50 W | 74 | 6,4 | 9,6 | 42,2 | 96% | 1,0 | 36,92 |
+| 100 W | 81 | 7,4 | 13,2 | 41,9 | 94% | 1,2 | 36,98 |
+| 200 W | 95 | 9,4 | 23,1 | 37,7 | 93% | 1,8 | 37,12 |
+| 300 W | 104 | 11,1 | 39,4 | 31,4 | 92% | 3,4 | 37,23 |
+
+**Il sé sul corpo corretto** (24 ore simulate, spinta media, più bassa è meglio). I pesi della 6.9.3 avevano imparato sul corpo con gli errori. Riaddestrati con lo stesso
+protocollo (24 ore, tre semi, scelta sulla giornata che parte alle 6), poi confronto su due orari di partenza mai usati, con la regola scritta prima: entrano solo se vincono in tutti e due.
+
+| Partenza | pesi 6.9.3 | pesi nuovi | sempre a riposo | a caso |
+|---|---|---|---|---|
+| 6:00 (usata per scegliere) | 2,55 | 2,01 | 3,22 | 3,52 |
+| 18:00 (mai usata) | 2,11 | **1,26** | – | – |
+| 0:00 (mai usata) | 2,27 | **1,29** | – | – |
+
+A caso, sul corpo vecchio, faceva 9,10: gli esercizi lo mandavano fuori scala. **Effetto da sapere:** il sé nuovo mangia, dorme e riposa meglio, ma in queste giornate non sceglie mai di camminare o correre,
+perché fra i suoi bisogni non c'è quello di muoversi. Il movimento scelto da sola quindi si vedrà di rado; quello chiesto a parole o dai bottoni funziona sempre.
 
 **Serie** (motore senza pagina): 25 squat riusciti, da 67 a 88 W, stanchezza massima 27%, 4,8 kJ; con la stanchezza ×3 si ferma da sola a 17 (squat) e a 9 (braccia di lato), senza cadere.
 

@@ -1,0 +1,26 @@
+[
+ {
+  "nome": "ricarica: la fatica resta, e recupera",
+  "passi": [
+   "fai 10 squat",
+   {
+    "js": "new Promise(r => { const t = Date.now(), i = setInterval(() => { if ((JoiLegame.stato.ultimo && !JoiLegame.stato.inMoto && Date.now() - JoiLegame.stato.comando > 3000) || Date.now() - t > 70000) { clearInterval(i); setTimeout(() => r([...document.querySelectorAll('#chat .msg.ai')].slice(-1)[0].firstChild.textContent), 700); } }, 200); })"
+   },
+   {
+    "js": "JoiLegame.linea()"
+   },
+   {
+    "attesa": "muscoli stanchi"
+   },
+   {
+    "ricarica": 1
+   },
+   {
+    "js": "JoiLegame.linea()"
+   },
+   {
+    "attesa": "muscoli"
+   }
+  ]
+ }
+]
