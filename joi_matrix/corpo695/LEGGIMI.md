@@ -20,7 +20,7 @@ muscoli (MuJoCo, C++) ──► joule, ritmo, gambe, postura ──► Physiomod
 | Motore | `joi65/worker_motore.js` | serie di ripetizioni, conto dei joule ogni 0,5 s, arresto da sola prima di cadere |
 | Fisiologia | `omeostasi/js/azioni.js`, `worker_omeostasi.js`, `omeostasi/rattoppi/physiomodel100_sforzo.diff` | paga i joule ricevuti (riserva con costante di 25 s, al massimo 300 W), anello del respiro, segni vitali |
 | Legame | `corpo695/js/legame695.js` | porta i numeri da un corpo all'altro, decide quando fermarsi, parla in sette lingue |
-| Scheda | `joi65/corpo.html` | segni vitali, barre della stanchezza, torace che respira, pelle che cambia, bottoni delle serie |
+| Scheda | `joi65/corpo.html` | segni vitali, barre della stanchezza, torace che respira, pelle che cambia, bottoni delle serie, e la chat: la scheda copre la pagina, e senza non si potrebbe scrivere «fermati» |
 | Pagina | `corpo695/strumenti/pagina695.py` | costruisce la 6.9.5 dalla 6.9.4 |
 
 L'energia non si crea e non si perde: i joule spesi dai muscoli sono gli stessi pagati dalla fisiologia (80 952 su 81 000 in
@@ -95,9 +95,9 @@ perché fra i suoi bisogni non c'è quello di muoversi. Il movimento scelto da s
 
 **Serie** (motore senza pagina): 25 squat riusciti, da 67 a 88 W, stanchezza massima 27%, 4,8 kJ; con la stanchezza ×3 si ferma da sola a 17 (squat) e a 9 (braccia di lato), senza cadere.
 
-**Nella pagina vera:** @PAGINA@
+**Nella pagina vera:** dopo 45 secondi di squat il battito passa da 69 a 77 e il respiro da 6 a 9 litri al minuto; una serie da 60 si ferma da sola a 23. 404 frasi: 0 delle 275 risposte protette cambiate rispetto alla 6.9.4, 15 delle altre 129 (varianti dello stesso tipo, stesse risposte giuste); scene 159 verifiche su 163 (tre rosse già nella 6.9.4, una è un'altra frase giusta che il controllo non prevedeva); scene del corpo 36 su 36 in sette lingue; ricarica con la stanchezza che resta e recupera; 0 errori della pagina.
 
-`prove/frasi695.js` (73 frasi in sette lingue, 13 sulla scelta della lingua) e `prove/sicurezza695.js` (26 casi con corpi finti) sono prove di funzionamento scritte da chi
+`prove/scene_corpo.json` (pagina vera), `prove/frasi695.js` (73 frasi in sette lingue, 15 sulla scelta della lingua) e `prove/sicurezza695.js` (26 casi con corpi finti) sono prove di funzionamento scritte da chi
 ha scritto il modulo, non misure cieche.
 
 ## Limiti
@@ -106,6 +106,7 @@ ha scritto il modulo, non misure cieche.
 - Non ci sono episodi di cammino o di corsa; per camminare servirebbe un controllore nuovo.
 - **Ipotesi non misurate:** che il lattato sopra 2 mmol/l renda più rapida la stanchezza (+10% per mmol/l), che con poco ossigeno ci si stanchi quanto più lentamente si recupera, le curve del rossore e del pallore bluastro (i colori vengono dall'ottica della 6.5, quanto usarne è a occhio), i parametri di fatica dell'anca (presi dal ginocchio).
 - Physiomodel è un corpo umano generico di circa 70 kg, quello fisico ne pesa 59: i joule passano senza riscalarli.
+- Il sé non ha un bisogno di muoversi, quindi con i pesi nuovi non sceglie quasi mai di camminare o correre. Un bisogno di movimento (chi sta fermo a lungo ha voglia di muoversi) è la proposta più naturale per dopo.
 - Con la scheda del corpo chiusa i muscoli recuperano ma il sé non muove niente: i suoi comportamenti restano numeri, come prima.
 - È una simulazione: Joi dice sempre che il corpo è simulato.
 
@@ -116,6 +117,8 @@ bash omeostasi/strumenti/costruisci_corpo.sh …                        # corpo 
 cd motore_c && EMSDK=… bash compila_wasm_pagina.sh <cartella MuJoCo>   # motore: wasm/joi_motore_pagina.js, già nel repository
 python3 corpo695/strumenti/pagina695.py <pagina 6.9.4> <uscita.html> <cartella del corpo>
 ```
+L'agente del sé è in `dati/corpo.bin`; si riaddestra con `CORPO=<cartella> node moduli693/prove/corpo693.js cpp <seme> 24 24 moduli693/dati/joimoduli693.js <uscita.bin>`.
+
 Prove: `prove/fisiologia695.js` (scenari di sforzo), `prove/lattato695.js` (dimezzamento), `prove/motore695.js` (test cieco e serie), `prove/frasi695.js`, `prove/sicurezza695.js`; per il sé `CORPO=<cartella> node moduli693/prove/corpo693.js …`.
 
 ## Fonti

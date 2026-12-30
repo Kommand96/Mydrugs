@@ -325,3 +325,15 @@ Aggiornato il 30/12/2026 (Joi 6.9.5) sul branch `claude/wizardly-volta-3v2388`; 
 - **Proposta, non richiesta:** una prova piccola con Grammatical Framework per costruire frasi che riprendano le parole dell'utente.
 - **Dati di prova consumati:** 14 chat di prova di Multi-Session Chat, seme 6940.
 - **Memoria del computer:** due pagine in `/dev/shm` più il browser (fino a 8,2 GB dopo sette lingue) superano i 16 GB; tenerne una sola. La ricarica della stessa scheda arriva a 10,7 GB: con pagina e parti in `/dev/shm` il sistema chiude il browser («Page crashed»), non è un errore della pagina.
+
+## Joi 6.9.5 (30/12/2026): i due corpi collegati
+- **Richiesta:** «Ok, ora bisogna collegare l'omeostasi al corpo fisico di Joi». Base: la 6.9.4.
+- **Pagina:** `Joi_6_9_5_due_corpi_gpl-3.0.html`, 2.039.774.061 byte, SHA-256 `edafe09e6f4f6f5b6eef39a597958aa1ecd8726fb5e074d8c8c30e8aa0b4b935`. Si ricostruisce con `python3 corpo695/strumenti/pagina695.py <pagina 6.9.4> <uscita> <cartella del corpo>`. Non pubblicata su Hugging Face: lo fa l'utente.
+- **Dove:** `corpo695/` (LEGGIMI con misure, limiti e fonti), `motore_c/joi_energia.cpp`, `omeostasi/js/`, `joi65/corpo.html`, `joi65/worker_motore.js`; sezione 28 di `joi65/README_6_5.md`.
+- **Che cosa c'è di nuovo:** i muscoli (MuJoCo) mandano i joule spesi alla fisiologia (Physiomodel), che li paga con cuore, respiro, zuccheri e calore; ossigeno e lattato decidono quanto in fretta i muscoli si stancano e recuperano; il torace respira, la pelle cambia colore. Joi fa serie di movimenti a parole in sette lingue, si ferma da sola prima di cadere e dice come si sente. Chat dentro la scheda del corpo.
+- **Errori della 6.5.3 corretti:** pompa muscolare al contrario, limite di 40 W (era un difetto), respiro che non seguiva lo sforzo, sforzo che non scaldava, lattato quasi mai consumato. A riposo il corpo è uguale a prima.
+- **Il sé:** riaddestrato sul corpo corretto; su due orari mai usati 1,26 e 1,29 contro 2,11 e 2,27 dei pesi della 6.9.3 (più basso è meglio). Non sceglie quasi mai di camminare o correre: fra i suoi bisogni non c'è quello di muoversi.
+- **Controlli sulla pagina definitiva:** 404 frasi: 0 delle 275 risposte protette cambiate rispetto alla 6.9.4, 15 delle altre 129 (varianti dello stesso tipo, stesse risposte giuste); scene 159 verifiche su 163 (tre rosse già nella 6.9.4, una è un'altra frase giusta che il controllo non prevedeva); scene del corpo 36 su 36 in sette lingue; ricarica con la stanchezza che resta e recupera; 0 errori della pagina.
+- **Punti aperti:** il battito sale circa la metà del vero sotto sforzo; a 300 W respira troppo e l'ossigeno scende al 92%; lattato smaltito troppo in fretta con recupero attivo; squat poco profondo, che stanca la schiena più delle cosce; nessun movimento di cammino o corsa.
+- **Proposte, non richieste:** un bisogno di muoversi fra quelli del sé; un controllore per camminare.
+- **Da sapere per le prove:** la scheda del corpo copre `#btnSend`: nelle prove si preme con `element.click()`, chi usa la pagina ha la casella dentro la scheda.
