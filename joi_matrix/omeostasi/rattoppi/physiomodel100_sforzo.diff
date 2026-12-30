@@ -49,6 +49,24 @@
  
        else
            // only aerobic metabolism
+@@ -29150,7 +29151,7 @@
+           Placement(transformation(extent={{-103,-80},{-83,-60}}),
+             iconTransformation(extent={{90,-70},{110,-50}})));
+         Physiomodel.Metabolism.CellularMetabolism
+-                           cellularMetabolism(LacFractionData={{10,0,0},{100,0.3,0}},
++                           cellularMetabolism(LacFractionData={{10,0,0},{15,0.055,0.0148},{45,0.5,0.008},{100,0.6,0}},
+           PO2OnAerobicFractionData=PO2OnAerobicFractionData)
+           annotation (Placement(transformation(extent={{60,-74},{90,-44}})));
+         NutrientDelivery fattyAcidsDelivery
+@@ -29269,7 +29270,7 @@
+             iconTransformation(extent={{90,-70},{110,-50}})));   //(conc(final displayUnit="mg/ml"), q(final displayUnit="mg/min"))
+         Physiomodel.Metabolism.CellularMetabolism
+                                  cellularMetabolism(
+-                                              LacFractionData={{10,0,0},{100,0.3,0}},
++                                              LacFractionData={{10,0,0},{15,0.055,0.0148},{45,0.5,0.008},{100,0.6,0}},
+           PO2OnAerobicFractionData=PO2OnAerobicFractionData)
+           annotation (Placement(transformation(extent={{60,-76},{92,-44}})));
+       Physiolibrary.Types.Constants.HeatFlowRateConst Posture_Cals(k(
 @@ -29334,6 +29335,7 @@
                extent={{-10,-10},{10,10}},
                rotation=270,
@@ -69,6 +87,42 @@
          connect(cellularMetabolism.Tissue_MetabolicH2ORate, H2OFromMetabolism)
            annotation (Line(
              points={{78.24,-75.68},{78.24,-73.84},{84,-73.84},{84,-80}},
+@@ -29569,7 +29568,7 @@
+             iconTransformation(extent={{90,-70},{110,-50}})));   //(conc(final  displayUnit="mg/ml"), q(final displayUnit="mg/min"))
+         Physiomodel.Metabolism.CellularMetabolism
+                                  cellularMetabolism(
+-                                              LacFractionData={{10,0,0},{100,0.3,0}},
++                                              LacFractionData={{10,0,0},{15,0.055,0.0148},{45,0.5,0.008},{100,0.6,0}},
+           GlycogenAvailability={{0,0,0},{5,1,0}},
+         PO2OnAerobicFractionData=PO2OnAerobicFractionData)
+           annotation (Placement(transformation(extent={{58,-72},{90,-40}})));
+@@ -29775,7 +29774,7 @@
+         extends Physiolibrary.Icons.Brain;
+         Physiomodel.Metabolism.CellularMetabolism
+                                 cellularMetabolism(
+-                                              LacFractionData={{10,0,0},{100,0.3,0}},
++                                              LacFractionData={{10,0,0},{15,0.055,0.0148},{45,0.5,0.008},{100,0.6,0}},
+             canBurnFattyAcids=false,
+         PO2OnAerobicFractionData=PO2OnAerobicFractionData)
+           annotation (Placement(transformation(extent={{59,-75},{90,-44}})));
+@@ -29965,7 +29964,7 @@
+           Placement(transformation(extent={{-103,-80},{-83,-60}}),
+             iconTransformation(extent={{90,-70},{110,-50}})));   //(conc(final displayUnit="mg/ml"), q(final displayUnit="mg/min"))
+         Physiomodel.Metabolism.CellularMetabolism
+-                           cellularMetabolism(LacFractionData={{10,0,0},{100,0.3,0}},
++                           cellularMetabolism(LacFractionData={{10,0,0},{15,0.055,0.0148},{45,0.5,0.008},{100,0.6,0}},
+           PO2OnAerobicFractionData=PO2OnAerobicFractionData)
+           annotation (Placement(transformation(extent={{60,-62},{90,-32}})));
+         NutrientDelivery fattyAcidsDelivery
+@@ -30120,7 +30119,7 @@
+           Placement(transformation(extent={{-103,-80},{-83,-60}}),
+             iconTransformation(extent={{90,-70},{110,-50}})));   //(conc(final displayUnit="mg/ml"), q(final displayUnit="mg/min"))
+         Physiomodel.Metabolism.CellularMetabolism
+-                           cellularMetabolism(LacFractionData={{10,0,0},{100,0.3,0}},
++                           cellularMetabolism(LacFractionData={{10,0,0},{15,0.055,0.0148},{45,0.5,0.008},{100,0.6,0}},
+         PO2OnAerobicFractionData=PO2OnAerobicFractionData,
+         Ratio(start=0.087))
+           annotation (Placement(transformation(extent={{62,-76},{92,-46}})));
 @@ -31770,11 +31769,7 @@
              points={{-34.2,-58},{-36,-58},{-36,-61},{-73,-61}},
              color={0,0,127},

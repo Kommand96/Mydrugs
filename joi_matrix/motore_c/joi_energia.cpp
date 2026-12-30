@@ -51,7 +51,7 @@ struct JoiEnergia {
   std::vector<double> massa, F0, MF, tetto; std::vector<int> reg, adr;
   double massa_tot = 0, affatica = 1, recupera = 1;
   double t = 0, E = 0, U = 0, Wp = 0, Wn = 0, A = 0, Ereg[JE_REGIONI] = {0}, bacino = 0;
-  double lento = 0, medio = 0; int alto = 0; double contrazioni = 0;
+  double T = 0, lento = 0, medio = 0, ultima = -1e9, ritmo = 0; int alto = 0;   // ritmo delle contrazioni: non si azzera fra una lettura e l'altra
 };
 
 extern "C" {
@@ -122,11 +122,15 @@ void je_osserva(JoiEnergia* e, const mjData* d, double dt) {
     e->tetto[j] = 1 - e->MF[j];
   }
   e->E += potenza * dt; e->A += att / e->massa_tot * dt; e->t += dt;
-  // contrazioni al secondo: quante volte la potenza risale sopra la propria media (con isteresi)
+  // contrazioni al secondo: ogni volta che la potenza risale sopra la propria media (6 s, con isteresi) se ne conta una;
+  // il ritmo e' l'inverso della pausa fra una e l'altra
   e->lento += (potenza - e->lento) * std::min(1.0, dt / 0.15);
-  e->medio = e->E / e->t;
-  if (!e->alto && e->lento > 1.2 * e->medio + 5) { e->alto = 1; e->contrazioni += 1; }
-  else if (e->alto && e->lento < 0.9 * e->medio) e->alto = 0;
+  e->T += dt; e->medio += (potenza - e->medio) * std::min(1.0, dt / 6.0);
+  if (!e->alto && e->lento > 1.15 * e->medio + 3) {
+    double pausa = e->T - e->ultima, r = pausa > 6 ? 0.4 : 1 / std::max(0.2, pausa);
+    e->ritmo = e->ritmo > 0 ? 0.5 * (e->ritmo + r) : r; e->ultima = e->T; e->alto = 1;
+  } else if (e->alto && e->lento < 0.95 * e->medio) e->alto = 0;
+  if (e->T - e->ultima > 6) e->ritmo = 0;
   e->bacino = d->xpos[3 * p->pelvi + 2];
 }
 
@@ -137,14 +141,14 @@ void je_recupera(JoiEnergia* e, double s, double re) {
   }
 }
 void je_azzera_conti(JoiEnergia* e) {
-  e->t = e->E = e->U = e->Wp = e->Wn = e->A = e->contrazioni = 0; std::fill(e->Ereg, e->Ereg + JE_REGIONI, 0.0); e->lento = e->medio = 0; e->alto = 0;
+  e->t = e->E = e->U = e->Wp = e->Wn = e->A = 0; std::fill(e->Ereg, e->Ereg + JE_REGIONI, 0.0);
 }
 void je_metti_fatica(JoiEnergia* e, const double* r) {
   for (size_t j = 0; j < e->MF.size(); j++) { e->MF[j] = std::min(0.99, std::max(0.0, r[e->reg[j]])); e->tetto[j] = 1 - e->MF[j]; }
 }
 void je_leggi(const JoiEnergia* e, double* u) {
   double t = e->t > 0 ? e->t : 1; std::fill(u, u + JE_USCITE, 0.0);
-  u[0] = e->t; u[1] = e->E / t; u[2] = e->U / t; u[3] = e->Wp / t; u[4] = e->Wn / t; u[5] = e->massa_tot; u[6] = e->A / t; u[7] = e->contrazioni / t;
+  u[0] = e->t; u[1] = e->E / t; u[2] = e->U / t; u[3] = e->Wp / t; u[4] = e->Wn / t; u[5] = e->massa_tot; u[6] = e->A / t; u[7] = e->ritmo;
   double peso[JE_REGIONI] = {0};
   for (size_t j = 0; j < e->MF.size(); j++) {
     // la fatica di una regione conta di piu' nei muscoli grossi

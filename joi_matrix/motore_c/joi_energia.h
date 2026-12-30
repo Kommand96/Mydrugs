@@ -21,7 +21,7 @@ void je_fisiologia(JoiEnergia* e, double affatica, double recupera);  // fattori
 const double* je_tetto(const JoiEnergia* e);                       // 1 - MF, un valore per muscolo
 void je_azzera_conti(JoiEnergia* e);
 // 0 secondi, 1 W metabolici sopra il riposo (Bhargava), 2 W (Umberger), 3 W di lavoro positivo,
-// 4 W di lavoro negativo, 5 massa muscolare, 6 attivazione media pesata, 7 contrazioni al secondo,
+// 4 W di lavoro negativo, 5 massa muscolare, 6 attivazione media pesata, 7 ritmo delle contrazioni (al secondo),
 // 8..14 fatica per regione (0..1), 15..21 W per regione, 22 fatica massima, 23 altezza del bacino
 void je_leggi(const JoiEnergia* e, double* uscita);
 void je_metti_fatica(JoiEnergia* e, const double* regioni);

@@ -20,9 +20,28 @@ let corpo = null, agire = null, agente = null, se = null;
 let PASSO = 1, DECISIONE = 600, RECUPERO = 60, BATTITO = 10;
 let corre = false, tReale0 = 0, tSim0 = 0, prossimaDecisione = 0, ultimoBattito = 0;
 let zPrima = null, azionePrima = 0, statoBrain = null;
+let mossoFinoA = -1, disturbato = false;   // 6.9.5: movimento del corpo fisico
 const canale = new MessageChannel();
 canale.port1.onmessage = () => ciclo();
 const prossimo = () => canale.port2.postMessage(0);
+
+// 6.9.5: i segni vitali che il corpo fisico fa vedere e che regolano la fatica dei muscoli
+const VITALI = {
+  battito: ['busConnector.HeartVentricleRate', 60], gittata: ['busConnector.CardiacOutput', 6e4], pressione: ['busConnector.SystemicArtys_Pressure', 1 / 133.322],
+  ventilazione: ['busConnector.BreathingTotalVentilation', 6e4], respiri: ['busConnector.RespiratoryCenter_RespRate', 60],
+  temperatura: ['busConnector.rightHeart_T', 1, -273.15], tMuscolo: ['busConnector.skeletalMuscle_T', 1, -273.15], tPelle: ['busConnector.skin_T', 1, -273.15],
+  lattato: ['busConnector.skeletalMuscle_cLactate', 1], sO2: ['busConnector.O2Artys_sO2', 1], sO2muscolo: ['busConnector.skeletalMuscle_sO2', 1],
+  pCO2: ['busConnector.CO2Artys_pCO2', 1 / 133.322], glicemia: ['busConnector.Glucose', 1], pelle: ['busConnector.skin_BloodFlow', 6e4], sudore: ['busConnector.SweatGland_H2ORate', 1]
+};
+let vrVitali = null, vitaliRiposo = null;
+function vitali() {
+  if (!corpo) return null;
+  const n = Object.keys(VITALI).filter(k => corpo.mappa[VITALI[k][0]]);
+  if (!vrVitali) vrVitali = n.map(k => corpo.vr(VITALI[k][0]));
+  const x = corpo.leggiBlocco(vrVitali), o = {};
+  n.forEach((k, i) => { o[k] = x[i] * VITALI[k][1] + (VITALI[k][2] || 0); });
+  return o;
+}
 
 function rapporto(tipo, extra) {
   const grezzi = se ? se.osserva({ sonno: agire.stanchezzaSonno }) : null;
@@ -38,7 +57,9 @@ function rapporto(tipo, extra) {
     z: z ? Array.from(z) : null,
     spinta: z && agente ? agente.spinta(z) : null,
     J: z && agente ? agente.J.avanti(z) : null,
-    passiFalliti: corpo ? corpo.passiFalliti : 0
+    passiFalliti: corpo ? corpo.passiFalliti : 0,
+    vitali: vitali(), vitaliRiposo,
+    sforzo: agire ? { watt: agire.comandi.ora.wattMoto, riserva: agire.sforzo.riserva, mosso: agire.mosso } : null
   }, extra || {}));
 }
 
@@ -46,10 +67,13 @@ function unPasso() {
   const ok = agire.passo(PASSO);
   se.passo(PASSO);
   if (!ok) { corre = false; rapporto('errore', { messaggio: corpo.ultimoErrore }); return false; }
-  if (corpo.tempo >= prossimaDecisione) { decidi(); prossimaDecisione = corpo.tempo + DECISIONE; }
+  if (corpo.tempo >= prossimaDecisione) { decidi(); prossimaDecisione = corpo.tempo + DECISIONE; ultimoBattito = corpo.tempo; }
   // Fra una decisione e l'altra passano dieci minuti: un battito ogni BATTITO secondi tiene viva
   // la pagina senza costare niente (e' solo una lettura di dieci variabili).
-  else if (BATTITO && corpo.tempo - ultimoBattito >= BATTITO) { ultimoBattito = corpo.tempo; rapporto('battito'); }
+  // Sotto sforzo, e nei cinque minuti dopo, il battito e' ogni 2 s: il cuore e il respiro si vedono.
+  if (agire.mosso) mossoFinoA = corpo.tempo + 300;
+  const ogni = corpo.tempo < mossoFinoA ? Math.min(2, BATTITO) : BATTITO;
+  if (BATTITO && corpo.tempo - ultimoBattito >= ogni) { ultimoBattito = corpo.tempo; rapporto('battito'); }
   return true;
 }
 
@@ -62,13 +86,16 @@ function decidi() {
   const erroriSe = se.impara(z);
   // 2. l'agente impara la transizione vera (il corpo e' Physiomodel, non Net_f)
   let appreso = null;
-  if (zPrima) appreso = agente.impara(zPrima, azionePrima, z);
+  // 6.9.5: se nel frattempo il corpo fisico si e' mosso su richiesta, la transizione non e' merito dell'azione
+  if (zPrima && !disturbato) appreso = agente.impara(zPrima, azionePrima, z);
+  disturbato = false;
   // 3. allostasi: il se' prevede il prossimo z e sposta set point e pesi
   const deriva = se.prevedi(statoBrain, z, agire.azione, agire.stanchezzaSonno);
   se.allostasi(deriva, z);
   se.aggiornaAgente(agente);
   // 4. l'agente sceglie il comportamento successivo
   const scelta = agente.scegli(z);
+  agire.esegue = false;            // lo ridira' la pagina, se il corpo fisico fa anche questo
   agire.fai(scelta.azione);
 
   zPrima = z; azionePrima = scelta.azione;
@@ -117,7 +144,8 @@ onmessage = async (e) => {
       // Riscaldamento: Physiomodel a t = 0 non e' a regime (la saturazione arteriosa parte da
       // 0,872 e in dieci minuti arriva a 0,970). I riferimenti del se' si prendono dopo.
       const riscaldamento = m.riscaldamento === undefined ? 600 : m.riscaldamento;
-      for (let i = 0; i < riscaldamento; i++) if (!corpo.passo(1)) break;
+      for (let i = 0; i < riscaldamento; i++) { agire.respiro.passo(1); if (!corpo.passo(1)) break; }   // 6.9.5: con l'anello del respiro
+      vitaliRiposo = vitali();
       se = new JoiSe.SeOmeostatico(corpo, { dBrain: m.dBrain || 0, nAzioni: agire.nomi.length });
       se.azzeraRiferimenti();
       agente = new JoiCTCS.AgenteCTCS({
@@ -143,6 +171,10 @@ onmessage = async (e) => {
       statoBrain = m.stato;
     } else if (m.tipo === 'predisponi') {          // il se' muove i guadagni di Physiomodel
       se.predisponi(m.valori || {});
+    } else if (m.tipo === 'sforzo') {              // 6.9.5: joule misurati sul corpo fisico
+      if (agire) { if (!agire.esegue) disturbato = true; agire.muovi(m); }
+    } else if (m.tipo === 'esegue') {              // 6.9.5: il comportamento scelto lo fa il corpo fisico
+      if (agire) { agire.esegue = !!m.si; if (m.si) agire.mosso = true; }
     } else if (m.tipo === 'stato') {
       rapporto('stato', { agente: m.pesi ? agente.stato() : null, se: se.rapporto() });
     }

@@ -3,6 +3,28 @@
 // stesso Blob. Il ciclo è quello del test cieco: joi_passo = 10 ms di comando, cinque passi di fisica da 2 ms.
 'use strict';
 let W = null, nb = 0, corre = false, mus = null, actadr = null, episodio = -1, tReale0 = 0, tSim0 = 0;
+// Joi 6.9.5: energia, fatica e ripetizioni. Il motore misura quanto spende ogni muscolo (Bhargava 2004) e quanto è stanco (3CC-r);
+// qui si contano le ripetizioni, si manda l'energia a chi la deve pagare (il corpo fisiologico) e ci si ferma prima di cadere.
+const PIEDI_CALCOLATI = 32.1, PIEDI_MISURATI = 10;   // stare in piedi: watt sopra il riposo nel modello e nelle persone (Saeidifard 2018); si toglie solo la differenza, i movimenti restano come sono
+const TROPPO = 1.3, TROPPO_STANCO = 0.55;            // ripetizione che costa il 30% più della prima, o un muscolo stanco oltre il 55%: tarati sulle cadute con la fatica accelerata (prove/fatica695)
+let serie = null, tEnergia = 0, tFermo = 0, recupera = 1, J = 0;
+const REG = 7, num = (p, n) => Array.from(W.HEAPF64.subarray(p >> 3, (p >> 3) + n));
+function energia(extra) {
+  const e = num(W._jp_energia(), 32); if (!(e[0] > 0)) return null;
+  const netto = Math.max(0, e[1] - (PIEDI_CALCOLATI - PIEDI_MISURATI)), m = { tipo: 'energia', dt: e[0], W: netto, J: netto * e[0], umberger: e[2], positivo: e[3], negativo: e[4], attivazione: e[6], hz: e[7],
+    fatica: e.slice(8, 8 + REG), regioni: e.slice(15, 15 + REG), massima: e[22], bacino: e[23] };
+  J += m.J; if (serie) serie.J += m.J; postMessage(Object.assign(m, extra || {})); return m;
+}
+function giro(t) {        // una ripetizione è finita
+  const s = serie, m = energia({ giro: s.fatte + 1 }); s.fatte++; s.prossimo += s.periodo;
+  const w = (s.J - s.Jprima) / s.periodo; s.Jprima = s.J; if (s.fatte === 2 || s.fatte === 1) s.primo = s.primo ? Math.min(s.primo, w) : w; s.ultimo = w;
+  const stanca = s.fatte >= 2 && (w > TROPPO * s.primo + 5 || (m && m.massima > TROPPO_STANCO));
+  if (s.fatte < s.n && (stanca || s.smetti)) { s.motivo = stanca ? 'stanca' : s.smetti; s.finita = true; W._jp_smetti(t); }
+}
+setInterval(() => {      // da ferma i muscoli recuperano; lo si dice ogni due secondi finché serve
+  if (!W || corre || episodio < 0 || !tFermo) return; const ora = performance.now(), s = (ora - tFermo) / 1000; tFermo = ora; W._jp_recupera(s, recupera);
+  const p = W._jp_energia(); if (!p) return; const e = num(p, 32); if (e[22] > 0.01) postMessage({ tipo: 'riposo', fatica: e.slice(8, 8 + REG), massima: e[22] });
+}, 2000);
 const canale = new MessageChannel();
 canale.port1.onmessage = () => ciclo();
 const prossimo = () => canale.port2.postMessage(0);
@@ -26,9 +48,15 @@ function ciclo() {
   if (!corre) return;
   const t0 = performance.now();
   let continua = 1;
-  do { continua = W._jp_passo(); } while (continua && performance.now() - t0 < 14);
+  do {
+    continua = W._jp_passo(); const t = W._jp_tempo();
+    if (serie && !serie.finita && t >= serie.prossimo - 1e-6) giro(t); else if (t - tEnergia >= 0.5) energia(); else continue; tEnergia = t;
+  } while (continua && performance.now() - t0 < 14);
   posa('posa');
-  if (!continua) { corre = false; postMessage({ tipo: 'fine', episodio, esito: esito() }); return; }
+  if (!continua) {
+    corre = false; energia(); tFermo = performance.now(); const s = serie; serie = null;
+    postMessage({ tipo: 'fine', episodio, esito: esito(), J, serie: s && { fatte: s.fatte, volute: s.n, motivo: s.motivo || null, primo: s.primo, ultimo: s.ultimo } }); return;
+  }
   prossimo();
 }
 onmessage = async ev => {
@@ -55,11 +83,20 @@ onmessage = async ev => {
       postMessage({ tipo: 'pronto', nb, muscoli: mus, ms: performance.now() - t0, durata: W._jp_durata(), info });
       posa('posa');
     } else if (m.cmd === 'avvia') {
-      episodio = m.i; W._jp_avvia(m.i);
+      if (tFermo) W._jp_recupera((performance.now() - tFermo) / 1000, recupera); episodio = m.i;
+      const g = m.serie; serie = g ? { n: g.n, da: g.da, periodo: g.periodo, prossimo: g.da + g.periodo, fatte: 0, J: 0, Jprima: 0, primo: 0, ultimo: 0 } : null;
+      if (g) W._jp_avvia_giri(m.i, g.da, g.periodo, g.da + g.n * g.periodo + (g.coda || 0)); else W._jp_avvia(m.i);
+      J = 0; tEnergia = 0;
       tReale0 = performance.now(); tSim0 = W._jp_tempo();
       corre = true; posa('posa'); prossimo();
     } else if (m.cmd === 'spinta') {
       W._jp_spinta(m.fx, m.fy, m.dur);
+    } else if (m.cmd === 'smetti') {          // alla fine della ripetizione in corso
+      if (serie) serie.smetti = m.motivo || 'fermata';
+    } else if (m.cmd === 'fisiologia') {      // dal corpo fisiologico: quanto in fretta ci si stanca e si recupera
+      recupera = m.recupera; if (W) W._jp_fisiologia(m.affatica, m.recupera);
+    } else if (m.cmd === 'fatica') {          // la fatica rimasta dall'ultima volta, per regione
+      const p = W._jp_posto_fatica() >> 3; m.regioni.forEach((x, i) => { W.HEAPF64[p + i] = x; }); W._jp_metti_fatica(); tFermo = performance.now();
     } else if (m.cmd === 'ferma') {
       corre = false;
     }

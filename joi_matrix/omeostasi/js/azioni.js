@@ -52,19 +52,23 @@
     proteine:          { variabile: 'nutrientsAndMetabolism.GILumen.DietGoalNutrition_Protein.k', riposo: null, min: 0, max: null, pendenza: null, scalaMax: 4, tempoRampa: 30 },
 
     // muoversi --------------------------------------------------------------------------------------
-    // Limiti tarati sul corpo vero, con una scansione a dose crescente (prove/scansione_esercizio):
-    // MotionWatts (le calorie di movimento che vanno al muscolo scheletrico) oltre i 40 W fa perdere
-    // il controllo al metabolismo di Physiomodel — a 60 W, in mezz'ora, la glicemia arriva a 139
-    // mmol/l e l'osmolarita' a 348: non e' fisiologia, e' il modello che scappa. Sotto i 40 W la
-    // risposta e' quella giusta (frequenza e pressione su, pH e saturazione giu', in proporzione).
-    // TotalWatts regge bene fino a 400 W. Il solo ritmo delle contrazioni, senza watt, non muove
-    // nulla: e' un ingresso che Physiomodel usa solo insieme agli altri.
+    // MotionWatts e TotalWatts sono la stessa grandezza: la potenza metabolica in piu' rispetto al
+    // riposo. Tutte le curve di Physiomodel che la leggono (ventilazione, flusso ai muscoli, simpatico)
+    // hanno l'ascissa fra 0 e 1000 W di potenza totale. Fino alla 6.9.4 qui c'era un limite di 40 W
+    // «oltre i quali il modello scappa» (glicemia a 139 mmol/l): non era un limite, era un difetto di
+    // Physiomodel 1.0.0 (i watt del glicogeno usati come moli al secondo), corretto nella 6.9.5 con altri
+    // tre (rattoppi/physiomodel100_sforzo.diff). Il limite di adesso, 300 W, e' quello fin dove il corpo
+    // e' stato controllato: a 400 W iperventila e in mezz'ora il solutore si ferma.
+    // Il solo ritmo delle contrazioni, senza watt, non muove nulla.
     contrazioni:       { variabile: 'setup.az_Exercise_Metabolism_ContractionRate', riposo: 0,     min: 0,      max: 3,      pendenza: 0.03 },
-    wattMoto:          { variabile: 'setup.az_Exercise_Metabolism_MotionWatts',     riposo: 0,     min: 0,      max: 40,     pendenza: 0.4 },
-    wattTotali:        { variabile: 'setup.az_ExerciseMetabolism_TotalWatts',       riposo: 0,     min: 0,      max: 400,    pendenza: 4 },
+    wattMoto:          { variabile: 'setup.az_Exercise_Metabolism_MotionWatts',     riposo: 0,     min: 0,      max: 300,    pendenza: 4 },
+    wattTotali:        { variabile: 'setup.az_ExerciseMetabolism_TotalWatts',       riposo: 0,     min: 0,      max: 300,    pendenza: 4 },
     // 1 = nessuna pompa muscolare nelle gambe (riposo); camminando le valvole scaricano le vene.
     pompaGambe:        { variabile: 'setup.az_LegMusclePump_Effect',     riposo: 1,                 min: 0.1,    max: 1,      pendenza: 0.01 },
-    pompaEsercizio:    { variabile: 'az_PompaMuscolare',                 riposo: 1,                 min: 0.1,    max: 1,      pendenza: 0.01 },
+    // Questa invece va SOPRA 1: moltiplica la colonna che spinge il sangue delle vene verso l'alto. Fino alla
+    // 6.9.4 camminando scendeva a 0,5 (al contrario): a 150 W il lattato saliva a 3,9 mmol/l invece di 1,2, e
+    // a 300 W il corpo collassava in cinque minuti. Misurato nella 6.9.5 (corpo695/LEGGIMI.md).
+    pompaEsercizio:    { variabile: 'az_PompaMuscolare',                 riposo: 1,                 min: 1,      max: 2,      pendenza: 0.01 },
 
     // postura: 0 sdraiata, 0,5 seduta, 1 in piedi --------------------------------------------------
     postAltoArt:  { variabile: 'water.waterProperties.hydrostatics.UpperTorsoHydrostatics.artyFractGz[Physiomodel.Water.Hydrostatics.Posture.SteadyState]',  riposo: 1.76947,     min: -1, max: 2, pendenza: 0.02 },
@@ -105,11 +109,53 @@
     { nome: 'mangiare_proteine',    postura: 0.5, fattori: { proteine: 3 } },
     { nome: 'mangiare_grassi',      postura: 0.5, fattori: { grassi: 3 } },
     { nome: 'bere',      postura: 0.5, fattori: { acqua: 12, sale: 2 } },
-    { nome: 'camminare', postura: 1.0, canali: { contrazioni: 1.0, wattMoto: 20, wattTotali: 150, pompaGambe: 0.35, pompaEsercizio: 0.5 } },
-    { nome: 'correre',   postura: 1.0, canali: { contrazioni: 2.0, wattMoto: 35, wattTotali: 300, pompaGambe: 0.25, pompaEsercizio: 0.3 } },
+    { nome: 'camminare', postura: 1.0, canali: { contrazioni: 1.0, wattMoto: 150, wattTotali: 150, pompaGambe: 0.35, pompaEsercizio: 1.5 } },
+    { nome: 'correre',   postura: 1.0, canali: { contrazioni: 2.0, wattMoto: 300, wattTotali: 300, pompaGambe: 0.25, pompaEsercizio: 1.7 } },
     { nome: 'coprirsi',  postura: 0.5, canali: { temperaturaAria: +3, temperaturaPelle: +3 }, relativo: true },
     { nome: 'scoprirsi', postura: 0.5, canali: { temperaturaAria: -3, temperaturaPelle: -3 }, relativo: true }
   ];
+
+  // --- l'anello del respiro -------------------------------------------------------------------------
+  //
+  // In Physiomodel 1.0.0 l'anello e' aperto: la spinta calcolata dai chemiocettori e dal movimento
+  // (afferentPath.TotalDrive) non arriva ai muscoli del respiro, che ricevono sempre 1. Chiuderlo dentro
+  // il modello fa fallire l'inizializzazione (il sistema della CO2 parte lontano dall'equilibrio); si
+  // chiude da qui, a corpo caldo, con il ritardo di TAU secondi della risposta centrale.
+  const SPINTA_LETTA = 'gases.ventilation.respiratoryNeuralDrive2_1.afferentPath.TotalDrive';
+  const SPINTA_SCRITTA = 'gases.ventilation.respiratoryNeuralDrive2_1.spintaRespiro';
+  class Respiro {
+    constructor(corpo, { tau = 5, da = 60 } = {}) {
+      this.corpo = corpo; this.tau = tau; this.da = da; this.spinta = 1; this.scritta = 1;
+      this.c_e = !!(corpo.mappa[SPINTA_LETTA] && corpo.mappa[SPINTA_SCRITTA]);   // i corpi fino alla 6.9.4 non ce l'hanno
+      if (this.c_e) { this.l = corpo.vr(SPINTA_LETTA); this.s = corpo.vr(SPINTA_SCRITTA); }
+    }
+    passo(dt) {
+      if (!this.c_e || this.corpo.tempo < this.da) return;
+      this.spinta += (this.corpo.leggiVR(this.l) - this.spinta) * Math.min(1, dt / this.tau);
+      if (Math.abs(this.spinta - this.scritta) > 0.002 * this.scritta) { this.corpo.scriviVR(this.s, this.spinta); this.scritta = this.spinta; }
+    }
+  }
+
+  // --- lo sforzo misurato sul corpo fisico (6.9.5) -----------------------------------------------------
+  //
+  // Il motore dei muscoli (motore_c/joi_energia.cpp) manda i joule metabolici spesi in piu' del riposo. Il
+  // corpo fisiologico non li paga nello stesso istante: prima li anticipa la fosfocreatina, poi l'ossigeno
+  // sale con una costante di tempo di circa 25 s (la cinetica del VO2). La riserva fa questo, e fa anche
+  // tornare i conti quando il corpo simulato gira piu' lento del tempo vero: conta l'energia, non i watt.
+  class Sforzo {
+    constructor({ tau = 25, massimo = 300, coda = 20 } = {}) {
+      this.tau = tau; this.massimo = massimo; this.coda = coda;
+      this.riserva = 0; this.hz = 0; this.gambe = 0; this.postura = 1; this.silenzio = Infinity;
+      this.entrati = 0; this.pagati = 0;                 // i conti, per le prove: joule
+    }
+    aggiungi({ J = 0, hz = 0, gambe = 0, postura = 1 }) {
+      J = Math.max(0, +J || 0); this.riserva += J; this.entrati += J;
+      this.hz = +hz || 0; this.gambe = +gambe || 0; this.postura = postura; this.silenzio = 0;
+    }
+    get attivo() { return this.silenzio < this.coda || this.riserva > 50; }
+    get watt() { return Math.min(this.massimo, this.riserva / this.tau); }
+    paga(w, dt) { const j = Math.min(this.riserva, w * dt); this.riserva -= j; this.pagati += j; this.silenzio += dt; }
+  }
 
   // --- il corpo che agisce -------------------------------------------------------------------------
   class CorpoCheAgisce {
@@ -135,6 +181,10 @@
       this.azione = 0;
       this.dormendo = false;
       this.stanchezzaSonno = 0;   // 0..1, vedi piu' sotto
+      this.respiro = new Respiro(corpo);
+      this.sforzo = new Sforzo();
+      this.mosso = false;         // il corpo fisico si sta muovendo (o ha appena finito)
+      this.esegue = false;        // il comportamento scelto lo sta facendo il corpo fisico: i watt sono quelli misurati
     }
 
     get nomi() { return this.comportamenti.map(c => c.nome); }
@@ -155,9 +205,35 @@
         this.comandi.punta(k, c.relativo ? this.canali[k].riposo + c.canali[k] : c.canali[k]);
     }
 
+    // Joule e ritmo misurati sul corpo fisico. Chi si muove non dorme.
+    muovi(m) {
+      if (this.dormendo) this.fai(0);
+      this.sforzo.aggiungi(m);
+      this.mosso = true;
+    }
+
+    // Finche' il corpo fisico si muove, watt, ritmo, pompa e postura sono i suoi e non quelli presunti dal comportamento.
+    _segui() {
+      const s = this.sforzo;
+      if (!s.attivo && !this.esegue) { this.mosso = false; this.fai(this.azione); return; }
+      if (s.attivo) this.dormendo = false;
+      // La pompa si ferma con le gambe; i vasi del muscolo invece restano aperti finche' c'e' debito da pagare
+      // (iperemia dopo lo sforzo), quindi il ritmo resta quello dell'ultima misura.
+      const w = s.watt, fermo = s.silenzio > 3, hz = fermo && w < 5 ? 0 : s.hz;
+      const pompa = fermo ? 0 : Math.min(1, hz) * Math.min(1, s.gambe / 60);   // le vene delle gambe si svuotano se le gambe lavorano, a ogni contrazione
+      this.comandi.punta('wattMoto', w); this.comandi.punta('wattTotali', w);
+      this.comandi.punta('contrazioni', hz);
+      this.comandi.punta('pompaGambe', 1 - 0.65 * pompa); this.comandi.punta('pompaEsercizio', 1 + 0.5 * pompa);
+      const fr = frazioniPostura(s.postura);
+      for (const k in fr) this.comandi.punta(k, fr[k]);
+    }
+
     // Un passo di dt secondi: muove le rampe, poi fa avanzare il corpo.
     passo(dt) {
+      if (this.mosso) this._segui();
       this.comandi.applica(dt);
+      if (this.mosso) this.sforzo.paga(this.comandi.ora.wattMoto, dt);
+      this.respiro.passo(dt);
       const ok = this.corpo.passo(dt);
       // La stanchezza da sonno non sta in Physiomodel, che non ha sonno: la aggiungiamo noi, con i
       // tempi di CTCS-HRRL (sveglia 16 ore per arrivare a 1, sonno 8 ore per tornare a 0). E' l'unica
@@ -202,7 +278,7 @@
     }
   }
 
-  radice.JoiAzioni = { CANALI, COMPORTAMENTI, POSTURE, frazioniPostura, CorpoCheAgisce, Ambiente };
+  radice.JoiAzioni = { CANALI, COMPORTAMENTI, POSTURE, frazioniPostura, CorpoCheAgisce, Ambiente, Respiro, Sforzo };
 
 })(typeof self !== 'undefined' ? self : globalThis);
 
