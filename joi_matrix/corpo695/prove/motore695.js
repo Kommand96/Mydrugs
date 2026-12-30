@@ -20,7 +20,7 @@ const ab = f => { const b = fs.readFileSync(f); return b.buffer.slice(b.byteOffs
   } else {
     const [i, da, periodo, q, aff] = a.map(Number); if (aff) manda({ cmd: 'fisiologia', affatica: aff, recupera: 1 });
     p = aspetta('fine'); manda({ cmd: 'avvia', i, serie: { da, periodo, n: q } }); const f = await p, G = L.filter(m => m.giro);
-    console.log(process.argv[3], f.esito.caduta ? 'CADE ' + f.esito.durata.toFixed(2) : 'in piedi', JSON.stringify(f.serie), 'J', f.J.toFixed(0), f.esito.tempo_reale.toFixed(2) + '×', 'hz', G.length && (G.reduce((s, m) => s + m.hz, 0) / G.length).toFixed(2), 'fatica', G.map(m => m.massima.toFixed(2)).join(' '), 'regioni', (G.length ? G[G.length - 1].fatica : []).map(x => x.toFixed(2)).join(' '));
+    console.log(process.argv[3], f.esito.caduta ? 'CADE ' + f.esito.durata.toFixed(2) : 'in piedi', JSON.stringify(f.serie), 'J', f.J.toFixed(0), f.esito.tempo_reale.toFixed(2) + '×', 'hz', G.length && (G.reduce((s, m) => s + m.hz, 0) / G.length).toFixed(2), 'fatica', G.map(m => m.massima.toFixed(2)).join(' '), 'regioni', (G.length ? G[G.length - 1].punta : []).map(x => x.toFixed(2)).join(' '));
   }
   process.exit(0);
 })().catch(e => { console.log('ERRORE', e); process.exit(1); });

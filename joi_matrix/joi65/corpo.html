@@ -23,6 +23,13 @@
   #misure { margin-top: 6px; font-family: ui-monospace, monospace; font-size: 11.5px; color: #c9ced6; white-space: pre-line; }
   #muscoli { margin-top: 6px; font-size: 11.5px; }
   .barra { height: 5px; background: #d3a06c; border-radius: 3px; }
+  /* 6.9.5: i segni vitali, dal corpo fisiologico */
+  #segni { position: absolute; right: 8px; top: 8px; width: 214px; background: rgba(18,20,24,.84); padding: 8px 11px; border-radius: 8px; font-size: 12px; }
+  #segni h2 { font-size: 13px; margin: 0 0 4px; }
+  #segni table { width: 100%; border-collapse: collapse; } #segni td { padding: 1px 0; } #segni td:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+  #segni .f { height: 5px; background: #2a2f38; border-radius: 3px; overflow: hidden; } #segni .f div { height: 100%; background: #7fb685; }
+  #nota { margin-top: 6px; color: #aeb5c0; font-size: 11.5px; }
+  @media (max-width: 620px) { #segni { top: auto; bottom: 8px; width: 170px; font-size: 11px; } }
 </style>
 </head>
 <body>
@@ -35,12 +42,15 @@
   <p>Trascina per girare intorno, rotella per avvicinarti.</p>
   <div class="gruppo">Movimenti (gli episodi del test cieco)</div>
   <div id="movimenti"></div>
+  <div class="gruppo">Serie (si ferma da sola quando è stanca)</div>
+  <div id="serie"></div>
   <div class="gruppo">In piedi e spinte sul torace (90 N per 0,12 s, come nel test)</div>
   <div id="spinte"></div>
   <div id="stato">caricamento…</div>
   <div id="misure"></div>
   <div id="muscoli"></div>
 </div>
+<div id="segni"><h2>Il corpo fisiologico</h2><div id="vitali">si sta accendendo…</div><div id="nota"></div></div>
 <script>
 'use strict';
 const J = parent.Joi65;
@@ -130,7 +140,7 @@ float ombra(vec3 p, vec3 n) {
 const FS_PELLE = `#version 300 es
 precision highp float;
 in vec3 vP; in vec3 vN; in vec2 vT;
-uniform sampler2D uTex; uniform vec3 uCam; uniform int uCapelli;
+uniform sampler2D uTex; uniform vec3 uCam; uniform int uCapelli; uniform vec3 uTinta;
 ${OMBRA_GLSL}
 out vec4 o;
 float ggx(vec3 N, vec3 V, vec3 L, float a) {
@@ -139,7 +149,7 @@ float ggx(vec3 N, vec3 V, vec3 L, float a) {
   return a2 / (3.14159 * d * d) * nl / (nl * (1.0 - k) + k) / (nv * (1.0 - k) + k) * (0.028 + 0.972 * pow(1.0 - vh, 5.0)) / 4.0;
 }
 void main() {
-  vec3 alb = texture(uTex, vT).rgb;
+  vec3 alb = texture(uTex, vT).rgb; if (uCapelli == 0) alb *= uTinta;   // 6.9.5: il colore del sangue nella pelle
   vec3 N = normalize(vN); if (!gl_FrontFacing) N = -N;
   vec3 V = normalize(uCam - vP), L = normalize(uLuce);
   float sh = ombra(vP, N);
@@ -195,6 +205,17 @@ const NOMI = { squat: 'squat', inchino: 'inchino', braccia_avanti: 'braccia avan
 const nomeEp = n => n.split('+').map(x => NOMI[x] || x).join(' + ');
 let worker = null, pronto = false, posaCorr = null, muscoliId = null, attuatori = null, ultimoEsito = null, episodi = null, inCorso = false;
 const attesaPronto = [];
+// 6.9.5: dal corpo fisiologico, attraverso parent.JoiLegame
+const L = () => parent.JoiLegame || null;
+const respiro = { fase: 0, volume: 0, ritmo: 12, t: 0 }; let tinta = [1, 1, 1];
+const REGIONI = ['caviglie', 'ginocchia', 'anche', 'tronco', 'spalle', 'gomiti', 'mani'], v1 = (x, d = 1) => x.toFixed(d).replace('.', ',');
+function mostraVitali(v) {
+  if (!v) return; respiro.ritmo = v.respiri; respiro.volume = v.respiri > 0 ? Math.min(2.5, v.ventilazione / v.respiri) : 0; tinta = v.tinta || tinta;
+  const r = [['cuore', v.battito.toFixed(0) + ' al minuto'], ['respiro', v.respiri.toFixed(0) + ' al minuto, ' + v1(respiro.volume) + ' l'], ['temperatura', v1(v.temperatura) + ' °C'], ['ossigeno nel sangue', (100 * v.sO2).toFixed(0) + '%'],
+    ['lattato nei muscoli', v1(v.lattato) + ' mmol/l'], ['sforzo pagato adesso', v.watt.toFixed(0) + ' W']];
+  document.getElementById('vitali').innerHTML = '<table>' + r.map(([a, b]) => `<tr><td>${a}</td><td>${b}</td></tr>`).join('') + '</table><div style="margin-top:5px;color:#8d96a3">stanchezza dei muscoli</div><table>'
+    + REGIONI.map((n, i) => `<tr><td style="width:44%">${n}</td><td><div class="f"><div style="width:${Math.min(100, 100 * v.fatica[i]).toFixed(0)}%;background:${v.fatica[i] > 0.45 ? '#c9705f' : v.fatica[i] > 0.2 ? '#d3a06c' : '#7fb685'}"></div></div></td></tr>`).join('') + '</table>';
+}
 
 (async function () {
   stato('decompressione del corpo…');
@@ -236,9 +257,14 @@ const attesaPronto = [];
   gl.texStorage2D(gl.TEXTURE_2D, 1, gl.RGBA32F, 3, ossaTot);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
   // come mjv_updateActiveSkin: R = R(xquat * bindquat⁻¹), t = xpos − R·bindpos, p = R·v + t
+  // 6.9.5: il respiro. Il torace si allarga in avanti e di lato attorno alla colonna, in proporzione all'aria inspirata: 3 mm davanti e 2 mm
+  // per lato ogni mezzo litro (resa visiva: la forma non è misurata, il ritmo e il volume vengono dal corpo fisiologico).
+  const DAVANTI = { torso: 0.021, lumbar1: 0.012 }, LATO = { torso: 0.013, lumbar1: 0.004 };
   function aggiornaOssa(xpos, xquat) {
+    const aria = respiro.volume * (1 - Math.cos(respiro.fase)) / 2 / 0.5;
     for (const p of pelli) p.ossa.forEach((o, k) => {
-      const b = o.corpo, q = qmul([xquat[4 * b], xquat[4 * b + 1], xquat[4 * b + 2], xquat[4 * b + 3]], o.qneg), R = qmat(q);
+      const b = o.corpo, q = qmul([xquat[4 * b], xquat[4 * b + 1], xquat[4 * b + 2], xquat[4 * b + 3]], o.qneg), R = qmat(q), n = pel.corpi[b];
+      if (aria && DAVANTI[n]) for (let i = 0; i < 3; i++) { R[3 * i] *= 1 + LATO[n] * aria; R[3 * i + 1] *= 1 + DAVANTI[n] * aria; }   // nella posa di legame x è il lato, −y il davanti
       const t = [0, 1, 2].map(i => xpos[3 * b + i] - (R[3 * i] * o.pos[0] + R[3 * i + 1] * o.pos[1] + R[3 * i + 2] * o.pos[2]));
       const off = (p.base + k) * 12;
       for (let i = 0; i < 3; i++) { ossaDati[off + 4 * i] = R[3 * i]; ossaDati[off + 4 * i + 1] = R[3 * i + 1]; ossaDati[off + 4 * i + 2] = R[3 * i + 2]; ossaDati[off + 4 * i + 3] = t[i]; }
@@ -305,7 +331,7 @@ const attesaPronto = [];
     gl.bindVertexArray(vaoPav); gl.drawArrays(gl.TRIANGLES, 0, 6);
     gl.useProgram(prPelle.p);
     gl.uniformMatrix4fv(prPelle.U.uVP, false, VP); gl.uniform3fv(prPelle.U.uCam, cam);
-    gl.uniform1i(prPelle.U.uOmbra, 3); gl.uniformMatrix4fv(prPelle.U.uLuceVP, false, LVP); gl.uniform3fv(prPelle.U.uLuce, LUCE);
+    gl.uniform3fv(prPelle.U.uTinta, tinta); gl.uniform1i(prPelle.U.uOmbra, 3); gl.uniformMatrix4fv(prPelle.U.uLuceVP, false, LVP); gl.uniform3fv(prPelle.U.uLuce, LUCE);
     gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, tOssa); gl.uniform1i(prPelle.U.uOssa, 2);
     for (const p of pelli) {
       gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, p.nome.startsWith('capelli') ? tCapelli : tPelle); gl.uniform1i(prPelle.U.uTex, 0);
@@ -317,6 +343,10 @@ const attesaPronto = [];
   let chiesto = false;
   const ridisegna = () => { if (chiesto) return; chiesto = true; requestAnimationFrame(() => { chiesto = false; disegna(); window.__disegnati = (window.__disegnati || 0) + 1; }); };
   addEventListener('resize', ridisegna);
+  setInterval(() => {      // respira anche da ferma, quindici volte al secondo e solo se la si vede
+    const ora = performance.now(), dt = Math.min(0.5, (ora - respiro.t) / 1000); respiro.t = ora; respiro.fase = (respiro.fase + 2 * Math.PI * respiro.ritmo / 60 * dt) % (2 * Math.PI);
+    if (!inCorso && posaCorr && respiro.volume && !document.hidden && tela.clientWidth > 0) ridisegna();
+  }, 66);
   let tr = null;
   tela.addEventListener('pointerdown', e => { tr = [e.clientX, e.clientY]; tela.setPointerCapture(e.pointerId); });
   tela.addEventListener('pointerup', () => { tr = null; });
@@ -337,22 +367,25 @@ const attesaPronto = [];
         `modello: ${(I.byte_modello / 1e6).toFixed(0)} MB, ${I.corpi - 1} segmenti, ${I.articolazioni} articolazioni, ${I.muscoli} muscoli ` +
         `(${I.attuatori} attuatori), ${I.tendini} tendini, ${I.mesh} mesh (${I.vertici_mesh} vertici), ${I.skin} skin, ` +
         `${I.texture} texture (${(I.byte_texture / 1e6).toFixed(0)} MB), passo ${I.passo_s * 1000} ms`);
+      { const f = L() && L().pronto(); if (f) worker.postMessage({ cmd: 'fatica', regioni: f }); }
       attesaPronto.splice(0).forEach(f => f());
       aggiornaPulsanti();
+    } else if (m.tipo === 'energia' || m.tipo === 'riposo') { if (L()) L().daMotore(m, inCorso && serieOra ? serieOra.n : 0);
     } else if (m.tipo === 'posa') {
       posaCorr = m; ridisegna(); mostraMuscoli(m);
       if (inCorso) document.getElementById('misure').textContent =
         `tempo simulato ${m.sim.toFixed(2)} s · tempo reale ${m.reale.toFixed(2)} s (${(m.sim / Math.max(1e-3, m.reale)).toFixed(2)}×)`;
     } else if (m.tipo === 'fine') {
       inCorso = false; ultimoEsito = m.esito; aggiornaPulsanti();
-      const e = m.esito, ep = episodi[m.episodio];
+      const e = m.esito, ep = episodi[m.episodio], s = m.serie; serieOra = null;
       document.getElementById('misure').textContent =
-        `${nomeEp(ep.nome)}: ${e.caduta ? 'CADUTA a ' + e.durata.toFixed(2) + ' s' : 'in piedi fino alla fine (' + e.durata.toFixed(1) + ' s)'}\n` +
+        `${s ? s.fatte + ' × ' : ''}${nomeEp(ep.nome)}: ${e.caduta ? 'CADUTA a ' + e.durata.toFixed(2) + ' s' : 'in piedi fino alla fine (' + e.durata.toFixed(1) + ' s)'}\n` +
         `errore di inseguimento ${e.errore_rms_gradi.toFixed(2)}° (RMS sulle articolazioni)\n` +
         `per 10 ms di movimento: maestro ${e.ms_maestro.toFixed(1)} ms, riflessi ${e.ms_riflessi.toFixed(1)} ms, fisica ${e.ms_fisica.toFixed(1)} ms\n` +
         `velocità ${e.tempo_reale.toFixed(2)}× il tempo reale · ${e.iterazioni_medie.toFixed(1)} iterazioni del risolutore per comando`;
       stato('fermo');
-      if (parent.Joi65 && parent.Joi65.corpoEsito) parent.Joi65.corpoEsito(ep.nome, e);
+      if (L()) L().daMotore(m);
+      if (parent.Joi65 && parent.Joi65.corpoEsito) parent.Joi65.corpoEsito(ep.nome, e, m);
     } else if (m.tipo === 'errore') { stato('errore del sistema motorio: ' + m.messaggio); window.__errore = m.messaggio; }
   };
   worker.postMessage({ cmd: 'carica', mjb, parametri: par, episodi: epb, iniziale: IDLE }, [mjb, par, ...epb]);
@@ -365,6 +398,12 @@ const attesaPronto = [];
     visti.add(e.nome);
     const b = document.createElement('button'); b.textContent = nomeEp(e.nome); b.dataset.ep = e.i; b.onclick = () => avvia(e.i); box.appendChild(b);
   }
+  const boxR = document.getElementById('serie');
+  for (const [nome, n] of [['squat', 10], ['torsione', 8], ['braccia_laterali', 10], ['curl', 15]]) {
+    const b = document.createElement('button'), e = episodi.find(x => x.nome === nome && !x.spinta), s = L() && L().serie(nome, n); if (!e || !s) continue;
+    b.textContent = n + ' × ' + nomeEp(nome); b.onclick = () => avvia(e.i, null, L().serie(nome, n)); boxR.appendChild(b);
+  }
+  { const b = document.createElement('button'); b.textContent = 'fermati'; b.onclick = () => worker.postMessage({ cmd: 'smetti' }); boxR.appendChild(b); }
   const bF = document.createElement('button'); bF.textContent = 'in piedi (4 s)'; bF.dataset.ep = IDLE; bF.onclick = () => avvia(IDLE); boxS.appendChild(bF);
   // direzioni rispetto a Joi: davanti è dove guarda il viso, destra è il suo braccio destro
   const dirJoi = () => {
@@ -377,15 +416,16 @@ const attesaPronto = [];
     b.onclick = () => { const v = f(dirJoi()); avvia(IDLE, { fx: 90 * v[0], fy: 90 * v[1], dur: 0.12 }); };
     boxS.appendChild(b);
   }
+  let serieOra = null, fisio = null;
   function aggiornaPulsanti() {
     document.querySelectorAll('#pannello button').forEach(b => { b.disabled = !pronto; b.classList.toggle('attivo', inCorso && b.dataset.ep == (posaCorr && posaCorr.episodio)); });
   }
   aggiornaPulsanti();
-  function avvia(i, spinta) {
-    if (!pronto) { attesaPronto.push(() => avvia(i, spinta)); return; }
-    inCorso = true; worker.postMessage({ cmd: 'avvia', i });
+  function avvia(i, spinta, serie) {
+    if (!pronto) { attesaPronto.push(() => avvia(i, spinta, serie)); return; }
+    inCorso = true; serieOra = serie || null; if (fisio) worker.postMessage({ cmd: 'fisiologia', ...fisio }); worker.postMessage({ cmd: 'avvia', i, serie: serie || null });
     if (spinta) setTimeout(() => worker.postMessage({ cmd: 'spinta', ...spinta }), 150);
-    stato('in movimento: ' + nomeEp(episodi[i].nome) + (spinta ? ' (con spinta)' : ''));
+    stato('in movimento: ' + (serie ? serie.n + ' × ' : '') + nomeEp(episodi[i].nome) + (spinta ? ' (con spinta)' : ''));
     aggiornaPulsanti();
   }
   function mostraMuscoli(m) {
@@ -400,10 +440,16 @@ const attesaPronto = [];
   // interfaccia per la pagina madre (comandi a parole)
   window.joiCorpo = {
     movimenti: () => episodi.filter(e => !e.spinta).map(e => ({ i: e.i, nome: e.nome })),
-    avvia: (nome) => { const e = episodi.find(x => x.nome === nome && !x.spinta); if (!e) return false; avvia(e.i); return true; },
+    avvia: (nome, serie) => { const e = episodi.find(x => x.nome === nome && !x.spinta); if (!e) return false; avvia(e.i, null, serie); return true; },
     spinta: (lato) => { const b = [...document.querySelectorAll('button.spinta')].find(x => x.textContent.endsWith(lato)); if (b) b.onclick(); return !!b; },
-    stato: () => ({ pronto, inCorso, ultimoEsito }),
+    stato: () => ({ pronto, inCorso, ultimoEsito, respiro: { ...respiro }, tinta: tinta.slice() }),
+    // 6.9.5: dal corpo fisiologico
+    vitali: (v, f) => { mostraVitali(v); if (f) { fisio = f; if (pronto) worker.postMessage({ cmd: 'fisiologia', ...f }); } },
+    smetti: (motivo) => { if (worker) worker.postMessage({ cmd: 'smetti', motivo }); },
+    nota: (x) => { document.getElementById('nota').textContent = x || ''; },
+    visibile: () => !document.hidden && tela.clientWidth > 0,
   };
+  if (L()) L().scheda();
 })().catch(e => { stato('errore: ' + e.message); console.error(e); window.__errore = String(e); });
 </script>
 </body>

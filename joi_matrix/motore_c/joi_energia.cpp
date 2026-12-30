@@ -152,7 +152,7 @@ void je_leggi(const JoiEnergia* e, double* u) {
   double peso[JE_REGIONI] = {0};
   for (size_t j = 0; j < e->MF.size(); j++) {
     // la fatica di una regione conta di piu' nei muscoli grossi
-    u[8 + e->reg[j]] += e->MF[j] * e->massa[j]; peso[e->reg[j]] += e->massa[j]; u[22] = std::max(u[22], e->MF[j]);
+    u[8 + e->reg[j]] += e->MF[j] * e->massa[j]; peso[e->reg[j]] += e->massa[j]; u[22] = std::max(u[22], e->MF[j]); u[24 + e->reg[j]] = std::max(u[24 + e->reg[j]], e->MF[j]);
   }
   for (int r = 0; r < JE_REGIONI; r++) { u[8 + r] /= std::max(1e-9, peso[r]); u[15 + r] = e->Ereg[r] / t; }
   u[23] = e->bacino;

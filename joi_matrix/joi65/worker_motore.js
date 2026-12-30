@@ -12,7 +12,7 @@ const REG = 7, num = (p, n) => Array.from(W.HEAPF64.subarray(p >> 3, (p >> 3) + 
 function energia(extra) {
   const e = num(W._jp_energia(), 32); if (!(e[0] > 0)) return null;
   const netto = Math.max(0, e[1] - (PIEDI_CALCOLATI - PIEDI_MISURATI)), m = { tipo: 'energia', dt: e[0], W: netto, J: netto * e[0], umberger: e[2], positivo: e[3], negativo: e[4], attivazione: e[6], hz: e[7],
-    fatica: e.slice(8, 8 + REG), regioni: e.slice(15, 15 + REG), massima: e[22], bacino: e[23] };
+    fatica: e.slice(8, 8 + REG), punta: e.slice(24, 24 + REG), regioni: e.slice(15, 15 + REG), massima: e[22], bacino: e[23] };
   J += m.J; if (serie) serie.J += m.J; postMessage(Object.assign(m, extra || {})); return m;
 }
 function giro(t) {        // una ripetizione è finita
@@ -23,7 +23,7 @@ function giro(t) {        // una ripetizione è finita
 }
 setInterval(() => {      // da ferma i muscoli recuperano; lo si dice ogni due secondi finché serve
   if (!W || corre || episodio < 0 || !tFermo) return; const ora = performance.now(), s = (ora - tFermo) / 1000; tFermo = ora; W._jp_recupera(s, recupera);
-  const p = W._jp_energia(); if (!p) return; const e = num(p, 32); if (e[22] > 0.01) postMessage({ tipo: 'riposo', fatica: e.slice(8, 8 + REG), massima: e[22] });
+  const p = W._jp_energia(); if (!p) return; const e = num(p, 32); if (e[22] > 0.01) postMessage({ tipo: 'riposo', fatica: e.slice(8, 8 + REG), punta: e.slice(24, 24 + REG), massima: e[22] });
 }, 2000);
 const canale = new MessageChannel();
 canale.port1.onmessage = () => ciclo();
