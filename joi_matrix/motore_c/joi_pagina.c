@@ -9,6 +9,7 @@
 #include <string.h>
 #include <emscripten/emscripten.h>
 #include "joi_motore.h"
+#include "joi_energia.h"
 
 static mjModel* M = NULL;
 static JoiParametri P;
@@ -16,6 +17,11 @@ static JoiMotore* S = NULL;
 static JoiEpisodio E;
 static int ha_episodio = 0;
 static double esito[12];
+// Joi 6.9.5: energia e fatica dei muscoli, e ripetizioni
+static JoiEnergia* EN = NULL;
+static int fatica = 1;
+static double energia[JE_USCITE], fatica_da_mettere[JE_REGIONI];
+static int da_mettere = 0;
 
 EMSCRIPTEN_KEEPALIVE int jp_carica(void) {
   char err[1000] = "";
@@ -28,14 +34,49 @@ EMSCRIPTEN_KEEPALIVE int jp_carica(void) {
   return M->nbody;
 }
 
+static int avvia_corpo(void) {
+  if (!joi_avvia(S, &E)) return 0;
+  if (!EN) {                       // le regioni si leggono dai bracci di leva della posa di partenza
+    EN = je_crea(M, &P, joi_dati(S));
+    if (da_mettere) je_metti_fatica(EN, fatica_da_mettere);
+    joi_tetto(S, fatica ? je_tetto(EN) : NULL);
+  }
+  je_azzera_conti(EN);
+  return 1;
+}
+
 EMSCRIPTEN_KEEPALIVE int jp_avvia(int i) {
   char f[64];
   if (ha_episodio) { joi_libera_episodio(&E); ha_episodio = 0; }
   snprintf(f, sizeof f, "/dati/episodio_%02d.bin", i);
   if (!joi_carica_episodio(f, M->nq, M->nv, &E)) return 0;
   ha_episodio = 1;
-  return joi_avvia(S, &E);
+  return avvia_corpo();
 }
+
+// Joi 6.9.5: n ripetizioni della parte periodica del movimento (da `da` secondi, lunga `periodo`), senza azzerare il corpo
+EMSCRIPTEN_KEEPALIVE int jp_avvia_giri(int i, double da, double periodo, double durata) {
+  char f[64];
+  if (ha_episodio) { joi_libera_episodio(&E); ha_episodio = 0; }
+  snprintf(f, sizeof f, "/dati/episodio_%02d.bin", i);
+  if (!joi_carica_episodio(f, M->nq, M->nv, &E)) return 0;
+  ha_episodio = 1;
+  E.giro_da = da; E.giro_periodo = periodo; E.durata = durata;
+  return avvia_corpo();
+}
+EMSCRIPTEN_KEEPALIVE void jp_smetti(double t) { if (ha_episodio) E.durata = t; }   // finisci a t (secondi del movimento)
+
+// potenza metabolica, lavoro, fatica dall'ultima lettura (vedi joi_energia.h); la lettura azzera i conti, non la fatica
+EMSCRIPTEN_KEEPALIVE double* jp_energia(void) {
+  if (!EN) return NULL;
+  je_leggi(EN, energia); je_azzera_conti(EN);
+  return energia;
+}
+EMSCRIPTEN_KEEPALIVE void jp_fatica(int accesa) { fatica = accesa; if (EN) joi_tetto(S, fatica ? je_tetto(EN) : NULL); }
+EMSCRIPTEN_KEEPALIVE void jp_fisiologia(double affatica, double recupera) { if (EN) je_fisiologia(EN, affatica, recupera); }
+EMSCRIPTEN_KEEPALIVE void jp_recupera(double secondi, double recupera) { if (EN) je_recupera(EN, secondi, recupera); }
+EMSCRIPTEN_KEEPALIVE double* jp_posto_fatica(void) { return fatica_da_mettere; }
+EMSCRIPTEN_KEEPALIVE void jp_metti_fatica(void) { if (EN) je_metti_fatica(EN, fatica_da_mettere); else da_mettere = 1; }
 
 // una spinta sul torace da adesso, come quelle del test cieco (forza orizzontale per dur secondi)
 EMSCRIPTEN_KEEPALIVE void jp_spinta(double fx, double fy, double dur) {
@@ -44,10 +85,15 @@ EMSCRIPTEN_KEEPALIVE void jp_spinta(double fx, double fy, double dur) {
   E.f[0] = fx; E.f[1] = fy; E.f[2] = 0;
 }
 
-EMSCRIPTEN_KEEPALIVE int jp_passo(void) { return ha_episodio ? joi_passo(S) : 0; }
+EMSCRIPTEN_KEEPALIVE int jp_passo(void) {
+  if (!ha_episodio) return 0;
+  int vivo = joi_passo(S);
+  if (EN) je_osserva(EN, joi_dati(S), 0.01);
+  return vivo;
+}
 
 EMSCRIPTEN_KEEPALIVE double jp_tempo(void) { return joi_dati(S)->time; }
-EMSCRIPTEN_KEEPALIVE double jp_durata(void) { return P.durata; }
+EMSCRIPTEN_KEEPALIVE double jp_durata(void) { return ha_episodio && E.durata > 0 ? E.durata : P.durata; }
 EMSCRIPTEN_KEEPALIVE int jp_nbody(void) { return M->nbody; }
 EMSCRIPTEN_KEEPALIVE int jp_nmus(void) { return P.nmus; }
 EMSCRIPTEN_KEEPALIVE double* jp_xpos(void) { return joi_dati(S)->xpos; }

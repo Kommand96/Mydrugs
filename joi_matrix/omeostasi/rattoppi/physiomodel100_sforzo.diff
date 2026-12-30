@@ -1,0 +1,97 @@
+--- /home/user/v695/package_653.mo
++++ "/root/.openmodelica/libraries/Physiomodel 1.0.0/package.mo"
+@@ -16771,6 +16771,7 @@
+       Physiolibrary.Blocks.Math.HomotopyStrongComponentBreaker homotopy(
+           defaultValue=1, defaultSlope=0.1)
+         annotation (Placement(transformation(extent={{82,32},{90,40}})));
++      parameter Physiolibrary.Types.Fraction spintaRespiro=1 "Joi 6.9.5: spinta totale al centro del respiro" annotation (Evaluate=false);
+       Physiolibrary.Types.Constants.OneConst one
+         annotation (Placement(transformation(extent={{8,-34},{16,-26}})));
+       equation
+@@ -16876,10 +16877,10 @@
+           points={{75.4,36},{81.2,36}},
+           color={0,0,127},
+           smooth=Smooth.None));
+-      connect(one.y, efferentPath.TotalDrive) annotation (Line(
+-          points={{17,-30},{34,-30},{34,-10},{50.2,-10}},
+-          color={0,0,127},
+-          smooth=Smooth.None));
++      // Joi 6.9.5: nell'originale al centro del respiro arrivava sempre la costante 1 («connect(one.y, efferentPath.TotalDrive)»): l'anello era aperto e la
++      // ventilazione non rispondeva ne' allo sforzo ne' all'ossigeno. Qui la costante diventa un parametro comandabile; l'anello lo chiude legame695, che
++      // legge afferentPath.TotalDrive e lo riporta qui con un ritardo di qualche secondo. Chiuderlo dentro al modello fa fallire l'inizializzazione.
++      efferentPath.TotalDrive = spintaRespiro;
+         annotation ( Icon(coordinateSystem(
+                 preserveAspectRatio=true, extent={{-100,-100},{100,100}}),
+               graphics={Text(
+@@ -28323,7 +28324,7 @@
+       "Metabolism-Tools.Fat(mg/cal)=0.1075";
+       parameter Physiolibrary.Types.MolarEnergy oxygenEnergy = (1/0.2093)*4.1864*22710.95322615; // 22710.95322615 ml/mol of oxygen at 0 degC
+ 
+-      parameter Physiolibrary.Types.MolarEnergy glucoseAnaerobicEnergy = glucoseEnergy - lactateEnergy;
++      parameter Physiolibrary.Types.MolarEnergy glucoseAnaerobicEnergy = glucoseEnergy - 2*lactateEnergy   "Joi 6.9.5: una mole di glucosio da' due moli di lattato; 119 kJ/mol, come i 0,1577 kcal/g di HumMod";
+       parameter Physiolibrary.Types.MolarEnergy glycogenAnaerobicEnergy = glucoseAnaerobicEnergy;
+     /*
+   parameter Real eTOglu_coef(displayUnit="g/kcal") = 0.2439
+@@ -28511,14 +28512,14 @@
+           // with anaerobic metabolism
+         AnaerobicCals = (1-AerobicFraction.val)*CalsUse; //anaerobic callories
+ 
+-        glycogen.q = GlycogenAvailabilityCurve.val * AnaerobicCals;
++        glycogen.q = GlycogenAvailabilityCurve.val * AnaerobicCals/glycogenAnaerobicEnergy;   // Joi 6.9.5: mancava la divisione, e i watt diventavano moli al secondo
+ 
+        // anaerobic_glu2energy *(glucose.q - (O2UseByGlu/eTOo2_coef) * eTOglu_coef) + gly2energy*glycogen.q = AnaerobicCals;
+        // (glucose.q - (O2UseByGlu/eTOo2_coef) * eTOglu_coef) + gly2lac*glycogen.q = (lactate.q*lacDensity - LacFraction.val * CalsUse * eTOlac_coef);
+ 
+        glucoseAnaerobicEnergy *(glucose.q - (O2UseByGlu*oxygenEnergy)/glucoseEnergy) + glycogenAnaerobicEnergy*glycogen.q = AnaerobicCals;
+ 
+-       ((glucose.q - (O2UseByGlu*oxygenEnergy)/glucoseEnergy) + glycogen.q) = -2*(lactate.q - LacFraction.val * CalsUse/lactateEnergy);
++       ((glucose.q - (O2UseByGlu*oxygenEnergy)/glucoseEnergy) + glycogen.q)*2 = -(lactate.q - LacFraction.val * CalsUse/lactateEnergy);   // Joi 6.9.5: due lattati per ogni glucosio, non mezzo
+ 
+       else
+           // only aerobic metabolism
+@@ -29334,6 +29335,7 @@
+               extent={{-10,-10},{10,10}},
+               rotation=270,
+               origin={90,-100})));
++        parameter Physiolibrary.Types.Power lavoroEsterno=0 "Joi 6.9.5: potenza meccanica netta ceduta all'esterno" annotation (Evaluate=false);
+         Modelica.Blocks.Math.Feedback HeatCals
+           annotation (Placement(transformation(extent={{-4,52},{8,40}})));
+       Physiolibrary.Blocks.Factors.Spline HeatShivering(data={{0.0,0.0,0},{4.0,
+@@ -29468,10 +29470,7 @@
+             points={{87.75,69},{72,69},{72,68},{72,68},{72,66},{71,66},{71,64.8}},
+             color={0,0,127},
+             smooth=Smooth.None));
+-        connect(ExerciseMetabolism_MotionCals, HeatCals.u2) annotation (Line(
+-            points={{-45,51},{2,51},{2,50},{2,50},{2,50},{2,50.8}},
+-            color={0,0,127},
+-            smooth=Smooth.None));
++        HeatCals.u2 = lavoroEsterno;   // Joi 6.9.5: esce dal corpo come lavoro solo cio' che fa lavoro fuori; il resto e' calore
+         connect(cellularMetabolism.Tissue_MetabolicH2ORate, H2OFromMetabolism)
+           annotation (Line(
+             points={{78.24,-75.68},{78.24,-73.84},{84,-73.84},{84,-80}},
+@@ -31770,11 +31769,7 @@
+             points={{-34.2,-58},{-36,-58},{-36,-61},{-73,-61}},
+             color={0,0,127},
+             smooth=Smooth.None));
+-        connect(busConnector.Exercise_Metabolism_MotionWatts, Heat.u2) annotation (Line(
+-            points={{-82,116},{-62,116},{-62,-56},{-77,-56},{-77,-57}},
+-            color={0,0,255},
+-            thickness=0.5,
+-            smooth=Smooth.None));
++        Heat.u2 = skeletalMuscle.lavoroEsterno;   // Joi 6.9.5
+         connect(Heat.y, busConnector.MetabolismCaloriesUsed_SkeletalMuscleHeat)
+           annotation (Line(
+             points={{-81.5,-61},{-86,-61},{-86,-66},{-62,-66},{-62,116},{-82,116}},
+@@ -33869,11 +33864,7 @@
+             points={{-34.2,-58},{-36,-58},{-36,-61},{-73,-61}},
+             color={0,0,127},
+             smooth=Smooth.None));
+-        connect(busConnector.Exercise_Metabolism_MotionWatts, Heat.u2) annotation (Line(
+-            points={{-82,116},{-62,116},{-62,-56},{-77,-56},{-77,-57}},
+-            color={0,0,255},
+-            thickness=0.5,
+-            smooth=Smooth.None));
++        Heat.u2 = skeletalMuscle.lavoroEsterno;   // Joi 6.9.5
+         connect(Heat.y, busConnector.MetabolismCaloriesUsed_SkeletalMuscleHeat)
+           annotation (Line(
+             points={{-81.5,-61},{-86,-61},{-86,-66},{-62,-66},{-62,116},{-82,116}},

@@ -9,6 +9,10 @@
 
 #include <mujoco/mujoco.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 typedef struct {
   int nq, nv, nu, na;
   int nmus, *mus;          // muscoli (indici degli attuatori)
@@ -31,6 +35,7 @@ typedef struct {
   int n; double dt; int nq, nv;
   double *Q, *QD, *QDD;    // campioni del movimento voluto
   int spinta; double t0, dur, f[3];
+  double giro_da, giro_periodo, durata;   // Joi 6.9.5: ripetizioni (la parte periodica del movimento gira) e durata; 0 = come sempre
 } JoiEpisodio;
 
 typedef struct JoiMotore JoiMotore;
@@ -61,7 +66,11 @@ int joi_avvia(JoiMotore* s, const JoiEpisodio* e);
 int joi_passo(JoiMotore* s);
 JoiEsito joi_esito(const JoiMotore* s);
 mjData* joi_dati(JoiMotore* s);
+void joi_tetto(JoiMotore* s, const double* tetto);   // attivazione massima per muscolo; NULL = nessun limite
 
 double joi_orologio(void);   // secondi, monotono
 
+#ifdef __cplusplus
+}
+#endif
 #endif

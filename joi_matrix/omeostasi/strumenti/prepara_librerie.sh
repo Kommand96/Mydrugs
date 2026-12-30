@@ -47,7 +47,7 @@ for d in "$QUI"/../rattoppi/*.diff; do
   case "$(basename "$d")" in
     physiolibrary232_blocks.diff) b="$LIB/Physiolibrary 2.3.2/Blocks.mo";;
     physiolibrary232_types.diff)  b="$LIB/Physiolibrary 2.3.2/Types.mo";;
-    physiomodel100_package.diff)  b="$LIB/Physiomodel 1.0.0/package.mo";;
+    physiomodel100_package.diff|physiomodel100_sforzo.diff)  b="$LIB/Physiomodel 1.0.0/package.mo";;
     *) echo "rattoppo sconosciuto: $d"; exit 1;;
   esac
   if patch -s -f --dry-run -p0 "$b" < "$d" >/dev/null 2>&1; then

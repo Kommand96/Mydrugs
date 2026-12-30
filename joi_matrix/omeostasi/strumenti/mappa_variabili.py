@@ -41,7 +41,8 @@ def main(xml, uscita, tutte=False):
             bus = n.startswith('busConnector.') and n.count('.') == 1
             azione = n.startswith('az_') or n.startswith('setup.az_')
             parametro = a.get('causality') == 'parameter'
-            if not (bus or azione or parametro):
+            respiro = n.endswith('.afferentPath.TotalDrive')   # Joi 6.9.5: l'anello del respiro si chiude da fuori
+            if not (bus or azione or parametro or respiro):
                 continue
         d = {'vr': int(a['valueReference'])}
         if a.get('causality', 'local') != 'local':

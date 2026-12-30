@@ -74,6 +74,7 @@ int joi_carica_episodio(const char* file, int nq, int nv, JoiEpisodio* e) {
   FILE* f = fopen(file, "rb");
   if (!f) return 0;
   double h[2], sp[6];
+  e->giro_da = e->giro_periodo = e->durata = 0;   // Joi 6.9.5: una volta sola, durata di sempre
   int ok = leggi(f, h, 2);
   e->n = (int)h[0]; e->dt = h[1]; e->nq = nq; e->nv = nv;
   e->Q = NUOVO(double, e->n * nq); e->QD = NUOVO(double, e->n * nv); e->QDD = NUOVO(double, e->n * nv);
@@ -89,6 +90,7 @@ void joi_libera_episodio(JoiEpisodio* e) { free(e->Q); free(e->QD); free(e->QDD)
 
 // come movimenti.Riferimento: interpolazione lineare fra i campioni, quaternione normalizzato
 void joi_riferimento(const JoiEpisodio* e, double t, double* q, double* qd, double* qdd) {
+  if (e->giro_periodo > 0 && t > e->giro_da + e->giro_periodo) t = e->giro_da + fmod(t - e->giro_da, e->giro_periodo);
   double s = t / e->dt;
   if (s < 0) s = 0;
   if (s > e->n - 1.000001) s = e->n - 1.000001;
@@ -206,6 +208,7 @@ struct JoiMotore {
   const JoiEpisodio* ep;
   double *rq, *rqd, *rqdd, *rctrl, *ru, *rerr, somma_err2, t_inizio;
   int passi, caduta;
+  const double* tetto;          // Joi 6.9.5: attivazione massima di ogni muscolo (NULL = nessun limite: motore di sempre)
 };
 
 static void prepara_spazio(JoiMotore* s, int K) {
@@ -672,6 +675,7 @@ static void maestro_passo(JoiMotore* s, const mjData* d, const double* q_rif, co
   // limiti: attivazioni raggiungibili in 5 ms, residui e riserve in [-1, 1]
   for (int j = 0; j < nm; j++) s->tmp[j] = dl->act[s->actadr[j]];
   attivazioni_raggiungibili(s, s->tmp, s->lo, s->hi);
+  if (s->tetto) for (int j = 0; j < nm; j++) { if (s->hi[j] > s->tetto[j]) s->hi[j] = s->tetto[j]; if (s->hi[j] < s->lo[j]) s->hi[j] = s->lo[j]; }
   for (int j = nm; j < nx; j++) { s->lo[j] = -1; s->hi[j] = 1; }
   double* x = NUOVO(double, nx);
   double scarto;
@@ -737,7 +741,8 @@ int joi_passo(JoiMotore* s) {
   mjData* d = s->d;
   int nm = p->nmus;
   double *q = s->rq, *qd = s->rqd, *qdd = s->rqdd, *ctrl = s->rctrl, *u = s->ru, *err = s->rerr;
-  if (s->caduta || !(d->time < p->durata - 1e-9)) return 0;
+  const double fine = e->durata > 0 ? e->durata : p->durata;
+  if (s->caduta || !(d->time < fine - 1e-9)) return 0;
   // comando: riflesso del momento, poi il maestro
   double t0 = joi_orologio();
   joi_riferimento(e, d->time, q, qd, NULL);
@@ -759,7 +764,7 @@ int joi_passo(JoiMotore* s) {
       for (int c = 0; c < 3; c++) d->xfrc_applied[6 * p->torso + c] = attiva ? e->f[c] : 0.0;
     }
     const double* rf = riflessi_eccitazione(s);
-    for (int j = 0; j < nm; j++) d->ctrl[p->mus[j]] = limita(u[j] + rf[j], 0.0, 1.0);
+    for (int j = 0; j < nm; j++) d->ctrl[p->mus[j]] = limita(u[j] + rf[j], 0.0, s->tetto ? s->tetto[j] : 1.0);
     mj_step(m, d);
     riflessi_osserva(s, d);
   }
@@ -773,7 +778,7 @@ int joi_passo(JoiMotore* s) {
   int nan = 0;
   for (int i = 0; i < m->nq; i++) if (isnan(d->qpos[i])) nan = 1;
   if (d->xpos[3 * p->pelvi + 2] < p->h_caduta || nan) { s->caduta = 1; return 0; }
-  return d->time < p->durata - 1e-9;
+  return d->time < fine - 1e-9;
 }
 
 JoiEsito joi_esito(const JoiMotore* s) {
@@ -796,6 +801,7 @@ JoiEsito joi_esito(const JoiMotore* s) {
 }
 
 mjData* joi_dati(JoiMotore* s) { return s->d; }
+void joi_tetto(JoiMotore* s, const double* tetto) { s->tetto = tetto; }
 
 JoiEsito joi_prova(JoiMotore* s, const JoiEpisodio* e) {
   joi_avvia(s, e);
