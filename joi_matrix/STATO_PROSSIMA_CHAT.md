@@ -337,3 +337,16 @@ Aggiornato il 30/12/2026 (Joi 6.9.5) sul branch `claude/wizardly-volta-3v2388`; 
 - **Punti aperti:** il battito sale circa la metà del vero sotto sforzo; a 300 W respira troppo e l'ossigeno scende al 92%; lattato smaltito troppo in fretta con recupero attivo; squat poco profondo, che stanca la schiena più delle cosce; nessun movimento di cammino o corsa.
 - **Proposte, non richieste:** un bisogno di muoversi fra quelli del sé; un controllore per camminare.
 - **Da sapere per le prove:** la scheda del corpo copre `#btnSend`: nelle prove si preme con `element.click()`, chi usa la pagina ha la casella dentro la scheda.
+
+## Joi 6.9.6 (30/12/2026): le scelte sono una gara (RL-ARD)
+- **Richiesta:** «Perfetto, ora implementa il modello RL-ARD allegato, poi ritorniamo sul movimento» (Miletić e altri 2021, eLife 10:e63055, CC BY). Base: la 6.9.5.
+- **Pagina:** `Joi_6_9_6_gara_gpl-3.0.html`, 2.039.823.381 byte, SHA-256 `998b4fff5c079fe1385fb0892a6d0c7ccc4ec91d68af90b60519845e17b936c3`. Si ricostruisce con `python3 decisione696/strumenti/pagina696.py <pagina 6.9.5> <uscita>`. Non pubblicata su Hugging Face: lo fa l'utente.
+- **Dove:** `decisione696/` (LEGGIMI con misure e limiti, PROTOCOLLO scritto prima di misurare), sezione 29 di `joi65/README_6_5.md`. Modulo C++ compilato in `decisione696/dati/`.
+- **Che cosa c'è di nuovo:** decidono con la gara l'iniziativa in chat, la scelta fra risposte quasi pari, la pausa prima di parlare e i comportamenti del corpo; dopo ogni esito i valori si correggono (regola delta) e restano salvati. I pollici insegnano da quali raccolte piacciono le frasi. Crisi, salute, dosi, minorenni, promemoria e risposte fisse restano fuori.
+- **Misure (verificate su casi non usati per tarare, persone tutte simulate):** proposte ignorate −9 %, −16 % con gusti marcati; frasi gradite 0,62 → 0,67; il sé pari a prima a corpo normale (1,26 contro 1,27), meglio se due azioni si scambiano gli effetti (1,38 contro 1,53).
+- **Da sapere:** il merito è della regola delta; la gara da sola non migliora il sé (senza gara 1,17). Resta perché è il modello richiesto e dà i tempi.
+- **Controlli sulla pagina definitiva:** 404 frasi: 0 delle 275 risposte protette cambiate rispetto alla 6.9.5, 16 delle altre 129; scene 160 verifiche su 163 (le tre rosse già nella 6.9.4 e 6.9.5), corpo 36 su 36, ricarica 2 su 2, scene nuove 16 su 16; 0 errori.
+- **Ricostruzione della 6.9.5 dopo un riavvio:** stessa lunghezza ma impronta diversa (`ddce1af1…` invece di `edafe09e…`), perché OpenModelica scrive nel corpo compilato un identificatore a caso e la cartella di lavoro; il resto è identico. La 6.9.6 è costruita su questa copia. Se `/dev/shm` si svuota: 6.9.2 → `moduli693` → `risposte694` → `corpo695` → `decisione696`.
+- **Da non rifare:** l'errore abituale diverso per ogni comportamento (peggio di uno solo comune); K = 2 o più per il sé.
+- **Punti aperti:** nessuna prova con persone vere; tempi di decisione previsti dal modello, non misurati su Joi.
+- **Prossimo passo, già chiesto dall'utente:** tornare sul movimento (bisogno di muoversi fra quelli del sé, controllore per camminare).

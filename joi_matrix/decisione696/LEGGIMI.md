@@ -82,3 +82,43 @@ Senza imparare la gara non migliora niente: il guadagno viene dalla regola delta
 0,574 → 0,621 nelle prime 100, 0,613 → 0,659 dopo. Rifatto con il codice della pagina (compresa la regola sulle prese di distanza): 0,522 → 0,528,
 0,586 → 0,630, 0,623 → 0,668; ripetizioni uguali. **Entra.** Il guadagno (circa 5 frasi gradite in più su 100) vale se i gusti dipendono dalla raccolta: con
 persone vere non è mai stato misurato.
+
+**Il sé** (24 ore di vita simulata per prova, corpo Physiomodel intero; più basso è meglio). K e riferimento tarati solo sulla partenza delle 6:00
+(1,29 contro 1,86 della 6.9.5), verificati su orari mai usati:
+
+| partenza | 6.9.5 | RL-ARD, seme 1 | RL-ARD, seme 2 | solo regola delta, senza gara |
+|---|---|---|---|---|
+| 18:00 | 1,255 | 1,321 | 1,270 | 1,167 |
+| 0:00 | 1,288 | 1,220 | 1,216 | 1,174 |
+| **media** | **1,27** | **1,26 (−1 %, ammesso +5 %)** | | 1,17 |
+| 18:00, «dormire» e «riposare» si scambiano gli effetti dopo 8 ore | 1,404 | 1,423 | 1,319 | |
+| 0:00, come sopra | 1,655 | 1,436 | 1,331 | |
+| **media** | **1,53** | **1,38 (−10 %)** | | |
+| 12:00 (prova in più, non prevista dal protocollo) | 2,021 | 1,283 | | |
+
+**Entra.** Che cosa dicono e che cosa no:
+* a corpo normale è pari a prima, non migliore; se le sue azioni smettono di funzionare come prima si adatta, e prima non poteva;
+* il merito è della regola delta. La gara da sola costa: è una scelta con un po' di caso, e senza di essa si scenderebbe a 1,17. Resta perché è il modello
+  richiesto e perché porta il tempo di decisione e un'esplorazione che dipende da quanto le alternative sono vicine;
+* sono due orari e due semi: differenze di pochi centesimi non contano. Alle 18:00 con l'inversione un seme su due va appena peggio di prima.
+
+## Limiti
+* Il tempo della decisione è una **previsione del modello** tarata su persone, non qualcosa che Joi «sente»: Joi calcola in millisecondi e poi aspetta.
+* I parametri sono medie di gruppo degli studenti dell'esperimento 1, non di chi usa Joi. Tarati da noi sono solo i fattori che portano i punteggi di
+  Joi sulla scala del modello (K, κ), la soglia dell'iniziativa e il riferimento del sé.
+* Le persone, i pollici e i gusti sono simulati. Nessuna prova con persone vere.
+* L'articolo prova Win-All con tre alternative (esperimento 4). Con dieci, come nel sé, qui è verificata la matematica, non il confronto con persone.
+* Joi non risponde meglio nel merito: cambia **quale** frase si dice fra frasi già vicine.
+
+## Controlli sulla pagina definitiva
+`Joi_6_9_6_gara_gpl-3.0.html`, 2.039.823.381 byte, SHA-256 `998b4fff5c079fe1385fb0892a6d0c7ccc4ec91d68af90b60519845e17b936c3`.
+* 404 frasi: 0 delle 275 risposte protette cambiate rispetto alla 6.9.5; delle altre 129 ne cambiano 16 (stesso tipo, altra frase; stesse giuste: 53 e 53).
+* Scene di prima: 160 verifiche su 163 (159 nella 6.9.5; le tre rosse c'erano già). Corpo: 36 su 36. Ricarica con la fatica: 2 su 2.
+* Scene nuove (`prove/scene_h.json`, `scene_i.json`): 16 su 16. La crisi non passa dalla gara e non aspetta; i pollici insegnano; «dimentica…» azzera; ciò che
+  si è imparato, in chat e nel sé, resta dopo la ricarica.
+* Modulo da solo (`prove/modulo696.js`): 19 su 19; salvataggio del sé (`prove/salva696.js`): a posto. Zero errori della pagina.
+
+## File
+`cpp/` modello e API · `js/decisione696.js` chat · `js/ard696.js` il sé, nel worker del corpo · `dati/` modulo compilato · `strumenti/compila.sh` (serve emsdk),
+`pagina696.py` (6.9.5 → 6.9.6) · `prove/` `verifica.cpp` (parte A), `recupero.cpp`, `gerarchico.cpp` e `finti.cpp` (stima bayesiana), `iniziativa696.cpp`,
+`scelte696.js` (risposte), `corpo696.js` (il sé, con il corpo intero), scene.

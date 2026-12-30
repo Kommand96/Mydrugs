@@ -802,6 +802,18 @@ comportamento scelto dal sé, che a scheda aperta diventa un movimento vero. Joi
 cadere e dice come si sente. Energia e fatica dei 416 muscoli sono in C++ (WebAssembly). Lungo la strada sono stati corretti quattro errori della 6.5.3 (pompa muscolare al contrario,
 limite di 40 W, respiro che non seguiva lo sforzo, calore e lattato). Misure, limiti e che cosa è tarato e che cosa è validato: `../corpo695/LEGGIMI.md`.
 
+## 29. Joi 6.9.6: le scelte sono una gara (RL-ARD)
+
+Le scelte di Joi non prendono più sempre il punteggio migliore, né tirano a sorte: le alternative corrono verso una soglia, spinte dall'urgenza, dal vantaggio sulle
+altre e dalla somma dei valori, e dopo ogni esito i valori si correggono. È il modello RL-ARD di Miletić e altri (2021, eLife 10:e63055, CC BY), riscritto in C++
+(WebAssembly) dalle equazioni. Decide l'iniziativa in chat, quale risposta dire fra quelle quasi pari, che cosa fa il corpo e quanto dura la pausa prima di parlare.
+Crisi, salute, dosi, minorenni, promemoria e risposte fisse non passano mai dalla gara. Misure, limiti e che cosa è tarato e che cosa è validato:
+`../decisione696/LEGGIMI.md`.
+
+```
+python3 decisione696/strumenti/pagina696.py <pagina 6.9.5> <uscita>      # modulo già compilato in decisione696/dati/; per rifarlo: strumenti/compila.sh (serve emsdk)
+```
+
 ## Ricostruire
 
 ```
