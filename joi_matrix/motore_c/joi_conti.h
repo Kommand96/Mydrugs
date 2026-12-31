@@ -88,22 +88,35 @@ static inline void cholesky_risolvi_ld(const double* L, int n, int ld, double* b
   for (int i = 0; i < n; i++) { const double* Li = L + (size_t)i * ld; b[i] = (b[i] - dot(Li, b, i)) / Li[i]; }
   for (int i = n - 1; i >= 0; i--) { const double* Li = L + (size_t)i * ld; b[i] /= Li[i]; axpy(b, -b[i], Li, i); }
 }
+#ifndef JOI_FETTA
+#define JOI_FETTA 48      // colonne per volta: la fetta di lavoro resta nella memoria più vicina al processore
+#endif
 // Y ← L⁻¹ Y, Y a righe lunghe m (passo m)
 static inline void triangolo_giu(const double* L, int n, int ld, double* Y, int m) {
-  for (int a = 0; a < n; a++) {
-    const double* La = L + (size_t)a * ld; Somma s = somma_apri(Y + (size_t)a * m, m);
-    for (int b = 0; b < a; b++) somma_piu(&s, -La[b], Y + (size_t)b * m);
-    somma_chiudi(&s); double il = 1 / La[a], *y = s.y;
-    for (int i = 0; i < m; i++) y[i] *= il;
+  for (int c = 0; c < m; c += JOI_FETTA) {
+    int l = m - c < JOI_FETTA ? m - c : JOI_FETTA; double* Z = Y + c;
+    for (int a = 0; a < n; a++) {
+      const double* La = L + (size_t)a * ld; Somma s = somma_apri(Z + (size_t)a * m, l);
+      for (int b = 0; b < a; b++) somma_piu(&s, -La[b], Z + (size_t)b * m);
+      somma_chiudi(&s); double il = 1 / La[a], *y = s.y;
+      for (int i = 0; i < l; i++) y[i] *= il;
+    }
   }
 }
 // Y ← L⁻ᵀ Y, solo le righe da `da` in poi (le righe prima non servono e non vengono toccate)
 static inline void triangolo_su(const double* L, int n, int ld, double* Y, int m, int da) {
-  for (int a = n - 1; a >= da; a--) {
-    Somma s = somma_apri(Y + (size_t)a * m, m);
-    for (int b = a + 1; b < n; b++) somma_piu(&s, -L[(size_t)b * ld + a], Y + (size_t)b * m);
-    somma_chiudi(&s); double il = 1 / L[(size_t)a * ld + a], *y = s.y;
-    for (int i = 0; i < m; i++) y[i] *= il;
+  for (int c = 0; c < m; c += JOI_FETTA) {
+    int l = m - c < JOI_FETTA ? m - c : JOI_FETTA; double* Z = Y + c;
+    for (int a = n - 1; a >= da; a--) {
+      Somma s = somma_apri(Z + (size_t)a * m, l);
+      for (int b = a + 1; b < n; b++) somma_piu(&s, -L[(size_t)b * ld + a], Z + (size_t)b * m);
+      somma_chiudi(&s); double il = 1 / L[(size_t)a * ld + a], *y = s.y;
+      for (int i = 0; i < l; i++) y[i] *= il;
+    }
   }
+}
+// B (m × n) ← Aᵀ, A (n × m)
+static inline void trasponi(const double* A, int n, int m, double* B) {
+  for (int a0 = 0; a0 < n; a0 += 8) for (int i = 0; i < m; i++) { double* b = B + (size_t)i * n; for (int a = a0; a < n && a < a0 + 8; a++) b[a] = A[(size_t)a * m + i]; }
 }
 #endif

@@ -88,6 +88,171 @@ index 05bf212..e388052 100644
    int nv = m->nv, nten = m->ntendon;
    const int *rownnz = m->ten_J_rownnz, *rowadr = m->ten_J_rowadr, *colind = m->ten_J_colind;
    mjtNum *L = d->ten_length, *J = d->ten_J;
+diff --git a/src/engine/engine_solver.c b/src/engine/engine_solver.c
+index f09f18f..44110ff 100644
+--- a/src/engine/engine_solver.c
++++ b/src/engine/engine_solver.c
+@@ -16,6 +16,7 @@
+ 
+ #include <stddef.h>
+ #include <stdint.h>
++#include <stdlib.h>
+ #include <string.h>
+ 
+ #include <mujoco/mjdata.h>
+@@ -2450,6 +2451,72 @@ static size_t primalLoopScratchBytes(const mjPrimalContext* ctx, const mjData* d
+ 
+ // allocate and compute Hessian given efc_state; return 1 on success, 0 if arena is exhausted
+ //  mj_{mark/free}Stack in caller function!
++// Joi 6.9.7: the sparsity patterns of H and L depend only on those of J and M, which rarely change from one step to the next: keep the
++// last analysis and reuse it when J and M have exactly the same pattern
++static _Thread_local struct {
++  int nv, nefc, nJ, nM, nH, nL, cap_nv, cap_nefc, cap_J, cap_M, cap_H, cap_L, valid;
++  int *J_rownnz, *J_colind, *M_rownnz, *M_colind, *H_rownnz, *H_rowadr, *H_colind;
++  int *L_rownnz, *L_rowadr, *L_colind, *LT_rownnz, *LT_rowadr, *LT_colind, *LT_map;
++} joi_memo;
++long joi_memo_hit = 0, joi_memo_miss = 0;
++
++static int joi_grow(int** p, int n) {
++  int* q = (int*)realloc(*p, sizeof(int) * (size_t)n);
++  if (q) *p = q;
++  return q != NULL;
++}
++
++static int joi_memo_sizes(const mjPrimalContext* ctx, int* nJ, int* nM) {
++  *nJ = ctx->nefc ? ctx->J_rowadr[ctx->nefc - 1] + ctx->J_rownnz[ctx->nefc - 1] : 0;
++  *nM = ctx->M_rowadr[ctx->nv - 1] + ctx->M_rownnz[ctx->nv - 1];
++  return !ctx->is_elliptic && !ctx->nS;
++}
++
++static int joi_memo_same(const mjPrimalContext* ctx, int nJ, int nM) {
++  return joi_memo.valid && joi_memo.nv == ctx->nv && joi_memo.nefc == ctx->nefc && joi_memo.nJ == nJ && joi_memo.nM == nM &&
++         !memcmp(joi_memo.J_rownnz, ctx->J_rownnz, sizeof(int) * ctx->nefc) && !memcmp(joi_memo.J_colind, ctx->J_colind, sizeof(int) * nJ) &&
++         !memcmp(joi_memo.M_rownnz, ctx->M_rownnz, sizeof(int) * ctx->nv) && !memcmp(joi_memo.M_colind, ctx->M_colind, sizeof(int) * nM);
++}
++
++// called with the pattern of J'*D*J (before M is added)
++static void joi_memo_keep_H(const mjPrimalContext* ctx, int nJ, int nM) {
++  int nv = ctx->nv, nefc = ctx->nefc, ok = 1;
++  joi_memo.valid = 0;
++  if (nv > joi_memo.cap_nv) {
++    int** p[] = {&joi_memo.M_rownnz, &joi_memo.H_rownnz, &joi_memo.H_rowadr, &joi_memo.L_rownnz, &joi_memo.L_rowadr, &joi_memo.LT_rownnz, &joi_memo.LT_rowadr};
++    for (int i=0; i < 7; i++) ok &= joi_grow(p[i], nv);
++    if (ok) joi_memo.cap_nv = nv;
++  }
++  if (nefc > joi_memo.cap_nefc) { ok &= joi_grow(&joi_memo.J_rownnz, 2*nefc); if (ok) joi_memo.cap_nefc = 2*nefc; }
++  if (nJ > joi_memo.cap_J) { ok &= joi_grow(&joi_memo.J_colind, 2*nJ); if (ok) joi_memo.cap_J = 2*nJ; }
++  if (nM > joi_memo.cap_M) { ok &= joi_grow(&joi_memo.M_colind, nM); if (ok) joi_memo.cap_M = nM; }
++  if (ctx->nH > joi_memo.cap_H) { ok &= joi_grow(&joi_memo.H_colind, 2*ctx->nH); if (ok) joi_memo.cap_H = 2*ctx->nH; }
++  if (!ok) return;
++  joi_memo.nv = nv; joi_memo.nefc = nefc; joi_memo.nJ = nJ; joi_memo.nM = nM; joi_memo.nH = ctx->nH;
++  memcpy(joi_memo.J_rownnz, ctx->J_rownnz, sizeof(int) * nefc); memcpy(joi_memo.J_colind, ctx->J_colind, sizeof(int) * nJ);
++  memcpy(joi_memo.M_rownnz, ctx->M_rownnz, sizeof(int) * nv); memcpy(joi_memo.M_colind, ctx->M_colind, sizeof(int) * nM);
++  memcpy(joi_memo.H_rownnz, ctx->H_rownnz, sizeof(int) * nv); memcpy(joi_memo.H_rowadr, ctx->H_rowadr, sizeof(int) * nv);
++  memcpy(joi_memo.H_colind, ctx->H_colind, sizeof(int) * ctx->nH);
++  joi_memo.valid = -1;
++}
++
++static void joi_memo_keep_L(const mjPrimalContext* ctx) {
++  int nv = ctx->nv, nL = ctx->nL, ok = 1;
++  if (joi_memo.valid != -1) return;
++  joi_memo.valid = 0;
++  if (nL > joi_memo.cap_L) {
++    ok &= joi_grow(&joi_memo.L_colind, 2*nL); ok &= joi_grow(&joi_memo.LT_colind, 2*nL); ok &= joi_grow(&joi_memo.LT_map, 2*nL);
++    if (ok) joi_memo.cap_L = 2*nL;
++  }
++  if (!ok) return;
++  joi_memo.nL = nL;
++  memcpy(joi_memo.L_rownnz, ctx->L_rownnz, sizeof(int) * nv); memcpy(joi_memo.L_rowadr, ctx->L_rowadr, sizeof(int) * nv);
++  memcpy(joi_memo.LT_rownnz, ctx->LT_rownnz, sizeof(int) * nv); memcpy(joi_memo.LT_rowadr, ctx->LT_rowadr, sizeof(int) * nv);
++  memcpy(joi_memo.L_colind, ctx->L_colind, sizeof(int) * nL); memcpy(joi_memo.LT_colind, ctx->LT_colind, sizeof(int) * nL);
++  memcpy(joi_memo.LT_map, ctx->LT_map, sizeof(int) * nL);
++  joi_memo.valid = 1;
++}
++
+ static int MakeHessian(mjData* d, mjPrimalContext* ctx) {
+   int nv = ctx->nv, nefc = ctx->nefc;
+ 
+@@ -2485,7 +2552,13 @@ static int MakeHessian(mjData* d, mjPrimalContext* ctx) {
+       return 0;
+     }
+ 
++    int joi_nJ, joi_nM, joi_ok = joi_memo_sizes(ctx, &joi_nJ, &joi_nM), joi_hit = joi_ok && joi_memo_same(ctx, joi_nJ, joi_nM);
++    if (joi_hit) joi_memo_hit++; else joi_memo_miss++;
++
+     // count Hessian nonzeros, initialize rowadr, rownnz
++    if (joi_hit) {
++      ctx->nH = joi_memo.nH;
++    } else {
+     ctx->nH = mju_sqrMatTDSparseSymbolic(
+         ctx->H_rownnz, ctx->H_rowadr, NULL, NULL,
+         nefc, nv, ctx->J_rownnz, ctx->J_rowadr, ctx->J_colind,
+@@ -2496,6 +2569,7 @@ static int MakeHessian(mjData* d, mjPrimalContext* ctx) {
+ 
+     // add discrete-metric nonzeros
+     ctx->nH += ctx->nS;
++    }
+ 
+     // check stack space for H, H_colind, HT_colind plus symbolic Cholesky counting scratch
+     size_t H_bytes =
+@@ -2514,6 +2588,11 @@ static int MakeHessian(mjData* d, mjPrimalContext* ctx) {
+     ctx->H_colind   = H_intblock;
+     ctx->HT_colind  = H_intblock + ctx->nH;
+ 
++    if (joi_hit) {
++      memcpy(ctx->H_rownnz, joi_memo.H_rownnz, sizeof(int) * nv);
++      memcpy(ctx->H_rowadr, joi_memo.H_rowadr, sizeof(int) * nv);
++      memcpy(ctx->H_colind, joi_memo.H_colind, sizeof(int) * ctx->nH);
++    } else {
+     // shift H row addresses to make room for M and the discrete metric
+     int shift = 0;
+     for (int r = 0; r < nv - 1; r++) {
+@@ -2526,6 +2605,8 @@ static int MakeHessian(mjData* d, mjPrimalContext* ctx) {
+         ctx->H_rownnz, ctx->H_rowadr, ctx->H_colind, NULL,
+         nefc, nv, ctx->J_rownnz, ctx->J_rowadr, ctx->J_colind,
+         ctx->JT_rownnz, ctx->JT_rowadr, ctx->JT_colind, ctx->JT_rowsuper, d);
++    if (joi_ok) joi_memo_keep_H(ctx, joi_nJ, joi_nM);
++    }
+ 
+     // compute H = J'*D*J: numeric phase
+     mju_sqrMatTDSparseNumeric(
+@@ -2544,6 +2625,11 @@ static int MakeHessian(mjData* d, mjPrimalContext* ctx) {
+                          ctx->S_val, ctx->S_rownnz, ctx->S_rowadr, ctx->S_colind);
+     }
+ 
++    if (joi_hit) {
++      ctx->nL = joi_memo.nL;
++      memcpy(ctx->L_rownnz, joi_memo.L_rownnz, sizeof(int) * nv); memcpy(ctx->L_rowadr, joi_memo.L_rowadr, sizeof(int) * nv);
++      memcpy(ctx->LT_rownnz, joi_memo.LT_rownnz, sizeof(int) * nv); memcpy(ctx->LT_rowadr, joi_memo.LT_rowadr, sizeof(int) * nv);
++    } else {
+     // compute H' sparse structure (upper triangle, required for symbolic Cholesky)
+     mju_transposeSparse(NULL, NULL, nv, nv, ctx->HT_rownnz, ctx->HT_rowadr, ctx->HT_colind, NULL,
+                         ctx->H_rownnz, ctx->H_rowadr, ctx->H_colind);
+@@ -2553,6 +2639,7 @@ static int MakeHessian(mjData* d, mjPrimalContext* ctx) {
+                                      ctx->LT_rownnz, ctx->LT_rowadr, NULL,
+                                      ctx->HT_rownnz, ctx->HT_rowadr, ctx->HT_colind,
+                                      nv, d);
++    }
+ 
+     // nL is known: check stack space, then allocate L_colind, LT_colind, LT_map, L, Lcone
+     // L_colind + LT_colind + LT_map + pathcost
+@@ -2577,10 +2664,16 @@ static int MakeHessian(mjData* d, mjPrimalContext* ctx) {
+     ctx->Lcone         = ctx->is_elliptic ? L_numblock + ctx->nL : NULL;
+ 
+     // symbolic Cholesky: populate L_colind and LT structures
++    if (joi_hit) {
++      memcpy(ctx->L_colind, joi_memo.L_colind, sizeof(int) * ctx->nL); memcpy(ctx->LT_colind, joi_memo.LT_colind, sizeof(int) * ctx->nL);
++      memcpy(ctx->LT_map, joi_memo.LT_map, sizeof(int) * ctx->nL);
++    } else {
+     mju_cholFactorSymbolic(ctx->L_colind, ctx->L_rownnz, ctx->L_rowadr,
+                            ctx->LT_colind, ctx->LT_rownnz, ctx->LT_rowadr, ctx->LT_map,
+                            ctx->HT_rownnz, ctx->HT_rowadr, ctx->HT_colind,
+                            nv, d);
++    if (joi_ok) joi_memo_keep_L(ctx);
++    }
+ 
+     // cone fold gate inputs, fixed for the solve since the L pattern is fixed:
+     // pathcost[r] totals the L row nonzeros along the reverse-etree path from
 diff --git a/src/engine/engine_util_solve.c b/src/engine/engine_util_solve.c
 index 73c4a02..5650741 100644
 --- a/src/engine/engine_util_solve.c

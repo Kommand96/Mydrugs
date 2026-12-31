@@ -42,7 +42,7 @@ struct JoiPmc {
   std::vector<double> q, qd, qprec, qdprec, qa, peso, pesi, P, W, Jr, A; std::vector<double> b;
   double ci[3], vi[3]; /* il baricentro che si chiede alle articolazioni: quello vero, portato avanti come vogliono le forze */ double pie[2][3], yaw[2], cr[3], vr[3], ar[3], fase_T, tf; int fase, x, sw, passi, primo, atterra; bool tocca[2], toccato, finto = false; std::deque<Passo> coda;
   double arr[3], arr0[3], ya; double vx[5], vv[5], va[5];  /* piede in volo: x, y, z, direzione, inclinazione; velocità; accelerazione */ V2 pr, p0, pf, xr0, xs, xe, pv; double xmax; double meta[JM_N], me[JM_N], mv[JM_N], ma_[JM_N], mT; double com[3], vcom[3], ve[2][3], yv[2], dita[2][2];
-  double cer[3][2], vprec[3], cprec[3]; V2 pchiesta; int fc_prec, lt_prec; bool pc_ok; double cammina_, vcam; bool vai; V2 dove; double vlungo, vgira; bool fermati; JoiObiettivi ob;
+  int fuori_n = 0, salvati = 0; bool urgente = false, pareggia = false; double cer[3][2], vprec[3], cprec[3]; V2 pchiesta; int fc_prec, lt_prec; bool pc_ok; double cammina_, vcam; bool vai; V2 dove; double vlungo, vgira; bool fermati; JoiObiettivi ob;
 
   int B(const char* n) const { return mj_name2id(m, mjOBJ_BODY, n); }
   void dipendenti(double* q) const { for (int g = 0; g < 3; g++) for (const Dip& d : dip) { double x = q[d.qb]; q[d.qa] = d.c[0] + x * (d.c[1] + x * (d.c[2] + x * (d.c[3] + x * d.c[4]))); } }
@@ -138,9 +138,20 @@ struct JoiPmc {
       case JF_FERMA: if (!coda.empty()) { fase = JF_PRONTA; fase_T = .5; } break;                 // il baricentro parte prima dei piedi
       case JF_PRONTA: fase = JF_SPOSTA; fase_T = par[JP_TD0]; x = primo; break;
       case JF_SPOSTA: { Passo s_ = coda.front(); coda.pop_front(); sw = 1 - x; atterra = -1; toccato = false; arrivo(x, pie[x], yaw[x], s_, arr, ya); mju_copy3(arr0, arr); stacca(); fase = JF_PASSO; fase_T = par[JP_TP]; break; }
-      case JF_PASSO: passi++; pie[sw][0] = arr[0]; pie[sw][1] = arr[1]; atterra = sw; sw = -1; if (!coda.empty()) { fase = JF_SPOSTA; fase_T = par[JP_TD]; x = 1 - x; } else { fase = JF_CHIUDI; fase_T = par[JP_TD0]; primo = 1 - x; x = -1; } break;
-      default: fase = JF_FERMA; atterra = -1; fase_T = 1e18; x = -1;       // il baricentro prosegue da dove sta andando
+      case JF_PASSO: passi++; pie[sw][0] = arr[0]; pie[sw][1] = arr[1]; atterra = sw; sw = -1; if (urgente) { urgente = false; pareggia = true; coda.clear(); fase = JF_CHIUDI; fase_T = .6; primo = 1 - x; x = -1; } else if (!coda.empty()) { fase = JF_SPOSTA; fase_T = par[JP_TD]; x = 1 - x; } else { fase = JF_CHIUDI; fase_T = par[JP_TD0]; primo = 1 - x; x = -1; } break;
+      default: if (pareggia) { pareggia = false; coda.push_back({0, 0}); fase = JF_PRONTA; fase_T = .5; atterra = -1; break; }      // dopo un passo di salvataggio: ritrovato l'equilibrio, i piedi tornano vicini
+        fase = JF_FERMA; atterra = -1; fase_T = 1e18; x = -1;       // il baricentro prosegue da dove sta andando
     }
+  }
+  // Una spinta ha portato il punto divergente fuori dai piedi: nessuna pressione lo riporta indietro, serve un passo. Il piede che parte è quello più scarico, ma se si cade di lato
+  // quello dal lato della caduta; dove atterra lo corregge ogni 10 ms la regola di sempre (JP_KPASSO).
+  bool salvataggio(double ym, V2 A0, V2 A1) {
+    double w = sqrt(9.81 / com[2]); V2 xi = gira(-ym, V2{com[0] + vcom[0] / w, com[1] + vcom[1] / w}), a = gira(-ym, A0), b = gira(-ym, A1);      // destra a: x negativa
+    double yb = .5 * (a.y + b.y), fuori_y = fmax(xi.y - (yb + par[JP_MI]), (yb - par[JP_MA]) - xi.y), lg = largo(xi.y - yb), fuori_x = fmax(a.x - lg - xi.x, xi.x - (b.x + lg));
+    if (fmax(fuori_x, fuori_y) < par[JP_SALVA]) { fuori_n = 0; return false; }
+    if (++fuori_n < 2) return false; fuori_n = 0;
+    double m_ = .5 * (a.x + b.x); if (fuori_x > .0) sw = xi.x < a.x ? 0 : 1; else sw = xi.x > m_ ? 0 : 1;
+    vai = false; coda.clear(); coda.push_back({0, 0}); x = 1 - sw; atterra = -1; toccato = false; arrivo(x, pie[x], yaw[x], Passo{0, 0}, arr, ya); mju_copy3(arr0, arr); stacca(); p0 = pf = pr = appoggio(x, pie[x], yaw[x]); fase = JF_PASSO; fase_T = par[JP_TSALVA]; tf = 0; salvati++; urgente = true; mju_zero(meta, JM_N); mT = .6; return true;
   }
   int piano(Tratto* T) const {               // i tratti futuri del punto di pressione voluto: rotola dal tallone all'avampiede, poi passa all'altro piede
     int n = 0; double rest = fmax(fase_T - tf, 0), u = tf / fase_T; V2 med = .5 * (appoggio(0, pie[0], yaw[0]) + appoggio(1, pie[1], yaw[1]));
@@ -187,6 +198,9 @@ struct JoiPmc {
       Tratto T[16]; int n = piano(T); pr = T[0].a; pf = T[0].b; xr0 = divergente(T, n, om); V2 pm = T[0].a + (fmin(1, dt / 2 / fmax(T[0].D, dt))) * (T[0].b - T[0].a), x1 = xr0 + (om * dt) * (xr0 - pm);
       double w2 = om * om; ar[0] = w2 * (cr[0] - pr.x); ar[1] = w2 * (cr[1] - pr.y); vr[0] = om * (x1.x - cr[0]); vr[1] = om * (x1.y - cr[1]); cr[0] += vr[0] * dt; cr[1] += vr[1] * dt;
     }
+    if ((fase == JF_FERMA || fase == JF_PRONTA || fase == JF_CHIUDI) && par[JP_SALVA] > 0 && !finto && salvataggio(ym, A0, A1)) {
+      Tratto T[16]; int n = piano(T); pr = T[0].a; pf = T[0].b; double om_ = sqrt(g / com[2]); xr0 = divergente(T, n, om_); om = om_; for (int i = 0; i < 2; i++) { cr[i] = com[i]; vr[i] = vcom[i]; ar[i] = om * om * (cr[i] - (i ? pr.y : pr.x)); }
+    }
     jerk(cr[2], vr[2], ar[2], com0[2] - giu, fase == JF_FERMA ? .4 : .8, dt);
     if (fase != JF_FERMA) xs = xr0; 
     // punto di pressione che riporta il baricentro vero sul piano
@@ -198,9 +212,9 @@ struct JoiPmc {
     // il piede che si muove; se il baricentro sta scappando, il passo va a prenderlo
     if (sw >= 0) {
       double u = fmin(1, (tf + dt) / fase_T), rest = fase_T - tf; if (u > .75 && tocca[sw]) toccato = true;
-      if (par[JP_KPASSO] > 0 && rest > .15 && !toccato) { double kk = exp(omv * fmin(rest, .5)); V2 ex = xe; double nn = sqrt(ex.x * ex.x + ex.y * ex.y), sc = nn > .012 ? (nn - .012) / nn : 0; V2 c = gira(-ya, (par[JP_KPASSO] * kk * sc) * ex); c.x = lim(c.x, -.12, .12); c.y = lim(c.y, -.25, .25);
-        double base[3], yy; arrivo(x, pie[x], yaw[x], {0, ya - yaw[x]}, base, yy); V2 rel = gira(-ya, V2{arr0[0], arr0[1]} - V2{pie[x][0], pie[x][1]}) + c; double lato = x ? -1 : 1; rel.x = lato * lim(lato * rel.x, .125, .32); V2 a = V2{pie[x][0], pie[x][1]} + gira(ya, rel);
-        arr[0] += .15 * (a.x - arr[0]); arr[1] += .15 * (a.y - arr[1]); }
+      if (par[JP_KPASSO] > 0 && rest > (urgente ? .08 : .15) && !toccato) { double kk = exp(omv * fmin(rest, .5)); V2 ex = xe; double nn = sqrt(ex.x * ex.x + ex.y * ex.y), sc = urgente ? 1 : nn > .012 ? (nn - .012) / nn : 0; V2 c = gira(-ya, ((urgente ? 1. : par[JP_KPASSO]) * kk * sc) * ex); if (urgente) { c.x = lim(c.x, -.20, .20); c.y = lim(c.y, -.45, .45); } else { c.x = lim(c.x, -.12, .12); c.y = lim(c.y, -.25, .25); }
+        double base[3], yy; arrivo(x, pie[x], yaw[x], {0, ya - yaw[x]}, base, yy); V2 rel = gira(-ya, V2{arr0[0], arr0[1]} - V2{pie[x][0], pie[x][1]}) + c; double lato = x ? -1 : 1; if (urgente) rel.x += lato * par[JP_LSALVA]; rel.x = lato * lim(lato * rel.x, .125, urgente ? .42 : .32); V2 a = V2{pie[x][0], pie[x][1]} + gira(ya, rel);
+        double sv = urgente ? .5 : .15; arr[0] += sv * (a.x - arr[0]); arr[1] += sv * (a.y - arr[1]); }
       if (!toccato) {
         double r9 = .94 * fase_T - tf; jerk(vx[0], vv[0], va[0], arr[0], r9, dt); jerk(vx[1], vv[1], va[1], arr[1], r9, dt); jerk(vx[3], vv[3], va[3], ya, r9, dt); jerk(vx[4], vv[4], va[4], 0, .7 * fase_T - tf, dt);
         if (u < .45) jerk(vx[2], vv[2], va[2], fmax(terra + par[JP_ALZA], vx[2]), .5 * fase_T - tf, dt); else jerk(vx[2], vv[2], va[2], terra - par[JP_PRESA], rest, dt);
@@ -275,7 +289,7 @@ void jp_cinematica(JoiPmc* x, double T, double* u) {
 }
 JoiPmc* jp_crea(const mjModel* m, const JoiParametri* p, JoiMotore* s) {
   JoiPmc* x = new JoiPmc(); x->m = m; x->p = p; x->s = s; x->k = mj_makeData(m); x->nq = m->nq; x->nv = m->nv; int nv = m->nv;
-  static const double PAR[JP_NPAR] = {.2, .6, .8, .05, .04, 3, .004, .07, .05, 60, .5, .5, 20, .3, .157, .6, 8, 2, 2, 10, 0, .6, .5, 20, 0, .003, 15, 1, 1, 0, .04, 100, 0, .03, 1, 1, 1, 0}; memcpy(x->par, PAR, sizeof PAR);
+  static const double PAR[JP_NPAR] = {0.2, 0.6, 0.8, 0.0364, 0.0313, 3, 0.004, 0.07, 0.05, 60, 0.18, 0.5, 20, 0.3, 0.157, 0.223, 3.61, 1.77, 0.944, 0.618, 0.005, 0.6, 0.5, 20, 0, 0.003, 0, 1, 1, 1.25, 0.0316, 64.8, 30, 0.03, 1, 1, 1, 1, 0.005, 0.3, 0.04}; memcpy(x->par, PAR, sizeof PAR);
   for (int i = 0; i < NL; i++) { int j = mj_name2id(m, mjOBJ_JOINT, LIBERE[i]); x->dof[i] = m->jnt_dofadr[j]; x->adr[i] = m->jnt_qposadr[j]; x->lo[i] = m->jnt_range[2 * j]; x->hi[i] = m->jnt_range[2 * j + 1]; }
   for (int e = 0; e < m->neq; e++) if (m->eq_type[e] == mjEQ_JOINT && m->eq_obj2id[e] >= 0) { Dip d; int a = m->eq_obj1id[e], b = m->eq_obj2id[e]; d.qa = m->jnt_qposadr[a]; d.da = m->jnt_dofadr[a]; d.qb = m->jnt_qposadr[b]; d.db = m->jnt_dofadr[b]; memcpy(d.c, m->eq_data + e * mjNEQDATA, 5 * sizeof(double)); x->dip.push_back(d); }
   x->ridotto.resize(nv); x->coef.resize(nv); x->P.resize(3 * nv); x->W.resize(3 * nv); x->A.resize(54 * N); x->b.resize(54); x->q.resize(m->nq); x->qd.resize(nv); x->qprec.resize(m->nq); x->qdprec.resize(nv); x->qa.resize(nv);
@@ -291,7 +305,7 @@ void jp_avvia(JoiPmc* x, const double* q0) {
   mju_copy(x->torso0, k->xmat + 9 * x->torso, 9); mju_copy(x->pelvi0, k->xmat + 9 * x->pelvi, 9); mju_copy3(x->com0, k->subtree_com); x->terra = x->piede0[0][2]; x->oc = {0, x->com0[1] - x->piede0[0][1]};
   for (int i = 0; i < NL; i++) x->nom[i] = x->riposo[i] = x->q[x->adr[i]];
   if (q0) mju_copy(x->q.data(), q0, m->nq);
-  mju_zero(x->qd.data(), m->nv); mju_copy3(x->cr, x->com0); mju_copy3(x->ci, x->com0); mju_zero3(x->vi); mju_zero3(x->mom); mju_zero3(x->vr); mju_zero3(x->ar); x->cammina_ = x->vcam = 0; x->pc_ok = false; memset(x->cer, 0, sizeof x->cer); x->fase = JF_FERMA; x->fase_T = 1e18; x->tf = 0; x->x = x->sw = x->atterra = -1; x->toccato = false; x->passi = 0; x->primo = 1; x->coda.clear(); x->vai = x->fermati = false; x->xmax = 0; x->xe = V2(); x->pr = .5 * (x->centro(x->pie[0], 0) + x->centro(x->pie[1], 0)); x->p0 = x->pr; x->xr0 = x->pr; x->pv = x->pr;
+  mju_zero(x->qd.data(), m->nv); mju_copy3(x->cr, x->com0); mju_copy3(x->ci, x->com0); mju_zero3(x->vi); mju_zero3(x->mom); mju_zero3(x->vr); mju_zero3(x->ar); x->cammina_ = x->vcam = 0; x->pc_ok = false; memset(x->cer, 0, sizeof x->cer); x->fase = JF_FERMA; x->fase_T = 1e18; x->tf = 0; x->x = x->sw = x->atterra = -1; x->toccato = false; x->passi = 0; x->primo = 1; x->coda.clear(); x->vai = x->fermati = false; x->fuori_n = x->salvati = 0; x->urgente = x->pareggia = false; x->xmax = 0; x->xe = V2(); x->pr = .5 * (x->centro(x->pie[0], 0) + x->centro(x->pie[1], 0)); x->p0 = x->pr; x->xr0 = x->pr; x->pv = x->pr;
   mju_zero(x->meta, JM_N); mju_zero(x->me, JM_N); mju_zero(x->mv, JM_N); mju_zero(x->ma_, JM_N); x->mT = 0; memset(&x->ob, 0, sizeof x->ob);
   joi_guida(x->s, guida, x);
 }
