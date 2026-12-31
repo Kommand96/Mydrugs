@@ -3,7 +3,6 @@
 #include "joi_tendini.h"
 #include <math.h>
 #include <string.h>
-#include <stdlib.h>
 #include <vector>
 #include <deque>
 namespace {
@@ -28,9 +27,10 @@ const char* LIBERE[] = {"flex_extension", "lat_bending", "axial_rotation",
   "elv_angle_r", "shoulder_elv_r", "shoulder_rot_r", "elbow_flexion_r", "pro_sup_r", "deviation_r", "flexion_r", "elv_angle_l", "shoulder_elv_l", "shoulder_rot_l", "elbow_flexion_l", "pro_sup_l", "deviation_l", "flexion_l",
   "hip_flexion_r", "hip_adduction_r", "hip_rotation_r", "knee_angle_r", "ankle_angle_r", "subtalar_angle_r", "mtp_angle_r", "hip_flexion_l", "hip_adduction_l", "hip_rotation_l", "knee_angle_l", "ankle_angle_l", "subtalar_angle_l", "mtp_angle_l"};
 const int NL = sizeof(LIBERE) / sizeof(*LIBERE), N = 6 + NL;
-double AE = getenv("AE") ? atof(getenv("AE")) : .1, AP = getenv("AP") ? atof(getenv("AP")) : .4;
-double KF = getenv("KF") ? atof(getenv("KF")) : 0, KY = getenv("KY") ? atof(getenv("KY")) : 0;
-double LONTANI = getenv("LONTANI") ? atof(getenv("LONTANI")) : .09;
+// tarati insieme ai parametri del cammino con una strategia evolutiva su dodici percorsi (movimento697/strumenti/taraP.py), controllati su altri mai usati
+const double AE = 0.09607, AP = 0.1165;              // camminando le braccia si alzano un poco e oscillano su un piano più esterno: l'avambraccio non tocca la coscia
+const double KF = 0.4874, KY = 0.04481;             // il piede in volo segue il piano nel mondo vero, non rispetto a un bacino che si è spostato: quota corretta di posto e di direzione
+const double LONTANI = 0.09986;                    // distanza minima fra l'asse del piede che scende e quello a terra, m
 struct Tratto { double D; V2 a, b; };
 struct Passo { double lungo, gira; };
 struct Dip { int qa, da, qb, db; double c[5]; };
@@ -305,7 +305,7 @@ void jp_cinematica(JoiPmc* x, double T, double* u) {
 }
 JoiPmc* jp_crea(const mjModel* m, const JoiParametri* p, JoiMotore* s) {
   JoiPmc* x = new JoiPmc(); x->m = m; x->p = p; x->s = s; x->k = mj_makeData(m); x->nq = m->nq; x->nv = m->nv; int nv = m->nv;
-  static const double PAR[JP_NPAR] = {0.2, 0.6, 0.8, 0.0364, 0.0313, 3, 0.004, 0.07, 0.05, 60, 0.18, 0.5, 20, 0.3, 0.157, 0.223, 3.61, 1.77, 0.944, 0.618, 0.005, 0.6, 0.5, 20, 0, 0.003, 0, 1, 1, 1.25, 0.0316, 64.8, 30, 0.03, 1, 1, 1, 1, 0.005, 0.3, 0.04}; memcpy(x->par, PAR, sizeof PAR);
+  static const double PAR[JP_NPAR] = {0.2038, 0.6307, 0.8, 0.0364, 0.0313, 2.493, 0.004, 0.07, 0.05, 60, 0.18, 0.5, 20, 0.3, 0.1382, 0.223, 3.051, 1.889, 1.041, 0.618, 0.00514, 0.6336, 0.5, 20, 0, 0.003, 0, 1, 1, 1.25, 0.0316, 64.8, 46.95, 0.02461, 1, 1, 1.182, 1, 0.005, 0.3, 0.04}; memcpy(x->par, PAR, sizeof PAR);
   for (int i = 0; i < NL; i++) { int j = mj_name2id(m, mjOBJ_JOINT, LIBERE[i]); x->dof[i] = m->jnt_dofadr[j]; x->adr[i] = m->jnt_qposadr[j]; x->lo[i] = m->jnt_range[2 * j]; x->hi[i] = m->jnt_range[2 * j + 1]; }
   for (int e = 0; e < m->neq; e++) if (m->eq_type[e] == mjEQ_JOINT && m->eq_obj2id[e] >= 0) { Dip d; int a = m->eq_obj1id[e], b = m->eq_obj2id[e]; d.qa = m->jnt_qposadr[a]; d.da = m->jnt_dofadr[a]; d.qb = m->jnt_qposadr[b]; d.db = m->jnt_dofadr[b]; memcpy(d.c, m->eq_data + e * mjNEQDATA, 5 * sizeof(double)); x->dip.push_back(d); }
   x->ridotto.resize(nv); x->coef.resize(nv); x->P.resize(3 * nv); x->W.resize(3 * nv); x->A.resize(54 * N); x->b.resize(54); x->q.resize(m->nq); x->qd.resize(nv); x->qprec.resize(m->nq); x->qdprec.resize(nv); x->qa.resize(nv);
