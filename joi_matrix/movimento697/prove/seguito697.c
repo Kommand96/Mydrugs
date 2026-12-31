@@ -12,7 +12,7 @@ int main(int n, char** v) {
   int A = atoi(v[2]), B = atoi(v[3]), K = atoi(v[4]), Q = atoi(v[6]); double P_ = atof(v[5]); jp_fatica(1);
   for (int s = A; s < B; s++) {
     zz = 88172645463325252ull ^ ((unsigned long long)s * 2654435761ull); for (int i = 0; i < 20; i++) Uz(); for (int i = 0; i < 7; i++) jp_posto_fatica()[i] = 0; if (!jv_avvia(0, 0, 0)) return 3; jp_metti_fatica(); if (!jv_pesi(pesi, np, s)) return 4;
-    for (int i = 0; i < 200; i++) jv_passo();
+    for (int i = 0, n = K > 1 ? 200 : 150 + (int)(200 * Uz()); i < n; i++) jv_passo();      // una sola camminata: si parte da un istante a caso, se no le strade nella stessa direzione sono la stessa prova
     for (int k = 0; k < K; k++) {
       double* q = jv_stato(), x, y; do { x = -2 + 4 * Uz(); y = -2 + 4 * Uz(); } while (hypot(x - q[3], y - q[4]) < .8); if (k) for (int i = 0; i < (int)(P_ * 100); i++) jv_passo();
       double r0 = rischio(x, y), r1 = r0; int a = 0; if (Q && r0 > .15) while (r1 >= .08 && a < 24000) { jv_passo(); if (++a % 50 == 0) r1 = rischio(x, y); }

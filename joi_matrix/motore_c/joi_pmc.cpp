@@ -53,6 +53,12 @@ struct JoiPmc {
   void dipendenti(double* q) const { for (int g = 0; g < 3; g++) for (const Dip& d : dip) { double x = q[d.qb]; q[d.qa] = d.c[0] + x * (d.c[1] + x * (d.c[2] + x * (d.c[3] + x * d.c[4]))); } }
   void corpi() { int g = joi_gancio_cinematica; joi_gancio_cinematica = 2; mj_kinematics(m, k); joi_gancio_cinematica = g; }      // solo i corpi: al piano non servono punti e figure
   void cin(const double* q) { mju_copy(k->qpos, q, nq); corpi(); mj_comPos(m, k); }
+  // Matrice del momento angolare di tutto il corpo attorno al baricentro (3 × nv), dopo cin(): come mj_angmomMat, ma con le inerzie già sommate dalle foglie alla radice (un conto per articolazione invece di uno per corpo)
+  std::vector<double> crb; void giro_mat(double* A) {
+    crb.assign(k->cinert, k->cinert + 10 * m->nbody); for (int b = m->nbody - 1; b > 0; b--) { int u = m->body_parentid[b]; if (u > 0) for (int i = 0; i < 10; i++) crb[10 * u + i] += crb[10 * b + i]; }
+    for (int j = 0; j < nv; j++) { const double *I = crb.data() + 10 * m->dof_bodyid[j], *v = k->cdof + 6 * j;
+      A[j] = I[0] * v[0] + I[3] * v[1] + I[4] * v[2] - I[8] * v[4] + I[7] * v[5]; A[nv + j] = I[3] * v[0] + I[1] * v[1] + I[5] * v[2] + I[8] * v[3] - I[6] * v[5]; A[2 * nv + j] = I[4] * v[0] + I[5] * v[1] + I[2] * v[2] - I[7] * v[3] + I[6] * v[4]; }
+  }
   // J (3 × nv) → colonne ridotte, aggiunte al sistema con peso w (scalare) o matrice Wm
   int riga(int r, const double* J, const double* err, double w, const double* Wm) {
     double T[3][N]; memset(T, 0, sizeof T);
@@ -86,7 +92,7 @@ struct JoiPmc {
       mj_jac(m, k, 0, W.data(), k->xpos + 3 * torso, torso); rot(k->xmat + 9 * torso, Rtor, w3); r = riga(r, W.data(), w3, par[JP_WTOR], 0);
       mj_jac(m, k, 0, W.data(), k->xpos + 3 * pelvi, pelvi); rot(k->xmat + 9 * pelvi, Rpel, w3); r = riga(r, W.data(), w3, par[JP_WPEL], 0);
       if (par[JP_WL] > 0) {                   // il momento angolare attorno al baricentro cambia poco e torna verso zero, come nel cammino umano: così le forze del piano bastano
-        std::vector<double>& M_ = W; mj_angmomMat(m, k, M_.data(), 0); double gia[3] = {0}; std::vector<double>& v = P; mju_zero(v.data(), nv); for (int i = 0; i < 6; i++) v[i] = fatto[i]; for (int i = 0; i < NL; i++) v[dof[i]] = fatto[6 + i];
+        std::vector<double>& M_ = W; giro_mat(M_.data()); double gia[3] = {0}; std::vector<double>& v = P; mju_zero(v.data(), nv); for (int i = 0; i < 6; i++) v[i] = fatto[i]; for (int i = 0; i < NL; i++) v[dof[i]] = fatto[6 + i];
         for (int d = 0; d < nv; d++) if (ridotto[d] >= 6 && coef[d] != 1) v[d] = coef[d] * fatto[ridotto[d]];
         mju_mulMatVec(gia, M_.data(), v.data(), 3, nv); double c = exp(-p->dt / .4); for (int a = 0; a < 3; a++) e[a] = mom[a] * c * p->dt - gia[a]; double wl_ = par[JP_WL], Wl[9] = {wl_, 0, 0, 0, wl_, 0, 0, 0, .3 * wl_}; r = riga(r, M_.data(), e, 0, Wl);
       }
@@ -262,7 +268,7 @@ struct JoiPmc {
       double sn = sin(q[adr[4 + 7 * l]]); peso[dof[3 + 7 * l]] = lim(5 * sn * sn, .1, 1);          // a braccio lungo il fianco il piano dell'omero quasi non ha inerzia né senso
     }
     qprec = q; qdprec = qd; inversa(q.data(), 2); mj_differentiatePos(m, qd.data(), dt, qprec.data(), q.data()); for (int i = 0; i < nv; i++) qa[i] = lim((qd[i] - qdprec[i]) / dt, -60, 60);
-    if (par[JP_WL] > 0) { cin(q.data()); mj_angmomMat(m, k, W.data(), 0); mju_mulMatVec(mom, W.data(), qd.data(), 3, nv); }
+    if (par[JP_WL] > 0) { cin(q.data()); giro_mat(W.data()); mju_mulMatVec(mom, W.data(), qd.data(), 3, nv); }
     // cervelletto: quanto la pressione vera si è scostata da quella voluta un attimo fa, per fase del passo; si impara piano e si toglie dalla prossima richiesta
     V2 puro = pd; int fc = fase == JF_SPOSTA ? 0 : fase == JF_PASSO ? 1 : 2, lt = x == 1 ? -1 : 1; if (fc == 2) lt = 1;
     if (!finto && par[JP_CERV] > 0) {

@@ -34,7 +34,7 @@ Provati e scartati: piedi più larghi (nessun vantaggio, più energia), piede in
 corpo libero, quindi, conta solo la parte di sforzo che farebbe una persona (10 watt su 62 da ferma, 125 su 283 camminando: il controllo tiene il corpo troppo rigido), e ai carichi bassi il recupero resta svelto. L'unico numero nuovo è **tarato** su un dato umano
 (un'ora al 5 % della forza massima ne toglie il 12 %: Sjøgaard e altri 1986) e ne ritrova un altro non usato (un'ora di sforzi intermittenti si regge fino al 14 %: Björkstén e Jonsson 1977). I movimenti registrati usano il modello di prima.
 
-**La rete sceglie anche il passo.** Prima di partire prova sedici modi di fare la strada (passi da 14 a 23 cm, giri da 0,12 a 0,25 radianti a passo), prevede per ognuno il rischio di cadere e tiene il migliore.
+**La rete sceglie anche il passo.** Prima di partire prova dodici modi di fare la strada (passi da 14 a 23 cm, giri da 0,10 a 0,16 radianti a passo), prevede per ognuno il rischio di cadere e tiene il migliore.
 
 **Se è stanca lo dice.** Il rischio tiene conto della stanchezza di quel momento. Se passa il 15 %, Joi risponde che ha le gambe stanche, riposa in piedi e parte quando il
 rischio è sceso sotto l'8 % (al massimo quattro minuti).

@@ -133,7 +133,7 @@ EMSCRIPTEN_KEEPALIVE double* jp_esito(void) {
 // ---------------------------------------------------------------- Joi 6.9.7: il corpo libero, guidato dal PMC
 static struct { int attivo, tipo, passi_ms; double t0, tau, err, dcm; long k; JoiMovimento m; double qui[JM_N], fat[JE_REGIONI], prev[JQ_N], vero[JQ_N], errore; } MV;
 static struct { int attivo, fatti, n, quali, vai; double b[JE_REGIONI], vigore, prudenza, best, x, y, L, g; JoiMovimento m; double u[JQ_N]; } PE;
-static double PASSO_LUNGO = .22, PASSO_GIRA = .2;      // il passo scelto dalla rete per la strada di adesso (jv_rischio)
+static double PASSO_LUNGO = .2, PASSO_GIRA = .16;      // il passo scelto dalla rete per la strada di adesso (jv_rischio)
 static double Q0[2], POSA[JM_N], vita[72], punto_[32], EN0[JE_USCITE], conti[JE_USCITE];
 
 EMSCRIPTEN_KEEPALIVE double* jv_posto(void) { return punto_; }                 // 32 numeri di passaggio dal JavaScript
@@ -179,8 +179,8 @@ static double rischio_passo(double strada, double giro, double L, double g, cons
   return 1 - vivo;
 }
 EMSCRIPTEN_KEEPALIVE double jv_rischio(double strada, double giro) {
-  PASSO_LUNGO = .22; PASSO_GIRA = .2; if (!libero || !PV || !EN) return 0; static const double LL[4] = {.14, .17, .20, .23}, GG[4] = {.12, .16, .2, .25}; double e[JE_USCITE], best = 1e9, ri = 0; je_leggi(EN, e); giro = fabs(giro);
-  for (int a = 0; a < 4; a++) for (int b = 0; b < 4; b++) { int n; double r = rischio_passo(strada, giro, LL[a], GG[b], e + 8, &n), c = r + .003 * n; if (c < best) { best = c; ri = r; PASSO_LUNGO = LL[a]; PASSO_GIRA = GG[b]; } }
+  PASSO_LUNGO = .2; PASSO_GIRA = .16; if (!libero || !PV || !EN) return 0; static const double LL[4] = {.14, .17, .20, .23}, GG[3] = {.10, .13, .16}; double e[JE_USCITE], best = 1e9, ri = 0; je_leggi(EN, e); giro = fabs(giro);
+  for (int a = 0; a < 4; a++) for (int b = 0; b < 3; b++) { int n; double r = rischio_passo(strada, giro, LL[a], GG[b], e + 8, &n), c = r + .003 * n; if (c < best) { best = c; ri = r; PASSO_LUNGO = LL[a]; PASSO_GIRA = GG[b]; } }
   return ri;
 }
 // un posto dove andare, visto dagli occhi: gareggia con i movimenti sul posto. interesse: quanto lo sguardo e la curiosità lo vogliono (nelle unità del valore)

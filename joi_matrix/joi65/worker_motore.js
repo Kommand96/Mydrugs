@@ -39,7 +39,9 @@ let batte = false, affatica = 1;
 // quanto dura ogni ciclo di comando (PMC, maestro, riflessi, fisica): gli ultimi 20000, per dire con onestà se regge i 100 Hz
 const TEMPI = { v: new Float32Array(20000), n: 0 }, cronometra = f => { const t = performance.now(), r = f(); TEMPI.v[TEMPI.n++ % 20000] = performance.now() - t; return r; };
 function tempi(azzera) { const n = Math.min(TEMPI.n, 20000), a = Float32Array.from(TEMPI.v.subarray(0, n)).sort(), q = x => n ? a[Math.floor(x * (n - 1))] : 0; let s = 0; for (const x of a) s += x; if (azzera) TEMPI.n = 0; return { n, media: n ? s / n : 0, minimo: q(0), mediana: q(0.5), p90: q(0.9), p99: q(0.99), massimo: q(1) }; }
-function batti(ms) { if (batte) return; batte = true; setTimeout(() => { batte = false; cicloVita(); }, ms); }
+// in ritardo si riparte subito con un messaggio: setTimeout(0) ripetuto dura almeno 4 ms, e a ogni giro si perderebbe mezzo ciclo
+const subito = new MessageChannel(); subito.port1.onmessage = () => { batte = false; cicloVita(); };
+function batti(ms) { if (batte) return; batte = true; if (ms < 1) subito.port2.postMessage(0); else setTimeout(() => { batte = false; cicloVita(); }, ms); }
 function cicloVita() {
   if (!VITA.attiva || corre) return; const t0 = performance.now(); let passati = Math.min(120, t0 - VITA.da); VITA.da = t0; if (VITA.pausa) { batti(200); return; }
   if (VITA.terra) { if (t0 > VITA.terra) { const s = num(W._jv_stato(), 72); postMessage({ tipo: 'vita', che: 'rialzata' }); vivi([s[55], s[56], s[5]]); posaVita(); return; } batti(100); return; }
@@ -49,7 +51,8 @@ function cicloVita() {
     if (r === 2) finito(); if (r === 0) { cade(); break; } if (VITA.strada && VITA.passi % 20 === 0) prosegui();
   }
   const t1 = performance.now(); if (n) VITA.ms += (((t1 - t0) / n) - VITA.ms) * 0.05; if (t1 - VITA.dal > 2000) { VITA.hz = VITA.passi / (t1 - VITA.dal) * 1000; VITA.passi = 0; VITA.dal = t1; }
-  if (n && t1 - VITA.posa > 15) { VITA.posa = t1; posaVita(); }
+  if (n && t1 - VITA.posa > (VITA.debito >= 20 ? 40 : 15)) {      // in affanno lo schermo si aggiorna meno spesso, il corpo no
+    VITA.posa = t1; posaVita(); }
   if (!VITA.terra && VITA.attiva) batti(Math.max(0, 10 - VITA.debito - (performance.now() - t1)));
 }
 function posaVita() { posa('posa', { stanca: VITA.stanca, riposa: !!VITA.riposa, vita: num(W._jv_stato(), 72), hz: VITA.hz, ms: VITA.ms, bisogno: VITA.b.slice() }); }
