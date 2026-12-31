@@ -1,5 +1,5 @@
   // ============ Joi 6.9.7: Joi che vive nella stanza — gli occhi, la voglia di muoversi, le mete, la palla. GPL-3.0 ============
-  const G_ = Math.PI / 180, NOMI_V = JoiStanza.CLASSI, CON = { palla: 'la palla', cubo: 'il cubo', tazza: 'la tazza', libro: 'il libro', lampada: 'la lampada', pianta: 'la pianta', tavolo: 'il tavolo', sedia: 'la sedia', finestra: 'la finestra', porta: 'la porta', quadro: 'il quadro', bottiglia: 'la bottiglia', mela: 'la mela', orologio: "l'orologio", tappeto: 'il tappeto', altro: 'una superficie' };
+  const G_ = Math.PI / 180, P_ = JoiStanza.PARETI, NOMI_V = JoiStanza.CLASSI, CON = { palla: 'la palla', cubo: 'il cubo', tazza: 'la tazza', libro: 'il libro', lampada: 'la lampada', pianta: 'la pianta', tavolo: 'il tavolo', sedia: 'la sedia', finestra: 'la finestra', porta: 'la porta', quadro: 'il quadro', bottiglia: 'la bottiglia', mela: 'la mela', orologio: "l'orologio", tappeto: 'il tappeto', altro: 'una superficie' };
   const vivo = (() => {
     const V = { attiva: false, m: null, hz: 0, ms: 0, bisogno: null, ultimo: null, visitate: {}, se: { sonno: 0, attivazione: .5, noradrenalina: .3, curiosita: .5 }, sommano: 0, cadute: 0, fatti: 0, detto: '' };
     let vista = null, tO = 0, giri = 0, tHud = 0, tMete = 0, msO = 0, errore = null; const $ = id => document.getElementById(id), manda = m => { if (worker) worker.postMessage(m); }, visibile = () => !document.hidden && tela.clientWidth > 0;
@@ -17,7 +17,7 @@
       try {
         preparaPosa(); const T = testaOra, m = await vista.passo(dt, { R: T.R, p: T.p }, { corpo: { sonno: V.se.sonno, attivazione: V.se.attivazione, noradrenalina: V.se.noradrenalina, cammina: V.cammina }, corteccia: giri % 3 === 0 }), s = m.stato;
         collo.giro = s[7] * G_; collo.chino = s[8] * G_; V.guardato = s.slice(9, 12); V.occhi = s; if (!V.attiva && !inCorso) ridisegna();
-        if (L() && L().daOcchi && giri % 3 === 0) L().daOcchi({ stato: s, cose: vista.cose, corteccia: vista.corteccia, dt: 3 * dt, lux: stanza.lux }); if (t0 - tHud > 230) { tHud = t0; mostraVista(m, s); } rotola(dt);
+        if (parent.JoiVede && giri % 3 === 0) parent.JoiVede.accogli({ stato: s, cose: vista.cose, corteccia: vista.corteccia, dt: 3 * dt, lux: stanza.lux, dove: dove(), occhi: testaOra.p[2] }); if (t0 - tHud > 230) { tHud = t0; mostraVista(m, s); } rotola(dt);
       } catch (e) { errore = e; $('guarda').textContent = 'gli occhi si sono fermati: ' + e.message; return; }
       const el_ = performance.now() - t0; msO += (el_ - msO) * .05; setTimeout(occhiata, Math.max(4, 33 - el_, el_ * .5));
     }
@@ -37,7 +37,9 @@
       if (!vista || !V.attiva || V.cammina) return; const [x, y, a] = dove(), O = ostacoli(), M = JoiStrada.mappa([x, y], O, JoiStanza.PARETI), t = performance.now() / 1000, R = [];
       for (const q of vista.cose) { const n = NOMI_V[Math.round(q[0])]; if (!n || n === 'altro' || n === 'tappeto' || q[9] < .5) continue; const su = ['tazza', 'libro', 'bottiglia', 'mela'].includes(n), o = O.find(z => z[0] === (su ? 'tavolo' : n)), base = o ? [n, o[1], o[2], o[3]] : [n, q[1], q[2], .1]; if (Math.hypot(base[1] - x, base[2] - y) < base[3] + .8) { V.visitate[n] = t; continue; } const d = M.davanti(base); if (!d || !d.v) continue; const nuova = 1 - Math.exp(-(t - (V.visitate[n] || -400)) / 240); R.push({ nome: n, x: d.p[0], y: d.p[1], strada: d.d, giro: JoiStrada.girate([x, y], a, d.v), interesse: .45 * nuova * (.3 + V.se.curiosita) - .03 * d.d, v: d.v, punto: [q[1], q[2], q[3]] }); }
       const lontano = Math.hypot(x, y); if (lontano > 1.6) { const v = M.via([0, 0]); if (v) R.push({ nome: null, x: 0, y: 0, strada: M.lunga([0, 0]), giro: JoiStrada.girate([x, y], a, v), interesse: .05 * lontano, v }); }
-      R.sort((p, q) => q.interesse - p.interesse); V.mete = R.slice(0, 4); manda({ cmd: 'mete', mete: V.mete.map(q => ({ nome: q.nome, x: q.x, y: q.y, strada: q.strada, giro: q.giro, interesse: q.interesse, via: q.v })) });
+      // e qualche posto libero qualunque, per sgranchirsi le gambe quando non c'è niente di nuovo da guardare
+      for (let k = 0, g = 0; k < 2 && g < 20; g++) { const p = [P_.x0 + .6 + Math.random() * (P_.x1 - P_.x0 - 1.2), P_.y0 + .6 + Math.random() * (P_.y1 - P_.y0 - 1.2)]; if (!M.libero(p) || Math.hypot(p[0] - x, p[1] - y) < 1) continue; const v = M.via(p); if (!v) continue; k++; R.push({ nome: null, x: p[0], y: p[1], strada: M.lunga(p), giro: JoiStrada.girate([x, y], a, v), interesse: .04 + .04 * Math.random(), v }); }
+      R.sort((p, q) => q.interesse - p.interesse); V.mete = R.slice(0, 5); manda({ cmd: 'mete', mete: V.mete.map(q => ({ nome: q.nome, x: q.x, y: q.y, strada: q.strada, giro: q.giro, interesse: q.interesse, via: q.v })) });
     }
     const guarda = (punto, forza = .8, secondi = 3) => { if (vista) vista.comando({ cmd: 'guarda', punto, forza, secondi }); };
     // --- dal corpo
@@ -71,8 +73,8 @@
     }
     let voglia_ = null; const api = {
       vai, cammina: (n = 8, g = 0) => { manda({ cmd: 'cammina', n, L: .25, g }); return V.attiva; }, basta: () => manda({ cmd: 'basta' }), guarda: n => { const c = stanza.cose.find(q => q.classe === n); if (c) guarda([c.p[0], c.p[1], c.p[2] + .1], 1, 5); return !!c; }, luce, mettiPalla: (x, y) => { const p = dentro([x, y]); stanza.palla.p[0] = p[0]; stanza.palla.p[1] = p[1]; ridisegna(); }, tiraPalla: v => { vel = v.slice(); },
-      voglia: v => { voglia_ = v; Object.assign(V.se, v.occhi || {}); if (pronto) manda({ cmd: 'voglia', v: { voglia: v.voglia, vigore: v.vigore, prudenza: v.prudenza, sveglia: v.sveglia } }); }, vedo: () => vista && V.occhi ? { stato: V.occhi.slice(), cose: vista.cose.map(c => c.slice()), lux: stanza.lux, modo: stanza.modo } : null, dimentica: () => { if (vista) vista.comando({ cmd: 'dimentica' }); },
+      voglia: v => { voglia_ = v; Object.assign(V.se, v.occhi || {}); if (pronto) manda({ cmd: 'voglia', v: { voglia: v.voglia, vigore: v.vigore, prudenza: v.prudenza, sveglia: v.sveglia } }); }, passeggia: si => manda({ cmd: 'voglia', v: { passeggia: !!si } }), cerca: () => { for (const q in V.visitate) delete V.visitate[q]; if (vista) vista.comando({ cmd: 'guarda', punto: [Math.sin(dove()[2] + 1.2 * (Math.random() - .5) * 2) * 2 + dove()[0], -Math.cos(dove()[2] + 1.2 * (Math.random() - .5) * 2) * 2 + dove()[1], 1.1], forza: .6, secondi: 1.5 }); }, vedo: () => vista && V.occhi ? { stato: V.occhi.slice(), cose: vista.cose.map(c => c.slice()), lux: stanza.lux, modo: stanza.modo } : null, dimentica: () => { if (vista) vista.comando({ cmd: 'dimentica' }); },
     };
-    return { accendi, posa, evento, pulsanti, prendi, muovi, lascia, api, get attiva() { return V.attiva; }, set attiva(x) { V.attiva = x; if (!x) V.vaA = null; }, stato: () => ({ attiva: V.attiva, hz: V.hz, ms: V.ms, m: V.m, bisogno: V.bisogno, fatti: V.fatti, cadute: V.cadute, cammina: V.cammina, ultimo: V.detto, occhiMs: msO, dove: dove(), errore: errore && String(errore.stack || errore), dimensioni: { presa: !!presa } }) };
+    return { accendi, posa, evento, pulsanti, prendi, muovi, lascia, api, get attiva() { return V.attiva; }, set attiva(x) { V.attiva = x; if (!x) V.vaA = null; }, stato: () => ({ attiva: V.attiva, hz: V.hz, ms: V.ms, m: V.m, bisogno: V.bisogno, fatti: V.fatti, cadute: V.cadute, cammina: V.cammina, ultimo: V.detto, occhiMs: msO, occhiAperti: !!V.occhi, dove: dove(), errore: errore && String(errore.stack || errore), dimensioni: { presa: !!presa } }) };
   })();
   const prendiPalla = e => vivo.prendi(e), muoviPalla = e => vivo.muovi(e), lasciaPalla = () => vivo.lascia();

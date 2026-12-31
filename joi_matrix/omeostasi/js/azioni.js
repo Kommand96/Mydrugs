@@ -158,6 +158,7 @@
   }
 
   // --- il corpo che agisce -------------------------------------------------------------------------
+  const MOTO_S = 4 * 3600, MOTO_J = 30000;
   class CorpoCheAgisce {
     // corpo: un JoiCorpoFisiologico gia' avviato.
     constructor(corpo, { comportamenti = COMPORTAMENTI } = {}) {
@@ -181,6 +182,7 @@
       this.azione = 0;
       this.dormendo = false;
       this.stanchezzaSonno = 0;   // 0..1, vedi piu' sotto
+      this.movimento = 0.3;       // 0..1, 6.9.7: il bisogno di muoversi, vedi piu' sotto
       this.respiro = new Respiro(corpo);
       this.sforzo = new Sforzo();
       this.mosso = false;         // il corpo fisico si sta muovendo (o ha appena finito)
@@ -205,9 +207,14 @@
         this.comandi.punta(k, c.relativo ? this.canali[k].riposo + c.canali[k] : c.canali[k]);
     }
 
+    // 6.9.7: quanto varrebbe il bisogno di muoversi fra dt secondi, per ogni comportamento
+    dopoMoto(dt) {
+      return this.comportamenti.map(c => { const w = c.canali && c.canali.wattMoto || 0; return Math.min(1, this.movimento + (c.sonno ? 0 : dt / MOTO_S)) * Math.exp(-w * dt / MOTO_J); });
+    }
+
     // Joule e ritmo misurati sul corpo fisico. Chi si muove non dorme.
     muovi(m) {
-      if (this.dormendo) this.fai(0);
+      if (this.dormendo) { if (m.vita) return; this.fai(0); }      // 6.9.7: i piccoli movimenti spontanei non svegliano (nel sonno il PMC sta fermo)
       this.sforzo.aggiungi(m);
       this.mosso = true;
     }
@@ -240,6 +247,11 @@
       // variabile interna di Joi che non venga dal corpo, ed e' dichiarata tale anche nel se'.
       const su = dt / (16 * 3600), giu = dt / (8 * 3600);
       this.stanchezzaSonno = Math.min(1, Math.max(0, this.stanchezzaSonno + (this.dormendo ? -giu : su)));
+      // 6.9.7: il bisogno di muoversi. Come il sonno, non sta in Physiomodel: e' nostro. Sale da 0 a 1 in quattro ore da
+      // ferma e cala col lavoro vero dei muscoli: MOTO_J joule in piu' del riposo lo riducono a un terzo (dieci minuti di
+      // cammino, circa 90 kJ, lo tolgono quasi tutto). I due numeri sono scelti, non misurati (movimento697/LEGGIMI.md).
+      if (!this.dormendo) this.movimento = Math.min(1, this.movimento + dt / MOTO_S);
+      this.movimento *= Math.exp(-Math.max(0, this.comandi.ora.wattMoto) * dt / MOTO_J);
       return ok;
     }
   }
@@ -278,7 +290,7 @@
     }
   }
 
-  radice.JoiAzioni = { CANALI, COMPORTAMENTI, POSTURE, frazioniPostura, CorpoCheAgisce, Ambiente, Respiro, Sforzo };
+  radice.JoiAzioni = { CANALI, COMPORTAMENTI, POSTURE, frazioniPostura, CorpoCheAgisce, Ambiente, Respiro, Sforzo, MOTO_S, MOTO_J };
 
 })(typeof self !== 'undefined' ? self : globalThis);
 

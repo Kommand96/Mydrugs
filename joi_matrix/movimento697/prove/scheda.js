@@ -1,0 +1,11 @@
+// Joi 6.9.7 — apre la scheda del corpo (pagina piccola o intera), la lascia vivere e racconta. GPL-3.0.
+// uso: node scheda.js <pagina.html> <secondi> <prefisso immagini> [luce] [comando js da eseguire dopo 5 s]
+const { chromium } = require('playwright');
+(async () => {
+  const [, , pag, sec, img, luce, com] = process.argv, b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--allow-file-access-from-files'] }), p = await b.newPage({ viewport: { width: 1100, height: 700 } });
+  p.on('console', m => { if (['error', 'warning', 'log'].includes(m.type())) console.log('[' + m.type() + ']', m.text().slice(0, 400)); }); p.on('pageerror', e => console.log('[eccezione]', String(e.stack || e).slice(0, 600)));
+  await p.goto('file://' + pag, { waitUntil: 'load', timeout: 240000 }); const f = () => p.frames().find(x => x !== p.mainFrame()); const t0 = Date.now(); for (;;) { const q = f(); const ok = q && await q.evaluate(() => window.joiCorpo && joiCorpo.stato().vita && (joiCorpo.stato().vita.m || joiCorpo.stato().vita.errore)).catch(() => 0); if (ok) break; if (Date.now() - t0 > 200000) { console.log('non parte', await q.evaluate(() => document.body.innerText.slice(0, 1500)).catch(e => String(e))); break; } await p.waitForTimeout(500); }
+  console.log('viva dopo', ((Date.now() - t0) / 1000).toFixed(0), 's'); if (luce) await f().evaluate(l => joiCorpo.luce(l), luce);
+  const n = Math.max(1, Math.round(sec / 5)); for (let i = 0; i < n; i++) { if (i === 1 && com) console.log('comando →', JSON.stringify(await f().evaluate(com))); await p.waitForTimeout(5000); const s = await f().evaluate(() => { const v = joiCorpo.stato().vita; return { hz: v.hz, ms: v.ms, occhiMs: v.occhiMs, fatti: v.fatti, cadute: v.cadute, dove: v.dove, cammina: v.cammina, bisogno: v.bisogno && Math.max(...v.bisogno), ultimo: v.ultimo, errore: v.errore, guarda: document.getElementById('guarda').textContent, t: v.m && v.m[54] }; }); console.log(JSON.stringify(s, (k, x) => typeof x === 'number' ? +x.toFixed(2) : x)); }
+  if (img) await p.screenshot({ path: img }); await b.close();
+})().catch(e => { console.log('ERRORE', e); process.exit(1); });

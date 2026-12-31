@@ -58,9 +58,11 @@ function bisogno() {
   const m = energiaVita(); if (!m) return; const s = num(W._jv_stato(), 72), muove = !!s[16];
   if (muove && VITA.scelta && s[18] && s[51] && !VITA.strada) { const q = VITA.mete.find(z => Math.hypot(z.x - s[52], z.y - s[53]) < 0.01); if (q && q.via) { VITA.strada = q.via.slice(); W._jv_prosegui(VITA.strada[0][0], VITA.strada[0][1]); } }
   for (let i = 0; i < REG; i++) { const w = Math.max(0, m.regioni[i] - FERMA_W[i]) * m.dt; VITA.b[i] += (1 - VITA.b[i]) * VITA.sveglia * (0.25 + 1.5 * VITA.voglia) * m.dt / TAU; VITA.b[i] *= Math.exp(-w * [1, 1, 1, 0.8, 2.5, 6, 25][i] / SAZIO); }
-  if (muove || s[17] || VITA.chiesto) return; VITA.strada = null; const max = Math.max(...VITA.b);
+  if (muove || s[17] || VITA.chiesto) return; VITA.strada = null; let max = Math.max(...VITA.b); if (VITA.passeggia && VITA.sveglia > 0.15) max = 1;      // il sé ha scelto di camminare: si va, finché non sceglie altro
   // si muove quando il bisogno passa la soglia; stanca o assonnata, la soglia sale
-  if (max > 0.42 + 0.5 * Math.max(0, m.massima - 0.25) + 0.4 * (1 - VITA.sveglia) && VITA.sveglia > 0.15) { metti(VITA.b); W._jv_decidi(VITA.vigore, VITA.prudenza, 1, 192); VITA.scelta = true;
+  if (max > 0.42 + 0.5 * Math.max(0, m.massima - 0.25) + 0.4 * (1 - VITA.sveglia) && VITA.sveglia > 0.15) { 
+    if (VITA.passeggia && VITA.mete.length) { const q = VITA.mete.map(z => [z.interesse + 0.15 * Math.random(), z]).sort((x, y) => y[0] - x[0])[0][1]; if (W._jv_vai(q.via[0][0], q.via[0][1], 0.22, 0.2)) { VITA.strada = q.via.slice(); VITA.scelta = true; VITA.verso = q.nome; return; } }
+    metti(VITA.b); W._jv_decidi(VITA.vigore, VITA.prudenza, 1, 192); VITA.scelta = true;
     for (const q of VITA.mete) W._jv_meta(q.x, q.y, q.strada, q.giro, 0.22, 0.2, q.interesse); }
 }
 function finito() {

@@ -20,6 +20,7 @@ let corpo = null, agire = null, agente = null, se = null;
 let PASSO = 1, DECISIONE = 600, RECUPERO = 60, BATTITO = 10;
 let corre = false, tReale0 = 0, tSim0 = 0, prossimaDecisione = 0, ultimoBattito = 0;
 let zPrima = null, azionePrima = 0, statoBrain = null;
+const MOTO697 = { peso: 0.4, scala: 0.5 };      // 6.9.7: quanto conta il bisogno di muoversi nella spinta (tarato sulla partenza delle 6:00)
 let mossoFinoA = -1, disturbato = false;   // 6.9.5: movimento del corpo fisico
 const canale = new MessageChannel();
 canale.port1.onmessage = () => ciclo();
@@ -52,7 +53,7 @@ function rapporto(tipo, extra) {
     reale: (performance.now() - tReale0) / 1000,
     azione: agire ? agire.nomi[agire.azione] : null,
     indiceAzione: agire ? agire.azione : -1,
-    sonno: agire ? agire.stanchezzaSonno : 0,
+    sonno: agire ? agire.stanchezzaSonno : 0, movimento: agire ? agire.movimento : 0,
     grezzi: grezzi ? Array.from(grezzi) : null,
     z: z ? Array.from(z) : null,
     spinta: z && agente ? agente.spinta(z) : null,
@@ -94,6 +95,7 @@ function decidi() {
   se.allostasi(deriva, z);
   se.aggiornaAgente(agente);
   // 4. l'agente sceglie il comportamento successivo
+  if ('moto' in agente) agente.moto = { valore: agire.movimento, peso: MOTO697.peso, scala: MOTO697.scala, dopo: agire.dopoMoto(DECISIONE) };   // 6.9.7: il bisogno di muoversi
   const scelta = agente.scegli(z);
   agire.esegue = false;            // lo ridira' la pagina, se il corpo fisico fa anche questo
   agire.fai(scelta.azione);
@@ -172,7 +174,7 @@ onmessage = async (e) => {
     } else if (m.tipo === 'predisponi') {          // il se' muove i guadagni di Physiomodel
       se.predisponi(m.valori || {});
     } else if (m.tipo === 'sforzo') {              // 6.9.5: joule misurati sul corpo fisico
-      if (agire) { if (!agire.esegue) disturbato = true; agire.muovi(m); }
+      if (agire) { if (!agire.esegue && !m.vita) disturbato = true; agire.muovi(m); }      // m.vita: si e' mossa di sua iniziativa, fa parte della sua vita di sempre
     } else if (m.tipo === 'esegue') {              // 6.9.5: il comportamento scelto lo fa il corpo fisico
       if (agire) { agire.esegue = !!m.si; if (m.si) agire.mosso = true; }
     } else if (m.tipo === 'stato') {
