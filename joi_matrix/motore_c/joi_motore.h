@@ -68,6 +68,17 @@ JoiEsito joi_esito(const JoiMotore* s);
 mjData* joi_dati(JoiMotore* s);
 void joi_tetto(JoiMotore* s, const double* tetto);   // attivazione massima per muscolo; NULL = nessun limite
 
+// Joi 6.9.7 — gli obiettivi del PMC. Con una guida, ad ogni passo di 10 ms il motore chiede dove andare invece di leggerlo da un episodio:
+// chiama g(ctx, t, …) per il momento (qdd e o sono NULL: lo leggono i riflessi) e per la fine del passo.
+//   traiettoria: q, qd, qdd di tutto il corpo;
+//   forza (Joi 6.9.7): spinta totale del suolo sul corpo (N), suo momento attorno al baricentro (N·m), carico sul piede destro e sinistro (N),
+//   centro di pressione di ogni piede (x, y del destro, x, y del sinistro: chiesto come momento nullo attorno a quel punto),
+//   ognuno col suo peso (0 = non chiesto);  peso: quanto conta ogni grado di libertà nella traiettoria (NULL = 1 per tutti).
+typedef struct { double forza[3], momento[3], carico[2], pressione[4], w_forza[3], w_momento[3], w_carico, w_pressione; const double* peso; } JoiObiettivi;
+typedef void (*JoiGuida)(void* ctx, double t, double* q, double* qd, double* qdd, JoiObiettivi* o);
+void joi_guida(JoiMotore* s, JoiGuida g, void* ctx);     // NULL: torna agli episodi
+void joi_carico(const JoiMotore* s, double c[2]);         // peso misurato sui due piedi adesso (N)
+
 double joi_orologio(void);   // secondi, monotono
 
 #ifdef __cplusplus
