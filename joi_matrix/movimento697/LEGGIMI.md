@@ -39,14 +39,16 @@ corpo libero, quindi, conta solo la parte di sforzo che farebbe una persona (10 
 **Se è stanca lo dice.** Il rischio tiene conto della stanchezza di quel momento. Se passa il 15 %, Joi risponde che ha le gambe stanche, riposa in piedi e parte quando il
 rischio è sceso sotto l'8 % (al massimo quattro minuti).
 
-**Chi viene prima se il computer è lento.** Prima il motore, poi gli occhi, poi lo schermo: se la scheda video manca o è lenta, la scena perde definizione e fotogrammi, e gli occhi guardano meno spesso, così il corpo resta a 100 cicli al secondo.
+**Chi viene prima se il computer è lento.** Prima il motore, poi gli occhi, poi lo schermo: se la scheda video manca o è lenta, la scena perde definizione e fotogrammi, e gli occhi guardano meno spesso, così il corpo resta il più vicino possibile ai 100 cicli al secondo.
 
 ## Misure
 «Tarato» = scelto guardando il risultato. «Validato» = misurato una volta su semi mai usati (≥ 9000). Fra parentesi quadre gli intervalli al 95 %.
 
 | che cosa | risultato | obiettivo scritto prima | esito |
 |---|---|---|---|
-| **A.** motore nella pagina vera, occhi accesi | @@HZ@@ | media ≤ 10 ms per ciclo in ogni movimento | @@HZE@@ |
+| **A.** motore nella pagina vera, occhi accesi, senza scheda video: 16 pose e spinte, tre giri | media 8,6-9,7 ms per ciclo; sotto 10 ms in 39 prove su 48; 99-112 cicli al secondo | media ≤ 10 ms per ciclo in ogni movimento | **passa in parte**: 16 su 16 nel primo giro, 10 su 16 nel terzo |
+| la stessa, mentre cammina (quattro giri) | 7,5-7,8 ms, 99-100 cicli al secondo, quando il processore era libero; 10,2-11,6 ms, 76-86 cicli al secondo, quando non lo era | come sopra | **non passa** sulla macchina di prova quando è occupata |
+| il solo motore che cammina, stessa camminata rifatta 8 volte, per ogni ciclo il tempo migliore | 7,8 ms in media: 128 cicli al secondo; il 9 % dei cicli supera i 10 ms e si recupera nei successivi | — | è la velocità vera del motore su un processore a 2,8 GHz (8,5 ms, 118 al secondo, sui browser senza le istruzioni più recenti) |
 | 18 movimenti del test cieco di sempre | 18 in piedi su 18 (prima 16), scarto articolare uguale o minore | stesso esito, non oltre +0,3° | passa |
 | **B1.** la rete prevede le cadute (182 pose e 189 camminate nuove) | area 0,83 [0,75; 0,90] nelle pose, 0,92 [0,84; 0,97] nel cammino | ≥ 0,75 | passa |
 | la rete prevede l'energia | R² 0,83 [0,77; 0,88] nelle pose, 0,81 [0,72; 0,87] nel cammino | ≥ 0,8 | passa (nella prima versione il cammino si fermava a 0,48) |
@@ -70,6 +72,10 @@ tabella riporta la misura rifatta su semi nuovi con la versione finale; una misu
 * spende circa 275 W: **più del doppio di una persona** dello stesso peso a quella velocità (circa 125 W con la formula di Ralston 1958). I muscoli
   lavorano troppo uno contro l'altro, perché il controllo tiene il corpo rigido per non cadere.
 
+
+**I 100 Hz, detto chiaro.** La macchina di prova è un processore condiviso (Xeon a 2,8 GHz, 4 processori virtuali, nessuna scheda video) la cui velocità nella giornata è cambiata di tre volte. A processore libero il motore
+sta sopra i 100 cicli al secondo anche camminando; quando altri lo occupano, no. Su un computer con scheda video e processore recente ci si aspetta margine, ma **qui non si è potuto misurare**: la scheda «Corpo in movimento»
+scrive quanti passi al secondo sta facendo davvero. Se il computer non ce la fa il comando resta uno ogni 10 ms del tempo di Joi: si muove un po' più lentamente del vero, non peggio. Si misura con `prove/cento.js` e `prove/cammino_netto.js`.
 
 ## Limiti
 * Cadere è ancora possibile, soprattutto nelle pose estreme: il PMC le evita, non le esclude. Non si rialza da sola: riparte in piedi.
