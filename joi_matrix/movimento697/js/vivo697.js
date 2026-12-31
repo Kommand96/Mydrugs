@@ -2,7 +2,7 @@
   const G_ = Math.PI / 180, P_ = JoiStanza.PARETI, NOMI_V = JoiStanza.CLASSI, CON = { palla: 'la palla', cubo: 'il cubo', tazza: 'la tazza', libro: 'il libro', lampada: 'la lampada', pianta: 'la pianta', tavolo: 'il tavolo', sedia: 'la sedia', finestra: 'la finestra', porta: 'la porta', quadro: 'il quadro', bottiglia: 'la bottiglia', mela: 'la mela', orologio: "l'orologio", tappeto: 'il tappeto', altro: 'una superficie' };
   const vivo = (() => {
     const V = { attiva: false, m: null, hz: 0, ms: 0, bisogno: null, ultimo: null, visitate: {}, se: { sonno: 0, attivazione: .5, noradrenalina: .3, curiosita: .5 }, sommano: 0, cadute: 0, fatti: 0, detto: '' };
-    let vista = null, tO = 0, giri = 0, tHud = 0, tMete = 0, msO = 0, cede = .5, errore = null; const $ = id => document.getElementById(id), manda = m => { if (worker) worker.postMessage(m); }, visibile = () => !document.hidden && tela.clientWidth > 0;
+    let vista = null, tO = 0, tBrain = 0, giri = 0, tHud = 0, tMete = 0, msO = 0, cede = .5, errore = null; const $ = id => document.getElementById(id), manda = m => { if (worker) worker.postMessage(m); }, visibile = () => !document.hidden && tela.clientWidth > 0;
     // --- accensione: la rete del PMC al corpo, il WebAssembly degli occhi al suo Web Worker
     async function accendi() {
       try { let c = null; try { c = JSON.parse(localStorage.getItem('joi697_pmc') || 'null'); } catch (_) {} const pesi = await J.bin('j697_previsione'); manda({ cmd: 'vivi', pesi, correzione: c, seme: 1 + (Date.now() % 9973) }); if (voglia_) manda({ cmd: 'voglia', v: voglia_ }); } catch (e) { errore = e; $('pmc').textContent = 'il PMC non è partito: ' + e.message; }
@@ -13,11 +13,11 @@
     }
     // --- gli occhi: trenta volte al secondo, meno se il computer non ce la fa; mai da soli in una scheda nascosta
     async function occhiata() {
-      if (!vista) return; if (!visibile() || !posaCorr) { tO = 0; setTimeout(occhiata, 250); return; } const t0 = performance.now(), dt = tO ? Math.min(.1, (t0 - tO) / 1000) : 1 / 30; tO = t0; giri++;
+      if (!vista) return; if (!visibile() || !posaCorr) { tO = 0; setTimeout(occhiata, 250); return; } const t0 = performance.now(), dt = tO ? Math.min(.1, (t0 - tO) / 1000) : 1 / 30; tO = t0; giri++; const alBrain = giri % 3 === 0 || t0 - tBrain > 250;      // al Cervello una immagine su tre; tutte, se il computer è lento e ne arrivano poche
       try {
-        preparaPosa(); const T = testaOra, m = await vista.passo(dt, { R: T.R, p: T.p }, { corpo: { sonno: V.se.sonno, attivazione: V.se.attivazione, noradrenalina: V.se.noradrenalina, cammina: V.cammina }, corteccia: giri % 3 === 0 }), s = m.stato;
+        preparaPosa(); const T = testaOra, m = await vista.passo(dt, { R: T.R, p: T.p }, { corpo: { sonno: V.se.sonno, attivazione: V.se.attivazione, noradrenalina: V.se.noradrenalina, cammina: V.cammina }, corteccia: alBrain }), s = m.stato;
         collo.giro = s[7] * G_; collo.chino = s[8] * G_; sguardo.set([(s[1] + s[3] / 2) * G_, (s[1] - s[3] / 2) * G_, s[2] * G_, s[6]]); V.guardato = s.slice(9, 12); V.occhi = s; if (!V.attiva && !inCorso) ridisegna();
-        if (parent.JoiVede && giri % 3 === 0) parent.JoiVede.accogli({ stato: s, cose: vista.cose, corteccia: vista.corteccia, dt: 3 * dt, lux: stanza.lux, dove: dove(), occhi: testaOra.p[2] }); if (t0 - tHud > 230) { tHud = t0; mostraVista(m, s); } rotola(dt);
+        if (parent.JoiVede && alBrain) { const passati = tBrain ? (t0 - tBrain) / 1000 : 3 * dt; tBrain = t0; parent.JoiVede.accogli({ stato: s, cose: vista.cose, corteccia: vista.corteccia, dt: Math.min(1, passati), lux: stanza.lux, dove: dove(), occhi: testaOra.p[2] }); } if (t0 - tHud > 230) { tHud = t0; mostraVista(m, s); } rotola(dt);
       } catch (e) { errore = e; $('guarda').textContent = 'gli occhi si sono fermati: ' + e.message; return; }
       const el_ = performance.now() - t0; msO += (el_ - msO) * (giri < 20 ? .3 : .05); const lento = V.attiva && V.hz > 0 && V.hz < 98 && el_ > 60; cede = Math.max(.5, Math.min(4, cede + (lento ? .25 : -.1))); setTimeout(occhiata, Math.max(4, 33 - el_, el_ * cede));      // se il disegno lo fa il processore e il motore resta indietro, gli occhi guardano meno spesso
     }

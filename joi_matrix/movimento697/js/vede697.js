@@ -10,7 +10,7 @@
 'use strict';
 const JoiVede = (function () {
   const CLASSI = ['palla', 'cubo', 'tazza', 'libro', 'lampada', 'pianta', 'tavolo', 'sedia', 'finestra', 'porta', 'quadro', 'bottiglia', 'mela', 'orologio', 'tappeto'];
-  const CFG = { d: 1024, convergenza: 48, seme: 6970, gMappa: 0.5, gParole: 0.35, tau: 0.4, scade: 3 };
+  const CFG = { d: 1024, convergenza: 48, seme: 6970, gMappa: 0.5, gParole: 0.35, tau: 0.4, scade: 6 };
   const S = { r: null, quando: 0, V: null, media: null, var: null, fili: null, pesi: null, fotogrammi: 0, detto: null }, ora = () => (typeof performance !== 'undefined' ? performance.now() : Date.now()) / 1000;
 
   // --- 1. dalla corteccia visiva ai neuroni del Brain
@@ -73,7 +73,7 @@ const JoiVede = (function () {
     if (!R[l]) return null; const t = pulisci(testo); if (!t || t.length > 90) return null; if ((l === 'de' || l === 'nl') && /^(joi,? )?(geh|gehe|lauf|laufe|mach|mache|zet|maak|strek|loop|lopen)[.!?]*$/.test(t) && !/^(joi,? )?(lauf|laufe|loop|geh)[.!]*$/.test(t)) return null;
     for (const k in R[l]) { const m = R[l][k].exec(t); if (!m) continue; const w = m.groups && m.groups.o; let c = null; if (w) { c = Object.keys(NOMI[l]).find(x => new RegExp('^(' + NOMI[l][x][1] + ')$', 'u').test(w)); if (!c) continue; } return { che: k, cosa: c }; } return null;
   }
-  const accesi = () => S.r && ora() - S.quando < CFG.scade * 3, su = q => { const p = S.r.stato, d = S.r.dove || [0, 0, 0], a = Math.atan2(q[1] - d[0], -(q[2] - d[1])) - d[2]; return { m: Math.hypot(q[1] - d[0], q[2] - d[1], q[3] - (S.r.occhi || 1.5)), a: Math.atan2(Math.sin(a), Math.cos(a)), p }; };
+  const accesi = () => S.r && ora() - S.quando < CFG.scade * 1.5, su = q => { const p = S.r.stato, d = S.r.dove || [0, 0, 0], a = Math.atan2(q[1] - d[0], -(q[2] - d[1])) - d[2]; return { m: Math.hypot(q[1] - d[0], q[2] - d[1], q[3] - (S.r.occhi || 1.5)), a: Math.atan2(Math.sin(a), Math.cos(a)), p }; };
   const verso = a => Math.abs(a) < .45 ? 0 : Math.abs(a) > 1.95 ? 3 : a < 0 ? 1 : 2;      // la sua destra è verso −x quando guarda verso −y
   /** scheda: () → window.joiCorpo; apri: apre la scheda del corpo */
   function rispondi(testo, l, scheda, apri) {
