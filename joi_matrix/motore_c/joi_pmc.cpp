@@ -30,6 +30,7 @@ const int NL = sizeof(LIBERE) / sizeof(*LIBERE), N = 6 + NL;
 // tarati insieme ai parametri del cammino con una strategia evolutiva su dodici percorsi (movimento697/strumenti/taraP.py), controllati su altri mai usati
 const double AE = 0.09607, AP = 0.1165;              // camminando le braccia si alzano un poco e oscillano su un piano più esterno: l'avambraccio non tocca la coscia
 const double KF = 0.4874, KY = 0.04481;             // il piede in volo segue il piano nel mondo vero, non rispetto a un bacino che si è spostato: quota corretta di posto e di direzione
+const double ANCA_FERMA = 4;                       // camminando, quanto conta non girare l'anca della gamba d'appoggio: se conta poco il piede ruota in fuori sotto il carico, i talloni si toccano e le gambe si incrociano
 const double LONTANI = 0.09986;                    // distanza minima fra l'asse del piede che scende e quello a terra, m
 struct Tratto { double D; V2 a, b; };
 struct Passo { double lungo, gira; };
@@ -44,7 +45,7 @@ struct JoiPmc {
   double R0[2][9], Rt[2][9], torso0[9], pelvi0[9], ball[2][3], com0[3], piede0[2][3], mano0[2][3], terra, massa; V2 oc, asse[2];
   // stato del piano
   std::vector<double> q, qd, qprec, qdprec, qa, peso, pesi, P, W, Jr, A; std::vector<double> b;
-  double ci[3], vi[3]; /* il baricentro che si chiede alle articolazioni: quello vero, portato avanti come vogliono le forze */ double pie[2][3], yaw[2], cr[3], vr[3], ar[3], fase_T, tf; int fase, x, sw, passi, primo, atterra; bool tocca[2], toccato, finto = false; std::deque<Passo> coda;
+  int riprese = 0; double ci[3], vi[3]; /* il baricentro che si chiede alle articolazioni: quello vero, portato avanti come vogliono le forze */ double pie[2][3], yaw[2], cr[3], vr[3], ar[3], fase_T, tf; int fase, x, sw, passi, primo, atterra; bool tocca[2], toccato, finto = false; std::deque<Passo> coda;
   double arr[3], arr0[3], ya; double vx[5], vv[5], va[5];  /* piede in volo: x, y, z, direzione, inclinazione; velocità; accelerazione */ V2 pr, p0, pf, xr0, xs, xe, pv; double xmax; double meta[JM_N], me[JM_N], mv[JM_N], ma_[JM_N], mT; double com[3], vcom[3], ve[2][3], yv[2], dita[2][2];
   double corr[2][3] = {{0}}; int fuori_n = 0, salvati = 0; bool urgente = false, pareggia = false; double cer[3][2], vprec[3], cprec[3]; V2 pchiesta; int fc_prec, lt_prec; bool pc_ok; double cammina_, vcam; bool vai; V2 dove; double vlungo, vgira; bool fermati; JoiObiettivi ob;
 
@@ -129,7 +130,7 @@ struct JoiPmc {
     coda.clear(); int st = fase == JF_SPOSTA ? x : fase == JF_PASSO ? 1 - x : primo; double pp[3], y; if (fase == JF_PASSO) { mju_copy3(pp, arr); y = ya; } else { mju_copy3(pp, pie[st]); y = yaw[st]; }
     for (int i = 0; i < 60; i++) {
       V2 c = V2{pp[0], pp[1]} + gira(y, oc + V2{(st ? -1 : 1) * par[JP_LARGA] / 2, 0}), d = dove - c; double dist = sqrt(d.x * d.x + d.y * d.y);
-      if (dist < .10) break;
+      if (dist < (fase == JF_FERMA && riprese > 0 ? riprese > 3 ? 1e9 : .20 : .10)) break;
       double e = angolo(atan2(d.x, -d.y) - y), sul_posto = fmin(vgira, .11);                       // girare sul posto è più difficile che girare camminando (prove: 0,2 rad a passo riescono solo andando avanti di 10 cm)
       double L, g; if (fabs(e) > .35) { bool arco = dist > .5; L = arco ? fmin(.12, vlungo) : 0; g = lim(e, arco ? -vgira : -sul_posto, arco ? vgira : sul_posto); } else { g = lim(e, -.6 * vgira, .6 * vgira); L = fmin(vlungo * (1 - fabs(e)), fmax(dist, .05)); }
       Passo s_ = {L, g}; coda.push_back(s_);
@@ -148,14 +149,15 @@ struct JoiPmc {
   void prossima() {
     p0 = fase == JF_FERMA ? pr : pf; tf = 0;
     if (fermati && fase == JF_PASSO) { coda.clear(); coda.push_back({0, 0}); fermati = false; vai = false; }
-    if (vai && (fase == JF_PASSO || fase == JF_FERMA)) { programma_vai(); if (coda.empty()) vai = false; }
+    if (vai && (fase == JF_FERMA || (fase == JF_PASSO && !coda.empty()))) { programma_vai();      // dopo l'ultimo passo ci si ferma e basta: aggiungerne altri lì sposterebbe di colpo il piano (8 cm in 10 ms); se manca ancora strada, riparte da ferma
+      if (coda.empty()) vai = false; }
     switch (fase) {
       case JF_FERMA: if (!coda.empty()) { fase = JF_PRONTA; fase_T = .5; } break;                 // il baricentro parte prima dei piedi
       case JF_PRONTA: fase = JF_SPOSTA; fase_T = par[JP_TD0]; x = primo; break;
       case JF_SPOSTA: { Passo s_ = coda.front(); coda.pop_front(); sw = 1 - x; atterra = -1; toccato = false; arrivo(x, pie[x], yaw[x], s_, arr, ya); mju_copy3(arr0, arr); stacca(); fase = JF_PASSO; fase_T = par[JP_TP]; break; }
       case JF_PASSO: passi++; pie[sw][0] = arr[0]; pie[sw][1] = arr[1]; atterra = sw; sw = -1; if (urgente) { urgente = false; pareggia = true; coda.clear(); fase = JF_CHIUDI; fase_T = .6; primo = 1 - x; x = -1; } else if (!coda.empty()) { fase = JF_SPOSTA; fase_T = par[JP_TD]; x = 1 - x; } else { fase = JF_CHIUDI; fase_T = par[JP_TD0]; primo = 1 - x; x = -1; } break;
       default: if (pareggia) { pareggia = false; coda.push_back({0, 0}); fase = JF_PRONTA; fase_T = .5; atterra = -1; break; }      // dopo un passo di salvataggio: ritrovato l'equilibrio, i piedi tornano vicini
-        fase = JF_FERMA; atterra = -1; fase_T = 1e18; x = -1;       // il baricentro prosegue da dove sta andando
+        if (vai) riprese++; fase = JF_FERMA; atterra = -1; fase_T = 1e18; x = -1;       // il baricentro prosegue da dove sta andando
     }
   }
   // Una spinta ha portato il punto divergente fuori dai piedi: nessuna pressione lo riporta indietro, serve un passo. Il piede che parte è quello più scarico, ma se si cade di lato
@@ -276,7 +278,8 @@ struct JoiPmc {
     pv = (1 - f) * cop[0] + f * cop[1]; pchiesta = pv + (!finto && par[JP_CERV] > 0 ? 1. : 0.) * gira(ym, V2{lt * cer[fc][0], cer[fc][1]}); double Fz = massa * (g + par[JP_KZ] * (cr[2] - com[2]) + 2 * sqrt(par[JP_KZ]) * (vr[2] - vcom[2]) + ar[2]);
     memset(&ob, 0, sizeof ob); ob.forza[0] = massa * g / com[2] * (com[0] - pv.x); ob.forza[1] = massa * g / com[2] * (com[1] - pv.y); ob.forza[2] = Fz; ob.carico[0] = Fz * (1 - f); ob.carico[1] = Fz * f;
     ob.pressione[0] = cop[0].x; ob.pressione[1] = cop[0].y; ob.pressione[2] = cop[1].x; ob.pressione[3] = cop[1].y; for (int i = 0; i < 3; i++) ob.w_forza[i] = par[JP_WF]; ob.w_carico = par[JP_WC]; ob.w_pressione = par[JP_WP]; ob.peso = peso.data();
-    for (int l = 0; l < 2; l++) { bool aria = l == sw && !toccato; for (int i = 0; i < 3; i++) peso[dof[NL - 7 + (l ? 0 : -7) + 4 + i]] = aria ? par[JP_PIEDE_ARIA] : par[JP_PIEDE_TERRA]; }
+    for (int l = 0; l < 2; l++) { bool aria = l == sw && !toccato; for (int i = 0; i < 3; i++) peso[dof[NL - 7 + (l ? 0 : -7) + 4 + i]] = aria ? par[JP_PIEDE_ARIA] : par[JP_PIEDE_TERRA];
+      peso[dof[NL - 7 + (l ? 0 : -7) + 2]] = aria ? 1 : 1 + (ANCA_FERMA - 1) * cammina_; }
     for (int i = 0; i < 3; i++) { peso[dof[i]] = par[JP_PBUSTO]; peso[3 + i] = par[JP_PBASE]; }      // peso della posa del busto
     // camminando la precisione conta più della fatica: tutte le richieste pesano di più rispetto allo sforzo dei muscoli
     { double z = 1 + (par[JP_PRECISO] - 1) * cammina_; if (cammina_ > .001) { for (int i = 0; i < nv; i++) pesi[i] = peso[i] * z; for (double* w : {ob.w_forza, ob.w_forza + 1, ob.w_forza + 2, &ob.w_carico, &ob.w_pressione}) *w *= z; ob.peso = pesi.data(); } }
@@ -332,7 +335,7 @@ void jp_parti(JoiPmc* x, const double* q0) {
   joi_guida(x->s, guida, x);
 }
 void jp_cammina(JoiPmc* x, int n, double lungo, double g) { x->vai = false; x->coda.clear(); for (int i = 0; i < n - 1; i++) x->coda.push_back({lungo, g}); x->coda.push_back({0, 0}); }
-int jp_vai(JoiPmc* x, double px, double py, double lungo, double g) { x->vai = true; x->fermati = false; x->dove = {px, py}; x->vlungo = lungo; x->vgira = g; if (x->fase == JF_FERMA || x->fase == JF_CHIUDI) { x->programma_vai(); if (x->coda.empty()) x->vai = false; } return (int)x->coda.size(); }
+int jp_vai(JoiPmc* x, double px, double py, double lungo, double g) { x->vai = true; x->riprese = 0; x->fermati = false; x->dove = {px, py}; x->vlungo = lungo; x->vgira = g; if (x->fase == JF_FERMA || x->fase == JF_CHIUDI) { x->programma_vai(); if (x->coda.empty()) x->vai = false; } return (int)x->coda.size(); }
 void jp_basta(JoiPmc* x) { if (x->fase == JF_FERMA) { x->coda.clear(); x->vai = false; } else x->fermati = true; }
 void jp_posa(JoiPmc* x, const double* meta, double T) { mju_copy(x->meta, meta, JM_N); x->mT = T; }
 // Raggiungere un punto con una mano (coordinate del mondo): gli angoli del braccio che ce la portano, dalla posa voluta di adesso; il resto del corpo sta fermo.

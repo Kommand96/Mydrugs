@@ -22,11 +22,17 @@ Quaranta numeri del passo sono stati **tarati** con una strategia evolutiva su p
 stancava in un minuto: due di quei numeri sono cambiati a mano su percorsi di sviluppo (il bacino scende di 1,9 cm invece di 3,1, quindi ginocchia più dritte; il piede si alza di 2,8 cm invece di 3,6).
 La potenza è scesa da 473 a 283 W.
 
+**Perché cadeva camminando.** Nella prima versione cadeva in circa una camminata su otto, quando gliene si chiedevano più d'una di seguito. Seguendo gli ultimi secondi prima di ogni caduta si sono trovate due cause. Il passo troppo
+lungo: fra 14 e 20 cm nessuna caduta su 89, sopra i 24 cm il 29 %. E un salto nel piano: arrivata a più di 10 cm dalla meta, aggiungeva passi mentre si stava già fermando, e il punto d'equilibrio voluto si spostava di 8 cm in un centesimo di
+secondo. Ora si ferma, e se manca ancora strada riparte da ferma. Allargare i piedi, provato, non aiuta.
+
 **La fatica della vita continua.** Il modello di fatica della 6.9.5 (3CC-r) è fatto per sforzi veri. In piedi senza fare nulla l'avrebbe detta esausta dopo cinque minuti, e coi glutei stanchi cade. Solo nel
-corpo libero, quindi, dello sforzo che serve a stare ferma conta la parte che spenderebbe una persona (10 watt su 62), e ai carichi bassi il recupero resta svelto. L'unico numero nuovo è **tarato** su un dato umano
+corpo libero, quindi, conta solo la parte di sforzo che farebbe una persona (10 watt su 62 da ferma, 125 su 283 camminando: il controllo tiene il corpo troppo rigido), e ai carichi bassi il recupero resta svelto. L'unico numero nuovo è **tarato** su un dato umano
 (un'ora al 5 % della forza massima ne toglie il 12 %: Sjøgaard e altri 1986) e ne ritrova un altro non usato (un'ora di sforzi intermittenti si regge fino al 14 %: Björkstén e Jonsson 1977). I movimenti registrati usano il modello di prima.
 
-**Se è stanca lo dice.** Prima di andare dove le si chiede, la rete stima il rischio di cadere con la stanchezza di quel momento. Se passa il 15 %, Joi risponde che ha le gambe stanche, riposa in piedi e parte quando il
+**La rete sceglie anche il passo.** Prima di partire prova sedici modi di fare la strada (passi da 14 a 26 cm, giri da 0,12 a 0,25 radianti a passo), prevede per ognuno il rischio di cadere e tiene il migliore.
+
+**Se è stanca lo dice.** Il rischio tiene conto della stanchezza di quel momento. Se passa il 15 %, Joi risponde che ha le gambe stanche, riposa in piedi e parte quando il
 rischio è sceso sotto l'8 % (al massimo quattro minuti).
 
 **Chi viene prima se il computer è lento.** Prima il motore, poi gli occhi, poi lo schermo: se la scheda video manca o è lenta, la scena perde definizione e fotogrammi, e gli occhi guardano meno spesso, così il corpo resta a 100 cicli al secondo.

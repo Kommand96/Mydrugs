@@ -132,8 +132,8 @@ EMSCRIPTEN_KEEPALIVE double* jp_esito(void) {
 
 // ---------------------------------------------------------------- Joi 6.9.7: il corpo libero, guidato dal PMC
 static struct { int attivo, tipo, passi_ms; double t0, tau, err, dcm; long k; JoiMovimento m; double qui[JM_N], fat[JE_REGIONI], prev[JQ_N], vero[JQ_N], errore; } MV;
-static struct { int attivo, fatti, n, quali, vai; double b[JE_REGIONI], vigore, prudenza, best, x, y; JoiMovimento m; double u[JQ_N]; } PE;
-static const double PASSO_LUNGO = .22, PASSO_GIRA = .2;
+static struct { int attivo, fatti, n, quali, vai; double b[JE_REGIONI], vigore, prudenza, best, x, y, L, g; JoiMovimento m; double u[JQ_N]; } PE;
+static double PASSO_LUNGO = .22, PASSO_GIRA = .2;      // il passo scelto dalla rete per la strada di adesso (jv_rischio)
 static double Q0[2], POSA[JM_N], vita[72], punto_[32], EN0[JE_USCITE], conti[JE_USCITE];
 
 EMSCRIPTEN_KEEPALIVE double* jv_posto(void) { return punto_; }                 // 32 numeri di passaggio dal JavaScript
@@ -160,8 +160,9 @@ static void comincia(const JoiMovimento* m, const double* u) {      // un movime
   if (m->tipo == 0) { mju_copy(POSA, m->meta, JM_N); jp_posa(PM, POSA, m->T); }
 }
 EMSCRIPTEN_KEEPALIVE void jv_posa(double T) { if (!libero) return; JoiMovimento m; memset(&m, 0, sizeof m); mju_copy(m.meta, punto_, JM_N); m.T = T; comincia(&m, NULL); }
-EMSCRIPTEN_KEEPALIVE void jv_cammina(int n, double L, double g) { if (!libero) return; JoiMovimento m; memset(&m, 0, sizeof m); m.tipo = 1; m.passi = n; m.lungo = L; m.gira = g; m.td = jp_par(PM)[JP_TD]; m.tp = jp_par(PM)[JP_TP]; comincia(&m, NULL); jp_cammina(PM, n, L, g); }
-EMSCRIPTEN_KEEPALIVE int jv_vai(double x, double y, double L, double g) { if (!libero) return 0; int n = jp_vai(PM, x, y, L, g); if (n) { JoiMovimento m; memset(&m, 0, sizeof m); m.tipo = 1; m.passi = n; m.lungo = L; m.td = jp_par(PM)[JP_TD]; m.tp = jp_par(PM)[JP_TP]; comincia(&m, NULL); } return n; }
+EMSCRIPTEN_KEEPALIVE void jv_cammina(int n, double L, double g) { if (!libero) return; if (L <= 0) L = PASSO_LUNGO; JoiMovimento m; memset(&m, 0, sizeof m); m.tipo = 1; m.passi = n; m.lungo = L; m.gira = g; m.td = jp_par(PM)[JP_TD]; m.tp = jp_par(PM)[JP_TP]; comincia(&m, NULL); jp_cammina(PM, n, L, g); }
+EMSCRIPTEN_KEEPALIVE int jv_vai(double x, double y, double L, double g) { if (!libero) return 0; if (L <= 0) { L = PASSO_LUNGO; g = PASSO_GIRA; }      // L = 0: col passo scelto
+  int n = jp_vai(PM, x, y, L, g); if (n) { JoiMovimento m; memset(&m, 0, sizeof m); m.tipo = 1; m.passi = n; m.lungo = L; m.td = jp_par(PM)[JP_TD]; m.tp = jp_par(PM)[JP_TP]; comincia(&m, NULL); } return n; }
 EMSCRIPTEN_KEEPALIVE int jv_prosegui(double x, double y) { return libero ? jp_vai(PM, x, y, PASSO_LUNGO, PASSO_GIRA) : 0; }      // il prossimo punto della strada, senza fermarsi
 EMSCRIPTEN_KEEPALIVE void jv_basta(void) { if (libero) jp_basta(PM); }
 // la mano l (0 destra, 1 sinistra) verso il punto in posto[0..2]: ritorna la distanza che resterebbe; se sta entro `max` il braccio parte
@@ -169,23 +170,29 @@ EMSCRIPTEN_KEEPALIVE double jv_raggiungi(int l, double T, double max) { if (!lib
 
 // si immagina `quanti` movimenti in più, poco per volta (il conto non deve rallentare il corpo); quando sono n parte il migliore
 EMSCRIPTEN_KEEPALIVE void jv_decidi(double vigore, double prudenza, int quali, int n) { if (!libero || !PV || MV.attivo) return; memset(&PE, 0, sizeof PE); PE.attivo = 1; PE.n = n; PE.quali = quali; mju_copy(PE.b, punto_, JE_REGIONI); PE.vigore = vigore; PE.prudenza = prudenza; PE.best = -1e9; }
-// quanto rischia di cadere andando fin là con la stanchezza che ha adesso: la strada a pezzi di al massimo nove passi (quelli che la rete conosce), ognuno più stanco del precedente
-EMSCRIPTEN_KEEPALIVE double jv_rischio(double strada, double giro) {
-  if (!libero || !PV || !EN) return 0; double e[JE_USCITE], f[JE_REGIONI], u[JQ_N], qui[JM_N] = {0}, vivo = 1; je_leggi(EN, e); mju_copy(f, e + 8, JE_REGIONI); int n = (int)(ceil(strada / PASSO_LUNGO) + ceil(fabs(giro) / PASSO_GIRA) + 1), tot = n;
-  while (n > 0) { JoiMovimento m; memset(&m, 0, sizeof m); m.tipo = 1; m.passi = n < 9 ? n : 9; if (m.passi < 2) m.passi = 2; m.lungo = strada / fmax(tot, 1); m.gira = giro / fmax(tot, 1); m.td = jp_par(PM)[JP_TD]; m.tp = jp_par(PM)[JP_TP]; n -= 9;
-    double prima = 0; for (int r = 0; r < JE_REGIONI; r++) prima = fmax(prima, f[r]); jq_prevedi(PV, qui, &m, f, u, NULL); vivo *= 1 - u[JQ_CADUTA]; double d = fmax(0, u[JQ_FATICA] - prima); for (int r = 0; r < JE_REGIONI; r++) f[r] = fmin(.9, f[r] + d); }
+// Quanto rischia di cadere andando fin là con la stanchezza che ha adesso, e con quale passo conviene. La strada si divide come farà il piano: prima si gira camminando
+// a passi di 12 cm, poi si va dritti; a pezzi di al massimo nove passi (quelli che la rete conosce), ognuno più stanco del precedente.
+static double rischio_passo(double strada, double giro, double L, double g, const double* fat, int* passi) {
+  double f[JE_REGIONI], u[JQ_N], qui[JM_N] = {0}, vivo = 1; mju_copy(f, fat, JE_REGIONI); int n[2]; n[0] = (int)ceil(fmax(0, giro - .35) / g); n[1] = (int)ceil(fmax(0, strada - n[0] * fmin(.12, L)) / L) + 1; *passi = n[0] + n[1];
+  for (int k = 0; k < 2; k++) for (int r = n[k]; r > 0; r -= 9) { JoiMovimento m; memset(&m, 0, sizeof m); m.tipo = 1; m.passi = r < 9 ? r : 9; if (m.passi < 2) m.passi = 2; m.lungo = k ? L : fmin(.12, L); m.gira = k ? 0 : g; m.td = jp_par(PM)[JP_TD]; m.tp = jp_par(PM)[JP_TP];
+    double prima = 0; for (int i = 0; i < JE_REGIONI; i++) prima = fmax(prima, f[i]); jq_prevedi(PV, qui, &m, f, u, NULL); vivo *= 1 - u[JQ_CADUTA]; double d = fmax(0, u[JQ_FATICA] - prima); for (int i = 0; i < JE_REGIONI; i++) f[i] = fmin(.9, f[i] + d); }
   return 1 - vivo;
+}
+EMSCRIPTEN_KEEPALIVE double jv_rischio(double strada, double giro) {
+  PASSO_LUNGO = .22; PASSO_GIRA = .2; if (!libero || !PV || !EN) return 0; static const double LL[4] = {.14, .18, .22, .26}, GG[4] = {.12, .16, .2, .25}; double e[JE_USCITE], best = 1e9, ri = 0; je_leggi(EN, e); giro = fabs(giro);
+  for (int a = 0; a < 4; a++) for (int b = 0; b < 4; b++) { int n; double r = rischio_passo(strada, giro, LL[a], GG[b], e + 8, &n), c = r + .003 * n; if (c < best) { best = c; ri = r; PASSO_LUNGO = LL[a]; PASSO_GIRA = GG[b]; } }
+  return ri;
 }
 // un posto dove andare, visto dagli occhi: gareggia con i movimenti sul posto. interesse: quanto lo sguardo e la curiosità lo vogliono (nelle unità del valore)
 EMSCRIPTEN_KEEPALIVE double jv_meta(double x, double y, double strada, double giro, double L, double g, double interesse) {
   if (!libero || !PV || !PE.attivo || !dritta()) return -1e9;
   double e[JE_USCITE], u[JQ_N]; je_leggi(EN, e); JoiMovimento m; memset(&m, 0, sizeof m); m.tipo = 1; m.passi = (int)fmin(9, ceil(strada / L) + ceil(fabs(giro) / g) + 1); m.lungo = L * .8; m.gira = giro / fmax(m.passi, 1); m.td = jp_par(PM)[JP_TD]; m.tp = jp_par(PM)[JP_TP];
-  jq_prevedi(PV, POSA, &m, e + 8, u, NULL); u[JQ_CADUTA] = fmax(u[JQ_CADUTA], jv_rischio(strada, giro)); double w = jq_valore(u, PE.b, PE.vigore, PE.prudenza, NULL) + interesse; if (w > PE.best) { PE.best = w; PE.m = m; PE.vai = 1; PE.x = x; PE.y = y; mju_copy(PE.u, u, JQ_N); } return w;
+  jq_prevedi(PV, POSA, &m, e + 8, u, NULL); u[JQ_CADUTA] = jv_rischio(strada, giro); double w = jq_valore(u, PE.b, PE.vigore, PE.prudenza, NULL) + interesse; if (w > PE.best) { PE.best = w; PE.m = m; PE.vai = 1; PE.L = PASSO_LUNGO; PE.g = PASSO_GIRA; PE.x = x; PE.y = y; mju_copy(PE.u, u, JQ_N); } return w;
 }
 static void pensa(void) {
   double e[JE_USCITE], u[JQ_N]; JoiMovimento m; je_leggi(EN, e); double w = jq_scegli(PV, POSA, e + 8, PE.b, PE.vigore, PE.prudenza, PE.quali, 4, &m, u); if (w > PE.best) { PE.best = w; PE.m = m; PE.vai = 0; mju_copy(PE.u, u, JQ_N); } PE.fatti += 4;
   if (PE.fatti >= PE.n) { PE.attivo = 0; if (PE.best > 0 || !dritta()) {      // stare ferma è sempre possibile, ma non in una posa storta: da lì si torna dritti comunque
-      comincia(&PE.m, PE.u); if (PE.vai) jp_vai(PM, PE.x, PE.y, PASSO_LUNGO, PASSO_GIRA); else if (PE.m.tipo) jp_cammina(PM, PE.m.passi, PE.m.lungo, PE.m.gira); } }
+      comincia(&PE.m, PE.u); if (PE.vai) jp_vai(PM, PE.x, PE.y, PASSO_LUNGO = PE.L, PASSO_GIRA = PE.g); else if (PE.m.tipo) jp_cammina(PM, PE.m.passi, PE.m.lungo, PE.m.gira); } }
 }
 // un passo di 10 ms del corpo libero. 0: è caduta; 1: va; 2: ha appena finito un movimento (vedi jv_esito)
 EMSCRIPTEN_KEEPALIVE int jv_passo(void) {
