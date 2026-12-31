@@ -26,6 +26,12 @@ void je_azzera_conti(JoiEnergia* e);
 // 24..30 il muscolo piu' stanco di ogni regione
 void je_leggi(const JoiEnergia* e, double* uscita);
 void je_metti_fatica(JoiEnergia* e, const double* regioni);
+// Joi 6.9.7, la vita continua. Il modello 3CC-r pubblicato vale per sforzi veri e propri: fa recuperare in fretta solo il muscolo del tutto fermo, e dopo cinque minuti
+// in piedi la direbbe esausta. Due correzioni, solo nel corpo libero (ferma = NULL: 3CC-r com'è pubblicato, come negli episodi e nella 6.9.5):
+// 1) ferma[j] e' l'attivazione che il controllo spende per tenerla dritta e ferma; di quella conta solo la frazione `quota`, quanto spenderebbe una persona;
+// 2) ai carichi bassi il sangue passa e il recupero resta svelto:  r(a) = 1 + (r - 1) min(1, 0,02/a)^1,6.  L'esponente e' tarato su un numero (un'ora al 5% della forza
+//    massima ne toglie il 12%: Sjogaard e altri 1986) e ne ritrova un altro non usato (un'ora di sforzi intermittenti si regge fino al 14%: Bjorksten e Jonsson 1977).
+void je_continua(JoiEnergia* e, const double* ferma, double quota);
 int je_regione(const JoiEnergia* e, int j);
 #ifdef __cplusplus
 }

@@ -40,7 +40,10 @@ EMSCRIPTEN_KEEPALIVE int jp_carica(void) {
   return M->nbody;
 }
 
+// la vita continua (joi_energia.h): quanto lavorano i muscoli a stare dritta e ferma, misurato una volta su un secondo intero
+static double* FERMA = NULL; static int ferma_n = 0; enum { FERMA_DA = 60, FERMA_A = 160 }; static const double FERMA_QUOTA = 10. / 62;      // watt per stare in piedi: una persona circa 10, lei 62
 static int avvia_corpo(void) {
+  if (EN) je_continua(EN, NULL, 0);
   if (libero) { joi_guida(S, NULL, NULL); libero = 0; }
   if (!joi_avvia(S, &E)) return 0;
   if (!EN) {                       // le regioni si leggono dai bracci di leva della posa di partenza
@@ -143,7 +146,13 @@ EMSCRIPTEN_KEEPALIVE int jv_avvia(double x, double y, double giro) {
   if (ha_episodio) { joi_libera_episodio(&E); ha_episodio = 0; }
   memset(&E, 0, sizeof E); E.n = 2; E.dt = 1; E.nq = M->nq; E.nv = M->nv; E.Q = (double*)calloc(2 * M->nq, 8); E.QD = (double*)calloc(2 * M->nv, 8); E.QDD = (double*)calloc(2 * M->nv, 8); if (!E.Q || !E.QD || !E.QDD) return 0;
   double* q = E.Q; mju_copy(q, q0, M->nq); if (giro != 0) { double a[4] = {cos(giro / 2), 0, 0, sin(giro / 2)}, b[4], v[3] = {q0[0], q0[1], q0[2]}; mju_mulQuat(b, a, q0 + 3); mju_copy(q + 3, b, 4); mju_rotVecQuat(q, v, a); } q[0] += x; q[1] += y; mju_copy(E.Q + M->nq, q, M->nq); E.durata = 1e9; ha_episodio = 1; libero = 0;
-  joi_guida(S, NULL, NULL); if (!avvia_corpo()) return 0; jp_parti(PM, q); libero = 1; memset(&MV, 0, sizeof MV); memset(&PE, 0, sizeof PE); memset(POSA, 0, sizeof POSA); return 1;
+  joi_guida(S, NULL, NULL); if (!avvia_corpo()) return 0; jp_parti(PM, q); libero = 1; if (ferma_n >= FERMA_A) je_continua(EN, FERMA, FERMA_QUOTA); else ferma_n = 0; memset(&MV, 0, sizeof MV); memset(&PE, 0, sizeof PE); memset(POSA, 0, sizeof POSA); return 1;
+}
+static int dritta(void);
+static void quieta(const mjData* d) {
+  if (MV.attivo || !dritta()) { ferma_n = 0; return; } int n = P.nmus; if (!FERMA) FERMA = (double*)calloc(n, 8); if (!ferma_n) memset(FERMA, 0, n * 8);
+  if (++ferma_n > FERMA_DA) for (int j = 0; j < n; j++) FERMA[j] += d->act[M->actuator_actadr[P.mus[j]]] / (FERMA_A - FERMA_DA);
+  if (ferma_n == FERMA_A && EN) je_continua(EN, FERMA, FERMA_QUOTA);
 }
 static int dritta(void) { for (int i = 0; i < JM_N; i++) if (fabs(POSA[i]) > .02) return 0; return 1; }
 static void comincia(const JoiMovimento* m, const double* u) {      // un movimento parte: si annota che cosa si prevede
@@ -160,11 +169,18 @@ EMSCRIPTEN_KEEPALIVE double jv_raggiungi(int l, double T, double max) { if (!lib
 
 // si immagina `quanti` movimenti in più, poco per volta (il conto non deve rallentare il corpo); quando sono n parte il migliore
 EMSCRIPTEN_KEEPALIVE void jv_decidi(double vigore, double prudenza, int quali, int n) { if (!libero || !PV || MV.attivo) return; memset(&PE, 0, sizeof PE); PE.attivo = 1; PE.n = n; PE.quali = quali; mju_copy(PE.b, punto_, JE_REGIONI); PE.vigore = vigore; PE.prudenza = prudenza; PE.best = -1e9; }
+// quanto rischia di cadere andando fin là con la stanchezza che ha adesso: la strada a pezzi di al massimo nove passi (quelli che la rete conosce), ognuno più stanco del precedente
+EMSCRIPTEN_KEEPALIVE double jv_rischio(double strada, double giro) {
+  if (!libero || !PV || !EN) return 0; double e[JE_USCITE], f[JE_REGIONI], u[JQ_N], qui[JM_N] = {0}, vivo = 1; je_leggi(EN, e); mju_copy(f, e + 8, JE_REGIONI); int n = (int)(ceil(strada / PASSO_LUNGO) + ceil(fabs(giro) / PASSO_GIRA) + 1), tot = n;
+  while (n > 0) { JoiMovimento m; memset(&m, 0, sizeof m); m.tipo = 1; m.passi = n < 9 ? n : 9; if (m.passi < 2) m.passi = 2; m.lungo = strada / fmax(tot, 1); m.gira = giro / fmax(tot, 1); m.td = jp_par(PM)[JP_TD]; m.tp = jp_par(PM)[JP_TP]; n -= 9;
+    double prima = 0; for (int r = 0; r < JE_REGIONI; r++) prima = fmax(prima, f[r]); jq_prevedi(PV, qui, &m, f, u, NULL); vivo *= 1 - u[JQ_CADUTA]; double d = fmax(0, u[JQ_FATICA] - prima); for (int r = 0; r < JE_REGIONI; r++) f[r] = fmin(.9, f[r] + d); }
+  return 1 - vivo;
+}
 // un posto dove andare, visto dagli occhi: gareggia con i movimenti sul posto. interesse: quanto lo sguardo e la curiosità lo vogliono (nelle unità del valore)
 EMSCRIPTEN_KEEPALIVE double jv_meta(double x, double y, double strada, double giro, double L, double g, double interesse) {
   if (!libero || !PV || !PE.attivo || !dritta()) return -1e9;
   double e[JE_USCITE], u[JQ_N]; je_leggi(EN, e); JoiMovimento m; memset(&m, 0, sizeof m); m.tipo = 1; m.passi = (int)fmin(9, ceil(strada / L) + ceil(fabs(giro) / g) + 1); m.lungo = L * .8; m.gira = giro / fmax(m.passi, 1); m.td = jp_par(PM)[JP_TD]; m.tp = jp_par(PM)[JP_TP];
-  jq_prevedi(PV, POSA, &m, e + 8, u, NULL); double w = jq_valore(u, PE.b, PE.vigore, PE.prudenza, NULL) + interesse; if (w > PE.best) { PE.best = w; PE.m = m; PE.vai = 1; PE.x = x; PE.y = y; mju_copy(PE.u, u, JQ_N); } return w;
+  jq_prevedi(PV, POSA, &m, e + 8, u, NULL); u[JQ_CADUTA] = fmax(u[JQ_CADUTA], jv_rischio(strada, giro)); double w = jq_valore(u, PE.b, PE.vigore, PE.prudenza, NULL) + interesse; if (w > PE.best) { PE.best = w; PE.m = m; PE.vai = 1; PE.x = x; PE.y = y; mju_copy(PE.u, u, JQ_N); } return w;
 }
 static void pensa(void) {
   double e[JE_USCITE], u[JQ_N]; JoiMovimento m; je_leggi(EN, e); double w = jq_scegli(PV, POSA, e + 8, PE.b, PE.vigore, PE.prudenza, PE.quali, 4, &m, u); if (w > PE.best) { PE.best = w; PE.m = m; PE.vai = 0; mju_copy(PE.u, u, JQ_N); } PE.fatti += 4;
@@ -173,7 +189,7 @@ static void pensa(void) {
 }
 // un passo di 10 ms del corpo libero. 0: è caduta; 1: va; 2: ha appena finito un movimento (vedi jv_esito)
 EMSCRIPTEN_KEEPALIVE int jv_passo(void) {
-  if (!libero) return 0; if (PE.attivo) pensa(); int vivo = joi_passo(S); mjData* d = joi_dati(S); if (EN) je_osserva(EN, d, 0.01); if (!MV.attivo) return vivo;
+  if (!libero) return 0; if (PE.attivo) pensa(); int vivo = joi_passo(S); mjData* d = joi_dati(S); if (EN) je_osserva(EN, d, 0.01); if (ferma_n < FERMA_A) quieta(d); if (!MV.attivo) return vivo;
   double u[16]; jp_stato(PM, u); MV.dcm = fmax(MV.dcm, u[6]); const double* qr = jp_posa_voluta(PM); double z = 0; for (int i = 0; i < P.ntrk; i++) { int dof = P.trk[i]; if (dof < 6) continue; int a = M->jnt_qposadr[M->dof_jntid[dof]]; double c = d->qpos[a] - qr[a]; z += c * c; } MV.err += z / (P.ntrk - 6); MV.k++;
   double t = d->time - MV.t0; int fine = !vivo; if (MV.tipo ? u[0] == JF_FERMA && u[2] == 0 && t > 1 : u[11] <= 0) { if (++MV.tau > 25) fine = 1; } if (t > 90) fine = 1; if (!fine) return vivo;
   double e[JE_USCITE]; je_leggi(EN, e); MV.attivo = 0; double* v = MV.vero; v[0] = !vivo; v[1] = t; v[2] = MV.dcm; v[3] = 57.2958 * sqrt(MV.err / (MV.k + 1)); double T0 = EN0[0], T1 = conti[0] + e[0], dT = fmax(T1 - T0, 1e-3); v[4] = (conti[1] + e[1] * e[0] - EN0[1]) / dT; for (int r = 0; r < JE_REGIONI; r++) v[5 + r] = (conti[15 + r] + e[15 + r] * e[0] - EN0[15 + r]) / dT; v[12] = e[22]; MV.errore = PV ? jq_impara(PV, MV.qui, &MV.m, MV.fat, v) : 0; return vivo ? 2 : 0;
