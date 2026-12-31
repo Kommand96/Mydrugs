@@ -7,7 +7,7 @@ del movimento a 100 Hz. Protocollo scritto prima di misurare: `PROTOCOLLO.md`. C
 | strato | dove | compito |
 |---|---|---|
 | **bisogno** | `../omeostasi/js/` (`MOTO697`) | il sé ha un bisogno in più, muoversi: cresce stando ferma, cala con i movimenti veri, regione per regione |
-| **PMC, scelta** | `../motore_c/joi_previsione.cpp` | immagina 192 movimenti (6 per ciclo, mentre il corpo continua a muoversi), una rete neurale prevede per ognuno caduta, energia per regione, errore, durata e fatica; vince chi toglie più bisogno con meno rischio e spesa |
+| **PMC, scelta** | `../motore_c/joi_previsione.cpp` | immagina 192 movimenti (4 per ciclo, mentre il corpo continua a muoversi), una rete neurale prevede per ognuno caduta, energia per regione, errore, durata e fatica; vince chi toglie più bisogno con meno rischio e spesa. Guarda due mosse avanti: di ogni posa prevede anche il ritorno in piedi |
 | **PMC, piano** | `../motore_c/joi_pmc.cpp` | traduce la scelta in obiettivi: dove va il baricentro, dove si appoggia ogni piede, le forze volute sotto i piedi, la posa. Si ripianifica ogni 10 ms guardando il corpo vero |
 | **CMC** | `../motore_c/joi_motore.c`, come prima | risolve quali dei 416 muscoli attivare e quanto per ottenere quegli obiettivi |
 | **corpo** | MuJoCo, come prima | 5 passi di fisica da 2 ms con riflessi spinali |
@@ -21,7 +21,32 @@ simulato, cadute comprese. Il disaccordo fra le copie misura quanto sono incerte
 Quaranta numeri del passo sono stati **tarati** con una strategia evolutiva su percorsi di sviluppo e poi congelati (`dati/cammino_tarato.json`).
 
 ## Misure
-@@MISURE@@
+«Tarato» = scelto guardando il risultato. «Validato» = misurato una volta su semi mai usati (≥ 9000, oppure 900-904 per il cammino). Fra parentesi quadre gli intervalli al 95 %.
+
+| che cosa | risultato | obiettivo scritto prima | esito |
+|---|---|---|---|
+| **A.** motore nella pagina vera, occhi accesi | @@HZ@@ | media ≤ 10 ms per ciclo in ogni movimento | @@HZE@@ |
+| 18 movimenti del test cieco di sempre | 18 in piedi su 18 (prima 16), scarto articolare uguale o minore | stesso esito, non oltre +0,3° | passa |
+| **B1.** la rete prevede le cadute (283 movimenti nuovi) | area 0,83 [0,75; 0,90] nelle pose, 0,93 [0,84; 0,99] nel cammino | ≥ 0,75 | passa |
+| la rete prevede l'energia | R² 0,83 [0,77; 0,88] nelle pose, 0,48 [0,31; 0,76] nel cammino | ≥ 0,8 | pose sì, **cammino no** |
+| la rete prevede la precisione della posa | R² 0,28 [0,00; 0,43] e 0,18 [−0,74; 0,65] | ≥ 0,5 | **non passa** |
+| **B2.** cadute per movimento scelto (547 movimenti) | rete 2,4 % [0,5; 4,6], a caso 18,9 % [13; 27], sempre lo stesso 1,9 % [0,4; 4,2] | meno di «a caso» | passa |
+| joule per unità di bisogno tolto | rete 236 [205; 272], a caso 404 [337; 490], sempre lo stesso 545 [414; 672] | meno di tutti e due | passa |
+| **B3.** 100 percorsi a caso | 97 in piedi [91,5; 99,0], nessun passo di recupero dopo l'arrivo | nessuno, si riporta com'è | — |
+| **B4.** correzione in linea | @@B4@@ | meno errore dopo 5 movimenti | @@B4E@@ |
+| **C.** bisogno di muoversi: partenza 13:00, corpo mai usato | bisogno medio 0,92 → 0,76; spinta complessiva 1,28 → 1,01 | le altre variabili non peggio del 5 % | passa |
+| partenza 21:00 | bisogno medio 0,90 → 0,56; spinta complessiva 1,19 → 1,23 (+4 %) | come sopra | passa di poco |
+
+**Un primo giro è andato male, e si vede qui.** La prima versione della scelta cadeva in un movimento su cinque (26 su 125, semi 9100-9129): quasi sempre mentre tornava in piedi
+da una posa. Tre correzioni, provate su semi di sviluppo: fra due pose si torna dritti; il ritorno si prevede prima di piegarsi; fra i candidati ci sono anche pose piccole. La
+tabella riporta la misura rifatta su semi nuovi (9400-9429).
+
+**Il cammino confrontato con le persone** (numeri non usati per tararlo):
+* i due piedi sono a terra insieme per il 24 % del ciclo: come negli adulti (20-25 %);
+* va a circa 0,26 m/s, contro 1,2-1,4 m/s di un adulto: il passo corto di chi si muove in una stanza piccola;
+* spende circa 420 W (mediana di 5 camminate dritte di verifica): **più di tre volte una persona** dello stesso peso a quella velocità (circa 125 W con la formula di Ralston 1958). I muscoli
+  lavorano troppo uno contro l'altro, perché il controllo tiene il corpo rigido per non cadere.
+
 
 ## Limiti
 * Cadere è ancora possibile, soprattutto nelle pose estreme: il PMC le evita, non le esclude. Non si rialza da sola: riparte in piedi.

@@ -814,6 +814,23 @@ Crisi, salute, dosi, minorenni, promemoria e risposte fisse non passano mai dall
 python3 decisione696/strumenti/pagina696.py <pagina 6.9.5> <uscita>      # modulo già compilato in decisione696/dati/; per rifarlo: strumenti/compila.sh (serve emsdk)
 ```
 
+## 30. Joi 6.9.7: si muove da sola, vede, a 100 Hz
+
+Fra il sé e i muscoli c'è uno strato nuovo, il controllo motorio predittivo (PMC). Il sé ha un bisogno in più, muoversi. Quando cresce, il PMC immagina 192 movimenti, una
+rete neurale addestrata sul corpo simulato prevede per ognuno caduta, energia, fatica e precisione, contando anche il ritorno in piedi, e vince quello che toglie più bisogno
+con meno rischio. Il piano (passi, baricentro, posa, forze sotto i piedi) si rifà ogni 10 ms e va al CMC, che come prima sceglie quali dei 416 muscoli attivare. Joi cammina
+per la stanza fino alle cose che la incuriosiscono.
+
+I due occhi guardano la stanza disegnata, mai una fotocamera: pupilla, messa a fuoco, coni e bastoncelli, adattamento al buio, profondità dalla differenza fra i due occhi,
+saccadi, palpebre. La mappa della corteccia visiva entra nei 1024 neuroni del Brain; chi le chiede che cosa vede riceve ciò che ha visto davvero, in sette lingue.
+
+Il motore del corpo è stato ricompilato (ottimizzazione su tutto il programma, istruzioni SIMD più veloci se il browser le ha) per reggere 100 cicli di comando al secondo.
+Misure, limiti e che cosa è tarato e che cosa è validato: `../movimento697/LEGGIMI.md` e `../occhi697/LEGGIMI.md`.
+
+```
+python3 movimento697/strumenti/pagina697.py <pagina 6.9.6> <uscita>      # motori, occhi e reti già compilati nel repository
+```
+
 ## Ricostruire
 
 ```
@@ -892,4 +909,5 @@ python3 risposte694/strumenti/pagina694.py Joi_6_9_2_relazione_gpl-3.0.html Joi_
 - Relazione (6.9.2): nella pagina ci sono solo i pesi e le risposte scritte a mano. Addestramento e prove su R-U-A-Robot (MIT), Multi-Session Chat (MIT), INTIMA (CC BY 4.0), ai-girlfriend-chat-dataset (MIT), Hannah-Datasets (CC BY 4.0) e MASSIVE (CC BY 4.0); CompanionSafe (MIT) solo per cercare risposte dannose; traduzioni OPUS-MT (CC BY 4.0).
 - Grafo di sinergia (7.0): nella pagina ci sono solo i pesi e le frasi scritte a mano. Etichette e prove su WildChat (Allen AI, ODC-BY 1.0), Multi-Session Chat (MIT), INTIMA (CC BY 4.0), ai-girlfriend-chat-dataset (MIT), MKQA (CC BY-SA 3.0); traduzioni OPUS-MT (CC BY 4.0).
 - Risposte a tema (6.9.4): nella pagina ci sono solo i pesi e le frasi scritte a mano. Addestramento su Persona-Chat (MIT), SODA, Conversation Chronicles, ProsocialDialog e Hannah-Datasets (CC BY 4.0), Mintaka (CC BY 4.0) e MKQA (CC BY-SA 3.0); prove su Multi-Session Chat (MIT); traduzioni OPUS-MT (CC BY 4.0). Emscripten (MIT), parti di musl (MIT) e libc++ (Apache 2.0 con eccezione LLVM) nel modulo compilato.
+- Movimento e occhi (6.9.7): codice scritto per Joi (GPL-3.0); le reti hanno imparato solo da movimenti e stanze simulati qui, senza dati di persone. MuJoCo (Apache-2.0), Emscripten e musl (MIT), libc++ (Apache 2.0 con eccezione LLVM). Le misure umane di confronto vengono da articoli citati; la regressione di Winn è trascritta dal pacchetto R `CVD` (GPL-3).
 - Le licenze della parte 6.4 restano quelle del README della 6.4.
