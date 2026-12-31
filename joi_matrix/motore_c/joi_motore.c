@@ -7,6 +7,8 @@
 // si aggiorna solo per le attivazioni che entrano o escono dai limiti.
 // Le matrici A e D_c si costruiscono sfruttando la sparsità dei bracci di leva dei muscoli.
 #include "joi_motore.h"
+#include "joi_tendini.h"
+#include "joi_conti.h"
 
 #include <math.h>
 #include <stdio.h>
@@ -107,63 +109,9 @@ void joi_riferimento(const JoiEpisodio* e, double t, double* q, double* qd, doub
   }
 }
 
-// ---------------------------------------------------------------------------------------------
-// algebra densa minima (row-major)
-
-// Cholesky in loco (triangolare inferiore, righe di passo ld), dalle righe `da` in poi: le righe
-// precedenti devono contenere già il fattore. 0 se la matrice non è definita positiva.
-static int cholesky_da(double* A, int n, int ld, int da) {
-  for (int j = da; j < n; j++) {
-    double* Aj = A + j * ld;
-    for (int k = 0; k < j; k++) {          // riga j di L: L[j][k] = (A[j][k] − Σ L[j][<k] L[k][<k]) / L[k][k]
-      const double* Ak = A + k * ld;
-      double t = Aj[k];
-      for (int q = 0; q < k; q++) t -= Aj[q] * Ak[q];
-      Aj[k] = t / Ak[k];
-    }
-    double s = Aj[j];
-    for (int q = 0; q < j; q++) s -= Aj[q] * Aj[q];
-    if (!(s > 0)) return 0;
-    Aj[j] = sqrt(s);
-  }
-  return 1;
-}
-
-static int cholesky(double* A, int n) { return cholesky_da(A, n, n, 0); }
-
-// risolve L Lᵀ x = b in loco
-static void cholesky_risolvi_ld(const double* L, int n, int ld, double* b) {
-  for (int i = 0; i < n; i++) {
-    const double* Li = L + i * ld;
-    double s = b[i];
-    for (int k = 0; k < i; k++) s -= Li[k] * b[k];
-    b[i] = s / Li[i];
-  }
-  for (int i = n - 1; i >= 0; i--) {
-    double s = b[i];
-    for (int k = i + 1; k < n; k++) s -= L[k * ld + i] * b[k];
-    b[i] = s / L[i * ld + i];
-  }
-}
-
-static double dot(const double* a, const double* b, int n) {
-  double s = 0;
-  for (int i = 0; i < n; i++) s += a[i] * b[i];
-  return s;
-}
-
-static void axpy(double* y, double a, const double* x, int n) {
-  for (int i = 0; i < n; i++) y[i] += a * x[i];
-}
-
-static int confronta_double(const void* a, const void* b) {
-  double x = *(const double*)a, y = *(const double*)b;
-  return (x > y) - (x < y);
-}
-
+// mediana di pochi numeri (inserimento)
 static double mediana(const double* v, int n, double* tmp) {
-  memcpy(tmp, v, sizeof(double) * n);
-  qsort(tmp, (size_t)n, sizeof(double), confronta_double);
+  for (int i = 0; i < n; i++) { double x = v[i]; int k = i; while (k > 0 && tmp[k - 1] > x) { tmp[k] = tmp[k - 1]; k--; } tmp[k] = x; }
   return n % 2 ? tmp[n / 2] : 0.5 * (tmp[n / 2 - 1] + tmp[n / 2]);
 }
 
@@ -172,17 +120,10 @@ static double limita(double x, double a, double b) { return x < a ? a : (x > b ?
 // ---------------------------------------------------------------------------------------------
 // il motore
 
-typedef struct { double pos, dl; } Evento;
-
-static int confronta_evento(const void* a, const void* b) {
-  double x = ((const Evento*)a)->pos, y = ((const Evento*)b)->pos;
-  return (x > y) - (x < y);
-}
-
 struct JoiMotore {
   const mjModel* m;
   const JoiParametri* p;
-  mjData *d, *dl, *dr;          // corpo, copia per la linearizzazione, posa di riferimento dei riflessi
+  mjData *d, *dr;               // corpo, posa di riferimento dei riflessi
   int* xatt;                    // attuatore di ogni variabile del maestro (muscoli, residui, riserve)
   int* actadr;                  // indirizzo dell'attivazione di ogni muscolo
   // riflessi
@@ -191,18 +132,19 @@ struct JoiMotore {
   double *l_ref, *v_ref, *riflesso;
   int ha_rif;
   // maestro
+  double *x, *y, *fcm;          // soluzione e termini noti del problema
+  double *iW2;                  // 1 / 2W
   double *lam;                  // duale delle accelerazioni del passo precedente (partenza a caldo)
-  int lam_valido;
+  int lam_valido, nc_prec;
+  double* z_prec; long *chiave, *chiave_prec;    // forze di contatto del passo precedente, e di quale contatto sono
   double *ultimo_a;
   long passi_qp, iterazioni_qp;
   double scarto_max;
   // spazio di lavoro
   int cap_K;                    // dimensione allocata per i vincoli attivi
-  double *Minv, *X, *Hc, *HJM, *StT, *DfT, *f0, *GT, *r, *reg, *z, *c, *cd, *xq, *Gx, *grad, *dir;
-  double *Hf, *Hr, *HL, *dL, *W2, *lo, *hi, *wq, *tmp, *dtau, *qddst, *e, *Mf, *gm, *bm;
+  double *R, *X, *Hc, *SD, *f0, *GT, *r, *reg, *z, *c, *cd, *xq, *Gx, *grad, *dir;
+  double *Hf, *Hr, *HL, *dL, *W2, *lo, *hi, *wq, *tmp, *dtau, *qddst, *e, *gm, *bm;
   int *att, *uni, *libero, *libero_prec, *Lm, *Lidx, *Lprec, *riga_ok;
-  int *jnz, *jnz_n;
-  Evento* ev;
   double t_maestro, t_riflessi, t_fisica;
   // episodio in corso (joi_avvia / joi_passo)
   const JoiEpisodio* ep;
@@ -218,12 +160,12 @@ static void prepara_spazio(JoiMotore* s, int K) {
   s->cap_K = K + 64;
   K = s->cap_K;
 #define RIALLOCA(v, n) do { free(s->v); s->v = NUOVO(double, (n)); } while (0)
-  RIALLOCA(X, K * nv); RIALLOCA(Hc, K * K); RIALLOCA(HJM, K * nv); RIALLOCA(DfT, nv * K);
-  RIALLOCA(f0, K); RIALLOCA(GT, nx * (p->ntrk + K)); RIALLOCA(r, p->ntrk + K);
+  RIALLOCA(R, (size_t)nv * (p->ntrk + K)); RIALLOCA(X, K * nv); RIALLOCA(Hc, K * K); RIALLOCA(SD, (size_t)nv * (p->ntrk + K));
+  RIALLOCA(f0, K); RIALLOCA(GT, (size_t)nx * (p->ntrk + K)); RIALLOCA(r, p->ntrk + K);
   RIALLOCA(reg, p->ntrk + K); RIALLOCA(z, p->ntrk + K); RIALLOCA(Gx, p->ntrk + K);
   RIALLOCA(grad, p->ntrk + K); RIALLOCA(dir, p->ntrk + K);
   RIALLOCA(Hf, p->ntrk * p->ntrk); RIALLOCA(Hr, K * (p->ntrk + K)); RIALLOCA(HL, (p->ntrk + K) * (p->ntrk + K));
-  RIALLOCA(dL, p->ntrk + K);
+  RIALLOCA(dL, p->ntrk + K); RIALLOCA(fcm, K);
 #undef RIALLOCA
   free(s->att); s->att = NUOVO(int, K);
   free(s->uni); s->uni = NUOVO(int, K);
@@ -231,14 +173,16 @@ static void prepara_spazio(JoiMotore* s, int K) {
   free(s->Lidx); s->Lidx = NUOVO(int, p->ntrk + K);
   free(s->Lprec); s->Lprec = NUOVO(int, p->ntrk + K);
   free(s->riga_ok); s->riga_ok = NUOVO(int, K);
-  free(s->jnz); s->jnz = NUOVO(int, K * nv);
-  free(s->jnz_n); s->jnz_n = NUOVO(int, K);
+  s->z_prec = (double*)realloc(s->z_prec, sizeof(double) * K); s->chiave_prec = (long*)realloc(s->chiave_prec, sizeof(long) * K);
+  free(s->chiave); s->chiave = NUOVO(long, K);
 }
 
 JoiMotore* joi_motore_crea(const mjModel* m, const JoiParametri* p) {
   JoiMotore* s = NUOVO(JoiMotore, 1);
   s->m = m; s->p = p;
-  s->d = mj_makeData(m); s->dl = mj_makeData(m); s->dr = mj_makeData(m);
+  if (!getenv("JOI_LENTO") && joi_tendini_prepara(m)) { joi_gancio_tendini = joi_tendini; joi_gancio_cholesky = joi_cholesky; }      // Joi 6.9.7
+  ((mjModel*)m)->opt.jacobian = mjJAC_SPARSE;                // Joi 6.9.7: vincoli sparsi (stesse equazioni, meno conti)
+  s->d = mj_makeData(m); s->dr = mj_makeData(m);
   int nx = p->nx, nv = p->nv, nm = p->nmus;
   s->xatt = NUOVO(int, nx);
   for (int j = 0; j < nm; j++) s->xatt[j] = p->mus[j];
@@ -250,26 +194,25 @@ JoiMotore* joi_motore_crea(const mjModel* m, const JoiParametri* p) {
   s->coda_l = NUOVO(double, s->coda_cap * nm); s->coda_v = NUOVO(double, s->coda_cap * nm);
   s->l_ref = NUOVO(double, nm); s->v_ref = NUOVO(double, nm); s->riflesso = NUOVO(double, nm);
   s->lam = NUOVO(double, p->ntrk); s->ultimo_a = NUOVO(double, nm);
-  s->Minv = NUOVO(double, p->ntrk * nv); s->StT = NUOVO(double, nv * p->ntrk);
   s->c = NUOVO(double, nx); s->cd = NUOVO(double, nx); s->xq = NUOVO(double, nx);
   s->W2 = NUOVO(double, nx); s->lo = NUOVO(double, nx); s->hi = NUOVO(double, nx);
-  s->wq = NUOVO(double, p->ntrk); s->tmp = NUOVO(double, nv > nx ? nv : nx);
+  s->wq = NUOVO(double, p->ntrk); s->tmp = NUOVO(double, nv + nx);
   s->dtau = NUOVO(double, nv); s->qddst = NUOVO(double, nv); s->e = NUOVO(double, nv);
-  s->Mf = NUOVO(double, nv * nv); s->gm = NUOVO(double, nm); s->bm = NUOVO(double, nm);
+  s->gm = NUOVO(double, nm); s->bm = NUOVO(double, nm);
   s->libero = NUOVO(int, nx); s->libero_prec = NUOVO(int, nx);
-  s->ev = NUOVO(Evento, 2 * nx);
-  for (int j = 0; j < nx; j++) s->W2[j] = 2 * p->W[j];
+  s->iW2 = NUOVO(double, nx); s->x = NUOVO(double, nx); s->y = NUOVO(double, p->ntrk);
+  for (int j = 0; j < nx; j++) { s->W2[j] = 2 * p->W[j]; s->iW2[j] = 1 / s->W2[j]; }
   prepara_spazio(s, 128);
   return s;
 }
 
 void joi_motore_libera(JoiMotore* s) {
-  mj_deleteData(s->d); mj_deleteData(s->dl); mj_deleteData(s->dr);
+  mj_deleteData(s->d); mj_deleteData(s->dr);
   void* v[] = {s->xatt, s->actadr, s->coda_l, s->coda_v, s->l_ref, s->v_ref, s->riflesso, s->lam,
-               s->ultimo_a, s->Minv, s->X, s->Hc, s->HJM, s->StT, s->DfT, s->f0, s->GT, s->r, s->reg,
+               s->ultimo_a, s->R, s->X, s->Hc, s->SD, s->f0, s->GT, s->r, s->reg,
                s->z, s->c, s->cd, s->xq, s->Gx, s->grad, s->dir, s->Hf, s->Hr, s->HL, s->dL, s->W2, s->lo,
-               s->hi, s->wq, s->tmp, s->dtau, s->qddst, s->e, s->Mf, s->gm, s->bm, s->att, s->uni,
-               s->libero, s->libero_prec, s->Lm, s->Lidx, s->Lprec, s->riga_ok, s->jnz, s->jnz_n, s->ev,
+               s->hi, s->wq, s->tmp, s->dtau, s->qddst, s->e, s->gm, s->bm, s->att, s->uni,
+               s->libero, s->libero_prec, s->Lm, s->Lidx, s->Lprec, s->riga_ok, s->iW2, s->x, s->y, s->fcm, s->z_prec, s->chiave, s->chiave_prec,
                s->rq, s->rqd, s->rqdd, s->rctrl, s->ru, s->rerr};
   for (size_t i = 0; i < sizeof(v) / sizeof(v[0]); i++) free(v[i]);
   free(s);
@@ -355,33 +298,32 @@ static double eccitazione_muscolo(const JoiMotore* s, int j, double act, double 
 // ---------------------------------------------------------------------------------------------
 // il risolutore duale (cmc_veloce.risolvi_duale)
 
-static double passo_esatto(JoiMotore* s, const double* c0, const double* cd, const double* lo,
-                           const double* hi, double dphi0, double curv_reg, double a_max) {
-  int nx = s->p->nx, ne = 0;
-  const double* W2 = s->W2;
-  double pend0 = curv_reg;
-  for (int j = 0; j < nx; j++) {
-    if (cd[j] == 0) continue;
-    double sj = cd[j] * cd[j] / W2[j];
-    if (!(sj > 0)) continue;
-    double t1 = (-W2[j] * lo[j] - c0[j]) / cd[j], t2 = (-W2[j] * hi[j] - c0[j]) / cd[j];
-    double a1 = t1 < t2 ? t1 : t2, a2 = t1 < t2 ? t2 : t1;
-    if (!(a2 > 0)) continue;
-    if (a1 <= 0) pend0 += sj;
-    else s->ev[ne++] = (Evento){a1, sj};
-    s->ev[ne++] = (Evento){a2, -sj};
-  }
-  qsort(s->ev, (size_t)ne, sizeof(Evento), confronta_evento);
-  double pend = pend0, val = dphi0, prec = 0;
-  for (int j = 0; j < ne; j++) {                 // φ'(a) è lineare a tratti e crescente
-    double v = val + pend * (s->ev[j].pos - prec);
-    if (v >= 0) {
-      double a = pend > 0 ? prec - val / pend : s->ev[j].pos;
-      return a < a_max ? a : a_max;
+// Lo zero di φ'(a) = dphi0 + reg·a + Σ cd_j (x_j(0) − x_j(a)): φ' è lineare a tratti e crescente, quindi Newton con l'intervallo che si
+// stringe arriva al punto esatto in pochi giri (Joi 6.9.7; prima si ordinavano tutti i punti di rottura).
+static double passo_esatto(JoiMotore* s, const double* restrict c0, const double* restrict cd, const double* restrict lo,
+                           const double* restrict hi, double dphi0, double curv_reg, double a_max) {
+  int nx = s->p->nx;
+  const double *restrict iW = s->iW2, *restrict x0 = s->xq;
+  double giu = 0, su = INFINITY, a = 1;
+  if (!(dphi0 < 0)) return 0;
+  for (int giro = 0; giro < 60; giro++) {
+    double val = dphi0 + curv_reg * a, pend = curv_reg;
+    v2 V = due(0), D = due(0), A = due(a); int j = 0;
+    for (; j + 2 <= nx; j += 2) {
+      v2 q = carica2(cd + j), w = carica2(iW + j), x = -(carica2(c0 + j) + A * q) * w, l = carica2(lo + j), h = carica2(hi + j);
+      __typeof__(x < l) sotto = x < l, sopra = x > h;
+      v2 xx = (v2)((sotto & (__typeof__(sotto))l) | (sopra & (__typeof__(sotto))h) | (~(sotto | sopra) & (__typeof__(sotto))x));
+      V += q * (carica2(x0 + j) - xx); D += (v2)(~(sotto | sopra) & (__typeof__(sotto))(q * q * w));
     }
-    val = v; prec = s->ev[j].pos; pend += s->ev[j].dl;
+    for (; j < nx; j++) { double x = -(c0[j] + a * cd[j]) * iW[j]; if (x < lo[j]) x = lo[j]; else if (x > hi[j]) x = hi[j]; else pend += cd[j] * cd[j] * iW[j]; val += cd[j] * (x0[j] - x); }
+    val += V[0] + V[1]; pend += D[0] + D[1];
+    if (val > 0) su = a; else giu = a;
+    double n = pend > 0 ? a - val / pend : (val > 0 ? giu : 2 * a);
+    if (!(n > giu && n < su)) { if (fabs(n - a) <= 1e-14 * a) break; n = isfinite(su) ? 0.5 * (giu + su) : 2 * a; }
+    if (fabs(n - a) <= 1e-13 * a) { a = n; break; }
+    a = n;
+    if (a > a_max && val < 0) return a_max;
   }
-  double a = pend > 0 ? prec - val / pend : a_max;
   return a < a_max ? a : a_max;
 }
 
@@ -389,9 +331,14 @@ static double passo_esatto(JoiMotore* s, const double* c0, const double* cd, con
 static void aggiorna_H(double* restrict Hf, const double* restrict g, double segno_su_W2, int K) {
   for (int a = 0; a < K; a++) {          // basta il triangolo inferiore: Cholesky legge solo quello
     double ga = g[a] * segno_su_W2;
-    if (ga == 0) continue;
-    double* restrict riga = Hf + a * K;
-    for (int b = 0; b <= a; b++) riga[b] += ga * g[b];
+    if (ga != 0) axpy(Hf + a * K, ga, g, a + 1);
+  }
+}
+// quattro colonne insieme
+static void aggiorna_H4(double* restrict Hf, const double* const g[4], const double segno[4], int K) {
+  for (int a = 0; a < K; a++) {
+    double c[4] = {g[0][a] * segno[0], g[1][a] * segno[1], g[2][a] * segno[2], g[3][a] * segno[3]};
+    axpy4(Hf + a * K, c, g[0], g[1], g[2], g[3], a + 1);
   }
 }
 
@@ -403,22 +350,28 @@ static int risolvi_duale(JoiMotore* s, int k, int nc, const double* y, const dou
   double w = p->w_trk, ws = p->w_scarto;
   double *GT = s->GT, *r = s->r, *reg = s->reg, *z = s->z, *c = s->c, *x = s->xq, *Gx = s->Gx;
   double *grad = s->grad, *d = s->dir, *Hf = s->Hf, *HL = s->HL, *cd = s->cd;
-  const double *W = p->W, *W2 = s->W2, *lo = s->lo, *hi = s->hi;
+  const double *W = p->W, *lo = s->lo, *hi = s->hi;
   for (int i = 0; i < k; i++) { r[i] = y[i]; reg[i] = 1 / (2 * w); }
   for (int i = 0; i < nc; i++) { r[k + i] = -fcm[i]; reg[k + i] = 1 / (2 * ws); }
   memset(z, 0, sizeof(double) * K);
-  if (s->lam_valido) memcpy(z, s->lam, sizeof(double) * k);
+  if (s->lam_valido) {
+    memcpy(z, s->lam, sizeof(double) * k);
+    // Joi 6.9.7: anche le forze di contatto partono da quelle di 10 ms fa, se il contatto è lo stesso
+    if (!getenv("JOI_FREDDO")) for (int i = 0, da = 0; i < nc; i++) for (int t = 0; t < s->nc_prec; t++) { int q = (da + t) % s->nc_prec; if (s->chiave_prec[q] == s->chiave[i]) { z[k + i] = s->z_prec[q]; da = q + 1; break; } }
+  }
   for (int j = 0; j < nx; j++) c[j] = dot(GT + j * K, z, K);
   int it, H_pronta = 0;
   double scarto = INFINITY;
   for (it = 0; it < iters; it++) {
     memset(Gx, 0, sizeof(double) * K);
     double xWx = 0, cx = 0;
+    Somma gx = somma_apri(Gx, K);
     for (int j = 0; j < nx; j++) {
-      x[j] = limita(-c[j] / W2[j], lo[j], hi[j]);
-      if (x[j] != 0) axpy(Gx, x[j], GT + j * K, K);
+      x[j] = limita(-c[j] * s->iW2[j], lo[j], hi[j]);
+      if (x[j] != 0) somma_piu(&gx, x[j], GT + j * K);
       xWx += x[j] * W[j] * x[j]; cx += c[j] * x[j];
     }
+    somma_chiudi(&gx);
     double ee = 0, vv = 0, zr = 0, zrz = 0;
     for (int i = 0; i < K; i++) {
       grad[i] = -(Gx[i] - r[i] - reg[i] * z[i]);
@@ -439,17 +392,21 @@ static int risolvi_duale(JoiMotore* s, int k, int nc, const double* y, const dou
     // H_A (k × k) per le accelerazioni; le righe dei contatti si calcolano solo quando servono
     if (!H_pronta) {
       memset(Hf, 0, sizeof(double) * k * k);
-      for (int j = 0; j < nx; j++) if (s->libero[j]) aggiorna_H(Hf, GT + j * K, 1.0 / W2[j], k);
+      const double* g4[4]; double s4[4]; int n4 = 0;
+      for (int j = 0; j < nx; j++) if (s->libero[j]) { g4[n4] = GT + j * K; s4[n4++] = s->iW2[j]; if (n4 == 4) { aggiorna_H4(Hf, g4, s4, k); n4 = 0; } }
+      for (int i = 0; i < n4; i++) aggiorna_H(Hf, g4[i], s4[i], k);
       for (int i = 0; i < nc; i++) s->riga_ok[i] = 0;
       H_pronta = 1;
     } else {
+      const double* g4[4]; double s4[4]; int n4 = 0;
       for (int j = 0; j < nx; j++) {
         if (s->libero[j] == s->libero_prec[j]) continue;
         const double* g = GT + j * K;
-        double sg = (s->libero[j] ? 1.0 : -1.0) / W2[j];
-        aggiorna_H(Hf, g, sg, k);
+        double sg = (s->libero[j] ? 1.0 : -1.0) * s->iW2[j];
+        g4[n4] = g; s4[n4++] = sg; if (n4 == 4) { aggiorna_H4(Hf, g4, s4, k); n4 = 0; }
         for (int i = 0; i < nc; i++) if (s->riga_ok[i] && g[k + i] != 0) axpy(s->Hr + i * K, sg * g[k + i], g, K);
       }
+      for (int i = 0; i < n4; i++) aggiorna_H(Hf, g4[i], s4[i], k);
     }
     memcpy(s->libero_prec, s->libero, sizeof(int) * nx);
     for (int i = 0; i < K; i++) s->Lm[i] = 1;
@@ -468,11 +425,13 @@ static int risolvi_duale(JoiMotore* s, int k, int nc, const double* y, const dou
         if (ia >= k && !s->riga_ok[ia - k]) {     // riga del contatto: Σ_{j libere} g_j[ia] g_j / 2W_j
           double* h = s->Hr + (ia - k) * K;
           memset(h, 0, sizeof(double) * K);
+          Somma hh = somma_apri(h, K);
           for (int j = 0; j < nx; j++) {
             if (!s->libero[j]) continue;
             double gi = GT[j * K + ia];
-            if (gi != 0) axpy(h, gi / W2[j], GT + j * K, K);
+            if (gi != 0) somma_piu(&hh, gi * s->iW2[j], GT + j * K);
           }
+          somma_chiudi(&hh);
           s->riga_ok[ia - k] = 1;
         }
         double* riga = HL + a * K;
@@ -510,8 +469,9 @@ static int risolvi_duale(JoiMotore* s, int k, int nc, const double* y, const dou
     for (int i = k; i < K; i++) if (z[i] > 0) z[i] = 0;
     axpy(c, a, cd, nx);
   }
-  for (int j = 0; j < nx; j++) x_out[j] = limita(-c[j] / W2[j], lo[j], hi[j]);
+  for (int j = 0; j < nx; j++) x_out[j] = limita(-c[j] * s->iW2[j], lo[j], hi[j]);
   memcpy(s->lam, z, sizeof(double) * k);
+  memcpy(s->z_prec, z + k, sizeof(double) * nc); memcpy(s->chiave_prec, s->chiave, sizeof(long) * nc); s->nc_prec = nc;
   s->lam_valido = 1;
   *scarto_out = scarto;
   return it + 1;
@@ -520,18 +480,29 @@ static int risolvi_duale(JoiMotore* s, int k, int nc, const double* y, const dou
 // ---------------------------------------------------------------------------------------------
 // il passo del maestro (CMCVeloce.passo): restituisce in ctrl le eccitazioni volute (nu)
 
-static void maestro_passo(JoiMotore* s, const mjData* d, const double* q_rif, const double* qd_rif,
+// X ← M⁻¹ X con X a righe per articolazione (nv × n): M = LᵀDL sparsa, tutte le colonne insieme
+static void risolvi_M(const mjModel* m, const mjData* d, double* X, int n) {
+  int nv = m->nv;
+  for (int i = nv - 1; i >= 0; i--) {
+    int a = m->M_rowadr[i], q = m->M_rownnz[i] - 1; const double* xi = X + (size_t)i * n;
+    for (int t = 0; t < q; t++) if (d->qLD[a + t] != 0) axpy(X + (size_t)m->M_colind[a + t] * n, -d->qLD[a + t], xi, n);
+  }
+  for (int i = 0; i < nv; i++) {
+    int a = m->M_rowadr[i], q = m->M_rownnz[i] - 1; double *xi = X + (size_t)i * n, w = d->qLDiagInv[i];
+    for (int k = 0; k < n; k++) xi[k] *= w;
+    Somma s = somma_apri(xi, n);
+    for (int t = 0; t < q; t++) if (d->qLD[a + t] != 0) somma_piu(&s, -d->qLD[a + t], X + (size_t)m->M_colind[a + t] * n);
+    somma_chiudi(&s);
+  }
+}
+
+// Lavora sul corpo stesso (Joi 6.9.7): posizioni, velocità e vincoli calcolati qui valgono anche per il primo passo di fisica.
+static void maestro_passo(JoiMotore* s, mjData* d, const double* q_rif, const double* qd_rif,
                           const double* qdd_rif, double* ctrl) {
   const mjModel* m = s->m;
   const JoiParametri* p = s->p;
-  mjData* dl = s->dl;
-  int nv = m->nv, nx = p->nx, nm = p->nmus, ntrk = p->ntrk;
-  memcpy(dl->qpos, d->qpos, sizeof(double) * m->nq);
-  memcpy(dl->qvel, d->qvel, sizeof(double) * nv);
-  memcpy(dl->act, d->act, sizeof(double) * m->na);
-  memcpy(dl->ctrl, d->ctrl, sizeof(double) * m->nu);
-  memcpy(dl->qacc_warmstart, d->qacc_warmstart, sizeof(double) * nv);
-  dl->time = d->time;
+  mjData* dl = d;
+  int nv = m->nv, nx = p->nx, nm = p->nmus, ntrk = p->ntrk, sparsa = mj_isSparse(m);
   CRONO_INIZIO;
   mj_forward(m, dl);
   CRONO(0);
@@ -539,12 +510,8 @@ static void maestro_passo(JoiMotore* s, const mjData* d, const double* q_rif, co
   mj_differentiatePos(m, s->e, 1.0, dl->qpos, q_rif);
   for (int i = 0; i < nv; i++) s->qddst[i] = qdd_rif[i] + p->kv * (qd_rif[i] - dl->qvel[i]) + p->kp * s->e[i];
   // sensibilità: S = M⁻¹ − M⁻¹Jᵀ H⁻¹ J M⁻¹ (vincoli attivi), solo le righe inseguite
-  memset(s->Mf, 0, sizeof(double) * ntrk * nv);
-  for (int rr = 0; rr < ntrk; rr++) s->Mf[rr * nv + p->trk[rr]] = 1;
-  mj_solveM(m, dl, s->Minv, s->Mf, ntrk);          // righe inseguite di M⁻¹ (M simmetrica)
   int na = 0, nc = 0;
   for (int i = 0; i < dl->nefc; i++) if (dl->efc_state[i] != mjCNSTRSTATE_SATISFIED) na++;
-  CRONO(1);
   prepara_spazio(s, na);
   na = 0;
   for (int i = 0; i < dl->nefc; i++) if (dl->efc_state[i] != mjCNSTRSTATE_SATISFIED) s->att[na++] = i;
@@ -552,76 +519,71 @@ static void maestro_passo(JoiMotore* s, const mjData* d, const double* q_rif, co
     int t = dl->efc_type[s->att[a]];
     if (t == mjCNSTR_CONTACT_PYRAMIDAL || t == mjCNSTR_CONTACT_FRICTIONLESS || t == mjCNSTR_LIMIT_JOINT) s->uni[nc++] = a;
   }
-  // X = righe M⁻¹ Jᵀ (una per vincolo, in blocco); H = J M⁻¹ Jᵀ + R con le righe di J sparse
-  for (int a = 0; a < na; a++) {
-    const double* Ja = dl->efc_J + (size_t)s->att[a] * nv;
-    memcpy(s->HJM + a * nv, Ja, sizeof(double) * nv);
-    int q = 0;
-    for (int i = 0; i < nv; i++) if (Ja[i] != 0) s->jnz[a * nv + q++] = i;
-    s->jnz_n[a] = q;
+  for (int u = 0; u < nc; u++) {                    // chi è ogni vincolo: geometrie, quale dei loro contatti, quale spigolo del cono
+    int i = s->att[s->uni[u]], c = dl->efc_id[i];
+    if (dl->efc_type[i] == mjCNSTR_LIMIT_JOINT) { s->chiave[u] = -1 - c; continue; }
+    const mjContact* t = dl->contact + c; int quale = 0;
+    for (int b = c - 1; b >= 0 && dl->contact[b].geom[0] == t->geom[0] && dl->contact[b].geom[1] == t->geom[1]; b--) quale++;
+    s->chiave[u] = (((long)t->geom[0] * 2048 + t->geom[1]) * 16 + quale) * 16 + (i - t->efc_address);
   }
-  if (na) mj_solveM(m, dl, s->X, s->HJM, na);
+  // R = M⁻¹ [ I inseguite | Jᵀ ], a righe per articolazione: (nv × (ntrk + na))
+  int nr = ntrk + na;
+  double* R = s->R;
+  memset(R, 0, sizeof(double) * (size_t)nv * nr);
+  for (int rr = 0; rr < ntrk; rr++) R[(size_t)p->trk[rr] * nr + rr] = 1;
   for (int a = 0; a < na; a++) {
-    const double* Ja = dl->efc_J + (size_t)s->att[a] * nv;
-    const int* nz = s->jnz + a * nv;
-    int q = s->jnz_n[a];
-    for (int b = 0; b <= a; b++) {
-      const double* Xb = s->X + b * nv;
-      double t = 0;
-      for (int u = 0; u < q; u++) t += Ja[nz[u]] * Xb[nz[u]];
-      s->Hc[a * na + b] = t;
-    }
-    s->Hc[a * na + a] += dl->efc_R[s->att[a]];
+    int i = s->att[a];
+    if (sparsa) for (int t = 0; t < dl->efc_J_rownnz[i]; t++) R[(size_t)dl->efc_J_colind[dl->efc_J_rowadr[i] + t] * nr + ntrk + a] = dl->efc_J[dl->efc_J_rowadr[i] + t];
+    else for (int t = 0; t < nv; t++) R[(size_t)t * nr + ntrk + a] = dl->efc_J[(size_t)i * nv + t];
   }
-  for (int a = 0; a < na; a++) for (int b = a + 1; b < na; b++) s->Hc[a * na + b] = 0;
+  risolvi_M(m, dl, R, nr);
+  // H = J M⁻¹ Jᵀ + R (triangolo inferiore), con le righe di J sparse
+  double* Hc = s->Hc;
+  for (int a = 0; a < na; a++) {
+    int i = s->att[a]; double* h = Hc + (size_t)a * na;
+    memset(h, 0, sizeof(double) * na);
+    Somma hh = somma_apri(h, a + 1);
+    if (sparsa) for (int t = 0; t < dl->efc_J_rownnz[i]; t++) somma_piu(&hh, dl->efc_J[dl->efc_J_rowadr[i] + t], R + (size_t)dl->efc_J_colind[dl->efc_J_rowadr[i] + t] * nr + ntrk);
+    else for (int t = 0; t < nv; t++) { double v = dl->efc_J[(size_t)i * nv + t]; if (v != 0) somma_piu(&hh, v, R + (size_t)t * nr + ntrk); }
+    somma_chiudi(&hh);
+    h[a] += dl->efc_R[i];
+  }
   CRONO(1);
-  int ok_h = na == 0 || cholesky(s->Hc, na);
-  // Y = L⁻¹ X (sostituzione in avanti per righe), poi HJM = L⁻ᵀ Y (all'indietro)
-  double* Y = s->X;                        // in loco: X non serve più
-  if (ok_h) {
-    for (int a = 0; a < na; a++) {
-      double* restrict Ya = Y + a * nv;
-      for (int b = 0; b < a; b++) {
-        double l = s->Hc[a * na + b];
-        const double* restrict Yb = Y + b * nv;
-        for (int i = 0; i < nv; i++) Ya[i] -= l * Yb[i];
-      }
-      double il = 1.0 / s->Hc[a * na + a];
-      for (int i = 0; i < nv; i++) Ya[i] *= il;
-    }
+  int ok_h = na == 0 || cholesky_da(Hc, na, na, 0);
+  // Y = L⁻¹ X (righe per vincolo), poi  L⁻ᵀ Y  solo per i vincoli unilaterali, che MuJoCo mette in fondo
+  double* Y = s->X;
+  for (int i = 0; i < nv; i++) { const double* r = R + (size_t)i * nr + ntrk; for (int a = 0; a < na; a++) Y[(size_t)a * nv + i] = r[a]; }
+  if (ok_h) triangolo_giu(Hc, na, na, Y, nv);
+  // pesi d'inerzia delle righe
+  for (int rr = 0; rr < ntrk; rr++) { int i = p->trk[rr]; s->wq[rr] = sqrt(dl->M[m->M_rowadr[i] + m->M_rownnz[i] - 1]); }
+  double med = mediana(s->wq, ntrk, s->tmp);
+  for (int rr = 0; rr < ntrk; rr++) {
+    if (s->wq[rr] < 0.1 * med) s->wq[rr] = 0.1 * med;
+    if (p->trk[rr] < 6) s->wq[rr] *= p->w_base;
   }
-  // StT[i][r] = Minv[trk_r][i] − Σ_a Y[a][trk_r] Y[a][i]
-  for (int i = 0; i < nv; i++) for (int rr = 0; rr < ntrk; rr++) s->StT[i * ntrk + rr] = s->Minv[rr * nv + i];
-  for (int a = 0; a < na; a++) {
-    const double* Ya = Y + a * nv;
-    for (int rr = 0; rr < ntrk; rr++) s->tmp[rr] = Ya[p->trk[rr]];
-    for (int i = 0; i < nv; i++) {
-      double h = Ya[i];
-      if (h == 0) continue;
-      double* restrict riga = s->StT + i * ntrk;
-      for (int rr = 0; rr < ntrk; rr++) riga[rr] -= s->tmp[rr] * h;
-    }
+  // SD (nv × K): [ (Minv[trk] − Σ_a Y[a][trk] Y[a]) wq | −(L⁻ᵀ Y)[uni] ]
+  int K = ntrk + nc;
+  double* SD = s->SD;
+  // tmp: righe di Y alle articolazioni inseguite, raccolte in un blocco contiguo (na × ntrk) in coda a R, che non serve più
+  double* Yt = s->GT;
+  for (int a = 0; a < na; a++) for (int rr = 0; rr < ntrk; rr++) Yt[(size_t)a * ntrk + rr] = Y[(size_t)a * nv + p->trk[rr]];
+  for (int i = 0; i < nv; i++) {
+    double* sd = SD + (size_t)i * K;
+    memcpy(sd, R + (size_t)i * nr, sizeof(double) * ntrk);
+    Somma q = somma_apri(sd, ntrk);
+    for (int a = 0; a < na; a++) { double h = Y[(size_t)a * nv + i]; if (h != 0) somma_piu(&q, -h, Yt + (size_t)a * ntrk); }
+    somma_chiudi(&q);
+    for (int rr = 0; rr < ntrk; rr++) sd[rr] *= s->wq[rr];
   }
-  // HJM = L⁻ᵀ Y: servono solo le righe dei vincoli unilaterali, ma la sostituzione le lega tutte
-  memcpy(s->HJM, Y, sizeof(double) * na * nv);
-  if (ok_h) {
-    for (int a = na - 1; a >= 0; a--) {
-      double* restrict Ha = s->HJM + a * nv;
-      for (int b = a + 1; b < na; b++) {
-        double l = s->Hc[b * na + a];
-        const double* restrict Hb = s->HJM + b * nv;
-        for (int i = 0; i < nv; i++) Ha[i] -= l * Hb[i];
-      }
-      double il = 1.0 / s->Hc[a * na + a];
-      for (int i = 0; i < nv; i++) Ha[i] *= il;
+  if (nc) {
+    if (ok_h) triangolo_su(Hc, na, na, Y, nv, s->uni[0]);
+    for (int u = 0; u < nc; u++) {
+      s->f0[u] = dl->efc_force[s->att[s->uni[u]]];
+      const double* h = Y + (size_t)s->uni[u] * nv;
+      for (int i = 0; i < nv; i++) SD[(size_t)i * K + ntrk + u] = -h[i];
     }
   }
   CRONO(2);
-  // DfT (nv × nc) = −HJM[uni]ᵀ, f0
-  for (int u = 0; u < nc; u++) {
-    s->f0[u] = dl->efc_force[s->att[s->uni[u]]];
-    for (int i = 0; i < nv; i++) s->DfT[i * nc + u] = -s->HJM[s->uni[u] * nv + i];
-  }
   // muscoli: guadagno e bias lineari nell'attivazione
   for (int j = 0; j < nm; j++) {
     int a = p->mus[j];
@@ -636,48 +598,33 @@ static void maestro_passo(JoiMotore* s, const mjData* d, const double* q_rif, co
     int a = p->mus[j], adr = dl->moment_rowadr[a];
     for (int t = 0; t < dl->moment_rownnz[a]; t++) s->dtau[dl->moment_colind[adr + t]] += dl->actuator_moment[adr + t] * s->bm[j];
   }
-  // pesi d'inerzia delle righe
-  mj_fullM(m, dl, s->Mf);
-  for (int rr = 0; rr < ntrk; rr++) s->wq[rr] = sqrt(s->Mf[p->trk[rr] * nv + p->trk[rr]]);
-  double med = mediana(s->wq, ntrk, s->tmp);
-  for (int rr = 0; rr < ntrk; rr++) {
-    if (s->wq[rr] < 0.1 * med) s->wq[rr] = 0.1 * med;
-    if (p->trk[rr] < 6) s->wq[rr] *= p->w_base;
-  }
-  // G per colonne: GT[j] = [A[:, j]; D_c[:, j]], con B sparsa (bracci di leva)
-  int K = ntrk + nc;
+  // G per colonne: GT[j] = [A[:, j]; D_c[:, j]], con B sparsa (bracci di leva; quelli nulli sono zero esatto)
   for (int j = 0; j < nx; j++) {
     double* g = s->GT + (size_t)j * K;
     memset(g, 0, sizeof(double) * K);
     int a = s->xatt[j], adr = dl->moment_rowadr[a];
     double scala = j < nm ? s->gm[j] : 1.0;
+    Somma q = somma_apri(g, K);
     for (int t = 0; t < dl->moment_rownnz[a]; t++) {
-      int dof = dl->moment_colind[adr + t];
       double v = dl->actuator_moment[adr + t] * scala;
-      axpy(g, v, s->StT + dof * ntrk, ntrk);
-      if (nc) axpy(g + ntrk, v, s->DfT + dof * nc, nc);
+      if (v != 0) somma_piu(&q, v, SD + (size_t)dl->moment_colind[adr + t] * K);
     }
-    for (int rr = 0; rr < ntrk; rr++) g[rr] *= s->wq[rr];
+    somma_chiudi(&q);
   }
-  // y = (q̈* − q̈0 − S dtau) wq;   −f_c = −(f0 + Df dtau)
-  double* y = NUOVO(double, ntrk);
-  double* fcm = NUOVO(double, nc);
-  for (int rr = 0; rr < ntrk; rr++) {
-    double sd = 0;
-    for (int i = 0; i < nv; i++) sd += s->StT[i * ntrk + rr] * s->dtau[i];
-    y[rr] = (s->qddst[p->trk[rr]] - dl->qacc[p->trk[rr]] - sd) * s->wq[rr];
-  }
-  for (int u = 0; u < nc; u++) {
-    double t = s->f0[u];
-    for (int i = 0; i < nv; i++) t += s->DfT[i * nc + u] * s->dtau[i];
-    fcm[u] = t;
-  }
+  // y = (q̈* − q̈0 − S dtau) wq;   f_c = f0 + Df dtau
+  double *y = s->y, *fcm = s->fcm;
+  memset(s->tmp, 0, sizeof(double) * K);
+  Somma q = somma_apri(s->tmp, K);
+  for (int i = 0; i < nv; i++) somma_piu(&q, s->dtau[i], SD + (size_t)i * K);
+  somma_chiudi(&q);
+  for (int rr = 0; rr < ntrk; rr++) y[rr] = (s->qddst[p->trk[rr]] - dl->qacc[p->trk[rr]]) * s->wq[rr] - s->tmp[rr];
+  for (int u = 0; u < nc; u++) fcm[u] = s->f0[u] + s->tmp[ntrk + u];
   // limiti: attivazioni raggiungibili in 5 ms, residui e riserve in [-1, 1]
   for (int j = 0; j < nm; j++) s->tmp[j] = dl->act[s->actadr[j]];
   attivazioni_raggiungibili(s, s->tmp, s->lo, s->hi);
   if (s->tetto) for (int j = 0; j < nm; j++) { if (s->hi[j] > s->tetto[j]) s->hi[j] = s->tetto[j]; if (s->hi[j] < s->lo[j]) s->hi[j] = s->lo[j]; }
   for (int j = nm; j < nx; j++) { s->lo[j] = -1; s->hi[j] = 1; }
-  double* x = NUOVO(double, nx);
+  double* x = s->x;
   double scarto;
   CRONO(3);
   int it = risolvi_duale(s, ntrk, nc, y, fcm, x, 1e-5, 30, &scarto);
@@ -690,7 +637,6 @@ static void maestro_passo(JoiMotore* s, const mjData* d, const double* q_rif, co
     s->ultimo_a[j] = x[j];
   }
   for (int j = nm; j < nx; j++) ctrl[s->xatt[j]] = x[j];
-  free(x); free(y); free(fcm);
 }
 
 // come cmc.inizializza: attivazioni iniziali coerenti con lo stato
@@ -726,7 +672,7 @@ int joi_avvia(JoiMotore* s, const JoiEpisodio* e) {
   memcpy(d->qpos, s->rq, sizeof(double) * m->nq);
   memcpy(d->qvel, s->rqd, sizeof(double) * nv);
   mj_forward(m, d);
-  s->lam_valido = 0; s->passi_qp = 0; s->iterazioni_qp = 0; s->scarto_max = 0; s->ha_rif = 0;
+  s->lam_valido = 0; s->nc_prec = 0; s->passi_qp = 0; s->iterazioni_qp = 0; s->scarto_max = 0; s->ha_rif = 0;
   s->t_maestro = s->t_riflessi = s->t_fisica = 0;
   inizializza(s, e, s->rctrl);
   riflessi_azzera(s); riflessi_osserva(s, d);
@@ -765,7 +711,8 @@ int joi_passo(JoiMotore* s) {
     }
     const double* rf = riflessi_eccitazione(s);
     for (int j = 0; j < nm; j++) d->ctrl[p->mus[j]] = limita(u[j] + rf[j], 0.0, s->tetto ? s->tetto[j] : 1.0);
-    mj_step(m, d);
+    if (k == 0) { mj_forwardSkip(m, d, mjSTAGE_VEL, 1); mj_checkAcc(m, d); mj_Euler(m, d); }     // Joi 6.9.7: posizioni e velocità sono quelle appena usate dal maestro
+    else mj_step(m, d);
     riflessi_osserva(s, d);
   }
   s->t_fisica += joi_orologio() - t2;

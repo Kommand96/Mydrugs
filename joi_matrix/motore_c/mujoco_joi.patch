@@ -1,0 +1,37 @@
+diff --git a/src/engine/engine_core_smooth.c b/src/engine/engine_core_smooth.c
+index 05bf212..8855bae 100644
+--- a/src/engine/engine_core_smooth.c
++++ b/src/engine/engine_core_smooth.c
+@@ -924,8 +924,14 @@ void mj_flex(const mjModel* m, mjData* d) {
+ }
+ 
+ 
++// Joi 6.9.7: a faster routine for the tendons, if the program sets one (0: not for this model)
++int (*joi_gancio_tendini)(const mjModel* m, mjData* d) = 0;
++
+ // compute tendon lengths and moments
+ void mj_tendon(const mjModel* m, mjData* d) {
++  if (joi_gancio_tendini && m->ntendon && joi_gancio_tendini(m, d)) {
++    return;
++  }
+   int nv = m->nv, nten = m->ntendon;
+   const int *rownnz = m->ten_J_rownnz, *rowadr = m->ten_J_rowadr, *colind = m->ten_J_colind;
+   mjtNum *L = d->ten_length, *J = d->ten_J;
+diff --git a/src/engine/engine_util_solve.c b/src/engine/engine_util_solve.c
+index 73c4a02..5650741 100644
+--- a/src/engine/engine_util_solve.c
++++ b/src/engine/engine_util_solve.c
+@@ -30,7 +30,13 @@
+ //---------------------------- dense Cholesky ------------------------------------------------------
+ 
+ // Cholesky decomposition: mat = L*L'; return 'rank'
++// Joi 6.9.7: a faster routine, if the program sets one; returns 0 (matrix unchanged) when a diagonal is below mindiag
++int (*joi_gancio_cholesky)(mjtNum* mat, int n, mjtNum mindiag) = 0;
++
+ int mju_cholFactor(mjtNum* mat, int n, mjtNum mindiag) {
++  if (joi_gancio_cholesky && n >= 16 && joi_gancio_cholesky(mat, n, mindiag)) {
++    return n;
++  }
+   int rank = n;
+   mjtNum tmp;
+ 
