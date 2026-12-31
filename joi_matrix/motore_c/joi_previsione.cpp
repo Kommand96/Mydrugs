@@ -41,9 +41,9 @@ void jq_prevedi(JoiPrevisione* q, const double* qui, const JoiMovimento* m, cons
 void jq_caso(JoiPrevisione* q, const double* qui, int quali, const double* b, JoiMovimento* m) {
   memset(m, 0, sizeof *m); m->td = JP_DOPPIO; m->tp = JP_SINGOLO; bool neutra = true; for (int i = 0; i < JM_N; i++) neutra &= fabs(qui[i]) <= .02;
   if (neutra && (quali & 2) && (!(quali & 1) || q->U() < .3)) { m->tipo = 1; m->passi = 2 + (int)(q->U() * 8); m->gira = q->U() < .5 ? 0 : q->F(-.35, .35); m->lungo = q->F(.03, .36) * (1 - .7 * fabs(m->gira) / .35); return; }
-  memcpy(m->meta, qui, sizeof m->meta); m->T = q->F(.6, 2.5); if (!neutra && q->U() < .35) { memset(m->meta, 0, sizeof m->meta); return; }
-  double k = q->U(), g[4] = {.5, .5, .5, .5}; if (b) { g[0] = .15 + b[0] + b[1] + b[2]; g[1] = .15 + b[3]; g[2] = g[3] = .15 + (b[4] + b[5] + b[6]) / 1.5; }
-  bool muove = false; for (int j = 0; j < 4; j++) if (q->U() < fmin(.9, g[j])) { muove = true; for (int i = j == 0 ? 0 : j == 1 ? 3 : j == 2 ? 6 : 10, e = j == 0 ? 3 : j == 1 ? 6 : j == 2 ? 10 : 14; i < e; i++) m->meta[i] = q->U() < .25 ? 0 : q->F(LO[i], HI[i]) * (k < .5 ? 1 : k); }
+  memcpy(m->meta, qui, sizeof m->meta); m->T = q->F(.6, 2.5); if (!neutra && (!(quali & 4) || q->U() < .35)) { memset(m->meta, 0, sizeof m->meta); return; }      // da una posa si torna dritti: da storta a storta cade una volta su tre, da dritta una su venti (bit 4: anche da storta, per imparare)
+  double k = q->U() < .35 ? 1 : q->F(.15, 1), g[4] = {.5, .5, .5, .5}; if (b) { g[0] = .15 + b[0] + b[1] + b[2]; g[1] = .15 + b[3]; g[2] = g[3] = .15 + (b[4] + b[5] + b[6]) / 1.5; }
+  bool muove = false; for (int j = 0; j < 4; j++) if (q->U() < fmin(.9, g[j])) { muove = true; for (int i = j == 0 ? 0 : j == 1 ? 3 : j == 2 ? 6 : 10, e = j == 0 ? 3 : j == 1 ? 6 : j == 2 ? 10 : 14; i < e; i++) m->meta[i] = q->U() < .25 ? 0 : q->F(LO[i], HI[i]) * k; }
   if (!muove) for (int i = 6; i < 14; i++) m->meta[i] = q->U() < .25 ? 0 : q->F(LO[i], HI[i]) * k; if (q->U() < .4) for (int i = 0; i < 4; i++) m->meta[10 + i] = m->meta[6 + i];
 }
 // Il bisogno di una regione cala con il lavoro che ci si fa sopra (metà effetto a E0 joule); costano il rischio di cadere, l'energia, la fatica e il tempo
@@ -52,8 +52,14 @@ double jq_valore(const double* u, const double* b, double vigore, double prudenz
   if (tolto) *tolto = t; return t / sqrt(somma) - (2 + 6 * prudenza) * u[JQ_CADUTA] - (1.4 - vigore) * 2.5e-4 * E - .5 * fmax(0, u[JQ_FATICA] - .3) - .02 * u[JQ_DURATA] - .01 * u[JQ_ERRORE];
 }
 double jq_scegli(JoiPrevisione* q, const double* qui, const double* f, const double* b, double vigore, double prudenza, int quali, int n, JoiMovimento* m, double* u) {
-  double best = -1e9; for (int i = 0; i < n; i++) { JoiMovimento c; jq_caso(q, qui, quali, b, &c); double z[JQ_N], inc[JQ_N], v[JQ_N]; q->media(qui, &c, f, z, inc, true); z[0] += prudenza * inc[0]; JoiPrevisione::vere(z, v); double w = jq_valore(v, b, vigore, prudenza, 0), st = 0; if (!c.tipo) for (int j = 0; j < JM_N; j++) { double h = c.meta[j] / HI[j]; st += h * h / JM_N; }
-    w -= (.3 + .7 * prudenza) * st;                                      // ciò che verrà dopo: restare in una posa storta è un rischio (una caduta su cinque nelle prove), dritta no
+  double best = -1e9; for (int i = 0; i < n; i++) {
+    JoiMovimento c; jq_caso(q, qui, quali, b, &c); double z[JQ_N], inc[JQ_N], v[JQ_N], w, st = 0; bool dritta = true; q->media(qui, &c, f, z, inc, true); z[0] += prudenza * inc[0]; JoiPrevisione::vere(z, v);
+    if (!c.tipo) for (int j = 0; j < JM_N; j++) { double h = c.meta[j] / HI[j]; st += h * h / JM_N; dritta &= fabs(c.meta[j]) <= .02; }
+    if (c.tipo || dritta) w = jq_valore(v, b, vigore, prudenza, 0);
+    else {                                                               // due mosse avanti: da quella posa saprà tornare dritta? Il rischio e la spesa del ritorno si contano prima di piegarsi
+      JoiMovimento r = c; memset(r.meta, 0, sizeof r.meta); r.T = 1.4; double z2[JQ_N], i2[JQ_N], v2[JQ_N], t[JQ_N]; q->media(c.meta, &r, f, z2, i2, true); z2[0] += prudenza * i2[0]; JoiPrevisione::vere(z2, v2); memcpy(t, v, sizeof t); t[JQ_CADUTA] = 1 - (1 - v[JQ_CADUTA]) * (1 - v2[JQ_CADUTA]);
+      w = jq_valore(t, b, vigore, prudenza, 0) - (1.4 - vigore) * 2.5e-4 * v2[JQ_W] * v2[JQ_DURATA] - .02 * v2[JQ_DURATA]; }
+    w -= .3 * st;
     if (w > best) { best = w; *m = c; if (u) memcpy(u, v, sizeof v); } } return best;
 }
 double jq_impara(JoiPrevisione* q, const double* qui, const JoiMovimento* m, const double* f, const double* vero) {

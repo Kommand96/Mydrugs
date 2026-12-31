@@ -22,7 +22,7 @@ int main(int n,char** v){
     for(int g=0;g<9&&vivo;g++){
       double w[JE_USCITE],w0[JE_USCITE],meta[JM_N],T=0,L=0,gi=0,td=TD0,tp=TP0; int passi=0,tipo; je_leggi(en,w0); je_azzera_conti(en); memcpy(meta,qui,sizeof meta);
       double cosa=U(); int neutra=1; for(int i=0;i<JM_N;i++) if(fabs(qui[i])>.02) neutra=0;
-      if(U()<(solo?.5:.75)){ double b[7],u0[JQ_N]; for(int i=0;i<7;i++) b[i]=U()<.5?0:U(); JoiMovimento mv; jq_scegli(pv,qui,w0+8,b,F(.2,1),F(.2,1.6),neutra&&U()<(solo?2:.6)?2:U()<.6?3:1,U()<.3?1:U()<.5?24:192,&mv,u0); tipo=mv.tipo; if(tipo){ passi=mv.passi; L=mv.lungo; gi=mv.gira; jp_par(x)[JP_TD]=td; jp_par(x)[JP_TP]=tp; jp_cammina(x,passi,L,gi); } else { T=mv.T; memcpy(meta,mv.meta,sizeof meta); jp_posa(x,meta,T); } }
+      if(U()<(solo?.5:.75)){ double b[7],u0[JQ_N]; for(int i=0;i<7;i++) b[i]=U()<.5?0:U(); JoiMovimento mv; jq_scegli(pv,qui,w0+8,b,F(.2,1),F(.2,1.6),(neutra&&U()<(solo?2:.6)?2:U()<.6?3:1)|4,U()<.3?1:U()<.5?24:192,&mv,u0); tipo=mv.tipo; if(tipo){ passi=mv.passi; L=mv.lungo; gi=mv.gira; jp_par(x)[JP_TD]=td; jp_par(x)[JP_TP]=tp; jp_cammina(x,passi,L,gi); } else { T=mv.T; memcpy(meta,mv.meta,sizeof meta); jp_posa(x,meta,T); } }
       else if((solo||cosa<.35)&&neutra){ tipo=1; passi=2+(int)(U()*8); gi=U()<.5?0:F(-.35,.35); L=F(.03,.36)*(1-.7*fabs(gi)/.35); jp_par(x)[JP_TD]=td; jp_par(x)[JP_TP]=tp; jp_cammina(x,passi,L,gi); }
       else { tipo=0; if(cosa<.45){ T=F(.5,2.5); }                                                    // resta così
         else if(cosa<.6&&!neutra){ memset(meta,0,sizeof meta); T=F(.6,2.5); }                          // torna dritta

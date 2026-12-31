@@ -14,7 +14,7 @@ JoiPrevisione* jq_crea(const void* pesi, int byte, unsigned seme);
 void jq_libera(JoiPrevisione* q);
 // previsione nelle unità vere (probabilità, s, m, gradi, W, W per regione, fatica 0..1); inc: quanto sono in disaccordo le copie della rete
 void jq_prevedi(JoiPrevisione* q, const double* qui, const JoiMovimento* m, const double* fatica, double* u, double* inc);
-// un movimento a caso fra quelli che il corpo sa provare. quali: bit 1 pose, 2 camminate; regioni: bisogno per regione (NULL: qualunque)
+// un movimento a caso fra quelli che il corpo sa provare. quali: bit 1 pose, 2 camminate, 4 pose anche partendo da una posa storta; regioni: bisogno per regione (NULL: qualunque)
 void jq_caso(JoiPrevisione* q, const double* qui, int quali, const double* bisogno, JoiMovimento* m);
 // la scelta: n candidati, il migliore per il bisogno (7 regioni, 0..1), con vigore 0..1 e prudenza ≥ 0. Ritorna il valore; u: ciò che prevede
 double jq_scegli(JoiPrevisione* q, const double* qui, const double* fatica, const double* bisogno, double vigore, double prudenza, int quali, int n, JoiMovimento* m, double* u);

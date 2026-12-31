@@ -29,7 +29,7 @@ setInterval(() => {      // da ferma i muscoli recuperano; lo si dice ogni due s
 // Fra un movimento chiesto e l'altro il corpo non sta più fermo in una posa registrata: lo guida il PMC (la pianificazione, con la sua rete neurale) e i muscoli li risolve sempre il maestro CMC.
 // Il bisogno di muoversi cresce regione per regione stando fermi e cala col lavoro fatto dai muscoli; quanto in fretta cresce lo dice il sé (movimento, sonno, attivazione).
 // Il tempo è quello vero: cento passi da 10 ms al secondo. Se il computer non ce la fa il corpo rallenta, non salta.
-const VITA = { ha: false, attiva: false, pausa: false, b: [0.25, 0.25, 0.25, 0.3, 0.3, 0.2, 0.2], voglia: 0.3, vigore: 0.5, prudenza: 0.6, sveglia: 1, da: 0, debito: 0, passi: 0, dal: 0, hz: 0, ms: 0, posa: 0, luogo: [0, 0, 0], mete: [], strada: null, terra: 0, storia: { fatti: 0, cadute: 0 } };
+const VITA = { ha: false, attiva: false, pausa: false, b: [0.25, 0.25, 0.25, 0.3, 0.3, 0.2, 0.2], voglia: 0.3, vigore: 0.5, prudenza: 1.6, sveglia: 1, da: 0, debito: 0, passi: 0, dal: 0, hz: 0, ms: 0, posa: 0, luogo: [0, 0, 0], mete: [], strada: null, terra: 0, storia: { fatti: 0, cadute: 0 } };
 const FERMA_W = [6, 6, 5, 12, 2, 0.5, 0.2], TAU = 100, SAZIO = 160;      // watt per regione stando in piedi; secondi perché il bisogno salga; joule che lo dimezzano circa (scelti a mano: LEGGIMI di movimento697)
 const metti = v => { const p = W._jv_posto() >> 3; for (let i = 0; i < v.length; i++) W.HEAPF64[p + i] = v[i]; };
 function vivi(luogo) {      // in piedi, qui; da adesso guida il PMC

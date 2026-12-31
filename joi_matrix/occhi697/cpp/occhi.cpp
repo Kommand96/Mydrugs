@@ -55,7 +55,7 @@ struct Occhi {
   double pup = 4, mpup = 4, luce_rit[60]; int li = 0; double pal = 1, tpal = 0, prossimo = 2; int chiudi = 0; double onda = 0;
   int stato = OS_FISSA; double st = 0, sd = 0, a0, e0, a1, e1; V3 bers; double tfissa = 0, dura = .3, decidi = 0, soglia_lat = 0; bool deciso = false; double micro = .5, dritto = 0;
   double lum = 50, tro = 500, pc[3] = {1, 1, 1}, pr = 1, Aad[3] = {30, 30, 30}, mel = .3; double soglia = -1; float adat[2][GR * GR][4]; float pig[2][GR * GR][4];
-  Mappe M[2][NL]; std::vector<float> prec, t1, t2, B; Assi viste[2]; V3 pos[2]; double vaz_ = 0, vel_ = 0, vver_ = 0, vfuoco = .5, vpup = 4; Assi testa_vista; bool stabile = false; Assi prec_f; bool ho_prec = false; double tprec = 0;
+  Mappe M[2][NL]; std::vector<float> prec, prec_c, t1, t2, B; Assi viste[2]; V3 pos[2]; double vaz_ = 0, vel_ = 0, vver_ = 0, vfuoco = .5, vpup = 4; Assi testa_vista; bool stabile = false; Assi prec_f; bool ho_prec = false; double tprec = 0;
   double disp = 0, disp_g = 0, conf_disp = 0, dist = 1.5, sdist = .3, nitido = 0, vb_az = 0, vb_el = 0, vmon_az = 0, vmon_el = 0; double sal[GS * GS], bx[GS * GS], by[GS * GS]; std::vector<Visto> visti; std::vector<Cosa> cose; double t = 0;
   float cort[OC_ANELLI * OC_SETTORI * OC_CANALI]; float rit[NI]; std::vector<float> W; int classe = -1; double fid = 0, col[3] = {1, 1, 1}, gang = 0, gver = 0, novita = 0, girarsi = 0;
   double sonno = 0, attiv = .5, nora = .3; int cammina = 0; V3 alto; double alto_f = 0, alto_t = 0; long nsac = 0, namm = 0, nmic = 0; double qbast = 0; double us[40]; double up[28];
@@ -133,10 +133,28 @@ struct Occhi {
   }
   double distanza_a(double disparita_g) const { double v = vver_ - disparita_g * G; return v > .0008 ? IPD / (2 * tan(v / 2)) : 60; }
   // ---------------------------------------------------------------- salienza, sul campo largo e su quello medio
+  // qualcosa è comparso o si è mosso all'improvviso: resta interessante per qualche decimo di secondo e accorcia la fissazione in corso (cattura dello sguardo: Theeuwes e altri 1998)
+  V3 ev_d; double ev_f = 0, ev_t = -9, ev_base = 1; std::vector<float> camb;
+  // che cosa è cambiato dall'immagine di prima sul campo largo, tolto lo spostamento che gli occhi e la testa hanno fatto da soli (la copia del comando motorio: Sommer e Wurtz 2002)
+  void confronta() {
+    const Mappe& m = M[0][NL - 1]; camb.assign(NN, 0); const double t60 = tan(CAMPO[NL - 1] / 2 * G); const Assi &A = viste[0], &P = prec_f;
+    for (int y = 1; y < N - 1; y++) for (int x = 1; x < N - 1; x++) {
+      double u = ((x + .5) / N * 2 - 1) * t60, w = ((y + .5) / N * 2 - 1) * t60; V3 d = A.f + u * A.r + w * A.u; double z = dot(d, P.f); if (z < .1) continue; double X = (dot(d, P.r) / z / t60 + 1) * N / 2, Y = (dot(d, P.u) / z / t60 + 1) * N / 2; int cx = (int)X, cy_ = (int)Y; if (cx < 1 || cy_ < 1 || cx >= N - 1 || cy_ >= N - 1) continue;
+      float a = 1e9f, b = -1e9f, a2 = 9, b2 = -9; for (int v = -1; v <= 1; v++) for (int k = -1; k <= 1; k++) { int j = (cy_ + v) * N + cx + k; float q = prec[j], r = prec_c[j]; a = std::min(a, q); b = std::max(b, q); a2 = std::min(a2, r); b2 = std::max(b2, r); }
+      float L = m.loc[y * N + x], q = L < a ? a : L > b ? b : L; float c = fabsf(L - q) / (L + q + .02f); float R = m.RG[y * N + x], c2 = R < a2 ? a2 - R : R > b2 ? R - b2 : 0; if (c > .1f) camb[y * N + x] = c; if (c2 > .1f) camb[y * N + x] = std::max(camb[y * N + x], .8f * c2); }
+  }
+  void evento(const double (*f)[4], int q) {
+    double tot = 0, best = 0; int bx_ = 0, by_ = 0; for (int i = 0; i < GS * GS; i++) tot += f[i][3]; for (int y = 0; y < GS; y++) for (int x = 0; x < GS; x++) { double z = 0; for (int v = -1; v <= 1; v++) for (int u = -1; u <= 1; u++) if (x + u >= 0 && y + v >= 0 && x + u < GS && y + v < GS) z += f[(y + v) * GS + x + u][3]; if (z > best) { best = z; bx_ = x; by_ = y; } }
+    double solito = ev_base; ev_base += (best - ev_base) * (best > ev_base ? .08 : .2);
+    if (best < 4 || best < 3.5 * solito || best < .2 * tot || tfissa < .06) return;        // poca cosa, il tremolio solito dei bordi, oppure è cambiata tutta la scena (la luce)
+    const Mappe& m = M[0][NL - 1]; double a = 0, sx = 0, sy = 0; for (int y = std::max(0, (by_ - 1) * q); y < std::min(N, (by_ + 2) * q); y++) for (int x = std::max(0, (bx_ - 1) * q); x < std::min(N, (bx_ + 2) * q); x++) { int i = y * N + x; double v = camb[i]; a += v; sx += v * x; sy += v * y; }
+    double t60 = tan(CAMPO[NL - 1] / 2 * G), X = (sx / a + .5) / N * 2 - 1, Y = (sy / a + .5) / N * 2 - 1; V3 d = vers(viste[0].f + (X * t60) * viste[0].r + (Y * t60) * viste[0].u); if (acos(lim(dot(d, viste[0].f), -1, 1)) < 3 * G) return;
+    ev_d = d; ev_f = fmin(1, best / 10); ev_t = t; if (stato == OS_FISSA) dura = fmin(dura, tfissa + .17 * exp(.2 * Nn()));
+  }
   void salienza() {
     const Mappe& m = M[0][NL - 1]; const Mappe& mm = M[0][NL - 2]; static double f[GS * GS][4], w0[GS * GS]; memset(f, 0, sizeof f); memset(w0, 0, sizeof w0); memset(bx, 0, sizeof bx); memset(by, 0, sizeof by); const int q = N / GS;
     for (int y = 0; y < N; y++) for (int x = 0; x < N; x++) { int i = y * N + x, k = (y / q) * GS + x / q; double* z = f[k]; double c = fabsf(m.RG[i]) + fabsf(m.BY[i]), e = fabsf(m.Y[i]); z[0] += e; z[1] += c; z[2] += hypotf(m.gx[i], m.gy[i]); double v = c + .6 * e; v *= v; w0[k] += v; bx[k] += v * x; by[k] += v * y; }
-    if (stabile && ho_prec) for (int y = 0; y < N; y++) for (int x = 0; x < N; x++) { int i = y * N + x; double v = fabs(m.loc[i] - prec[i]) / (m.loc[i] + prec[i] + .02); if (v > .06) f[(y / q) * GS + x / q][3] += v; }
+    if (stabile) { for (int y = 0; y < N; y++) for (int x = 0; x < N; x++) f[(y / q) * GS + x / q][3] += camb[y * N + x]; evento(f, q); }
     for (int y = 0; y < N; y += 2) for (int x = 0; x < N; x += 2) { double gx = (x - N / 2 + 1) * CAMPO[NL - 2] / N, gy = (y - N / 2 + 1) * CAMPO[NL - 2] / N; int zx = (int)((gx / CAMPO[NL - 1] + .5) * GS), zy = (int)((gy / CAMPO[NL - 1] + .5) * GS); f[zy * GS + zx][0] += .12 * fabsf(mm.Y[y * N + x]); }
     double mx[4] = {1e-6, 1e-6, 1e-6, .5}, md[4] = {0}; for (int i = 0; i < GS * GS; i++) for (int c = 0; c < 4; c++) { mx[c] = fmax(mx[c], f[i][c]); md[c] += f[i][c] / (GS * GS); }
     for (int i = 0; i < GS * GS; i++) { double v = 0; static const double w[4] = {1, 1.6, .4, 3}; for (int c = 0; c < 4; c++) { double z = f[i][c] / mx[c], u = 1 - md[c] / mx[c]; v += w[c] * z * z * u * u; } sal[i] = v; }       // una cosa sola che spicca conta più di tante uguali (Itti e Koch 1998)
@@ -150,6 +168,7 @@ struct Occhi {
       for (const Visto& w : visti) { double a = acos(lim(dot(w.d, v), -1, 1)) / G; s_ *= 1 - .9 * exp(-a * a / (2 * 5 * 5)) * exp(-(t - w.t) / 4); } s_ *= exp(.35 * Nn()); V3 l = locale(base, v); if (l.z < .1) continue; s_ *= exp(-fabs(atan2(l.x, l.z)) / 1.4); if (s_ > best) { best = s_; bd = v; } }
     // ciò che ricorda: le cose viste da tempo o poco conosciute la incuriosiscono
     for (const Cosa& c : cose) { V3 p = {c.p[0], c.p[1], c.p[2]}, v = vers(p - centro), l = locale(base, v); if (l.z < .2) continue; double eta = t - c.quando, s_ = .5 * (1 - exp(-eta / 40)) * (1 + 1.5 * (1 - c.fiducia)) * exp(.35 * Nn()); if (s_ > best) { best = s_; bd = v; } }
+    if (t - ev_t < .8) { double s_ = 6 * ev_f * exp(-(t - ev_t) / .4) * exp(.35 * Nn()); if (s_ > best) { best = s_; bd = ev_d; ev_t = -9; } }
     if (alto_t > t && alto_f * 3 > best) { d = vers(alto - centro); return true; }
     if (best < .02) { double a = (U() - .5) * 60 * G, e = (U() - .6) * 25 * G; d = mondo(base, dir(a, e)); return true; }       // niente di interessante: si guarda intorno
     d = bd; return true;
@@ -210,7 +229,7 @@ struct Occhi {
     static std::vector<int> cella[NL]; static double pesi_c[OC_ANELLI * OC_SETTORI]; static bool fatto = false;
     if (!fatto) { for (int l = 0; l < NL; l++) { cella[l].assign(NN, -1); double pix = CAMPO[l] / N; for (int i = 0; i < NN; i++) { double x = (i % N - N / 2 + .5) * pix, y = (i / N - N / 2 + .5) * pix, r = sqrt(x * x + y * y); if (l && r < CAMPO[l - 1] / 2 * .98) continue; if (r > CAMPO[l] / 2 * (l == NL - 1 ? 1 : 1)) continue; double k = log(1 + r / 1.) / log(1 + 50.) * OC_ANELLI; int a = (int)k; if (a >= OC_ANELLI) continue; int s_ = (int)((atan2(y, x) / (2 * PI) + .5) * OC_SETTORI); cella[l][i] = a * OC_SETTORI + std::min(s_, OC_SETTORI - 1); } } fatto = true; }
     memset(cort, 0, sizeof cort); memset(pesi_c, 0, sizeof pesi_c); const int C = OC_CANALI;
-    for (int e = 0; e < 2; e++) for (int l = 0; l < NL; l++) { const Mappe& m = M[e][l]; for (int i = 0; i < NN; i++) { int k = cella[l][i]; if (k < 0) continue; pesi_c[k]++; float* o = cort + k * C; float y = m.Y[i], r = m.RG[i], b = m.BY[i]; if (y > 0) o[0] += y; else o[1] -= y; if (r > 0) o[2] += r; else o[3] -= r; if (b > 0) o[4] += b; else o[5] -= b; float gx = m.gx[i], gy = m.gy[i], g = hypotf(gx, gy); if (g > .02f) { float a = atan2f(gy, gx) / (float)PI * 4; if (a < 0) a += 4; int q = (int)a; float f = a - q; g = g / (g + .3f); o[6 + (q & 3)] += g * (1 - f); o[6 + ((q + 1) & 3)] += g * f; } if (l == NL - 1 && e == 0 && stabile && ho_prec) { float v = fabsf(m.loc[i] - prec[i]) / (m.loc[i] + prec[i] + .02f); if (v > .06f) o[10] += v; } } }
+    for (int e = 0; e < 2; e++) for (int l = 0; l < NL; l++) { const Mappe& m = M[e][l]; for (int i = 0; i < NN; i++) { int k = cella[l][i]; if (k < 0) continue; pesi_c[k]++; float* o = cort + k * C; float y = m.Y[i], r = m.RG[i], b = m.BY[i]; if (y > 0) o[0] += y; else o[1] -= y; if (r > 0) o[2] += r; else o[3] -= r; if (b > 0) o[4] += b; else o[5] -= b; float gx = m.gx[i], gy = m.gy[i], g = hypotf(gx, gy); if (g > .02f) { float a = atan2f(gy, gx) / (float)PI * 4; if (a < 0) a += 4; int q = (int)a; float f = a - q; g = g / (g + .3f); o[6 + (q & 3)] += g * (1 - f); o[6 + ((q + 1) & 3)] += g * f; } if (l == NL - 1 && e == 0 && stabile) o[10] += camb[i]; } }
     for (int k = 0; k < OC_ANELLI * OC_SETTORI; k++) if (pesi_c[k] > 0) for (int c = 0; c < C; c++) cort[k * C + c] = (float)(cort[k * C + c] / pesi_c[k]);
     if (stato == OS_SACCADE) for (float& x : cort) x *= .3f;              // durante la saccade si vede poco
     if (pal < .5) for (float& x : cort) x *= (float)(pal * 2);
@@ -218,7 +237,7 @@ struct Occhi {
   void guarda(double dt) {
     for (int c = 0; c < 3; c++) { double a = 0; for (int e = 0; e < 2; e++) for (int i = 0; i < GR * GR; i++) a += adat[e][i][c] / (2 * GR * GR); Aad[c] = a; }
     if (pal > .3) { adatta(dt); for (int e = 0; e < 2; e++) for (int l = 0; l < NL; l++) retina(e, l); }
-    stabile = ho_prec && acos(lim(dot(viste[0].f, prec_f.f), -1, 1)) < .15 * G && fabs(dot(viste[0].r, prec_f.u)) < .003 && !cammina;
+    stabile = ho_prec && acos(lim(dot(viste[0].f, prec_f.f), -1, 1)) < 4 * G && !cammina; if (stabile) confronta();
     if (stato != OS_SACCADE && pal > .7) {
       profondita(); double nd = distanza_a(conf_disp > 0 ? disp_g : 0);
       // la distanza: disparità e convergenza da vicino; se la cosa poggia per terra, conta anche quanto è sotto l'orizzonte (Ooi, Wu e He 2001)
@@ -226,7 +245,7 @@ struct Occhi {
       else { double q = prima_stima(sguardo()); dist = exp(log(dist) + std::min(1., dt / .2) * (log(q) - log(dist))); sdist = .35 * dist; }      // una superficie liscia: niente da confrontare fra i due occhi
       salienza(); oggetto(); if (tfissa > .12) ricorda(); insegui(dt);
     }
-    corteccia(); prec = M[0][NL - 1].loc; prec_f = viste[0]; ho_prec = pal > .7;
+    corteccia(); prec = M[0][NL - 1].loc; prec_c = M[0][NL - 1].RG; prec_f = viste[0]; ho_prec = pal > .7;
   }
   double pcx = 0, pcy = 0; bool pc_ok = false;
   void insegui(double dt) {                                              // la cosa si muove? la velocità sulla retina più quella dell'occhio (l'eco del comando motorio)
@@ -272,7 +291,7 @@ struct Occhi {
 extern "C" {
 const double* oc_campi(void) { return CAMPO; }
 Occhi* oc_crea(unsigned seme) {
-  Occhi* o = new Occhi(); o->s = seme * 7919ULL + 11; o->im.assign((size_t)2 * NL * NN * 4, 0); o->prec.assign(NN, 0); o->t1.assign(NN, 0); o->t2.assign(NN, 0); o->B.assign(NN, 0); for (int e = 0; e < 2; e++) for (int l = 0; l < NL; l++) for (auto* v : {&o->M[e][l].Y, &o->M[e][l].C, &o->M[e][l].RG, &o->M[e][l].BY, &o->M[e][l].gx, &o->M[e][l].gy, &o->M[e][l].loc}) v->assign(NN, 0);
+  Occhi* o = new Occhi(); o->s = seme * 7919ULL + 11; o->im.assign((size_t)2 * NL * NN * 4, 0); o->prec.assign(NN, 0); o->prec_c.assign(NN, 0); o->t1.assign(NN, 0); o->t2.assign(NN, 0); o->B.assign(NN, 0); for (int e = 0; e < 2; e++) for (int l = 0; l < NL; l++) for (auto* v : {&o->M[e][l].Y, &o->M[e][l].C, &o->M[e][l].RG, &o->M[e][l].BY, &o->M[e][l].gx, &o->M[e][l].gy, &o->M[e][l].loc}) v->assign(NN, 0);
   for (int e = 0; e < 2; e++) for (int i = 0; i < GR * GR; i++) for (int c = 0; c < 4; c++) { o->adat[e][i][c] = 30; o->pig[e][i][c] = c < 3 ? .98f : .6f; } for (double& x : o->luce_rit) x = 50; for (double& x : o->fuoco_rit) x = .6; memset(o->cort, 0, sizeof o->cort); memset(o->rit, 0, sizeof o->rit); memset(o->sal, 0, sizeof o->sal);
   o->base.r = {-1, 0, 0}; o->base.u = {0, 0, 1}; o->base.f = {0, -1, 0}; o->centro = {0, 0, 1.5}; o->ver = 2 * atan(IPD / 2 / 1.5); o->gira_testa(); return o;
 }

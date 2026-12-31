@@ -59,7 +59,7 @@ const JoiLegame = (function () {
   function voglia(m) {
     const so = clip(m.sonno || 0, 0, 1), dorme = m.azione === 'dormire', b = S.riposo && m.vitali ? clip((m.vitali.battito / S.riposo.battito - 1) / .6, -.3, 1) : 0, luce = typeof JoiVede !== 'undefined' && JoiVede.accesi() ? JoiVede.stato.r.stato[19] : .3;
     const att = clip(.5 * (1 - .6 * so) + .4 * b + .15 * (luce - .3), .05, 1), p = pericolo(); S.movimento = m.movimento || 0; S.attivazione = att;
-    return { voglia: S.movimento, vigore: clip(.2 + .6 * att, 0, 1), prudenza: clip(.55 + .35 * so + .3 * Math.max(...S.punta), 0, 1), sveglia: dorme || p ? 0 : clip(1 - 1.2 * Math.max(0, so - .7), .3, 1), occhi: { sonno: dorme ? 1 : so, attivazione: att, noradrenalina: clip(.3 + .5 * b, 0, 1), curiosita: clip(.8 - .6 * so, .1, 1) } };
+    return { voglia: S.movimento, vigore: clip(.2 + .6 * att, 0, 1), prudenza: clip(1.5 + .35 * so + .3 * Math.max(...S.punta), 1.2, 2.2), sveglia: dorme || p ? 0 : clip(1 - 1.2 * Math.max(0, so - .7), .3, 1), occhi: { sonno: dorme ? 1 : so, attivazione: att, noradrenalina: clip(.3 + .5 * b, 0, 1), curiosita: clip(.8 - .6 * so, .1, 1) } };
   }
   const pericolo = () => { const v = S.vitali; return !v ? null : v.lattato > LIMITI.lattato ? ['lattato', v.lattato] : v.temperatura > LIMITI.temperatura ? ['temperatura', v.temperatura] : v.sO2 < LIMITI.sO2 ? ['sO2', v.sO2] : null; };
 
