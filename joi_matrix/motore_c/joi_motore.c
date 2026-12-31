@@ -7,6 +7,7 @@
 // si aggiorna solo per le attivazioni che entrano o escono dai limiti.
 // Le matrici A e D_c si costruiscono sfruttando la sparsità dei bracci di leva dei muscoli.
 #include "joi_motore.h"
+#include "joi_terreno.h"
 #include "joi_tendini.h"
 #include "joi_conti.h"
 
@@ -731,7 +732,7 @@ static int righe_forza(const JoiMotore* s, const mjData* d, int nc, double coeff
       for (int x = 0; x < 3; x++) { w[x] = sg * (t->frame[x] + (a < 2 ? mu * t->frame[3 + 3 * a + x] : 0)); r[x] = t->pos[x] - com[x]; }
       if (s->m->geom_bodyid[t->geom[0]] && s->m->geom_bodyid[t->geom[1]]) w[0] = w[1] = w[2] = 0;       // due parti del corpo: la spinta totale è zero
       w[3] = r[1] * w[2] - r[2] * w[1]; w[4] = r[2] * w[0] - r[0] * w[2]; w[5] = r[0] * w[1] - r[1] * w[0];
-      if (l >= 0) { w[6 + l] = w[2]; for (int x = 0; x < 2; x++) w[8 + 2 * l + x] = w[2] * (t->pos[x] - pr[2 * l + x]) - t->pos[2] * w[x]; }
+      if (l >= 0) { w[6 + l] = w[2]; for (int x = 0; x < 2; x++) w[8 + 2 * l + x] = w[2] * (t->pos[x] - pr[2 * l + x]) - (t->pos[2] - o->quota[l]) * w[x]; }
     }
     for (int r = 0; r < n; r++) coeff[r][u] = w[id[r]];
   }
@@ -897,7 +898,7 @@ static void maestro_passo(JoiMotore* s, mjData* d, const double* q_rif, const do
     for (int i = 0; i < kk[c]; i++) { double t = 0; for (int j = 0; j < n; j++) t += z->GT[(size_t)j * Kc + i] * z->x[j]; double man = t - z->y[i]; if (!c && i >= nP) { joi_forza[i - nP] = voluta[i - nP]; joi_forza[12 + i - nP] = voluta[i - nP] + man / peso_f[i - nP]; } else { int rr = trk0[c] + i; joi_voluta[rr] = s->qddst[p->trk[rr]]; joi_wq[rr] = s->wq[rr]; joi_prevista[rr] = joi_voluta[rr] + man / s->wq[rr]; } }
     if (!c) { joi_diag[4] = giri; joi_diag[5] = sc; }
 #else
-    double sc; int giri = risolvi(z, kk[c], ncp[c], z->y, z->fcm, z->x, c ? 12 : 60, c ? 2 : 6, 1e-4, &sc);
+    double sc; int giri = risolvi(z, kk[c], ncp[c], z->y, z->fcm, z->x, c ? 12 : jt_attivo ? 80 : 60, c ? 2 : jt_attivo ? 20 : 6, 1e-4, &sc);      // su un terreno i casi difficili sono la regola
 #endif
     if (!c) { it = giri; scarto = sc; s->non_finiti = z->non_finiti; }
     for (int i = 0; i < n; i++) { x[qu[i]] = z->x[i]; COPPIA(qu[i], z->x[i]); }
@@ -1000,7 +1001,7 @@ int joi_passo(JoiMotore* s) {
   s->somma_err2 += se / (p->ntrk - 6);
   int nan = 0;
   for (int i = 0; i < m->nq; i++) if (isnan(d->qpos[i])) nan = 1;
-  if (d->xpos[3 * p->pelvi + 2] < p->h_caduta || nan) { s->caduta = 1; return 0; }
+  if (d->xpos[3 * p->pelvi + 2] - (jt_attivo ? jt_media(d->xpos[3 * p->pelvi], d->xpos[3 * p->pelvi + 1], .3, NULL) : 0) < p->h_caduta || nan) { s->caduta = 1; return 0; }
   return d->time < fine - 1e-9;
 }
 

@@ -1,8 +1,35 @@
 diff --git a/src/engine/engine_collision_driver.c b/src/engine/engine_collision_driver.c
-index 05907f4..9b7742e 100644
+index 05907f4..1eacf59 100644
 --- a/src/engine/engine_collision_driver.c
 +++ b/src/engine/engine_collision_driver.c
-@@ -1710,6 +1710,18 @@ static int mj_broadphase(const mjModel* m, mjData* d, mjPacked32* bfpair, int ma
+@@ -180,8 +180,14 @@ static inline size_t alignArena(mjData* d, size_t alignment) {
+ }
+ 
+ 
++// Joi 6.9.8: ground of any shape instead of the plane.  joi_gancio_suolo: a lower bound of the distance of a point from the ground, for the
++// bounding-sphere filter; joi_gancio_contatto: friction and softness of the ground at the contact point.  0: the plane, as always
++double (*joi_gancio_suolo)(const mjtNum* pos) = 0;
++void (*joi_gancio_contatto)(const mjModel* m, mjContact* con) = 0;
++
+ // plane to geom_center squared distance, g1 is a plane
+ static mjtNum planeGeomDist(const mjModel* m, mjData* d, int g1, int g2) {
++  if (joi_gancio_suolo) return joi_gancio_suolo(d->geom_xpos + 3*g2);
+   mjtNum* mat1 = d->geom_xmat + 9*g1;
+   mjtNum norm[3] = {mat1[2], mat1[5], mat1[8]};
+   mjtNum dif[3];
+@@ -971,6 +977,11 @@ int mj_collideOBB(const mjtNum aabb1[6], const mjtNum aabb2[6],
+     return 1;
+   }
+ 
++  // Joi 6.9.8: with the ground of any shape the plane is only a placeholder, it can be higher or lower than z = 0
++  if (joi_gancio_suolo && (inf1[0] || inf1[1] || inf1[2] || inf2[0] || inf2[1] || inf2[2])) {
++    return 1;
++  }
++
+   const mjtNum* aabb[2] = {aabb1, aabb2};
+   const mjtNum *xmat[2] = {xmat1, xmat2};
+   const mjtNum *xpos[2] = {xpos1, xpos2};
+@@ -1710,6 +1721,18 @@ static int mj_broadphase(const mjModel* m, mjData* d, mjPacked32* bfpair, int ma
      }
    }
  
@@ -21,6 +48,14 @@ index 05907f4..9b7742e 100644
    // find center of non-world geoms and flex vertices; return if none
    int cnt = 0;
    mju_zero3(cen);
+@@ -2103,6 +2126,7 @@ static void addPairContacts(const mjModel* m, mjData* d, const mjPreContact* pre
+     con[i].vert[1] = vert ? vert[i] : v2;
+ 
+     mj_setContact(m, con + i, condim, margin, solref, solreffriction, solimp, friction, adhesion);
++    if (joi_gancio_contatto && g1 >= 0 && g2 >= 0) joi_gancio_contatto(m, con + i);
+   }
+ }
+ 
 diff --git a/src/engine/engine_core_smooth.c b/src/engine/engine_core_smooth.c
 index 05bf212..e388052 100644
 --- a/src/engine/engine_core_smooth.c

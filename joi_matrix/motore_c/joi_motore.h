@@ -74,7 +74,8 @@ void joi_tetto(JoiMotore* s, const double* tetto);   // attivazione massima per 
 //   forza (Joi 6.9.7): spinta totale del suolo sul corpo (N), suo momento attorno al baricentro (N·m), carico sul piede destro e sinistro (N),
 //   centro di pressione di ogni piede (x, y del destro, x, y del sinistro: chiesto come momento nullo attorno a quel punto),
 //   ognuno col suo peso (0 = non chiesto);  peso: quanto conta ogni grado di libertà nella traiettoria (NULL = 1 per tutti).
-typedef struct { double forza[3], momento[3], carico[2], pressione[4], w_forza[3], w_momento[3], w_carico, w_pressione; const double* peso; } JoiObiettivi;
+//   quota (Joi 6.9.8): a che altezza sta il centro di pressione di ogni piede (m), se il suolo non è piatto.
+typedef struct { double forza[3], momento[3], carico[2], pressione[4], w_forza[3], w_momento[3], w_carico, w_pressione; const double* peso; double quota[2]; } JoiObiettivi;
 typedef void (*JoiGuida)(void* ctx, double t, double* q, double* qd, double* qdd, JoiObiettivi* o);
 void joi_guida(JoiMotore* s, JoiGuida g, void* ctx);     // NULL: torna agli episodi
 void joi_carico(const JoiMotore* s, double c[2]);         // peso misurato sui due piedi adesso (N)
