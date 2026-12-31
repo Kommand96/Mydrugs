@@ -223,12 +223,14 @@ JoiMotore* joi_motore_crea(const mjModel* m, const JoiParametri* p) {
   joi_stato_vecchio = getenv("JOI_STATO_VECCHIO") != NULL;
   s->x_prec = NUOVO(double, p->nx); s->Lm_x = NUOVO(double, p->nx); s->x_min = NUOVO(double, p->nx); s->primale = getenv("JOI_PRIMALE") != NULL;
   { const char* n[] = {"calcn_r", "toes_r", "calcn_l", "toes_l"}; for (int i = 0; i < 4; i++) s->piede[i] = mj_name2id(m, mjOBJ_BODY, n[i]); }
+#ifndef JOI_SENZA_GANCI      // il MuJoCo già pronto non ha i due agganci di mujoco_joi.patch
   if (!getenv("JOI_LENTO") && joi_tendini_prepara(m)) { joi_gancio_tendini = joi_tendini; joi_gancio_cholesky = joi_cholesky; }      // Joi 6.9.7
   if (!getenv("JOI_LENTO")) {                                 // si calcola solo quello che serve: niente orientamento dei punti d'attacco, niente figure solo da vedere, niente sensori
     unsigned char* g = NUOVO(unsigned char, m->ngeom); for (int i = 0; i < m->ngeom; i++) g[i] = m->geom_contype[i] || m->geom_conaffinity[i];
     for (int i = 0; i < m->npair; i++) g[m->pair_geom1[i]] = g[m->pair_geom2[i]] = 1; for (int i = 0; i < m->nwrap; i++) if (m->wrap_type[i] == mjWRAP_SPHERE || m->wrap_type[i] == mjWRAP_CYLINDER) g[m->wrap_objid[i]] = 1;
     joi_gancio_geomi = g; joi_gancio_cinematica = 1; ((mjModel*)m)->opt.disableflags |= mjDSBL_SENSOR;
   }
+#endif
   ((mjModel*)m)->opt.jacobian = mjJAC_SPARSE;                // Joi 6.9.7: vincoli sparsi (stesse equazioni, meno conti)
   s->d = mj_makeData(m); s->dr = mj_makeData(m);
   int nx = p->nx, nv = p->nv, nm = p->nmus;
