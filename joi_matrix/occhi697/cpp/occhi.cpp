@@ -154,12 +154,15 @@ struct Occhi {
     if (best < .02) { double a = (U() - .5) * 60 * G, e = (U() - .6) * 25 * G; d = mondo(base, dir(a, e)); return true; }       // niente di interessante: si guarda intorno
     d = bd; return true;
   }
+  // quanto è lontano ciò che sta in una direzione, prima di averlo guardato: se poggia per terra lo dice quanto è sotto l'orizzonte (Ooi, Wu e He 2001); altrimenti sembra lontano come ciò che gli sta intorno (Gogel 1965)
+  double prima_stima(V3 d) const { double g = d.z < -.08 ? centro.z / -d.z : 60; return lim(std::min(g, 1.3 * intorno), .3, 9); }
+  double intorno = 3;
   void verso(V3 d, double A_min = 0) {                                   // comincia una saccade verso d; se è lontana, la testa aiuta
     V3 l = locale(testa, d); double a, e; angoli(l, a, e); if (hypot(a - az, e - el) < A_min) return; V3 b = locale(base, d); double ba, be; angoli(b, ba, be);
     // la testa: oltre circa 15° fa gran parte della strada che manca, e dopo riporta gli occhi al centro
     double da = ba - cy, de = be - cp, L_ = 15 * G; if (fabs(da) > L_) mcy = lim(cy + .85 * (da - (da > 0 ? 1 : -1) * L_ * .5), -70 * G, 70 * G); if (fabs(de) > 12 * G) mcp = lim(cp + .7 * (de - (de > 0 ? 1 : -1) * 6 * G), -50 * G, 40 * G); girarsi = fabs(ba) > 75 * G ? ba / G : 0;
     a = lim(a, -45 * G, 45 * G); e = lim(e, -45 * G, 40 * G); double A = hypot(a - az, e - el) / G; stato = OS_SACCADE; st = 0; sd = (21 + 2.2 * A) * 1e-3; a0 = az; e0 = el; double g = 1 + .03 * Nn() - (A > 8 ? .06 : 0); a1 = az + g * (a - az) + .1 * G * Nn(); e1 = el + g * (e - el) + .1 * G * Nn();
-    if (d.z < -.08) dist = lim(centro.z / -d.z, .3, 7);                    // prima stima: se poggia per terra, quanto è sotto l'orizzonte dice quanto è lontana (Ooi, Wu e He 2001); poi decide la stereopsi
+    dist = prima_stima(d);                                                 // poi decide la stereopsi
     bers = d; vaz = vel = 0; nsac++; visti.push_back({d, t}); if (visti.size() > 12) visti.erase(visti.begin()); classe = -1; fid = 0; deciso = false; tfissa = 0;
   }
   // ---------------------------------------------------------------- la cosa guardata: dove finisce, di che colore è, quanto è grande
@@ -191,13 +194,13 @@ struct Occhi {
   V3 centroide; bool ha_centro = false;
   void riconosci() {                                                     // una piccola rete, allenata su stanze disegnate a caso
     if (W.empty()) return; const int H1 = 96, H2 = 48; if ((int)W.size() != 2 * NI + NI * H1 + H1 + H1 * H2 + H2 + H2 * OC_CLASSI + OC_CLASSI) return; const float *mu = &W[0], *sg = mu + NI, *w1 = sg + NI, *b1 = w1 + NI * H1, *w2 = b1 + H1, *b2 = w2 + H1 * H2, *w3 = b2 + H2, *b3 = w3 + H2 * OC_CLASSI; float a[H1], b[H2], c[OC_CLASSI];
-    for (int j = 0; j < H1; j++) a[j] = b1[j]; for (int i = 0; i < NI; i++) { float v = (rit[i] - mu[i]) * sg[i]; const float* w = w1 + i * H1; for (int j = 0; j < H1; j++) a[j] += v * w[j]; } for (int j = 0; j < H1; j++) a[j] = a[j] > 0 ? a[j] : 0;
+    for (int j = 0; j < H1; j++) a[j] = b1[j]; for (int i = 0; i < NI; i++) { float v = std::min(6.f, std::max(-6.f, (rit[i] - mu[i]) * sg[i])); const float* w = w1 + i * H1; for (int j = 0; j < H1; j++) a[j] += v * w[j]; } for (int j = 0; j < H1; j++) a[j] = a[j] > 0 ? a[j] : 0;
     for (int j = 0; j < H2; j++) b[j] = b2[j]; for (int i = 0; i < H1; i++) for (int j = 0; j < H2; j++) b[j] += a[i] * w2[i * H2 + j]; for (int j = 0; j < H2; j++) b[j] = b[j] > 0 ? b[j] : 0;
     for (int j = 0; j < OC_CLASSI; j++) c[j] = b3[j]; for (int i = 0; i < H2; i++) for (int j = 0; j < OC_CLASSI; j++) c[j] += b[i] * w3[i * OC_CLASSI + j]; float mx = c[0]; for (float x : c) mx = std::max(mx, x); double z = 0; for (float& x : c) z += x = expf(x - mx); int k = 0; for (int j = 0; j < OC_CLASSI; j++) if (c[j] > c[k]) k = j; double f = c[k] / z;
     if (k == classe) fid = 1 - (1 - fid) * (1 - .6 * f); else if (f > fid) { classe = k; fid = f * .8; } else fid *= .8;
   }
   void ricorda() {                                                       // il ricordo di che cosa c'è e dove (corteccia parietale e ippocampo)
-    if (classe < 0 || classe >= OC_CLASSI - 1 || fid < .55 || conf_disp < .3 || fabs(log(distanza_a(disp_g) / dist)) > .12) return;      // si ricorda solo ciò di cui la distanza si è assestata
+    if (classe < 0 || classe >= OC_CLASSI - 1 || fid < .75 || tfissa < .15 || conf_disp < .5 || fabs(log(distanza_a(disp_g) / dist)) > .12) return;      // si ricorda solo ciò di cui la distanza si è assestata
     V3 d = sguardo(), p = centro + dist * d; Cosa* c = 0; double md = 1e9; for (Cosa& k : cose) if (k.classe == classe) { double z = hypot(hypot(k.p[0] - p.x, k.p[1] - p.y), k.p[2] - p.z); if (z < md) { md = z; c = &k; } }
     double rag = fmax(.35, .25 * dist); if (!c || (md > rag && md > 1.2)) { cose.push_back(Cosa()); c = &cose.back(); c->classe = classe; c->p[0] = p.x; c->p[1] = p.y; c->p[2] = p.z; c->g = gver; for (int i = 0; i < 3; i++) c->col[i] = col[i]; c->fiducia = 0; novita = 1; if (cose.size() > OC_OGG) { size_t v = 0; for (size_t i = 1; i < cose.size(); i++) if (cose[i].quando < cose[v].quando) v = i; cose.erase(cose.begin() + v); c = 0; } if (!c) return; }
     double w = md > rag ? 1 : .3; c->p[0] += w * (p.x - c->p[0]); c->p[1] += w * (p.y - c->p[1]); c->p[2] += w * (p.z - c->p[2]); c->g += .3 * (gver - c->g); for (int i = 0; i < 3; i++) c->col[i] += .3 * (col[i] - c->col[i]); c->quando = t; c->fiducia += .3 * (fid - c->fiducia); c->volte++;
@@ -219,7 +222,8 @@ struct Occhi {
     if (stato != OS_SACCADE && pal > .7) {
       profondita(); double nd = distanza_a(conf_disp > 0 ? disp_g : 0);
       // la distanza: disparità e convergenza da vicino; se la cosa poggia per terra, conta anche quanto è sotto l'orizzonte (Ooi, Wu e He 2001)
-      double sv = nd * nd / IPD * (6. / 60 * G) + .01 * nd; if (conf_disp > .3) { double w = dt / .07; w = w > 1 ? 1 : w; dist = exp(log(dist) + w * (log(nd) - log(dist))); sdist = sv; }
+      double sv = nd * nd / IPD * (6. / 60 * G) + .01 * nd; if (conf_disp > .3) { double w = dt / .07; w = w > 1 ? 1 : w; dist = exp(log(dist) + w * (log(nd) - log(dist))); sdist = sv; if (conf_disp > .5) intorno = exp(log(intorno) + std::min(1., dt / 1.5) * (log(dist) - log(intorno))); }
+      else { double q = prima_stima(sguardo()); dist = exp(log(dist) + std::min(1., dt / .2) * (log(q) - log(dist))); sdist = .35 * dist; }      // una superficie liscia: niente da confrontare fra i due occhi
       salienza(); oggetto(); if (tfissa > .12) ricorda(); insegui(dt);
     }
     corteccia(); prec = M[0][NL - 1].loc; prec_f = viste[0]; ho_prec = pal > .7;
@@ -283,7 +287,9 @@ const double* oc_prepara(Occhi* o) {
   for (int e = 0; e < 2; e++) { double a = o->az + (e ? 1 : -1) * o->ver / 2; Assi A = o->assi_occhio(o->testa, a, o->el); o->viste[e] = A; V3 p = o->centro + ((e ? -1 : 1) * IPD / 2) * o->testa.r; o->pos[e] = p; double v[12] = {p.x, p.y, p.z, A.r.x, A.r.y, A.r.z, A.u.x, A.u.y, A.u.z, A.f.x, A.f.y, A.f.z}; memcpy(u + 12 * e, v, sizeof v); }
   u[24] = o->pup; u[25] = o->fuoco; u[26] = o->pal; u[27] = o->cy; return u;
 }
-void oc_passo(Occhi* o, double dt, int nuove) { if (nuove) o->guarda(dt); int n = std::max(1, (int)lrint(dt / .005)); for (int i = 0; i < n; i++) o->muscoli(dt / n); }
+void oc_passo(Occhi* o, double dt, int nuove) {
+  if (nuove) { unsigned* w = (unsigned*)oc_immagini(o); for (size_t i = 0; i < (size_t)2 * NL * NN * 4; i++) if ((w[i] & 0x80000000u) || (w[i] & 0x7fffffffu) >= 0x49742400u) w[i] = 0; o->guarda(dt); }      // un punto disegnato male (non un numero, negativo, oltre un milione di cd/m²) diventa buio
+  int n = std::max(1, (int)lrint(dt / .005)); for (int i = 0; i < n; i++) o->muscoli(dt / n); }
 void oc_corpo(Occhi* o, double sonno, double att, double nora, int cam) { o->sonno = lim(sonno, 0, 1); o->attiv = lim(att, 0, 1); o->nora = lim(nora, 0, 1); o->cammina = cam; }
 void oc_guarda(Occhi* o, const double* p, double f, double s) { o->alto = {p[0], p[1], p[2]}; o->alto_f = f; o->alto_t = o->t + s; }
 void oc_ferma(Occhi* o, int si) { o->fermi = si; }
