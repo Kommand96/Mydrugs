@@ -1,8 +1,79 @@
+diff --git a/src/engine/engine_collision_driver.c b/src/engine/engine_collision_driver.c
+index 05907f4..9b7742e 100644
+--- a/src/engine/engine_collision_driver.c
++++ b/src/engine/engine_collision_driver.c
+@@ -1710,6 +1710,18 @@ static int mj_broadphase(const mjModel* m, mjData* d, mjPacked32* bfpair, int ma
+     }
+   }
+ 
++  // Joi 6.9.7: if no two bodies can collide with each other by bitmask, SAP can only return pairs that are discarded later
++  if (!nflex) {
++    int contype = 0, conaffinity = 0;
++    for (int i=1; i < nbody; i++) {
++      contype |= m->body_contype[i];
++      conaffinity |= m->body_conaffinity[i];
++    }
++    if (!(contype & conaffinity)) {
++      return npair;
++    }
++  }
++
+   // find center of non-world geoms and flex vertices; return if none
+   int cnt = 0;
+   mju_zero3(cen);
 diff --git a/src/engine/engine_core_smooth.c b/src/engine/engine_core_smooth.c
-index 05bf212..8855bae 100644
+index 05bf212..e388052 100644
 --- a/src/engine/engine_core_smooth.c
 +++ b/src/engine/engine_core_smooth.c
-@@ -924,8 +924,14 @@ void mj_flex(const mjModel* m, mjData* d) {
+@@ -189,6 +189,11 @@ void mj_kinematics1(const mjModel* m, mjData* d) {
+ 
+ 
+ // forward kinematics part 2: body inertias, geoms and sites
++// Joi 6.9.7: what the program does not need is not computed.  0: everything; 1: sites without orientation, only the geoms marked in
++// joi_gancio_geomi (if set); 2: bodies only
++int joi_gancio_cinematica = 0;
++const unsigned char* joi_gancio_geomi = 0;
++
+ void mj_kinematics2(const mjModel* m, mjData* d) {
+   int sleep_enabled = mjENABLED(mjENBL_SLEEP);
+   int sleep_filter = sleep_enabled && d->nbody_awake < m->nbody;
+@@ -206,6 +211,10 @@ void mj_kinematics2(const mjModel* m, mjData* d) {
+                     i, m->body_sameframe[i]);
+   }
+ 
++  if (joi_gancio_cinematica == 2) {
++    return;
++  }
++
+   // compute/copy Cartesian positions and orientations of geoms
+   for (int b=0; b < nbody; b++) {
+     int i = sleep_filter ? d->body_awake_ind[b] : b;
+@@ -216,6 +225,7 @@ void mj_kinematics2(const mjModel* m, mjData* d) {
+     int start = m->body_geomadr[i];
+     int end = start + m->body_geomnum[i];
+     for (int g=start; g < end; g++) {
++      if (joi_gancio_cinematica && joi_gancio_geomi && !joi_gancio_geomi[g]) continue;
+       mj_local2Global(d, d->geom_xpos+3*g, d->geom_xmat+9*g,
+                       m->geom_pos+3*g, m->geom_quat+4*g,
+                       m->geom_bodyid[g], m->geom_sameframe[g]);
+@@ -224,6 +234,16 @@ void mj_kinematics2(const mjModel* m, mjData* d) {
+ 
+   // compute/copy Cartesian positions and orientations of sites
+   int nsite = m->nsite;
++  if (joi_gancio_cinematica && !sleep_enabled) {
++    for (int i=0; i < nsite; i++) {
++      const mjtNum *p = m->site_pos+3*i, *R = d->xmat+9*m->site_bodyid[i], *o = d->xpos+3*m->site_bodyid[i];
++      mjtNum* x = d->site_xpos+3*i;
++      x[0] = R[0]*p[0] + R[1]*p[1] + R[2]*p[2] + o[0];
++      x[1] = R[3]*p[0] + R[4]*p[1] + R[5]*p[2] + o[1];
++      x[2] = R[6]*p[0] + R[7]*p[1] + R[8]*p[2] + o[2];
++    }
++    return;
++  }
+   for (int i=0; i < nsite; i++) {
+     int bodyid = m->site_bodyid[i];
+ 
+@@ -924,8 +944,14 @@ void mj_flex(const mjModel* m, mjData* d) {
  }
  
  

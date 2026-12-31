@@ -1,6 +1,6 @@
 # batteria di taratura del PMC: batt.py "nome=valore ..." ["..."]: quante prove restano in piedi, scarto, giri del risolutore, tempi
 import sys,subprocess,json,concurrent.futures as F,os
-NOMI='TD TP TD0 ALZA GIU KD MX MA MI KZ WF WC WP TR LARGA WN WTOR WPEL TAL WDITA DENT KPASSO BRACCIA WMANI RUL PRESA SEGUE PARIA PTERRA LISCIO MARGINE WZ WL'.split()
+NOMI='TD TP TD0 ALZA GIU KD MX MA MI KZ WF WC WP TR LARGA WN WTOR WPEL TAL WDITA DENT KPASSO BRACCIA WMANI RUL PRESA SEGUE PARIA PTERRA LISCIO MARGINE WZ WL ROTOLA PBUSTO PBASE PRECISO CERV'.split()
 z=' 0'*14
 def posa(T,**k): N='LATO AVANTI GIU BAV BLA BGI DP DA DR DG SP SA SR SG'.split(); return 'posa %g '%T+' '.join(str(k.get(n,0)) for n in N)
 SC=[['cammina 8 .25 0','gira 0'],['cammina 8 .2 0','gira 0'],['cammina 8 .15 .15','gira 0'],['cammina 7 0 .3','gira 0'],['cammina 8 .3 0','gira 0'],['cammina 8 .2 -.2','gira 0'],['cammina 8 .1 0','gira 0'],['cammina 8 .25 .1','gira 0'],
