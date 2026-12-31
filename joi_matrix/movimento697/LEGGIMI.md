@@ -33,7 +33,8 @@ Quaranta numeri del passo sono stati **tarati** con una strategia evolutiva su p
 | **B2.** cadute per movimento scelto (547 movimenti) | rete 2,4 % [0,5; 4,6], a caso 18,9 % [13; 27], sempre lo stesso 1,9 % [0,4; 4,2] | meno di «a caso» | passa |
 | joule per unità di bisogno tolto | rete 236 [205; 272], a caso 404 [337; 490], sempre lo stesso 545 [414; 672] | meno di tutti e due | passa |
 | **B3.** 100 percorsi a caso | 97 in piedi [91,5; 99,0], nessun passo di recupero dopo l'arrivo | nessuno, si riporta com'è | — |
-| **B4.** correzione in linea | @@B4@@ | meno errore dopo 5 movimenti | @@B4E@@ |
+| **B4.** correzione in linea con 2 kg in mano | dopo 5 movimenti sbaglia il 24 % in meno [10; 32] | meno errore dopo 5 movimenti | passa |
+| la stessa, pavimento inclinato di 1° | primi 5 movimenti 11 % in meno [2; 17]; dopo, 7 % in più [1; 15] | come sopra | **non passa** (con 3° cade subito) |
 | **C.** bisogno di muoversi: partenza 13:00, corpo mai usato | bisogno medio 0,92 → 0,76; spinta complessiva 1,28 → 1,01 | le altre variabili non peggio del 5 % | passa |
 | partenza 21:00 | bisogno medio 0,90 → 0,56; spinta complessiva 1,19 → 1,23 (+4 %) | come sopra | passa di poco |
 

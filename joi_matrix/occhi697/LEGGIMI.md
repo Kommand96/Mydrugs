@@ -35,9 +35,18 @@ degli sguardi, e una cosa nominata mentre si parla viene guardata. A occhi chius
 | acuità a 10° e 20° rispetto alla fovea | 0,12 e 0,075 | 0,17 e 0,09 (legge E2 = 2°) | **più bassa dell'occhio umano di circa un quarto** |
 | frequenza meglio visibile in fovea | 12,5 cicli/° | 3-5 cicli/° | **non passa**: ogni cellula è simulata da sola, manca la somma fra cellule vicine |
 | durata delle saccadi, 10° | 43 ms | 50 ms, Collewijn e altri 1988 | un po' più brevi |
-| riconoscere ciò che guarda, 60 stanze mai viste (600 sguardi) | 83,8 % | caso 6 %, sempre la più comune 18 % | validato; sopra il 50 % di sicurezza (81 % dei casi) 92,4 % |
-@@FISS@@
+| riconoscere ciò che guarda, sguardo fermo, 60 stanze mai viste (600 sguardi) | 87,3 % | caso 6 %, sempre la più comune 22 % | validato; sopra il 50 % di sicurezza (88 % dei casi) 92,1 % |
+| la stessa, mentre gli occhi si muovono da soli (155 sguardi, 8 stanze) | 78 % quando è sicura oltre il 50 % | — | validato, più basso |
+| quanto è lontano ciò che guarda | errore mediano 8,4 %; un caso su sette oltre il 30 % | con 144 coppie di immagini a sguardo fermo 1,8 % | validato; sbaglia sulle superfici lisce e sulle cose sottili |
+| sguardi che cadono su una cosa | 39 % | direzioni a caso 10 % | validato |
+| una palla compare all'improvviso a 8-25° dallo sguardo (16 prove) | la guarda 9 volte su 16, dopo 0,27 s | senza palla 0 su 16 | validato; una persona lo farebbe quasi sempre: Joi non vede ciò che cambia mentre l'occhio salta |
+| che cosa ricorda di aver visto | 29 ricordi giusti su 44 (cosa vera entro 80 cm) | — | validato: **un ricordo su tre è sbagliato** |
 @@CERV@@
+
+**Un errore trovato misurando.** Nella prima verifica (semi 9600-9607) gli occhi in movimento sbagliavano la distanza in un quarto dei casi e riconoscevano poco. Cause: una divisione per zero nel
+disegno delle ombre, ingressi della rete non limitati come nell'addestramento, il confronto fra i due occhi fatto sullo sfondo invece che sulla cosa. Corrette su semi di sviluppo; la tabella riporta semi nuovi.
+
+Non misurati: soglia di stereoacuità, dispersione dello sguardo durante la fissazione, tempo di contrazione della pupilla.
 
 Il confronto con Winn suppone lo sguardo con un occhio solo, come nella formula. La regressione è quella trascritta nel pacchetto R `CVD` (GPL-3).
 
