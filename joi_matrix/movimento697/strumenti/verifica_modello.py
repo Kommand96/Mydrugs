@@ -9,6 +9,7 @@ for tipo in (0, 1):
     n = int(prendi(1)[0]); mx, sx, my, sy = prendi(n), prendi(n), prendi(NU), prendi(NU); d = R[R[:, 2] == tipo]; X = (I.ingressi(d)[tipo] - mx) / sx; Y = I.bersagli(d); Z = []
     for k in range(K):
         A, a, B, c, C, e = prendi(H, n), prendi(H), prendi(H, H), prendi(H), prendi(NU, H), prendi(NU); z = np.tanh(np.tanh(X @ A.T + a) @ B.T + c) @ C.T + e; z[:, 1:] = z[:, 1:] * sy[1:] + my[1:]; Z.append(z)
+    if not len(d): continue      # nel file c'è solo l'altro tipo di movimenti
     Z = np.mean(Z, 0); I.misura(['pose', 'camminate'][tipo], Z, Y, d); v = Y[:, 0] < .5; S = np.unique(d[:, 0]); G = {s: np.where(d[:, 0] == s)[0] for s in S}; Q = []
     for _ in range(1000):      # intervalli: si ricampionano le sessioni, non i movimenti
         i = np.concatenate([G[s] for s in g.choice(S, len(S))]); u = i[v[i]]; Q.append([I.auc(Z[i, 0], Y[i, 0]), I.r2(np.exp(Z[u, 4]), np.exp(Y[u, 4])), I.r2(np.exp(Z[u, 3]), np.exp(Y[u, 3])), I.r2(Z[u, 4], Y[u, 4]), I.r2(Z[u, 3], Y[u, 3])])

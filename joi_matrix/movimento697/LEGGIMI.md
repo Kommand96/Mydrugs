@@ -14,8 +14,8 @@ del movimento a 100 Hz. Protocollo scritto prima di misurare: `PROTOCOLLO.md`. C
 
 Dopo ogni movimento Joi confronta ciò che aveva previsto con ciò che è successo e corregge le previsioni successive (la correzione resta salvata nel browser).
 
-**La rete.** Due reti piccole (pose e camminate), quattro copie ciascuna, 128-128 neuroni, 13 uscite. Hanno imparato da 3381 movimenti fatti dal corpo
-simulato, cadute comprese. Il disaccordo fra le copie misura quanto sono incerte, e l'incertezza pesa come rischio.
+**La rete.** Due reti piccole (pose e camminate), quattro copie ciascuna, 128-128 neuroni, 13 uscite. Hanno imparato da 2772 movimenti fatti dal corpo
+simulato (2212 pose, 560 camminate), cadute comprese. Il disaccordo fra le copie misura quanto sono incerte, e l'incertezza pesa come rischio.
 
 **Il cammino.** Prima non esisteva. Passi di 0,2 s con due piedi e 0,63 s con uno, lunghi fino a circa 25 cm: lento e prudente, come chi cammina in casa.
 Quaranta numeri del passo sono stati **tarati** con una strategia evolutiva su percorsi di sviluppo (`dati/cammino_tarato.json`). Poi, provandola nella pagina, si è visto che spendeva troppo e si
@@ -48,9 +48,9 @@ rischio è sceso sotto l'8 % (al massimo quattro minuti).
 |---|---|---|---|
 | **A.** motore nella pagina vera, occhi accesi | @@HZ@@ | media ≤ 10 ms per ciclo in ogni movimento | @@HZE@@ |
 | 18 movimenti del test cieco di sempre | 18 in piedi su 18 (prima 16), scarto articolare uguale o minore | stesso esito, non oltre +0,3° | passa |
-| **B1.** la rete prevede le cadute (283 movimenti nuovi) | area 0,83 [0,75; 0,90] nelle pose, 0,93 [0,84; 0,99] nel cammino | ≥ 0,75 | passa |
-| la rete prevede l'energia | R² 0,83 [0,77; 0,88] nelle pose, 0,48 [0,31; 0,76] nel cammino | ≥ 0,8 | pose sì, **cammino no** |
-| la rete prevede la precisione della posa | R² 0,28 [0,00; 0,43] e 0,18 [−0,74; 0,65] | ≥ 0,5 | **non passa** |
+| **B1.** la rete prevede le cadute (182 pose e 189 camminate nuove) | area 0,83 [0,75; 0,90] nelle pose, 0,92 [0,84; 0,97] nel cammino | ≥ 0,75 | passa |
+| la rete prevede l'energia | R² 0,83 [0,77; 0,88] nelle pose, 0,81 [0,72; 0,87] nel cammino | ≥ 0,8 | passa (nella prima versione il cammino si fermava a 0,48) |
+| la rete prevede la precisione della posa | R² 0,28 [0,00; 0,43] e 0,31 [0,09; 0,51] | ≥ 0,5 | **non passa** |
 | **B2.** cadute per movimento scelto (547 movimenti) | rete 2,4 % [0,5; 4,6], a caso 18,9 % [13; 27], sempre lo stesso 1,9 % [0,4; 4,2] | meno di «a caso» | passa |
 | joule per unità di bisogno tolto | rete 236 [205; 272], a caso 404 [337; 490], sempre lo stesso 545 [414; 672] | meno di tutti e due | passa |
 | **B3.** 100 percorsi a caso | 97 in piedi [91,5; 99,0], nessun passo di recupero dopo l'arrivo | nessuno, si riporta com'è | — |
