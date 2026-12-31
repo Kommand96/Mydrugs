@@ -42,7 +42,7 @@ rischio è sceso sotto l'8 % (al massimo quattro minuti).
 **Chi viene prima se il computer è lento.** Prima il motore, poi gli occhi, poi lo schermo: se la scheda video manca o è lenta, la scena perde definizione e fotogrammi, e gli occhi guardano meno spesso, così il corpo resta a 100 cicli al secondo.
 
 ## Misure
-«Tarato» = scelto guardando il risultato. «Validato» = misurato una volta su semi mai usati (≥ 9000, oppure 900-904 per il cammino). Fra parentesi quadre gli intervalli al 95 %.
+«Tarato» = scelto guardando il risultato. «Validato» = misurato una volta su semi mai usati (≥ 9000). Fra parentesi quadre gli intervalli al 95 %.
 
 | che cosa | risultato | obiettivo scritto prima | esito |
 |---|---|---|---|
@@ -51,9 +51,10 @@ rischio è sceso sotto l'8 % (al massimo quattro minuti).
 | **B1.** la rete prevede le cadute (182 pose e 189 camminate nuove) | area 0,83 [0,75; 0,90] nelle pose, 0,92 [0,84; 0,97] nel cammino | ≥ 0,75 | passa |
 | la rete prevede l'energia | R² 0,83 [0,77; 0,88] nelle pose, 0,81 [0,72; 0,87] nel cammino | ≥ 0,8 | passa (nella prima versione il cammino si fermava a 0,48) |
 | la rete prevede la precisione della posa | R² 0,28 [0,00; 0,43] e 0,31 [0,09; 0,51] | ≥ 0,5 | **non passa** |
-| **B2.** cadute per movimento scelto (547 movimenti) | rete 2,4 % [0,5; 4,6], a caso 18,9 % [13; 27], sempre lo stesso 1,9 % [0,4; 4,2] | meno di «a caso» | passa |
-| joule per unità di bisogno tolto | rete 236 [205; 272], a caso 404 [337; 490], sempre lo stesso 545 [414; 672] | meno di tutti e due | passa |
-| **B3.** 100 percorsi a caso | 97 in piedi [91,5; 99,0], nessun passo di recupero dopo l'arrivo | nessuno, si riporta com'è | — |
+| **B2.** cadute per movimento scelto (411 movimenti, semi 9440-9459, versione finale) | rete 0,7 % [0; 2,0], a caso 10,7 % [6,2; 17,8], sempre lo stesso 1,4 % [0; 3,8] | meno di «a caso» | passa |
+| joule per unità di bisogno tolto | rete 262 [223; 314], a caso 413 [333; 534], sempre lo stesso 439 [293; 573] | meno di tutti e due | passa |
+| **B3.** 100 percorsi a caso, uno per volta (semi 9700-9799) | 97 in piedi [91,5; 99,0], 274 W | nessuno, si riporta com'è | — |
+| 120 percorsi, sei di seguito senza riposo (semi 9800-9819) | 117 in piedi [92,9; 99,1], 278 W; le tre cadute sono tutte nella sesta camminata | come sopra | — |
 | **B4.** correzione in linea con 2 kg in mano | dopo 5 movimenti sbaglia il 24 % in meno [10; 32] | meno errore dopo 5 movimenti | passa |
 | la stessa, pavimento inclinato di 1° | primi 5 movimenti 11 % in meno [2; 17]; dopo, 7 % in più [1; 15] | come sopra | **non passa** (con 3° cade subito) |
 | **C.** bisogno di muoversi: partenza 13:00, corpo mai usato | bisogno medio 0,92 → 0,76; spinta complessiva 1,28 → 1,01 | le altre variabili non peggio del 5 % | passa |
@@ -61,18 +62,18 @@ rischio è sceso sotto l'8 % (al massimo quattro minuti).
 
 **Un primo giro è andato male, e si vede qui.** La prima versione della scelta cadeva in un movimento su cinque (26 su 125, semi 9100-9129): quasi sempre mentre tornava in piedi
 da una posa. Tre correzioni, provate su semi di sviluppo: fra due pose si torna dritti; il ritorno si prevede prima di piegarsi; fra i candidati ci sono anche pose piccole. La
-tabella riporta la misura rifatta su semi nuovi (9400-9429).
+tabella riporta la misura rifatta su semi nuovi con la versione finale; una misura precedente e più grande (547 movimenti, semi 9400-9429) dava 2,4 % di cadute contro 18,9 % a caso e 1,9 % sempre lo stesso.
 
 **Il cammino confrontato con le persone** (numeri non usati per tararlo):
 * i due piedi sono a terra insieme per il 24 % del ciclo: come negli adulti (20-25 %);
 * va a circa 0,26 m/s, contro 1,2-1,4 m/s di un adulto: il passo corto di chi si muove in una stanza piccola;
-* spende circa 420 W (mediana di 5 camminate dritte di verifica): **più di tre volte una persona** dello stesso peso a quella velocità (circa 125 W con la formula di Ralston 1958). I muscoli
+* spende circa 275 W: **più del doppio di una persona** dello stesso peso a quella velocità (circa 125 W con la formula di Ralston 1958). I muscoli
   lavorano troppo uno contro l'altro, perché il controllo tiene il corpo rigido per non cadere.
 
 
 ## Limiti
 * Cadere è ancora possibile, soprattutto nelle pose estreme: il PMC le evita, non le esclude. Non si rialza da sola: riparte in piedi.
-* La rete prevede male quanto sarà precisa una posa e quanto costa una singola camminata.
+* La rete prevede male quanto sarà precisa una posa. Riconosce le camminate più pericolose delle altre, ma **sottovaluta il pericolo**: prevedeva lo 0,3-0,4 % di cadute, sono state il 2,7 % (6 su 220).
 * Le mani arrivano a circa 10 cm da un punto voluto: raggiungere e afferrare non è collegato, e le cose della stanza non hanno peso né ostacoli veri.
 * Il piede è più stretto di quello umano e non ha dita che spingono; il passo è più lento del normale.
 * Collo e testa non hanno articolazioni nel corpo fisico: girano nel disegno e per gli occhi.

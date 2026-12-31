@@ -41,7 +41,10 @@ degli sguardi, e una cosa nominata mentre si parla viene guardata. A occhi chius
 | sguardi che cadono su una cosa | 39 % | direzioni a caso 10 % | validato |
 | una palla compare all'improvviso a 8-25° dallo sguardo (16 prove) | la guarda 9 volte su 16, dopo 0,27 s | senza palla 0 su 16 | validato; una persona lo farebbe quasi sempre: Joi non vede ciò che cambia mentre l'occhio salta |
 | che cosa ricorda di aver visto | 29 ricordi giusti su 44 (cosa vera entro 80 cm) | — | validato: **un ricordo su tre è sbagliato** |
-@@CERV@@
+| la vista cambia l'attività dei 1024 neuroni (331 sguardi, stanze mai viste) | scarto quadratico medio 0,23 su un'attività fra −1 e 1 | occhi chiusi: 0 | il collegamento c'è |
+| dai soli neuroni si legge che cosa sta guardando | 63,7 % | sempre la più comune 47,4 %; etichette mescolate 44-47 % | validato, informazione parziale |
+| dai soli neuroni si legge se è giorno o sera | 87,9 % | sempre la più comune 51,7 %; etichette mescolate 49-55 % | validato |
+| dai soli neuroni si legge dove guarda e quanto è lontano | R² 0,33 (destra-sinistra), 0,49 (su-giù), 0,53 (distanza) | 0 = nulla, 1 = tutto | validato, informazione parziale |
 
 **Un errore trovato misurando.** Nella prima verifica (semi 9600-9607) gli occhi in movimento sbagliavano la distanza in un quarto dei casi e riconoscevano poco. Cause: una divisione per zero nel
 disegno delle ombre, ingressi della rete non limitati come nell'addestramento, il confronto fra i due occhi fatto sullo sfondo invece che sulla cosa. Corrette su semi di sviluppo; la tabella riporta semi nuovi.
