@@ -125,9 +125,11 @@ async function immagine(url) {
 const VS_PELLE = `#version 300 es
 layout(location=0) in vec3 aP; layout(location=1) in vec3 aN; layout(location=2) in vec2 aT;
 layout(location=3) in vec4 aI0; layout(location=4) in vec4 aI1; layout(location=5) in vec4 aW0; layout(location=6) in vec4 aW1;
-uniform highp sampler2D uOssa; uniform int uBase; uniform mat4 uVP;
-out vec3 vP; out vec3 vN; out vec2 vT;
-void osso(float i, float w, inout vec3 p, inout vec3 n) {
+layout(location=7) in float aOcchio;      // 6.9.7: 1 occhio sinistro, 2 destro, 0 il resto
+uniform highp sampler2D uOssa; uniform int uBase; uniform mat4 uVP; uniform vec4 uSguardo;      // a destra per l'occhio sinistro e per il destro, in alto (radianti), apertura delle palpebre
+out vec3 vP; out vec3 vN; out vec2 vT; out vec2 vPalp;
+vec3 gira(vec3 v, float d, float a) { float c = cos(a), s = sin(a); v = vec3(v.x, c * v.y + s * v.z, c * v.z - s * v.y); c = cos(-d); s = sin(-d); return vec3(c * v.x - s * v.y, s * v.x + c * v.y, v.z); }
+void osso(vec3 aP, vec3 aN, float i, float w, inout vec3 p, inout vec3 n) {
   if (w <= 0.0) return;
   int r = uBase + int(i);
   vec4 a = texelFetch(uOssa, ivec2(0, r), 0), b = texelFetch(uOssa, ivec2(1, r), 0), c = texelFetch(uOssa, ivec2(2, r), 0);
@@ -135,9 +137,10 @@ void osso(float i, float w, inout vec3 p, inout vec3 n) {
   n += w * vec3(dot(a.xyz, aN), dot(b.xyz, aN), dot(c.xyz, aN));
 }
 void main() {
-  vec3 p = vec3(0.0), n = vec3(0.0);
-  osso(aI0.x, aW0.x, p, n); osso(aI0.y, aW0.y, p, n); osso(aI0.z, aW0.z, p, n); osso(aI0.w, aW0.w, p, n);
-  osso(aI1.x, aW1.x, p, n); osso(aI1.y, aW1.y, p, n); osso(aI1.z, aW1.z, p, n); osso(aI1.w, aW1.w, p, n);
+  vec3 p = vec3(0.0), n = vec3(0.0), P = aP, N = aN; vPalp = vec2(0.0, 1.0);
+  if (aOcchio > 0.5) { vec3 c = vec3(aOcchio < 1.5 ? 0.029999 : -0.029999, -0.114376, 1.581405); float d = aOcchio < 1.5 ? uSguardo.x : uSguardo.y; P = c + gira(aP - c, d, uSguardo.z); N = gira(aN, d, uSguardo.z); vPalp = vec2(1.0, (P.z - c.z) / 0.0125); }
+  osso(P, N, aI0.x, aW0.x, p, n); osso(P, N, aI0.y, aW0.y, p, n); osso(P, N, aI0.z, aW0.z, p, n); osso(P, N, aI0.w, aW0.w, p, n);
+  osso(P, N, aI1.x, aW1.x, p, n); osso(P, N, aI1.y, aW1.y, p, n); osso(P, N, aI1.z, aW1.z, p, n); osso(P, N, aI1.w, aW1.w, p, n);
   vP = p; vN = n; vT = aT;
   gl_Position = uVP * vec4(p, 1.0);
 }`;
@@ -158,8 +161,8 @@ float ombra(vec3 p, vec3 n) {
 // La stessa pelle, in cd/m², la vedono gli occhi di Joi quando abbassa lo sguardo. È una resa semplificata del corpo intero, non tarata su Cycles (la versione tarata è la scheda Aspetto).
 const FS_PELLE = `#version 300 es
 precision highp float;
-in vec3 vP; in vec3 vN; in vec2 vT;
-uniform sampler2D uTex; uniform vec3 uCam; uniform int uCapelli; uniform vec3 uTinta; uniform float uVicino; uniform int uOmbreDa; uniform vec3 uCieloC;
+in vec3 vP; in vec3 vN; in vec2 vT; in vec2 vPalp;
+uniform sampler2D uTex; uniform vec4 uSguardo; uniform vec3 uCam; uniform int uCapelli; uniform vec3 uTinta; uniform float uVicino; uniform int uOmbreDa; uniform vec3 uCieloC;
 ${JoiStanza.LUCE_GLSL}
 ${OMBRA_GLSL}
 out vec4 o;
@@ -171,6 +174,7 @@ float ggx(vec3 N, vec3 V, vec3 L, float a) {
 void main() {
   if (uVicino > 0.0 && distance(vP, uCam) < uVicino) discard;      // gli occhi non vedono il viso da dentro
   vec3 alb = texture(uTex, vT).rgb; if (uCapelli == 0) alb *= uTinta;   // 6.9.5: il colore del sangue nella pelle
+  if (vPalp.x > 0.99 && vPalp.y > mix(-0.75, 0.62, clamp(uSguardo.w, 0.0, 1.0))) alb = texture(uTex, vec2(0.8022, 0.5168)).rgb * vec3(0.86, 0.72, 0.68) * uTinta;      // la palpebra che scende: dipinta sull'occhio, colore della fronte un po' più scuro
   vec3 N = normalize(vN); if (!gl_FrontFacing) N = -N; vec3 V = normalize(uCam - vP);
   float w = uCapelli == 1 ? 0.15 : 0.35, sh = uOmbreDa > 0 ? ombra(vP, N) : 1.0, sF = uOmbreDa == 1 ? mix(0.25, 1.0, sh) : 1.0, sL = uOmbreDa == 2 ? mix(0.25, 1.0, sh) : 1.0;
   vec3 LF = normalize(uFin.xyz - vP), dL = uLampP - vP; float r2 = max(dot(dL, dL), 0.04); vec3 LL = normalize(dL);
@@ -260,6 +264,11 @@ function mostraVitali(v) {
     const attr = (loc, arr, n) => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, arr, gl.STATIC_DRAW);
       gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, n, gl.FLOAT, false, 0, 0); };
     attr(0, V, 3); attr(1, N, 3); attr(2, new Float32Array(p.uv), 2); attr(3, I0, 4); attr(4, I1, 4); attr(5, W0, 4); attr(6, W1, 4);
+    if (p.nome === 'pelle_joi') {      // i due occhi sono pezzi staccati della maglia: si riconoscono dal centro
+      const par = Int32Array.from({ length: nv }, (_, i) => i), tr = x => { while (par[x] !== x) { par[x] = par[par[x]]; x = par[x]; } return x; }; for (let f = 0; f < Fi.length; f += 3) { const a = tr(Fi[f]); par[tr(Fi[f + 1])] = a; par[tr(Fi[f + 2])] = tr(a); }
+      const M = new Map(); for (let v = 0; v < nv; v++) { const k = tr(v), m = M.get(k) || [0, 0, 0, 0]; for (let c = 0; c < 3; c++) m[c] += V[3 * v + c]; m[3]++; M.set(k, m); }
+      const Oc = new Float32Array(nv); for (let v = 0; v < nv; v++) { const m = M.get(tr(v)), x = m[0] / m[3]; if (m[3] < 400 && Math.abs(Math.abs(x) - .03) < .003 && Math.abs(m[1] / m[3] + .112) < .006 && Math.abs(m[2] / m[3] - 1.5813) < .004) Oc[v] = x > 0 ? 1 : 2; } attr(7, Oc, 1);
+    }
     const ib = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, Fi, gl.STATIC_DRAW);
     gl.bindVertexArray(null);
     const r = { nome: p.nome, vao, n: Fi.length, base, ossa: p.ossa.map(o => ({ corpo: o.corpo, pos: o.pos, qneg: [o.quat[0], -o.quat[1], -o.quat[2], -o.quat[3]] })) };
@@ -316,7 +325,7 @@ function mostraVitali(v) {
   // --- 6.9.7: la testa. Nel corpo fisico il collo non ha articolazioni: girare la testa è solo del disegno (e degli occhi). Circa il 40% lo fa il collo, il resto la testa.
   const iCollo = pel.corpi.indexOf('neck'), inv3 = (q, v) => { const R = qmat(q); return [0, 1, 2].map(i => R[i] * v[0] + R[3 + i] * v[1] + R[6 + i] * v[2]); }, ruota = (q, v) => { const R = qmat(q); return [0, 1, 2].map(i => R[3 * i] * v[0] + R[3 * i + 1] * v[1] + R[3 * i + 2] * v[2]); };
   const Q0T = [-.5, -.5, .5, .5], ASSI = { destra: inv3(Q0T, [-1, 0, 0]), su: inv3(Q0T, [0, 0, 1]), avanti: inv3(Q0T, [0, -1, 0]), occhi: inv3(Q0T, [0, -.0967, .1192]) };      // nel sistema dell'osso della testa: posa di riposo misurata sulla pelle
-  const collo = { giro: 0, chino: 0 };
+  const collo = { giro: 0, chino: 0 }, sguardo = new Float32Array([0, 0, 0, 1]);
   function conTesta(P) {      // la posa con la testa girata, e dove stanno gli occhi
     const xpos = P.xpos.slice(), xquat = P.xquat.slice(), qT = Array.from(xquat.subarray(4 * iTesta, 4 * iTesta + 4)), A = { destra: ruota(qT, ASSI.destra), su: ruota(qT, ASSI.su), avanti: ruota(qT, ASSI.avanti) }, base = [...A.destra, ...A.su, ...A.avanti];
     const asse = (v, a) => { const h = Math.sin(a / 2); return [Math.cos(a / 2), v[0] * h, v[1] * h, v[2] * h]; };
@@ -327,7 +336,7 @@ function mostraVitali(v) {
   let LVP = null, daDove = 1;
   function pelle(VP, cam, scala, vicino, capelli) {      // la pelle (e i capelli) alla luce della stanza: per lo schermo, o in cd/m² per gli occhi
     const U = prPelle.U; gl.useProgram(prPelle.p); gl.uniformMatrix4fv(U.uVP, false, VP); gl.uniform3fv(U.uCam, cam); gl.uniform1f(U.uTuttaScala, scala || 0); gl.uniform1f(U.uVicino, vicino); stanza.luce(U);
-    gl.uniform3fv(U.uTinta, tinta); gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, tOmbra); gl.uniform1i(U.uOmbra, 3); gl.uniformMatrix4fv(U.uLuceVP, false, LVP); gl.uniform1i(U.uOmbreDa, daDove);
+    gl.uniform4fv(U.uSguardo, sguardo); gl.uniform3fv(U.uTinta, tinta); gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, tOmbra); gl.uniform1i(U.uOmbra, 3); gl.uniformMatrix4fv(U.uLuceVP, false, LVP); gl.uniform1i(U.uOmbreDa, daDove);
     gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, tOssa); gl.uniform1i(U.uOssa, 2);
     for (const p of pelli) {
       const cap = p.nome.startsWith('capelli'); if (cap && !capelli) continue; gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, cap ? tCapelli : tPelle); gl.uniform1i(U.uTex, 0);

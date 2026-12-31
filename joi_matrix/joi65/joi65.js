@@ -30,10 +30,10 @@ const Joi65 = (function () {
   const rilassate = () => { try { return WebAssembly.validate(new Uint8Array([0, 97, 115, 109, 1, 0, 0, 0, 1, 5, 1, 96, 0, 1, 123, 3, 2, 1, 0, 10, 15, 1, 13, 0, 65, 1, 253, 15, 65, 2, 253, 15, 253, 128, 2, 11])); } catch (_) { return false; } };
   function workerURL() {
     if (wURL) return wURL; const v = rilassate() && document.getElementById('j697_motore_veloce_js'); Joi65.motore = v ? 'veloce' : 'semplice';
-    wURL = URL.createObjectURL(new Blob([testoB(v ? 'j697_motore_veloce_js' : 'j65_motore_js'), '\n', el('j65_worker_js').textContent], { type: 'text/javascript' }));
+    wURL = URL.createObjectURL(new Blob([testoB(v ? 'j697_motore_veloce_js' : 'j65_motore_js'), '\n', testoB('j65_worker_js')], { type: 'text/javascript' }));
     return wURL;
   }
-  function occhiURL() { return oURL || (oURL = URL.createObjectURL(new Blob([testoB('j697_occhi_js'), '\n', el('j697_operaio_occhi').textContent], { type: 'text/javascript' }))); }
+  function occhiURL() { return oURL || (oURL = URL.createObjectURL(new Blob([testoB('j697_occhi_js'), '\n', testoB('j697_operaio_occhi')], { type: 'text/javascript' }))); }
   async function scarica(id, nome) {
     const e = el(id);
     const b = new Blob([await grezzo(id)], { type: e.dataset.gz === '1' ? 'application/gzip' : 'application/octet-stream' });

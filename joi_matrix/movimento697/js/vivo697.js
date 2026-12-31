@@ -16,7 +16,7 @@
       if (!vista) return; if (!visibile() || !posaCorr) { tO = 0; setTimeout(occhiata, 250); return; } const t0 = performance.now(), dt = tO ? Math.min(.1, (t0 - tO) / 1000) : 1 / 30; tO = t0; giri++;
       try {
         preparaPosa(); const T = testaOra, m = await vista.passo(dt, { R: T.R, p: T.p }, { corpo: { sonno: V.se.sonno, attivazione: V.se.attivazione, noradrenalina: V.se.noradrenalina, cammina: V.cammina }, corteccia: giri % 3 === 0 }), s = m.stato;
-        collo.giro = s[7] * G_; collo.chino = s[8] * G_; V.guardato = s.slice(9, 12); V.occhi = s; if (!V.attiva && !inCorso) ridisegna();
+        collo.giro = s[7] * G_; collo.chino = s[8] * G_; sguardo.set([(s[1] + s[3] / 2) * G_, (s[1] - s[3] / 2) * G_, s[2] * G_, s[6]]); V.guardato = s.slice(9, 12); V.occhi = s; if (!V.attiva && !inCorso) ridisegna();
         if (parent.JoiVede && giri % 3 === 0) parent.JoiVede.accogli({ stato: s, cose: vista.cose, corteccia: vista.corteccia, dt: 3 * dt, lux: stanza.lux, dove: dove(), occhi: testaOra.p[2] }); if (t0 - tHud > 230) { tHud = t0; mostraVista(m, s); } rotola(dt);
       } catch (e) { errore = e; $('guarda').textContent = 'gli occhi si sono fermati: ' + e.message; return; }
       const el_ = performance.now() - t0; msO += (el_ - msO) * .05; setTimeout(occhiata, Math.max(4, 33 - el_, el_ * .5));
