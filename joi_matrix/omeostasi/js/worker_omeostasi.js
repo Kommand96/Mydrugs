@@ -20,7 +20,7 @@ let corpo = null, agire = null, agente = null, se = null;
 let PASSO = 1, DECISIONE = 600, RECUPERO = 60, BATTITO = 10;
 let corre = false, tReale0 = 0, tSim0 = 0, prossimaDecisione = 0, ultimoBattito = 0;
 let zPrima = null, azionePrima = 0, statoBrain = null;
-const MOTO697 = { peso: 0.4, scala: 0.5 };      // 6.9.7: quanto conta il bisogno di muoversi nella spinta (tarato sulla partenza delle 6:00)
+const MOTO697 = { peso: 0.8, scala: 0.5 };      // 6.9.7: quanto conta il bisogno di muoversi nella spinta (tarato sulla partenza delle 6:00)
 let mossoFinoA = -1, disturbato = false;   // 6.9.5: movimento del corpo fisico
 const canale = new MessageChannel();
 canale.port1.onmessage = () => ciclo();

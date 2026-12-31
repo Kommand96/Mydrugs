@@ -150,8 +150,8 @@ static void comincia(const JoiMovimento* m, const double* u) {      // un movime
   if (m->tipo == 0) { mju_copy(POSA, m->meta, JM_N); jp_posa(PM, POSA, m->T); }
 }
 EMSCRIPTEN_KEEPALIVE void jv_posa(double T) { if (!libero) return; JoiMovimento m; memset(&m, 0, sizeof m); mju_copy(m.meta, punto_, JM_N); m.T = T; comincia(&m, NULL); }
-EMSCRIPTEN_KEEPALIVE void jv_cammina(int n, double L, double g) { if (!libero) return; JoiMovimento m; memset(&m, 0, sizeof m); m.tipo = 1; m.passi = n; m.lungo = L; m.gira = g; m.td = .2; m.tp = .6; comincia(&m, NULL); jp_cammina(PM, n, L, g); }
-EMSCRIPTEN_KEEPALIVE int jv_vai(double x, double y, double L, double g) { if (!libero) return 0; int n = jp_vai(PM, x, y, L, g); if (n) { JoiMovimento m; memset(&m, 0, sizeof m); m.tipo = 1; m.passi = n; m.lungo = L; m.td = .2; m.tp = .6; comincia(&m, NULL); } return n; }
+EMSCRIPTEN_KEEPALIVE void jv_cammina(int n, double L, double g) { if (!libero) return; JoiMovimento m; memset(&m, 0, sizeof m); m.tipo = 1; m.passi = n; m.lungo = L; m.gira = g; m.td = jp_par(PM)[JP_TD]; m.tp = jp_par(PM)[JP_TP]; comincia(&m, NULL); jp_cammina(PM, n, L, g); }
+EMSCRIPTEN_KEEPALIVE int jv_vai(double x, double y, double L, double g) { if (!libero) return 0; int n = jp_vai(PM, x, y, L, g); if (n) { JoiMovimento m; memset(&m, 0, sizeof m); m.tipo = 1; m.passi = n; m.lungo = L; m.td = jp_par(PM)[JP_TD]; m.tp = jp_par(PM)[JP_TP]; comincia(&m, NULL); } return n; }
 EMSCRIPTEN_KEEPALIVE int jv_prosegui(double x, double y) { return libero ? jp_vai(PM, x, y, PASSO_LUNGO, PASSO_GIRA) : 0; }      // il prossimo punto della strada, senza fermarsi
 EMSCRIPTEN_KEEPALIVE void jv_basta(void) { if (libero) jp_basta(PM); }
 // la mano l (0 destra, 1 sinistra) verso il punto in posto[0..2]: ritorna la distanza che resterebbe; se sta entro `max` il braccio parte

@@ -306,7 +306,7 @@ void jp_cinematica(JoiPmc* x, double T, double* u) {
 }
 JoiPmc* jp_crea(const mjModel* m, const JoiParametri* p, JoiMotore* s) {
   JoiPmc* x = new JoiPmc(); x->m = m; x->p = p; x->s = s; x->k = mj_makeData(m); x->nq = m->nq; x->nv = m->nv; int nv = m->nv;
-  static const double PAR[JP_NPAR] = {0.2038, 0.6307, 0.8, 0.0364, 0.0313, 2.493, 0.004, 0.07, 0.05, 60, 0.18, 0.5, 20, 0.3, 0.1382, 0.223, 3.051, 1.889, 1.041, 0.618, 0.00514, 0.6336, 0.5, 20, 0, 0.003, 0, 1, 1, 1.25, 0.0316, 64.8, 46.95, 0.02461, 1, 1, 1.182, 1, 0.005, 0.3, 0.04}; memcpy(x->par, PAR, sizeof PAR);
+  static const double PAR[JP_NPAR] = {JP_DOPPIO, JP_SINGOLO, 0.8, 0.0364, 0.0313, 2.493, 0.004, 0.07, 0.05, 60, 0.18, 0.5, 20, 0.3, 0.1382, 0.223, 3.051, 1.889, 1.041, 0.618, 0.00514, 0.6336, 0.5, 20, 0, 0.003, 0, 1, 1, 1.25, 0.0316, 64.8, 46.95, 0.02461, 1, 1, 1.182, 1, 0.005, 0.3, 0.04}; memcpy(x->par, PAR, sizeof PAR);
   for (int i = 0; i < NL; i++) { int j = mj_name2id(m, mjOBJ_JOINT, LIBERE[i]); x->dof[i] = m->jnt_dofadr[j]; x->adr[i] = m->jnt_qposadr[j]; x->lo[i] = m->jnt_range[2 * j]; x->hi[i] = m->jnt_range[2 * j + 1]; }
   for (int e = 0; e < m->neq; e++) if (m->eq_type[e] == mjEQ_JOINT && m->eq_obj2id[e] >= 0) { Dip d; int a = m->eq_obj1id[e], b = m->eq_obj2id[e]; d.qa = m->jnt_qposadr[a]; d.da = m->jnt_dofadr[a]; d.qb = m->jnt_qposadr[b]; d.db = m->jnt_dofadr[b]; memcpy(d.c, m->eq_data + e * mjNEQDATA, 5 * sizeof(double)); x->dip.push_back(d); }
   x->ridotto.resize(nv); x->coef.resize(nv); x->P.resize(3 * nv); x->W.resize(3 * nv); x->A.resize(54 * N); x->b.resize(54); x->q.resize(m->nq); x->qd.resize(nv); x->qprec.resize(m->nq); x->qdprec.resize(nv); x->qa.resize(nv);

@@ -39,7 +39,7 @@ JoiPrevisione* jq_crea(const void* pesi, int byte, unsigned seme) {
 void jq_libera(JoiPrevisione* q) { delete q; }
 void jq_prevedi(JoiPrevisione* q, const double* qui, const JoiMovimento* m, const double* f, double* u, double* inc) { double z[JQ_N]; q->media(qui, m, f, z, inc, true); JoiPrevisione::vere(z, u); }
 void jq_caso(JoiPrevisione* q, const double* qui, int quali, const double* b, JoiMovimento* m) {
-  memset(m, 0, sizeof *m); m->td = .2; m->tp = .6; bool neutra = true; for (int i = 0; i < JM_N; i++) neutra &= fabs(qui[i]) <= .02;
+  memset(m, 0, sizeof *m); m->td = JP_DOPPIO; m->tp = JP_SINGOLO; bool neutra = true; for (int i = 0; i < JM_N; i++) neutra &= fabs(qui[i]) <= .02;
   if (neutra && (quali & 2) && (!(quali & 1) || q->U() < .3)) { m->tipo = 1; m->passi = 2 + (int)(q->U() * 8); m->gira = q->U() < .5 ? 0 : q->F(-.35, .35); m->lungo = q->F(.03, .36) * (1 - .7 * fabs(m->gira) / .35); return; }
   memcpy(m->meta, qui, sizeof m->meta); m->T = q->F(.6, 2.5); if (!neutra && q->U() < .35) { memset(m->meta, 0, sizeof m->meta); return; }
   double k = q->U(), g[4] = {.5, .5, .5, .5}; if (b) { g[0] = .15 + b[0] + b[1] + b[2]; g[1] = .15 + b[3]; g[2] = g[3] = .15 + (b[4] + b[5] + b[6]) / 1.5; }
