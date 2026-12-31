@@ -356,15 +356,15 @@ function mostraVitali(v) {
     for (const p of pelli) { if (p.nome.startsWith('capelli')) continue; gl.uniform1i(prOmb.U.uBase, p.base); gl.bindVertexArray(p.vao); gl.drawElements(gl.TRIANGLES, p.n, gl.UNSIGNED_INT, 0); } gl.bindVertexArray(null); gl.bindFramebuffer(gl.FRAMEBUFFER, null); return pv;
   }
   // l'esposizione di chi guarda: si adatta alla luce della stanza ma non del tutto, così la notte resta notte
-  const esposizione = () => .2 / (stanza.lux / Math.PI + .12);
+  const esposizione = pv => .2 / (stanza.lux / Math.PI + .25 * stanza.diretta([pv[0], pv[1], 1.2]) + .12);      // conta anche la luce che le arriva addosso: vicino alla finestra la pelle non si brucia
   let camOra = null, quota = 0;
   function disegna() {
     if (!posaCorr) return;
     const dpr = Math.min(2, devicePixelRatio || 1), W = Math.max(1, Math.round(tela.clientWidth * dpr)), H = Math.max(1, Math.round(tela.clientHeight * dpr));
     if (tela.width !== W || tela.height !== H) { tela.width = W; tela.height = H; }
-    const pv = preparaPosa(); mira = V3.add(V3.mul(mira, 0.85), V3.mul([pv[0], pv[1], quota ? quota - 1 + pv[2] : Math.max(0.5, pv[2] - 0.05)], 0.15));
+    const pv = preparaPosa(); mira = V3.add(V3.mul(mira, 0.85), V3.mul([pv[0], pv[1], quota || Math.max(0.5, pv[2] - 0.05)], 0.15)); if (quota) mira = [pv[0], pv[1], quota];
     const cam = V3.add(mira, [dist * Math.cos(el) * Math.cos(az), dist * Math.cos(el) * Math.sin(az), dist * Math.sin(el)]);
-    const VP = mm4(prospettiva(30 * Math.PI / 180, W / H, 0.05, 40), guardaDa(cam, mira, [0, 0, 1])); camOra = { cam, mira, W, H }; const e = esposizione(); espo = espo ? espo * .9 + e * .1 : e;
+    const VP = mm4(prospettiva(30 * Math.PI / 180, W / H, 0.05, 40), guardaDa(cam, mira, [0, 0, 1])); camOra = { cam, mira, W, H }; const e = esposizione(pv); espo = espo ? espo * .9 + e * .1 : e;
     gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, W, H); gl.clearColor(0.078, 0.086, 0.10, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     stanza.disegna(VP, cam, espo, true); pelle(VP, cam, espo, 0, true);
   }

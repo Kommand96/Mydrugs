@@ -108,6 +108,8 @@ void main() {
       const l = this.L = luci(this.ora, this.lampada, this.modo), A = 2 * (8 * 7.6 + 8 * 2.7 + 7.6 * 2.7), rho = .45, Ff = l.cielo * Math.PI * FIN.ly * FIN.lz * .5, Fl = l.lampada * l.lumen, k = rho / (1 - rho) / A / Math.PI;
       this.amb = [0, 1, 2].map(c => k * (Ff * l.colCielo[c] + Fl * l.colLampada[c]) * [1.05, 1, .92][c] + .0004); this.lux = Math.PI * (.2126 * this.amb[0] + .7152 * this.amb[1] + .0722 * this.amb[2]) * 1.6;
     }
+    /** luce diretta (illuminamento diviso π) che arriva in un punto dalla finestra e dalla lampada, su una superficie rivolta verso di loro */
+    diretta(p) { const l = this.L, dx = Math.max(.1, p[0] - FIN.x), r2 = dx * dx + (p[1] - FIN.y) ** 2 + (p[2] - FIN.z) ** 2, A = FIN.ly * FIN.lz, la = this.cose.find(x => x.luce); let e = l.cielo * A * dx / Math.sqrt(r2) / (Math.PI * r2 + A); if (la) { const d2 = Math.max(.04, (p[0] - la.luce[0]) ** 2 + (p[1] - la.luce[1]) ** 2 + (p[2] - la.luce[2]) ** 2); e += l.lampada * l.lumen * .5 / (4 * Math.PI * d2) / Math.PI; } return e; }
     /** uniform di luce, anche per la pelle di Joi */
     luce(U) {
       const gl = this.gl, l = this.L, la = this.cose.find(x => x.luce), O = []; for (const c of this.cose) { const r = { palla: c.raggio * 1.05, cubo: c.raggio * 1.5, pianta: .26, sedia: .3, lampada: .17, tazza: .06, bottiglia: .055, mela: .05, tavolo: .62 }[c.classe]; if (r) O.push([c.p[0], c.p[1], c.classe === 'tavolo' ? .7 : c.classe === 'sedia' ? .42 : c.classe === 'palla' ? c.p[2] - c.raggio : c.p[2], r]); } if (this.piedi) O.push(...this.piedi); O.length = Math.min(12, O.length);
