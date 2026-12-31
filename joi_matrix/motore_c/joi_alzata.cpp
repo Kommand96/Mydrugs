@@ -1,0 +1,169 @@
+// Joi 6.9.8 — rialzarsi: vedi joi_alzata.h.  Pose e prove in terreno698/.
+#include "joi_alzata.h"
+#include "joi_terreno.h"
+#include "joi_tendini.h"
+#include <math.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <vector>
+namespace {
+const double G2R = M_PI / 180;
+inline double lim(double x, double a, double b) { return x < a ? a : x > b ? b : x; }
+inline double quint(double s) { s = lim(s, 0, 1); return s * s * s * (10 - 15 * s + 6 * s * s); }
+inline double angolo(double a) { while (a > M_PI) a -= 2 * M_PI; while (a < -M_PI) a += 2 * M_PI; return a; }
+void Rx(double a, double* R) { double c = cos(a), s = sin(a), M[9] = {1, 0, 0, 0, c, -s, 0, s, c}; memcpy(R, M, sizeof M); }
+void Rz(double a, double* R) { double c = cos(a), s = sin(a), M[9] = {c, -s, 0, s, c, 0, 0, 0, 1}; memcpy(R, M, sizeof M); }
+void inclina(const double* n, double* T) { double x = -n[1], y = n[0], k = 1 / (1 + n[2]), M[9] = {1 - y * y * k, x * y * k, y, x * y * k, 1 - x * x * k, -x, -y, x, n[2]}; memcpy(T, M, sizeof M); }
+#define PROVA_(n, v) static double n = getenv(#n) ? atof(getenv(#n)) : v;
+PROVA_(A_ROTA, 1.6) PROVA_(A_TGOM, 1.6) PROVA_(A_TBAMB, 1.2) PROVA_(A_TCARP, 1.2) PROVA_(A_ERR, .2) PROVA_(A_ATTESA, .8) PROVA_(A_TORSO, 1.4) PROVA_(A_TPASSO, .55) PROVA_(A_TRACC, 1.2) PROVA_(A_TCHINA, 1.4) PROVA_(A_TSU, 1.4) PROVA_(A_WROT, 3) PROVA_(A_WPOS, 1) PROVA_(A_WCONT, 3)
+const char* LIBERE[] = {"flex_extension", "lat_bending", "axial_rotation",
+  "elv_angle_r", "shoulder_elv_r", "shoulder_rot_r", "elbow_flexion_r", "pro_sup_r", "deviation_r", "flexion_r", "elv_angle_l", "shoulder_elv_l", "shoulder_rot_l", "elbow_flexion_l", "pro_sup_l", "deviation_l", "flexion_l",
+  "hip_flexion_r", "hip_adduction_r", "hip_rotation_r", "knee_angle_r", "ankle_angle_r", "subtalar_angle_r", "mtp_angle_r", "hip_flexion_l", "hip_adduction_l", "hip_rotation_l", "knee_angle_l", "ankle_angle_l", "subtalar_angle_l", "mtp_angle_l"};
+const int NL = sizeof(LIBERE) / sizeof(*LIBERE), N = 6 + NL;
+// Le pose chiave, simmetriche: beccheggio del bacino, sua altezza, schiena, poi braccio (7) e gamba (7) in gradi. Trovate con la cinematica del corpo vero (terreno698/strumenti/pose.py):
+// nessuna parte sotto terra, i punti d'appoggio a terra, baricentro dentro l'appoggio, angoli lontani dai fine corsa.
+struct Chiave { double becc, alt, schiena, braccio[7], gamba[7]; };
+const Chiave K_PRONA = {85.8, .050, -2.2, {-46.5, 75.3, 1.6, 126.8, -7.9, 17, -22.7}, {7.3, 0, 0, 27.2, 25.7, 0, 28.5}},
+  K_GOMITI = {95.5, .363, -8.9, {67.1, 126.4, -.7, 82.4, -32.6, .5, .4}, {107.1, .3, 0, 115, 25.7, 0, 28.5}},
+  K_BAMBINA = {101, .359, 3.6, {43.1, 134.4, 8.8, 36.4, -6.3, 1.7, 1.6}, {110.6, 3.9, -2.1, 115, 24.8, 2.9, 28.6}},
+  K_CARPONI = {68.8, .398, -7, {83.4, 103.4, 23.9, 7.3, 26.1, -5.2, 18.4}, {80.4, .3, 0, 115, 25.7, 0, 28.5}},
+  K_ORSO92 = {111.2, .703, -11.1, {17.3, 165.9, -19.8, 4.9, -45.6, -2.3, 31}, {117, 3.2, -1.4, 34.3, 28.6, -2, 28.9}},
+  K_ORSO75 = {102.7, .755, -17.9, {19.2, 161, -6.6, 14.1, -47.1, 1.7, 20.1}, {117, .8, -.5, 40.1, 10.4, .4, 23.8}},
+  K_ORSO55 = {90, .688, -17.1, {51.5, 132.4, 39.1, 32.2, .4, .1, 8.8}, {114.3, 0, 0, 45.8, 28.3, 0, 0}},
+  K_ORSO40 = {90.8, .689, -13.7, {80.3, 109.1, 26.1, 16, 3.6, 2.3, 1.3}, {117, -.2, 0, 45.8, 24.7, -.3, 0}},
+  K_ORSO28 = {87, .686, -16.9, {80, 101.4, 25.3, 19, 3.5, 7, -3.5}, {117, -.1, 0, 48.7, 23.7, -.3, 0}},
+  K_RACCOLTA = {64, .631, -26.5, {81.8, 104.8, 23.7, 15.3, 2.2, 3.3, .4}, {117, -.1, 0, 68.3, 20.4, -.3, 0}},
+  K_CHINA = {51.6, .700, -5.6, {0, 34.4, 0, 8.6, 0, 0, 0}, {96.7, 0, 0, 57.2, 18.9, 0, 0}};
+struct Dip { int qa, da, qb, db; double c[5]; };
+struct Punto { int corpo; double loc[3], da[3], a[3], w, alza, t0, t1; bool attivo; };      // un punto del corpo che va da `da` ad `a` (nel mondo) fra t0 e t1 della fase, alzandosi di `alza`
+}  // namespace
+
+struct JoiAlzata {
+  const mjModel* m; const JoiParametri* p; JoiMotore* s; mjData* k; int nq, nv, dof[NL], adr[NL], calcn[2], toes[2], tib[2], mano[2], torso, pelvi, omero[2]; double lo[NL], hi[NL]; std::vector<Dip> dip; std::vector<int> ridotto, dita; std::vector<double> coef, P, W, A, b, q, qd, qprec, qdprec, qa, peso, qr;
+  double pelvi0[9], torso0[9], R0[2][9], riposo[NL]; int fase, tentativi, passo_n; double tf, fase_T, h, rho0, lato; double nom[NL], nomda[NL], noma[NL], pugno, pugno_a;
+  Punto pt[8]; int npt; double Rpel[9], Rda[9], Ra[9], wR; double cda[3], ca[3], wC[3]; bool rot_libera; double errore, incl, rho, alt; JoiObiettivi ob; bool finita;
+  int B(const char* n) const { return mj_name2id(m, mjOBJ_BODY, n); }
+  void dipendenti(double* q_) const { for (int g = 0; g < 3; g++) for (const Dip& d : dip) { double x = q_[d.qb]; q_[d.qa] = d.c[0] + x * (d.c[1] + x * (d.c[2] + x * (d.c[3] + x * d.c[4]))); } }
+  void cin(const double* q_) { mju_copy(k->qpos, q_, nq); int g = joi_gancio_cinematica; joi_gancio_cinematica = 2; mj_kinematics(m, k); joi_gancio_cinematica = g; mj_comPos(m, k); }
+  static void rot(const double* R, const double* Rt, double* w) { double E[9]; mju_mulMatMatT(E, Rt, R, 3, 3, 3); w[0] = (E[7] - E[5]) / 2; w[1] = (E[2] - E[6]) / 2; w[2] = (E[3] - E[1]) / 2; double c = (E[0] + E[4] + E[8] - 1) / 2, n = mju_norm3(w), g = n > 1e-9 ? atan2(n, c) / n : 1; for (int i = 0; i < 3; i++) w[i] *= g; }
+  void riga(const double* J, const double* err, const double* w) {
+    for (int a = 0; a < 3; a++) if (w[a] > 0) { size_t r = b.size(); A.resize((r + 1) * N, 0.); double* o = &A[r * N]; for (int i = 0; i < N; i++) o[i] = 0; for (int d = 0; d < nv; d++) if (ridotto[d] >= 0) o[ridotto[d]] += w[a] * J[a * nv + d] * coef[d]; b.push_back(w[a] * err[a]); }
+  }
+  void bersaglio(const Punto& u, double* o) const { double s = quint((tf - u.t0) / fmax(u.t1 - u.t0, .01)); for (int i = 0; i < 3; i++) o[i] = u.da[i] + s * (u.a[i] - u.da[i]); o[2] += u.alza * 16 * s * s * (1 - s) * (1 - s); }
+  // la posa che rispetta appoggi, orientamento del bacino e baricentro, il più vicino possibile alla posa chiave
+  void inversa(int giri) {
+    for (int g = 0; g < giri; g++) {
+      cin(q.data()); for (int d = 0; d < nv; d++) { ridotto[d] = -1; coef[d] = 0; } for (int i = 0; i < 6; i++) { ridotto[i] = i; coef[i] = 1; } for (int i = 0; i < NL; i++) { ridotto[dof[i]] = 6 + i; coef[dof[i]] = 1; }
+      for (int z = 0; z < 3; z++) for (const Dip& d : dip) { double x = q[d.qb]; ridotto[d.da] = ridotto[d.db]; coef[d.da] = (d.c[1] + x * (2 * d.c[2] + x * (3 * d.c[3] + x * 4 * d.c[4]))) * coef[d.db]; }
+      A.clear(); b.clear(); double e[3], w3[3];
+      for (int i = 0; i < npt; i++) if (pt[i].attivo) { double x[3], t[3], v[3]; mju_mulMatVec3(v, k->xmat + 9 * pt[i].corpo, pt[i].loc); mju_add3(x, k->xpos + 3 * pt[i].corpo, v); bersaglio(pt[i], t); mju_sub3(e, t, x); for (int j = 0; j < 3; j++) { e[j] = lim(e[j], -.05, .05); w3[j] = pt[i].w; } mj_jac(m, k, P.data(), 0, x, pt[i].corpo); riga(P.data(), e, w3); }
+      if (wR > 0) { mj_jac(m, k, 0, W.data(), k->xpos + 3 * pelvi, pelvi); rot(k->xmat + 9 * pelvi, Rpel, e); for (int j = 0; j < 3; j++) { e[j] = lim(e[j], -.2, .2); w3[j] = wR; } riga(W.data(), e, w3); }
+      if (wC[0] > 0 || wC[2] > 0) { mj_jacSubtreeCom(m, k, P.data(), 0); double s_ = quint(tf / fase_T); for (int j = 0; j < 3; j++) e[j] = lim(cda[j] + s_ * (ca[j] - cda[j]) - k->subtree_com[j], -.05, .05); riga(P.data(), e, wC); }
+      static thread_local double H[N * N], h_[N], L_[N * N]; memset(H, 0, sizeof H); memset(h_, 0, sizeof h_); int r = (int)b.size();
+      for (int t = 0; t < r; t++) { const double* o = &A[(size_t)t * N]; for (int i = 0; i < N; i++) if (o[i] != 0) { h_[i] += o[i] * b[t]; for (int j = 0; j <= i; j++) H[i * N + j] += o[i] * o[j]; } }
+      const double wn = .35; for (int i = 0; i < N; i++) { H[i * N + i] += 1e-4 + (i >= 6 ? wn * wn : 0); if (i >= 6) h_[i] += wn * wn * lim(nom[i - 6] - q[adr[i - 6]], -.1, .1); for (int j = 0; j < i; j++) H[j * N + i] = H[i * N + j]; }
+      double dv[N], b_[N], fisso[N]; bool fermo[N] = {false};
+      for (int giro = 0; giro < 5; giro++) { memcpy(L_, H, sizeof L_); memcpy(b_, h_, sizeof b_);
+        for (int c = 6; c < N; c++) if (fermo[c]) for (int i = 0; i < N; i++) if (!fermo[i]) b_[i] -= H[i * N + c] * fisso[c];
+        for (int c = 6; c < N; c++) if (fermo[c]) { for (int i = 0; i < N; i++) L_[i * N + c] = L_[c * N + i] = 0; L_[c * N + c] = 1; b_[c] = fisso[c]; }
+        mju_cholFactor(L_, N, 1e-12); mju_cholSolve(dv, L_, b_, N); bool altro = false;
+        for (int i = 6; i < N; i++) if (!fermo[i]) { double x0 = q[adr[i - 6]], a = lo[i - 6] + .02, c = hi[i - 6] - .02; if (x0 + dv[i] < a - 1e-6) { fermo[i] = altro = true; fisso[i] = lim(a - x0, -.1, .1); } else if (x0 + dv[i] > c + 1e-6) { fermo[i] = altro = true; fisso[i] = lim(c - x0, -.1, .1); } }
+        if (!altro) break; }
+      double mx = 0; for (int i = 0; i < N; i++) mx = fmax(mx, fabs(dv[i])); if (mx > .12) for (int i = 0; i < N; i++) dv[i] *= .12 / mx;
+      std::vector<double>& v = P; mju_zero(v.data(), nv); for (int i = 0; i < 6; i++) v[i] = dv[i]; for (int i = 0; i < NL; i++) v[dof[i]] = dv[6 + i]; mj_integratePos(m, q.data(), v.data(), 1.0); dipendenti(q.data());
+    }
+  }
+  void terreno(double x, double y, double* n) const { double g[2] = {0, 0}; if (jt_attivo) jt_media(x, y, .3, g); double c = 1 / sqrt(1 + g[0] * g[0] + g[1] * g[1]); n[0] = -g[0] * c; n[1] = -g[1] * c; n[2] = c; }
+  double quota(double x, double y) const { return jt_attivo ? jt_quota(x, y, 0) : 0; }
+  // come sta il corpo vero: direzione della testa, quanto è inclinato il busto (0 dritto, 90 disteso) e quanto è girato attorno all'asse lungo (0 a pancia in giù, ±180 supino)
+  void guarda() {
+    const mjData* d = joi_dati(s); double M[9], n[3], T[9], u[3], f[3]; mju_mulMatMatT(M, d->xmat + 9 * pelvi, pelvi0, 3, 3, 3); terreno(d->xpos[3 * pelvi], d->xpos[3 * pelvi + 1], n); inclina(n, T);
+    double a[3] = {M[2], M[5], M[8]}, c[3] = {-M[1], -M[4], -M[7]}; mju_mulMatTVec3(u, T, a); mju_mulMatTVec3(f, T, c); incl = acos(lim(u[2], -1, 1));
+    double oz = sqrt(u[0] * u[0] + u[1] * u[1]); if (oz > .25) h = atan2(u[0], -u[1]); else h = atan2(f[0], -f[1]); double L[9], X[9], Z[9]; Rx(M_PI / 2, X); Rz(h, Z); mju_mulMatMat(L, Z, X, 3, 3, 3); double g[3]; mju_mulMatTVec3(g, L, f); rho = atan2(g[0], -g[1]);
+    alt = d->xpos[3 * pelvi + 2] - quota(d->xpos[3 * pelvi], d->xpos[3 * pelvi + 1]);
+  }
+  void orienta(double becc, double r, double* R) const { double n[3], T[9], X[9], Z[9], Y[9], a[9], b_[9], c[9]; terreno(k->xpos[3 * pelvi], k->xpos[3 * pelvi + 1], n); inclina(n, T); Rx(becc, X); Rz(h, Z); Rz(r, Y); mju_mulMatMat(a, Z, X, 3, 3, 3); mju_mulMatMat(b_, a, Y, 3, 3, 3); mju_mulMatMat(c, T, b_, 3, 3, 3); mju_mulMatMat(R, c, pelvi0, 3, 3, 3); }
+  void chiave(const Chiave& c, double* o) const { o[0] = c.schiena * G2R; o[1] = o[2] = 0; for (int l = 0; l < 2; l++) for (int i = 0; i < 7; i++) { o[3 + 7 * l + i] = c.braccio[i] * G2R; o[17 + 7 * l + i] = c.gamba[i] * G2R; } }
+  // inizio di una fase: il piano riparte dal corpo vero
+  void vai(int f, double T) { const mjData* d = joi_dati(s); fase = f; tf = 0; fase_T = T; mju_copy(q.data(), d->qpos, nq); mju_copy(qprec.data(), d->qpos, nq); mju_copy(qd.data(), d->qvel, nv); for (int i = 0; i < NL; i++) q[adr[i]] = lim(q[adr[i]], lo[i] + .01, hi[i] - .01); cin(q.data()); npt = 0; wR = 0; mju_zero3(wC); rot_libera = false; for (int i = 0; i < NL; i++) nomda[i] = nom[i] = noma[i] = q[adr[i]]; mju_copy(Rda, k->xmat + 9 * pelvi, 9); mju_copy(Ra, Rda, 9); mju_copy3(cda, k->subtree_com); mju_copy3(ca, cda); std::fill(peso.begin(), peso.end(), 1.); }
+  Punto& punto(int corpo, const double* loc, double w) { Punto& u = pt[npt++]; u.corpo = corpo; mju_copy3(u.loc, loc); double v[3]; mju_mulMatVec3(v, k->xmat + 9 * corpo, loc); mju_add3(u.da, k->xpos + 3 * corpo, v); mju_copy3(u.a, u.da); u.w = w; u.alza = 0; u.t0 = 0; u.t1 = fase_T; u.attivo = true; return u; }
+  void avanti(double* o, double k_) const { o[0] += k_ * sin(h); o[1] += -k_ * cos(h); }      // k metri verso la testa
+  double lungo(const double* a, const double* b_) const { return (a[0] - b_[0]) * sin(h) - (a[1] - b_[1]) * cos(h); }      // di quanto a sta più avanti di b
+  const double zero[3] = {0, 0, 0};
+  void prossima() {
+    guarda(); const double PI = M_PI;
+    switch (fase) {
+      case JA_GIU: if (fabs(rho) > 40 * G2R || incl < 50 * G2R) { rho0 = rho; vai(JA_GIRA, fmax(fabs(rho) / A_ROTA, .6)); comincia_giro(); break; }      // fallthrough
+      case JA_GIRA: comincia_prona(); break;
+      case JA_PRONA: comincia_gomiti(); break;
+      case JA_GOMITI: comincia_bambina(); break;
+      case JA_BAMBINA: comincia_carponi(); break;
+      case JA_CARPONI: comincia_orso(); break;
+      case JA_ORSO: passo_n = 0; comincia_passo(); break;
+      case JA_PASSI: passo_n++; if (passo_n < 4) comincia_passo(); else comincia_raccolta(); break;
+      case JA_RACCOLTA: comincia_china(); break;
+      case JA_CHINA: comincia_su(); break;
+      default: fase = JA_FATTO; finita = true; break;
+    } (void)PI;
+  }
+  void comincia_giro() { lato = rho0 > 0 ? 1 : -1; pugno_a = 1; }
+  void comincia_prona() { vai(JA_PRONA, 1.0); chiave(K_PRONA, noma); orienta(K_PRONA.becc * G2R, 0, Ra); wR = 5; pugno_a = 1; }
+  void mani(double w) { for (int l = 0; l < 2; l++) { Punto& u = punto(mano[l], zero, w); u.a[2] = quota(u.a[0], u.a[1]) + .045; } }
+  void ginocchia(double w) { for (int l = 0; l < 2; l++) { Punto& u = punto(tib[l], zero, w); u.a[2] = quota(u.a[0], u.a[1]) + .062; } }
+  void comincia_gomiti() { vai(JA_GOMITI, A_TGOM); chiave(K_GOMITI, noma); orienta(K_GOMITI.becc * G2R, 0, Ra); wR = 3; mani(8); ginocchia(20); }      // il bacino va indietro sopra i talloni, il busto si appoggia sugli avambracci
+  void comincia_bambina() { vai(JA_BAMBINA, A_TBAMB); chiave(K_BAMBINA, noma); orienta(K_BAMBINA.becc * G2R, 0, Ra); wR = 3; ginocchia(20); for (int l = 0; l < 2; l++) { Punto& u = punto(mano[l], zero, 12); const double* o = k->xpos + 3 * omero[l]; double v = lungo(u.a, o), la = (u.a[0] - o[0]) * cos(h) + (u.a[1] - o[1]) * sin(h); avanti(u.a, .42 - v); double sp = (l ? .07 : -.07) - la; u.a[0] += sp * cos(h); u.a[1] += sp * sin(h); u.a[2] = quota(u.a[0], u.a[1]) + .045; u.alza = .06; u.t0 = l ? .5 * fase_T : 0; u.t1 = l ? fase_T : .5 * fase_T; } }      // una mano alla volta va avanti: le braccia si distendono senza portare peso
+  void comincia_carponi() { vai(JA_CARPONI, A_TCARP); chiave(K_CARPONI, noma); orienta(K_CARPONI.becc * G2R, 0, Ra); wR = 3; mani(20); ginocchia(20); }
+  void comincia_orso() { vai(JA_ORSO, A_TORSO); chiave(K_ORSO92, noma); orienta(K_ORSO92.becc * G2R, 0, Ra); wR = 2; mani(20); for (int l = 0; l < 2; l++) { Punto& u = punto(toes[l], zero, 20); u.a[2] = quota(u.a[0], u.a[1]) + .020; } }
+  double pt_mani() const { double c[3]; for (int i = 0; i < 3; i++) c[i] = .5 * (k->xpos[3 * mano[0] + i] + k->xpos[3 * mano[1] + i]); return c[0] * sin(h) - c[1] * cos(h); }
+  void comincia_passo() {      // un piede alla volta verso le mani: quello più indietro
+    vai(JA_PASSI, A_TPASSO); double hm = pt_mani(), D[2]; for (int l = 0; l < 2; l++) { const double* t = k->xpos + 3 * toes[l]; D[l] = hm - (t[0] * sin(h) - t[1] * cos(h)); }
+    int l = D[0] > D[1] ? 0 : 1; double meta = passo_n < 1 ? fmax(D[l] - .3, .2) : passo_n < 2 ? .4 : .2; { const Chiave* KK[4] = {&K_ORSO75, &K_ORSO55, &K_ORSO40, &K_ORSO28}; const Chiave& c_ = *KK[passo_n < 4 ? passo_n : 3]; chiave(c_, noma); orienta(c_.becc * G2R, 0, Ra); } wR = 2; mani(20); for (int i = 0; i < 2; i++) { Punto& u = punto(toes[i], zero, 20); if (i == l) { avanti(u.a, D[l] - meta); u.alza = .05; u.t0 = .1 * fase_T; u.t1 = .9 * fase_T; } u.a[2] = quota(u.a[0], u.a[1]) + .020; }
+  }
+  void suole(double w) { for (int l = 0; l < 2; l++) { Punto& u = punto(toes[l], zero, w); u.a[2] = quota(u.a[0], u.a[1]) + .019; Punto& t = punto(calcn[l], zero, w); t.a[0] = u.a[0]; t.a[1] = u.a[1]; double* y = k->xpos + 3 * calcn[l]; double dx = y[0] - u.da[0], dy = y[1] - u.da[1], n = .168 / fmax(sqrt(dx * dx + dy * dy), .02); t.a[0] += n * dx; t.a[1] += n * dy; t.a[2] = quota(t.a[0], t.a[1]) + .019; } }
+  void sui_piedi(double w, double wz, double alto) { double c[3] = {0, 0, 0}; for (int l = 0; l < 2; l++) for (int i = 0; i < 3; i++) c[i] += .5 * (.75 * pt[npt - 4 + 2 * l + 1].a[i] + .25 * pt[npt - 4 + 2 * l].a[i]) ; avanti(c, .085); ca[0] = c[0]; ca[1] = c[1]; ca[2] = quota(c[0], c[1]) + alto; wC[0] = wC[1] = w; wC[2] = wz; }
+  void comincia_raccolta() { vai(JA_RACCOLTA, A_TRACC); chiave(K_RACCOLTA, noma); orienta(K_RACCOLTA.becc * G2R, 0, Ra); wR = 1; mani(10); suole(20); sui_piedi(20, 0, 0); }
+  void comincia_china() { vai(JA_CHINA, A_TCHINA); chiave(K_CHINA, noma); orienta(K_CHINA.becc * G2R, 0, Ra); wR = 2; suole(20); sui_piedi(30, 5, .71); pugno_a = 0; }
+  void comincia_su() { vai(JA_SU, A_TSU); mju_copy(noma, riposo, NL); orienta(0, 0, Ra); wR = 3; suole(20); sui_piedi(30, 5, .875); }
+  void passo(double dt) {
+    const mjData* d = joi_dati(s); guarda();
+    if (tf >= fase_T - 1e-9 && fase != JA_FATTO) { if (fase == JA_GIU) { double v = 0; for (int i = 0; i < nv; i++) v += d->qvel[i] * d->qvel[i]; if (sqrt(v / nv) < .35 || tf > 3) prossima(); } else if (fase == JA_GIRA) { if (fabs(rho) < 35 * G2R || tf > fase_T + 1.5) prossima(); } else if (errore < A_ERR || tf >= fase_T + A_ATTESA) prossima(); }
+    double t = quint(tf / fase_T); qprec = q; qdprec = qd;
+    if (fase == JA_GIU) { mju_copy(q.data(), d->qpos, nq); mju_zero(qd.data(), nv); mju_zero(qa.data(), nv); }
+    else if (fase == JA_GIRA) {      // il bacino gira attorno all'asse lungo; dove va il corpo intanto non importa
+      double r = rho0 * (1 - lim(tf / fase_T, 0, 1)), a = fabs(rho); int su = lato > 0 ? 1 : 0, giu = 1 - su;      // girando su un fianco: quello che resta sopra spinge e scavalca
+      double *gs = noma + 17 + 7 * su, *gg = noma + 17 + 7 * giu, *bs = noma + 3 + 7 * su, *bg = noma + 3 + 7 * giu; bool pancia = a < 1.9; noma[0] = 0; noma[1] = 0; noma[2] = 0;
+      gs[0] = (pancia ? 60 : 42) * G2R; gs[1] = (pancia ? 10 : 0) * G2R; gs[2] = 0; gs[3] = (pancia ? 80 : 108) * G2R; gs[4] = 0; gs[5] = gs[6] = 0; gg[0] = 10 * G2R; gg[1] = gg[2] = 0; gg[3] = 15 * G2R; gg[4] = gg[5] = gg[6] = 0;
+      bs[0] = 110 * G2R; bs[1] = 85 * G2R; bs[2] = 0; bs[3] = 30 * G2R; bs[4] = bs[5] = bs[6] = 0; bg[0] = 60 * G2R; bg[1] = 60 * G2R; bg[2] = 0; bg[3] = 110 * G2R; bg[4] = bg[5] = bg[6] = 0;
+      for (int i = 0; i < NL; i++) { double x = q[adr[i]] + lim(noma[i] - q[adr[i]], -3 * dt, 3 * dt); q[adr[i]] = lim(x, lo[i] + .02, hi[i] - .02); } dipendenti(q.data());
+      double R[9], Rq[9], qu[4]; mju_copy(q.data(), d->qpos, 3); orienta(88 * G2R, r, R); body_quat(R, qu); (void)Rq; mju_copy(q.data() + 3, qu, 4);
+    } else {
+      for (int i = 0; i < NL; i++) nom[i] = nomda[i] + t * (noma[i] - nomda[i]); { double e[3], qu[4], M[9], a_; rot(Rda, Ra, e); a_ = mju_normalize3(e); mju_axisAngle2Quat(qu, e, a_ * t); mju_quat2Mat(M, qu); mju_mulMatMat(Rpel, M, Rda, 3, 3, 3); }
+      for (int i = 0; i < npt; i++) pt[i].attivo = true; inversa(3);
+    }
+    pugno += lim(pugno_a - pugno, -2 * dt, 2 * dt); for (int a : dita) q[a] = pugno * 84 * G2R;
+    if (fase != JA_GIU) { mj_differentiatePos(m, qd.data(), dt, qprec.data(), q.data()); if (tf < .005) mju_copy(qd.data(), d->qvel, nv); for (int i = 0; i < nv; i++) qa[i] = lim((qd[i] - qdprec[i]) / dt, -40, 40); if (fase == JA_GIRA) for (int i = 0; i < 3; i++) { qd[i] = 0; qa[i] = 0; } }
+    // quanto conta ogni grado di libertà
+    for (int i = 0; i < 6; i++) peso[i] = fase == JA_GIU ? .3 : i < 3 ? (fase == JA_GIRA ? .05 : A_WPOS) : A_WROT; memset(&ob, 0, sizeof ob); ob.peso = peso.data();
+    double e = 0; for (int i = 0; i < NL; i++) { double c = d->qpos[adr[i]] - q[adr[i]]; e += c * c; } errore = sqrt(e / NL); tf += dt;
+    if (fase >= JA_GOMITI && fase < JA_FATTO && (errore > .6 || fabs(angolo(rho)) > 1.2 && incl > .8)) { tentativi++; vai(JA_GIU, .5); pugno_a = 0; }
+  }
+  void body_quat(const double* Rp, double* qu) const { double M[9], L[9], z[4], R[9]; mju_quat2Mat(L, m->body_quat + 4 * pelvi); mju_copy(R, Rp, 9); mju_mulMatMatT(M, R, L, 3, 3, 3); mju_mat2Quat(z, R); double inv[4]; mju_negQuat(inv, m->body_quat + 4 * pelvi); bool radice = m->body_jntadr[pelvi] >= 0 && m->jnt_type[m->body_jntadr[pelvi]] == mjJNT_FREE; if (radice) mju_copy(qu, z, 4); else mju_mulQuat(qu, z, inv); }
+};
+static void guida(void* c, double t, double* q, double* qd, double* qdd, JoiObiettivi* o) { JoiAlzata* x = (JoiAlzata*)c; (void)t; if (qdd) x->passo(x->p->dt); mju_copy(q, x->q.data(), x->nq); mju_copy(qd, x->qd.data(), x->nv); if (qdd) { mju_copy(qdd, x->qa.data(), x->nv); if (o) *o = x->ob; } }
+extern "C" {
+JoiAlzata* ja_crea(const mjModel* m, const JoiParametri* p, JoiMotore* s) {
+  JoiAlzata* x = new JoiAlzata(); x->m = m; x->p = p; x->s = s; x->k = mj_makeData(m); int nv = x->nv = m->nv; x->nq = m->nq;
+  for (int i = 0; i < NL; i++) { int j = mj_name2id(m, mjOBJ_JOINT, LIBERE[i]); x->dof[i] = m->jnt_dofadr[j]; x->adr[i] = m->jnt_qposadr[j]; x->lo[i] = m->jnt_range[2 * j]; x->hi[i] = m->jnt_range[2 * j + 1]; }
+  for (int e = 0; e < m->neq; e++) if (m->eq_type[e] == mjEQ_JOINT && m->eq_obj2id[e] >= 0) { Dip d; int a = m->eq_obj1id[e], b = m->eq_obj2id[e]; d.qa = m->jnt_qposadr[a]; d.da = m->jnt_dofadr[a]; d.qb = m->jnt_qposadr[b]; d.db = m->jnt_dofadr[b]; memcpy(d.c, m->eq_data + e * mjNEQDATA, 5 * sizeof(double)); x->dip.push_back(d); }
+  for (int j = 0; j < m->njnt; j++) { const char* n = mj_id2name(m, mjOBJ_JOINT, j); if (!n) continue; const char* pre[] = {"mcp2_f", "mcp3_f", "mcp4_f", "mcp5_f", "pm", "md"}; for (const char* z : pre) if (!strncmp(n, z, strlen(z))) x->dita.push_back(m->jnt_qposadr[j]); }
+  x->ridotto.resize(nv); x->coef.resize(nv); x->P.resize(3 * nv); x->W.resize(3 * nv); x->q.assign(m->nq, 0); x->qd.assign(nv, 0); x->qprec = x->q; x->qdprec = x->qd; x->qa = x->qd; x->peso.assign(nv, 1);
+  const char* n[2][5] = {{"calcn_r", "toes_r", "tibia_r", "thirdmc_r", "humerus_r"}, {"calcn_l", "toes_l", "tibia_l", "thirdmc_l", "humerus_l"}}; for (int l = 0; l < 2; l++) { x->calcn[l] = x->B(n[l][0]); x->toes[l] = x->B(n[l][1]); x->tib[l] = x->B(n[l][2]); x->mano[l] = x->B(n[l][3]); x->omero[l] = x->B(n[l][4]); } x->torso = x->B("torso"); x->pelvi = x->B("pelvis");
+  mju_copy(x->q.data(), m->key_qpos, m->nq); x->dipendenti(x->q.data()); x->cin(x->q.data()); mju_copy(x->pelvi0, x->k->xmat + 9 * x->pelvi, 9); mju_copy(x->torso0, x->k->xmat + 9 * x->torso, 9); for (int i = 0; i < NL; i++) x->riposo[i] = x->q[x->adr[i]]; x->pugno = x->pugno_a = 0; x->fase = JA_FATTO; return x;
+}
+void ja_libera(JoiAlzata* x) { mj_deleteData(x->k); delete x; }
+void ja_inizia(JoiAlzata* x) { x->tentativi = 0; x->finita = false; x->pugno = x->pugno_a = 0; joi_a_terra(x->s, 1); x->vai(JA_GIU, .5); joi_guida(x->s, guida, x); }
+int ja_fase(const JoiAlzata* x) { return x->fase; }
+void ja_stato(const JoiAlzata* x, double* u) { double v[12] = {(double)x->fase, x->tf, (double)x->tentativi, x->incl, x->rho, x->alt, x->errore, x->h, (double)x->passo_n, 0, 0, 0}; memcpy(u, v, sizeof v); }
+const double* ja_posa(const JoiAlzata* x) { return x->q.data(); }
+}

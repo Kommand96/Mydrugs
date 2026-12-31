@@ -78,6 +78,7 @@ void joi_tetto(JoiMotore* s, const double* tetto);   // attivazione massima per 
 typedef struct { double forza[3], momento[3], carico[2], pressione[4], w_forza[3], w_momento[3], w_carico, w_pressione; const double* peso; double quota[2]; } JoiObiettivi;
 typedef void (*JoiGuida)(void* ctx, double t, double* q, double* qd, double* qdd, JoiObiettivi* o);
 void joi_guida(JoiMotore* s, JoiGuida g, void* ctx);     // NULL: torna agli episodi
+void joi_a_terra(JoiMotore* s, int si);                  // Joi 6.9.8: 1 = è a terra e il motore continua (per rialzarsi); 0 = una caduta ferma tutto, come sempre
 void joi_carico(const JoiMotore* s, double c[2]);         // peso misurato sui due piedi adesso (N)
 
 double joi_orologio(void);   // secondi, monotono

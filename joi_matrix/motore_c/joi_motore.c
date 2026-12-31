@@ -156,7 +156,7 @@ struct JoiMotore {
   // episodio in corso (joi_avvia / joi_passo)
   const JoiEpisodio* ep;
   double *rq, *rqd, *rqdd, *rctrl, *ru, *rerr, somma_err2, t_inizio;
-  int passi, caduta;
+  int passi, caduta, a_terra;      // a_terra (Joi 6.9.8): il corpo è caduto e si sta rialzando, stare in basso non ferma niente
   JoiGuida guida; void* ctx; JoiObiettivi ob; int piede[4];   // Joi 6.9.7: obiettivi del PMC; tallone e punta, destro e sinistro
   // Joi 6.9.7: tre problemi più piccoli al posto di uno: le dita di ogni mano per conto loro, poi il resto del corpo sapendo che cosa fanno le mani
   int nP;                       // righe inseguite del corpo (le prime di p->trk; poi 20 per mano)
@@ -941,7 +941,7 @@ int joi_avvia(JoiMotore* s, const JoiEpisodio* e) {
     s->rq = NUOVO(double, m->nq); s->rqd = NUOVO(double, nv); s->rqdd = NUOVO(double, nv);
     s->rctrl = NUOVO(double, m->nu); s->ru = NUOVO(double, s->p->nmus); s->rerr = NUOVO(double, nv);
   }
-  s->ep = e; s->caduta = 0; s->somma_err2 = 0; s->passi = 0;
+  s->ep = e; s->caduta = 0; s->a_terra = 0; s->somma_err2 = 0; s->passi = 0;
   memset(s->rctrl, 0, sizeof(double) * m->nu);
   mj_resetData(m, d);
   joi_riferimento(e, 0.0, s->rq, s->rqd, NULL);
@@ -1001,7 +1001,7 @@ int joi_passo(JoiMotore* s) {
   s->somma_err2 += se / (p->ntrk - 6);
   int nan = 0;
   for (int i = 0; i < m->nq; i++) if (isnan(d->qpos[i])) nan = 1;
-  if (d->xpos[3 * p->pelvi + 2] - (jt_attivo ? jt_media(d->xpos[3 * p->pelvi], d->xpos[3 * p->pelvi + 1], .3, NULL) : 0) < p->h_caduta || nan) { s->caduta = 1; return 0; }
+  if (!s->a_terra && d->xpos[3 * p->pelvi + 2] - (jt_attivo ? jt_media(d->xpos[3 * p->pelvi], d->xpos[3 * p->pelvi + 1], .3, NULL) : 0) < p->h_caduta || nan) { s->caduta = 1; return 0; }
   return d->time < fine - 1e-9;
 }
 
@@ -1025,6 +1025,7 @@ JoiEsito joi_esito(const JoiMotore* s) {
 }
 
 mjData* joi_dati(JoiMotore* s) { return s->d; }
+void joi_a_terra(JoiMotore* s, int si) { s->a_terra = si; if (si) s->caduta = 0; }
 void joi_tetto(JoiMotore* s, const double* tetto) { s->tetto = tetto; }
 
 JoiEsito joi_prova(JoiMotore* s, const JoiEpisodio* e) {

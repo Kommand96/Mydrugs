@@ -1,0 +1,19 @@
+// Rialzarsi. GPL-3.0.
+// alza698 <gradi del pendio> <verso (0 sale di fronte)> <materiale> g <giro in gradi: 0 prona, 180 supina, ±90 di fianco> [ogni]      già distesa a terra
+// alza698 <gradi> <verso> <materiale> s <direzione della spinta, gradi: 0 in avanti> <newton> [ogni]                                   in piedi, poi una spinta che la fa cadere
+#define EMSCRIPTEN_KEEPALIVE
+#include "pagina_nat.c"
+#include "joi_terreno.h"
+#include "joi_alzata.h"
+static JoiAlzata* AL; static const char* NF[] = {"giu", "gira", "prona", "gomiti", "bambina", "carponi", "orso", "passi", "raccolta", "china", "su", "fatto"};
+static void scarti(void) { mjData* d = joi_dati(S); const double* q = ja_posa(AL); int us[256] = {0}; printf("        scarti:"); for (int k = 0; k < 9; k++) { double m_ = 0; int b = -1; for (int i = 0; i < P.ntrk; i++) { int j = M->dof_jntid[P.trk[i]]; if (M->jnt_type[j] != mjJNT_HINGE || P.trk[i] < 6) continue; double e = fabs(d->qpos[M->jnt_qposadr[j]] - q[M->jnt_qposadr[j]]); if (!us[i] && e > m_) { m_ = e; b = i; } } if (b < 0) break; us[b] = 1; int j = M->dof_jntid[P.trk[b]], a = M->jnt_qposadr[j]; printf(" %s %.0f/%.0f", mj_id2name(M, mjOBJ_JOINT, j), 57.3 * d->qpos[a], 57.3 * q[a]); } printf("\n        pieni:"); int z = 0; for (int j = 0; j < P.nmus; j++) if (d->act[M->actuator_actadr[P.mus[j]]] > .9) { if (z++ < 24) printf(" %s", mj_id2name(M, mjOBJ_ACTUATOR, P.mus[j])); } printf(" (%d)\n        tocca:", z); for (int i = 0; i < d->ncon; i++) { double f[6]; mj_contactForce(M, d, i, f); if (f[0] > 5) printf(" %s %.0f", mj_id2name(M, mjOBJ_BODY, M->geom_bodyid[d->contact[i].geom[1]]), f[0]); } printf("\n"); }
+static void riga(void) { double u[12]; ja_stato(AL, u); mjData* d = joi_dati(S); double q[2]; joi_carico(S, q); double fz = 0; for (int i = 0; i < d->ncon; i++) { double f[6]; mj_contactForce(M, d, i, f); fz += d->contact[i].frame[2] * f[0]; }
+  printf("%6.2f %-8s %.2f tent %.0f inclin %4.0f giro %4.0f bacino %.2f errore %4.0f com %.2f %.2f %.2f piedi %4.0f %4.0f tutto %4.0f cont %d\n", d->time, NF[(int)u[0]], u[1], u[2], 57.3 * u[3], 57.3 * u[4], u[5], 57.3 * u[6], d->subtree_com[0], d->subtree_com[1], d->subtree_com[2], q[0], q[1], fz, d->ncon); }
+int main(int n, char** v) {
+  if (jp_carica() <= 0) return 1; jp_fatica(0); double p = atof(v[1]) * M_PI / 180, w = atof(v[2]) * M_PI / 180; if (p != 0) jt_inclinato(p, -M_PI / 2 + w, atoi(v[3])); if (!jv_avvia(0, 0, 0)) return 3; AL = ja_crea(M, &P, S); mjData* d = joi_dati(S); int ogni = 0; double a = atof(v[5]) * M_PI / 180;
+  if (v[4][0] == 'g') { if (n > 6) ogni = atoi(v[6]);
+    double z[4], b[4], c[4], e[4]; mju_axisAngle2Quat(z, (double[3]){0, 0, 1}, a); mju_axisAngle2Quat(b, (double[3]){1, 0, 0}, M_PI / 2); mju_mulQuat(c, b, z); mju_mulQuat(e, c, d->qpos + 3); mju_copy(d->qpos + 3, e, 4); d->qpos[2] = .22; d->qpos[1] = 0; if (p != 0) d->qpos[2] += jt_quota(0, 0, 0) + .3 * tan(p); mju_zero(d->qvel, M->nv); mj_forward(M, d); }
+  else { double F = atof(v[6]); if (n > 7) ogni = atoi(v[7]); int b = mj_name2id(M, mjOBJ_BODY, "torso"), r = 1; for (int i = 0; i < 100 && r; i++) r = jv_passo(); E.spinta = 1; E.t0 = d->time; E.dur = .25; E.f[0] = F * sin(a); E.f[1] = -F * cos(a); E.f[2] = 0; for (int i = 0; i < 600 && r; i++) r = jv_passo(); (void)b; if (r) { printf("non cade\n"); return 0; } if (ogni) printf("caduta a %.2f\n", d->time); }
+  ja_inizia(AL); double t0 = d->time; int r = 1, c = 0; for (; c < 3500 && r && ja_fase(AL) != JA_FATTO; c++) { r = joi_passo(S); if (ogni && c % ogni == 0) { riga(); if (getenv("SCARTI")) scarti(); } }
+  double u[12]; ja_stato(AL, u); int su = ja_fase(AL) == JA_FATTO; double t1 = d->time; if (su) { joi_a_terra(S, 0); jp_parti(PM, d->qpos); for (int i = 0; i < 300 && r; i++) { r = joi_passo(S); } } if (ogni) riga();
+  printf("%s in %.1f s, tentativi %.0f, fase %s, bacino %.2f\n", su && r ? "in piedi" : su ? "ricade" : "a terra", t1 - t0, u[2], NF[(int)u[0]], u[5]); return 0; }
