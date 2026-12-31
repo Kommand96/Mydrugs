@@ -18,7 +18,18 @@ Dopo ogni movimento Joi confronta ciò che aveva previsto con ciò che è succes
 simulato, cadute comprese. Il disaccordo fra le copie misura quanto sono incerte, e l'incertezza pesa come rischio.
 
 **Il cammino.** Prima non esisteva. Passi di 0,2 s con due piedi e 0,63 s con uno, lunghi fino a circa 25 cm: lento e prudente, come chi cammina in casa.
-Quaranta numeri del passo sono stati **tarati** con una strategia evolutiva su percorsi di sviluppo e poi congelati (`dati/cammino_tarato.json`).
+Quaranta numeri del passo sono stati **tarati** con una strategia evolutiva su percorsi di sviluppo (`dati/cammino_tarato.json`). Poi, provandola nella pagina, si è visto che spendeva troppo e si
+stancava in un minuto: due di quei numeri sono cambiati a mano su percorsi di sviluppo (il bacino scende di 1,9 cm invece di 3,1, quindi ginocchia più dritte; il piede si alza di 2,8 cm invece di 3,6).
+La potenza è scesa da 473 a 283 W.
+
+**La fatica della vita continua.** Il modello di fatica della 6.9.5 (3CC-r) è fatto per sforzi veri. In piedi senza fare nulla l'avrebbe detta esausta dopo cinque minuti, e coi glutei stanchi cade. Solo nel
+corpo libero, quindi, dello sforzo che serve a stare ferma conta la parte che spenderebbe una persona (10 watt su 62), e ai carichi bassi il recupero resta svelto. L'unico numero nuovo è **tarato** su un dato umano
+(un'ora al 5 % della forza massima ne toglie il 12 %: Sjøgaard e altri 1986) e ne ritrova un altro non usato (un'ora di sforzi intermittenti si regge fino al 14 %: Björkstén e Jonsson 1977). I movimenti registrati usano il modello di prima.
+
+**Se è stanca lo dice.** Prima di andare dove le si chiede, la rete stima il rischio di cadere con la stanchezza di quel momento. Se passa il 15 %, Joi risponde che ha le gambe stanche, riposa in piedi e parte quando il
+rischio è sceso sotto l'8 % (al massimo quattro minuti).
+
+**Chi viene prima se il computer è lento.** Prima il motore, poi gli occhi, poi lo schermo: se la scheda video manca o è lenta, la scena perde definizione e fotogrammi, e gli occhi guardano meno spesso, così il corpo resta a 100 cicli al secondo.
 
 ## Misure
 «Tarato» = scelto guardando il risultato. «Validato» = misurato una volta su semi mai usati (≥ 9000, oppure 900-904 per il cammino). Fra parentesi quadre gli intervalli al 95 %.

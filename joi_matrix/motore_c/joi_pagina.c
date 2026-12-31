@@ -189,7 +189,7 @@ static void pensa(void) {
 }
 // un passo di 10 ms del corpo libero. 0: è caduta; 1: va; 2: ha appena finito un movimento (vedi jv_esito)
 EMSCRIPTEN_KEEPALIVE int jv_passo(void) {
-  if (!libero) return 0; if (PE.attivo) pensa(); int vivo = joi_passo(S); mjData* d = joi_dati(S); if (EN) je_osserva(EN, d, 0.01); if (ferma_n < FERMA_A) quieta(d); if (!MV.attivo) return vivo;
+  if (!libero) return 0; if (PE.attivo) pensa(); int vivo = joi_passo(S); mjData* d = joi_dati(S); if (EN) { je_umana(EN, MV.attivo && MV.m.tipo ? (double)JE_CAMMINO_UMANO / JE_CAMMINO_SUO : 1); je_osserva(EN, d, 0.01); } if (ferma_n < FERMA_A) quieta(d); if (!MV.attivo) return vivo;
   double u[16]; jp_stato(PM, u); MV.dcm = fmax(MV.dcm, u[6]); const double* qr = jp_posa_voluta(PM); double z = 0; for (int i = 0; i < P.ntrk; i++) { int dof = P.trk[i]; if (dof < 6) continue; int a = M->jnt_qposadr[M->dof_jntid[dof]]; double c = d->qpos[a] - qr[a]; z += c * c; } MV.err += z / (P.ntrk - 6); MV.k++;
   double t = d->time - MV.t0; int fine = !vivo; if (MV.tipo ? u[0] == JF_FERMA && u[2] == 0 && t > 1 : u[11] <= 0) { if (++MV.tau > 25) fine = 1; } if (t > 90) fine = 1; if (!fine) return vivo;
   double e[JE_USCITE]; je_leggi(EN, e); MV.attivo = 0; double* v = MV.vero; v[0] = !vivo; v[1] = t; v[2] = MV.dcm; v[3] = 57.2958 * sqrt(MV.err / (MV.k + 1)); double T0 = EN0[0], T1 = conti[0] + e[0], dT = fmax(T1 - T0, 1e-3); v[4] = (conti[1] + e[1] * e[0] - EN0[1]) / dT; for (int r = 0; r < JE_REGIONI; r++) v[5 + r] = (conti[15 + r] + e[15 + r] * e[0] - EN0[15 + r]) / dT; v[12] = e[22]; MV.errore = PV ? jq_impara(PV, MV.qui, &MV.m, MV.fat, v) : 0; return vivo ? 2 : 0;

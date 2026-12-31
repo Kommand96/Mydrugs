@@ -30,7 +30,7 @@ int main(int n,char** v){
         else { double k=U(); T=F(.5,2.5); int gr=1+(int)(U()*15);                                    // quali parti si muovono: gambe, busto, braccio destro, sinistro
           for(int i=0;i<JM_N;i++){ int a=i<3?1:i<6?2:i<10?4:8; if(gr&a) meta[i]=U()<.25?0:F(LO[i],HI[i])*(k<.5?1:k); } if(U()<.4&&(gr&12)==12) for(int i=0;i<4;i++) meta[10+i]=meta[6+i]; }
         jp_posa(x,meta,T); }
-      double err=0,dc=0,t0=joi_dati(s)->time,umax=0,tau=0; int k=0; double u[16]; const double* qr;
+      je_umana(en,tipo?(double)JE_CAMMINO_UMANO/JE_CAMMINO_SUO:1); double err=0,dc=0,t0=joi_dati(s)->time,umax=0,tau=0; int k=0; double u[16]; const double* qr;
       for(;vivo&&k<3000;k++){ vivo=joi_passo(s); mjData* d=joi_dati(s); je_osserva(en,d,.01); jp_stato(x,u); dc=fmax(dc,u[6]); qr=jp_posa_voluta(x); double z=0; for(int i=0;i<p.ntrk;i++){ int dof=p.trk[i]; if(dof<6) continue; int j=m->dof_jntid[dof]; double a=d->qpos[m->jnt_qposadr[j]]-qr[m->jnt_qposadr[j]]; z+=a*a; } err+=z/(p.ntrk-6);
         double t=joi_dati(s)->time-t0; if(tipo?u[0]==JF_FERMA&&u[2]==0&&t>1:u[11]<=0){ if(++tau>25) break; } }
       je_leggi(en,w); double durata=joi_dati(s)->time-t0;

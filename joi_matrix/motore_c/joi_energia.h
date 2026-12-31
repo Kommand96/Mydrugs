@@ -31,7 +31,10 @@ void je_metti_fatica(JoiEnergia* e, const double* regioni);
 // 1) ferma[j] e' l'attivazione che il controllo spende per tenerla dritta e ferma; di quella conta solo la frazione `quota`, quanto spenderebbe una persona;
 // 2) ai carichi bassi il sangue passa e il recupero resta svelto:  r(a) = 1 + (r - 1) min(1, 0,02/a)^1,6.  L'esponente e' tarato su un numero (un'ora al 5% della forza
 //    massima ne toglie il 12%: Sjogaard e altri 1986) e ne ritrova un altro non usato (un'ora di sforzi intermittenti si regge fino al 14%: Bjorksten e Jonsson 1977).
+// 3) camminando il controllo spende 283 W dove una persona di quel peso, a quella velocita', ne spende circa 125 (Ralston 1958): la fatica conta quella parte (`umana`); i joule restano quelli veri.
 void je_continua(JoiEnergia* e, const double* ferma, double quota);
+void je_umana(JoiEnergia* e, double umana);      // 1: tutto lo sforzo stanca
+enum { JE_CAMMINO_UMANO = 125, JE_CAMMINO_SUO = 283 };
 int je_regione(const JoiEnergia* e, int j);
 #ifdef __cplusplus
 }

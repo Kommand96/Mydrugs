@@ -48,7 +48,7 @@ double mantenimento(double l) {
 
 struct JoiEnergia {
   const mjModel* m; const JoiParametri* p;
-  std::vector<double> massa, F0, MF, tetto, ferma; std::vector<int> reg, adr; bool continua = false;
+  std::vector<double> massa, F0, MF, tetto, ferma; std::vector<int> reg, adr; bool continua = false; double umana = 1;
   double massa_tot = 0, affatica = 1, recupera = 1;
   double t = 0, E = 0, U = 0, Wp = 0, Wn = 0, A = 0, Ereg[JE_REGIONI] = {0}, bacino = 0;
   double T = 0, lento = 0, medio = 0, ultima = -1e9, ritmo = 0; int alto = 0;   // ritmo delle contrazioni: non si azzera fra una lettura e l'altra
@@ -87,6 +87,7 @@ void je_continua(JoiEnergia* e, const double* ferma, double quota) {
   e->continua = ferma != nullptr; if (!ferma) return;
   e->ferma.resize(e->MF.size()); for (size_t j = 0; j < e->ferma.size(); j++) e->ferma[j] = (1 - quota) * ferma[j];
 }
+void je_umana(JoiEnergia* e, double umana) { e->umana = umana; }
 void je_osserva(JoiEnergia* e, const mjData* d, double dt) {
   const mjModel* m = e->m; const JoiParametri* p = e->p;
   constexpr double aST = 4 * 25 / 4.8, aFT = 153.0 / 12.0;   // Umberger: calore d'accorciamento
@@ -122,7 +123,7 @@ void je_osserva(JoiEnergia* e, const mjData* d, double dt) {
     // --- fatica a tre compartimenti: chi lavora (MA = attivazione) si affatica, chi e' affaticato recupera
     const Fatica& q = PAR[e->reg[j]];
     double r = aa < RILASCIATO ? q.r : 1.0;
-    if (e->continua) { aa = std::max(0.0, aa - e->ferma[j]); r = aa <= RILASCIATO ? q.r : 1 + (q.r - 1) * std::pow(RILASCIATO / aa, 1.6); }
+    if (e->continua) { aa = std::max(0.0, aa - e->ferma[j]) * e->umana; r = aa <= RILASCIATO ? q.r : 1 + (q.r - 1) * std::pow(RILASCIATO / aa, 1.6); }
     double R = q.R * r * e->recupera;
     e->MF[j] = std::min(0.99, std::max(0.0, e->MF[j] + dt * (q.F * e->affatica * aa - R * e->MF[j])));
     e->tetto[j] = 1 - e->MF[j];
