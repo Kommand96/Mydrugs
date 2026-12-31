@@ -286,7 +286,7 @@ const double* oc_stato(Occhi* o) {
 const float* oc_corteccia(Occhi* o) { return o->cort; }
 int oc_oggetti(Occhi* o, double* v) { int n = 0; for (const Cosa& c : o->cose) { double u[10] = {(double)c.classe, c.p[0], c.p[1], c.p[2], c.g, c.col[0], c.col[1], c.col[2], o->t - c.quando, c.fiducia}; memcpy(v + 10 * n++, u, sizeof u); } return n; }
 void oc_pesi(Occhi* o, const float* w, int n) { o->W.assign(w, w + n); }
-void oc_ritaglia(Occhi* o, double D) { for (int c = 0; c < 3; c++) { double a = 0; const float* I = &o->im[(size_t)(1 * NL + NL - 1) * NN * 4]; for (int i = 0; i < NN; i++) a += LMS[c][0] * I[4 * i] + LMS[c][1] * I[4 * i + 1] + LMS[c][2] * I[4 * i + 2]; o->Aad[c] = a / NN; } o->ritaglia(D); }
+void oc_ritaglia(Occhi* o, double D, double altezza, double dz) { for (int c = 0; c < 3; c++) { double a = 0; const float* I = &o->im[(size_t)(1 * NL + NL - 1) * NN * 4]; for (int i = 0; i < NN; i++) a += LMS[c][0] * I[4 * i] + LMS[c][1] * I[4 * i + 1] + LMS[c][2] * I[4 * i + 2]; o->Aad[c] = a / NN; } o->ritaglia(D); float* e = o->rit + NI - 6; e[1] = (float)altezza; e[2] = (float)dz; }
 const float* oc_ritaglio(Occhi* o, int* n) { if (n) *n = NI; return o->rit; }
 void oc_dimentica(Occhi* o) { o->cose.clear(); o->visti.clear(); }
 double oc_prova_pupilla(double L, double gradi, double eta, int due) { return pupilla_ferma(L, PI / 4 * gradi * gradi, eta, due); }

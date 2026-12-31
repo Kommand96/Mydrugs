@@ -21,7 +21,7 @@ onmessage = async ev => {
       const im = m.im; r.ms = performance.now() - t0; lavoro += r.ms; fotogrammi++; r.medio = lavoro / fotogrammi; r.resa = im; postMessage(r, im ? [im.buffer] : []);
     } else if (m.cmd === 'ritaglia') {      // per l'addestramento: ciò che la rete vedrebbe con questa distanza
       const A = m.im, W = N * L; imm = M._oc_immagini(O); for (let l = 0; l < L; l++) for (let y = 0; y < N; y++) { const s = 4 * ((N + y) * W + l * N); M.HEAPF32.set(A.subarray(s, s + 4 * N), (imm >> 2) + 4 * ((L + l) * N * N + y * N)); }
-      M._oc_ritaglia(O, m.D); const p = M._oc_ritaglio(O, 0) >> 2; postMessage({ tipo: 'prova', v: M.HEAPF32.slice(p, p + 3462), resa: A }, [A.buffer]);
+      M._oc_ritaglia(O, m.D, m.altezza, m.dz); const p = M._oc_ritaglio(O, 0) >> 2; postMessage({ tipo: 'prova', v: M.HEAPF32.slice(p, p + 3462), resa: A }, [A.buffer]);
     } else if (m.cmd === 'guarda') { M.HEAPF64.set(m.punto, pD >> 3); M._oc_guarda(O, pD, m.forza, m.secondi);
     } else if (m.cmd === 'ferma') { M._oc_ferma(O, m.si ? 1 : 0);
     } else if (m.cmd === 'dimentica') { M._oc_dimentica(O);

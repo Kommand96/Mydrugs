@@ -295,11 +295,11 @@ JoiPmc* jp_crea(const mjModel* m, const JoiParametri* p, JoiMotore* s) {
   x->ridotto.resize(nv); x->coef.resize(nv); x->P.resize(3 * nv); x->W.resize(3 * nv); x->A.resize(54 * N); x->b.resize(54); x->q.resize(m->nq); x->qd.resize(nv); x->qprec.resize(m->nq); x->qdprec.resize(nv); x->qa.resize(nv);
   x->peso.assign(nv, 1); x->pesi.assign(nv, 1); for (int i = 0; i < 3; i++) x->peso[i] = 0;
   const char* n[2][3] = {{"calcn_r", "toes_r", "thirdmc_r"}, {"calcn_l", "toes_l", "thirdmc_l"}}; for (int l = 0; l < 2; l++) { x->calcn[l] = x->B(n[l][0]); x->toes[l] = x->B(n[l][1]); x->mano[l] = x->B(n[l][2]); } x->torso = x->B("torso"); x->pelvi = x->B("pelvis"); x->massa = m->body_subtreemass[0];
-  jp_avvia(x, m->key_qpos); return x;
+  jp_parti(x, m->key_qpos); return x;
 }
 void jp_libera(JoiPmc* x) { mj_deleteData(x->k); delete x; }
 double* jp_par(JoiPmc* x) { return x->par; }
-void jp_avvia(JoiPmc* x, const double* q0) {
+void jp_parti(JoiPmc* x, const double* q0) {
   const mjModel* m = x->m; mju_copy(x->q.data(), m->key_qpos, m->nq); x->dipendenti(x->q.data()); x->cin(x->q.data()); mjData* k = x->k;    // le misure del corpo in posa di riposo
   for (int l = 0; l < 2; l++) { double v[3]; mju_copy(x->R0[l], k->xmat + 9 * x->calcn[l], 9); mju_copy(x->Rt[l], k->xmat + 9 * x->toes[l], 9); mju_sub3(v, k->xpos + 3 * x->toes[l], k->xpos + 3 * x->calcn[l]); mju_mulMatTVec3(x->ball[l], x->R0[l], v); mju_copy3(x->piede0[l], k->xpos + 3 * x->calcn[l]); mju_copy3(x->mano0[l], k->xpos + 3 * x->mano[l]); mju_copy3(x->pie[l], x->piede0[l]); x->yaw[l] = 0; }
   mju_copy(x->torso0, k->xmat + 9 * x->torso, 9); mju_copy(x->pelvi0, k->xmat + 9 * x->pelvi, 9); mju_copy3(x->com0, k->subtree_com); x->terra = x->piede0[0][2]; x->oc = {0, x->com0[1] - x->piede0[0][1]};

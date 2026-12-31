@@ -14,7 +14,7 @@ int main(int n,char** v){
   char f[400]; sprintf(f,"%s/joi_cmc.mjb",v[1]); mjModel* m=mj_loadModel(f,0); JoiParametri p; sprintf(f,"%s/parametri.bin",v[1]); joi_carica_parametri(f,&p); JoiMotore* s=joi_motore_crea(m,&p); JoiPmc* x=jp_crea(m,&p,s); JoiEpisodio e; memset(&e,0,sizeof e); e.n=2;e.dt=1;e.nq=m->nq;e.nv=m->nv;e.Q=calloc(2*m->nq,8);e.QD=calloc(2*m->nv,8);e.QDD=calloc(2*m->nv,8); double* q0=calloc(m->nq,8); mju_copy(q0,jp_posa_voluta(x),m->nq); JoiEnergia* en=NULL; int torso=p.torso;
   FILE* o=fopen(v[4],"a"); int da=atoi(v[2]),quante=atoi(v[3]);
   for(int se=da;se<da+quante;se++){ st=(unsigned long long)se*7919+12345; for(int i=0;i<4;i++) U();
-    joi_guida(s,NULL,NULL); mju_copy(e.Q,q0,m->nq); mju_copy(e.Q+m->nq,q0,m->nq); e.durata=1e9; joi_avvia(s,&e); jp_avvia(x,q0); if(!en) en=je_crea(m,&p,joi_dati(s)); double fa[JE_REGIONI]={0}; if(U()<.5) for(int r=0;r<JE_REGIONI;r++) fa[r]=F(0,.6)*(U()<.6); je_metti_fatica(en,fa); joi_tetto(s,je_tetto(en)); je_azzera_conti(en);
+    joi_guida(s,NULL,NULL); mju_copy(e.Q,q0,m->nq); mju_copy(e.Q+m->nq,q0,m->nq); e.durata=1e9; joi_avvia(s,&e); jp_parti(x,q0); if(!en) en=je_crea(m,&p,joi_dati(s)); double fa[JE_REGIONI]={0}; if(U()<.5) for(int r=0;r<JE_REGIONI;r++) fa[r]=F(0,.6)*(U()<.6); je_metti_fatica(en,fa); joi_tetto(s,je_tetto(en)); je_azzera_conti(en);
     double qui[JM_N]={0}; int vivo=1; for(int i=0;i<40&&vivo;i++){ vivo=joi_passo(s); je_osserva(en,joi_dati(s),.01); }
     for(int g=0;g<9&&vivo;g++){
       double w[JE_USCITE],w0[JE_USCITE],meta[JM_N],T=0,L=0,gi=0,td=.2,tp=.6; int passi=0,tipo; je_leggi(en,w0); je_azzera_conti(en); memcpy(meta,qui,sizeof meta);

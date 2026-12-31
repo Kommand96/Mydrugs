@@ -22,7 +22,7 @@ int main(int n,char** v){
 #endif
  const char* D=n>1?v[1]:"/dev/shm/corpo_dati"; int vedi=n>2?atoi(v[2]):0; char f[400]; sprintf(f,"%s/joi_cmc.mjb",D); mjModel* m=mj_loadModel(f,0); if(getenv("JOI_TOLF")) m->opt.tolerance=atof(getenv("JOI_TOLF")); if(getenv("JOI_LSI")) m->opt.ls_iterations=atoi(getenv("JOI_LSI")); if(getenv("JOI_NOIS")) m->opt.disableflags|=mjDSBL_ISLAND; if(getenv("JOI_NOSENS")) m->opt.disableflags|=mjDSBL_SENSOR; JoiParametri p; sprintf(f,"%s/parametri.bin",D); joi_carica_parametri(f,&p); JoiMotore* s=joi_motore_crea(m,&p); JoiPmc* x=jp_crea(m,&p,s); JoiEpisodio e; memset(&e,0,sizeof e); e.n=2;e.dt=1;e.nq=m->nq;e.nv=m->nv;e.Q=calloc(2*m->nq,8);e.QD=calloc(2*m->nv,8);e.QDD=calloc(2*m->nv,8); double* q0=calloc(m->nq,8); mju_copy(q0,jp_posa_voluta(x),m->nq); JoiEnergia* en=NULL;
   double t=0,sp[4]={0}; char c[32],riga[1000]; double somma_ms=0; int vivo=1,passi_t=0; double ms[60000]; int nms=0;
-#define AVVIA { joi_guida(s,NULL,NULL); mju_copy(e.Q,q0,m->nq); mju_copy(e.Q+m->nq,q0,m->nq); e.durata=1e9; joi_avvia(s,&e); jp_avvia(x,q0); if(!en) en=je_crea(m,&p,joi_dati(s)); je_azzera_conti(en); t=0; vivo=1; nms=0; memset(sp,0,sizeof sp); }
+#define AVVIA { joi_guida(s,NULL,NULL); mju_copy(e.Q,q0,m->nq); mju_copy(e.Q+m->nq,q0,m->nq); e.durata=1e9; joi_avvia(s,&e); jp_parti(x,q0); if(!en) en=je_crea(m,&p,joi_dati(s)); je_azzera_conti(en); t=0; vivo=1; nms=0; memset(sp,0,sizeof sp); }
   AVVIA
 #ifdef JOI_CAMPIONI
  campiona();

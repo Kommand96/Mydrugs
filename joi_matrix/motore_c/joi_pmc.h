@@ -13,7 +13,7 @@ enum { JM_LATO, JM_AVANTI, JM_GIU, JM_BUSTO_AVANTI, JM_BUSTO_LATO, JM_BUSTO_GIRO
 enum { JF_FERMA, JF_SPOSTA, JF_PASSO, JF_CHIUDI, JF_PRONTA };
 JoiPmc* jp_crea(const mjModel* m, const JoiParametri* p, JoiMotore* s);
 void jp_libera(JoiPmc* x);
-void jp_avvia(JoiPmc* x, const double* q0);              // il corpo è appena stato messo in q0, fermo: da qui guida il PMC
+void jp_parti(JoiPmc* x, const double* q0);              // il corpo è appena stato messo in q0, fermo: da qui guida il PMC
 double* jp_par(JoiPmc* x);
 void jp_cammina(JoiPmc* x, int n, double lungo, double gira);           // n passi uguali, l'ultimo pareggia i piedi
 int  jp_vai(JoiPmc* x, double px, double py, double lungo, double gira_max);   // fino a un punto della stanza; ritorna i passi previsti

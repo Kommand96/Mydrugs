@@ -13,7 +13,7 @@ class JoiVista {
   /** disegna le otto immagini con gli occhi dove stanno adesso */
   disegna() {
     const gl = this.gl, N = this.N; gl.bindFramebuffer(gl.FRAMEBUFFER, this.fb); gl.enable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE); gl.disable(gl.BLEND); gl.viewport(0, 0, this.W, this.H); gl.clearBufferfv(gl.COLOR, 0, [0, 0, 0, 50]); gl.clearDepth(1); gl.clear(gl.DEPTH_BUFFER_BIT); gl.enable(gl.SCISSOR_TEST);
-    for (let e = 0; e < 2; e++) { const u = this.occhi.slice(12 * e, 12 * e + 12), p = u.slice(0, 3), f = u.slice(9, 12), su = u.slice(6, 9); this.palpebre = this.occhi[26];
+    for (let e = this.soloSinistro ? 1 : 0; e < 2; e++) { const u = this.occhi.slice(12 * e, 12 * e + 12), p = u.slice(0, 3), f = u.slice(9, 12), su = u.slice(6, 9); this.palpebre = this.occhi[26];
       for (let l = 0; l < this.NL; l++) { const VP = mm4(prospettiva(this.campi[l] * Math.PI / 180, 1, .03, 25), guardaDa(p, [p[0] + f[0], p[1] + f[1], p[2] + f[2]], su)); gl.viewport(l * N, e * N, N, N); gl.scissor(l * N, e * N, N, N); this.stanza.disegna(VP, p, null); if (this.corpo) this.corpo(VP, p, l); } }
     gl.disable(gl.SCISSOR_TEST);
   }

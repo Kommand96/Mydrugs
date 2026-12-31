@@ -30,7 +30,7 @@ const double* oc_stato(Occhi* o);
 const float* oc_corteccia(Occhi* o);       // [anelli][settori][canali]: acceso, spento, rosso-verde, verde-rosso, blu-giallo, giallo-blu, 4 orientamenti, movimento
 int oc_oggetti(Occhi* o, double* v);       // ricordo di ciò che ha visto: per ognuno classe, x, y, z, grandezza (m), colore L M S, secondi da quando l'ha visto, fiducia (10 numeri)
 void oc_pesi(Occhi* o, const float* w, int n);      // rete che riconosce le cose
-void oc_ritaglia(Occhi* o, double distanza);
+void oc_ritaglia(Occhi* o, double distanza, double altezza, double dz);      // per l'addestramento
 const float* oc_ritaglio(Occhi* o, int* n); // ciò che la rete vede dell'oggetto guardato (per l'addestramento)
 void oc_dimentica(Occhi* o);
 // per la verifica con le misure umane
