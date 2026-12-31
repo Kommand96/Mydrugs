@@ -22,15 +22,19 @@ Quaranta numeri del passo sono stati **tarati** con una strategia evolutiva su p
 stancava in un minuto: due di quei numeri sono cambiati a mano su percorsi di sviluppo (il bacino scende di 1,9 cm invece di 3,1, quindi ginocchia più dritte; il piede si alza di 2,8 cm invece di 3,6).
 La potenza è scesa da 473 a 283 W.
 
-**Perché cadeva camminando.** Nella prima versione cadeva in circa una camminata su otto, quando gliene si chiedevano più d'una di seguito. Seguendo gli ultimi secondi prima di ogni caduta si sono trovate due cause. Il passo troppo
-lungo: fra 14 e 20 cm nessuna caduta su 89, sopra i 24 cm il 29 %. E un salto nel piano: arrivata a più di 10 cm dalla meta, aggiungeva passi mentre si stava già fermando, e il punto d'equilibrio voluto si spostava di 8 cm in un centesimo di
-secondo. Ora si ferma, e se manca ancora strada riparte da ferma. Allargare i piedi, provato, non aiuta.
+**Perché cadeva camminando.** Quando le si chiedevano più camminate di seguito, la prima versione cadeva in circa una su dieci. Seguendo passo per passo gli ultimi secondi prima delle cadute sono venute fuori tre cose:
+* *il piede d'appoggio ruotava in fuori.* Appena caricato girava sotto il peso, i talloni si avvicinavano, le gambe si incrociavano e due o tre passi dopo cadeva. Per il controllo tenere ferma l'anca d'appoggio contava troppo poco: ora conta quattro volte
+  tanto, e i passi incrociati sono 0 su 854 contro 15 su 849 (semi di sviluppo 7750-7771). È la causa principale;
+* *il piano saltava all'arrivo.* A più di 10 cm dalla meta aggiungeva passi mentre si stava già fermando, e il punto d'equilibrio voluto si spostava di 8 cm in un centesimo di secondo. Ora si ferma, e se manca strada riparte da ferma. Visto in una caduta sola;
+* *il passo troppo lungo.* Nei dati raccolti prima di queste correzioni: nessuna caduta su 89 camminate con passi fra 14 e 20 cm, il 29 % sopra i 24 cm.
+
+Provati e scartati: piedi più larghi (nessun vantaggio, più energia), piede in volo che scansa quello a terra (peggio), anca ancora più rigida (peggio).
 
 **La fatica della vita continua.** Il modello di fatica della 6.9.5 (3CC-r) è fatto per sforzi veri. In piedi senza fare nulla l'avrebbe detta esausta dopo cinque minuti, e coi glutei stanchi cade. Solo nel
 corpo libero, quindi, conta solo la parte di sforzo che farebbe una persona (10 watt su 62 da ferma, 125 su 283 camminando: il controllo tiene il corpo troppo rigido), e ai carichi bassi il recupero resta svelto. L'unico numero nuovo è **tarato** su un dato umano
 (un'ora al 5 % della forza massima ne toglie il 12 %: Sjøgaard e altri 1986) e ne ritrova un altro non usato (un'ora di sforzi intermittenti si regge fino al 14 %: Björkstén e Jonsson 1977). I movimenti registrati usano il modello di prima.
 
-**La rete sceglie anche il passo.** Prima di partire prova sedici modi di fare la strada (passi da 14 a 26 cm, giri da 0,12 a 0,25 radianti a passo), prevede per ognuno il rischio di cadere e tiene il migliore.
+**La rete sceglie anche il passo.** Prima di partire prova sedici modi di fare la strada (passi da 14 a 23 cm, giri da 0,12 a 0,25 radianti a passo), prevede per ognuno il rischio di cadere e tiene il migliore.
 
 **Se è stanca lo dice.** Il rischio tiene conto della stanchezza di quel momento. Se passa il 15 %, Joi risponde che ha le gambe stanche, riposa in piedi e parte quando il
 rischio è sceso sotto l'8 % (al massimo quattro minuti).

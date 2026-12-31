@@ -179,7 +179,7 @@ static double rischio_passo(double strada, double giro, double L, double g, cons
   return 1 - vivo;
 }
 EMSCRIPTEN_KEEPALIVE double jv_rischio(double strada, double giro) {
-  PASSO_LUNGO = .22; PASSO_GIRA = .2; if (!libero || !PV || !EN) return 0; static const double LL[4] = {.14, .18, .22, .26}, GG[4] = {.12, .16, .2, .25}; double e[JE_USCITE], best = 1e9, ri = 0; je_leggi(EN, e); giro = fabs(giro);
+  PASSO_LUNGO = .22; PASSO_GIRA = .2; if (!libero || !PV || !EN) return 0; static const double LL[4] = {.14, .17, .20, .23}, GG[4] = {.12, .16, .2, .25}; double e[JE_USCITE], best = 1e9, ri = 0; je_leggi(EN, e); giro = fabs(giro);
   for (int a = 0; a < 4; a++) for (int b = 0; b < 4; b++) { int n; double r = rischio_passo(strada, giro, LL[a], GG[b], e + 8, &n), c = r + .003 * n; if (c < best) { best = c; ri = r; PASSO_LUNGO = LL[a]; PASSO_GIRA = GG[b]; } }
   return ri;
 }
