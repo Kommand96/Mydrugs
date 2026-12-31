@@ -11,7 +11,7 @@ amb = {}
 if F != '-':
     d = json.load(open(F)); x = d[quale]; amb = {k: f'{v:.5g}' for k, v in zip(d['nomi'], x) if not k.isdigit()}; amb['PARS'] = ','.join(f'{k}={v:.5g}' for k, v in zip(d['nomi'], x) if k.isdigit())
 def corri(p):
-    e = dict(os.environ, GIRO=f'{p[1]:.2f}', **{k: str(v) for k, v in amb.items()}); o = subprocess.run(['/dev/shm/tmp/pista', p[0]], capture_output=True, text=True, env=e).stdout.split(); return [float(v) for v in o]
+    e = dict(os.environ, GIRO=f'{p[1]:.2f}', **{k: str(v) for k, v in amb.items()}); o = subprocess.run(['/dev/shm/tmp/pista', p[0]], capture_output=True, text=True, env=e); return [float(v) for v in o.stdout.split()] + [o.stderr.strip()]
 if __name__ == '__main__':
     with ThreadPoolExecutor(K) as ex: R = []; [(R.append(q), print(p[0], p[1].__round__(2), q, flush=True)) for p, q in zip(P, ex.map(corri, P))]
     ok = sum(int(q[1]) for q in R); print(f'{quale} seme {S}: in piedi {ok}/{N}; cadono: ' + '; '.join(p[0] for p, q in zip(P, R) if not q[1]))

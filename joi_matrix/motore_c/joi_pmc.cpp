@@ -136,6 +136,7 @@ struct JoiPmc {
       double a[3], ny; arrivo(st, pp, y, s_, a, ny); mju_copy3(pp, a); y = ny; st = 1 - st;
     }
     if (!coda.empty()) coda.push_back({0, 0});
+    else if (fase == JF_PASSO) { V2 r_ = gira(-ya, V2{arr[0] - pie[x][0], arr[1] - pie[x][1]}); if (fabs(r_.y) > .03) coda.push_back({0, 0}); }      // arrivata con un piede avanti: prima di fermarsi li pareggia
   }
   void misura_piede(const double* q_, int l, double* o) {          // posizione, direzione e inclinazione del piede in una posa
     cin(q_); mju_copy3(o, k->xpos + 3 * calcn[l]); double R[9]; mju_mulMatMatT(R, k->xmat + 9 * calcn[l], R0[l], 3, 3, 3); o[3] = yaw[l] + angolo(atan2(R[3], R[0]) - yaw[l]); double Z[9], M[9]; Rz(o[3], Z); mju_mulMatTMat(M, Z, R, 3, 3, 3); o[4] = atan2(M[7], M[8]);
