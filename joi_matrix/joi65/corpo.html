@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <title>Joi — il corpo in movimento</title>
-<!-- Joi 6.5 — GPL-3.0. Il corpo di Joi (MuJoCo 3.17, 416 muscoli) mosso dal maestro CMC e dai riflessi
-     spinali in WebAssembly, in un Web Worker. La pelle e i capelli sono le due «skin» di MuJoCo, deformate
+<!-- Joi 6.5, 6.9.7 — GPL-3.0. Il corpo di Joi (MuJoCo 3.17, 416 muscoli) mosso dal PMC (la pianificazione), dal maestro CMC
+     (i muscoli) e dai riflessi spinali in WebAssembly, in un Web Worker. Sta in una stanza simulata, che vede con due occhi simulati. La pelle e i capelli sono le due «skin» di MuJoCo, deformate
      sulla scheda video con la stessa formula di mjv_updateActiveSkin. Gira dentro la pagina di Joi
      (iframe): i dati li dà la pagina madre (parent.Joi65). -->
 <style>
@@ -17,7 +17,7 @@
   #pannello button { margin: 3px 3px 0 0; background: #2a2f38; color: #e6e9ee; border: 1px solid #3b4250;
                      border-radius: 5px; padding: 3px 8px; cursor: pointer; font: inherit; }
   #pannello button:disabled { opacity: .45; cursor: default; }
-  #pannello button.attivo { border-color: #d3a06c; }
+  #pannello button.attivo, #pannello button.scelto { border-color: #d3a06c; }
   .gruppo { margin-top: 6px; color: #8d96a3; font-size: 12px; }
   #stato { color: #8fd18f; margin-top: 6px; white-space: pre-line; }
   #misure { margin-top: 6px; font-family: ui-monospace, monospace; font-size: 11.5px; color: #c9ced6; white-space: pre-line; }
@@ -29,24 +29,31 @@
   #segni table { width: 100%; border-collapse: collapse; } #segni td { padding: 1px 0; } #segni td:last-child { text-align: right; font-variant-numeric: tabular-nums; }
   #segni .f { height: 5px; background: #2a2f38; border-radius: 3px; overflow: hidden; } #segni .f div { height: 100%; background: #7fb685; }
   #nota { margin-top: 6px; color: #aeb5c0; font-size: 11.5px; }
+  /* 6.9.7: che cosa vedono gli occhi */
+  #vede { position: absolute; right: 8px; bottom: 8px; width: 214px; background: rgba(18,20,24,.84); padding: 8px 11px; border-radius: 8px; font-size: 12px; } #vede h2 { font-size: 13px; margin: 0 0 4px; } #vede canvas { width: 100%; display: block; border-radius: 6px; background: #000; } #vede p { margin: 4px 0 0; color: #aeb5c0; font-size: 11.5px; min-height: 48px; }
   /* 6.9.5: la chat, che la scheda copre */
-  #parla { position: absolute; left: 400px; right: 8px; bottom: 8px; max-width: 620px; margin: 0 auto; }
+  #parla { position: absolute; left: 400px; right: 252px; bottom: 8px; max-width: 620px; margin: 0 auto; }
   #detti { max-height: 30vh; overflow-y: auto; display: flex; flex-direction: column; gap: 4px; margin-bottom: 6px; }
   #detti div { background: rgba(18,20,24,.88); border-radius: 8px; padding: 5px 10px; font-size: 13.5px; white-space: pre-wrap; align-self: flex-start; max-width: 88%; }
   #detti .user { align-self: flex-end; background: rgba(122,74,42,.92); } #detti .sys { color: #8d96a3; font-size: 11.5px; }
   #parla form { display: flex; gap: 6px; } #scrivi { flex: 1; min-width: 0; background: #1b1e24; color: #e6e9ee; border: 1px solid #3b4250; border-radius: 8px; padding: 8px 10px; font: inherit; font-size: 14px; }
   #parla button { background: #7a4a2a; color: #fff; border: 0; border-radius: 8px; padding: 0 14px; font: inherit; cursor: pointer; }
-  @media (max-width: 760px) { #pannello { max-width: calc(100vw - 196px); max-height: 38%; box-sizing: border-box; font-size: 12px; } #pannello p, #misure, #muscoli { display: none; } #segni { width: 144px; font-size: 10.5px; } #parla { left: 8px; } #detti { max-height: 24vh; } }
+  @media (max-width: 760px) { #pannello { max-width: calc(100vw - 196px); max-height: 38%; box-sizing: border-box; font-size: 12px; } #pannello p, #misure, #muscoli { display: none; } #segni { width: 144px; font-size: 10.5px; } #vede { width: 120px; bottom: 60px; padding: 6px; } #vede p { display: none; } #parla { left: 8px; right: 8px; } #detti { max-height: 24vh; } }
 </style>
 </head>
 <body>
 <canvas id="tela"></canvas>
 <div id="pannello">
   <h2>Il corpo di Joi in movimento</h2>
-  <p>416 muscoli, 123 articolazioni. Ogni 10 ms il maestro CMC sceglie le eccitazioni dei muscoli; i riflessi
-     spinali (500 Hz, 20 ms di ritardo) correggono fra un comando e l'altro. La fisica è MuJoCo, qui in WebAssembly.</p>
+  <p>416 muscoli, 123 articolazioni. Il PMC decide che cosa fare: immagina molti movimenti, una rete neurale prevede come andrebbero e si sceglie quello che serve.
+     Cento volte al secondo il maestro CMC trasforma il piano in eccitazioni dei muscoli; i riflessi spinali (500 Hz, 20 ms di ritardo) correggono fra un comando e l'altro. La fisica è MuJoCo, qui in WebAssembly.</p>
   <p>La simulazione usa il modello fisico completo (joi_cmc.mjb: il corpo di corpo/joi_corpo.xml con mesh, texture e skin, più gli attuatori del maestro), lo stesso del test cieco.</p>
-  <p>Trascina per girare intorno, rotella per avvicinarti.</p>
+  <p>Trascina per girare intorno, rotella per avvicinarti. La palla si può trascinare; doppio clic sul pavimento o su una cosa: Joi ci va.</p>
+  <div class="gruppo">Da sola (guida il PMC)</div>
+  <div id="sola"></div>
+  <div id="pmc" style="color:#aeb5c0;font-size:11.5px;margin-top:4px;white-space:pre-line"></div>
+  <div class="gruppo">Luce della stanza</div>
+  <div id="luce"></div>
   <div class="gruppo">Movimenti (gli episodi del test cieco)</div>
   <div id="movimenti"></div>
   <div class="gruppo">Serie (si ferma da sola quando è stanca)</div>
@@ -58,6 +65,7 @@
   <div id="muscoli"></div>
 </div>
 <div id="segni"><h2>Il corpo fisiologico</h2><div id="vitali">si sta accendendo…</div><div id="nota"></div></div>
+<div id="vede"><h2>Che cosa vede</h2><canvas id="visto" width="256" height="128"></canvas><p id="guarda">gli occhi si stanno accendendo…</p></div>
 <div id="parla"><div id="detti" aria-live="polite"></div><form><input id="scrivi" type="text" autocomplete="off" placeholder="Scrivi a Joi…" aria-label="Scrivi a Joi"><button type="submit">Invia</button></form></div>
 <script>
 'use strict';
@@ -134,7 +142,7 @@ void main() {
   gl_Position = uVP * vec4(p, 1.0);
 }`;
 const OMBRA_GLSL = `
-uniform highp sampler2DShadow uOmbra; uniform mat4 uLuceVP; uniform vec3 uLuce;
+uniform highp sampler2DShadow uOmbra; uniform mat4 uLuceVP;
 float ombra(vec3 p, vec3 n) {
   vec4 h = uLuceVP * vec4(p + n * 0.006, 1.0);
   vec3 s = h.xyz / h.w * 0.5 + 0.5;
@@ -143,12 +151,16 @@ float ombra(vec3 p, vec3 n) {
   for (int i = -1; i <= 1; i++) for (int j = -1; j <= 1; j++) o += texture(uOmbra, vec3(s.xy + vec2(i, j) * d * 1.5, s.z - 0.0015));
   return o / 9.0;
 }`;
-// pelle: diffusione «avvolta» (approssimazione della diffusione sottocutanea), GGX, cielo emisferico.
-// È una resa semplificata del corpo intero, non tarata su Cycles (la versione tarata è la scheda Aspetto).
+/*@@occhi697/js/stanza697.js@@*/
+/*@@occhi697/js/vista697.js@@*/
+/*@@movimento697/js/strada697.js@@*/
+// pelle: diffusione «avvolta» (approssimazione della diffusione sottocutanea) e GGX, alla luce della stanza (finestra, lampada, luce che rimbalza).
+// La stessa pelle, in cd/m², la vedono gli occhi di Joi quando abbassa lo sguardo. È una resa semplificata del corpo intero, non tarata su Cycles (la versione tarata è la scheda Aspetto).
 const FS_PELLE = `#version 300 es
 precision highp float;
 in vec3 vP; in vec3 vN; in vec2 vT;
-uniform sampler2D uTex; uniform vec3 uCam; uniform int uCapelli; uniform vec3 uTinta;
+uniform sampler2D uTex; uniform vec3 uCam; uniform int uCapelli; uniform vec3 uTinta; uniform float uVicino; uniform int uOmbreDa; uniform vec3 uCieloC;
+${JoiStanza.LUCE_GLSL}
 ${OMBRA_GLSL}
 out vec4 o;
 float ggx(vec3 N, vec3 V, vec3 L, float a) {
@@ -157,38 +169,19 @@ float ggx(vec3 N, vec3 V, vec3 L, float a) {
   return a2 / (3.14159 * d * d) * nl / (nl * (1.0 - k) + k) / (nv * (1.0 - k) + k) * (0.028 + 0.972 * pow(1.0 - vh, 5.0)) / 4.0;
 }
 void main() {
+  if (uVicino > 0.0 && distance(vP, uCam) < uVicino) discard;      // gli occhi non vedono il viso da dentro
   vec3 alb = texture(uTex, vT).rgb; if (uCapelli == 0) alb *= uTinta;   // 6.9.5: il colore del sangue nella pelle
-  vec3 N = normalize(vN); if (!gl_FrontFacing) N = -N;
-  vec3 V = normalize(uCam - vP), L = normalize(uLuce);
-  float sh = ombra(vP, N);
-  float w = uCapelli == 1 ? 0.15 : 0.35;
-  float nl = dot(N, L);
-  vec3 dif = vec3(clamp((nl + w) / (1.0 + w), 0.0, 1.0)) * vec3(1.0, 0.97, 0.92) * 2.6 * mix(0.25, 1.0, sh);
+  vec3 N = normalize(vN); if (!gl_FrontFacing) N = -N; vec3 V = normalize(uCam - vP);
+  float w = uCapelli == 1 ? 0.15 : 0.35, sh = uOmbreDa > 0 ? ombra(vP, N) : 1.0, sF = uOmbreDa == 1 ? mix(0.25, 1.0, sh) : 1.0, sL = uOmbreDa == 2 ? mix(0.25, 1.0, sh) : 1.0;
+  vec3 LF = normalize(uFin.xyz - vP), dL = uLampP - vP; float r2 = max(dot(dL, dL), 0.04); vec3 LL = normalize(dL);
+  float nF = dot(N, LF), nL = dot(N, LL), aL = (0.35 + 0.65 * smoothstep(0.25, 0.75, abs(LL.z))) / (4.0 * 3.14159 * r2);
+  vec3 dF = uCielo * finestra(vP, normalize(N + w * LF)) / 3.14159 * smoothstep(-w, 0.25, nF) * sF, dA = uLamp * aL * (clamp((nL + w) / (1.0 + w), 0.0, 1.0) * 0.55 + 0.05) / 3.14159 * sL;
   // rosso che filtra nella penombra (la luce rossa va più a fondo nella pelle)
-  if (uCapelli == 0) dif *= mix(vec3(1.0), vec3(1.10, 0.93, 0.88), smoothstep(0.35, 0.0, abs(nl)) * 0.6);
-  vec3 F = normalize(vec3(0.8, -0.5, 0.35)), R = normalize(vec3(0.2, 0.9, 0.6));
-  dif += vec3(0.55, 0.6, 0.7) * max(dot(N, F), 0.0) * 0.55 + vec3(0.9, 0.85, 0.8) * max(dot(N, R), 0.0) * 0.45;
-  dif += mix(vec3(0.16, 0.14, 0.12), vec3(0.32, 0.36, 0.42), N.z * 0.5 + 0.5);
-  float rug = uCapelli == 1 ? 0.35 : 0.55;
-  vec3 spec = vec3(1.0, 0.97, 0.92) * 2.6 * ggx(N, V, L, rug * rug) * sh * (uCapelli == 1 ? 0.6 : 1.0);
-  o = vec4(alb * dif + spec, 1.0);
-}`;
-const VS_PAV = `#version 300 es
-layout(location=0) in vec2 aP; uniform mat4 uVP; out vec3 vP;
-void main() { vP = vec3(aP, 0.0); gl_Position = uVP * vec4(vP, 1.0); }`;
-const FS_PAV = `#version 300 es
-precision highp float;
-in vec3 vP; uniform vec3 uCam;
-${OMBRA_GLSL}
-out vec4 o;
-void main() {
-  vec2 c = floor(vP.xy / 0.5); float sc = mod(c.x + c.y, 2.0);
-  vec3 alb = mix(vec3(0.20, 0.21, 0.23), vec3(0.25, 0.26, 0.28), sc);
-  float sh = ombra(vP, vec3(0.0, 0.0, 1.0));
-  float nl = max(normalize(uLuce).z, 0.0);
-  vec3 L = alb * (vec3(1.0, 0.97, 0.92) * 2.6 * nl * mix(0.3, 1.0, sh) + vec3(0.32, 0.36, 0.42));
-  float nebbia = smoothstep(4.0, 12.0, length(vP.xy - uCam.xy));
-  o = vec4(mix(L, vec3(0.078, 0.086, 0.10), nebbia), 1.0);
+  if (uCapelli == 0) { vec3 ro = vec3(1.10, 0.93, 0.88); dF *= mix(vec3(1.0), ro, smoothstep(0.35, 0.0, abs(nF)) * 0.6); dA *= mix(vec3(1.0), ro, smoothstep(0.35, 0.0, abs(nL)) * 0.6); }
+  vec3 dif = dF + dA + uAmb * mix(vec3(0.72, 0.66, 0.60), vec3(1.15), N.z * 0.5 + 0.5);
+  float rug = uCapelli == 1 ? 0.35 : 0.55; vec3 spec = (uCielo * finestra(vP, LF) * ggx(N, V, LF, rug * rug) * sF + uLamp * aL * 0.6 * ggx(N, V, LL, rug * rug) * sL) * (uCapelli == 1 ? 0.6 : 1.0);
+  vec3 L = alb * dif + spec; if (isnan(L.r + L.g + L.b) || isinf(L.r + L.g + L.b)) L = alb * uAmb;
+  if (uTuttaScala > 0.0) { vec3 x = L * uTuttaScala; x = x * (2.51 * x + 0.03) / (x * (2.43 * x + 0.59) + 0.14); o = vec4(pow(clamp(x, 0.0, 1.0), vec3(1.0 / 2.2)), 1.0); } else o = vec4(L, distance(uCam, vP));
 }`;
 const VS_OMB = `#version 300 es
 layout(location=0) in vec3 aP; layout(location=3) in vec4 aI0; layout(location=4) in vec4 aI1; layout(location=5) in vec4 aW0; layout(location=6) in vec4 aW1;
@@ -303,11 +296,8 @@ function mostraVitali(v) {
     return out;
   };
 
-  // --- pavimento e ombra della luce principale
-  const vaoPav = gl.createVertexArray(); gl.bindVertexArray(vaoPav);
-  { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-20, -20, 20, -20, 20, 20, -20, -20, 20, 20, -20, 20]), gl.STATIC_DRAW);
-    gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0); }
-  gl.bindVertexArray(null);
+  // --- la stanza (6.9.7) e l'ombra della luce principale: di giorno la finestra, la sera la lampada
+  const stanza = new JoiStanza.Stanza(gl, compila); let luceModo = null; { const d = new Date(); stanza.ora = d.getHours() + d.getMinutes() / 60; stanza.aggiorna(); }
   const SHN = 2048;
   const tOmbra = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tOmbra);
   gl.texStorage2D(gl.TEXTURE_2D, 1, gl.DEPTH_COMPONENT32F, SHN, SHN);
@@ -317,61 +307,69 @@ function mostraVitali(v) {
   const fbOmbra = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, fbOmbra);
   gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, tOmbra, 0);
   gl.bindFramebuffer(gl.FRAMEBUFFER, null);
-  const LUCE = V3.norm([-0.55, -0.75, 1.1]);
-
-  const prPelle = compila(VS_PELLE, FS_PELLE), prPav = compila(VS_PAV, FS_PAV), prOmb = compila(VS_OMB, FS_OMB);
+  const prPelle = compila(VS_PELLE, FS_PELLE), prOmb = compila(VS_OMB, FS_OMB);
 
   // --- camera: orbita attorno al bacino (che segue Joi)
   let az = -Math.PI / 2 + 0.35, el = 0.12, dist = 3.1, mira = [0, 0, 0.9];
   const iPelvi = pel.corpi.indexOf('pelvis'), iTesta = pel.corpi.indexOf('head');
 
+  // --- 6.9.7: la testa. Nel corpo fisico il collo non ha articolazioni: girare la testa è solo del disegno (e degli occhi). Circa il 40% lo fa il collo, il resto la testa.
+  const iCollo = pel.corpi.indexOf('neck'), inv3 = (q, v) => { const R = qmat(q); return [0, 1, 2].map(i => R[i] * v[0] + R[3 + i] * v[1] + R[6 + i] * v[2]); }, ruota = (q, v) => { const R = qmat(q); return [0, 1, 2].map(i => R[3 * i] * v[0] + R[3 * i + 1] * v[1] + R[3 * i + 2] * v[2]); };
+  const Q0T = [-.5, -.5, .5, .5], ASSI = { destra: inv3(Q0T, [-1, 0, 0]), su: inv3(Q0T, [0, 0, 1]), avanti: inv3(Q0T, [0, -1, 0]), occhi: inv3(Q0T, [0, -.0967, .1192]) };      // nel sistema dell'osso della testa: posa di riposo misurata sulla pelle
+  const collo = { giro: 0, chino: 0 };
+  function conTesta(P) {      // la posa con la testa girata, e dove stanno gli occhi
+    const xpos = P.xpos.slice(), xquat = P.xquat.slice(), qT = Array.from(xquat.subarray(4 * iTesta, 4 * iTesta + 4)), A = { destra: ruota(qT, ASSI.destra), su: ruota(qT, ASSI.su), avanti: ruota(qT, ASSI.avanti) }, base = [...A.destra, ...A.su, ...A.avanti];
+    const asse = (v, a) => { const h = Math.sin(a / 2); return [Math.cos(a / 2), v[0] * h, v[1] * h, v[2] * h]; };
+    const g = (quota) => qmul(asse(A.su, -collo.giro * quota), asse(A.destra, collo.chino * quota)), pC = Array.from(xpos.subarray(3 * iCollo, 3 * iCollo + 3)), pT = Array.from(xpos.subarray(3 * iTesta, 3 * iTesta + 3)), qC = g(.4), tot = qmul(asse(A.su, -collo.giro), asse(A.destra, collo.chino));
+    const n = V3.add(pC, ruota(qC, V3.sub(pT, pC))); xquat.set(qmul(qC, Array.from(xquat.subarray(4 * iCollo, 4 * iCollo + 4))), 4 * iCollo); xpos.set(n, 3 * iTesta); const q2 = qmul(tot, qT); xquat.set(q2, 4 * iTesta);
+    return { xpos, xquat, R: base, p: V3.add(n, ruota(q2, ASSI.occhi)) };
+  }
+  let LVP = null, daDove = 1;
+  function pelle(VP, cam, scala, vicino, capelli) {      // la pelle (e i capelli) alla luce della stanza: per lo schermo, o in cd/m² per gli occhi
+    const U = prPelle.U; gl.useProgram(prPelle.p); gl.uniformMatrix4fv(U.uVP, false, VP); gl.uniform3fv(U.uCam, cam); gl.uniform1f(U.uTuttaScala, scala || 0); gl.uniform1f(U.uVicino, vicino); stanza.luce(U);
+    gl.uniform3fv(U.uTinta, tinta); gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, tOmbra); gl.uniform1i(U.uOmbra, 3); gl.uniformMatrix4fv(U.uLuceVP, false, LVP); gl.uniform1i(U.uOmbreDa, daDove);
+    gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, tOssa); gl.uniform1i(U.uOssa, 2);
+    for (const p of pelli) {
+      const cap = p.nome.startsWith('capelli'); if (cap && !capelli) continue; gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, cap ? tCapelli : tPelle); gl.uniform1i(U.uTex, 0);
+      gl.uniform1i(U.uCapelli, cap ? 1 : 0); gl.uniform1i(U.uBase, p.base); gl.bindVertexArray(p.vao); gl.drawElements(gl.TRIANGLES, p.n, gl.UNSIGNED_INT, 0);
+    }
+    gl.bindVertexArray(null);
+  }
+  let testaOra = null, espo = 0;
+  function preparaPosa() {      // ossa, piedi e mappa d'ombra: una volta per posa, per lo schermo e per gli occhi
+    const T = testaOra = conTesta(posaCorr); aggiornaOssa(T.xpos, T.xquat); const x = T.xpos, pv = [x[3 * iPelvi], x[3 * iPelvi + 1], x[3 * iPelvi + 2]], c = [pv[0], pv[1], .85];
+    stanza.piedi = ['calcn_r', 'calcn_l'].map(n => { const i = 3 * pel.corpi.indexOf(n), j = 3 * pel.corpi.indexOf(n.replace('calcn', 'toes')); return [(x[i] + x[j]) / 2, (x[i + 1] + x[j + 1]) / 2, Math.max(0, x[i + 2] - .03), .13]; });
+    const F = JoiStanza.FINESTRA, la = stanza.cose.find(q => q.luce).luce; daDove = stanza.L.lampada && stanza.L.cielo < 200 ? 2 : 1; const da = daDove === 1 ? [F.x, F.y, F.z + .35] : la, d = V3.norm(V3.sub(da, c));
+    LVP = mm4(ortogonale(-1.5, 1.5, -1.3, 1.3, .1, 8), guardaDa(V3.add(c, V3.mul(d, 4)), c, [0, 0, 1])); stanza.ombra = { tex: tOmbra, VP: LVP, da: daDove };
+    gl.bindFramebuffer(gl.FRAMEBUFFER, fbOmbra); gl.viewport(0, 0, SHN, SHN); gl.disable(gl.SCISSOR_TEST); gl.disable(gl.BLEND); gl.enable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE); gl.clearDepth(1); gl.clear(gl.DEPTH_BUFFER_BIT);
+    gl.useProgram(prOmb.p); gl.uniformMatrix4fv(prOmb.U.uVP, false, LVP); gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, tOssa); gl.uniform1i(prOmb.U.uOssa, 2);
+    for (const p of pelli) { gl.uniform1i(prOmb.U.uBase, p.base); gl.bindVertexArray(p.vao); gl.drawElements(gl.TRIANGLES, p.n, gl.UNSIGNED_INT, 0); } gl.bindVertexArray(null); gl.bindFramebuffer(gl.FRAMEBUFFER, null); return pv;
+  }
+  // l'esposizione di chi guarda: si adatta alla luce della stanza ma non del tutto, così la notte resta notte
+  const esposizione = () => .62 / (stanza.lux / Math.PI + .25);
+  let camOra = null;
   function disegna() {
     if (!posaCorr) return;
     const dpr = Math.min(2, devicePixelRatio || 1), W = Math.max(1, Math.round(tela.clientWidth * dpr)), H = Math.max(1, Math.round(tela.clientHeight * dpr));
     if (tela.width !== W || tela.height !== H) { tela.width = W; tela.height = H; }
-    const { xpos, xquat } = posaCorr;
-    aggiornaOssa(xpos, xquat);
-    const pv = [xpos[3 * iPelvi], xpos[3 * iPelvi + 1], xpos[3 * iPelvi + 2]];
-    mira = V3.add(V3.mul(mira, 0.85), V3.mul([pv[0], pv[1], Math.max(0.5, pv[2] - 0.05)], 0.15));
+    const pv = preparaPosa(); mira = V3.add(V3.mul(mira, 0.85), V3.mul([pv[0], pv[1], Math.max(0.5, pv[2] - 0.05)], 0.15));
     const cam = V3.add(mira, [dist * Math.cos(el) * Math.cos(az), dist * Math.cos(el) * Math.sin(az), dist * Math.sin(el)]);
-    const VP = mm4(prospettiva(30 * Math.PI / 180, W / H, 0.05, 40), guardaDa(cam, mira, [0, 0, 1]));
-    // ombra: proiezione ortogonale dalla luce, centrata su Joi
-    const LVP = mm4(ortogonale(-1.3, 1.3, -1.3, 1.3, 0.1, 8), guardaDa(V3.add(mira, V3.mul(LUCE, 4)), mira, [0, 0, 1]));
-    gl.bindFramebuffer(gl.FRAMEBUFFER, fbOmbra); gl.viewport(0, 0, SHN, SHN);
-    gl.enable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE); gl.clearDepth(1); gl.clear(gl.DEPTH_BUFFER_BIT);
-    gl.useProgram(prOmb.p); gl.uniformMatrix4fv(prOmb.U.uVP, false, LVP);
-    gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, tOssa); gl.uniform1i(prOmb.U.uOssa, 2);
-    for (const p of pelli) { gl.uniform1i(prOmb.U.uBase, p.base); gl.bindVertexArray(p.vao); gl.drawElements(gl.TRIANGLES, p.n, gl.UNSIGNED_INT, 0); }
-    // scena
-    gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, W, H);
-    gl.clearColor(0.078, 0.086, 0.10, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-    gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, tOmbra);
-    gl.useProgram(prPav.p);
-    gl.uniformMatrix4fv(prPav.U.uVP, false, VP); gl.uniform3fv(prPav.U.uCam, cam);
-    gl.uniform1i(prPav.U.uOmbra, 3); gl.uniformMatrix4fv(prPav.U.uLuceVP, false, LVP); gl.uniform3fv(prPav.U.uLuce, LUCE);
-    gl.bindVertexArray(vaoPav); gl.drawArrays(gl.TRIANGLES, 0, 6);
-    gl.useProgram(prPelle.p);
-    gl.uniformMatrix4fv(prPelle.U.uVP, false, VP); gl.uniform3fv(prPelle.U.uCam, cam);
-    gl.uniform3fv(prPelle.U.uTinta, tinta); gl.uniform1i(prPelle.U.uOmbra, 3); gl.uniformMatrix4fv(prPelle.U.uLuceVP, false, LVP); gl.uniform3fv(prPelle.U.uLuce, LUCE);
-    gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, tOssa); gl.uniform1i(prPelle.U.uOssa, 2);
-    for (const p of pelli) {
-      gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, p.nome.startsWith('capelli') ? tCapelli : tPelle); gl.uniform1i(prPelle.U.uTex, 0);
-      gl.uniform1i(prPelle.U.uCapelli, p.nome.startsWith('capelli') ? 1 : 0); gl.uniform1i(prPelle.U.uBase, p.base);
-      gl.bindVertexArray(p.vao); gl.drawElements(gl.TRIANGLES, p.n, gl.UNSIGNED_INT, 0);
-    }
-    gl.bindVertexArray(null);
+    const VP = mm4(prospettiva(30 * Math.PI / 180, W / H, 0.05, 40), guardaDa(cam, mira, [0, 0, 1])); camOra = { cam, mira, W, H }; const e = esposizione(); espo = espo ? espo * .9 + e * .1 : e;
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, W, H); gl.clearColor(0.078, 0.086, 0.10, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    stanza.disegna(VP, cam, espo, true); pelle(VP, cam, espo, 0, true);
   }
   let chiesto = false;
   const ridisegna = () => { if (chiesto) return; chiesto = true; requestAnimationFrame(() => { chiesto = false; disegna(); window.__disegnati = (window.__disegnati || 0) + 1; }); };
   addEventListener('resize', ridisegna);
+/*@@movimento697/js/vivo697.js@@*/
   setInterval(() => {      // respira anche da ferma, quindici volte al secondo e solo se la si vede
     const ora = performance.now(), dt = Math.min(0.5, (ora - respiro.t) / 1000); respiro.t = ora; respiro.fase = (respiro.fase + 2 * Math.PI * respiro.ritmo / 60 * dt) % (2 * Math.PI);
-    if (!inCorso && posaCorr && respiro.volume && !document.hidden && tela.clientWidth > 0) ridisegna();
+    if (!inCorso && !vivo.attiva && posaCorr && respiro.volume && !document.hidden && tela.clientWidth > 0) ridisegna();
   }, 66);
   let tr = null;
-  tela.addEventListener('pointerdown', e => { tr = [e.clientX, e.clientY]; tela.setPointerCapture(e.pointerId); });
-  tela.addEventListener('pointerup', () => { tr = null; });
-  tela.addEventListener('pointermove', e => { if (!tr) return; az -= (e.clientX - tr[0]) * 0.008; el = Math.max(-0.2, Math.min(1.3, el + (e.clientY - tr[1]) * 0.006)); tr = [e.clientX, e.clientY]; ridisegna(); });
+  tela.addEventListener('pointerdown', e => { tela.setPointerCapture(e.pointerId); if (prendiPalla(e)) return; tr = [e.clientX, e.clientY]; });
+  tela.addEventListener('pointerup', () => { tr = null; lasciaPalla(); });
+  tela.addEventListener('pointermove', e => { if (muoviPalla(e)) return; if (!tr) return; az -= (e.clientX - tr[0]) * 0.008; el = Math.max(-0.2, Math.min(1.3, el + (e.clientY - tr[1]) * 0.006)); tr = [e.clientX, e.clientY]; ridisegna(); });
   tela.addEventListener('wheel', e => { e.preventDefault(); dist = Math.max(0.6, Math.min(9, dist * Math.exp(e.deltaY * 0.001))); ridisegna(); }, { passive: false });
 
   // --- il sistema motorio nel worker
@@ -390,10 +388,11 @@ function mostraVitali(v) {
         `${I.texture} texture (${(I.byte_texture / 1e6).toFixed(0)} MB), passo ${I.passo_s * 1000} ms`);
       { const f = L() && L().pronto(); if (f) worker.postMessage({ cmd: 'fatica', regioni: f }); }
       attesaPronto.splice(0).forEach(f => f());
-      aggiornaPulsanti();
+      aggiornaPulsanti(); vivo.accendi();
+    } else if (m.tipo === 'vita') { vivo.evento(m);
     } else if (m.tipo === 'energia' || m.tipo === 'riposo') { if (L()) L().daMotore(m, inCorso && serieOra ? serieOra.n : 0);
     } else if (m.tipo === 'posa') {
-      posaCorr = m; ridisegna(); mostraMuscoli(m);
+      posaCorr = m; ridisegna(); mostraMuscoli(m); if (m.vita) vivo.posa(m);
       if (inCorso) document.getElementById('misure').textContent =
         `tempo simulato ${m.sim.toFixed(2)} s · tempo reale ${m.reale.toFixed(2)} s (${(m.sim / Math.max(1e-3, m.reale)).toFixed(2)}×)`;
     } else if (m.tipo === 'fine') {
@@ -437,20 +436,20 @@ function mostraVitali(v) {
     b.onclick = () => { const v = f(dirJoi()); avvia(IDLE, { fx: 90 * v[0], fy: 90 * v[1], dur: 0.12 }); };
     boxS.appendChild(b);
   }
-  let serieOra = null, fisio = null;
+  let serieOra = null, fisio = null, mostrati = 0;
   function aggiornaPulsanti() {
     document.querySelectorAll('#pannello button').forEach(b => { b.disabled = !pronto; b.classList.toggle('attivo', inCorso && b.dataset.ep == (posaCorr && posaCorr.episodio)); });
   }
   aggiornaPulsanti();
   function avvia(i, spinta, serie) {
     if (!pronto) { attesaPronto.push(() => avvia(i, spinta, serie)); return; }
-    inCorso = true; serieOra = serie || null; if (fisio) worker.postMessage({ cmd: 'fisiologia', ...fisio }); worker.postMessage({ cmd: 'avvia', i, serie: serie || null });
+    inCorso = true; vivo.attiva = false; serieOra = serie || null; if (fisio) worker.postMessage({ cmd: 'fisiologia', ...fisio }); worker.postMessage({ cmd: 'avvia', i, serie: serie || null });
     if (spinta) setTimeout(() => worker.postMessage({ cmd: 'spinta', ...spinta }), 150);
     stato('in movimento: ' + (serie ? serie.n + ' × ' : '') + nomeEp(episodi[i].nome) + (spinta ? ' (con spinta)' : ''));
     aggiornaPulsanti();
   }
   function mostraMuscoli(m) {
-    if (!muscoliId || !m.act) return;
+    if (!muscoliId || !m.act || !inCorso && performance.now() - mostrati < 400) return; mostrati = performance.now();
     let s = 0; const ord = [];
     for (let j = 0; j < m.act.length; j++) { s += m.act[j]; ord.push([m.act[j], j]); }
     ord.sort((a, b) => b[0] - a[0]);
@@ -463,14 +462,15 @@ function mostraVitali(v) {
     movimenti: () => episodi.filter(e => !e.spinta).map(e => ({ i: e.i, nome: e.nome })),
     avvia: (nome, serie) => { const e = episodi.find(x => x.nome === nome && !x.spinta); if (!e) return false; avvia(e.i, null, serie); return true; },
     spinta: (lato) => { const b = [...document.querySelectorAll('button.spinta')].find(x => x.textContent.endsWith(lato)); if (b) b.onclick(); return !!b; },
-    stato: () => ({ pronto, inCorso, ultimoEsito, respiro: { ...respiro }, tinta: tinta.slice() }),
+    stato: () => ({ pronto, inCorso, ultimoEsito, vita: vivo.stato(), respiro: { ...respiro }, tinta: tinta.slice() }),
     // 6.9.5: dal corpo fisiologico
     vitali: (v, f) => { mostraVitali(v); if (f) { fisio = f; if (pronto) worker.postMessage({ cmd: 'fisiologia', ...f }); } },
     smetti: (motivo) => { if (worker) worker.postMessage({ cmd: 'smetti', motivo }); },
+    ...vivo.api,
     nota: (x) => { document.getElementById('nota').textContent = x || ''; },
     visibile: () => !document.hidden && tela.clientWidth > 0,
   };
-  if (L()) L().scheda();
+  vivo.pulsanti(); if (L()) L().scheda();
 })().catch(e => { stato('errore: ' + e.message); console.error(e); window.__errore = String(e); });
 </script>
 </body>

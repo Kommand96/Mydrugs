@@ -22,21 +22,71 @@ function giro(t) {        // una ripetizione è finita
   if (s.fatte < s.n && (stanca || s.smetti)) { s.motivo = stanca ? 'stanca' : s.smetti; s.finita = true; W._jp_smetti(t); }
 }
 setInterval(() => {      // da ferma i muscoli recuperano; lo si dice ogni due secondi finché serve
-  if (!W || corre || episodio < 0 || !tFermo) return; const ora = performance.now(), s = (ora - tFermo) / 1000; tFermo = ora; W._jp_recupera(s, recupera);
+  if (!W || corre || VITA.attiva || episodio < 0 || !tFermo) return; const ora = performance.now(), s = (ora - tFermo) / 1000; tFermo = ora; W._jp_recupera(s, recupera);
   const p = W._jp_energia(); if (!p) return; const e = num(p, 32); if (e[22] > 0.01) postMessage({ tipo: 'riposo', fatica: e.slice(8, 8 + REG), punta: e.slice(24, 24 + REG), massima: e[22] });
 }, 2000);
+// ---------------------------------------------------------------- Joi 6.9.7: il corpo che vive da solo
+// Fra un movimento chiesto e l'altro il corpo non sta più fermo in una posa registrata: lo guida il PMC (la pianificazione, con la sua rete neurale) e i muscoli li risolve sempre il maestro CMC.
+// Il bisogno di muoversi cresce regione per regione stando fermi e cala col lavoro fatto dai muscoli; quanto in fretta cresce lo dice il sé (movimento, sonno, attivazione).
+// Il tempo è quello vero: cento passi da 10 ms al secondo. Se il computer non ce la fa il corpo rallenta, non salta.
+const VITA = { ha: false, attiva: false, pausa: false, b: [0.25, 0.25, 0.25, 0.3, 0.3, 0.2, 0.2], voglia: 0.3, vigore: 0.5, prudenza: 0.6, sveglia: 1, da: 0, debito: 0, passi: 0, dal: 0, hz: 0, ms: 0, posa: 0, luogo: [0, 0, 0], mete: [], strada: null, terra: 0, storia: { fatti: 0, cadute: 0 } };
+const FERMA_W = [6, 6, 5, 12, 2, 0.5, 0.2], TAU = 100, SAZIO = 160;      // watt per regione stando in piedi; secondi perché il bisogno salga; joule che lo dimezzano circa (scelti a mano: LEGGIMI di movimento697)
+const metti = v => { const p = W._jv_posto() >> 3; for (let i = 0; i < v.length; i++) W.HEAPF64[p + i] = v[i]; };
+function vivi(luogo) {      // in piedi, qui; da adesso guida il PMC
+  if (!VITA.ha || !W._jv_avvia(luogo[0], luogo[1], luogo[2])) return false; VITA.attiva = true; VITA.luogo = luogo; VITA.da = performance.now(); VITA.debito = 0; VITA.strada = null; VITA.terra = 0; episodio = -2; tSim0 = 0; tEnergia = 0; J = 0; W._jp_fisiologia(affatica, recupera); batti(0); return true;
+}
+let batte = false, affatica = 1;
+function batti(ms) { if (batte) return; batte = true; setTimeout(() => { batte = false; cicloVita(); }, ms); }
+function cicloVita() {
+  if (!VITA.attiva || corre) return; const t0 = performance.now(); let passati = Math.min(120, t0 - VITA.da); VITA.da = t0; if (VITA.pausa) { batti(200); return; }
+  if (VITA.terra) { if (t0 > VITA.terra) { const s = num(W._jv_stato(), 72); postMessage({ tipo: 'vita', che: 'rialzata' }); vivi([s[55], s[56], s[5]]); posaVita(); return; } batti(100); return; }
+  VITA.debito = Math.min(60, VITA.debito + passati); let n = 0;
+  while (VITA.debito >= 10 && n < 6) {
+    const r = W._jv_passo(); VITA.debito -= 10; VITA.passi++; n++; const t = W._jp_tempo(); if (t - tEnergia >= 0.5) { tEnergia = t; bisogno(); }
+    if (r === 2) finito(); if (r === 0) { cade(); break; } if (VITA.strada && VITA.passi % 20 === 0) prosegui();
+  }
+  const t1 = performance.now(); if (n) VITA.ms += (((t1 - t0) / n) - VITA.ms) * 0.05; if (t1 - VITA.dal > 2000) { VITA.hz = VITA.passi / (t1 - VITA.dal) * 1000; VITA.passi = 0; VITA.dal = t1; }
+  if (n && t1 - VITA.posa > 15) { VITA.posa = t1; posaVita(); }
+  if (!VITA.terra && VITA.attiva) batti(Math.max(0, 10 - VITA.debito - (performance.now() - t1)));
+}
+function posaVita() { posa('posa', { vita: num(W._jv_stato(), 72), hz: VITA.hz, ms: VITA.ms, bisogno: VITA.b.slice() }); }
+function energiaVita() {
+  const e = num(W._jv_energia(), 32); if (!(e[0] > 0)) return null; const netto = Math.max(0, e[1] - (PIEDI_CALCOLATI - PIEDI_MISURATI));
+  const m = { tipo: 'energia', vita: true, dt: e[0], W: netto, J: netto * e[0], umberger: e[2], positivo: e[3], negativo: e[4], attivazione: e[6], hz: e[7], fatica: e.slice(8, 8 + REG), punta: e.slice(24, 24 + REG), regioni: e.slice(15, 15 + REG), massima: e[22], bacino: e[23] }; postMessage(m); return m;
+}
+function bisogno() {
+  const m = energiaVita(); if (!m) return; const s = num(W._jv_stato(), 72), muove = !!s[16];
+  if (muove && VITA.scelta && s[18] && s[51] && !VITA.strada) { const q = VITA.mete.find(z => Math.hypot(z.x - s[52], z.y - s[53]) < 0.01); if (q && q.via) { VITA.strada = q.via.slice(); W._jv_prosegui(VITA.strada[0][0], VITA.strada[0][1]); } }
+  for (let i = 0; i < REG; i++) { const w = Math.max(0, m.regioni[i] - FERMA_W[i]) * m.dt; VITA.b[i] += (1 - VITA.b[i]) * VITA.sveglia * (0.25 + 1.5 * VITA.voglia) * m.dt / TAU; VITA.b[i] *= Math.exp(-w * [1, 1, 1, 0.8, 2.5, 6, 25][i] / SAZIO); }
+  if (muove || s[17] || VITA.chiesto) return; VITA.strada = null; const max = Math.max(...VITA.b);
+  // si muove quando il bisogno passa la soglia; stanca o assonnata, la soglia sale
+  if (max > 0.42 + 0.5 * Math.max(0, m.massima - 0.25) + 0.4 * (1 - VITA.sveglia) && VITA.sveglia > 0.15) { metti(VITA.b); W._jv_decidi(VITA.vigore, VITA.prudenza, 1, 192); VITA.scelta = true;
+    for (const q of VITA.mete) W._jv_meta(q.x, q.y, q.strada, q.giro, 0.22, 0.2, q.interesse); }
+}
+function finito() {
+  const s = num(W._jv_stato(), 72); VITA.storia.fatti++; const v = VITA.scelta ? VITA.mete.find(q => Math.hypot(q.x - s[52], q.y - s[53]) < 0.01) : null; postMessage({ tipo: 'vita', che: 'finito', movimento: s.slice(18, 23), previsto: s.slice(23, 36), vero: s.slice(36, 49), sorpresa: s[49], valore: s[50], meta: s[51] && s[18] ? { x: s[52], y: s[53], nome: v && v.nome } : null, sua: !!VITA.scelta, correzione: num(W._jv_correzione(), 28), storia: VITA.storia }); VITA.scelta = false; VITA.chiesto = false; VITA.strada = null;
+}
+function cade() { posaVita(); VITA.storia.cadute++; postMessage({ tipo: 'vita', che: 'caduta', sua: !!VITA.scelta }); VITA.terra = performance.now() + 3500; VITA.chiesto = VITA.scelta = false; VITA.strada = null; batti(100); }
+// la strada ha più punti (si gira attorno ai mobili): arrivata vicino a uno, si prosegue verso il prossimo senza fermarsi
+function prosegui() { const s = W._jv_stato() >> 3, x = W.HEAPF64[s + 3], y = W.HEAPF64[s + 4], q = VITA.strada[0]; if (VITA.strada.length > 1 && Math.hypot(q[0] - x, q[1] - y) < 0.38) { VITA.strada.shift(); W._jv_prosegui(VITA.strada[0][0], VITA.strada[0][1]); } }
 const canale = new MessageChannel();
 canale.port1.onmessage = () => ciclo();
 const prossimo = () => canale.port2.postMessage(0);
 
-function posa(tipo) {
+// un movimento registrato si fa dove si trova Joi: lo stesso movimento, spostato e girato (il pavimento è piano, la fisica non cambia)
+function sposta(xpos, xquat) {
+  const [x, y, a] = VITA.luogo; if (!x && !y && !a) return; const c = Math.cos(a), s = Math.sin(a), h = Math.cos(a / 2), k = Math.sin(a / 2);
+  for (let b = 1; b < nb; b++) { const i = 3 * b, j = 4 * b, X = xpos[i], Y = xpos[i + 1]; xpos[i] = c * X - s * Y + x; xpos[i + 1] = s * X + c * Y + y; const w = xquat[j], u = xquat[j + 1], v = xquat[j + 2], z = xquat[j + 3]; xquat[j] = h * w - k * z; xquat[j + 1] = h * u - k * v; xquat[j + 2] = h * v + k * u; xquat[j + 3] = h * z + k * w; }
+}
+function posa(tipo, altro) {
   const px = W._jp_xpos() >> 3, pq = W._jp_xquat() >> 3, pa = W._jp_act() >> 3;
   const xpos = Float32Array.from(W.HEAPF64.subarray(px, px + 3 * nb));
   const xquat = Float32Array.from(W.HEAPF64.subarray(pq, pq + 4 * nb));
+  if (!VITA.attiva) sposta(xpos, xquat);
   const act = new Float32Array(mus.length);
   for (let j = 0; j < mus.length; j++) act[j] = W.HEAPF64[pa + actadr[j]];
   const t = W._jp_tempo();
-  postMessage({ tipo, t, episodio, xpos, xquat, act, reale: (performance.now() - tReale0) / 1000, sim: t - tSim0 },
+  postMessage({ tipo, t, episodio, xpos, xquat, act, reale: (performance.now() - tReale0) / 1000, sim: t - tSim0, ...(altro || {}) },
               [xpos.buffer, xquat.buffer, act.buffer]);
 }
 function esito() {
@@ -55,10 +105,12 @@ function ciclo() {
   posa('posa');
   if (!continua) {
     corre = false; energia(); tFermo = performance.now(); const s = serie; serie = null;
-    postMessage({ tipo: 'fine', episodio, esito: esito(), J, serie: s && { fatte: s.fatte, volute: s.n, motivo: s.motivo || null, primo: s.primo, ultimo: s.ultimo } }); return;
+    postMessage({ tipo: 'fine', episodio, esito: esito(), J, serie: s && { fatte: s.fatte, volute: s.n, motivo: s.motivo || null, primo: s.primo, ultimo: s.ultimo } }); torna(!!W.HEAPF64[W._jp_esito() >> 3]); return;
   }
   prossimo();
 }
+// alla fine di un movimento registrato si resta lì in piedi, e torna a guidare il PMC
+function torna(caduta) { if (!VITA.ha) return; const p = W._jp_xpos() >> 3, X = W.HEAPF64[p + 3], Y = W.HEAPF64[p + 4], [x, y, a] = VITA.luogo; void X; void Y; if (caduta) setTimeout(() => { if (!corre) vivi([x, y, a]); }, 3500); else vivi([x, y, a]); }
 onmessage = async ev => {
   const m = ev.data;
   try {
@@ -82,7 +134,23 @@ onmessage = async ev => {
                      byte_modello: m.mjb.byteLength };
       postMessage({ tipo: 'pronto', nb, muscoli: mus, ms: performance.now() - t0, durata: W._jp_durata(), info });
       posa('posa');
+    } else if (m.cmd === 'vivi') {              // la rete del PMC arriva una volta sola
+      if (m.pesi) { const q = new Uint8Array(m.pesi), p = W._malloc(q.length); W.HEAPU8.set(q, p); VITA.ha = !!W._jv_pesi(p, q.length, m.seme || 1); W._free(p); if (!VITA.ha) throw new Error('la rete del PMC non si legge'); if (m.correzione && m.correzione.length === 28) { metti(m.correzione); W._jv_rimetti(); } }
+      if (!corre) vivi(m.luogo || VITA.luogo);
+    } else if (m.cmd === 'pausa') { VITA.pausa = m.si; if (!m.si) { VITA.da = performance.now(); VITA.debito = 0; VITA.dal = VITA.da; VITA.passi = 0; }
+    } else if (m.cmd === 'voglia') {            // dal sé: quanto ha bisogno di muoversi, con quale vigore, quanto è sveglia
+      Object.assign(VITA, m.v);
+    } else if (m.cmd === 'mete') { VITA.mete = m.mete;
+    } else if (m.cmd === 'vai' || m.cmd === 'cammina' || m.cmd === 'raggiungi' || m.cmd === 'posa') {      // chiesto da chi parla con lei: viene prima della sua scelta
+      if (!VITA.attiva || VITA.terra) return; VITA.chiesto = true; VITA.scelta = false; let r = 1;
+      if (m.cmd === 'vai') { VITA.strada = m.strada.slice(); r = W._jv_vai(VITA.strada[0][0], VITA.strada[0][1], 0.22, 0.2); if (!r) { VITA.strada = null; VITA.chiesto = false; } }
+      else if (m.cmd === 'cammina') W._jv_cammina(m.n, m.L, m.g || 0);
+      else if (m.cmd === 'posa') { metti(m.meta); W._jv_posa(m.T || 1.2); }
+      else { metti(m.punto); r = W._jv_raggiungi(m.lato, m.T || 1.2, m.max || 0.05); if (!(r >= 0 && r <= (m.max || 0.05))) VITA.chiesto = false; }
+      postMessage({ tipo: 'vita', che: 'comando', cmd: m.cmd, r });
+    } else if (m.cmd === 'basta') { if (VITA.attiva) { VITA.strada = null; W._jv_basta(); }
     } else if (m.cmd === 'avvia') {
+      if (VITA.attiva) { const s = num(W._jv_stato(), 72); VITA.luogo = [s[55], s[56], s[5]]; VITA.attiva = false; tFermo = 0; }
       if (tFermo) W._jp_recupera((performance.now() - tFermo) / 1000, recupera); episodio = m.i;
       const g = m.serie; serie = g ? { n: g.n, da: g.da, periodo: g.periodo, prossimo: g.da + g.periodo, fatte: 0, J: 0, Jprima: 0, primo: 0, ultimo: 0 } : null;
       if (g) W._jp_avvia_giri(m.i, g.da, g.periodo, g.da + g.n * g.periodo + (g.coda || 0)); else W._jp_avvia(m.i);
@@ -94,7 +162,7 @@ onmessage = async ev => {
     } else if (m.cmd === 'smetti') {          // alla fine della ripetizione in corso
       if (serie) serie.smetti = m.motivo || 'fermata';
     } else if (m.cmd === 'fisiologia') {      // dal corpo fisiologico: quanto in fretta ci si stanca e si recupera
-      recupera = m.recupera; if (W) W._jp_fisiologia(m.affatica, m.recupera);
+      recupera = m.recupera; affatica = m.affatica; if (W) W._jp_fisiologia(m.affatica, m.recupera);
     } else if (m.cmd === 'fatica') {          // la fatica rimasta dall'ultima volta, per regione
       const p = W._jp_posto_fatica() >> 3; m.regioni.forEach((x, i) => { W.HEAPF64[p + i] = x; }); W._jp_metti_fatica(); tFermo = performance.now();
     } else if (m.cmd === 'ferma') {

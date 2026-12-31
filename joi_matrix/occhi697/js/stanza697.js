@@ -74,14 +74,16 @@ float finestra(vec3 p, vec3 n) { if (p.x < uFin.x + 0.001) return 0.0; vec3 A[4]
 // quanto è chiuso il punto vicino alle cose e agli angoli: ombre morbide di contatto
 float contatto(vec3 p, vec3 n) { float o = 1.0; for (int i = 0; i < uNomb; i++) { vec3 d = vec3(uOmb[i].xy - p.xy, 0.0); float z = uOmb[i].z - p.z; if (z < -0.02 || n.z < 0.5) continue; float r = uOmb[i].w, q = dot(d.xy, d.xy) / (r * r), k = 1.0 / (1.0 + 6.0 * z / r); o *= 1.0 - 0.62 * k * exp(-q * (1.2 + k)); }
   vec3 w = vec3(min(p.x - ${PARETI.x0.toFixed(1)}, ${PARETI.x1.toFixed(1)} - p.x), min(p.y - (${PARETI.y0.toFixed(1)}), ${PARETI.y1.toFixed(1)} - p.y), min(p.z, ${PARETI.h.toFixed(1)} - p.z)); vec3 a = 1.0 - 0.28 * exp(-max(w, 0.0) / 0.16) * (1.0 - abs(n)); return o * a.x * a.y * a.z; }
-vec3 illumina(vec3 p, vec3 n) {      // illuminamento diviso π, per colore: moltiplicato per la riflettanza dà cd/m²
-  vec3 e = uCielo * finestra(p, n) / 3.14159; vec3 d = uLampP - p; float r2 = dot(d, d); d /= sqrt(r2);
-  e += uLamp * (max(dot(n, d), 0.0) * 0.55 + 0.05) / (4.0 * 3.14159 * max(r2, 0.04)) / 3.14159 * (0.35 + 0.65 * smoothstep(0.25, 0.75, abs(d.z)));   // il paralume manda la luce soprattutto in alto e in basso
+vec3 illumina(vec3 p, vec3 n, float sF, float sL) {      // illuminamento diviso π, per colore: moltiplicato per la riflettanza dà cd/m²
+  vec3 e = uCielo * finestra(p, n) / 3.14159 * sF; vec3 d = uLampP - p; float r2 = dot(d, d); d /= sqrt(r2);
+  e += uLamp * (max(dot(n, d), 0.0) * 0.55 + 0.05) / (4.0 * 3.14159 * max(r2, 0.04)) / 3.14159 * (0.35 + 0.65 * smoothstep(0.25, 0.75, abs(d.z))) * sL;   // il paralume manda la luce soprattutto in alto e in basso
   return (e + uAmb) * contatto(p, n);
 }`;
   const FS = `#version 300 es
 precision highp float; in vec3 vP, vN, vL; uniform vec3 uCol, uCam; uniform float uEsp; uniform int uTipo; uniform float uId; uniform vec3 uCieloC;
 ${LUCE_GLSL}
+uniform highp sampler2DShadow uOmbra; uniform mat4 uLuceVP; uniform int uOmbreDa;      // l'ombra di Joi: 1 dalla finestra, 2 dalla lampada, 0 nessuna
+float ombra(vec3 p, vec3 n) { vec4 h = uLuceVP * vec4(p + n * 0.01, 1.0); vec3 s = h.xyz / h.w * 0.5 + 0.5; if (any(lessThan(s, vec3(0.0))) || any(greaterThan(s, vec3(1.0)))) return 1.0; float o = 0.0; for (int i = -2; i <= 2; i++) for (int j = -2; j <= 2; j++) o += texture(uOmbra, vec3(s.xy + vec2(i, j) * (uOmbreDa == 1 ? 0.007 : 0.0025), s.z - 0.002)); return o / 25.0; }
 out vec4 o;
 float caso(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
 void main() {
@@ -90,7 +92,7 @@ void main() {
   if (uTipo == 1) { vec2 q = vec2(vP.x / 0.12, vP.y / 1.1); float r = floor(q.x); q.y += 0.37 * r; float t = caso(vec2(r, floor(q.y))); vec2 f = fract(q); float g = smoothstep(0.0, 0.025, f.x) * smoothstep(1.0, 0.975, f.x) * smoothstep(0.0, 0.004, f.y); c *= (0.78 + 0.44 * t) * (0.55 + 0.45 * g) * (0.95 + 0.05 * sin(vP.y * 60.0 + 9.0 * t + 6.0 * sin(vP.x * 25.0))); }      // listoni di legno
   if (uTipo == 3) c *= 0.94 + 0.06 * step(0.5, fract(vP.z * 9.0 + 0.5 * floor(vP.x * 9.0)));
   if (uTipo == 2) { float z = clamp(vP.z / 2.7, 0.0, 1.0); float a = clamp(vL.z * 0.5 + 0.5, 0.0, 1.0); L = uCieloC * mix(vec3(0.75, 0.85, 0.7) * 0.35, mix(vec3(1.0), vec3(0.8, 0.95, 1.25), a), smoothstep(0.28, 0.34, a + 0.04 * sin(vP.y * 7.0) + 0.02 * sin(vP.y * 23.0))); }      // fuori: prato e cielo
-  else L = c * illumina(vP, n);
+  else { float q = uOmbreDa > 0 ? ombra(vP, n) : 1.0; L = c * illumina(vP, n, uOmbreDa == 1 ? mix(0.35, 1.0, q) : 1.0, uOmbreDa == 2 ? mix(0.2, 1.0, q) : 1.0); }
   if (uTipo == 4) L += uLamp * vec3(1.0, 0.92, 0.8) * 1.15;                       // il paralume acceso
   if (isnan(L.r + L.g + L.b) || isinf(L.r + L.g + L.b)) L = c * uAmb;
   o = vec4(L * uEsp, distance(uCam, vP)); if (uTuttaScala > 0.0) { vec3 x = L * uTuttaScala; x = x * (2.51 * x + 0.03) / (x * (2.43 * x + 0.59) + 0.14); o = vec4(pow(clamp(x, 0.0, 1.0), vec3(1.0 / 2.2)), 1.0); }
@@ -113,7 +115,7 @@ void main() {
     }
     /** scala: null per gli occhi (cd/m² e distanza), un numero per lo schermo */
     disegna(VP, cam, scala, dietro, id) {
-      const gl = this.gl, U = this.pr.U, l = this.L; gl.useProgram(this.pr.p); gl.uniformMatrix4fv(U.uVP, false, VP); gl.uniform3fv(U.uCam, cam); gl.uniform1f(U.uEsp, 1); gl.uniform1f(U.uTuttaScala, scala || 0); this.luce(U); gl.uniform3fv(U.uCieloC, l.colCielo.map(x => x * l.cielo)); gl.uniform1f(U.uId, id ? CLASSI.length : 0); gl.bindVertexArray(this.vao);
+      const gl = this.gl, U = this.pr.U, l = this.L; gl.useProgram(this.pr.p); gl.uniformMatrix4fv(U.uVP, false, VP); gl.uniform3fv(U.uCam, cam); gl.uniform1f(U.uEsp, 1); gl.uniform1f(U.uTuttaScala, scala || 0); this.luce(U); gl.uniform3fv(U.uCieloC, l.colCielo.map(x => x * l.cielo)); gl.uniform1f(U.uId, id ? CLASSI.length : 0); gl.uniform1i(U.uOmbra, 5); gl.uniform1i(U.uOmbreDa, this.ombra ? this.ombra.da : 0); if (this.ombra) { gl.activeTexture(gl.TEXTURE5); gl.bindTexture(gl.TEXTURE_2D, this.ombra.tex); gl.uniformMatrix4fv(U.uLuceVP, false, this.ombra.VP); } gl.bindVertexArray(this.vao);
       const pezzo = (f, c, s, col, tipo, g, G, O, q) => { gl.uniform3fv(U.uC, c); gl.uniform3fv(U.uS, s); gl.uniform3fv(U.uCol, col); gl.uniform1i(U.uTipo, tipo); gl.uniform4f(U.uG, Math.cos(g), Math.sin(g), Math.cos(G), Math.sin(G)); gl.uniform3fv(U.uO, O); gl.uniform3f(U.uQ, q || 0, 0, 0); const [a, n] = this.F[f]; gl.drawElements(gl.TRIANGLES, n, gl.UNSIGNED_INT, 4 * a); };
       const P = PARETI, mx = (P.x0 + P.x1) / 2, my = (P.y0 + P.y1) / 2, lx = (P.x1 - P.x0) / 2, ly = (P.y1 - P.y0) / 2, e = .05, z = [0, 0, 0]; const fuori = (a, b) => dietro && (a * cam[0] > a * b);      // dall'esterno le pareti davanti non coprono la vista
       pezzo('cubo', [mx, my, -e], [lx, ly, e], this.pavimento, 1, 0, 0, z);

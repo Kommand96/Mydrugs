@@ -129,15 +129,17 @@ EMSCRIPTEN_KEEPALIVE double* jp_esito(void) {
 
 // ---------------------------------------------------------------- Joi 6.9.7: il corpo libero, guidato dal PMC
 static struct { int attivo, tipo, passi_ms; double t0, tau, err, dcm; long k; JoiMovimento m; double qui[JM_N], fat[JE_REGIONI], prev[JQ_N], vero[JQ_N], errore; } MV;
-static struct { int attivo, fatti, n, quali; double b[JE_REGIONI], vigore, prudenza, best; JoiMovimento m; double u[JQ_N]; } PE;
-static double POSA[JM_N], vita[64], punto_[JM_N], EN0[JE_USCITE], conti[JE_USCITE];
+static struct { int attivo, fatti, n, quali, vai; double b[JE_REGIONI], vigore, prudenza, best, x, y; JoiMovimento m; double u[JQ_N]; } PE;
+static const double PASSO_LUNGO = .22, PASSO_GIRA = .2;
+static double Q0[2], POSA[JM_N], vita[72], punto_[32], EN0[JE_USCITE], conti[JE_USCITE];
 
-EMSCRIPTEN_KEEPALIVE double* jv_posto(void) { return punto_; }                 // 14 numeri di passaggio dal JavaScript
+EMSCRIPTEN_KEEPALIVE double* jv_posto(void) { return punto_; }                 // 32 numeri di passaggio dal JavaScript
+EMSCRIPTEN_KEEPALIVE void jv_rimetti(void) { if (PV) jq_rimetti(PV, punto_); }      // ciò che aveva imparato del proprio corpo, salvato l'altra volta
 EMSCRIPTEN_KEEPALIVE int jv_pesi(const void* w, int byte, unsigned seme) { if (PV) jq_libera(PV); PV = jq_crea(w, byte, seme); return PV != NULL; }
 
 // in piedi, fermo, nel punto (x, y) rivolto verso `giro` (rad); da qui guida il PMC
 EMSCRIPTEN_KEEPALIVE int jv_avvia(double x, double y, double giro) {
-  static double* q0 = NULL; if (!PM) { PM = jp_crea(M, &P, S); if (!PM) return 0; q0 = (double*)calloc(M->nq, 8); mju_copy(q0, jp_posa_voluta(PM), M->nq); }
+  static double* q0 = NULL; if (!PM) { PM = jp_crea(M, &P, S); if (!PM) return 0; q0 = (double*)calloc(M->nq, 8); mju_copy(q0, jp_posa_voluta(PM), M->nq); Q0[0] = q0[0]; Q0[1] = q0[1]; }
   if (ha_episodio) { joi_libera_episodio(&E); ha_episodio = 0; }
   memset(&E, 0, sizeof E); E.n = 2; E.dt = 1; E.nq = M->nq; E.nv = M->nv; E.Q = (double*)calloc(2 * M->nq, 8); E.QD = (double*)calloc(2 * M->nv, 8); E.QDD = (double*)calloc(2 * M->nv, 8); if (!E.Q || !E.QD || !E.QDD) return 0;
   double* q = E.Q; mju_copy(q, q0, M->nq); if (giro != 0) { double a[4] = {cos(giro / 2), 0, 0, sin(giro / 2)}, b[4], v[3] = {q0[0], q0[1], q0[2]}; mju_mulQuat(b, a, q0 + 3); mju_copy(q + 3, b, 4); mju_rotVecQuat(q, v, a); } q[0] += x; q[1] += y; mju_copy(E.Q + M->nq, q, M->nq); E.durata = 1e9; ha_episodio = 1; libero = 0;
@@ -150,15 +152,22 @@ static void comincia(const JoiMovimento* m, const double* u) {      // un movime
 EMSCRIPTEN_KEEPALIVE void jv_posa(double T) { if (!libero) return; JoiMovimento m; memset(&m, 0, sizeof m); mju_copy(m.meta, punto_, JM_N); m.T = T; comincia(&m, NULL); }
 EMSCRIPTEN_KEEPALIVE void jv_cammina(int n, double L, double g) { if (!libero) return; JoiMovimento m; memset(&m, 0, sizeof m); m.tipo = 1; m.passi = n; m.lungo = L; m.gira = g; m.td = .2; m.tp = .6; comincia(&m, NULL); jp_cammina(PM, n, L, g); }
 EMSCRIPTEN_KEEPALIVE int jv_vai(double x, double y, double L, double g) { if (!libero) return 0; int n = jp_vai(PM, x, y, L, g); if (n) { JoiMovimento m; memset(&m, 0, sizeof m); m.tipo = 1; m.passi = n; m.lungo = L; m.td = .2; m.tp = .6; comincia(&m, NULL); } return n; }
+EMSCRIPTEN_KEEPALIVE int jv_prosegui(double x, double y) { return libero ? jp_vai(PM, x, y, PASSO_LUNGO, PASSO_GIRA) : 0; }      // il prossimo punto della strada, senza fermarsi
 EMSCRIPTEN_KEEPALIVE void jv_basta(void) { if (libero) jp_basta(PM); }
 // la mano l (0 destra, 1 sinistra) verso il punto in posto[0..2]: ritorna la distanza che resterebbe; se sta entro `max` il braccio parte
 EMSCRIPTEN_KEEPALIVE double jv_raggiungi(int l, double T, double max) { if (!libero) return -1; double h[5]; double d = jp_raggiungi(PM, l, punto_, h); if (h[4] <= max) { JoiMovimento m; memset(&m, 0, sizeof m); mju_copy(m.meta, POSA, JM_N); for (int i = 0; i < 4; i++) m.meta[(l ? JM_SX_PIANO : JM_DX_PIANO) + i] = h[i]; m.T = T; comincia(&m, NULL); } (void)d; return h[4]; }
 
 // si immagina `quanti` movimenti in più, poco per volta (il conto non deve rallentare il corpo); quando sono n parte il migliore
 EMSCRIPTEN_KEEPALIVE void jv_decidi(double vigore, double prudenza, int quali, int n) { if (!libero || !PV || MV.attivo) return; memset(&PE, 0, sizeof PE); PE.attivo = 1; PE.n = n; PE.quali = quali; mju_copy(PE.b, punto_, JE_REGIONI); PE.vigore = vigore; PE.prudenza = prudenza; PE.best = -1e9; }
+// un posto dove andare, visto dagli occhi: gareggia con i movimenti sul posto. interesse: quanto lo sguardo e la curiosità lo vogliono (nelle unità del valore)
+EMSCRIPTEN_KEEPALIVE double jv_meta(double x, double y, double strada, double giro, double L, double g, double interesse) {
+  if (!libero || !PV || !PE.attivo) return -1e9; for (int i = 0; i < JM_N; i++) if (fabs(POSA[i]) > .02) return -1e9;
+  double e[JE_USCITE], u[JQ_N]; je_leggi(EN, e); JoiMovimento m; memset(&m, 0, sizeof m); m.tipo = 1; m.passi = (int)fmin(9, ceil(strada / L) + ceil(fabs(giro) / g) + 1); m.lungo = L * .8; m.gira = giro / fmax(m.passi, 1); m.td = jp_par(PM)[JP_TD]; m.tp = jp_par(PM)[JP_TP];
+  jq_prevedi(PV, POSA, &m, e + 8, u, NULL); double w = jq_valore(u, PE.b, PE.vigore, PE.prudenza, NULL) + interesse; if (w > PE.best) { PE.best = w; PE.m = m; PE.vai = 1; PE.x = x; PE.y = y; mju_copy(PE.u, u, JQ_N); } return w;
+}
 static void pensa(void) {
-  double e[JE_USCITE], u[JQ_N]; JoiMovimento m; je_leggi(EN, e); double w = jq_scegli(PV, POSA, e + 8, PE.b, PE.vigore, PE.prudenza, PE.quali, 12, &m, u); if (w > PE.best) { PE.best = w; PE.m = m; mju_copy(PE.u, u, JQ_N); } PE.fatti += 12;
-  if (PE.fatti >= PE.n) { PE.attivo = 0; if (PE.best > 0) { comincia(&PE.m, PE.u); if (PE.m.tipo) jp_cammina(PM, PE.m.passi, PE.m.lungo, PE.m.gira); } }
+  double e[JE_USCITE], u[JQ_N]; JoiMovimento m; je_leggi(EN, e); double w = jq_scegli(PV, POSA, e + 8, PE.b, PE.vigore, PE.prudenza, PE.quali, 12, &m, u); if (w > PE.best) { PE.best = w; PE.m = m; PE.vai = 0; mju_copy(PE.u, u, JQ_N); } PE.fatti += 12;
+  if (PE.fatti >= PE.n) { PE.attivo = 0; if (PE.best > 0) { comincia(&PE.m, PE.u); if (PE.vai) jp_vai(PM, PE.x, PE.y, PASSO_LUNGO, PASSO_GIRA); else if (PE.m.tipo) jp_cammina(PM, PE.m.passi, PE.m.lungo, PE.m.gira); } }
 }
 // un passo di 10 ms del corpo libero. 0: è caduta; 1: va; 2: ha appena finito un movimento (vedi jv_esito)
 EMSCRIPTEN_KEEPALIVE int jv_passo(void) {
@@ -170,6 +179,6 @@ EMSCRIPTEN_KEEPALIVE int jv_passo(void) {
 // come jp_energia, ma tiene il conto totale (serve a sapere quanto è costato ogni movimento)
 EMSCRIPTEN_KEEPALIVE double* jv_energia(void) { if (!EN) return NULL; je_leggi(EN, energia); conti[0] += energia[0]; conti[1] += energia[1] * energia[0]; for (int r = 0; r < JE_REGIONI; r++) conti[15 + r] += energia[15 + r] * energia[0]; je_azzera_conti(EN); return energia; }
 // 0-15 stato del PMC, 16 in movimento, 17 sta pensando, 18 tipo, 19 passi, 20 lunghezza, 21 giro, 22 durata voluta, 23-35 previsto (13), 36-48 successo, 49 errore di previsione, 50 valore della scelta
-EMSCRIPTEN_KEEPALIVE double* jv_stato(void) { if (!PM) return vita; jp_stato(PM, vita); vita[16] = MV.attivo; vita[17] = PE.attivo; vita[18] = MV.m.tipo; vita[19] = MV.m.passi; vita[20] = MV.m.lungo; vita[21] = MV.m.gira; vita[22] = MV.m.T; mju_copy(vita + 23, MV.prev, JQ_N); mju_copy(vita + 36, MV.vero, JQ_N); vita[49] = MV.errore; vita[50] = PE.best; return vita; }
+EMSCRIPTEN_KEEPALIVE double* jv_stato(void) { if (!PM) return vita; jp_stato(PM, vita); vita[16] = MV.attivo; vita[17] = PE.attivo; vita[18] = MV.m.tipo; vita[19] = MV.m.passi; vita[20] = MV.m.lungo; vita[21] = MV.m.gira; vita[22] = MV.m.T; mju_copy(vita + 23, MV.prev, JQ_N); mju_copy(vita + 36, MV.vero, JQ_N); vita[49] = MV.errore; vita[50] = PE.best; vita[51] = PE.vai; vita[52] = PE.x; vita[53] = PE.y; vita[54] = joi_dati(S)->time; const double* q = joi_dati(S)->qpos; double g = vita[5]; vita[55] = q[0] - (cos(g) * Q0[0] - sin(g) * Q0[1]); vita[56] = q[1] - (sin(g) * Q0[0] + cos(g) * Q0[1]); mju_copy(vita + 57, q, 7); return vita; }
 EMSCRIPTEN_KEEPALIVE double* jv_posa_adesso(void) { return POSA; }
 EMSCRIPTEN_KEEPALIVE double* jv_correzione(void) { return PV ? jq_correzione(PV, NULL) : NULL; }      // 28 numeri: ciò che ha imparato del proprio corpo

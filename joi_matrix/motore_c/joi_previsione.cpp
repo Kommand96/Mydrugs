@@ -62,5 +62,6 @@ double jq_impara(JoiPrevisione* q, const double* qui, const JoiMovimento* m, con
   double p = sig(z[0]), d = (vivo ? 0 : 1) - p; q->cor[t][0] = fmin(3, fmax(-1.5, q->cor[t][0] * .97 + .8 * d)); return (n ? sqrt(e / n) : 0) + 2 * fabs(d) * (vivo ? 0 : 1);
 }
 double* jq_correzione(JoiPrevisione* q, int* n) { q->sal.assign(&q->cor[0][0], &q->cor[0][0] + 2 * JQ_N); q->sal.push_back(q->peso[0]); q->sal.push_back(q->peso[1]); if (n) *n = (int)q->sal.size(); return q->sal.data(); }
+void jq_rimetti(JoiPrevisione* q, const double* v) { for (int i = 0; i < 2 * JQ_N + 2; i++) { double x = v[i]; if (!(fabs(x) < 50)) return; } memcpy(&q->cor[0][0], v, 2 * JQ_N * sizeof(double)); q->peso[0] = v[2 * JQ_N]; q->peso[1] = v[2 * JQ_N + 1]; }
 void jq_correggi(JoiPrevisione* q, int si) { q->corregge = si; }
 }

@@ -22,6 +22,7 @@ double jq_valore(const double* u, const double* bisogno, double vigore, double p
 // dopo: che cosa è successo davvero (JQ_N numeri come sopra; caduta 0/1). Corregge le previsioni successive; ritorna l'errore di previsione (0 = come previsto)
 double jq_impara(JoiPrevisione* q, const double* qui, const JoiMovimento* m, const double* fatica, const double* vero);
 double* jq_correzione(JoiPrevisione* q, int* n);         // da salvare
+void jq_rimetti(JoiPrevisione* q, const double* v);      // rimette ciò che si era salvato (2·JQ_N + 2 numeri)
 void jq_correggi(JoiPrevisione* q, int si);              // per le prove: spegne la correzione
 #ifdef __cplusplus
 }
