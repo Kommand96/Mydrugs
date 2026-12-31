@@ -41,7 +41,7 @@ class Corpo:
                 i=s.B(B); x=s.d.xpos[i]+s.d.xmat[i].reshape(3,3)@c[4] if len(c)>4 else None; P,W=s.jac(i,x)
                 if t=='pos': A.append(p*P@R); b.append(p*(y-(s.d.xpos[i] if x is None else x)))
                 elif t=='h': A.append(p*P[2:3]@R); b.append(p*np.array([y-s.d.xpos[i][2]]))
-                elif t=='rot': A.append(p*W@R); b.append(p*s.rot(s.d.xmat[i].reshape(3,3),y))
+                elif t=='rot': k=s.rot(s.d.xmat[i].reshape(3,3),y); A.append((p@W if np.ndim(p) else p*W)@R); b.append(p@k if np.ndim(p) else p*k)
             A=np.vstack(A); b=np.concatenate(b); Dn=np.zeros(s.n); Dn[6:]=w; H=A.T@A+np.diag(Dn**2+1e-8); gr=A.T@b; gr[6:]+=w**2*(nom-q[s.adr]); dv=np.linalg.solve(H,gr); k=np.abs(dv[6:]).max(); 
             if k>.5: dv*=.5/k
             q=s.muovi(q,dv)
