@@ -112,16 +112,23 @@ struct Occhi {
     double E = lum * PI, m_ = E / (E + 100); mel += (m_ - mel) * (1 - exp(-dt / 30.));       // luce lenta: metà effetto a circa 100 lux
   }
   // ---------------------------------------------------------------- profondità: quanto è spostata l'immagine di un occhio rispetto all'altro
-  double corrisponde(const Mappe& A, const Mappe& C, int cx, int cy_, int h, int D, double& conf, double centro_d = 0) {      // spostamento (pixel) che fa combaciare la zona di sinistra con quella di destra: correlazione senza la media
-    const int c0 = (int)lrint(centro_d), W_ = 2 * h; static float a[28 * 28], b[28][28 + 2 * 48 + 2]; double ma = 0, ea = 0; const int n = W_ * W_; conf = 0;
-    for (int y = 0; y < W_; y++) for (int x = 0; x < W_; x++) { int i = (cy_ - h + y) * N + cx - h + x; ma += a[y * W_ + x] = A.Y[i] + .5f * A.RG[i]; } ma /= n; for (int i = 0; i < n; i++) { a[i] -= (float)ma; ea += a[i] * a[i]; } if (ea / n < 4e-4) return 0;
+  // spostamento (pixel) che fa combaciare la zona di sinistra con quella di destra: correlazione senza la media. Contano solo i punti della cosa guardata e del suo contorno, che è suo e non
+  // dello sfondo: davanti a una sedia si confronta la sedia, non il muro che si vede fra le gambe
+  double corrisponde(const Mappe& A, const Mappe& C, int cx, int cy_, int h, int D, double& conf, double centro_d = 0) {
+    const int c0 = (int)lrint(centro_d), W_ = 2 * h; static float a[28 * 28], w[28 * 28], wa[28 * 28], b[28][28 + 2 * 48 + 2]; const int n = W_ * W_; conf = 0;
+    {      // la cosa: ciò che è unito al centro e ha luce simile
+      static unsigned char m[28 * 28]; static int coda[28 * 28]; memset(m, 0, n); auto Lc = [&](int x, int y) { return A.loc[(cy_ - h + y) * N + cx - h + x]; }; float L0 = 0; for (int y = -1; y <= 0; y++) for (int x = -1; x <= 0; x++) L0 += .25f * Lc(h + x, h + y); int q = 0, fine = 0; for (int y = -1; y <= 0; y++) for (int x = -1; x <= 0; x++) { int k = (h + y) * W_ + h + x; m[k] = 1; coda[fine++] = k; }
+      while (q < fine) { int k = coda[q++], x = k % W_, y = k / W_; float Lk = Lc(x, y); const int v[4][2] = {{x - 1, y}, {x + 1, y}, {x, y - 1}, {x, y + 1}}; for (auto& z : v) { if (z[0] < 0 || z[1] < 0 || z[0] >= W_ || z[1] >= W_) continue; int k2 = z[1] * W_ + z[0]; if (m[k2]) continue; float L2 = Lc(z[0], z[1]); if (fabsf(L2 - Lk) > .06f * (L2 + Lk) + .002f || fabsf(L2 - L0) > .22f * (L2 + L0) + .004f) continue; m[k2] = 1; coda[fine++] = k2; } }
+      if (fine < 10 || fine > .8 * n) for (int k = 0; k < n; k++) w[k] = 1; else for (int y = 0; y < W_; y++) for (int x = 0; x < W_; x++) { float u = .03f; for (int dy = -2; dy <= 2 && u < 1; dy++) for (int dx = -2; dx <= 2; dx++) { int X = x + dx, Y = y + dy; if (X >= 0 && Y >= 0 && X < W_ && Y < W_ && m[Y * W_ + X]) { u = 1; break; } } w[y * W_ + x] = u; } }
+    double ma = 0, ea = 0, sw = 0; for (int y = 0; y < W_; y++) for (int x = 0; x < W_; x++) { int i = (cy_ - h + y) * N + cx - h + x, k = y * W_ + x; a[k] = A.Y[i] + .5f * A.RG[i]; ma += w[k] * a[k]; sw += w[k]; } ma /= sw; for (int i = 0; i < n; i++) { a[i] -= (float)ma; wa[i] = w[i] * a[i]; ea += wa[i] * a[i]; } if (ea / sw < 4e-4) return 0;
     for (int y = 0; y < W_; y++) for (int x = 0; x < W_ + 2 * D; x++) { int X = cx - h - D + c0 + x; X = std::min(std::max(X, 0), N - 1); int i = (cy_ - h + y) * N + X; b[y][x] = C.Y[i] + .5f * C.RG[i]; }
-    double best = -2, v[2 * 48 + 1]; int kb = 0; for (int k = 0; k <= 2 * D; k++) { float ab = 0, bb = 0, sb = 0; for (int y = 0; y < W_; y++) { const float *p = a + y * W_, *q = b[y] + k; for (int x = 0; x < W_; x++) { ab += p[x] * q[x]; bb += q[x] * q[x]; sb += q[x]; } } double vb = bb - (double)sb * sb / n, r = ab / sqrt(ea * (vb + .05 * ea)) - .002 * abs(k - D); v[k] = r; if (r > best) { best = r; kb = k; } }
+    double best = -2, v[2 * 48 + 1]; int kb = 0; for (int k = 0; k <= 2 * D; k++) { float ab = 0, bb = 0, sb = 0; for (int y = 0; y < W_; y++) { const float *p = wa + y * W_, *z = w + y * W_, *q = b[y] + k; for (int x = 0; x < W_; x++) { ab += p[x] * q[x]; float u = z[x] * q[x]; bb += u * q[x]; sb += u; } } double vb = bb - (double)sb * sb / sw, r = ab / sqrt(ea * (vb + .05 * ea)) - .002 * abs(k - D); v[k] = r; if (r > best) { best = r; kb = k; } }
     double sub = 0; if (kb > 0 && kb < 2 * D) { double x = v[kb - 1], y = v[kb], z = v[kb + 1], q = x - 2 * y + z; if (q < -1e-9) sub = lim(.5 * (x - z) / q, -.5, .5); } conf = lim(best, 0, 1); if (kb == 0 || kb == 2 * D) conf *= .5; return kb - D + c0 + sub;
   }
   void profondita() {                                                    // occhi 0 destro, 1 sinistro. Disparità alla fovea, dal campo largo a quello stretto
     double d = 0, cf = 0; bool preso = false;
     for (int liv = 2; liv >= 0; liv--) { double pix = CAMPO[liv] / N, c, x = corrisponde(M[1][liv], M[0][liv], N / 2, N / 2, liv == 2 ? 9 : 14, liv == 2 ? 20 : preso ? 14 : liv ? 48 : 40, c, preso ? lim(d / pix, -46, 46) : 0); if (c > (preso ? .5 : .6)) { d = x * pix; cf = c; preso = true; } }
+    if (!preso) { double pix = CAMPO[3] / N, c, x = corrisponde(M[1][3], M[0][3], N / 2, N / 2, 14, 6, c); if (c > .6) { d = x * pix; cf = .5 * c; preso = true; } }      // niente da confrontare al centro (una finestra col cielo uniforme): si usa il campo largo, con meno fiducia
     disp_g = d; conf_disp = preso ? cf : 0; disp = d * 60;               // x > 0: nell'occhio destro la cosa sta più a destra che nel sinistro → più lontana del punto fissato
   }
   double distanza_a(double disparita_g) const { double v = vver_ - disparita_g * G; return v > .0008 ? IPD / (2 * tan(v / 2)) : 60; }
@@ -190,7 +197,8 @@ struct Occhi {
     if (k == classe) fid = 1 - (1 - fid) * (1 - .6 * f); else if (f > fid) { classe = k; fid = f * .8; } else fid *= .8;
   }
   void ricorda() {                                                       // il ricordo di che cosa c'è e dove (corteccia parietale e ippocampo)
-    if (classe < 0 || classe >= OC_CLASSI - 1 || fid < .55 || conf_disp < .3) return; V3 d = sguardo(), p = centro + dist * d; Cosa* c = 0; double md = 1e9; for (Cosa& k : cose) if (k.classe == classe) { double z = hypot(hypot(k.p[0] - p.x, k.p[1] - p.y), k.p[2] - p.z); if (z < md) { md = z; c = &k; } }
+    if (classe < 0 || classe >= OC_CLASSI - 1 || fid < .55 || conf_disp < .3 || fabs(log(distanza_a(disp_g) / dist)) > .12) return;      // si ricorda solo ciò di cui la distanza si è assestata
+    V3 d = sguardo(), p = centro + dist * d; Cosa* c = 0; double md = 1e9; for (Cosa& k : cose) if (k.classe == classe) { double z = hypot(hypot(k.p[0] - p.x, k.p[1] - p.y), k.p[2] - p.z); if (z < md) { md = z; c = &k; } }
     double rag = fmax(.35, .25 * dist); if (!c || (md > rag && md > 1.2)) { cose.push_back(Cosa()); c = &cose.back(); c->classe = classe; c->p[0] = p.x; c->p[1] = p.y; c->p[2] = p.z; c->g = gver; for (int i = 0; i < 3; i++) c->col[i] = col[i]; c->fiducia = 0; novita = 1; if (cose.size() > OC_OGG) { size_t v = 0; for (size_t i = 1; i < cose.size(); i++) if (cose[i].quando < cose[v].quando) v = i; cose.erase(cose.begin() + v); c = 0; } if (!c) return; }
     double w = md > rag ? 1 : .3; c->p[0] += w * (p.x - c->p[0]); c->p[1] += w * (p.y - c->p[1]); c->p[2] += w * (p.z - c->p[2]); c->g += .3 * (gver - c->g); for (int i = 0; i < 3; i++) c->col[i] += .3 * (col[i] - c->col[i]); c->quando = t; c->fiducia += .3 * (fid - c->fiducia); c->volte++;
   }

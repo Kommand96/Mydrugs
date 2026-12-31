@@ -166,7 +166,7 @@ EMSCRIPTEN_KEEPALIVE double jv_meta(double x, double y, double strada, double gi
   jq_prevedi(PV, POSA, &m, e + 8, u, NULL); double w = jq_valore(u, PE.b, PE.vigore, PE.prudenza, NULL) + interesse; if (w > PE.best) { PE.best = w; PE.m = m; PE.vai = 1; PE.x = x; PE.y = y; mju_copy(PE.u, u, JQ_N); } return w;
 }
 static void pensa(void) {
-  double e[JE_USCITE], u[JQ_N]; JoiMovimento m; je_leggi(EN, e); double w = jq_scegli(PV, POSA, e + 8, PE.b, PE.vigore, PE.prudenza, PE.quali, 12, &m, u); if (w > PE.best) { PE.best = w; PE.m = m; PE.vai = 0; mju_copy(PE.u, u, JQ_N); } PE.fatti += 12;
+  double e[JE_USCITE], u[JQ_N]; JoiMovimento m; je_leggi(EN, e); double w = jq_scegli(PV, POSA, e + 8, PE.b, PE.vigore, PE.prudenza, PE.quali, 6, &m, u); if (w > PE.best) { PE.best = w; PE.m = m; PE.vai = 0; mju_copy(PE.u, u, JQ_N); } PE.fatti += 6;
   if (PE.fatti >= PE.n) { PE.attivo = 0; if (PE.best > 0) { comincia(&PE.m, PE.u); if (PE.vai) jp_vai(PM, PE.x, PE.y, PASSO_LUNGO, PASSO_GIRA); else if (PE.m.tipo) jp_cammina(PM, PE.m.passi, PE.m.lungo, PE.m.gira); } }
 }
 // un passo di 10 ms del corpo libero. 0: è caduta; 1: va; 2: ha appena finito un movimento (vedi jv_esito)

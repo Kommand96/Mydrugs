@@ -19,7 +19,7 @@ struct JoiPrevisione {
   }
   // uscite grezze (logit della caduta, logaritmi) di ogni copia
   void passa(int t, const float* x0, double z[][JQ_N]) const {
-    const Rete& r = R[t]; float x[80], h1[64], h2[64]; for (int i = 0; i < r.n; i++) x[i] = (x0[i] - r.mx[i]) / r.sx[i];
+    const Rete& r = R[t]; float x[80], h1[128], h2[128]; for (int i = 0; i < r.n; i++) x[i] = (x0[i] - r.mx[i]) / r.sx[i];
     for (int c = 0; c < K; c++) { const Rete::Copia& k = r.k[c]; for (int j = 0; j < H; j++) { float a = k.a[j]; const float* w = &k.A[j * r.n]; for (int i = 0; i < r.n; i++) a += w[i] * x[i]; h1[j] = tanhf(a); } for (int j = 0; j < H; j++) { float a = k.b[j]; const float* w = &k.B[j * H]; for (int i = 0; i < H; i++) a += w[i] * h1[i]; h2[j] = tanhf(a); }
       for (int j = 0; j < JQ_N; j++) { float a = k.c[j]; const float* w = &k.C[j * H]; for (int i = 0; i < H; i++) a += w[i] * h2[i]; z[c][j] = j ? a * r.sy[j] + r.my[j] : a; } }
   }
@@ -31,7 +31,7 @@ struct JoiPrevisione {
 };
 extern "C" {
 JoiPrevisione* jq_crea(const void* pesi, int byte, unsigned seme) {
-  const int* t = (const int*)pesi; if (!pesi || byte < 16 || t[0] != 697 || t[2] != 64 || t[3] != JQ_N || t[1] < 1 || t[1] > 8) return 0; JoiPrevisione* q = new JoiPrevisione; q->K = t[1]; q->H = t[2]; q->s = seme * 104729ULL + 7; memset(q->cor, 0, sizeof q->cor); q->peso[0] = q->peso[1] = 0; const float *w = (const float*)(t + 4), *fine = (const float*)((const char*)pesi + byte); const int H = q->H;
+  const int* t = (const int*)pesi; if (!pesi || byte < 16 || t[0] != 697 || t[2] < 8 || t[2] > 128 || t[3] != JQ_N || t[1] < 1 || t[1] > 8) return 0; JoiPrevisione* q = new JoiPrevisione; q->K = t[1]; q->H = t[2]; q->s = seme * 104729ULL + 7; memset(q->cor, 0, sizeof q->cor); q->peso[0] = q->peso[1] = 0; const float *w = (const float*)(t + 4), *fine = (const float*)((const char*)pesi + byte); const int H = q->H;
   auto prendi = [&](std::vector<float>& v, int n) { if (w + n > fine) { v.assign(n, 0); return; } v.assign(w, w + n); w += n; };
   for (Rete& r : q->R) { r.n = (int)*w++; if (r.n < 1 || r.n > 80) { delete q; return 0; } prendi(r.mx, r.n); prendi(r.sx, r.n); prendi(r.my, JQ_N); prendi(r.sy, JQ_N); r.k.resize(q->K); for (auto& k : r.k) { prendi(k.A, H * r.n); prendi(k.a, H); prendi(k.B, H * H); prendi(k.b, H); prendi(k.C, JQ_N * H); prendi(k.c, JQ_N); } }
   return q;
