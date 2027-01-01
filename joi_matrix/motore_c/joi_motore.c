@@ -127,6 +127,7 @@ static double limita(double x, double a, double b) { return x < a ? a : (x > b ?
 // ---------------------------------------------------------------------------------------------
 // il motore
 
+int pv_giri = 60, pv_misto = 6; double pv_tol = 1e-4, pv_rif = 1, pv_delta = 0, pv_kp = 1, pv_kv = 1;
 struct JoiMotore {
   const mjModel* m;
   const JoiParametri* p;
@@ -323,7 +324,7 @@ static const double* riflessi_eccitazione(JoiMotore* s) {
   const double* l = s->coda_l + s->coda_testa * nm;       // lo stato più vecchio: ritardo spinale
   const double* v = s->coda_v + s->coda_testa * nm;
   for (int j = 0; j < nm; j++) {
-    double r = s->p->k_l * (l[j] - s->l_ref[j]) / s->p->L0[j] + s->p->k_v * (v[j] - s->v_ref[j]) / s->p->L0[j];
+    double r = (s->a_terra ? pv_rif : 1) * (s->p->k_l * (l[j] - s->l_ref[j]) / s->p->L0[j] + s->p->k_v * (v[j] - s->v_ref[j]) / s->p->L0[j]);
     s->riflesso[j] = limita(r, 0.0, 1.0);
   }
   return s->riflesso;
@@ -759,7 +760,7 @@ static void maestro_passo(JoiMotore* s, mjData* d, const double* q_rif, const do
   CRONO(0);
   // accelerazioni volute
   mj_differentiatePos(m, s->e, 1.0, dl->qpos, q_rif);
-  for (int i = 0; i < nv; i++) s->qddst[i] = qdd_rif[i] + p->kv * (qd_rif[i] - dl->qvel[i]) + p->kp * s->e[i];
+  for (int i = 0; i < nv; i++) s->qddst[i] = qdd_rif[i] + p->kv * (s->a_terra ? pv_kv : 1) * (qd_rif[i] - dl->qvel[i]) + p->kp * (s->a_terra ? pv_kp : 1) * s->e[i];
   // sensibilità: S = M⁻¹ − M⁻¹Jᵀ H⁻¹ J M⁻¹ (vincoli attivi), solo le righe inseguite
   int na = 0, nc = 0;
   // Joi 6.9.7: con le «isole» di MuJoCo 3.17 efc_state può dire «staccato» a un punto d'appoggio che porta peso: per i vincoli che possono
@@ -906,7 +907,7 @@ static void maestro_passo(JoiMotore* s, mjData* d, const double* q_rif, const do
     for (int i = 0; i < kk[c]; i++) { double t = 0; for (int j = 0; j < n; j++) t += z->GT[(size_t)j * Kc + i] * z->x[j]; double man = t - z->y[i]; if (!c && i >= nP) { joi_forza[i - nP] = voluta[i - nP]; joi_forza[12 + i - nP] = voluta[i - nP] + man / peso_f[i - nP]; } else { int rr = trk0[c] + i; joi_voluta[rr] = s->qddst[p->trk[rr]]; joi_wq[rr] = s->wq[rr]; joi_prevista[rr] = joi_voluta[rr] + man / s->wq[rr]; } }
     if (!c) { joi_diag[4] = giri; joi_diag[5] = sc; }
 #else
-    double sc; int giri = risolvi(z, kk[c], ncp[c], z->y, z->fcm, z->x, c ? 12 : jt_attivo ? 80 : 60, c ? 2 : jt_attivo ? 20 : 6, 1e-4, &sc);      // su un terreno i casi difficili sono la regola
+    double sc; int giri = risolvi(z, kk[c], ncp[c], z->y, z->fcm, z->x, c ? 12 : s->a_terra ? pv_giri : jt_attivo ? 80 : 60, c ? 2 : s->a_terra ? pv_misto : jt_attivo ? 20 : 6, c || !s->a_terra ? 1e-4 : pv_tol, &sc);      // su un terreno i casi difficili sono la regola
 #endif
     if (!c) { it = giri; scarto = sc; s->non_finiti = z->non_finiti; }
     for (int i = 0; i < n; i++) { x[qu[i]] = z->x[i]; COPPIA(qu[i], z->x[i]); }
