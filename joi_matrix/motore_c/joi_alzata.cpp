@@ -286,6 +286,7 @@ JoiAlzata* ja_crea(const mjModel* m, const JoiParametri* p, JoiMotore* s) {
 void ja_libera(JoiAlzata* x) { mj_deleteData(x->k); delete x; }
 void ja_inizia(JoiAlzata* x) { applica(0); x->tentativi = 0; x->finita = false; x->pugno = x->pugno_a = 0; joi_a_terra(x->s, 1); x->vai(JA_GIU, .5); joi_guida(x->s, guida, x); }
 int ja_fase(const JoiAlzata* x) { return x->fase; }
+double ja_linea(const JoiAlzata* x, const double* v) { const mjData* d = joi_dati(x->s); int f = x->lato_(0), s = 1 - f; const double *c = d->xpos + 3 * x->calcn[f], *t = d->xpos + 3 * x->toes[f], *u = d->xpos + 3 * x->toes[s], *b = d->subtree_com; double a[2] = {c[0] + .72 * (t[0] - c[0]), c[1] + .72 * (t[1] - c[1])}, w = sqrt(9.81 / fmax(b[2] - .5 * (c[2] + u[2]), .2)), g[2] = {b[0] + v[0] / w - a[0], b[1] + v[1] / w - a[1]}, r[2] = {u[0] - a[0], u[1] - a[1]}; return (s ? 1 : -1) * (g[0] * r[1] - g[1] * r[0]) / fmax(hypot(r[0], r[1]), .05); }
 double ja_gomiti(const JoiAlzata* x) { const double* p = joi_dati(x->s)->qpos; double o = 0; for (int l = 0; l < 2; l++) { int i = x->adr[3 + 7 * l + 3]; o = fmax(o, fabs(p[i] - x->q[i])); } return o; }
 void ja_stato(const JoiAlzata* x, double* u) { double v[12] = {(double)x->fase, x->tf, (double)x->tentativi, x->incl, x->rho, x->alt, x->errore, x->h, x->k->xpos[3 * x->pelvi + 2], 0, 0, 0}; { const double* c = x->k->subtree_com; v[9] = c[0]; v[10] = c[1]; v[11] = c[2]; } memcpy(u, v, sizeof v); }
 // solo per le prove: il corpo messo di colpo in una posa chiave, e si riparte dalla fase indicata
