@@ -1,0 +1,2 @@
+cd /home/user/v698; export SERVE=${SERVE:-5} SIG=${SIG:-.5} POP=${POP:-16} POSE="" MAN="A_TBAMB_0:l:.3,A_TSPO_0:l:.2,A_MLAT_0:a:.02,A_WLAT_0:l:.5,A_MLAR_0:l:.25,A_M1_0:l:.1,A_M2_0:l:.1,A_M3_0:l:.1,A_M4_0:l:.1,A_PBRA_0:l:.5,A_VUOTO_0:l:.8,A_PSPA_0:l:.6,A_PGIN_0:l:.5,A_PGL_0:l:.5,A_WF_0:l:.5,A_WFZ_0:l:.5,A_WPOS_0:l:.5,A_WROT_0:l:.5,A_WRA_0:l:.4,A_WCA_0:l:.4,A_WSCH_0:l:.4,A_KD_0:l:.3,A_KZ_0:l:.4,A_TETTO_0:l:.5,A_PMANO_0:l:.5,A_PPUNTA_0:l:.5,A_MALZA_0:l:.4,A_MSPR_0:a:.03"
+exec python3 taraD.py 3 $AR $DO $1 $2 $3 $ST > $2.log 2>&1

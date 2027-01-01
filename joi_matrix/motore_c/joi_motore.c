@@ -682,7 +682,7 @@ static void risolvi_M(const JoiMotore* s, const mjModel* m, const mjData* d, dou
 // La presa dei piedi (Joi 6.9.8).  Il cono d'attrito a piramide dà a ogni direzione solo l'attrito che il risolutore le ha assegnato: sotto una spinta
 // di lato costante un piede scivola piano anche molto sotto il limite.  Rialzandosi (e sui terreni) la fisica usa il cono ellittico, quello vero, e toglie
 // lo scivolamento che resta; il calcolo dei muscoli continua a ragionare sugli spigoli della piramide.
-int pv_presa = 0, pv_presa_m = 1;
+int pv_presa = 5, pv_presa_m = 1;
 static int presa(const JoiMotore* s) { return s->a_terra ? 5 : jt_attivo ? pv_presa : 0; }
 static void suolo_vero(const JoiMotore* s, int si) { mjOption* o = &((mjModel*)s->m)->opt; int g = presa(s); o->noslip_tolerance = 1e-6; o->noslip_iterations = si ? g : pv_presa_m ? g : 0; o->cone = si && g ? mjCONE_ELLIPTIC : mjCONE_PYRAMIDAL; o->impratio = si && g ? 10 : 1; }
 // di quale piede è il contatto della riga i (0 destro, 1 sinistro, -1 nessuno dei due)

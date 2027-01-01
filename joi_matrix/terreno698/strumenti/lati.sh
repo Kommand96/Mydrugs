@@ -1,0 +1,2 @@
+# lati.sh: quante volte, senza pensare, arriva davvero prona girandosi (angoli x semi) : usa jr con META=3 e guarda l'inclinazione di fianco del bacino
+cd /dev/shm/tmp; rm -f /dev/shm/tmp/lt_*.bin; for a in ${ANG:-90 -90 180}; do for s in ${SEMI:-41 42 43 44}; do echo "$a $s"; done; done | xargs -P 4 -L 1 sh -c 'META=3 VUOTO=1 SCRIVI=/dev/shm/tmp/lt_$0_$1.bin SEME=$1 SCOSSA=$1 bash /home/user/v698/con.sh '$1' ./pensa ${CA:-0 0 0} g $0 > /dev/shm/tmp/lt_$0_$1.txt 2>&1'; python3 /home/user/v698/rollio.py /dev/shm/tmp/lt_*.bin

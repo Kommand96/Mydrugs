@@ -1,0 +1,2 @@
+# salva.sh <json> <da fase> <a fase> <glob> <cartella d'uscita> [dp] : chi arriva alla fase chiesta senza pensare si salva
+cd /home/user/v698; mkdir -p stati/$5; rm -f stati/$5/*.bin; cd stati; ls $4 | xargs -P 4 -I{} sh -c 'o=/home/user/v698/stati/'$5'/$(basename {}); META='$3' VUOTO=1 SCRIVI=$o bash /home/user/v698/con.sh /home/user/v698/'$1' /dev/shm/tmp/pensa 0 0 0 f /home/user/v698/stati/{} '$2' >/dev/null 2>&1'

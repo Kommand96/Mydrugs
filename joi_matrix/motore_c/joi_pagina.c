@@ -151,6 +151,14 @@ EMSCRIPTEN_KEEPALIVE int jv_avvia(double x, double y, double giro) {
   double* q = E.Q; mju_copy(q, q0, M->nq); if (giro != 0) { double a[4] = {cos(giro / 2), 0, 0, sin(giro / 2)}, b[4], v[3] = {q0[0], q0[1], q0[2]}; mju_mulQuat(b, a, q0 + 3); mju_copy(q + 3, b, 4); mju_rotVecQuat(q, v, a); } q[0] += x; q[1] += y; joi_guida(S, NULL, NULL); if (jt_attivo) jp_in_piedi(PM, q); mju_copy(E.Q + M->nq, q, M->nq); E.durata = 1e9; ha_episodio = 1; libero = 0;
   joi_guida(S, NULL, NULL); if (!avvia_corpo()) return 0; jp_parti(PM, q); libero = 1; rialzo = 0; if (ferma_n >= FERMA_A) je_continua(EN, FERMA, FERMA_QUOTA); else ferma_n = 0; memset(&MV, 0, sizeof MV); memset(&PE, 0, sizeof PE); memset(POSA, 0, sizeof POSA); return 1;
 }
+// ---------------------------------------------------------------- Joi 6.9.8: il suolo.  Dopo averlo cambiato si richiama jv_avvia, che la mette in piedi alla quota giusta
+// tipo 0: pavimento piatto (come nella 6.9.7); 1: piano inclinato di `pendenza` rad che sale verso `verso` (rad, 0 = +x).  materiale: vedi joi_terreno.h
+EMSCRIPTEN_KEEPALIVE void jv_terreno(int tipo, double pendenza, double verso, int materiale) { if (tipo == 1) jt_inclinato(pendenza, verso, materiale); else jt_piano(); }
+// griglia di quote (float, m) e, se non è NULL, di materiali (un byte per punto): è così che un gioco le dà il suo terreno
+EMSCRIPTEN_KEEPALIVE int jv_griglia(int nx, int ny, double x0, double y0, double cella, const float* quote, const unsigned char* materiale) { return jt_griglia(nx, ny, x0, y0, cella, quote, materiale); }
+EMSCRIPTEN_KEEPALIVE void jv_tutto(int materiale) { jt_tutto(materiale); }
+EMSCRIPTEN_KEEPALIVE double jv_quota(double x, double y) { return jt_attivo ? jt_quota(x, y, NULL) : 0; }
+EMSCRIPTEN_KEEPALIVE void jv_materiale(int materiale, double attrito, double cede) { jt_attrito_di(materiale, attrito, cede); }
 static int dritta(void);
 static void quieta(const mjData* d) {
   if (MV.attivo || !dritta()) { ferma_n = 0; return; } int n = P.nmus; if (!FERMA) FERMA = (double*)calloc(n, 8); if (!ferma_n) memset(FERMA, 0, n * 8);

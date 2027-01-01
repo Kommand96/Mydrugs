@@ -1,0 +1,2 @@
+cd /home/user/v698; export SERVE=${SERVE:-7} SIG=${SIG:-.5} POP=${POP:-20} POSE=${POSE-} MAN="A_TB0_5:l:.5,A_TB1_5:l:.4,A_TS1_5:l:.4,A_TS2_5:l:.4,A_TDRI_5:l:.35,A_MANI_5:l:.4,A_MZ_5:a:.02,A_WMA_5:l:.5,A_INDC_5:a:.02,A_INDD_5:a:.02,A_PGIN_5:l:.6,A_PGL_5:l:.6,A_PSPA_5:l:.6,A_WSCD_5:l:.5,A_WRD_5:l:.5,A_WF_5:l:.6,A_WFZ_5:l:.6,A_KD_5:l:.3,A_KZ_5:l:.4,A_WCA_5:l:.4,A_WCZ_5:l:.5,A_WPOS_5:l:.4,A_WROT_5:l:.5,A_PSCH_5:l:.5,A_VBR_5:l:.4,A_PMANO_5:l:.5,A_PPUNTA_5:l:.4,A_ERR_5:l:.3"
+exec python3 taraD.py 6 8 .1 $1 $2 $3 $(ls /home/user/v698/stati/${ST:-kne[1-8].bin}) > $2.log 2>&1
