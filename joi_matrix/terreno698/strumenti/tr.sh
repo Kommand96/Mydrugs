@@ -1,0 +1,2 @@
+# tr.sh <da> <a> <ogni> : traccia lo stato $ST (default alte1) fra due tempi; J= parametri, le altre variabili dall'ambiente
+cd /dev/shm/tmp; UNO=1 PASSI=1400 bash /home/user/v698/con.sh ${J:-/home/user/v698/mz2.json} ${PR:-./alza} ${CA:-0 0 0} f /home/user/v698/stati/${ST:-alte1}.bin ${FA:-6} $3 | cut -c1-${L:-460} | sed 's/md[2-5]_flexion[_rl]* [-0-9]*\/50 //g; s/mcp[2-5]_flexion_[rl] [-0-9]*\/50 //g; s/pm[2-5]_flexion_[rl] [-0-9]*\/50 //g;s/pieni: .*(/pieni (/' | awk -v a=$1 -v b=$2 '/ tent /{t=$1} t>=a && t<=b'; 

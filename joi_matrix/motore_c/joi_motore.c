@@ -710,7 +710,7 @@ static int righe_forza(const JoiMotore* s, const mjData* d, int nc, double coeff
   for (int r = 0; r < 3; r++) if (o->w_forza[r] > 0) { voluta[n] = o->forza[r]; peso[n] = o->w_forza[r]; id[n++] = r; }
   for (int r = 0; r < 3; r++) if (o->w_momento[r] > 0) { voluta[n] = o->momento[r]; peso[n] = o->w_momento[r]; id[n++] = 3 + r; }
   if (o->w_carico > 0) for (int r = 0; r < 2; r++) { voluta[n] = o->carico[r]; peso[n] = o->w_carico; id[n++] = 6 + r; }
-  else for (int r = 0; r < 4; r++) if (o->vuoto[r] > 0) { voluta[n] = 0; peso[n] = o->vuoto[r]; id[n++] = 12 + r; }
+  else for (int r = 0; r < 4; r++) if (o->vuoto[r] > 0) { voluta[n] = o->porta[r]; peso[n] = o->vuoto[r]; id[n++] = 12 + r; }
   if (o->w_pressione > 0) for (int r = 0; r < 4; r++) { voluta[n] = 0; peso[n] = o->w_pressione; id[n++] = 8 + r; }
   if (!n) return 0;
   // Il centro di pressione si può chiedere solo dentro l'appoggio che c'è: se il piede tocca con la sola punta, il punto voluto va sulla punta.
