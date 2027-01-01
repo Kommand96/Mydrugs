@@ -157,7 +157,7 @@ struct JoiMotore {
   const JoiEpisodio* ep;
   double *rq, *rqd, *rqdd, *rctrl, *ru, *rerr, somma_err2, t_inizio;
   int passi, caduta, a_terra;      // a_terra (Joi 6.9.8): il corpo è caduto e si sta rialzando, stare in basso non ferma niente
-  JoiGuida guida; void* ctx; JoiObiettivi ob; int piede[4];   // Joi 6.9.7: obiettivi del PMC; tallone e punta, destro e sinistro
+  JoiGuida guida; void* ctx; JoiObiettivi ob; int piede[4], coscia[2];   // Joi 6.9.7: obiettivi del PMC; tallone e punta, destro e sinistro
   // Joi 6.9.7: tre problemi più piccoli al posto di uno: le dita di ogni mano per conto loro, poi il resto del corpo sapendo che cosa fanno le mani
   int nP;                       // righe inseguite del corpo (le prime di p->trk; poi 20 per mano)
   int nM[2]; unsigned char *tocca[2], *mani; int *giu_adr, *giu_i, *giu_q; double *Sc, *coppia0; JoiMotore* parte[3]; int* quali[3]; int* di_chi;      // parte 0 corpo, 1 mano destra, 2 mano sinistra; quali attuatori ha ciascuna
@@ -223,7 +223,7 @@ JoiMotore* joi_motore_crea(const mjModel* m, const JoiParametri* p) {
   s->m = m; s->p = p;
   joi_stato_vecchio = getenv("JOI_STATO_VECCHIO") != NULL;
   s->x_prec = NUOVO(double, p->nx); s->Lm_x = NUOVO(double, p->nx); s->x_min = NUOVO(double, p->nx); s->primale = getenv("JOI_PRIMALE") != NULL;
-  { const char* n[] = {"calcn_r", "toes_r", "calcn_l", "toes_l"}; for (int i = 0; i < 4; i++) s->piede[i] = mj_name2id(m, mjOBJ_BODY, n[i]); }
+  { const char* n[] = {"calcn_r", "toes_r", "calcn_l", "toes_l"}; for (int i = 0; i < 4; i++) s->piede[i] = mj_name2id(m, mjOBJ_BODY, n[i]); s->coscia[0] = mj_name2id(m, mjOBJ_BODY, "femur_r"); s->coscia[1] = mj_name2id(m, mjOBJ_BODY, "femur_l"); }
 #ifndef JOI_SENZA_GANCI      // il MuJoCo già pronto non ha i due agganci di mujoco_joi.patch
   if (!getenv("JOI_LENTO") && joi_tendini_prepara(m)) { joi_gancio_tendini = joi_tendini; joi_gancio_cholesky = joi_cholesky; }      // Joi 6.9.7
   if (!getenv("JOI_LENTO")) {                                 // si calcola solo quello che serve: niente orientamento dei punti d'attacco, niente figure solo da vedere, niente sensori
@@ -685,6 +685,12 @@ static int piede_di(const JoiMotore* s, const mjData* d, int i) {
   for (int g = 0; g < 2; g++) for (int q = 0; q < 4; q++) if (t->geom[g] >= 0 && s->m->geom_bodyid[t->geom[g]] == s->piede[q]) return q / 2;
   return -1;
 }
+// di quale gamba (coscia compresa) è un contatto col suolo: serve solo a chi vola
+static int gamba_di(const JoiMotore* s, const mjContact* t) {
+  const mjModel* m = s->m; if (t->geom[0] < 0 || t->geom[1] < 0) return -1; int a = m->geom_bodyid[t->geom[0]], b = m->geom_bodyid[t->geom[1]]; if (a && b) return -1;
+  for (int u = a ? a : b; u > 0; u = m->body_parentid[u]) for (int l = 0; l < 2; l++) if (u == s->coscia[l]) return l;
+  return -1;
+}
 void joi_carico(const JoiMotore* s, double c[2]) {
   const mjData* d = s->d; c[0] = c[1] = 0;
   for (int i = 0; i < d->nefc; i++) { int l = piede_di(s, d, i); if (l >= 0) c[l] += d->efc_force[i]; }
@@ -704,6 +710,7 @@ static int righe_forza(const JoiMotore* s, const mjData* d, int nc, double coeff
   for (int r = 0; r < 3; r++) if (o->w_forza[r] > 0) { voluta[n] = o->forza[r]; peso[n] = o->w_forza[r]; id[n++] = r; }
   for (int r = 0; r < 3; r++) if (o->w_momento[r] > 0) { voluta[n] = o->momento[r]; peso[n] = o->w_momento[r]; id[n++] = 3 + r; }
   if (o->w_carico > 0) for (int r = 0; r < 2; r++) { voluta[n] = o->carico[r]; peso[n] = o->w_carico; id[n++] = 6 + r; }
+  else for (int r = 0; r < 2; r++) if (o->vuoto[r] > 0) { voluta[n] = 0; peso[n] = o->vuoto[r]; id[n++] = 12 + r; }
   if (o->w_pressione > 0) for (int r = 0; r < 4; r++) { voluta[n] = 0; peso[n] = o->w_pressione; id[n++] = 8 + r; }
   if (!n) return 0;
   // Il centro di pressione si può chiedere solo dentro l'appoggio che c'è: se il piede tocca con la sola punta, il punto voluto va sulla punta.
@@ -725,13 +732,14 @@ static int righe_forza(const JoiMotore* s, const mjData* d, int nc, double coeff
     t[0] = x[0]; t[1] = x[1];
   }
   for (int u = 0; u < nc; u++) {
-    int i = s->att[s->uni[u]]; double w[12] = {0};
+    int i = s->att[s->uni[u]]; double w[14] = {0};
     if (d->efc_type[i] == mjCNSTR_CONTACT_PYRAMIDAL) {
       const mjContact* t = d->contact + d->efc_id[i]; int e = i - t->efc_address, a = e / 2, l = piede_di(s, d, i);
       double sg = s->m->geom_bodyid[t->geom[0]] == 0 ? 1 : -1, mu = a < 2 ? (e % 2 ? -t->friction[a] : t->friction[a]) : 0, r[3];
       for (int x = 0; x < 3; x++) { w[x] = sg * (t->frame[x] + (a < 2 ? mu * t->frame[3 + 3 * a + x] : 0)); r[x] = t->pos[x] - com[x]; }
       if (s->m->geom_bodyid[t->geom[0]] && s->m->geom_bodyid[t->geom[1]]) w[0] = w[1] = w[2] = 0;       // due parti del corpo: la spinta totale è zero
       w[3] = r[1] * w[2] - r[2] * w[1]; w[4] = r[2] * w[0] - r[0] * w[2]; w[5] = r[0] * w[1] - r[1] * w[0];
+      if (o->vuoto[0] > 0 || o->vuoto[1] > 0) { int v = gamba_di(s, t); if (v >= 0) w[12 + v] = w[2]; }
       if (l >= 0) { w[6 + l] = w[2]; for (int x = 0; x < 2; x++) w[8 + 2 * l + x] = w[2] * (t->pos[x] - pr[2 * l + x]) - (t->pos[2] - o->quota[l]) * w[x]; }
     }
     for (int r = 0; r < n; r++) coeff[r][u] = w[id[r]];
