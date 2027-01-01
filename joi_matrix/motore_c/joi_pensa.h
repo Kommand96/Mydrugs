@@ -13,6 +13,7 @@ typedef struct JoiPensa JoiPensa;
 JoiPensa* jr_crea(const mjModel* m, JoiMotore* s, JoiAlzata* a, JoiPmc* pm);
 void jr_libera(JoiPensa* r);
 void jr_inizia(JoiPensa* r, const double* qpos, const double* qvel, const double* act, int fase, double verso, unsigned seme, double secondi);     // fase < 0: a terra com'è; secondi: quanto movimento può provare al massimo
+int jr_prefisso(JoiPensa* r, const double* qpos, const double* qvel, const double* act, int fase, double verso, int da); double jr_voto_da(JoiPensa* r, int i, int fase, int meta, double dopo, double* durata);
 void jr_meta(JoiPensa* r, int fase);            // dove fermarsi: la fase da raggiungere (99: in piedi)
 double jr_voto(JoiPensa* r, const double* qpos, const double* qvel, const double* act, int fase, double verso, int meta, double dopo, double* durata);      // per addestrare
 int  jr_giro(JoiPensa* r, int passi);           // pensa per al massimo `passi` passi di 10 ms: 0 ancora, 1 ha trovato, -1 si arrende

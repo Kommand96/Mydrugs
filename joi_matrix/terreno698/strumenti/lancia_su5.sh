@@ -1,0 +1,2 @@
+cd /home/user/v698; export SERVE=10 SIG=.5 MAN="A_TSP0_4:l:.35,A_TSP1_4:l:.35,A_TSP2_4:l:.35,A_TSTA_4:l:.3,A_TUNI_4:l:.25,A_DCM2_4:a:.03,A_OLTRE2_4:a:.03,A_S2_4:a:.012,A_PLAT2_4:a:.01,A_ANTI2_4:a:.01,A_WF_4:l:.4,A_WFZ_4:l:.4,A_KD_4:l:.2,A_KZ_4:l:.3,A_WRA_4:l:.3,A_WCA_4:l:.3,A_WCZ_4:l:.3,A_WPOS_4:l:.3,A_WROT_4:l:.3,A_F1_4:a:.06,A_F2_4:a:.06,A_F3_4:a:.06,A_F4_4:a:.06,A_PBRS_4:l:.5,A_VBRS_4:l:.4,A_PPUNTA_4:l:.5,A_TRAC_4:l:.4" POSE=27,28,29,30,25,11
+exec python3 taraD.py 8 11 99 f1.json su5.json 80 $(ls /home/user/v698/stati/dri?_*.bin) > su5.log 2>&1

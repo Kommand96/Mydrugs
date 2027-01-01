@@ -1058,7 +1058,10 @@ void joi_riparti(JoiMotore* s, const double* qpos, const double* qvel, const dou
 #undef ZE
   s->ha_rif = 0; s->caduta = 0; riflessi_azzera(s); riflessi_osserva(s, d);
 }
-void joi_a_terra(JoiMotore* s, int si) { s->a_terra = si; if (si) s->caduta = 0; }
+// l'attrito del simulatore è morbido: sotto una spinta di lato che dura, il piede striscia di centimetri al secondo.  Nel cammino in piano non si vede; da terra e sui pendii sì, e allora si aggiunge il risolutore senza strisciamento (MuJoCo, noslip)
+int pv_presa = 0;
+void joi_presa(JoiMotore* s, int giri) { mjOption* o = &((mjModel*)s->m)->opt; o->noslip_iterations = giri; o->noslip_tolerance = 1e-6; }
+void joi_a_terra(JoiMotore* s, int si) { joi_presa(s, si ? 5 : jt_attivo ? pv_presa : 0); s->a_terra = si; if (si) s->caduta = 0; }
 void joi_tetto(JoiMotore* s, const double* tetto) { s->tetto = tetto; }
 
 JoiEsito joi_prova(JoiMotore* s, const JoiEpisodio* e) {

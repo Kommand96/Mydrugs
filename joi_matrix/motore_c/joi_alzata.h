@@ -21,9 +21,9 @@ void ja_dove(const JoiAlzata* x, double* u);              // solo per le prove: 
 void ja_piede_davanti(const JoiAlzata* x, double* u);     // dove è atterrato il piede davanti, dal ginocchio d'appoggio (m: di lato, avanti col segno meno)
 double ja_durata(const JoiAlzata* x);      // quanto dura la fase in corso
 // le manopole (per il pensiero, joi_pensa.h), gli spostamenti dal vivo (8 numeri: dove andare) e le copie della strada in corso
-int ja_npar(void); const char* ja_nome(int i); double* ja_par(int i);
+int ja_npar(void); const char* ja_nome(int i); void ja_scosta(int i, char tipo, double d); void ja_applica(const JoiAlzata* x); int ja_valore(const char* nome, double v); void ja_correggi(const double* c320);
 double* ja_viva(JoiAlzata* x);
-void* ja_copia(const JoiAlzata* x); void ja_rimetti(JoiAlzata* x, const void* c); void ja_butta(void* c);
+void* ja_copia(const JoiAlzata* x); void ja_rimetti(JoiAlzata* x, const void* c); void ja_butta(void* c); void* ja_copia_di(const void* c);
 void ja_riprendi(JoiAlzata* x, int fase, double verso);      // solo per le prove: riparte dall'inizio di una fase con il corpo com'è
 #ifdef __cplusplus
 }
