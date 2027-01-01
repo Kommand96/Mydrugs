@@ -82,6 +82,13 @@ void joi_guida(JoiMotore* s, JoiGuida g, void* ctx);     // NULL: torna agli epi
 void joi_a_terra(JoiMotore* s, int si);                  // Joi 6.9.8: 1 = è a terra e il motore continua (per rialzarsi); 0 = una caduta ferma tutto, come sempre
 void joi_carico(const JoiMotore* s, double c[2]);         // peso misurato sui due piedi adesso (N)
 
+// Joi 6.9.8 — istantanee: tutto ciò che il motore e il corpo ricordano da un passo all'altro, in `b` (NULL: solo quanto spazio serve, in byte).
+// Dopo averla presa il motore riparte da lì come se l'avesse appena rimessa: da una stessa istantanea il futuro è sempre lo stesso, al bit.
+size_t joi_istantanea(JoiMotore* s, void* b);
+void joi_ripristina(JoiMotore* s, const void* b);
+// il corpo in uno stato qualsiasi (posizioni, velocità, attivazioni), senza memoria di prima
+void joi_riparti(JoiMotore* s, const double* qpos, const double* qvel, const double* act);
+
 double joi_orologio(void);   // secondi, monotono
 
 #ifdef __cplusplus

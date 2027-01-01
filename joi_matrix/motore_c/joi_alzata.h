@@ -16,7 +16,12 @@ int  ja_fase(const JoiAlzata* x);              // JA_FATTO: in piedi, può ripre
 void ja_stato(const JoiAlzata* x, double* u);  // 12 numeri: fase, tempo nella fase, tentativi, inclinazione, giro, altezza del bacino, errore di posa, …
 const double* ja_posa(const JoiAlzata* x);     // posa voluta adesso
 void ja_prova(JoiAlzata* x, const char* posa, int fase);   // solo per le prove
+double ja_scarto_appoggi(const JoiAlzata* x);      // di quanto piedi e ginocchia sono lontani da dove li vuole il piano (m)
 double ja_durata(const JoiAlzata* x);      // quanto dura la fase in corso
+// le manopole (per il pensiero, joi_pensa.h), gli spostamenti dal vivo (8 numeri: dove andare) e le copie della strada in corso
+int ja_npar(void); const char* ja_nome(int i); double* ja_par(int i);
+double* ja_viva(JoiAlzata* x);
+void* ja_copia(const JoiAlzata* x); void ja_rimetti(JoiAlzata* x, const void* c); void ja_butta(void* c);
 void ja_riprendi(JoiAlzata* x, int fase, double verso);      // solo per le prove: riparte dall'inizio di una fase con il corpo com'è
 #ifdef __cplusplus
 }

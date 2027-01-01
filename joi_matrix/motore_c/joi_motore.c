@@ -1033,6 +1033,30 @@ JoiEsito joi_esito(const JoiMotore* s) {
 }
 
 mjData* joi_dati(JoiMotore* s) { return s->d; }
+// --- Joi 6.9.8: istantanee (servono a provare un movimento prima di farlo, e a tornare indietro)
+typedef struct { char* b; size_t n; int verso; } Nastro;      // verso: 0 conta, 1 scrive, 2 legge
+static void nastro(Nastro* t, void* v, size_t n) { if (t->verso == 1) memcpy(t->b + t->n, v, n); else if (t->verso == 2) memcpy(v, t->b + t->n, n); t->n += n; }
+static void memoria(JoiMotore* s, Nastro* t) {
+  const mjModel* m = s->m; const JoiParametri* p = s->p; int nm = p->nmus; const int sig = mjSTATE_INTEGRATION;
+  int ns = mj_stateSize(m, sig); if (t->verso == 1) mj_getState(m, s->d, (mjtNum*)(t->b + t->n), sig); else if (t->verso == 2) mj_setState(m, s->d, (const mjtNum*)(t->b + t->n), sig); t->n += sizeof(mjtNum) * ns;
+#define NA(v, n) nastro(t, v, sizeof(*(v)) * (size_t)(n))
+  NA(s->coda_l, s->coda_cap * nm); NA(s->coda_v, s->coda_cap * nm); NA(&s->coda_n, 1); NA(&s->coda_testa, 1); NA(s->l_ref, nm); NA(s->v_ref, nm); NA(s->riflesso, nm); NA(&s->ha_rif, 1);
+  NA(s->x, p->nx); NA(s->ultimo_a, nm); NA(s->rctrl, m->nu); NA(s->ru, nm); NA(s->rq, m->nq); NA(s->rqd, m->nv); NA(s->rqdd, m->nv); NA(&s->caduta, 1); NA(&s->a_terra, 1); NA(&s->ob, 1); NA(&s->passi, 1);
+  for (int c = 0; c < 3; c++) { JoiMotore* z = s->parte[c]; int n = z->p->nx, K = 400; if (z->cap_K < K) prepara_spazio(z, K); if (t->verso == 1) for (int i = z->nc_prec; i < K; i++) { z->z_prec[i] = 0; z->chiave_prec[i] = 0; }
+    NA(&z->lam_valido, 1); NA(&z->nc_prec, 1); NA(&z->primale, 1); NA(z->lam, z->p->ntrk + JOI_RIGHE_F); NA(z->x_prec, n); NA(z->Lm_x, n); NA(z->x, n); NA(z->libero, n); NA(z->libero_prec, n); NA(z->z_prec, K); NA(z->chiave_prec, K); }
+#undef NA
+}
+void joi_ripristina(JoiMotore* s, const void* b) { Nastro t = {(char*)b, 0, 2}; memoria(s, &t); mj_forward(s->m, s->d); mj_setState(s->m, s->d, (const mjtNum*)b, mjSTATE_INTEGRATION); }
+size_t joi_istantanea(JoiMotore* s, void* b) { Nastro t = {(char*)b, 0, b ? 1 : 0}; memoria(s, &t); if (b) joi_ripristina(s, b); return t.n; }
+void joi_riparti(JoiMotore* s, const double* qpos, const double* qvel, const double* act) {
+  const mjModel* m = s->m; mjData* d = s->d; double t_ = d->time; mj_resetData(m, d); d->time = t_; memcpy(d->qpos, qpos, sizeof(double) * m->nq); memcpy(d->qvel, qvel, sizeof(double) * m->nv); memcpy(d->act, act, sizeof(double) * m->na); mj_forward(m, d);
+  const int nm = s->p->nmus;
+#define ZE(v, n) memset(v, 0, sizeof(*(v)) * (size_t)(n))
+  for (int c = 0; c < 3; c++) { JoiMotore* z = s->parte[c]; int n = z->p->nx; z->lam_valido = z->nc_prec = z->primale = 0; ZE(z->lam, z->p->ntrk + JOI_RIGHE_F); ZE(z->x_prec, n); ZE(z->Lm_x, n); ZE(z->x, n); ZE(z->libero, n); ZE(z->libero_prec, n); }
+  ZE(s->x, s->p->nx); ZE(s->ultimo_a, nm); ZE(s->rctrl, m->nu); ZE(s->ru, nm); ZE(s->rq, m->nq); ZE(s->rqd, m->nv); ZE(s->rqdd, m->nv); ZE(s->l_ref, nm); ZE(s->v_ref, nm); ZE(s->riflesso, nm); ZE(s->coda_l, s->coda_cap * nm); ZE(s->coda_v, s->coda_cap * nm); ZE(&s->ob, 1); s->passi = 0;
+#undef ZE
+  s->ha_rif = 0; s->caduta = 0; riflessi_azzera(s); riflessi_osserva(s, d);
+}
 void joi_a_terra(JoiMotore* s, int si) { s->a_terra = si; if (si) s->caduta = 0; }
 void joi_tetto(JoiMotore* s, const double* tetto) { s->tetto = tetto; }
 
