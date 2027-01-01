@@ -1,0 +1,282 @@
+[
+{
+"nome": "it1",
+"passi": [
+"Saluti dalla giungla urbana!",
+"Mi sono tinta i capelli di rosso per abbinare le piume del mio pappagallo.",
+"Si chiama Tasha e io sono diventato vegetariano per colpa sua.",
+"E' facile anche se mi permetto uova e latticini, ma non omicidio.",
+"Si', melanzane e uno sprite freddo sono molto meglio dell'hamburger di cavalli.",
+"La carne di melanzana è perfetta per lunghe escursioni, la mia cosa preferita da fare.",
+"Wow, deve essere affollato a Natale!!"
+],
+"en": [
+"Greetings from the urban jungle!",
+"I just dyed my hair red to match my parrot's feathers.",
+"Cool! Her name is tasha and I became vegetarian because of her.",
+"It's easy though I do permit myself eggs and dairy, just no murder.",
+"Yes, bbq eggplant and a cold sprite are so much better than horse burger.",
+"Eggplant jerky is perfect for long hikes, my favorite thing to do.",
+"Wow, it must get crowded at christmas!!"
+]
+},
+{
+"nome": "it2",
+"passi": [
+"Mi sono appena alzata e pronta per oggi.",
+"Non male, cercavo di essere motivato.",
+"A volte sembra ancora che non sia abbastanza.",
+"Niente di straordinario qui, tranne forse i miei capelli, con il rosso brillante.",
+"A volte vorrei che fosse semplice, molte domande se è naturale.",
+"Ciclismo ed escursionismo sono due preferiti."
+],
+"en": [
+"Just got up and ready for the day. How are you today?",
+"Not bad. Trying to get motivated.",
+"Sometimes it still seems like it's not enough.",
+"That's awesome. Nothing extraordinary over here. Except maybe my hair, with it being bright red.",
+"Sometimes wish it was plain, lots of questions asking if it's natural.",
+"Biking and hiking are two favorites. How about you?"
+]
+},
+{
+"nome": "en1",
+"passi": [
+"Hi! I love meeting new people. Tell me something about yourself!",
+"I work, but only part time. I really like to watch movies!",
+"I actually work in a warehouse. Nothing super fun, but it pays the bills.",
+"I'm not sure where I'm from. I really like to cruise to see new places.",
+"Awesome! Any favorite foods? A few of mine are pizza and burgers. Yum!",
+"Wow, that's really cool! What music do you like? For me, punk is the best."
+],
+"en": [
+"Hi! I love meeting new people. Tell me something about yourself!",
+"I work, but only part time. I really like to watch movies!",
+"I actually work in a warehouse. Nothing super fun, but it pays the bills.",
+"I'm not sure where I'm from. I really like to cruise to see new places.",
+"Awesome! Any favorite foods? A few of mine are pizza and burgers. Yum!",
+"Wow, that's really cool! What music do you like? For me, punk is the best."
+]
+},
+{
+"nome": "en2",
+"passi": [
+"Hello. Nice to meet you.",
+"My name is jen and I work as a therapist. What do you do?",
+"Do you like sports? I watch a lot of football.",
+"Me too! Maybe we could grab a slice of pizza sometime.",
+"How many children do you have?",
+"I've never been there. What else do you like?",
+"That sounds great. Do your kids ever watch football?"
+],
+"en": [
+"Hello. Nice to meet you.",
+"My name is jen and I work as a therapist. What do you do?",
+"Do you like sports? I watch a lot of football.",
+"Me too! Maybe we could grab a slice of pizza sometime.",
+"How many children do you have?",
+"I've never been there. What else do you like?",
+"That sounds great. Do your kids ever watch football?"
+]
+},
+{
+"nome": "es1",
+"passi": [
+"¡Retrocedan de un viaje de 1000 millas para ver a los muertos agradecidos! ¿Qué están haciendo?",
+"Eso no es divertido. ¿Dónde vas a la escuela?",
+"Genial, mis dos hermanos mayores también estaban en la banda. ¿Te gusta?",
+"Haha mi padre era agricultor. ¿Tienes a tus padres como maestros en la escuela?",
+"¿Quieres estar en concierto también?",
+"¿Qué instrumento tocas para el concierto?"
+],
+"en": [
+"Hey! Just go back from a 1000 mile road trip to watch the grateful dead! What are you up to?",
+"That's no fun. Where you go to school?",
+"Cool, my 2 older brothers were both in marching band too. You like it?",
+"Haha my dad used to be a farmer. Do you have your parents as teachers in school?",
+"Do you wan to be in concert too?",
+"What instrument do you play for concert?"
+]
+},
+{
+"nome": "es2",
+"passi": [
+"¡Soy fan de las películas de terror porque no dan tanto miedo como mi vida!",
+"¡Vivo con mis dos hijos y trabajo para el gobierno!",
+"¡Si hubiera sido un triunfo, ya me habrían despedido!",
+"No es nada emocionante, me da tiempo para mi hobby de siesta. ¿Algún pasatiempo?",
+"¡Usé uno de esos en una misión en Irak!",
+"Me gusta cuando pinto, soy bastante bueno en eso, me permite relajarme mejor.",
+"Lienzo, normalmente de mis hijos durmiendo la siesta, soy un poco espeluznante..."
+],
+"en": [
+"Hi! I'm a horror movie fan because they aren't as scary as my life!",
+"I live with my two kids and I work for the government!",
+"If it was trump I'd have already been fired!",
+"It's nothing exciting. Gives me time for my napping hobby. Any hobbies?",
+"Four wheeling!? I used one of those on a mission in iraq!",
+"I like it cool when I paint, I'm pretty good at it. Allows me to relax better.",
+"Canvas. Usually of my napping kids. I'm a little creepy.."
+]
+},
+{
+"nome": "fr1",
+"passi": [
+"Il y a quelqu'un ?",
+"Oh, bonjour. ^_^ Alors, comment allez-vous aujourd'hui?.",
+"Neige par ici, mais au moins j'ai une pizza.",
+"On va devoir échanger des recettes, ça semble délicieux.",
+"Je cuisine beaucoup depuis la retraite de ma mère.",
+"C'est une idée, je vais devoir essayer le week-end prochain, après le match dimanche.",
+"Mon grand-père m'y a mis, et je suis accro depuis..."
+],
+"en": [
+"Hello, anyone there?",
+"Oh, hi. ^_^ so, how are you doing today?.",
+"It's alright. Snow over here, but at least I have pizza..",
+"We'll have to swap recipes sometime, that sounds delicious..",
+"How did you tackle brussel sprouts? I cook a lot since my mom retired.",
+"That's an idea. I'll have to try it next weekend, after the game sunday.",
+"Football. My grandfather got me into it, and I've been hooked ever since.."
+]
+},
+{
+"nome": "fr2",
+"passi": [
+"Comment allez-vous aujourd'hui ?",
+"Oh, ça a l'air amusant, de prendre de bonnes photos ?",
+"Pas d'enfants, mais j'adore lire.",
+"Toujours célibataire, mais ma sœur vient de se marier, c'était excitant.",
+"Oh que fait-il pour gagner sa vie, si ça ne vous dérange pas que je demande ?",
+"Je travaille dans un fast food, rien d'étonnant.",
+"C'est pour Sur, des passe-temps intéressants pour vous garder occupé à part la photographie ?"
+],
+"en": [
+"Hey how are you doin today?",
+"Oh, that sounds fun, get any good shots?",
+"No kids. But I do love reading. Have you done any work for john grisham?",
+"Still single unfortunatly, but my sister just got married, that was exciting..",
+"Oh what does he do for a living, if you don't mind me asking?",
+"Oh that sounds fun. Right now I work at a fast food place, nothing amazing.",
+"That is for sur, any interesting hobbies to keep you occupied besides photography?"
+]
+},
+{
+"nome": "de1",
+"passi": [
+"Warst du schon mal auf Disney?",
+"Ich bin im Grunde reich, da meine Mutter Zahnarzt ist, also gehe ich einmal im Monat! :p.",
+"Auch in ihm arbeiten, so dass hilft. Ich gehe vor allem für meine Kinder. Eltern nur helfen.",
+"Stimmt, vielleicht könntest du die Schüler deiner Eltern unterrichten?",
+"Welche Position hast du in der Band?",
+"Das ist unglaublich! Multitalentiert. Genau wie meine Kinder."
+],
+"en": [
+"Hey! Ever been to disney?",
+"Same. I'm basically rich since my mum is a dentist so I go once a month! :p.",
+"Also work in it so that helps. I go mostly for my kids. Parents just help.",
+"True, maybe you could tutor your parent's students?",
+"Which position are you in the band?",
+"That is amazing! Multi talented. Just like my kids."
+]
+},
+{
+"nome": "de2",
+"passi": [
+"Guten Morgen, wie geht's?",
+"Ich bin gut und versuche, einen Job zu finden, da ich gerade aus der Belegschaft heraus bin.",
+"Das ist gut, meine Mutter arbeitet tatsächlich in einer Schule und ist die verantwortliche.",
+"Toll, genießt du Sport?",
+"Ich genieße Fußball mit meinen Freunden. Leider habe ich keine Brüder oder Schwestern zum Spielen.",
+"Hört sich nach Spaß an, dauert das lange?"
+],
+"en": [
+"Good morning how are you?",
+"I am good, trying to find a job as I am currently out of the work force.",
+"That's good, my mother actually works at a school and is the one in charge.",
+"Great, do you enjoy sports?",
+"Ah, I enjoy soccer with my friends. Unfortunately I have no brothers or sisters to play with.",
+"Sounds like fun, does it take a lot of time?"
+]
+},
+{
+"nome": "nl1",
+"passi": [
+"Hé, hoe gaat het?",
+"Ik heb m'n rekeningen nogal duur gekregen.",
+"Wat doe je voor werk?",
+"Cool Ik hou van mijn werk en soms kan ik niet denken aan iets anders.",
+"Wow veganistisch dat moet moeilijk zijn ik kan geen dag zonder vlees.",
+"Ik ben astronaut en werk voor de Russen."
+],
+"en": [
+"Yo whats up.",
+"Could be better. Just got my bills pretty expensive.",
+"What do you do for work?",
+"Cool I love my job and sometimes I cant think a bout anything else.",
+"Wow vegan that must be tough I cant go a day without meat.",
+"I am a astronaut I work for the russians."
+]
+},
+{
+"nome": "nl2",
+"passi": [
+"Hallo, hoe gaat het?",
+"Ik vind dingen uit wat jij doet?",
+"Ik hou meer van wetenschap dan van muziek.",
+"Ik vind dingen uit die ik graag over de hele wereld teleporteer.",
+"Mijn huidige project is een tijdmachine.",
+"Wat voor werk doe je?",
+"Hou je van puppy's?"
+],
+"en": [
+"Hello! How are you?",
+"Doing good. I invent things what do you do?",
+"I am more into science than music.",
+"Mainly I just invent things I like to teleport myself around the world..",
+"My current project is a time machine. Have you ever traveled in time?",
+"What type of work do you do?",
+"Do you like puppies? I adore them!"
+]
+},
+{
+"nome": "pt1",
+"passi": [
+"Os meus pais acabaram de ligar, adoram procurar-me.",
+"O meu pai ama tanto o filho dele.",
+"Eu vivi em todo o mundo, eu estudei em dois países.",
+"Sou engenheiro mecânico.",
+"Eu sou James, talvez possamos nos encontrar um dia.",
+"O que eu faço muito bem são cães."
+],
+"en": [
+"My parent just called. They love looking our for me.",
+"My navy father loves his son so much.",
+"I have lived across the world, I schooled in two countries..",
+"I am a mechanical engineer..",
+"I am james, maybe we can meet someday..",
+"What I do sit pretty good are dogs."
+]
+},
+{
+"nome": "pt2",
+"passi": [
+"Olá. Prazer em conhecê-lo!",
+"Escalada parece um hobby arriscado. Eu gosto de pintar dentro de casa.",
+"Eu gosto, e até prefiro fazer música própria.",
+"Nunca ouvi falar deles. Conte-me mais.",
+"Que tipo de trabalho você faz?",
+"Isso pode ser um trabalho ocupado, prefiro nunca ter um supervisor.",
+"Tão verdadeiro, embora eu viva simplesmente. Não lutando até o auge do sucesso.."
+],
+"en": [
+"Hello there. Glad to meet you!",
+"Rock climbing sounds like a risky hobby. I like painting indoors.",
+"I do, and I even prefer making music of my own. What about you?",
+"I have never heard of them. Tell me more.",
+"What sort of work do you do?",
+"That can be a busy job. I'd rather not ever have a supervisor.",
+"So true, though I live simply. Not struggling to the pinnacle of success.."
+]
+}
+]

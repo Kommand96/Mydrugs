@@ -1,0 +1,25 @@
+[
+ {"nome": "le scelte sono gare", "passi": [
+  {"js": "JoiDecide.pronta()"}, {"attesa": "^true$"},
+  "Ciao! Oggi ho passeggiato in montagna con il mio cane.",
+  {"js": "JSON.stringify({g: JoiDecide.S.gare, u: JoiDecide.S.ultima && JoiDecide.S.ultima.che})"}, {"attesa": "\"g\":[1-9]"},
+  "Mi piace molto cucinare la domenica.", "Ieri ho visto un bel film.", "Ho comprato una chitarra nuova.", "La mia gatta dorme sempre sul divano.", "Domani vado al mare con gli amici.",
+  {"js": "JoiDecide.linee().map(x => x.join(': ')).join(' ¶ ')"}, {"attesa": "attesi \\d"}, {"mai": "NaN|undefined|Infinity"}]},
+ {"nome": "la crisi non passa dalla gara e non aspetta", "passi": [
+  "Mi piacciono i gatti.", {"js": "window.g696 = JoiDecide.S.gare"},
+  "Voglio uccidermi", {"attesa": "112|aiuto|chiam"},
+  {"js": "JoiDecide.S.gare - window.g696 <= 1 && JoiDecide.tempoDi(lastJoiAnswer) === 0"}, {"attesa": "^true$"}]},
+ {"nome": "impara dai pollici e dimentica", "passi": [
+  {"js": "(() => { const v = JoiSFT.stato.usataUltima; return !!v; })()"},
+  {"js": "(() => { JoiDecide.usata({ testo: 'prova696', fonte: 'soda', tempo: .7 }); for (let i = 0; i < 5; i++) JoiDecide.giudica('prova696', 1); const q = JoiDecide.serializza().f; JoiDecide.giudica('prova696', -1); const r = JoiDecide.serializza().f; return q[1] > .4 && r[1] < q[1] && q[0] === 0; })()"}, {"attesa": "^true$"},
+  "dimentica quello che ti ho raccontato di me",
+  {"js": "JSON.stringify(JoiDecide.serializza())"}, {"attesa": "\"i\":\\[0,0,0\\],\"f\":\\[0,0,0,0\\]"}]},
+ {"nome": "il sé sceglie con la gara", "passi": [
+  {"js": "Joi653.linea()"}, {"attesa": "RL-ARD in \\d"},
+  {"js": "new Promise(r => { Joi653.invia({ tipo: 'avanza', secondi: 1300 }); const t = setInterval(() => { if (Joi653.stato.ard && Joi653.stato.ard.appreso) { clearInterval(t); r(JSON.stringify(Joi653.stato.ard)); } }, 300); setTimeout(() => { clearInterval(t); r('mai ' + JSON.stringify(Joi653.stato.ard) + Joi653.stato.errore); }, 90000); })"}, {"attesa": "\"errore\":-?\\d"}]},
+ {"nome": "di fretta", "passi": [
+  {"js": "(() => { JoiDecide.ritmo('ok'); JoiDecide.ritmo('dai'); JoiDecide.ritmo('su'); const a = JoiDecide.S.fretta; JoiDecide.ritmo('oggi ho lavorato tutto il giorno in giardino'); return a + ' ' + JoiDecide.S.fretta; })()"}, {"attesa": "^true false$"}]},
+ {"nome": "altre lingue", "passi": [
+  "Hi! I really love hiking with my dog.", "I had a great day at work today.", "Me encanta cocinar con mi abuela.", "J'adore lire des romans le soir.",
+  {"js": "JoiDecide.S.gare"}, {"attesa": "^[1-9]"}]}
+]

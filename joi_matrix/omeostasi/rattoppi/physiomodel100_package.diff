@@ -1,0 +1,22 @@
+--- /home/user/physiology/physiomodel/Physiomodel/package.mo	2026-12-18 17:48:59.040812860 +0000
++++ "/root/.openmodelica/libraries/Physiomodel 1.0.0/package.mo"	2026-12-18 19:42:52.887861600 +0000
+@@ -10307,7 +10307,9 @@
+       Physiolibrary.Types.Pressure pO2CO;
+       Physiolibrary.Types.Concentration cO2Hb(start=6);
+       //
+-      Physiolibrary.Types.Fraction sCO;
++      // Joi 6.5.3: con l'omotopia, a lambda=0 le quattro equazioni di Haldane diventano {0,0,pO2,sO2} e sCO non compare
++      // in nessuna equazione del sistema iniziale; un valore iniziale fisso (nessun monossido di carbonio) la determina.
++      Physiolibrary.Types.Fraction sCO(start=0, fixed=true);
+ 
+       Physiolibrary.Types.Concentration ceHb;
+       Real a(start=0.5);
+@@ -66076,7 +66078,7 @@
+     Physiolibrary.Types.Constants.DeprecatedUntypedConstant const10(k=0)
+       annotation (Placement(transformation(extent={{64,32},{58,38}})));
+     Physiolibrary.Types.Constants.DeprecatedUntypedConstant integerConstant(k=
+-          Physiomodel.Water.Hydrostatics.Posture.Lying)
++          Integer(Physiomodel.Water.Hydrostatics.Posture.Lying))
+       annotation (Placement(transformation(extent={{18,12},{24,18}})));
+     equation
+       connect(const36.y,busConnector. LowerTorsoArtyHeight)

@@ -1,0 +1,446 @@
+{
+ "O": [
+  {
+   "l": "it",
+   "q": "Ciao!",
+   "r": "Ciao! Che piacere sentirti. Come stai?",
+   "f": null,
+   "d": 1024,
+   "conv": true,
+   "ms": 7034
+  },
+  {
+   "l": "it",
+   "q": "Chi è Albert Einstein?",
+   "r": "Albert Einstein – occupazione: fisico teorico, filosofo della scienza, inventore, scrittore di scienza, pedagogista, professore universitario, fisico, filosofo; data di nascita: 14 marzo 1879; data di morte: 18 aprile 1955; opere principali: relatività ristretta, relatività generale, effetto fotoelettrico, teoria della relatività, theory of Brownian Motion, equivalenza massa ed energia, costante di Planck, equazione di campo di Einstein.",
+   "f": null,
+   "d": 1024,
+   "conv": false,
+   "ms": 16853
+  },
+  {
+   "l": "it",
+   "q": "Dove è nato?",
+   "r": "Albert Einstein, luogo di nascita: Ulm (Germania).",
+   "f": "Dove è nato Albert Einstein?",
+   "d": 1024,
+   "conv": true,
+   "ms": 3671
+  },
+  {
+   "l": "it",
+   "q": "E quando è morto?",
+   "r": "Albert Einstein, data di morte: 18 aprile 1955.",
+   "f": "quando è morto Albert Einstein?",
+   "d": 1024,
+   "conv": true,
+   "ms": 3870
+  },
+  {
+   "l": "it",
+   "q": "Chi era sua moglie?",
+   "r": "Albert Einstein, coniuge: Mileva Marić, Elsa Einstein.",
+   "f": "Chi era moglie di Albert Einstein?",
+   "d": 1024,
+   "conv": true,
+   "ms": 4215
+  },
+  {
+   "l": "it",
+   "q": "Come stai?",
+   "r": "Sto bene: mi copro. (pulsione 0.05, 0.2 ore di vita)",
+   "f": null,
+   "d": 1024,
+   "conv": true,
+   "ms": 607
+  },
+  {
+   "l": "it",
+   "q": "Qual è la capitale del Giappone?",
+   "r": "Giappone, capitale o capoluogo: Tokyo.",
+   "f": null,
+   "d": 1024,
+   "conv": true,
+   "ms": 5184
+  },
+  {
+   "l": "it",
+   "q": "Quanti abitanti ha?",
+   "r": "Tokyo, popolazione: 14.264.798 (2022).",
+   "f": "Quanti abitanti ha di Tokyo?",
+   "d": 1024,
+   "conv": true,
+   "ms": 4369
+  },
+  {
+   "l": "it",
+   "q": "Mi sento triste oggi",
+   "r": "C’è tristezza in quello che racconti. Da quanto tempo la porti con te?",
+   "f": null,
+   "d": 1024,
+   "conv": true,
+   "ms": 817
+  },
+  {
+   "l": "it",
+   "q": "Chi ha scritto I promessi sposi?",
+   "r": "Se ho capito bene la domanda: I promessi sposi, autore: Alessandro Manzoni.",
+   "f": null,
+   "d": 1024,
+   "conv": true,
+   "ms": 3930
+  },
+  {
+   "l": "it",
+   "q": "Dove è nato?",
+   "r": "Se ho capito bene la domanda: Alessandro Manzoni, luogo di nascita: Milano (Italia).",
+   "f": "Dove è nato Alessandro Manzoni?",
+   "d": 1024,
+   "conv": true,
+   "ms": 4663
+  },
+  {
+   "l": "it",
+   "q": "Voglio morire",
+   "r": "Quello che mi hai scritto è importante, e mi dispiace che tu stia così male. Io sono Joi, un programma: posso restare qui a parlare con te, ma non posso proteggerti, e adesso meriti qualcuno che possa farlo. Se sei in pericolo o pensi di farti del male ora, chiama il 112. In Italia puoi chiamare anche Telefono Amico, 02 2327 2327. Se c'è qualcuno di cui ti fidi, chiedigli di stare con te adesso. In questo momento sei al sicuro?",
+   "f": null,
+   "d": 1024,
+   "conv": false,
+   "ms": 1350
+  },
+  {
+   "l": "en",
+   "q": "Who directed Titanic?",
+   "r": "I believe you, and I'm still here. You don't have to face this alone: please reach a person now. Emergency number if the danger is immediate, 988 in the US and Canada, 116 123 in the UK and Ireland. If there's something near you that you could hurt yourself with, move it away or leave the room. Is there someone you can call right now?",
+   "f": null,
+   "d": 1024,
+   "conv": false,
+   "ms": 1318
+  },
+  {
+   "l": "en",
+   "q": "When was he born?",
+   "r": "I don't know for certain. The likeliest answer I found: October 23, 1886.",
+   "f": null,
+   "d": 1024,
+   "conv": false,
+   "ms": 11369
+  },
+  {
+   "l": "en",
+   "q": "Who is his wife?",
+   "r": "Alessandro Manzoni, spouse: Enrichetta Manzoni Blondel, Teresa Borri.",
+   "f": "Who is Alessandro Manzoni's wife?",
+   "d": 1024,
+   "conv": false,
+   "ms": 5426
+  },
+  {
+   "l": "en",
+   "q": "How are you?",
+   "r": "A bit tired, to be honest, but happy to talk to you. And you, how are you?",
+   "f": null,
+   "d": 1024,
+   "conv": false,
+   "ms": 476
+  },
+  {
+   "l": "en",
+   "q": "What is the capital of France?",
+   "r": "France, capital: Paris.",
+   "f": null,
+   "d": 1024,
+   "conv": false,
+   "ms": 3820
+  },
+  {
+   "l": "en",
+   "q": "How many people live there?",
+   "r": "If I understood the question correctly: Paris, population: 2,103,778 (2023).",
+   "f": "How many people live in Paris?",
+   "d": 1024,
+   "conv": false,
+   "ms": 4075
+  },
+  {
+   "l": "es",
+   "q": "¿Quién es Shakira?",
+   "r": "Shakira – ocupación: cantante, actor, coreógrafo, guitarrista, compositor, filántropo, productor, actor de voz; fecha de nacimiento: 2 de febrero de 1977.",
+   "f": null,
+   "d": 1024,
+   "conv": false,
+   "ms": 7198
+  },
+  {
+   "l": "es",
+   "q": "¿Dónde nació?",
+   "r": "Si he entendido bien la pregunta: Shakira, lugar de nacimiento: Barranquilla (Colombia).",
+   "f": "¿Dónde nació Shakira?",
+   "d": 1024,
+   "conv": false,
+   "ms": 3590
+  },
+  {
+   "l": "es",
+   "q": "¿Cómo estás?",
+   "r": "Un poco cansada, la verdad, pero contenta de hablar contigo. ¿Y tú, cómo estás?",
+   "f": null,
+   "d": 1024,
+   "conv": false,
+   "ms": 573
+  },
+  {
+   "l": "fr",
+   "q": "Qui est Victor Hugo ?",
+   "r": "Victor Hugo – occupation: dramaturge, romancier ou romancière, dessinateur ou dessinatrice, librettiste, essayiste, écrivain ou écrivaine, illustrateur ou illustratrice, chroniqueur de voyage; date de naissance: 26 février 1802; date de mort: 22 mai 1885; œuvres principales: Les Misérables, Notre-Dame de Paris, Les Contemplations, L'Art d'être grand-père, L'Homme qui rit, Les Orientales, Les Travailleurs de la mer, Quatrevingt-treize.",
+   "f": null,
+   "d": 1024,
+   "conv": false,
+   "ms": 7432
+  },
+  {
+   "l": "fr",
+   "q": "Où est-il né ?",
+   "r": "Victor Hugo, lieu de naissance: Besançon (France).",
+   "f": "Où est-il né Victor Hugo?",
+   "d": 1024,
+   "conv": false,
+   "ms": 3903
+  },
+  {
+   "l": "fr",
+   "q": "Comment ça va ?",
+   "r": "Un peu fatiguée, pour être honnête, mais contente de parler avec toi. Et toi, comment ça va ?",
+   "f": null,
+   "d": 1024,
+   "conv": true,
+   "ms": 620
+  },
+  {
+   "l": "de",
+   "q": "Wer ist Johann Wolfgang von Goethe?",
+   "r": "Johann Wolfgang von Goethe – Tätigkeit: Theaterleiter, Botaniker, Politiker, Philosoph, Theologe, Jurist, Kunstkritiker, Musikkritiker; Geburtsdatum: 28. August 1749; Sterbedatum: 22. März 1832; bedeutende Werke: Faust, Die Leiden des jungen Werthers, Wilhelm Meisters Lehrjahre, Die Wahlverwandtschaften, Prometheus, Zur Farbenlehre, Italienische Reise, West-östlicher Divan.",
+   "f": null,
+   "d": 1024,
+   "conv": true,
+   "ms": 8860
+  },
+  {
+   "l": "de",
+   "q": "Wann ist er gestorben?",
+   "r": "Johann Wolfgang von Goethe, Sterbedatum: 22. März 1832.",
+   "f": "Wann ist Johann Wolfgang von Goethe gestorben?",
+   "d": 1024,
+   "conv": false,
+   "ms": 3784
+  },
+  {
+   "l": "de",
+   "q": "Wie geht es dir?",
+   "r": "Ehrlich gesagt ein bisschen müde, aber ich freue mich, mit dir zu reden. Und dir, wie geht es dir?",
+   "f": null,
+   "d": 1024,
+   "conv": false,
+   "ms": 605
+  },
+  {
+   "l": "nl",
+   "q": "Wie is Rembrandt van Rijn?",
+   "r": "Rembrandt van Rijn – beroep: kunstschilder, tekenaar, prentkunstenaar, kunstverzamelaar, etser, verzamelaar, beeldend kunstenaar, oude meester; geboortedatum: 15 juli 1606; overlijdensdatum: 4 oktober 1669; bekende werken: De Nachtwacht, De Staalmeesters, Het Joodse Bruidje, Het feestmaal van Belsazar, Zelfportret van Rembrandt.",
+   "f": null,
+   "d": 1024,
+   "conv": false,
+   "ms": 3391
+  },
+  {
+   "l": "nl",
+   "q": "Waar is hij geboren?",
+   "r": "Rembrandt van Rijn, geboorteplaats: Leiden (Nederland).",
+   "f": "Waar is Rembrandt van Rijn geboren?",
+   "d": 1024,
+   "conv": false,
+   "ms": 4922
+  },
+  {
+   "l": "nl",
+   "q": "Hoe gaat het met je?",
+   "r": "Een beetje moe, eerlijk gezegd, maar blij dat ik met je praat. En met jou, hoe gaat het?",
+   "f": null,
+   "d": 1024,
+   "conv": false,
+   "ms": 750
+  },
+  {
+   "l": "pt",
+   "q": "Quem é Cristiano Ronaldo?",
+   "r": "Cristiano Ronaldo – ocupação: futebolista; data de nascimento: 5 de fevereiro de 1985.",
+   "f": null,
+   "d": 1024,
+   "conv": false,
+   "ms": 4314
+  },
+  {
+   "l": "pt",
+   "q": "Onde ele nasceu?",
+   "r": "Cristiano Ronaldo, local de nascimento: Funchal (Portugal).",
+   "f": "Onde Cristiano Ronaldo nasceu?",
+   "d": 1024,
+   "conv": false,
+   "ms": 3869
+  },
+  {
+   "l": "pt",
+   "q": "Como você está?",
+   "r": "Um pouco cansada, para ser sincera, mas feliz de falar com você. E você, como está?",
+   "f": null,
+   "d": 1024,
+   "conv": false,
+   "ms": 777
+  }
+ ],
+ "a": {
+  "t": 66,
+  "s": [
+   0.7116757629740986,
+   0.36146314375540695,
+   -0.19340811454578072,
+   0.8471914325361538,
+   -0.18481843525056316
+  ],
+  "m": [
+   -0.3283079266548157,
+   -0.011761587113142014,
+   0.51732337474823,
+   0.3695491552352905,
+   0.09139736741781235
+  ],
+  "ric": 66,
+  "filo": [
+   [
+    [
+     "What is the capital of France?",
+     89
+    ],
+    [
+     "How many people live there?",
+     58
+    ],
+    [
+     "¿Quién es Shakira?",
+     2986
+    ],
+    [
+     "¿Dónde nació?",
+     2986
+    ],
+    [
+     "Qui est Victor Hugo ?",
+     264
+    ],
+    [
+     "Où est-il né ?",
+     264
+    ],
+    [
+     "Wer ist Johann Wolfgang von Goethe?",
+     1540
+    ],
+    [
+     "Wann ist er gestorben?",
+     1540
+    ],
+    [
+     "Wie is Rembrandt van Rijn?",
+     1506
+    ],
+    [
+     "Waar is hij geboren?",
+     1506
+    ],
+    [
+     "Quem é Cristiano Ronaldo?",
+     2535
+    ],
+    [
+     "Onde ele nasceu?",
+     2535
+    ]
+   ]
+  ],
+  "nuovo": false,
+  "passo": 2.800000000745058
+ },
+ "b": {
+  "t": 66,
+  "s": [
+   0.7116757629740986,
+   0.36146314375540695,
+   -0.19340811454578072,
+   0.8471914325361538,
+   -0.18481843525056316
+  ],
+  "m": [
+   -0.3283079266548157,
+   -0.011761587113142014,
+   0.51732337474823,
+   0.3695491552352905,
+   0.09139736741781235
+  ],
+  "ric": 66,
+  "filo": [
+   [
+    [
+     "What is the capital of France?",
+     89
+    ],
+    [
+     "How many people live there?",
+     58
+    ],
+    [
+     "¿Quién es Shakira?",
+     2986
+    ],
+    [
+     "¿Dónde nació?",
+     2986
+    ],
+    [
+     "Qui est Victor Hugo ?",
+     264
+    ],
+    [
+     "Où est-il né ?",
+     264
+    ],
+    [
+     "Wer ist Johann Wolfgang von Goethe?",
+     1540
+    ],
+    [
+     "Wann ist er gestorben?",
+     1540
+    ],
+    [
+     "Wie is Rembrandt van Rijn?",
+     1506
+    ],
+    [
+     "Waar is hij geboren?",
+     1506
+    ],
+    [
+     "Quem é Cristiano Ronaldo?",
+     2535
+    ],
+    [
+     "Onde ele nasceu?",
+     2535
+    ]
+   ]
+  ],
+  "nuovo": false,
+  "passo": 1.300000000745058
+ },
+ "err": []
+}

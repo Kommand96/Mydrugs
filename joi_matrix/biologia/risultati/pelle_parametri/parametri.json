@@ -1,0 +1,621 @@
+{
+ "ambiente.convezione_aria_ferma": {
+  "valore": 3.1,
+  "unita": "W/m^2/K",
+  "intervallo": [
+   2.5,
+   4.0
+  ],
+  "fonte": "ASHRAE",
+  "tipo": "misurato",
+  "nota": ""
+ },
+ "barriera.FLG.NMF_per_allele_nullo": {
+  "valore": 0.55,
+  "unita": "x NMF",
+  "intervallo": [
+   0.4,
+   0.7
+  ],
+  "fonte": "KEZIC08",
+  "tipo": "stimato",
+  "nota": "eterozigoti circa metà, omozigoti molto meno"
+ },
+ "barriera.diffusivita_efficace": {
+  "valore": 1.0,
+  "unita": "scala",
+  "intervallo": null,
+  "fonte": "PINNAGODA90",
+  "tipo": "calibrato",
+  "nota": "TEWL 6 g/m^2/h sull'avambraccio"
+ },
+ "barriera.diffusivita_lamelle_esagonali": {
+  "valore": 8.0,
+  "unita": "relativa",
+  "intervallo": [
+   3,
+   20
+  ],
+  "fonte": "BOUWSTRA06",
+  "tipo": "ipotesi",
+  "nota": "impaccamento meno denso: acqua più mobile"
+ },
+ "barriera.diffusivita_lamelle_ortorombiche": {
+  "valore": 1.0,
+  "unita": "relativa",
+  "intervallo": null,
+  "fonte": "BOUWSTRA06",
+  "tipo": "ipotesi",
+  "nota": ""
+ },
+ "barriera.lipidi.rapporto_molare": {
+  "valore": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "unita": "CER:CHOL:FFA",
+  "intervallo": null,
+  "fonte": "BOUWSTRA06",
+  "tipo": "misurato",
+  "nota": "rapporto circa equimolare nella pelle sana"
+ },
+ "barriera.spessore_corneo_avambraccio": {
+  "valore": 15.0,
+  "unita": "µm",
+  "intervallo": [
+   10,
+   20
+  ],
+  "fonte": "EGAWA07",
+  "tipo": "misurato",
+  "nota": ""
+ },
+ "bersaglio.TEWL_avambraccio": {
+  "valore": 6.0,
+  "unita": "g/m^2/h",
+  "intervallo": [
+   4,
+   10
+  ],
+  "fonte": "PINNAGODA90",
+  "tipo": "misurato",
+  "nota": ""
+ },
+ "bersaglio.strati_corneo_avambraccio": {
+  "valore": 16,
+  "unita": "strati di cellule",
+  "intervallo": [
+   12,
+   20
+  ],
+  "fonte": "SKIN-03",
+  "tipo": "stimato",
+  "nota": ""
+ },
+ "canali.TRPM8.T_mezza": {
+  "valore": 22.0,
+  "unita": "°C",
+  "intervallo": [
+   18,
+   26
+  ],
+  "fonte": "MCKEMY02",
+  "tipo": "misurato",
+  "nota": "attivo sotto circa 25-28 °C"
+ },
+ "canali.TRPM8.dH": {
+  "valore": -150.0,
+  "unita": "kJ/mol",
+  "intervallo": [
+   -250,
+   -100
+  ],
+  "fonte": "VOETS04",
+  "tipo": "stimato",
+  "nota": ""
+ },
+ "canali.TRPV1.T_mezza": {
+  "valore": 45.0,
+  "unita": "°C",
+  "intervallo": [
+   43,
+   48
+  ],
+  "fonte": "CATERINA97",
+  "tipo": "misurato",
+  "nota": "soglia circa 43 °C"
+ },
+ "canali.TRPV1.dH": {
+  "valore": 200.0,
+  "unita": "kJ/mol",
+  "intervallo": [
+   150,
+   350
+  ],
+  "fonte": "VOETS04",
+  "tipo": "stimato",
+  "nota": ""
+ },
+ "canali.TRPV3.T_mezza": {
+  "valore": 36.0,
+  "unita": "°C",
+  "intervallo": [
+   33,
+   39
+  ],
+  "fonte": null,
+  "tipo": "stimato",
+  "nota": "caldo innocuo"
+ },
+ "canali.TRPV3.dH": {
+  "valore": 150.0,
+  "unita": "kJ/mol",
+  "intervallo": [
+   100,
+   250
+  ],
+  "fonte": "VOETS04",
+  "tipo": "stimato",
+  "nota": ""
+ },
+ "corpo.temperatura_nucleo": {
+  "valore": 37.0,
+  "unita": "°C",
+  "intervallo": [
+   36.5,
+   37.5
+  ],
+  "fonte": "STOLWIJK71",
+  "tipo": "misurato",
+  "nota": ""
+ },
+ "melanogenesi.cisteina_melanosoma": {
+  "valore": 4.414391707301038,
+  "unita": "µM",
+  "intervallo": [
+   0.5,
+   10
+  ],
+  "fonte": "ITO08",
+  "tipo": "calibrato",
+  "nota": "frazione di eumelanina 0.74 con MC1R attivo"
+ },
+ "melanogenesi.k_ciclizzazione": {
+  "valore": 1.0,
+  "unita": "1/s",
+  "intervallo": null,
+  "fonte": "ITO08",
+  "tipo": "stimato",
+  "nota": "ciclizzazione intramolecolare del dopachinone"
+ },
+ "melanogenesi.k_cisteina": {
+  "valore": 0.3,
+  "unita": "1/(µM s)",
+  "intervallo": null,
+  "fonte": "ITO08",
+  "tipo": "stimato",
+  "nota": "addizione rapida della cisteina al dopachinone"
+ },
+ "melanogenesi.k_polimerizzazione_eu": {
+  "valore": 0.05,
+  "unita": "1/s",
+  "intervallo": null,
+  "fonte": "ITO08",
+  "tipo": "ipotesi",
+  "nota": ""
+ },
+ "melanogenesi.k_polimerizzazione_feo": {
+  "valore": 0.05,
+  "unita": "1/s",
+  "intervallo": null,
+  "fonte": "ITO08",
+  "tipo": "ipotesi",
+  "nota": ""
+ },
+ "melanogenesi.tirosina": {
+  "valore": 100.0,
+  "unita": "µM",
+  "intervallo": [
+   50,
+   200
+  ],
+  "fonte": "ITO08",
+  "tipo": "stimato",
+  "nota": ""
+ },
+ "melanogenesi.tirosinasi.Km": {
+  "valore": 300.0,
+  "unita": "µM",
+  "intervallo": [
+   150,
+   500
+  ],
+  "fonte": "ITO08",
+  "tipo": "stimato",
+  "nota": ""
+ },
+ "melanogenesi.tirosinasi.Vmax": {
+  "valore": 1.0,
+  "unita": "µM/s (relativo)",
+  "intervallo": null,
+  "fonte": "ITO08",
+  "tipo": "ipotesi",
+  "nota": ""
+ },
+ "pelle.E.corneo_idratato": {
+  "valore": 10000.0,
+  "unita": "kPa",
+  "intervallo": [
+   3000.0,
+   30000.0
+  ],
+  "fonte": "SKIN-02",
+  "tipo": "stimato",
+  "nota": "circa 10 MPa idratato"
+ },
+ "pelle.E.corneo_secco": {
+  "valore": 1000000.0,
+  "unita": "kPa",
+  "intervallo": [
+   300000.0,
+   3000000.0
+  ],
+  "fonte": "SKIN-02",
+  "tipo": "stimato",
+  "nota": "circa 1 GPa a umidità bassa"
+ },
+ "pelle.E.derma": {
+  "valore": 60.0,
+  "unita": "kPa",
+  "intervallo": [
+   10,
+   300
+  ],
+  "fonte": "SKIN-02+AGACHE80",
+  "tipo": "stimato",
+  "nota": "in vivo a piccole deformazioni; con la torsione (AGACHE80) valori più alti"
+ },
+ "pelle.E.epidermide_viva": {
+  "valore": 1000.0,
+  "unita": "kPa",
+  "intervallo": [
+   100,
+   2000
+  ],
+  "fonte": "SKIN-02",
+  "tipo": "stimato",
+  "nota": ""
+ },
+ "pelle.E.ipoderma": {
+  "valore": 2.0,
+  "unita": "kPa",
+  "intervallo": [
+   1,
+   10
+  ],
+  "fonte": "SKIN-02",
+  "tipo": "stimato",
+  "nota": ""
+ },
+ "pelle.E.muscolo_riposo": {
+  "valore": 15.0,
+  "unita": "kPa",
+  "intervallo": [
+   5,
+   50
+  ],
+  "fonte": null,
+  "tipo": "stimato",
+  "nota": ""
+ },
+ "pelle.emissivita_infrarosso": {
+  "valore": 0.98,
+  "unita": "-",
+  "intervallo": [
+   0.97,
+   0.99
+  ],
+  "fonte": "ASHRAE",
+  "tipo": "misurato",
+  "nota": ""
+ },
+ "pelle.poisson": {
+  "valore": 0.48,
+  "unita": "-",
+  "intervallo": [
+   0.45,
+   0.495
+  ],
+  "fonte": "SKIN-02",
+  "tipo": "stimato",
+  "nota": "tessuto quasi incomprimibile a tempi brevi"
+ },
+ "pelle.termica.metabolismo": {
+  "valore": {
+   "epidermide": 0.0,
+   "derma": 370.0,
+   "ipoderma": 50.0,
+   "muscolo": 700.0
+  },
+  "unita": "W/m^3",
+  "intervallo": null,
+  "fonte": "STOLWIJK71",
+  "tipo": "stimato",
+  "nota": ""
+ },
+ "pelle.termica.perfusione_base": {
+  "valore": {
+   "epidermide": 0.0,
+   "derma": 0.001,
+   "ipoderma": 0.0003,
+   "muscolo": 0.0005
+  },
+  "unita": "1/s",
+  "intervallo": null,
+  "fonte": "PENNES48",
+  "tipo": "stimato",
+  "nota": ""
+ },
+ "pelle.termica.strati": {
+  "valore": [
+   [
+    "epidermide",
+    0.08,
+    0.24,
+    3600000.0
+   ],
+   [
+    "derma",
+    1.5,
+    0.45,
+    3800000.0
+   ],
+   [
+    "ipoderma",
+    6.0,
+    0.21,
+    2000000.0
+   ],
+   [
+    "muscolo",
+    30.0,
+    0.5,
+    3800000.0
+   ]
+  ],
+  "unita": "mm, W/m/K, J/m^3/K",
+  "intervallo": null,
+  "fonte": "DUCK90",
+  "tipo": "stimato",
+  "nota": "proprietà tipiche; ipoderma di donna adulta magra-atletica"
+ },
+ "recettori.PC.passa_alto_capsula": {
+  "valore": 150.0,
+  "unita": "Hz",
+  "intervallo": [
+   80,
+   250
+  ],
+  "fonte": "BOLANOWSKI88",
+  "tipo": "stimato",
+  "nota": "la capsula lamellare filtra le componenti lente"
+ },
+ "recettori.PC.passa_basso_membrana": {
+  "valore": 400.0,
+  "unita": "Hz",
+  "intervallo": [
+   250,
+   800
+  ],
+  "fonte": "BOLANOWSKI88",
+  "tipo": "stimato",
+  "nota": ""
+ },
+ "recettori.PC.sensibilita": {
+  "valore": 3.3333333333333335,
+  "unita": "1/µm",
+  "intervallo": null,
+  "fonte": "BOLANOWSKI88",
+  "tipo": "stimato",
+  "nota": ""
+ },
+ "recettori.RA1.passa_alto": {
+  "valore": 8.0,
+  "unita": "Hz",
+  "intervallo": [
+   3,
+   15
+  ],
+  "fonte": "JOHANSSON79",
+  "tipo": "stimato",
+  "nota": ""
+ },
+ "recettori.RA1.passa_basso": {
+  "valore": 60.0,
+  "unita": "Hz",
+  "intervallo": [
+   30,
+   100
+  ],
+  "fonte": "JOHANSSON79",
+  "tipo": "stimato",
+  "nota": ""
+ },
+ "recettori.RA1.sensibilita": {
+  "valore": 0.25,
+  "unita": "1/µm",
+  "intervallo": null,
+  "fonte": "JOHANSSON79",
+  "tipo": "stimato",
+  "nota": ""
+ },
+ "recettori.SA1.passa_basso": {
+  "valore": 15.0,
+  "unita": "Hz",
+  "intervallo": [
+   5,
+   30
+  ],
+  "fonte": "JOHANSSON79",
+  "tipo": "stimato",
+  "nota": "complesso di Merkel, adattamento lento"
+ },
+ "recettori.SA1.sensibilita": {
+  "valore": 0.03333333333333333,
+  "unita": "1/µm",
+  "intervallo": null,
+  "fonte": "JOHANSSON79",
+  "tipo": "stimato",
+  "nota": "soglia statica circa 30 µm"
+ },
+ "recettori.SA2.passa_basso": {
+  "valore": 2.0,
+  "unita": "Hz",
+  "intervallo": [
+   0.5,
+   5
+  ],
+  "fonte": "JOHANSSON79",
+  "tipo": "stimato",
+  "nota": ""
+ },
+ "recettori.SA2.sensibilita": {
+  "valore": 0.01,
+  "unita": "1/µm",
+  "intervallo": null,
+  "fonte": "JOHANSSON79",
+  "tipo": "stimato",
+  "nota": ""
+ },
+ "recettori.caldo.guadagno": {
+  "valore": 3.0,
+  "unita": "soglie per canale aperto",
+  "intervallo": null,
+  "fonte": null,
+  "tipo": "ipotesi",
+  "nota": ""
+ },
+ "recettori.calore_nocivo.guadagno": {
+  "valore": 2.6133729014427534,
+  "unita": "soglie per canale aperto",
+  "intervallo": null,
+  "fonte": "CATERINA97",
+  "tipo": "calibrato",
+  "nota": "la fibra scarica sopra 43 °C, soglia del dolore da calore"
+ },
+ "recettori.freddo.guadagno": {
+  "valore": 10.0,
+  "unita": "soglie per canale aperto",
+  "intervallo": null,
+  "fonte": null,
+  "tipo": "ipotesi",
+  "nota": "le fibre del freddo scaricano già alla temperatura normale della pelle (30-34 °C)"
+ },
+ "ricambio.desquamazione_per_strato": {
+  "valore": null,
+  "unita": "1/h",
+  "intervallo": null,
+  "fonte": "SKIN-03",
+  "tipo": "calibrato",
+  "nota": "scelta perché a regime lo strato corneo dell'avambraccio abbia 16 strati di cellule"
+ },
+ "ricambio.divisione_amplificanti": {
+  "valore": 0.016666666666666666,
+  "unita": "1/h",
+  "intervallo": [
+   0.008333333333333333,
+   0.025
+  ],
+  "fonte": "WEINSTEIN84",
+  "tipo": "stimato",
+  "nota": "ciclo cellulare di circa 2-3 giorni"
+ },
+ "ricambio.divisione_staminali": {
+  "valore": 0.0033333333333333335,
+  "unita": "1/h",
+  "intervallo": [
+   0.0016666666666666668,
+   0.006666666666666667
+  ],
+  "fonte": "WEINSTEIN84",
+  "tipo": "stimato",
+  "nota": ""
+ },
+ "ricambio.generazioni_amplificanti": {
+  "valore": 3,
+  "unita": "-",
+  "intervallo": [
+   2,
+   5
+  ],
+  "fonte": "WEINSTEIN84",
+  "tipo": "ipotesi",
+  "nota": ""
+ },
+ "ricambio.tempo_basale_spinoso": {
+  "valore": 0.008333333333333333,
+  "unita": "1/h",
+  "intervallo": null,
+  "fonte": null,
+  "tipo": "stimato",
+  "nota": ""
+ },
+ "ricambio.tempo_granuloso": {
+  "valore": 0.014285714285714285,
+  "unita": "1/h",
+  "intervallo": null,
+  "fonte": "SKIN-03",
+  "tipo": "stimato",
+  "nota": ""
+ },
+ "ricambio.tempo_spinoso": {
+  "valore": 0.004,
+  "unita": "1/h",
+  "intervallo": null,
+  "fonte": "SKIN-03",
+  "tipo": "stimato",
+  "nota": ""
+ },
+ "sangue.rho_c": {
+  "valore": 3800000.0,
+  "unita": "J/m^3/K",
+  "intervallo": null,
+  "fonte": "DUCK90",
+  "tipo": "misurato",
+  "nota": ""
+ },
+ "termoregolazione.guadagno_vasomotore": {
+  "valore": 0.6,
+  "unita": "1/°C (esponenziale)",
+  "intervallo": [
+   0.2,
+   0.6
+  ],
+  "fonte": "STOLWIJK71",
+  "tipo": "stimato",
+  "nota": ""
+ },
+ "termoregolazione.pelle_riferimento": {
+  "valore": 35.2,
+  "unita": "°C",
+  "intervallo": [
+   33,
+   36
+  ],
+  "fonte": "HARDY38",
+  "tipo": "calibrato",
+  "nota": "scelto perché a 28 °C (neutralità, corpo nudo a riposo) la pelle stia a 34 °C"
+ },
+ "termoregolazione.sudore_per_grado": {
+  "valore": 25.0,
+  "unita": "g/m^2/h per °C sopra soglia",
+  "intervallo": [
+   10,
+   60
+  ],
+  "fonte": "STOLWIJK71",
+  "tipo": "stimato",
+  "nota": ""
+ }
+}

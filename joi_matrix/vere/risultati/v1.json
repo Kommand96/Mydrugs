@@ -1,0 +1,107 @@
+{
+ "nota": "V1, 816 domande umane di prova nella pagina vera, una volta sola",
+ "6.5.7": {
+  "it": {
+   "n": 116,
+   "giuste": 2,
+   "risposte": 115,
+   "fatti": 0,
+   "fattiGiusti": 0
+  },
+  "en": {
+   "n": 116,
+   "giuste": 11,
+   "risposte": 116,
+   "fatti": 0,
+   "fattiGiusti": 0
+  },
+  "es": {
+   "n": 116,
+   "giuste": 4,
+   "risposte": 116,
+   "fatti": 0,
+   "fattiGiusti": 0
+  },
+  "fr": {
+   "n": 116,
+   "giuste": 4,
+   "risposte": 116,
+   "fatti": 0,
+   "fattiGiusti": 0
+  },
+  "de": {
+   "n": 116,
+   "giuste": 11,
+   "risposte": 116,
+   "fatti": 0,
+   "fattiGiusti": 0
+  },
+  "nl": {
+   "n": 120,
+   "giuste": 10,
+   "risposte": 117,
+   "fatti": 0,
+   "fattiGiusti": 0
+  },
+  "pt": {
+   "n": 116,
+   "giuste": 8,
+   "risposte": 115,
+   "fatti": 0,
+   "fattiGiusti": 0
+  }
+ },
+ "6.5.8": {
+  "it": {
+   "n": 116,
+   "giuste": 9,
+   "risposte": 115,
+   "fatti": 7,
+   "fattiGiusti": 6
+  },
+  "en": {
+   "n": 116,
+   "giuste": 17,
+   "risposte": 116,
+   "fatti": 7,
+   "fattiGiusti": 7
+  },
+  "es": {
+   "n": 116,
+   "giuste": 10,
+   "risposte": 116,
+   "fatti": 5,
+   "fattiGiusti": 4
+  },
+  "fr": {
+   "n": 116,
+   "giuste": 9,
+   "risposte": 116,
+   "fatti": 6,
+   "fattiGiusti": 5
+  },
+  "de": {
+   "n": 116,
+   "giuste": 16,
+   "risposte": 116,
+   "fatti": 6,
+   "fattiGiusti": 5
+  },
+  "nl": {
+   "n": 120,
+   "giuste": 18,
+   "risposte": 117,
+   "fatti": 11,
+   "fattiGiusti": 10
+  },
+  "pt": {
+   "n": 116,
+   "giuste": 10,
+   "risposte": 115,
+   "fatti": 5,
+   "fattiGiusti": 4
+  }
+ },
+ "guadagnate": 42,
+ "perse": 3
+}

@@ -1,0 +1,278 @@
+[
+{
+"nome": "it1",
+"passi": [
+"Sono una bella bionda, puoi descrivermi come ti chiami.",
+"Ok, fantastico, vengo dal nord come i miei genitori, mi piace lo stile di vita vistoso.",
+"Mi piacciono i film di auto veloci e intelligenti perche' ne ho uno.",
+"No, mi piace la città e lo stile alla moda.",
+"Mi piace dove è fresco come un lato della spiaggia.",
+"Ti piacerebbe farlo di notte mentre conti le stelle?.",
+"Un giorno mi piacerebbe vedere il tuo dipinto."
+],
+"en": [
+"I am an handsome blond can you please describe yourself to me.",
+"Ok thats cool. I am from the north like my parent. I like the flashy life style.",
+"I like a fast/smart car movie because I got one.",
+"No I like the city and the trendy style.",
+"I love it where it is cool like a beach side.",
+"Will you like to do that at night while you count the stars?.",
+"I will like to see your painting someday."
+]
+},
+{
+"nome": "it2",
+"passi": [
+"Ciao, ti piace imparare le arti marziali?",
+"Una volta ho mangiato il serpente ed ero allergico, sono allergico ai serpenti e ai latticini.",
+"Insegno arti marziali ai marines, nello specifico Jiu-jitsu.",
+"Assolutamente, ma e' un lavoro part-time come sono attualmente al college.",
+"Sarò al college a fare corsi estivi, quindi niente hawaii per me.",
+"Amo il latte e voglio trovare un modo per berlo."
+],
+"en": [
+"Hi there do you like to learn martial arts?",
+"I ate snake one time and I was allergic. I'm allergic to snakes and dairy.",
+"Oh wow. I teach martial arts to marines. Specifically jiu-jitsu.",
+"Absolutely but it's a part time job as I am currently in college.",
+"I'm jealous! I'll be in college taking summer courses so no hawaii for me.",
+"An allergist. I love milk and want to find a way to drink it."
+]
+},
+{
+"nome": "en1",
+"passi": [
+"Hi there do you like country music?",
+"Wow! Do you also like trucks and tractors? I am a corn and bean farmer.",
+"My dad is a church preacher. Winter is my favorite because of christmas.",
+"I am definitely a country person. Need to have my tractors.",
+"Yes I love a good tractor ride at midnight.",
+"I got my first one when I was 16.",
+"I will never forget that first tractor ride."
+],
+"en": [
+"Hi there do you like country music?",
+"Wow! Do you also like trucks and tractors? I am a corn and bean farmer.",
+"My dad is a church preacher. Winter is my favorite because of christmas.",
+"I am definitely a country person. Need to have my tractors.",
+"Yes I love a good tractor ride at midnight.",
+"I got my first one when I was 16.",
+"I will never forget that first tractor ride."
+]
+},
+{
+"nome": "en2",
+"passi": [
+"Hi, I'm ready for a new career, a new life and meeting new people. What's up?",
+"I prefer dogs to people to be honest, mine is my best friend.",
+"You sound like an accountant, like I used to be. They are super judgey in general.",
+"I'm an entrepreneur now, doing freelance stuff in a dog-related business.",
+"I feel like I have a good sense of who you are.",
+"Yeah, it's because of living by the ocean. The salty air helps my intuition."
+],
+"en": [
+"Hi, I'm ready for a new career, a new life and meeting new people. What's up?",
+"I prefer dogs to people to be honest, mine is my best friend.",
+"You sound like an accountant, like I used to be. They are super judgey in general.",
+"I'm an entrepreneur now, doing freelance stuff in a dog-related business.",
+"I feel like I have a good sense of who you are.",
+"Yeah, it's because of living by the ocean. The salty air helps my intuition."
+]
+},
+{
+"nome": "es1",
+"passi": [
+"Hola, encantada de conocerte.",
+"No estoy cerca del océano, eso es seguro.",
+"Suena como una vida decente.",
+"Prefiero no tener un jefe también.",
+"Eso suena como un buen plan.",
+"Quiero hacer algo similar yo mismo.",
+"Sí, estoy de acuerdo cien por ciento."
+],
+"en": [
+"Hello nice to meet you.",
+"I am not near the ocean that's for sure.",
+"Oh sounds like a decent life.",
+"Yea I prefer not to have a boss too.",
+"That sounds like a good plan.",
+"I want to do something similar myself.",
+"Yeah I agree one hundred percent."
+]
+},
+{
+"nome": "es2",
+"passi": [
+"Hola, me gusta caminar por el desierto como pasatiempo.",
+"¡La gente me llama \"rojo\" después de mi pelo, por supuesto!",
+"Estoy aquí sentado bebiendo un poco de jugo de cítricos de limón y cal sobre hielo.",
+"Pero no tengo cuidado, estoy a dieta vegana.",
+"Mi mascota me está molestando.",
+"No, solo hace ruidos fuertes como cualquier loro.",
+"Muy cerca, es rojo y verde."
+],
+"en": [
+"Hi. I like to walk in the wilderness as a hobby.",
+"Wow a lot. People call me \"red\" after my hair of course!",
+"I am sitting here sipping some lemon-lime citrus juice on ice.",
+"Good idea. But I have t be careful, I am on a vegan diet.",
+"My pet bird is on my shoulder bothering me.",
+"No, it just make loud noises like any parrot does.",
+"Pretty close, he is red and green color."
+]
+},
+{
+"nome": "fr1",
+"passi": [
+"Je travaille sur le vieux ramassage bleu de mon père.",
+"On finira peut-être à temps pour attraper le coucher du soleil et une cervesta !",
+"Je rencontre la plupart de mes amis au petit déjeuner dans les restaurants.",
+"Hier ma fille a fait tout le chemin jusqu'au 32ème étage et a laissé tomber les œufs !",
+"Je vis au 32ème étage, dans mon immeuble et nous n'avons pas d'ascenseur.",
+"J'espère que j'aurai une augmentation en plombier et qu'on pourra emménager dans une maison."
+],
+"en": [
+"How do you do? Im working on my dads old blue pickup.",
+"Sure! We might finish in time to catch the sunset and a cervesa!",
+"I meet most of my friends over breakfast in restaurants. Do you like poached eggs?",
+"Yesterday my daughter made it all the way to the 32nd floor and dropped the eggs!",
+"I live up on the 32nd floor, in my apartment building and we have no elevator.",
+"Me too. Hopefully I get a raise as a plumber and we can move to a house."
+]
+},
+{
+"nome": "fr2",
+"passi": [
+"La faune est un problème.",
+"Pourquoi vous sentez-vous comme ça ?",
+"Comment pouvons-nous résoudre ça ?",
+"Quel est le rapport avec l'itinérance?",
+"Combien d'argent avez-vous amassé ?",
+"C'est génial. J'aime chasser.."
+],
+"en": [
+"Hey, I think wildlife is an issue..",
+"Both are valid concerns. Why do you feel that way?",
+"I understand. How can we solve that?",
+"What does that have to do with homelessness?",
+"Oh that is great. How much money have you raised?",
+"That is great. I like to hunt.."
+]
+},
+{
+"nome": "de1",
+"passi": [
+"Hallo, sind Sie auf einer sicheren Verbindung?",
+"Nur vorsichtig sein, im \"Jumper\" haben Sie diesen Film gesehen?",
+"Ich muss nicht gerade laufen, einfach klar über einen Ort nachdenken und boomen!",
+"Ich habe einen Transporter gebaut, bevor ich gelernt habe, es zu tun.",
+"Es war ein langer Weg, ich arbeite daran, jetzt in der Zeit zurückzugehen.",
+"Überall mit vielen Welpen. Welpen sind entscheidend, sehen Sie. Ihre Energie macht die Maschine.",
+"Kleidung ist ein bisschen schwierig zu teleportieren leider, ich versuche immer für einen vollen Schrank."
+],
+"en": [
+"Hello, are you on a secure connection?",
+"Just have to be careful, im a \"jumper\" have you seen this movie?",
+"I dont have to run specifically, simply think clearly about a place and boom! Im there.",
+"I am! I built a transporter before I learned to do it inately.",
+"It was a long road, im working on going back in time now.",
+"Anywhere with lots of puppies. Puppies are crucial you see. Their energy powers the machine.",
+"Clothes are a bit difficult to teleport unfortunately, I always try for a full closet."
+]
+},
+{
+"nome": "de2",
+"passi": [
+"Ich habe gerade erst ein paar Steak gegessen.",
+"Oh ja, das habe ich, nachdem ich heute Morgen mit dem Laufen fertig war.",
+"Ich will meine Eltern in Alaska besuchen.",
+"Ich wünschte, ich könnte, aber Programmieren ist sehr anspruchsvoll.",
+"Oh ja, ich besuche meine Eltern nur sehr wenige Male.",
+"Ich wette, es wird sehr schön sein."
+],
+"en": [
+"I just finished eating some steak. So yummy.",
+"Oh yeah. I did after I finish running this morning.",
+"I plan to go visit my parents in alaska.",
+"I wish I could but programming is very demanding.",
+"Oh yeah I only visit my parent very few times.",
+"Wow. I bet it will be very lovely."
+]
+},
+{
+"nome": "nl1",
+"passi": [
+"Hoe belangrijk is familie voor je?",
+"Familie is ook belangrijk voor mij. Hou van hen!.",
+"Meestal genezen klanten of hete latina salsa.",
+"Heb je ooit geprobeerd anderen te genezen?",
+"Zelfmassage, essentiële oliën....reiki. Meditatie en zelfbewustzijn.",
+"Zeker proberen! Massage in het algemeen is echt geweldig voor allerlei soorten genezing."
+],
+"en": [
+"Hey how important is family to you?",
+"Family is important to me too. Love them!.",
+"Usually healing clients or hot latina salsa.",
+"Have you ever tried healing others? Water is very healing in itself.",
+"Self-massage, essential oils....reiki. Meditation and self-awareness.",
+"Definitely try it! Massage in general is really great for all sorts of healing."
+]
+},
+{
+"nome": "nl2",
+"passi": [
+"Hoi.",
+"Ik werk in een supermarkt en hou van koken, maar niet van sneeuwspullen.",
+"Mijn eerste auto was een ford...verkrijg een ford ...ze laatste.",
+"Ik kom uit een klein stadje, dus we verbouwen ons eten.",
+"Haha geen sorry dat was toen we het over eten.. import auto's zijn hoog.",
+"Ik heb geen collage afgemaakt, dus ik werk soms op de boerderij."
+],
+"en": [
+"Hi.",
+"I work in a grocery store and love to cook but not snow stuff.",
+"My 1st car was a ford...get a ford...they last.",
+"Yum! Im from a small town so we grow our food.",
+"Haha no sorry that was when we were talking of food..import cars are high.",
+"Its the best. I didnt finish collage so I work on the farm sometimes."
+]
+},
+{
+"nome": "pt1",
+"passi": [
+"Como estás hoje?",
+"Estou bem, obrigado por perguntar! É lindo hoje. O basquete parece divertido!.",
+"Aposto que és bom nisso, acho que posso ir cuidar do meu jardim!",
+"Agora estou trabalhando no cultivo de pimentas, tomate e algumas ervas!",
+"Sou vendedor de automóveis, por isso, se precisar de um veículo novo, avise-me!",
+"Oh, eu não, mas eu ainda ficaria feliz em ajudar de qualquer maneira que eu puder. :)."
+],
+"en": [
+"Hello! How are you today?",
+"I am well, thanks for asking! It's beautiful out today. Basketball sounds fun!.",
+"I bet you're good at it, though. I think I may go tend to my garden!",
+"Right now I am working on growing peppers, tomatos, and some herbs!",
+"Oh wild. I'm a car salesman so if he ever needs a new vehicle let me know!",
+"Oh, I do not, but I'd still be glad to help out in anyway I can. :)."
+]
+},
+{
+"nome": "pt2",
+"passi": [
+"Sou uma mãe californiana.",
+"Interessante, tenho 30 anos, quantos anos tens, de onde és?",
+"Estou bem, só a ver vídeos de cozinha saudáveis.",
+"Gosto de cozinhar e ver filmes com os meus filhos.",
+"Skateboarding. 27 parece muito jovem para deixar os fuzileiros navais.",
+"Qual é o problema com a tua ex-mulher?"
+],
+"en": [
+"Hey there! I'm a californian mom. Who are you?",
+"Interesting. I'm 30. How old are you? Where are you from?",
+"I'm good. Just watching healthy cooking videos. What do you like to do?",
+"Nice. I like healthy cooking and watching movies with my kids.",
+"Skateboarding. 27 seems pretty young for to leave the marines.",
+"What's the deal with your ex-wife?"
+]
+}
+]

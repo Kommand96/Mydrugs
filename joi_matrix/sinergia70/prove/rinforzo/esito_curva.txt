@@ -1,0 +1,6 @@
+righe 4073 messaggi 1126 tratti in 0 s
+quota di etichette 0.15 messaggi 135 apertura 0.369 tutte e due 0.243 (7 s)
+quota di etichette 0.3 messaggi 270 apertura 0.415 tutte e due 0.291 (15 s)
+quota di etichette 0.5 messaggi 450 apertura 0.455 tutte e due 0.326 (21 s)
+quota di etichette 0.75 messaggi 675 apertura 0.481 tutte e due 0.358 (28 s)
+quota di etichette 1.0 messaggi 900 apertura 0.498 tutte e due 0.377 (33 s)

@@ -1,0 +1,8 @@
+non vuole domande {"voti":5,"domande prima":0.13,"domande dopo":0.06,"norma preferenze":1,"kappa":1.19,"finite":true}
+  {"voti":20,"domande prima":0.13,"domande dopo":0.01,"norma preferenze":1,"kappa":2.6,"finite":true}
+  {"voti":60,"domande prima":0.13,"domande dopo":0,"norma preferenze":1,"kappa":3,"finite":true}
+  {"voti":200,"domande prima":0.13,"domande dopo":0.005,"norma preferenze":1,"kappa":3,"finite":true}
+vuole domande {"voti":60,"domande prima":0.13,"domande dopo":0.97,"norma preferenze":1,"kappa":3,"finite":true}
+voti a caso {"voti":200,"domande prima":0.13,"domande dopo":0.02,"norma preferenze":1,"kappa":1.8,"finite":true}
+salvate e riprese: 146 chiavi
+dimenticate: 0

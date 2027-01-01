@@ -1,0 +1,33 @@
+pronta in 27.979 s
+> ciao, mi chiamo Luca 
+  Piacere di conoscerti, Luca! Io sono Joi.
+> i cani possono volare? 
+  No, i cani non possono volare.
+> quanto sei alta? 
+  Sono alta 1,69 metri (1,692 nel modello del corpo), con le proporzioni misurate di una donna adulta.
+> di che colore sono i tuoi occhi? 
+  Ho gli occhi marrone scuro, grandi. Il colore viene dal mio genotipo (HERC2 rs12913832 A/A): molta melanina nello stroma dell'iride.
+> quanti muscoli hai? 
+  Il mio corpo ha 416 muscoli e 123 articolazioni. Ogni 10 ms un controllore (il maestro CMC) sceglie quanto attivare ciascun muscolo, e i riflessi spinali correggono nel frattempo.
+aspetto: pronto — 197780 ms; capelli 81434 fili 198.597 s
+> fai uno squat
+  Va bene, faccio uno squat.
+corpo pronto in 3.746 s: in movimento: squat
+esito: {"caduta":false,"durata":3.999999999999781,"errore_rms_gradi":0.674148044900981,"ms_maestro":5.311250000000022,"ms_riflessi":0.5524999999999847,"ms_fisica":5.266499999999993,"ms_totale":11.27375,"tempo_reale":0.8870162989244927,"iterazioni_medie":8.32512315270936,"scarto_max":0.000009887859440272969,"passi":400}
+misure: squat: in piedi fino alla fine (4.0 s)
+errore di inseguimento 0.67° (RMS sulle articolazioni)
+per 10 ms di movimento: maestro 5.3 ms, riflessi 0.6 ms, fisica 5.3 ms
+velocità 0.89× il tempo reale · 8.3 iterazioni del risolutore per comando
+biologia: tabelle 7
+scaricato /home/user/joi65/prove/joi_corpo_mujoco.tar.gz
+chat sys: [
+  'Corpus preinstallato attivato: 89.452 frasi italiane uniche da Mozilla Common Voice 21.0 (train), licenza CC0 1.0. Il corpus è ora salvato localmente.',
+  'Corpo: lo squat — fatto, sono rimasta in piedi (errore di inseguimento 0,7°, 0,89× il tempo reale).'
+]
+errori/avvisi: 4
+   warning: [.WebGL-0x2b0414ba4000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+   warning: [.WebGL-0x2b0414ba4000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+   warning: [.WebGL-0x2b0414ba4000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+   warning: [.WebGL-0x2b04009c9a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
+
+[exited with code 0]

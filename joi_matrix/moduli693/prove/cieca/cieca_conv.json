@@ -1,0 +1,280 @@
+[
+{
+"nome": "it1",
+"passi": [
+"- Ehi, che stai facendo?",
+"Un negozio di animali, adoro gli animali. Ho 2 cani..",
+"Mi sono appena trasferito in una nuova casa, ma non e' ancora finita.",
+"Ehi, conosci un buon negozio di mobili?",
+"Oh, stavo cercando un negozio piu' di lusso con mobili, ma grazie.",
+"Ho una griglia nuova e adoro fare grigliate."
+],
+"en": [
+"Hey there, what are you up to? I'm going to work at the mall.",
+"A pet store, I love pets. I have 2 dogs..",
+"I just moved into a new house, but it's not finished yet.",
+"Hey do you know a good furniture shop? I need a new couch.",
+"Oh I was looking for more of a thrift store with furniture, but thanks.",
+"Hey are you free? I got a new grill and I love grilling. Steak or hotdogs?"
+]
+},
+{
+"nome": "it2",
+"passi": [
+"Pronto, ti piace pescare?",
+"E' una procedura complicata.",
+"Oh, che bello, cosa stai guardando.",
+"Questo è quello che provo per l'oceano, mi ricorda l'infanzia.",
+"Vivo vicino alla spiaggia che ti piacerebbe.",
+"Bene, lavoro come assistente all'ufficio medico.",
+"Sembra proprio di si'!"
+],
+"en": [
+"Hello, do you like to fish?",
+"Are you feeling better? That's a complicated procedure.",
+"Oh that's nice, what are you watching.",
+"That is how I feel about the ocean, it reminds me of childhood.",
+"I live near the beach you would love it.",
+"Cool, I work at the doctors office as an assistant.",
+"It does sound like you do!"
+]
+},
+{
+"nome": "en1",
+"passi": [
+"Sup, I'm brad, I go to university u..",
+"Sweet bro, I work at a pizza shop myself. Like football?",
+"Understandable. Well my fave team is the dallas cowboys. Know whats lame?",
+"Nah, I don't. It's lame, I live with my grandparents in an apartment..",
+"I never liked dave. I got kicked out of my fraternity house. Guess why.",
+"Um? I dont think so. I got kicked out because im not right-handed.",
+"Haha! Yes im totally in for a non-horror film."
+],
+"en": [
+"Sup, I'm brad, I go to university u..",
+"Sweet bro, I work at a pizza shop myself. Like football?",
+"Understandable. Well my fave team is the dallas cowboys. Know whats lame?",
+"Nah, I don't. It's lame, I live with my grandparents in an apartment..",
+"I never liked dave. I got kicked out of my fraternity house. Guess why.",
+"Um? I dont think so. I got kicked out because im not right-handed.",
+"Haha! Yes im totally in for a non-horror film."
+]
+},
+{
+"nome": "en2",
+"passi": [
+"Hi are you waiting for me? Was out looking at the ocean.",
+"Trying to decide on a new career.",
+"Okay being an accountant was dull work.",
+"Okay no hobbies except my dog who is the best friend.",
+"I am trying to learn how to be an entrepreneur.",
+"Oh never thought about that..",
+"I need to learn how to freelance. Any ideas?"
+],
+"en": [
+"Hi are you waiting for me? Was out looking at the ocean.",
+"Trying to decide on a new career.",
+"Okay being an accountant was dull work.",
+"Okay no hobbies except my dog who is the best friend.",
+"I am trying to learn how to be an entrepreneur.",
+"Oh never thought about that..",
+"I need to learn how to freelance. Any ideas?"
+]
+},
+{
+"nome": "es1",
+"passi": [
+"Hola, ¿cómo estás?",
+"¿Qué tipo de mascotas tienes?",
+"Adopto perros hasta que encuentren un hogar para siempre, pero ninguno que se quede conmigo permanentemente.",
+"Sí, espero que más gente adopte. ¿A qué te dedicas?",
+"Eso suena muy divertido y gratificante, ¿lo disfrutas?",
+"Hago soluciones de software para compañías tecnológicas, nada tan emocionante como trabajar en un zoológico.",
+"La mayoría de los días es sólo \"¿Intentaste encenderlo y apagarlo de nuevo?\"."
+],
+"en": [
+"Hello how are you?",
+"What kind of pets do you have?",
+"I foster dogs till they find a forever home, but none that stay with me permanently.",
+"Yea, I hope more people adopt! What do you do for a living?",
+"That sounds very fun and rewarding, do you enjoy it?",
+"I do software solutions for tech companies. Nothing as exciting as working in a zoo.",
+"Most days it is just \"did you try turning it on and off again?\"."
+]
+},
+{
+"nome": "es2",
+"passi": [
+"Buenas tardes, ¿cómo va tu día hasta ahora?",
+"Sé que los clientes pueden ser un dolor.",
+"¿Te gustan las flores?",
+"Enseño una clase de jiu-jitsu, y tomo cursos de verano en la universidad para tratar de mejorar.",
+"Leer es un excelente hobby! ¿Tienes otros pasatiempos?",
+"Tampoco soy fan del horror. ¿Cuál es tu género favorito de la película?"
+],
+"en": [
+"Afternoon how is your day going so far?",
+"Oh nice, do you enjoy your work? I know customers can be a pain.",
+"Oh you enjoy flowers? They can really liven up an area..",
+"I teach a jiu-jitsu class, and take summer courses at college to try to better myself.",
+"Reading is an excellent hobby! Do you have any other hobbies?",
+"Not a fan of horror either. What is your favorite genre of movie?"
+]
+},
+{
+"nome": "fr1",
+"passi": [
+"Parle-moi de toi, je suis professionnel.",
+"Malheureusement, j'adore la nourriture, surtout le steak !",
+"Si bon pour toi, tu as des amis, j'adore Charlie Parker.",
+"Je suis sur le marché d'une nouvelle voiture.",
+"J'ai juste besoin de place pour mon snowboard..",
+"Tu feras une bonne infirmière, je travaillais au cisco."
+],
+"en": [
+"Hi! Tell me about yourself. I'm a professional showboarder.",
+"Interesting. Unfortunately, I love food, especially steak!",
+"So good for you. Do you have any fav. Singers. I love charlie parker.",
+"Honorable! I'm in the market for a new car. Any recommendations?",
+"I just need room for my snowboard..",
+"You'll make a great nurse. I used to work at cisco. Ever heard of it?"
+]
+},
+{
+"nome": "fr2",
+"passi": [
+"Je vis dans l'Ohio, mais je m'installe en Floride.",
+"Et l'équipe de football de chicago ?",
+"Je suis allé à une école secondaire très strick, mon père était le directeur de mon ancienne école.",
+"Ma sœur est plus âgée que moi.",
+"J'ai aussi de très bons amis.",
+"Je fais du bénévolat au garde-manger pour les pauvres."
+],
+"en": [
+"Hi! I live in ohio but, I'm moving to florida. Where do you live?",
+"Do you like sports? What about the chicago bears football team.",
+"I went to a very strick high school, my father was the principal at my old school.",
+"Cool! Do you have any brothers or sisters? My sister is older than me.",
+"I have some really great friends, also.",
+"That's awesome! I volunteer at the local food pantry for the poor."
+]
+},
+{
+"nome": "de1",
+"passi": [
+"Guten Tag.",
+"Ich habe meine Meister in etwas, das mir nie Geld macht.",
+"Jetzt sei krank ein Barkeeper fürs Leben, weil ich mich für ein wertloses Studium entschieden habe.",
+"Besser als Fedex, meine Mom arbeitet dort.",
+"Ihr Freund Craig wurde an seinem freien Tag gefeuert, weil er Kisten geklaut hat.",
+"Hat er Kisten gestohlen oder sie geliefert?",
+"Ich habe Probleme damit, dass Amazon an mein Hausboot geliefert wird."
+],
+"en": [
+"How do you do?",
+"I just graduated! Got my masters in something that will never make me any money.",
+"Womens studies. Now ill be a bartender for life because I chose a worthless study.",
+"Better than fedex, my mom works there.",
+"Her friend craig got fired on his day off for stealing boxes. His day off!",
+"Was he stealing boxes or delivering them? Might be a good thing.",
+"See, I have issues with amazon delivering to my houseboat."
+]
+},
+{
+"nome": "de2",
+"passi": [
+"Hallo, ich bin Schwimmer.",
+"Cool, welches Instrument spielst du?",
+"Cool, ich habe nur einen Hund.",
+"Das ist wirklich cool, ich hätte eine Menge Haustiere, wenn ich die Zeit hätte.",
+"Das ist schade, mag der Vermieter keine Haustiere?",
+"Das klingt wirklich traurig, es tut mir leid."
+],
+"en": [
+"Hello, I am a swimmer.",
+"Cool, what instrument do you play? I played the clarinet in highschool.",
+"Cool, I just have a dog.",
+"That is really cool, I would have a lot of pets if I had the time.",
+"That's a shame, does the landlord not like pets?",
+"That sounds really sad, I am sorry."
+]
+},
+{
+"nome": "nl1",
+"passi": [
+"Goedemiddag, wat ben je van plan?",
+"Oké, ik speel meer videospelletjes dan lezen.",
+"24... werk jij?",
+"Oh mooi, geen militairen in deze familie.",
+"Chocola is mijn favoriet. Speel je league of legends?.",
+"Alistar is mijn favoriete kampioen, maar je begrijpt dat misschien niet.",
+"Ik heb net mijn korting op een nieuwe laptop gebruikt voor gaming."
+],
+"en": [
+"Good afternoon, what are you up to?",
+"Okay I play more video games than read.",
+"24.. Do you work? I work at best buy.",
+"Oh nice, no military in this family.",
+"Chocolate is my favorite. Do you play league of legends?.",
+"Alistar is my favorite champion but u may not understand that then lol.",
+"Best buy. Just used my discount on a new laptop for gaming."
+]
+},
+{
+"nome": "nl2",
+"passi": [
+"Hallo, welkom in de buurt!",
+"Ik denk dat je mijn tweelingzus kent.",
+"Nee, ze werkt op mijn kantoor, ik ben hier al 14 jaar tandarts.",
+"Ik wil naar Alaska om goud te halen, het is mijn favoriet.",
+"Mijn vrouw en ik slapen niet in dezelfde kamer, ze snurkt.",
+"Ik ben dol op honden, maar ik heb nooit een kat gehad."
+],
+"en": [
+"Hello, welcome to the neighborhood!",
+"Wonderful! I think you know my twin sister.",
+"No, she works at my office. I've been a dentist for 14 years here in town.",
+"I want to go to alaska to mine for gold, it's my favorite.",
+"Are you married? I am, my wife and I don't sleep in the same room, she snores!",
+"I love dogs! Never had a cat though."
+]
+},
+{
+"nome": "pt1",
+"passi": [
+"Olá! Você gosta de animais de estimação? Eu tenho 2 filhotes e um gato.",
+"Vou para uma faculdade comunitária local, quero ser enfermeira.",
+"Gostaria de ser voluntário no meu jardim comunitário local?",
+"É onde eu moro! Venha para o jardim! Eu amo o voluntariado lá!",
+"Isso é ótimo. Tornei-me vegana quando me mudei para cá..",
+"Fazemos fitness no jardim em que me voluntario. Mais uma vez, venha se juntar a nós!"
+],
+"en": [
+"Hi! Do you like pets? I have 2 puppies and a cat.",
+"I go to a local community college. I want to be a nurse..",
+"Would you like to volunteer at my local community garden?",
+"Thats where I live! Come to the garden! I love volunteering there!",
+"Thats great. I became a vegan when I moved here..",
+"We do fitness at the garden I volunteer at. Again, come join us!"
+]
+},
+{
+"nome": "pt2",
+"passi": [
+"Ey, é só um normal aluno do secundário.",
+"Estou a ver, vou para a faculdade e tenho uma boa educação.",
+"Eu não tenho um emprego, mas eu corro muito. Burgers depois de uma corrida são bons.",
+"Os fins-de-semana estão a ouvir música para mim.",
+"Bom! Preciso que fique são. Os pais não apoiam a escola. Trabalhadores de colarinho azul.",
+"O meu pai é trabalhador de aço, trabalha longas horas nas fábricas."
+],
+"en": [
+"Ey, just a normal straight edge highschooler here.",
+"I see, same! I'm going to college and have gotten straight a's. Hard though.",
+"I dont have a job but I run a lot. Burgers after a run are good.",
+"Weekends are just listening to music for me. Its like meditiation.",
+"Nice! I need it to stay sane. Parents dont support school. Blue collar workers.",
+"Aw, thats sad. My dads a steel worker. He works long hours in factories."
+]
+}
+]

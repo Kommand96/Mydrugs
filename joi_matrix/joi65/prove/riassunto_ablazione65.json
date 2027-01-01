@@ -1,0 +1,394 @@
+[
+ {
+  "conf": "autopercezione",
+  "errori": 0,
+  "risposte_diverse": 16,
+  "per_tipo": {
+   "libera": 16,
+   "sn": 0,
+   "qu": 0
+  },
+  "sn_giuste": 73.3,
+  "qu_giuste": 80.0,
+  "libere_con_parole_in_comune": 0.367,
+  "libere_nessun_materiale": 0.333,
+  "diff_energia": 0.0442,
+  "diff_tensione": 0.0126,
+  "diff_continuita": 0.0263,
+  "diff_norma": 0.2191,
+  "convergente": 0.992,
+  "sonni": 3,
+  "primo_turno_diverso": 11,
+  "esempi": [
+   {
+    "q": "Nel primo pomeriggio, vi fermano solo due treni come servizio scolastico.",
+    "base": "Presso questa stazione fermano solamente treni locali.",
+    "ablazione": "Esistono altri binari non utilizzati dal servizio viaggiatori, ma solo da treni merci."
+   },
+   {
+    "q": "Piovene è il nucleo più importante sia dal punto di vista storico che demografico.",
+    "base": "Dal punto di vista formativo risulta invece importante la verificabilità del software.",
+    "ablazione": "Dal punto di vista funzionale, si suppone che sia legata alla marcatura del territorio."
+   },
+   {
+    "q": "In ogni regione italiana ne è presente almeno uno.",
+    "base": "Inoltre ogni giocatore ne potrà costruire solo uno.",
+    "ablazione": "Ce ne fu almeno uno per ogni secolo che ne assunse l'identità."
+   }
+  ]
+ },
+ {
+  "conf": "base",
+  "errori": 0,
+  "risposte_diverse": 0,
+  "per_tipo": {
+   "libera": 0,
+   "sn": 0,
+   "qu": 0
+  },
+  "sn_giuste": 73.3,
+  "qu_giuste": 80.0,
+  "libere_con_parole_in_comune": 0.4,
+  "libere_nessun_materiale": 0.367,
+  "diff_energia": 0.0,
+  "diff_tensione": 0.0,
+  "diff_continuita": 0.0,
+  "diff_norma": 0.0,
+  "convergente": 1.0,
+  "sonni": 3,
+  "primo_turno_diverso": null,
+  "esempi": []
+ },
+ {
+  "conf": "base2",
+  "errori": 0,
+  "risposte_diverse": 0,
+  "per_tipo": {
+   "libera": 0,
+   "sn": 0,
+   "qu": 0
+  },
+  "sn_giuste": 73.3,
+  "qu_giuste": 80.0,
+  "libere_con_parole_in_comune": 0.4,
+  "libere_nessun_materiale": 0.367,
+  "diff_energia": 0.0,
+  "diff_tensione": 0.0,
+  "diff_continuita": 0.0,
+  "diff_norma": 0.0,
+  "convergente": 1.0,
+  "sonni": 3,
+  "primo_turno_diverso": null,
+  "esempi": []
+ },
+ {
+  "conf": "cancello_phi",
+  "errori": 0,
+  "risposte_diverse": 16,
+  "per_tipo": {
+   "libera": 16,
+   "sn": 0,
+   "qu": 0
+  },
+  "sn_giuste": 73.3,
+  "qu_giuste": 80.0,
+  "libere_con_parole_in_comune": 0.4,
+  "libere_nessun_materiale": 0.367,
+  "diff_energia": 0.076,
+  "diff_tensione": 0.0124,
+  "diff_continuita": 0.0086,
+  "diff_norma": 0.2161,
+  "convergente": 1.0,
+  "sonni": 3,
+  "primo_turno_diverso": 5,
+  "esempi": [
+   {
+    "q": "Spesso possono coesistere nello stesso caso più motivazioni simultaneamente.",
+    "base": "Non ho materiale pertinente per rispondere a questo.",
+    "ablazione": "Questo mi sembra nuovo rispetto a prima."
+   },
+   {
+    "q": "Nel primo pomeriggio, vi fermano solo due treni come servizio scolastico.",
+    "base": "Presso questa stazione fermano solamente treni locali.",
+    "ablazione": "Non ho ancora una risposta chiara per questo."
+   },
+   {
+    "q": "Piovene è il nucleo più importante sia dal punto di vista storico che demografico.",
+    "base": "Dal punto di vista formativo risulta invece importante la verificabilità del software.",
+    "ablazione": "Anche dal punto di vista economico, il governo aveva di fronte una crescente instabilità."
+   }
+  ]
+ },
+ {
+  "conf": "continuita",
+  "errori": 0,
+  "risposte_diverse": 0,
+  "per_tipo": {
+   "libera": 0,
+   "sn": 0,
+   "qu": 0
+  },
+  "sn_giuste": 73.3,
+  "qu_giuste": 80.0,
+  "libere_con_parole_in_comune": 0.4,
+  "libere_nessun_materiale": 0.367,
+  "diff_energia": 0.0,
+  "diff_tensione": 0.0,
+  "diff_continuita": 0.0372,
+  "diff_norma": 0.0,
+  "convergente": 1.0,
+  "sonni": 3,
+  "primo_turno_diverso": null,
+  "esempi": []
+ },
+ {
+  "conf": "controllo_1e6",
+  "errori": 0,
+  "risposte_diverse": 10,
+  "per_tipo": {
+   "libera": 10,
+   "sn": 0,
+   "qu": 0
+  },
+  "sn_giuste": 73.3,
+  "qu_giuste": 80.0,
+  "libere_con_parole_in_comune": 0.333,
+  "libere_nessun_materiale": 0.383,
+  "diff_energia": 0.0034,
+  "diff_tensione": 0.0028,
+  "diff_continuita": 0.0034,
+  "diff_norma": 0.0349,
+  "convergente": 1.0,
+  "sonni": 3,
+  "primo_turno_diverso": 81,
+  "esempi": [
+   {
+    "q": "Il museo è aperto in estate e le visite guidate sono offerte nel pomeriggio.",
+    "base": "Il museo offre regolarmente visite guidate anche dei giardini circostanti.",
+    "ablazione": "Lo stadio è aperto alle visite guidate."
+   },
+   {
+    "q": "In precedenza è stato anche pubblicato in tedesco e polacco.",
+    "base": "È stato tradotto in inglese, tedesco, francese, polacco, ungherese, svedese, turco.",
+    "ablazione": "Il libro è tradotto anche in inglese, tedesco, russo, coreano, polacco, portoghese e cinese."
+   },
+   {
+    "q": "Venne ottenuta apportando modifiche a una chiesa bizantina preesistente, durante la dominazione ottomana.",
+    "base": "In epoca bizantina il tempio venne trasformato in una chiesa cristiana.",
+    "ablazione": "Non ho materiale pertinente per rispondere a questo."
+   }
+  ]
+ },
+ {
+  "conf": "memoria_hrr",
+  "errori": 0,
+  "risposte_diverse": 19,
+  "per_tipo": {
+   "libera": 19,
+   "sn": 0,
+   "qu": 0
+  },
+  "sn_giuste": 73.3,
+  "qu_giuste": 80.0,
+  "libere_con_parole_in_comune": 0.383,
+  "libere_nessun_materiale": 0.35,
+  "diff_energia": 0.0096,
+  "diff_tensione": 0.0068,
+  "diff_continuita": 0.0099,
+  "diff_norma": 0.0903,
+  "convergente": 1.0,
+  "sonni": 3,
+  "primo_turno_diverso": 11,
+  "esempi": [
+   {
+    "q": "Nel primo pomeriggio, vi fermano solo due treni come servizio scolastico.",
+    "base": "Presso questa stazione fermano solamente treni locali.",
+    "ablazione": "Questo mi sembra nuovo rispetto a prima."
+   },
+   {
+    "q": "Piovene è il nucleo più importante sia dal punto di vista storico che demografico.",
+    "base": "Dal punto di vista formativo risulta invece importante la verificabilità del software.",
+    "ablazione": "La politica può essere lasciata da parte ampiamente dal mio punto di vista."
+   },
+   {
+    "q": "In ogni regione italiana ne è presente almeno uno.",
+    "base": "Inoltre ogni giocatore ne potrà costruire solo uno.",
+    "ablazione": "Ce ne fu almeno uno per ogni secolo che ne assunse l'identità."
+   }
+  ]
+ },
+ {
+  "conf": "modello_di_se",
+  "errori": 0,
+  "risposte_diverse": 17,
+  "per_tipo": {
+   "libera": 17,
+   "sn": 0,
+   "qu": 0
+  },
+  "sn_giuste": 73.3,
+  "qu_giuste": 80.0,
+  "libere_con_parole_in_comune": 0.35,
+  "libere_nessun_materiale": 0.35,
+  "diff_energia": 0.2905,
+  "diff_tensione": 0.0102,
+  "diff_continuita": 0.0267,
+  "diff_norma": 0.2378,
+  "convergente": 1.0,
+  "sonni": 3,
+  "primo_turno_diverso": 5,
+  "esempi": [
+   {
+    "q": "Spesso possono coesistere nello stesso caso più motivazioni simultaneamente.",
+    "base": "Non ho materiale pertinente per rispondere a questo.",
+    "ablazione": "Preferisco restare cauto su questo punto per ora."
+   },
+   {
+    "q": "Nel primo pomeriggio, vi fermano solo due treni come servizio scolastico.",
+    "base": "Presso questa stazione fermano solamente treni locali.",
+    "ablazione": "Non fermano treni e risulta dismessa."
+   },
+   {
+    "q": "Piovene è il nucleo più importante sia dal punto di vista storico che demografico.",
+    "base": "Dal punto di vista formativo risulta invece importante la verificabilità del software.",
+    "ablazione": "Dal punto di vista formale poi, elaborò la sua poesia fino al virtuosismo."
+   }
+  ]
+ },
+ {
+  "conf": "omeostasi",
+  "errori": 0,
+  "risposte_diverse": 8,
+  "per_tipo": {
+   "libera": 8,
+   "sn": 0,
+   "qu": 0
+  },
+  "sn_giuste": 73.3,
+  "qu_giuste": 80.0,
+  "libere_con_parole_in_comune": 0.4,
+  "libere_nessun_materiale": 0.383,
+  "diff_energia": 0.0777,
+  "diff_tensione": 0.0466,
+  "diff_continuita": 0.0116,
+  "diff_norma": 0.5734,
+  "convergente": 1.0,
+  "sonni": 3,
+  "primo_turno_diverso": 43,
+  "esempi": [
+   {
+    "q": "Sono qui di seguito elencati alcuni dei più noti giocatori internazionali del club.",
+    "base": "Alcuni di questi riferimenti sono elencati di seguito.",
+    "ablazione": "Alcuni sono elencati di seguito."
+   },
+   {
+    "q": "In trenta secondi furono sparati una trentina di colpi di pistola.",
+    "base": "Due uomini furono fucilati e undici colpi furono sparati.",
+    "ablazione": "Non ho ancora una risposta chiara per questo."
+   },
+   {
+    "q": "Il museo è aperto in estate e le visite guidate sono offerte nel pomeriggio.",
+    "base": "Il museo offre regolarmente visite guidate anche dei giardini circostanti.",
+    "ablazione": "Lo stadio è aperto alle visite guidate."
+   }
+  ]
+ },
+ {
+  "conf": "sonno",
+  "errori": 0,
+  "risposte_diverse": 0,
+  "per_tipo": {
+   "libera": 0,
+   "sn": 0,
+   "qu": 0
+  },
+  "sn_giuste": 73.3,
+  "qu_giuste": 80.0,
+  "libere_con_parole_in_comune": 0.4,
+  "libere_nessun_materiale": 0.367,
+  "diff_energia": 0.0,
+  "diff_tensione": 0.0,
+  "diff_continuita": 0.0,
+  "diff_norma": 0.0001,
+  "convergente": 1.0,
+  "sonni": 0,
+  "primo_turno_diverso": null,
+  "esempi": []
+ },
+ {
+  "conf": "sorpresa",
+  "errori": 0,
+  "risposte_diverse": 17,
+  "per_tipo": {
+   "libera": 17,
+   "sn": 0,
+   "qu": 0
+  },
+  "sn_giuste": 73.3,
+  "qu_giuste": 80.0,
+  "libere_con_parole_in_comune": 0.417,
+  "libere_nessun_materiale": 0.367,
+  "diff_energia": 0.0252,
+  "diff_tensione": 0.0033,
+  "diff_continuita": 0.0049,
+  "diff_norma": 0.0432,
+  "convergente": 1.0,
+  "sonni": 3,
+  "primo_turno_diverso": 11,
+  "esempi": [
+   {
+    "q": "Nel primo pomeriggio, vi fermano solo due treni come servizio scolastico.",
+    "base": "Presso questa stazione fermano solamente treni locali.",
+    "ablazione": "Fermano solo i treni locali."
+   },
+   {
+    "q": "Il programma è in formato ad alta definizione.",
+    "base": "Non ho materiale pertinente per rispondere a questo.",
+    "ablazione": "I colori riprodotti sono più luminosi, duraturi e ad alta definizione."
+   },
+   {
+    "q": "Piovene è il nucleo più importante sia dal punto di vista storico che demografico.",
+    "base": "Dal punto di vista formativo risulta invece importante la verificabilità del software.",
+    "ablazione": "Sono anni difficili anche dal punto di vista delle relazioni industriali."
+   }
+  ]
+ },
+ {
+  "conf": "tutti",
+  "errori": 0,
+  "risposte_diverse": 17,
+  "per_tipo": {
+   "libera": 17,
+   "sn": 0,
+   "qu": 0
+  },
+  "sn_giuste": 73.3,
+  "qu_giuste": 80.0,
+  "libere_con_parole_in_comune": 0.45,
+  "libere_nessun_materiale": 0.317,
+  "diff_energia": 0.2112,
+  "diff_tensione": 0.0518,
+  "diff_continuita": 0.0372,
+  "diff_norma": 0.8038,
+  "convergente": 1.0,
+  "sonni": 0,
+  "primo_turno_diverso": 5,
+  "esempi": [
+   {
+    "q": "Spesso possono coesistere nello stesso caso più motivazioni simultaneamente.",
+    "base": "Non ho materiale pertinente per rispondere a questo.",
+    "ablazione": "Non a caso queste tensioni alterne si possono constatare nello stile della chiesa."
+   },
+   {
+    "q": "Nel primo pomeriggio, vi fermano solo due treni come servizio scolastico.",
+    "base": "Presso questa stazione fermano solamente treni locali.",
+    "ablazione": "Alla stazione fermano tutti i treni regionali circolanti sulla linea."
+   },
+   {
+    "q": "Il programma è in formato ad alta definizione.",
+    "base": "Non ho materiale pertinente per rispondere a questo.",
+    "ablazione": "Vorrei restare su questo punto ancora un momento."
+   }
+  ]
+ }
+]

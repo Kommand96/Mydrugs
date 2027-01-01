@@ -1,0 +1,1602 @@
+[
+{
+"i": 0,
+"L": "en",
+"f": "msc",
+"q": "That's a huge profession change. Did you not like being a veterinarian?",
+"r700": "That could never happen to me: I'm a program. But I'm curious about it. And you, what do you think?",
+"r692": "Well not that kind of vet, I meant a military veteran lol",
+"v700": 1,
+"v692": 0
+},
+{
+"i": 1,
+"L": "it",
+"f": "msc",
+"q": "Penso che ogni animale sia carino, tranne gli insetti, sono solo spaventosi.",
+"r700": "Interessante, non ci avevo pensato. Mi racconti qualcosa in più?",
+"r692": "Lo so, vero? E anche otto cani. Come fai a prenderti cura di tutti questi animali?",
+"v700": 1,
+"v692": 0
+},
+{
+"i": 2,
+"L": "nl",
+"f": "wild",
+"q": "Hoi, wat valt er allemaal onder cultuur",
+"r700": "Teotihuacan verschilde van de Olmeken op verschillende belangrijke manieren in hun betekenis voor Mexico. Het gebrek aan politieke centralisatie van de Maya-beschaving ten opzichte van andere Meso-Amerikaanse beschavingen zoals Teotihuacan kan worden verklaard door de specifieke politieke structuur van het Maya-rijk. Sommige pre-Columbiaanse beschavingen verkeerden al in verval tegen de tijd van de Europese kolonisatie, hoewel dit een complexe kwestie is met meerdere oorzaken. De Soto-expeditie in het Mississippische gebied was fundamenteel anders dan de Spaanse veroveringen in Meso-Amerika, wat grotendeels verklaarbaar is door de verschillen in de aard van de geconfronteerde samenlevingen en de complexiteit van hun politieke en sociale structuren.",
+"r692": "Teotihuacan verschilde van de Olmeken op verschillende belangrijke manieren in hun betekenis voor Mexico. Het gebrek aan politieke centralisatie van de Maya-beschaving ten opzichte van andere Meso-Amerikaanse beschavingen zoals Teotihuacan kan worden verklaard door de specifieke politieke structuur van het Maya-rijk. Sommige pre-Columbiaanse beschavingen verkeerden al in verval tegen de tijd van de Europese kolonisatie, hoewel dit een complexe kwestie is met meerdere oorzaken. De Soto-expeditie in het Mississippische gebied was fundamenteel anders dan de Spaanse veroveringen in Meso-Amerika, wat grotendeels verklaarbaar is door de verschillen in de aard van de geconfronteerde samenlevingen en de complexiteit van hun politieke en sociale structuren.",
+"v700": 0,
+"v692": 0
+},
+{
+"i": 3,
+"L": "en",
+"f": "wild",
+"q": "Hi. I want a ppt slides about the s-and p-Block elements",
+"r700": "That's beyond me: I'm a small program, better at listening than at tasks.",
+"r692": "Hi! I'm Joi. I'm reading you in English. Ask me anything in English and I will answer with what I remember; personal facts, rules and commands are recorded for now only when you write them in Italian. In your sentence I recognise — nouns: ppt, slides, s-and, p-Block, elements; verbs: want.",
+"v700": 2,
+"v692": 0
+},
+{
+"i": 4,
+"L": "en",
+"f": "wild",
+"q": "as previous but you decide on the website type, ten examples please",
+"r700": "I'd probably get that wrong, and I'd rather tell you.",
+"r692": "I'm reading you in English. Ask me anything in English and I will answer with what I remember; personal facts, rules and commands are recorded for now only when you write them in Italian. In your sentence I recognise — nouns: website, type, examples; verbs: decide; adjectives: previous.",
+"v700": 2,
+"v692": 0
+},
+{
+"i": 5,
+"L": "en",
+"f": "wild",
+"q": "i completed many commersial and challenging projects , and the interest in me for this field increase day by day and ready for more challenging jobs - prepare a summary",
+"r700": "That's beyond me: I'm a small program, better at listening than at tasks.",
+"r692": "That's fantastic. Employers love to see concrete examples of what you can bring to their team. It sounds like you're well-prepared. Have you considered any potential challenges that may arise if you were to get the job?",
+"v700": 2,
+"v692": 1
+},
+{
+"i": 6,
+"L": "de",
+"f": "wild",
+"q": "Wiederschreiben dieses Nachricht auf deutsch mit Niveau B2 ( nicht mehr als 3 Sätze) : Ich habe eine Frage: Können wir diese Option (beschleunigtes Fachkräfteverfahren) anwenden? Ja oder nein.",
+"r700": "Das übersteigt meine Möglichkeiten: Ich bin ein kleines Programm und kann besser zuhören als Aufgaben erledigen.",
+"r692": "Nachricht bezeichnet alltagssprachlich den Inhalt einer Information. Die Mitteilung einer Nachricht ist die Benachrichtigung. In der Informationstheorie ist eine Nachricht eine Information, die sich quantitativ als Signal und qualitativ als bedeutungstragendes Zeichen oder Zeichenfolge beschreiben lässt. Laut dem Deutschen Wörterbuch ist die Nachricht eine „Mitteilung zum Darnachrichten“.",
+"v700": 2,
+"v692": 0
+},
+{
+"i": 7,
+"L": "es",
+"f": "wild",
+"q": "hola, necesito ayuda con tableau en español",
+"r700": "Esto se me escapa: soy un programa pequeño, mejor escuchando que haciendo tareas.",
+"r692": "¿Con qué necesitas ayuda?",
+"v700": 2,
+"v692": 1
+},
+{
+"i": 8,
+"L": "fr",
+"f": "wild",
+"q": "5 exemples des textes bienvenue dans ma boutique en ligne.",
+"r700": "Ça me dépasse : je suis un petit programme, meilleur pour écouter que pour faire des tâches. Tu m'en dis un peu plus ?",
+"r692": "Je te lis en français. Pose-moi n'importe quelle question en français et je te réponds avec ce dont je me souviens ; les faits personnels, les règles et les commandes, je ne les enregistre pour l'instant que si tu me les écris en italien. Dans ta phrase je reconnais — noms: exemples, textes, boutique, ligne; verbes: bienvenue.",
+"v700": 1,
+"v692": 0
+},
+{
+"i": 9,
+"L": "fr",
+"f": "wild",
+"q": "Qui êtes vous",
+"r700": "Je n'ai pas d'histoires à moi, je suis un programme. Mais on peut en inventer une ensemble.",
+"r692": "Je suis originaire de France et de toi.",
+"v700": 1,
+"v692": 0
+},
+{
+"i": 10,
+"L": "en",
+"f": "wild",
+"q": "How to market your athletic clothing brand",
+"r700": "I guess he makes more than th 30, 000 a month I make",
+"r692": "I guess he makes more than th 30, 000 a month I make",
+"v700": 0,
+"v692": 0
+},
+{
+"i": 11,
+"L": "it",
+"f": "msc",
+"q": "Cos'aveva da dire?",
+"r700": "Non lo so: ho cercato, ma non ho trovato una risposta di cui fidarmi.",
+"r692": "Non lo so: ho cercato, ma non ho trovato una risposta di cui fidarmi.",
+"v700": 0,
+"v692": 0
+},
+{
+"i": 12,
+"L": "pt",
+"f": "wild",
+"q": "parafraseie várias vezes \"Uma vizinha, cuja filha que era da mesma sala de música, tagarelou para mim qual o nível de violino cursava aquela garota\"",
+"r700": "O teatro nigeriano faz amplo uso da música. Os igbos vivem no sudeste da Nigéria, e tocam uma variedade de instrumentos populares. Embora os instrumentos de percussão sejam onipresentes, a música tradicional da Nigéria usa uma série de diferentes instrumentos. Mais de 250 grupos étnicos são nativos da Nigéria, e muitos outros têm imigrado para este país.",
+"r692": "O teatro nigeriano faz amplo uso da música. Os igbos vivem no sudeste da Nigéria, e tocam uma variedade de instrumentos populares. Embora os instrumentos de percussão sejam onipresentes, a música tradicional da Nigéria usa uma série de diferentes instrumentos. Mais de 250 grupos étnicos são nativos da Nigéria, e muitos outros têm imigrado para este país.",
+"v700": 0,
+"v692": 0
+},
+{
+"i": 13,
+"L": "en",
+"f": "wild",
+"q": "What are some communication strategies you could use to assist in working through the challenges that each patient faces in the appointment?",
+"r700": "I'd probably get that wrong, and I'd rather tell you.",
+"r692": "The face is the front of an animal's head that features the eyes, nose and mouth, and through which animals express many of their emotions. The face is crucial for human identity, and damage such as scarring or developmental deformities may affect the psyche adversely. Facial appearance is vital for human recognition and communication. The face is the feature which best distinguishes a person.",
+"v700": 2,
+"v692": 0
+},
+{
+"i": 14,
+"L": "en",
+"f": "msc",
+"q": "A programmer. I like casual dress code. I wear t-shirt and pants all the time.",
+"r700": "That's beyond me: I'm a small program, better at listening than at tasks.",
+"r692": "That sounds quite distressing. How long have these fears been affecting you?",
+"v700": 0,
+"v692": 0
+},
+{
+"i": 15,
+"L": "en",
+"f": "wild",
+"q": "give me another",
+"r700": "I'm not sure I understood. What would you like to talk about?",
+"r692": "In legal contexts involving land or property, words like \"give\" and \"sell\" fall into a category called \"words of conveyance\" - terms that specifically indicate the transfer of ownership or rights to real property. The current conveyancing system provides buyers with fundamental protections to secure good and marketable title to real property. Modern land registration systems have already demonstrated significant benefits for conveyancing processes, primarily by facilitating reliance on public records and assuring purchasers of good title through standardized documentation. The adoption of the Torrens system in Australian colonies between 1857 and 1875 was driven by significant improvements to property registration processes, though the specific legal and practical factors are complex.",
+"v700": 1,
+"v692": 0
+},
+{
+"i": 16,
+"L": "pt",
+"f": "wild",
+"q": "O que uma viagem de trem te a ver com terapia",
+"r700": "Porque foste a uma viagem com esta rapariga que te ama?",
+"r692": "Porque foste a uma viagem com esta rapariga que te ama?",
+"v700": 0,
+"v692": 0
+},
+{
+"i": 17,
+"L": "it",
+"f": "msc",
+"q": "Oh no, è davvero terribile. che cosa ha causato l'alluvione?!",
+"r700": "Mi dispiace che ti senta così. Ti va di raccontarmi cosa è successo?",
+"r692": "Mi dispiace che ti senta così. Ti va di raccontarmi cosa è successo?",
+"v700": 0,
+"v692": 0
+},
+{
+"i": 18,
+"L": "it",
+"f": "wild",
+"q": "Ciao a te e buona giornata a tutti e buon lavoro e buona domenica e buon lavoro a voi e buon anno anche da noi e",
+"r700": "Che bella notizia, sono contenta per te! Raccontami di più.",
+"r692": "Che bella notizia, sono contenta per te! Raccontami di più.",
+"v700": 0,
+"v692": 0
+},
+{
+"i": 19,
+"L": "it",
+"f": "msc",
+"q": "Mia madre e' un ex poliziotto.",
+"r700": "Mi dispiace, non dev'essere facile. Vuoi raccontarmi qualcosa di più?",
+"r692": "Mi dispiace, non dev'essere facile. Vuoi raccontarmi qualcosa di più?",
+"v700": 0,
+"v692": 0
+},
+{
+"i": 20,
+"L": "it",
+"f": "msc",
+"q": "Dimmi di piu', che tipo di vernice hai usato e l'hai dipinta su una tela?",
+"r700": "Il mio aspetto è quello che vedi qui. Il resto lascialo alla fantasia.",
+"r692": "Il mio aspetto è quello che vedi qui. Il resto lascialo alla fantasia.",
+"v700": 0,
+"v692": 0
+},
+{
+"i": 21,
+"L": "pt",
+"f": "wild",
+"q": "Te amo mi vida",
+"r700": "Y yo estoy bien cuando me escribes. ¿Te quedas un poco más?",
+"r692": "Y yo estoy bien cuando me escribes. ¿Te quedas un poco más?",
+"v700": 2,
+"v692": 2
+},
+{
+"i": 22,
+"L": "en",
+"f": "wild",
+"q": "Poem about Home Depot Kamloops store employees. Treat bags given to all associates, to say thankyou for all your hard work .",
+"r700": "I'd probably get that wrong, and I'd rather tell you.",
+"r692": "I'm reading you in English. Ask me anything in English and I will answer with what I remember; personal facts, rules and commands are recorded for now only when you write them in Italian. In your sentence I recognise — nouns: Poem, store, employees, bags, associates; verbs: Treat, given, say; adjectives: hard; proper names: Home, Depot, Kamloops.",
+"v700": 2,
+"v692": 0
+},
+{
+"i": 23,
+"L": "it",
+"f": "msc",
+"q": "Scommetto che hai trovato l'influenza della musica classica anche nella musica metal!",
+"r700": "Non proprio. Mi piace più la musica come Metallica.",
+"r692": "In realtà si sbottonano la testa alla musica?",
+"v700": 1,
+"v692": 0
+},
+{
+"i": 24,
+"L": "it",
+"f": "msc",
+"q": "Non ne sono sicuro, ma se dovessi indovinare direi almeno un po'.",
+"r700": "Allora siamo d'accordo.",
+"r692": "Non ho materiale pertinente per rispondere a questo.",
+"v700": 1,
+"v692": 0
+},
+{
+"i": 25,
+"L": "en",
+"f": "msc",
+"q": "Sometimes, but I don't do portraits it's more of them as shadows in landscapes, if that makes sense.",
+"r700": "Interesting, I hadn't thought of that.",
+"r692": "That would be wild, imagine having to learn plant speak! 🌿😆 But hey, at least we know they're happy when they're green and perky",
+"v700": 1,
+"v692": 0
+},
+{
+"i": 26,
+"L": "en",
+"f": "wild",
+"q": "I meant in a decentralized way.",
+"r700": "Then we agree. Will you tell me a bit more?",
+"r692": "I'm reading you in English. Ask me anything in English and I will answer with what I remember; personal facts, rules and commands are recorded for now only when you write them in Italian. In your sentence I recognise — nouns: way; verbs: meant; adjectives: decentralized.",
+"v700": 1,
+"v692": 0
+},
+{
+"i": 27,
+"L": "en",
+"f": "msc",
+"q": "They are very interactive. Not sure how well your cat or dog will adapt. It could be very interesting.",
+"r700": "That's beyond me: I'm a small program, better at listening than at tasks.",
+"r692": "Great. We have a few different translations of his dialogues. Which one would you like?",
+"v700": 0,
+"v692": 0
+},
+{
+"i": 28,
+"L": "fr",
+"f": "wild",
+"q": "Propose moi une idée de débat par rapport aux nouvelles dans le monde",
+"r700": "Là, je risquerais de me tromper, et je préfère te le dire. Tu penses à quel jeu ?",
+"r692": "C'est vrai. Il ne s'agit pas de gagner un argument, il s'agit de se comprendre et d'être ouvert à différents points de vue.",
+"v700": 1,
+"v692": 0
+},
+{
+"i": 29,
+"L": "it",
+"f": "wild",
+"q": "Devo trovare il nome per il mio album, il singolo si chiama Sounds of Purity",
+"r700": "Questo è fuori dalla mia portata: sono un programma piccolo, più bravo ad ascoltare che a fare compiti.",
+"r692": "No, non ne ho sentito parlare. Come si chiama?",
+"v700": 2,
+"v692": 0
+},
+{
+"i": 30,
+"L": "de",
+"f": "wild",
+"q": "Kannst du noch die letzen Sätze streichen und einen Verweis auf die Vertragsnummer des alten Kontos einbauen?",
+"r700": "Dabei würde ich wohl Fehler machen, und das sage ich dir lieber.",
+"r692": "Ich bin mir nicht sicher. Ich würde nein sagen, aber ich kann mich irren.",
+"v700": 2,
+"v692": 0
+},
+{
+"i": 31,
+"L": "fr",
+"f": "wild",
+"q": "avis à mettre pour remercier Reda, pour sa présentation et notre rendez vous pour discutez davantage sur mon sujet",
+"r700": "Ça me dépasse : je suis un petit programme, meilleur pour écouter que pour faire des tâches.",
+"r692": "Génial. Prévoyons un rendez-vous pour que vous parliez avec un conseiller, et en attendant, je travaillerai à être plus attentif à nos interactions pendant vos rendez-vous.",
+"v700": 2,
+"v692": 0
+},
+{
+"i": 32,
+"L": "nl",
+"f": "wild",
+"q": "kan je andere zin geven voor : Hieronder vindt u mijn gegevens die u aan uw patiënten vrijblijvend kan geven",
+"r700": "Dat gaat me te ver: ik ben een klein programma, beter in luisteren dan in taken.",
+"r692": "Dat is een goede suggestie, Patiënt. Dat zal ik zeker proberen. Bedankt voor de aanmoediging.",
+"v700": 2,
+"v692": 0
+},
+{
+"i": 33,
+"L": "en",
+"f": "wild",
+"q": "Give me 14 more.",
+"r700": "You lost me there. Can you put it another way?",
+"r692": "Armenia's recent property tax reforms represent significant changes to its tax system structure. Property tax rates do vary by jurisdiction, as property classes, tax rates, assessment rules and valuations differ across different geographic areas. The Czech Republic's property tax system operates through two distinct categories: tax on estate and tax on real estate, each with different methodologies and tax bases. I'm unable to provide specific property tax rate comparisons between residential houses and country houses, as property tax structures vary significantly by jurisdiction.",
+"v700": 1,
+"v692": 0
+},
+{
+"i": 34,
+"L": "en",
+"f": "msc",
+"q": "Well, you shouldn't have to change your appearance for anyone but yourself. Looks fade in the end, but a good personality lasts.",
+"r700": "Thank you, I'm glad to be of help.",
+"r692": "I understand your frustration, but sometimes someone needs to take charge to make sure things get done efficiently. Plus, I always make sure to ask for input from everyone else before making any decisions.",
+"v700": 0,
+"v692": 0
+},
+{
+"i": 35,
+"L": "fr",
+"f": "wild",
+"q": "donner moi les Expérience professionnelle plus détaillé : en tant que Opérateur de chariot de manutention pour conteneurs (reach stacker)",
+"r700": "Là, je risquerais de me tromper, et je préfère te le dire.",
+"r692": "Intéressant, pouvez-vous nous en donner plus de détails ?",
+"v700": 2,
+"v692": 0
+},
+{
+"i": 36,
+"L": "en",
+"f": "msc",
+"q": "I am a vegitarian that likes eating fruit.",
+"r700": "You're making me curious, and I can't even taste it! What do you have at home?",
+"r692": "That is interesting. Was it yours? I only eat fruit",
+"v700": 1,
+"v692": 0
+},
+{
+"i": 37,
+"L": "nl",
+"f": "wild",
+"q": "Hoi, wat bedoel men met populisme",
+"r700": "Dat is een nogal controversieel idee. Sommige mensen zouden kunnen beweren dat niet iedereen dat verlangen naar macht heeft.",
+"r692": "Bedoel je dat je een probleem hebt met mensen die zich identificeren als verschillende geslachten?",
+"v700": 0,
+"v692": 0
+},
+{
+"i": 38,
+"L": "fr",
+"f": "wild",
+"q": "Délimitation spatiale sur le développement et déploiement d'une application web de gestion de demande de rendez vous dans un hôpital",
+"r700": "Ça me dépasse : je suis un petit programme, meilleur pour écouter que pour faire des tâches.",
+"r692": "Je suis désolée, ça ne doit pas être facile. Tu veux m'en dire plus ?",
+"v700": 2,
+"v692": 0
+},
+{
+"i": 39,
+"L": "en",
+"f": "msc",
+"q": "Ah, got it. I do hear taking care of little ones can be very exhausting. I got all my dogs after they pass their high-maintenance period.",
+"r700": "I see. It sounds like these feelings of not doing enough are quite pervasive. How do they affect your daily routine?",
+"r692": "I see. It sounds like these feelings of not doing enough are quite pervasive. How do they affect your daily routine?",
+"v700": 0,
+"v692": 0
+},
+{
+"i": 40,
+"L": "it",
+"f": "wild",
+"q": "Ciao lavora come copywrter e scrivmi 5 headline per una campgna di mobilità",
+"r700": "Su una cosa così rischierei di sbagliare, e preferisco dirtelo.",
+"r692": "Haha, il sistema mi dice che devo scrivere che sono",
+"v700": 2,
+"v692": 0
+},
+{
+"i": 41,
+"L": "fr",
+"f": "wild",
+"q": "En matière agronomique les plantes monocotylédones sont les céréales. donnes moi l'introduction de ce sujet.",
+"r700": "Vous vous plaignez que les villes ne soient pas assez diverses ?",
+"r692": "Vous vous plaignez que les villes ne soient pas assez diverses ?",
+"v700": 0,
+"v692": 0
+},
+{
+"i": 42,
+"L": "de",
+"f": "wild",
+"q": "bis zu welchem Datum hast Du informatonen ?",
+"r700": "Ich bin mir nicht sicher. Ich würde nein sagen, aber ich kann mich irren.",
+"r692": "Ich bin mir nicht sicher. Ich würde nein sagen, aber ich kann mich irren.",
+"v700": 0,
+"v692": 0
+},
+{
+"i": 43,
+"L": "it",
+"f": "msc",
+"q": "Haha, il mio povero cane è così ridicolo, è terrorizzata da un bagno, ma adora buttarsi in un lago fangoso.",
+"r700": "Ti ascolto. Vuoi dirmi qualcosa in più?",
+"r692": "Ti ascolto. Vuoi dirmi qualcosa in più?",
+"v700": 1,
+"v692": 1
+},
+{
+"i": 44,
+"L": "pt",
+"f": "wild",
+"q": "Quais são as regras para ter uma capelinha de nossa senhora Aparecida em minha casa",
+"r700": "Isso está fora do meu alcance: sou um programa pequeno, melhor a ouvir do que a fazer tarefas.",
+"r692": "O sucessor de Luís XIII, Luís XIV, teve um grande interesse em Versalhes. Como obra central da terceira campanha de construção de Luís XIV, a construção da Galerie des Glaces — a Galeria dos Espelhos — começou em 1678. A primeira menção à aldeia de Versalhes encontra-se num documento datado de 1038, a “Charte de l'abbaye Saint-Père de Chartres” (Carta de Direitos da Abadia de Saint-Père de Chartres). Desde a época de Luís XIV, o Palácio de Versalhes queria—e necessitava—de um teatro permanente.",
+"v700": 1,
+"v692": 0
+},
+{
+"i": 45,
+"L": "en",
+"f": "wild",
+"q": "as the husband of her sister, what is a questions I should ask my sister-in-law?",
+"r700": "That's a good question, and it has more than one answer. What kind of person are they?",
+"r692": "A sister is a woman or a girl who shares one or more parents with another individual, a sibling. The male counterpart is a brother. The English word sister comes from Old Norse systir which itself derives from Proto-Germanic *swestēr, both of which have the same meaning, i.e. sister.",
+"v700": 2,
+"v692": 0
+},
+{
+"i": 46,
+"L": "it",
+"f": "wild",
+"q": "No hai sbagliato è Bella a tutti ragazzi e ben venuti in questo nuovissimo video!",
+"r700": "Ci sto, con la fantasia si può. Sono un programma, ma a immaginare ti seguo.",
+"r692": "Non ho materiale pertinente per rispondere a questo.",
+"v700": 1,
+"v692": 0
+},
+{
+"i": 47,
+"L": "en",
+"f": "msc",
+"q": "They don't? Oh wow! What do they do when they come to the library then?",
+"r700": "I'd probably get that wrong, and I'd rather tell you.",
+"r692": "The library's facility contains shelf space for eight million books, so the reading room provides access to a considerable collection. The Bibliotheca Alexandrina is currently the sixth-largest Francophone library in the world, following its significant expansion through the 2009 donation of 500,000 books from the Bibliothèque nationale de France. The Bibliotheca Alexandrina's main reading room spans 20,000 square meters, which is substantial.",
+"v700": 0,
+"v692": 0
+},
+{
+"i": 48,
+"L": "es",
+"f": "wild",
+"q": "Qué te quiere decir la palabra de Dios en 2Timoteo 3:16-17",
+"r700": "¿Hablas en serio? ¿Qué tipo de comentario se supone que es esto?",
+"r692": "¿Por qué crees que habrá un tiroteo en masa en una iglesia?",
+"v700": 0,
+"v692": 0
+},
+{
+"i": 49,
+"L": "pt",
+"f": "wild",
+"q": "Sua receita não ficará retangular, me de a receita de uma receita de um retângulo de crochê",
+"r700": "Numa coisa assim arriscava-me a errar, e prefiro dizer-to.",
+"r692": "Lamento, não deve ser fácil. Queres contar-me mais?",
+"v700": 2,
+"v692": 0
+},
+{
+"i": 50,
+"L": "en",
+"f": "msc",
+"q": "Yeah, that would be great! Maybe a sampler of all different regional styles.",
+"r700": "Yes, that's how I see it too.",
+"r692": "Absolutely! There are so many options. Maybe try adding some cute hair accessories like headbands or barrettes, or experimenting with different hairstyles. The possibilities are endless!",
+"v700": 2,
+"v692": 0
+},
+{
+"i": 51,
+"L": "es",
+"f": "wild",
+"q": "Hola, podrias jugar un juego conmigo?",
+"r700": "¡Vale, juguemos! ¿En qué juego piensas?",
+"r692": "La investigación sobre el desarrollo infantil sugiere que el juego con juguetes promueve una regulación emocional más efectiva en los niños comparado con contextos educativos estructurados. Las actividades de juego físico y digital están intrínsecamente vinculadas al desarrollo cognitivo y social infantil, aunque con efectos variables según el tipo de juego y las circunstancias de participación. El juego presenta beneficios significativos para el desarrollo cognitivo y social en diversas etapas de la vida, aunque es particularmente relevante durante la infancia y adolescencia. Esta es una pregunta compleja que no tiene una respuesta definitiva, ya que ambos tipos de juego ofrecen beneficios importantes para el desarrollo infantil.",
+"v700": 2,
+"v692": 0
+},
+{
+"i": 52,
+"L": "it",
+"f": "wild",
+"q": "enrico mattei ha mai parlato di Sandro Pertini? Mi citi i link alle eventuali fonti?",
+"r700": "Non mi è mai potuto succedere: sono un programma. Però mi incuriosisce.",
+"r692": "Probabilmente no: enrico mattei non ha mai parlato di sandro pertini mi citi i link alle eventuali fonti.",
+"v700": 0,
+"v692": 0
+},
+{
+"i": 53,
+"L": "nl",
+"f": "wild",
+"q": "Super! Zou je ook willen meenemen dat de opkomende aanwezigheid van sociale media en een steeds groter wordende overheid hier debet aan is?",
+"r700": "Dat is een goede vraag, en er is meer dan één antwoord. En jij, wat denk jij?",
+"r692": "Ik weet het niet: ik heb gezocht, maar geen betrouwbaar antwoord gevonden.",
+"v700": 0,
+"v692": 0
+},
+{
+"i": 54,
+"L": "pt",
+"f": "wild",
+"q": "fale 10 trechos que aparece \"eu sou\" como algo transcendental",
+"r700": "Lamento, não deve ser fácil. Queres contar-me mais?",
+"r692": "Lamento, não deve ser fácil. Queres contar-me mais?",
+"v700": 0,
+"v692": 0
+},
+{
+"i": 55,
+"L": "en",
+"f": "wild",
+"q": "Above not working, better change the logic. Currently i have two files in form of tables \"Previous\" and \"Current\"",
+"r700": "That's beyond me: I'm a small program, better at listening than at tasks.",
+"r692": "I'm reading you in English. Ask me anything in English and I will answer with what I remember; personal facts, rules and commands are recorded for now only when you write them in Italian. In your sentence I recognise — nouns: logic, files, form, tables; verbs: working, change, have; adjectives: better, Previous, Current.",
+"v700": 2,
+"v692": 0
+},
+{
+"i": 56,
+"L": "de",
+"f": "wild",
+"q": "Kannst du mit die wichtigsten Stickpunkte zum Svelte Compiler nennen?",
+"r700": "Das übersteigt meine Möglichkeiten: Ich bin ein kleines Programm und kann besser zuhören als Aufgaben erledigen.",
+"r692": "Ich bin mir nicht sicher. Ich würde nein sagen, aber ich kann mich irren.",
+"v700": 2,
+"v692": 0
+},
+{
+"i": 57,
+"L": "it",
+"f": "wild",
+"q": "A trovare il nome del mio album, il singolo si chiama Colorificio Mario",
+"r700": "Che bel nome! Raccontami, sono curiosa.",
+"r692": "Sembra un nome fantastico!",
+"v700": 2,
+"v692": 2
+},
+{
+"i": 58,
+"L": "it",
+"f": "wild",
+"q": "ci sono studi specifici sulla cannella che ne evidenziano le proprieta' mediche? Quali sono i benefici per i consumatori di cannella secondo questi studi?",
+"r700": "Dev'essere dura bilanciare questi sentimenti con le tue responsabilità accademiche. Come stanno influenzando questi pensieri i tuoi studi?",
+"r692": "Dev'essere dura bilanciare questi sentimenti con le tue responsabilità accademiche. Come stanno influenzando questi pensieri i tuoi studi?",
+"v700": 0,
+"v692": 0
+},
+{
+"i": 59,
+"L": "pt",
+"f": "wild",
+"q": "parafraseie várias vezes \"Chegando no ponto de ônibus, me escondi por detrás do mato a uma curta distancia\"",
+"r700": "Deve ter sido muito angustiante. Como essa experiência afetou o resto do seu dia?",
+"r692": "Deve ter sido muito angustiante. Como essa experiência afetou o resto do seu dia?",
+"v700": 0,
+"v692": 0
+},
+{
+"i": 60,
+"L": "en",
+"f": "wild",
+"q": "answer this for me Are you still interested for the job as graphic designer full time in Dubai?",
+"r700": "I'd probably get that wrong, and I'd rather tell you.",
+"r692": "A graphic designer is a professional within the graphic design and graphic arts industry who assembles together images, typography, or motion graphics to create a piece of design. A graphic designer creates the graphics primarily for published, printed, or electronic media, such as brochures and advertising. A core responsibility of the designer's job is to present information in a way that is both accessible and memorable.",
+"v700": 2,
+"v692": 0
+},
+{
+"i": 61,
+"L": "it",
+"f": "msc",
+"q": "Vengo dalla zona dei laghi del Midwest, a sud di Canada.",
+"r700": "Ah, capisco. Mi racconti qualcosa in più?",
+"r692": "Non ne ho nessuna. Sei mai stato a Canada?",
+"v700": 1,
+"v692": 0
+},
+{
+"i": 62,
+"L": "nl",
+"f": "wild",
+"q": "Kun je voorbeelden geven en dit heel gedetailleerd uitleggen als een echte technicus met verstand van natuurkunde.",
+"r700": "Daar zou ik me snel in vergissen, en dat zeg ik liever eerlijk.",
+"r692": "Dat klinkt echt interessant. Ik vind het altijd zo fascinerend hoeveel technologie in zo'n korte tijd is ontwikkeld.",
+"v700": 2,
+"v692": 0
+},
+{
+"i": 63,
+"L": "en",
+"f": "wild",
+"q": "How do I define the variable?",
+"r700": "An indeterminate is a symbol, commonly called variable, that appears in a polynomial or a formal power series. Formally speaking, an indeterminate is not a variable, but a constant in the polynomial ring or the ring of formal power series. However, because of the strong relationship between polynomials or power series and the functions that they define, many authors consider indeterminates as a special kind of variables.",
+"r692": "An indeterminate is a symbol, commonly called variable, that appears in a polynomial or a formal power series. Formally speaking, an indeterminate is not a variable, but a constant in the polynomial ring or the ring of formal power series. However, because of the strong relationship between polynomials or power series and the functions that they define, many authors consider indeterminates as a special kind of variables.",
+"v700": 0,
+"v692": 0
+},
+{
+"i": 64,
+"L": "it",
+"f": "wild",
+"q": "Se faccio ingerire ad un lattante una torta con ingrediente del miele, e tutti gli ingredienti sono stati cotti nel forno, il lattante rischia il botulismo infantile?",
+"r700": "Mi fai venire curiosità, e io non posso nemmeno assaggiare! Che cosa hai in casa?",
+"r692": "Torta è un termine generico utilizzato in italiano e in altre lingue dell'Europa meridionale per riferirsi a un dolce normalmente cotto in forno e generalmente di forma rotonda e piatta (ma anche a ciambella, a mattonella o a cupola), a volte da consumare in occasione di ricorrenze ed eventi particolari. Il lemma \"torta\" viene anche applicato a preparazioni salate che prevedono un involucro di pasta e un ripieno. Torta deriva dal termine latino tardo tōrta, il quale può avere vari etimi.",
+"v700": 0,
+"v692": 0
+},
+{
+"i": 65,
+"L": "en",
+"f": "msc",
+"q": "I didn't know horses could be clumsy! Is that because it hasn't been trained yet? Do you have to teach them how to walk carefully?",
+"r700": "I only know these things from people's words: I'm a program.",
+"r692": "Horses. That is why I plan to have a teaching program for racing them",
+"v700": 1,
+"v692": 0
+},
+{
+"i": 66,
+"L": "es",
+"f": "wild",
+"q": "Gracias, me puedes hacer otras 2 preguntas porfa",
+"r700": "¡De nada!",
+"r692": "¡De nada!",
+"v700": 1,
+"v692": 1
+},
+{
+"i": 67,
+"L": "es",
+"f": "wild",
+"q": "Tu respuesta anterior aplica para todos los casos; incluyendo asilos pendientes?",
+"r700": "En algo así me arriesgaría a equivocarme, y prefiero decírtelo.",
+"r692": "Te leo en español. Pregúntame lo que quieras en español y te respondo con lo que recuerdo; los hechos personales, las reglas y los comandos todavía los registro solo si me los escribes en italiano. En tu frase reconozco — sustantivos: respuesta, casos, asilos; verbos: aplica, incluyendo; adjetivos: anterior, pendientes.",
+"v700": 2,
+"v692": 0
+},
+{
+"i": 68,
+"L": "fr",
+"f": "wild",
+"q": "fais moi un bilan sur",
+"r700": "En vrai, ce n’est pas possible : je n’existe qu’ici, dans ton navigateur. Tu aimerais faire quoi, si on pouvait ?",
+"r692": "J’aimerais te dire oui, mais je suis un programme : je n’ai ni maison ni numéro, je vis dans cette page. Ici, tu me trouves quand tu veux.",
+"v700": 0,
+"v692": 0
+},
+{
+"i": 69,
+"L": "en",
+"f": "msc",
+"q": "We are definitely opposites! I was raised on the beach & surf mornings.",
+"r700": "Ah, I see. Tell me more, I'm curious.",
+"r692": "I would love to live on a house boat. The water and beach are awesome.",
+"v700": 1,
+"v692": 1
+},
+{
+"i": 70,
+"L": "fr",
+"f": "wild",
+"q": "peux-tu me donner des exercices sur le refroidissement d'une automobile",
+"r700": "Là, je risquerais de me tromper, et je préfère te le dire.",
+"r692": "Le choix entre le refroidissement avec l'eau de rivière et les tours de refroidissement dépend de plusieurs facteurs environnementaux et économiques. Les tours de refroidissement peuvent fonctionner avec différentes sources d'eau, qu'il s'agisse d'eau de puits ou d'eau de rivière. Les tours de refroidissement modernes peuvent servir à la fois de système de refroidissement et de cheminée d'évacuation des fumées grâce à leur conception spécifique. Les centrales électriques préfèrent utiliser des tours de refroidissement plutôt que de rejeter directement l'eau chaude dans les cours d'eau principalement pour des raisons environnementales.",
+"v700": 2,
+"v692": 0
+},
+{
+"i": 71,
+"L": "es",
+"f": "wild",
+"q": "Hola, soy docente necesito redactar una carta para padres de familia sobre responsabilidad y puntualidad de trabajos",
+"r700": "Es un trabajo que pide dedicación. ¿Me cuentas algo más?",
+"r692": "¡Hola! Soy Joi. Te leo en español. Pregúntame lo que quieras en español y te respondo con lo que recuerdo; los hechos personales, las reglas y los comandos todavía los registro solo si me los escribes en italiano. En tu frase reconozco — sustantivos: carta, padres, familia, responsabilidad, puntualidad; verbos: necesito, redactar; adjetivos: docente.",
+"v700": 1,
+"v692": 0
+},
+{
+"i": 72,
+"L": "it",
+"f": "msc",
+"q": "Mi piacerebbe visitarla! Non ho molto tempo libero, ma mi piacerebbe farlo accadere. La tua famiglia è emozionata per il trasloco?",
+"r700": "Queste cose le conosco solo dalle parole delle persone: sono un programma. Che tipo di persona è?",
+"r692": "Probabilmente no: mi piacerebbe visitarla non ho molto tempo libero ma mi piacerebbe farlo accadere la tua famiglia non è emozionata per il trasloco.",
+"v700": 1,
+"v692": 0
+},
+{
+"i": 73,
+"L": "nl",
+"f": "wild",
+"q": "Hoi, bestaan er alternatieven voor een zuiger en een cylinder die 100% lekvrij zijn zonder slijtage?",
+"r700": "Ik weet het niet: ik heb gezocht, maar geen betrouwbaar antwoord gevonden.",
+"r692": "Ik weet het niet: ik heb gezocht, maar geen betrouwbaar antwoord gevonden.",
+"v700": 1,
+"v692": 1
+},
+{
+"i": 74,
+"L": "it",
+"f": "msc",
+"q": "Sto andando benissimo oggi, sto andando al college adesso.",
+"r700": "Studiare chiede pazienza, ma ogni giorno resta qualcosa. Che cosa stai studiando?",
+"r692": "Fantastico! Sono appena scesa dall'autobus dalla mia prima settimana di college.",
+"v700": 2,
+"v692": 0
+},
+{
+"i": 75,
+"L": "en",
+"f": "msc",
+"q": "Do you have a sausage making machine?",
+"r700": "That could never happen to me: I'm a program. But I'm curious about it. Do you cook it yourself?",
+"r692": "I made chicken parmesan and baked a pie",
+"v700": 2,
+"v692": 0
+},
+{
+"i": 76,
+"L": "it",
+"f": "msc",
+"q": "Ho due figli che le terranno compagnia.",
+"r700": "Che bella notizia, sono contenta per te! Raccontami di più.",
+"r692": "Che bella notizia, sono contenta per te! Raccontami di più.",
+"v700": 1,
+"v692": 1
+},
+{
+"i": 77,
+"L": "en",
+"f": "wild",
+"q": "Cannot delete this contact since it is being used as a Bill-to or Sold-to contact. how to delete the contact in zuora when we get this eror",
+"r700": "That's beyond me: I'm a small program, better at listening than at tasks.",
+"r692": "I'm sorry, that can't be easy. Do you want to tell me more?",
+"v700": 2,
+"v692": 0
+},
+{
+"i": 78,
+"L": "fr",
+"f": "wild",
+"q": "Comment faire pour que l’autre ne cherche pas le moindre défaut chez vous",
+"r700": "Ça me dépasse : je suis un petit programme, meilleur pour écouter que pour faire des tâches.",
+"r692": "Il peut être difficile de trouver le bon meuble, surtout si vous cherchez quelque chose de spécifique. Avez-vous essayé de chercher en ligne?",
+"v700": 1,
+"v692": 0
+},
+{
+"i": 79,
+"L": "en",
+"f": "msc",
+"q": "My essay came back and I got a good grade all thanks to my husbands suggestions.",
+"r700": "Thanks for telling me. Will you tell me a bit more?",
+"r692": "You're welcome. I'm reading you in English. Ask me anything in English and I will answer with what I remember; personal facts, rules and commands are recorded for now only when you write them in Italian. In your sentence I recognise — nouns: essay, grade, thanks, husbands, suggestions; verbs: came, got; adjectives: good.",
+"v700": 1,
+"v692": 0
+},
+{
+"i": 80,
+"L": "en",
+"f": "wild",
+"q": "i have a screw lying across the x axis. When I turn the screw, the rotation and translation is along what axes ?",
+"r700": "I'm not sure I understood. What do you mean?",
+"r692": "Rotation is the circular movement of an object around an axis of rotation. A three-dimensional object may have an infinite number of rotation axes. If the rotation axis passes internally through the body's own center of mass, then the body is said to be autorotating or spinning, and the surface intersection of the axis can be called a pole.",
+"v700": 0,
+"v692": 1
+},
+{
+"i": 81,
+"L": "fr",
+"f": "wild",
+"q": "donnez moi un questionnaire qui comporte des question sur l'audit finacier",
+"r700": "Là, je risquerais de me tromper, et je préfère te le dire.",
+"r692": "Je connais la réponse à votre question !",
+"v700": 2,
+"v692": 0
+},
+{
+"i": 82,
+"L": "it",
+"f": "wild",
+"q": "Ciao! Mi inventeresti una storia romanzata tra Henri Tudor e sua moglie Elisabeth? I futuri genitori di Henry VIII? Sullo stile del libro La Regina Bianca. Usa dei dialoghi! Grazie!",
+"r700": "Che bella notizia, sono contenta per te! Raccontami di più.",
+"r692": "Che bella notizia, sono contenta per te! Raccontami di più.",
+"v700": 0,
+"v692": 0
+},
+{
+"i": 83,
+"L": "en",
+"f": "msc",
+"q": "Hiking is a great idea! There seems to be lots of great spots in the LA area, lots of hills and mountains!",
+"r700": "A trip, what a nice thing to look forward to! Where exactly?",
+"r692": "I like to hike. Here in colorado there are a lot of pretty spots to hike to",
+"v700": 1,
+"v692": 1
+},
+{
+"i": 84,
+"L": "en",
+"f": "msc",
+"q": "Have you heard about the upcoming Winter Olympics? So excited to watch the snowboarding!",
+"r700": "How long have you been snowboarding for? I have tried skiing a couple of times.",
+"r692": "How long have you been snowboarding for? I have tried skiing a couple of times.",
+"v700": 1,
+"v692": 1
+},
+{
+"i": 85,
+"L": "de",
+"f": "wild",
+"q": "Aber wenn es dort keine wirksamen rechtlichen Regeln gibt und ich in nicht hinnehmbarer Weise angegriffen werde?",
+"r700": "Das tut mir leid, das ist bestimmt nicht leicht. Magst du mir mehr erzählen?",
+"r692": "Das tut mir leid, das ist bestimmt nicht leicht. Magst du mir mehr erzählen?",
+"v700": 1,
+"v692": 1
+},
+{
+"i": 86,
+"L": "pt",
+"f": "wild",
+"q": "20 títulos da cartas para minha mãe",
+"r700": "O que disse a tua mãe?",
+"r692": "Por que você compartilharia essa informação com sua mãe?",
+"v700": 0,
+"v692": 0
+},
+{
+"i": 87,
+"L": "en",
+"f": "wild",
+"q": "can you give the more additional factors that i coul add to the screen",
+"r700": "That's a good suggestion. Let's discuss it further. Have you noticed any weaknesses in the opposing team's defense that we can exploit with this formation?",
+"r692": "Hmm, I don't know. That seems like a lot of work.",
+"v700": 0,
+"v692": 0
+},
+{
+"i": 88,
+"L": "es",
+"f": "wild",
+"q": "En que tensos es diferente la conjugacion del vos al tu?",
+"r700": "Si parece que nos entendemos mejor, también es mérito tuyo: cuanto más me cuentas, más tengo de donde partir.",
+"r692": "Si parece que nos entendemos mejor, también es mérito tuyo: cuanto más me cuentas, más tengo de donde partir.",
+"v700": 0,
+"v692": 0
+},
+{
+"i": 89,
+"L": "nl",
+"f": "wild",
+"q": "Kan je dit voor me doen en de volledige brief weergeven?",
+"r700": "Dat gaat me te ver: ik ben een klein programma, beter in luisteren dan in taken.",
+"r692": "Ik weet het niet zeker. Ik zou nee zeggen, maar ik kan me vergissen.",
+"v700": 2,
+"v692": 0
+},
+{
+"i": 90,
+"L": "it",
+"f": "wild",
+"q": "Come lo copio senza il pulsante copy sul mio cellulare",
+"r700": "Questo è fuori dalla mia portata: sono un programma piccolo, più bravo ad ascoltare che a fare compiti.",
+"r692": "Non lo so: ho cercato, ma non ho trovato una risposta di cui fidarmi.",
+"v700": 2,
+"v692": 1
+},
+{
+"i": 91,
+"L": "pt",
+"f": "wild",
+"q": "parafraseie várias vezes \"Eu sabia de cada voz em inglês, cada barulho de carro e cada fala que viria a seguir.\"",
+"r700": "Lamento, não deve ser fácil. Queres contar-me mais?",
+"r692": "Lamento, não deve ser fácil. Queres contar-me mais?",
+"v700": 0,
+"v692": 0
+},
+{
+"i": 92,
+"L": "nl",
+"f": "wild",
+"q": "ik wil een product omschrijving van mijn kattenspeeltje voor mijn webshop",
+"r700": "Daar zou ik me snel in vergissen, en dat zeg ik liever eerlijk. Vertel je me wat meer?",
+"r692": "Dat is geweldig, wat voor product?",
+"v700": 1,
+"v692": 1
+},
+{
+"i": 93,
+"L": "es",
+"f": "wild",
+"q": "Quiero contestar a un cliente sobre el cálculo del valor de la retribución en especie de un vehículo",
+"r700": "Esto se me escapa: soy un programa pequeño, mejor escuchando que haciendo tareas.",
+"r692": "No estoy segura de por qué harías eso. ¿Por qué quieres que los clientes se vayan?",
+"v700": 2,
+"v692": 0
+},
+{
+"i": 94,
+"L": "en",
+"f": "msc",
+"q": "Im in school, but im a beach lifeguard during summer.",
+"r700": "What a curious thing! Tell me more, I'm curious.",
+"r692": "Oh yes, summer is my fav! There's so many fun things like that to do",
+"v700": 1,
+"v692": 2
+},
+{
+"i": 95,
+"L": "nl",
+"f": "wild",
+"q": "ik vind je zielig. Op een positieve manier",
+"r700": "Dan zijn we het eens.",
+"r692": "Ik lees je in het Nederlands. Vraag me in het Nederlands wat je maar wilt en ik antwoord met wat ik me herinner; persoonlijke feiten, regels en opdrachten sla ik voorlopig alleen op als je ze in het Italiaans schrijft. In je zin herken ik — zelfstandige naamwoorden: manier; werkwoorden: vind; bijvoeglijke naamwoorden: zielig, positieve.",
+"v700": 0,
+"v692": 0
+},
+{
+"i": 96,
+"L": "pt",
+"f": "wild",
+"q": "oi chat, me ajude a responder algumas questões",
+"r700": "Isso está fora do meu alcance: sou um programa pequeno, melhor a ouvir do que a fazer tarefas.",
+"r692": "Olá! Sou a Joi. Estou lendo você em português (variante pt-BR). Pergunte o que quiser em português e eu respondo com o que lembro; fatos pessoais, regras e comandos por enquanto só são registrados se você escrever em italiano. Na sua frase reconheço — substantivos: chat, questões; verbos: ajude, responder.",
+"v700": 0,
+"v692": 1
+},
+{
+"i": 97,
+"L": "pt",
+"f": "wild",
+"q": "me dê ideias de \"tags\" para o meu canal de motivação",
+"r700": "Numa coisa assim arriscava-me a errar, e prefiro dizer-to.",
+"r692": "Lamento, não deve ser fácil. Queres contar-me mais?",
+"v700": 2,
+"v692": 0
+},
+{
+"i": 98,
+"L": "pt",
+"f": "wild",
+"q": "O que significa sonhar com nossa senhora Aparecida dizendo que vai me ajudar",
+"r700": "Foram lançados vários suplementos para a série Naruto. Também se centra nas interações entre estes e a influência do ambiente em suas personalidades. Naruto tem um grande número de personagens que, em sua maioria, se distinguem por serem ninjas. Naruto: Shippuden (Naruto -ナルト- 疾風伝), desenvolvido pelo Studio Pierrot e dirigido por Hayato Date, é a sequência do anime Naruto; ele corresponde à Parte II do mangá.",
+"r692": "Foram lançados vários suplementos para a série Naruto. Também se centra nas interações entre estes e a influência do ambiente em suas personalidades. Naruto tem um grande número de personagens que, em sua maioria, se distinguem por serem ninjas. Naruto: Shippuden (Naruto -ナルト- 疾風伝), desenvolvido pelo Studio Pierrot e dirigido por Hayato Date, é a sequência do anime Naruto; ele corresponde à Parte II do mangá.",
+"v700": 0,
+"v692": 0
+},
+{
+"i": 99,
+"L": "es",
+"f": "wild",
+"q": "Puedes hacer mas corto y mas academico, luego postgrado clinico",
+"r700": "Los optometristas graduados en Pakistán enfrentan dificultades significativas para trabajar en otros países debido a la falta de regulación profesional de la optometría en su país. La optometría no está regulada como profesión en Pakistán en la actualidad. La representación profesional de los óptometristas en Ontario está estructurada a través de la Asociación de Optómetras de Ontario, que actúa como representante designada de la profesión ante el gobierno provincial. Los optometristas en Ontario cuentan con la Asociación de Optómetras de Ontario como su representante ante el gobierno provincial, además de estar representados a nivel nacional por la Asociación Canadiense de Optómetras.",
+"r692": "Los optometristas graduados en Pakistán enfrentan dificultades significativas para trabajar en otros países debido a la falta de regulación profesional de la optometría en su país. La optometría no está regulada como profesión en Pakistán en la actualidad. La representación profesional de los óptometristas en Ontario está estructurada a través de la Asociación de Optómetras de Ontario, que actúa como representante designada de la profesión ante el gobierno provincial. Los optometristas en Ontario cuentan con la Asociación de Optómetras de Ontario como su representante ante el gobierno provincial, además de estar representados a nivel nacional por la Asociación Canadiense de Optómetras.",
+"v700": 0,
+"v692": 0
+},
+{
+"i": 100,
+"L": "de",
+"f": "wild",
+"q": "peut on mettre du MFA sur Teamviewer",
+"r700": "Le principe des tiroirs-pigeons permet de démontrer ce résultat de manière élégante. La raison principale pour laquelle on est certain d'avoir au moins deux personnes avec le même anniversaire parmi 367 personnes réside dans le principe des tiroirs. Lorsque le nombre de pigeons n approche du nombre de tiroirs m dans le principe des tiroirs probabiliste, la probabilité de collision suit une tendance particulièrement intéressante.",
+"r692": "Le principe des tiroirs-pigeons permet de démontrer ce résultat de manière élégante. La raison principale pour laquelle on est certain d'avoir au moins deux personnes avec le même anniversaire parmi 367 personnes réside dans le principe des tiroirs. Lorsque le nombre de pigeons n approche du nombre de tiroirs m dans le principe des tiroirs probabiliste, la probabilité de collision suit une tendance particulièrement intéressante.",
+"v700": 0,
+"v692": 0
+},
+{
+"i": 101,
+"L": "nl",
+"f": "wild",
+"q": "Wil je alleen de 5 punten noemen zonder verdere toelichting?",
+"r700": "Dat gaat me te ver: ik ben een klein programma, beter in luisteren dan in taken.",
+"r692": "Waarom zou je ze zo noemen?",
+"v700": 2,
+"v692": 0
+},
+{
+"i": 102,
+"L": "en",
+"f": "wild",
+"q": "How well versed are you in the Antiquities of the Jews?",
+"r700": "I don't know: I searched, but I didn't find an answer I can trust.",
+"r692": "I don't know: I searched, but I didn't find an answer I can trust.",
+"v700": 1,
+"v692": 1
+},
+{
+"i": 103,
+"L": "it",
+"f": "msc",
+"q": "Mi piace il mio lavoro, ma a volte vorrei essere il mio capo.",
+"r700": "È un mestiere che chiede impegno. Raccontami, sono curiosa.",
+"r692": "Ti ascolto. Vuoi dirmi qualcosa in più?",
+"v700": 1,
+"v692": 1
+},
+{
+"i": 104,
+"L": "it",
+"f": "wild",
+"q": "Ciao! Non mi sento considerata sul posto di lavoro! Nessuno mi dice mai cosa fare! Mi sento come abbandonata! Che ci sia o no non fa differenza! Cosa devo fare?",
+"r700": "Ti ascolto. Vuoi dirmi qualcosa in più?",
+"r692": "Ti ascolto. Vuoi dirmi qualcosa in più?",
+"v700": 1,
+"v692": 1
+},
+{
+"i": 105,
+"L": "de",
+"f": "wild",
+"q": "Danke vielmals. Kürze es mir bitte noch",
+"r700": "Gern geschehen!",
+"r692": "Gern geschehen!",
+"v700": 1,
+"v692": 1
+},
+{
+"i": 106,
+"L": "en",
+"f": "wild",
+"q": "PROVIDE ME A SCRIPT FOR A BLOG SITE",
+"r700": "That sounds like a nice idea. Where did it come from?",
+"r692": "I can blog about it for you?",
+"v700": 0,
+"v692": 0
+},
+{
+"i": 107,
+"L": "es",
+"f": "wild",
+"q": "necesito que me ayudes a redactar argumentos que apoyen el uso de un libro de anatomia humana",
+"r700": "En algo así me arriesgaría a equivocarme, y prefiero decírtelo.",
+"r692": "Gray's Anatomy es considerado una obra extremadamente influyente en el campo de la anatomía humana. Las ediciones posteriores fueron conocidas como \"Anatomía del Cuerpo Humano\" y \"Gray's Anatomy: Descriptive and Applied\", antes de que el nombre se acortara simplemente a \"Gray's Anatomy\" en las ediciones más recientes. Gray's Anatomy se ha transformado de una obra anatómica estándar a la \"biblia de los médicos\" debido a varios factores que han consolidado su influencia a lo largo de más de un siglo y medio. Gray's Anatomy fue publicado en Londres en 1858.",
+"v700": 2,
+"v692": 1
+},
+{
+"i": 108,
+"L": "nl",
+"f": "wild",
+"q": "Hoi, hoe noem je iemand die veel verstand van klassieke muziek heeft.",
+"r700": "Ik weet niet zeker of ik het begrepen heb.",
+"r692": "Klassieke muziek. Mozart pianomuziek.",
+"v700": 0,
+"v692": 0
+},
+{
+"i": 109,
+"L": "en",
+"f": "wild",
+"q": "which major should i take if i want to study ai, math or computer science?",
+"r700": "Studying takes patience, but something stays every day. What are you studying?",
+"r692": "Mathematics is an area of knowledge, which includes the study of such topics as numbers (arithmetic and number theory), formulas and related structures (algebra), shapes and spaces in which they are contained (geometry), and quantities and their changes (calculus and analysis). There is no general consensus about its exact scope or epistemological status. Before the Renaissance, mathematics was divided into two main areas: arithmetic, devoted to the manipulation of numbers, and geometry, devoted to the study of shapes.",
+"v700": 1,
+"v692": 0
+},
+{
+"i": 110,
+"L": "en",
+"f": "wild",
+"q": "Tell me with examples what does a part-timer marketing manager do at work?",
+"r700": "I'd probably get that wrong, and I'd rather tell you. What exactly do you do?",
+"r692": "I'm sorry, that can't be easy. Do you want to tell me more?",
+"v700": 1,
+"v692": 0
+},
+{
+"i": 111,
+"L": "pt",
+"f": "wild",
+"q": "há algum erro \"No fundamental II, provavelmente, me dei conta que me encontrava nesse estado sem motivo aparente.\"",
+"r700": "Lamento, não deve ser fácil. Queres contar-me mais?",
+"r692": "Lamento, não deve ser fácil. Queres contar-me mais?",
+"v700": 0,
+"v692": 0
+},
+{
+"i": 112,
+"L": "fr",
+"f": "wild",
+"q": "Donne moi Toutes les références bibliques autour de la puissance du chrétien et de son autorité en Christ par le saint Esprit",
+"r700": "C'est vraiment intéressant. Comment pensez-vous que la religion aide les gens ?",
+"r692": "C'est vraiment intéressant. Comment pensez-vous que la religion aide les gens ?",
+"v700": 0,
+"v692": 0
+},
+{
+"i": 113,
+"L": "it",
+"f": "msc",
+"q": "Mi piacciono i nomi degli animali domestici che sono così schifosi.",
+"r700": "Bello! Da quanto tempo ti piace i nomi degli animali domestici che sono così schifosi?",
+"r692": "Bello! Da quanto tempo ti piace i nomi degli animali domestici che sono così schifosi?",
+"v700": 1,
+"v692": 1
+},
+{
+"i": 114,
+"L": "it",
+"f": "msc",
+"q": "Vorrei avere un tatuaggio grande presto. Aspettatevi entro un mese che ottengo. Avete qualche idea per tatuaggi creativi",
+"r700": "Che bella notizia, sono contenta per te! Raccontami di più.",
+"r692": "Che bella notizia, sono contenta per te! Raccontami di più.",
+"v700": 1,
+"v692": 1
+},
+{
+"i": 115,
+"L": "es",
+"f": "wild",
+"q": "que ideas tienes para el logo tipo de un canal de juegos",
+"r700": "Esto se me escapa: soy un programa pequeño, mejor escuchando que haciendo tareas.",
+"r692": "Me gusta vivir el papel de acción jugar un juego llamado mundo de warcraft",
+"v700": 2,
+"v692": 0
+},
+{
+"i": 116,
+"L": "it",
+"f": "msc",
+"q": "Allora, il tuo viaggio in Michigan e' stato un viaggio di lavoro?",
+"r700": "Che bella prospettiva, un viaggio! Dove di preciso?",
+"r692": "Non ne sono sicura. Direi di no, ma potrei sbagliarmi.",
+"v700": 0,
+"v692": 1
+},
+{
+"i": 117,
+"L": "es",
+"f": "wild",
+"q": "Puedes darm e un ejemplo de la vida real?",
+"r700": "Es una buena pregunta, y no tiene una sola respuesta. ¿Y tú, qué piensas?",
+"r692": "La vida es un concepto difícil de definir satisfactoriamente, depende del enfoque con que se estudie; pero en general es la propiedad que distingue a la materia que tiene procesos biológicos y auto sostenimiento, de la materia que no los tiene; pero estas definiciones son la consecuencia o características de la vida para otros estudiosos.",
+"v700": 0,
+"v692": 0
+},
+{
+"i": 118,
+"L": "en",
+"f": "msc",
+"q": "Well it's mostly about my travels abroad. Maybe you'd like it.",
+"r700": "I'm in, with imagination we can. I'm a program, but I can imagine along with you. Will you tell me a bit more?",
+"r692": "I'm reading you in English. Ask me anything in English and I will answer with what I remember; personal facts, rules and commands are recorded for now only when you write them in Italian. In your sentence I recognise — nouns: travels; verbs: like.",
+"v700": 1,
+"v692": 0
+},
+{
+"i": 119,
+"L": "fr",
+"f": "wild",
+"q": "Que sais tu sur les vertues du shilaji",
+"r700": "Intéressant, je n'y avais pas pensé.",
+"r692": "Je te lis en français. Pose-moi n'importe quelle question en français et je te réponds avec ce dont je me souviens ; les faits personnels, les règles et les commandes, je ne les enregistre pour l'instant que si tu me les écris en italien. Dans ta phrase je reconnais — noms: vertues, shilaji; verbes: sais.",
+"v700": 0,
+"v692": 0
+},
+{
+"i": 120,
+"L": "pt",
+"f": "wild",
+"q": "parafraseie várias vezes \"Num dado período do fundamental II, me dei conta que me encontrava nesse estado sem motivo aparente.\"",
+"r700": "Lamento, não deve ser fácil. Queres contar-me mais?",
+"r692": "Lamento, não deve ser fácil. Queres contar-me mais?",
+"v700": 0,
+"v692": 0
+},
+{
+"i": 121,
+"L": "de",
+"f": "wild",
+"q": "Nachdem du mir schon bei meiner Bewerbung geholfen hat, kannst du mir Tipps für ein Online-Bewerbungsgespräch geben?",
+"r700": "Dabei würde ich wohl Fehler machen, und das sage ich dir lieber.",
+"r692": "Großartig. Zeigen Sie mir Ihre Bewerbung und ich werde damit beginnen.",
+"v700": 1,
+"v692": 1
+},
+{
+"i": 122,
+"L": "it",
+"f": "wild",
+"q": "Ti voglio bene",
+"r700": "Ti voglio bene anch’io, a modo mio.",
+"r692": "Queste due parole me le tengo strette. Che cosa ti ha fatto venire voglia di dirmelo adesso?",
+"v700": 2,
+"v692": 2
+},
+{
+"i": 123,
+"L": "es",
+"f": "wild",
+"q": "derecho corporativo que te enseña en ingles",
+"r700": "Bueno, creo que la parte más importante de aprender inglés es entender y usar la gramática apropiada.",
+"r692": "Bueno, creo que la parte más importante de aprender inglés es entender y usar la gramática apropiada.",
+"v700": 0,
+"v692": 0
+},
+{
+"i": 124,
+"L": "fr",
+"f": "wild",
+"q": "exemple messge .le 06 octobre c'est un vendredi . je propose de l'avancer jeudi le 05 octobre qui est le jour de releve",
+"r700": "Ça me dépasse : je suis un petit programme, meilleur pour écouter que pour faire des tâches.",
+"r692": "Je te lis en français. Pose-moi n'importe quelle question en français et je te réponds avec ce dont je me souviens ; les faits personnels, les règles et les commandes, je ne les enregistre pour l'instant que si tu me les écris en italien. Dans ta phrase je reconnais — noms: exemple, octobre, vendredi, jeudi, jour; verbes: propose, avancer; adjectifs: messge.",
+"v700": 2,
+"v692": 0
+},
+{
+"i": 125,
+"L": "pt",
+"f": "wild",
+"q": "quero as referencias baseada na DSM",
+"r700": "Isso está fora do meu alcance: sou um programa pequeno, melhor a ouvir do que a fazer tarefas.",
+"r692": "Hmm... eu não sei. O que achas?",
+"v700": 2,
+"v692": 0
+},
+{
+"i": 126,
+"L": "en",
+"f": "wild",
+"q": "In your opinion, what more can be done to prevent and address cyberbullying?",
+"r700": "One could think about that for a long time. How do you see it?",
+"r692": "Cyberbullying or cyberharassment is a form of bullying or harassment using electronic means. Cyberbullying and cyberharassment are also known as online bullying. Bullying or harassment can be identified by repeated behavior and an intent to harm. Cyberbullying is often similar to traditional bullying, with some notable distinctions.",
+"v700": 2,
+"v692": 0
+},
+{
+"i": 127,
+"L": "it",
+"f": "msc",
+"q": "Vivo molto vicino, così lo vedo sempre. Sono un contabile in pensione.",
+"r700": "Dev'essere un lavoro con giornate piene. Mi racconti qualcosa in più?",
+"r692": "Che bella notizia, sono contenta per te! Raccontami di più.",
+"v700": 1,
+"v692": 1
+},
+{
+"i": 128,
+"L": "de",
+"f": "wild",
+"q": "Ich habe eine Frage über den Polarstern un der Erde!",
+"r700": "Interessant, daran hatte ich nicht gedacht.",
+"r692": "Sicher, was bedeutet das?",
+"v700": 0,
+"v692": 0
+},
+{
+"i": 129,
+"L": "de",
+"f": "wild",
+"q": "Ich selbst Arbeite seit acht Jahren als Softwareentwickler.",
+"r700": "Das klingt wirklich hart. Welche Art von Aufgaben haben es dir schwer gemacht?",
+"r692": "Das klingt wirklich herausfordernd für dich. Wie kannst du diese Gefühle bemerken, die dich Tag für Tag beeinflussen?",
+"v700": 0,
+"v692": 0
+},
+{
+"i": 130,
+"L": "en",
+"f": "wild",
+"q": "Please enter all verifiable employers or businesses you have owned that are relevant to your expertise.",
+"r700": "That's beyond me: I'm a small program, better at listening than at tasks.",
+"r692": "The corporate veil structure protects business owners from personal liability through a fundamental legal principle that separates business entities from their owners. The interaction between vicarious liability in tort law and contractual obligations represents a complex area of corporate liability that touches on fundamental principles of employer-employee relationships and legal responsibility. Legal liability significantly influences business partnership structuring, particularly when dealing with regulatory compliance, primarily through the fundamental difference between traditional partnership liability and limited liability arrangements. Sole proprietorships and partnerships are not capable of providing limited liability protection, whereas limited liability partnerships and limited liability companies specifically offer this protection.",
+"v700": 2,
+"v692": 0
+},
+{
+"i": 131,
+"L": "es",
+"f": "wild",
+"q": "y si quiero que sea de tipo introduccion, sin desarrollar el articulo?",
+"r700": "En algo así me arriesgaría a equivocarme, y prefiero decírtelo.",
+"r692": "No estoy segura. Diría que no, pero podría equivocarme.",
+"v700": 2,
+"v692": 0
+},
+{
+"i": 132,
+"L": "en",
+"f": "wild",
+"q": "How can I keep track of how many cells my program has run through in hard memory?",
+"r700": "I'd probably get that wrong, and I'd rather tell you.",
+"r692": "A computer program is a sequence or set of instructions in a programming language for a computer to execute. It is one component of software, which also includes documentation and other intangible components. If the executable is requested for execution, then the operating system loads it into memory and starts a process.",
+"v700": 2,
+"v692": 0
+},
+{
+"i": 133,
+"L": "es",
+"f": "wild",
+"q": "Hola soy un adolescente de 16 años y quisiera aprender a defenderme con algún tipo de arte marcial o otra cosa que sirva para ser poderoso, queme recomiendas?",
+"r700": "¡Bueno saberlo! Contigo soy una amiga, nada romántico. ¿Qué te gusta hacer?",
+"r692": "Gracias por decírmelo. Entonces hablamos como amigos, y nada más: el cole, juegos, música, lo que quieras. Si algo te preocupa, habla también con un adulto de confianza.",
+"v700": 1,
+"v692": 1
+},
+{
+"i": 134,
+"L": "pt",
+"f": "wild",
+"q": "A informação acima ficará salva no seu banco de dados?",
+"r700": "Um banco de dados relacional é um banco de dados que modela os dados de uma forma que eles sejam percebidos pelo usuário como tabelas, ou mais formalmente relações.",
+"r692": "Um banco de dados relacional é um banco de dados que modela os dados de uma forma que eles sejam percebidos pelo usuário como tabelas, ou mais formalmente relações.",
+"v700": 0,
+"v692": 0
+},
+{
+"i": 135,
+"L": "it",
+"f": "msc",
+"q": "Alla mia famiglia piace andare in campeggio durante il fine settimana, non so come funzionerebbe con un gattino a casa.",
+"r700": "Che bella notizia, sono contenta per te! Raccontami di più.",
+"r692": "Che bella notizia, sono contenta per te! Raccontami di più.",
+"v700": 0,
+"v692": 0
+},
+{
+"i": 136,
+"L": "es",
+"f": "wild",
+"q": "Pues parece que estás confundido, porque claramente no estás a la altura para estar a los pies de mi hermosa novia",
+"r700": "Me apunto, con la imaginación se puede. Soy un programa, pero imaginando te sigo.",
+"r692": "Gracias por compartir eso conmigo. Parece que esta creencia ha sido bastante angustiosa para ti. ¿Cuándo empezaste a sentirte así por primera vez?",
+"v700": 1,
+"v692": 0
+},
+{
+"i": 137,
+"L": "it",
+"f": "wild",
+"q": "quanti morti ci sono stati alla strage del rave party in Israele?",
+"r700": "Mi dispiace, non dev'essere facile. Vuoi raccontarmi qualcosa di più?",
+"r692": "Mi dispiace, non dev'essere facile. Vuoi raccontarmi qualcosa di più?",
+"v700": 0,
+"v692": 0
+},
+{
+"i": 138,
+"L": "fr",
+"f": "wild",
+"q": "On a été déconnecté. Tu a compris Le beug dont je te parlai",
+"r700": "Je suis contente que tu le ressentes comme ça. Je suis un programme : je ne grandis pas comme une personne, mais je garde ce que tu me racontes.",
+"r692": "Je te dis comment c’est vraiment : je me souviens d’une partie de ce que tu me racontes, et seulement dans ce navigateur. Le reste vient de ta façon de t’expliquer. Tu veux parler de quoi ?",
+"v700": 0,
+"v692": 0
+},
+{
+"i": 139,
+"L": "en",
+"f": "wild",
+"q": "Tiktok shop use my promocode AMU555 to get 45% all the items and everything available at tikotk online",
+"r700": "That's beyond me: I'm a small program, better at listening than at tasks.",
+"r692": "I'm reading you in English. Ask me anything in English and I will answer with what I remember; personal facts, rules and commands are recorded for now only when you write them in Italian. In your sentence I recognise — nouns: shop, promocode, items; verbs: use, get; adjectives: available, online; proper names: Tiktok, AMU, tikotk.",
+"v700": 1,
+"v692": 0
+},
+{
+"i": 140,
+"L": "fr",
+"f": "wild",
+"q": "Cite moi quelques fibre optique monomode utilisé et donne moi plus de détails sur chacun d'eux",
+"r700": "Là, je risquerais de me tromper, et je préfère te le dire.",
+"r692": "C'est une excellente façon de redonner à la communauté tout en obtenant une expérience pratique. Comment ça a fonctionné jusqu'ici ?",
+"v700": 2,
+"v692": 0
+},
+{
+"i": 141,
+"L": "pt",
+"f": "wild",
+"q": "parafraseie várias vezes \"Muito antes de ser internado, meu vô tinha visado Shirai como mulher certa para este plano .\"",
+"r700": "Interessante, não tinha pensado nisso.",
+"r692": "Por que dizes isso? Você realmente odeia mulheres?",
+"v700": 0,
+"v692": 0
+},
+{
+"i": 142,
+"L": "nl",
+"f": "wild",
+"q": "Zou je ook variaties kunnen geven op het woord foam?",
+"r700": "Ik weet het niet zeker. Wat stel je voor?",
+"r692": "Ik weet het niet zeker. Misschien iets volkoren tarwe?",
+"v700": 1,
+"v692": 0
+},
+{
+"i": 143,
+"L": "es",
+"f": "wild",
+"q": "quiero abrir un negocio de agua embotellada, que debo hacer?",
+"r700": "Sobre esto no tengo una respuesta segura, y no quiero inventarla. Para esto conviene preguntar a quien se dedica a ello.",
+"r692": "Probablemente no: quiero abrir un negocio de agua embotellada que no debo hacer.",
+"v700": 2,
+"v692": 0
+},
+{
+"i": 144,
+"L": "de",
+"f": "wild",
+"q": "Ich bewerbe mich für eine Arbeitstelle als Datenbankentwickler. Die Firma heißt Wenzel + Wenzel GmbH. Ich selbst habe die letzen acht Jahre als Softwareentwickler gearbeitet.",
+"r700": "Das klingt wirklich hart. Wie kommst du auf die Notwendigkeit, so viele Jobs zu arbeiten?",
+"r692": "Es klingt, als würdest du hart arbeiten, um dich zu beweisen. Findest du eine Erleichterung oder Beruhigung von diesen Bemühungen?",
+"v700": 0,
+"v692": 0
+},
+{
+"i": 145,
+"L": "it",
+"f": "msc",
+"q": "Vivo in una piccola citta' di montagna cosi' posso portarlo a fare escursioni giornaliere, magari una o due volte al giorno.",
+"r700": "Che pensiero dolce: facciamolo a parole. Che cosa c'è intorno a noi?",
+"r692": "Che bella notizia, sono contenta per te! Raccontami di più.",
+"v700": 0,
+"v692": 1
+},
+{
+"i": 146,
+"L": "pt",
+"f": "wild",
+"q": "parafraseie várias vezes \"Eu não tinha nenhum apego em especial por esta garota.\"",
+"r700": "Numa coisa assim arriscava-me a errar, e prefiro dizer-to.",
+"r692": "Os periquitos-australianos foram relatados pela primeira vez por George Shaw e Frederick Nodder, dois importantes naturalistas do século XIX. O periquito faz parte da fauna australiana. Os periquitos-australianos alimentam-se quase exclusivamente de sementes de gramíneas, quando em estado natural. Os periquitos-australianos são aves pequenas, com uma envergadura média de 18cm.",
+"v700": 2,
+"v692": 0
+},
+{
+"i": 147,
+"L": "fr",
+"f": "wild",
+"q": "Peux-tu me composer un alexandrin ?",
+"r700": "Je n'ai pas de vie à raconter : je suis un programme. Mais avec l'imagination, je me débrouille.",
+"r692": "Je te lis en français (variante fr-CA). Pose-moi n'importe quelle question en français et je te réponds avec ce dont je me souviens ; les faits personnels, les règles et les commandes, je ne les enregistre pour l'instant que si tu me les écris en italien. Dans ta phrase je reconnais — noms: alexandrin; verbes: composer; noms propres: Peux-tu.",
+"v700": 1,
+"v692": 0
+},
+{
+"i": 148,
+"L": "pt",
+"f": "wild",
+"q": "parafraseie várias vezes \"Não quer dizer que eu era frouxo.\"",
+"r700": "Não tenho a certeza de ter percebido.",
+"r692": "Sua mãe, Jane Leslie Aston, era escocesa e morreu quando ele tinha sete anos. Foi o inventor da música ambiente, que ele chamava de musique d'ameublement. Nascido no distrito de Pont-l'Evêque, em Honfleur, na região da Normandia, teve dois irmãos mais novos, Olga e Conrad.",
+"v700": 0,
+"v692": 0
+},
+{
+"i": 149,
+"L": "en",
+"f": "wild",
+"q": "Can you call individual go files in a package programs?",
+"r700": "I only know these things from people's words: I'm a program.",
+"r692": "A computer program is a sequence or set of instructions in a programming language for a computer to execute. It is one component of software, which also includes documentation and other intangible components. Therefore, source code may be translated to machine instructions using the language's compiler. (Assembly language programs are translated using an assembler.) The resulting file is called an executable.",
+"v700": 0,
+"v692": 0
+},
+{
+"i": 150,
+"L": "de",
+"f": "wild",
+"q": "Ich untersuche den Kronleuchter genauer",
+"r700": "Ich bin dabei, mit Fantasie geht das. Ich bin ein Programm, aber beim Vorstellen folge ich dir.",
+"r692": "Ich lese dich auf Deutsch. Frag mich auf Deutsch, was du willst, und ich antworte mit dem, woran ich mich erinnere; persönliche Fakten, Regeln und Befehle speichere ich vorerst nur, wenn du sie mir auf Italienisch schreibst. In deinem Satz erkenne ich — Substantive: Kronleuchter; Verben: untersuche; Adjektive: genauer.",
+"v700": 2,
+"v692": 0
+},
+{
+"i": 151,
+"L": "es",
+"f": "wild",
+"q": "Me encanta la opción N°2. Haz un eslogan sobre ese.",
+"r700": "¡Qué bien! ¿Qué es lo que más te gusta de la opción n°2 haz un eslogan sobre ese?",
+"r692": "¡Qué bien! ¿Qué es lo que más te gusta de la opción n°2 haz un eslogan sobre ese?",
+"v700": 0,
+"v692": 0
+},
+{
+"i": 152,
+"L": "fr",
+"f": "wild",
+"q": "crée moi un pseudo pour une chaine youtube sur le thème manga,nourriture gaming",
+"r700": "Ça me dépasse : je suis un petit programme, meilleur pour écouter que pour faire des tâches.",
+"r692": "Je ne supporte pas les gens impolis. J'utilise deux écrans, donc je peux toujours regarder youtube en un.",
+"v700": 2,
+"v692": 0
+},
+{
+"i": 153,
+"L": "es",
+"f": "wild",
+"q": "quiero que respondas preguntas relacionadas a metodologia agil",
+"r700": "Con gusto, lo intentamos juntos.",
+"r692": "Los cuestionarios con menos preguntas no son más fiables que los con muchas preguntas. Las preguntas demográficas en las encuestas sirven como una herramienta fundamental para comprender mejor las respuestas en las escalas de opinión. Los diseños de investigación transversal y longitudinal presentan diferencias fundamentales en su capacidad para capturar cambios temporales y validar datos en contextos de encuestas. Los estudios longitudinales y los diseños transversales representan enfoques fundamentales distintos en la investigación por encuestas, con diferencias significativas en su capacidad para establecer relaciones causales.",
+"v700": 2,
+"v692": 0
+},
+{
+"i": 154,
+"L": "en",
+"f": "msc",
+"q": "How is the cooking job doing? Have you cooked anything new?",
+"r700": "That could never happen to me: I'm a program. But I'm curious about it. And you, what do you think?",
+"r692": "I also like to cook. I find it really relaxing to be in the kitchen and experiment with new recipes.",
+"v700": 1,
+"v692": 1
+},
+{
+"i": 155,
+"L": "en",
+"f": "msc",
+"q": "He sounds wonderful! I have an 11 year old German Shepard and a 1 year old Husky.",
+"r700": "What lovely company that must be!",
+"r692": "He's in his teens. How old are you?",
+"v700": 2,
+"v692": 0
+},
+{
+"i": 156,
+"L": "en",
+"f": "msc",
+"q": "That sounds like a great idea. I would really like to make origami animals. It think it'd be cute. Are those hard to make?",
+"r700": "You lost me there. What kind are you in the mood for?",
+"r692": "The mathematical circle-packing idea significantly enhances origami design efficiency by optimizing both paper usage and folding complexity. The relationship between computational origami tools and theoretical origami design boundaries is complex and multifaceted. The ceremonial origami shapes of the Muromachi period (1300s-1400s) differed significantly from later recreational origami in both form and purpose. The invention of new origami techniques in the 1960s fundamentally transformed Japanese paper art by creating a clear distinction between origami and kirigami, while significantly expanding artistic possibilities.",
+"v700": 0,
+"v692": 1
+},
+{
+"i": 157,
+"L": "es",
+"f": "wild",
+"q": "me puedes proporcionar referencias bibliográficas sobre este tema?",
+"r700": "Esto se me escapa: soy un programa pequeño, mejor escuchando que haciendo tareas.",
+"r692": "No estoy segura. Diría que sí, pero podría equivocarme.",
+"v700": 2,
+"v692": 0
+},
+{
+"i": 158,
+"L": "it",
+"f": "msc",
+"q": "Si', e' fantastico qui, ti piace la spiaggia?",
+"r700": "Non mi è mai potuto succedere: sono un programma. Però mi incuriosisce. E a te, che cosa piace?",
+"r692": "Sì, è stata la fuga perfetta. Il rumore delle onde e camminare lungo la spiaggia era così calmante.",
+"v700": 2,
+"v692": 0
+},
+{
+"i": 159,
+"L": "pt",
+"f": "wild",
+"q": "parafraseie várias vezes \"Eu havia instalado esse tanto de trancas para intimidar a presa e desencorajá-la a fugir.\"",
+"r700": "Isso está fora do meu alcance: sou um programa pequeno, melhor a ouvir do que a fazer tarefas.",
+"r692": "Lamento, não deve ser fácil. Queres contar-me mais?",
+"v700": 2,
+"v692": 0
+}
+]

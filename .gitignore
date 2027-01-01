@@ -23,3 +23,12 @@ firebase.json
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+joi_matrix/risultati/dati_*.npz
+joi_matrix/risultati/rete_giro*.npz
+joi_matrix/risultati/rapporto_parziale.json
+joi_matrix/joi_corpo_v1.zip
+joi_matrix/risultati_v7/
+joi_matrix/risultati_v8/
+joi_matrix/motore_c/dati/
+joi_matrix/motore_c/prova_nativa
+joi_matrix/biologia/**/__pycache__/

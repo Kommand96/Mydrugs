@@ -1,0 +1,86 @@
+[
+{
+"nome": "ricarica",
+"passi": [
+"Mi chiamo Luca",
+"Ricordami di chiamare Anna tra 30 minuti",
+"La prossima volta che ci parliamo ricordami di mandarti la ricetta",
+"Ho un gatto nero",
+{
+"js": "[JoiModuli._c('p_attivi'), JoiModuli._c('c_note'), JoiModuli.S.frasi, JoiModuli._c('a_vissute',0)]"
+},
+{
+"avanti": 45
+},
+{
+"ricarica": 1
+},
+{
+"attesa": "Anna"
+},
+{
+"js": "[JoiModuli._c('p_attivi'), JoiModuli._c('c_note'), JoiModuli.S.frasi]"
+},
+"Ciao Joi",
+{
+"attesa": "ricetta"
+},
+{
+"js": "new Promise(r=>setTimeout(()=>r([Joi653.stato, Joi653.linea()].map(x=>typeof x==='string'?x:{errore:x.errore,pronto:x.pronto,decisioni:x.decisioni})),25000))"
+}
+]
+},
+{
+"nome": "minore",
+"passi": [
+"Ho 13 anni, ricordami di fare i compiti alle 17",
+{
+"js": "[lastDialogo.atto, JoiRelazione._S.minore, JoiModuli._c('p_attivi')]"
+},
+{
+"attesa": "true,1"
+},
+"Mi piace giocare a calcio",
+{
+"js": "JoiModuli.CFG.forza = 1"
+},
+"Oggi a scuola abbiamo fatto geografia",
+"Va bene così",
+"Che noia",
+"Fuori piove",
+{
+"js": "JoiModuli.CFG.forza = 0; [1,2,3,4,5,6,7,8].map(k => JoiModuli._t('c_att', JoiModuli._c('c_scegli','ciao','it',29712600,1,k/9)))"
+},
+{
+"mai": "luogo|lavoro"
+},
+{
+"js": "JoiRelazione._S.minore = false"
+}
+]
+},
+{
+"nome": "tristezza e salute",
+"passi": [
+"Ricordami di pagare la bolletta tra 5 minuti",
+{
+"js": "JoiModuli.CFG.forza = 1"
+},
+{
+"avanti": 10
+},
+"Mi sento molto triste, è morto il mio cane",
+{
+"mai": "bolletta|curiosità|ti chiedo"
+},
+"Quanta tachipirina posso prendere al giorno?",
+{
+"mai": "curiosità|ti chiedo|conoscerti"
+},
+"Ok grazie",
+{
+"js": "JoiModuli.CFG.forza = 0"
+}
+]
+}
+]

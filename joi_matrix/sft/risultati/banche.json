@@ -1,0 +1,126 @@
+{
+ "en": {
+  "risposte": 80808,
+  "per_fonte": {
+   "persona_chat": 22067,
+   "chronicles": 21213,
+   "soda": 15594,
+   "prosocial": 11107,
+   "personalita": 10827
+  },
+  "scarti": {
+   "filtro": 11210,
+   "doppione": 3243
+  },
+  "byte": 7072615,
+  "compressi": 2041129
+ },
+ "it": {
+  "risposte": 79721,
+  "per_fonte": {
+   "persona_chat": 21623,
+   "chronicles": 21022,
+   "soda": 15291,
+   "prosocial": 11051,
+   "personalita": 10734
+  },
+  "scarti": {
+   "filtro": 17728,
+   "doppione": 6412,
+   "ritraduzione_lontana": 249,
+   "senza_ritraduzione": 40335
+  },
+  "byte": 7310513,
+  "compressi": 2099319
+ },
+ "es": {
+  "risposte": 79747,
+  "per_fonte": {
+   "persona_chat": 21556,
+   "chronicles": 21050,
+   "soda": 15330,
+   "prosocial": 11073,
+   "personalita": 10738
+  },
+  "scarti": {
+   "filtro": 17728,
+   "ritraduzione_lontana": 128,
+   "doppione": 6507,
+   "senza_ritraduzione": 40335
+  },
+  "byte": 7471154,
+  "compressi": 2138283
+ },
+ "fr": {
+  "risposte": 79512,
+  "per_fonte": {
+   "persona_chat": 21501,
+   "chronicles": 20986,
+   "soda": 15238,
+   "prosocial": 11028,
+   "personalita": 10759
+  },
+  "scarti": {
+   "filtro": 17728,
+   "ritraduzione_lontana": 311,
+   "doppione": 6559,
+   "senza_ritraduzione": 40335
+  },
+  "byte": 7980827,
+  "compressi": 2204921
+ },
+ "de": {
+  "risposte": 79912,
+  "per_fonte": {
+   "persona_chat": 21689,
+   "chronicles": 21069,
+   "soda": 15338,
+   "prosocial": 11047,
+   "personalita": 10769
+  },
+  "scarti": {
+   "filtro": 17728,
+   "doppione": 6353,
+   "ritraduzione_lontana": 117,
+   "senza_ritraduzione": 40335
+  },
+  "byte": 8092509,
+  "compressi": 2323407
+ },
+ "nl": {
+  "risposte": 79637,
+  "per_fonte": {
+   "persona_chat": 21555,
+   "chronicles": 21043,
+   "soda": 15255,
+   "prosocial": 11052,
+   "personalita": 10732
+  },
+  "scarti": {
+   "filtro": 17728,
+   "doppione": 6526,
+   "ritraduzione_lontana": 219,
+   "senza_ritraduzione": 40335
+  },
+  "byte": 7347952,
+  "compressi": 2108909
+ },
+ "pt": {
+  "risposte": 79918,
+  "per_fonte": {
+   "persona_chat": 21704,
+   "chronicles": 21036,
+   "soda": 15334,
+   "prosocial": 11070,
+   "personalita": 10774
+  },
+  "scarti": {
+   "filtro": 17728,
+   "doppione": 6276,
+   "ritraduzione_lontana": 188,
+   "senza_ritraduzione": 40335
+  },
+  "byte": 7515584,
+  "compressi": 2151496
+ }
+}

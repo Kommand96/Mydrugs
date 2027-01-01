@@ -1,0 +1,22 @@
+{
+ "cerca659": [
+  [
+   "a = g[0];\n    if (fatti) {",
+   "ff660 = fatti ? Sc.fiduciaFatto(fatti, Sc.sostegni({ ...r, g }), (await J.capisci(testo)).co, piuLungo(testo, l, fatti)) : 0, m660 = root.JoiMeta ? await root.JoiMeta.giudica({ testo, l, r, g, fatti, ff: ff660 }) : null, a = m660 ? m660.a : g[0];   // 6.6: la metacognizione rivede la fiducia di ogni componente\n    if (fatti) {"
+  ],
+  [
+   "const f = Sc.fiduciaFatto(fatti, Sc.sostegni({ ...r, g }), (await J.capisci(testo)).co, piuLungo(testo, l, fatti));",
+   "const f = m660 ? m660.f : ff660;"
+  ],
+  [
+   "const k = l + '|' + testo + (certa ? '|1' : '');",
+   "const k = l + '|' + testo + (certa ? '|1' : '') + '|' + (root.JoiMeta ? root.JoiMeta.stato.esiti : 0);"
+  ]
+ ],
+ "scelta659": [
+  [
+   "root.JoiScelta = { nudo,",
+   "root.JoiScelta = { rel: () => Y.rel, nudo,"
+  ]
+ ]
+}

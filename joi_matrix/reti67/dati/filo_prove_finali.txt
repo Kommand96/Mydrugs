@@ -1,0 +1,16 @@
+# fuori dagli argomenti di ConvMix (prove/filo_generi.js): parla di A, poi di B, poi domanda di seguito su B
+pittori     98 giusto 100% altra cosa 0 lasciata com’è 0 domanda intera riscritta 0
+politici    98 giusto 100% altra cosa 0 lasciata com’è 0 domanda intera riscritta 0
+scienziati  98 giusto 100% altra cosa 0 lasciata com’è 0 domanda intera riscritta 0
+filosofi    98 giusto 100% altra cosa 0 lasciata com’è 0 domanda intera riscritta 0
+attori      98 giusto 100% altra cosa 0 lasciata com’è 0 domanda intera riscritta 0
+calciatori  98 giusto 100% altra cosa 0 lasciata com’è 0 domanda intera riscritta 0
+cantanti    98 giusto 100% altra cosa 0 lasciata com’è 0 domanda intera riscritta 0
+nazioni     98 giusto 65% altra cosa 0 lasciata com’è 34 domanda intera riscritta 0
+città       98 giusto 76% altra cosa 0 lasciata com’è 24 domanda intera riscritta 0
+film        98 giusto 93% altra cosa 0 lasciata com’è 7 domanda intera riscritta 0
+libri       98 giusto 100% altra cosa 0 lasciata com’è 0 domanda intera riscritta 0
+tutti 1078 giusto 94.0% altra cosa 0.0% domanda intera riscritta 0.0% | lingue it 92 en 90 es 94 fr 95 de 95 nl 92 pt 99
+# domande intere in fila, nessuna da riscrivere: P5 e salute, poi catene di sviluppo
+soglia 0.2 mintaka: 2/591 (0.3%) · lingua es: 0/108 (0.0%) · salute: 0/60 (0.0%) · lingua fr: 0/105 (0.0%) · lingua en: 0/403 (0.0%) · nq: 0/296 (0.0%) · lingua pt: 1/108 (0.9%) · lingua it: 1/110 (0.9%) · lingua de: 0/105 (0.0%) · lingua nl: 0/8 (0.0%)
+soglia 0.2 catene: 23/3850 (0.6%) · lingua it: 4/550 (0.7%) · lingua en: 3/550 (0.5%) · lingua es: 3/550 (0.5%) · lingua fr: 3/550 (0.5%) · lingua de: 2/550 (0.4%) · lingua nl: 4/550 (0.7%) · lingua pt: 4/550 (0.7%)

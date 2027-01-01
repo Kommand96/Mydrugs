@@ -1,0 +1,22 @@
+# Joi 6.9.4 — argomenti che riusano i nodi scritti a mano per la 7.0 (sinergia70/dati/nodi_apre.txt >> nodi_chiude.txt). GPL-3.0.
+@bella = bella >> festeggi,raccontami
+@successo = successo >> festeggi,raccontami,che_farai
+@triste = triste >> raccontami,pesa_di_piu,cosa_aiuta
+@stanco = stanco >> riposo,pesa_di_piu,giornata
+@rabbia = rabbia >> che_successo,raccontami
+@litigio = litigio >> che_successo,parlargli
+@ansia = ansia >> pesa_di_piu,cosa_aiuta,com_andata
+@solo = solo >> di_cosa_parliamo,giornata,cosa_aiuta
+@lutto = lutto >> ricordo,sono_qui
+@nostalgia = nostalgia >> ricordo,raccontami
+@decisione = decisione >> pro_contro,cosa_cambia
+@grazie = grazie >> niente
+@ridere = ridere >> di_cosa_parliamo,niente
+@confuso = critica >> che_serviva
+@critica = critica >> che_serviva
+@compito = compito >> esperto,di_cosa_parliamo
+@non_posso = non_posso >> niente,che_farai
+@storia = storia >> inizia_storia
+@saluto = saluto >> giornata,di_cosa_parliamo
+@nome = nome >> giornata,di_cosa_parliamo
+@q_salute = non_so >> esperto

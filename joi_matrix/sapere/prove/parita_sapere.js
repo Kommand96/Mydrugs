@@ -1,0 +1,2 @@
+'use strict'; const fs = require('fs'), V = process.env.JOI_VITAE || '/home/user/vitae', { apri, J } = require('./nodo.js'), P = JSON.parse(fs.readFileSync(V + '/parita.json', 'utf8')), aperte = new Set();
+fs.writeFileSync(V + '/parita_js.json', JSON.stringify(P.map(x => { if (!aperte.has(x.L)) { for (const l in J._banche) delete J._banche[l]; apri(x.L); aperte.add(x.L); } const cc = J.concetti(x.t, x.L), v = x.tipo === 'q' ? J.vettDomanda(x.t, cc) : J.vettFrase(x.t, x.L); return { c: J.carConcetti(cc), v: Array.from(v, y => +y.toFixed(5)) }; })));

@@ -1,0 +1,8 @@
+# Dinamica fra moduli — P6 sulla prova cieca: giuste, giuste nelle due frasi dopo un cambio, cambi falsi; differenze con bootstrap sulle conversazioni (e sui semi). GPL-3.0.   Uso: python3 conta_utile690.py cieca.json uscita.json
+import json, sys, numpy as np
+R = json.load(open(sys.argv[1])); g = np.random.default_rng(0); O = {}; A = {k: np.array([[[x['giuste'], x['n'], x['dopo'], x['nd'], x['falsi']] for x in s] for s in v], float) for k, v in R.items()}; n = A['ultima'].shape[1]; I = g.integers(0, n, (10000, n))
+q = lambda a, i=None, c=0, d=1: (lambda b: 100 * b[..., c].sum(-1) / b[..., d].sum(-1))(a.mean(0) if i is None else a.mean(0)[i])
+for k, a in A.items(): b = q(a, I); O[k] = dict(giuste=q(a), ic=np.percentile(b, [2.5, 97.5]).tolist(), dopo_cambio=q(a, None, 2, 3), falsi_per_100=q(a, None, 4, 1)); print(f"{k:16s} giuste {O[k]['giuste']:.2f} [{O[k]['ic'][0]:.2f}; {O[k]['ic'][1]:.2f}] · dopo un cambio {O[k]['dopo_cambio']:.1f} · cambi falsi ogni 100 frasi {O[k]['falsi_per_100']:.2f}" + (f" · semi {[round(float(100*s[:,0].sum()/s[:,1].sum()),2) for s in a]}" if len(a) > 1 else ''))
+for v, a, b in (('P6a', 'con influenza', 'ultima'), ('P6b', 'con influenza', 'senza influenza'), ('P6c', 'con influenza', 'semimarkov'), ('-', 'con influenza', 'markov'), ('-', 'semimarkov', 'ultima')):
+    d = q(A[a], I) - q(A[b], I); c = np.percentile(d, [2.5, 97.5]); e = (c[0] <= 0) if v == 'P6c' else (c[0] > 0); O[f'{a} - {b}'] = [q(A[a]) - q(A[b]), *c]; print(f'{v:4s} {a} − {b}: {q(A[a])-q(A[b]):+.2f} [{c[0]:+.2f}; {c[1]:+.2f}]' + ('' if v == '-' else ' CONFERMATA' if e else ' SBAGLIATA'))
+json.dump(O, open(sys.argv[2], 'w'), indent=1)

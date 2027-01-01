@@ -1,0 +1,229 @@
+{
+ "validazione_F1": {
+  "it": 0.41509665827588815,
+  "en": 0.45450620224804456,
+  "es": 0.41686387390956925,
+  "fr": 0.3971205557270057,
+  "de": 0.41590144044006827,
+  "nl": 0.3883716900803185,
+  "pt": 0.4245573349643151
+ },
+ "classi": {
+  "admiration": {
+   "F1": 0.593,
+   "soglia": 0.22,
+   "soglia_alta": 0.24,
+   "richiamo_alta": 0.57
+  },
+  "amusement": {
+   "F1": 0.682,
+   "soglia": 0.14,
+   "soglia_alta": 0.2,
+   "richiamo_alta": 0.618
+  },
+  "anger": {
+   "F1": 0.385,
+   "soglia": 0.12,
+   "soglia_alta": 0.35,
+   "richiamo_alta": 0.17
+  },
+  "annoyance": {
+   "F1": 0.276,
+   "soglia": 0.12,
+   "soglia_alta": 2.0,
+   "richiamo_alta": 0.0
+  },
+  "approval": {
+   "F1": 0.273,
+   "soglia": 0.12,
+   "soglia_alta": 0.48,
+   "richiamo_alta": 0.036
+  },
+  "caring": {
+   "F1": 0.35,
+   "soglia": 0.11,
+   "soglia_alta": 2.0,
+   "richiamo_alta": 0.0
+  },
+  "confusion": {
+   "F1": 0.316,
+   "soglia": 0.11,
+   "soglia_alta": 0.37,
+   "richiamo_alta": 0.102
+  },
+  "curiosity": {
+   "F1": 0.351,
+   "soglia": 0.16,
+   "soglia_alta": 0.36,
+   "richiamo_alta": 0.156
+  },
+  "desire": {
+   "F1": 0.482,
+   "soglia": 0.2,
+   "soglia_alta": 0.2,
+   "richiamo_alta": 0.375
+  },
+  "disappointment": {
+   "F1": 0.234,
+   "soglia": 0.08,
+   "soglia_alta": 2.0,
+   "richiamo_alta": 0.0
+  },
+  "disapproval": {
+   "F1": 0.318,
+   "soglia": 0.13,
+   "soglia_alta": 0.49,
+   "richiamo_alta": 0.036
+  },
+  "disgust": {
+   "F1": 0.374,
+   "soglia": 0.1,
+   "soglia_alta": 0.69,
+   "richiamo_alta": 0.04
+  },
+  "embarrassment": {
+   "F1": 0.43,
+   "soglia": 0.1,
+   "soglia_alta": 0.2,
+   "richiamo_alta": 0.241
+  },
+  "excitement": {
+   "F1": 0.268,
+   "soglia": 0.09,
+   "soglia_alta": 0.45,
+   "richiamo_alta": 0.083
+  },
+  "fear": {
+   "F1": 0.502,
+   "soglia": 0.09,
+   "soglia_alta": 0.2,
+   "richiamo_alta": 0.387
+  },
+  "gratitude": {
+   "F1": 0.826,
+   "soglia": 0.32,
+   "soglia_alta": 0.2,
+   "richiamo_alta": 0.767
+  },
+  "grief": {
+   "F1": 0.186,
+   "soglia": 0.03,
+   "soglia_alta": 2.0,
+   "richiamo_alta": 0.0
+  },
+  "joy": {
+   "F1": 0.493,
+   "soglia": 0.14,
+   "soglia_alta": 0.23,
+   "richiamo_alta": 0.355
+  },
+  "love": {
+   "F1": 0.688,
+   "soglia": 0.17,
+   "soglia_alta": 0.2,
+   "richiamo_alta": 0.717
+  },
+  "nervousness": {
+   "F1": 0.215,
+   "soglia": 0.07,
+   "soglia_alta": 2.0,
+   "richiamo_alta": 0.0
+  },
+  "optimism": {
+   "F1": 0.541,
+   "soglia": 0.16,
+   "soglia_alta": 0.2,
+   "richiamo_alta": 0.447
+  },
+  "pride": {
+   "F1": 0.514,
+   "soglia": 0.04,
+   "soglia_alta": 2.0,
+   "richiamo_alta": 0.0
+  },
+  "realization": {
+   "F1": 0.212,
+   "soglia": 0.1,
+   "soglia_alta": 2.0,
+   "richiamo_alta": 0.0
+  },
+  "relief": {
+   "F1": 0.086,
+   "soglia": 0.02,
+   "soglia_alta": 2.0,
+   "richiamo_alta": 0.0
+  },
+  "remorse": {
+   "F1": 0.607,
+   "soglia": 0.1,
+   "soglia_alta": 0.2,
+   "richiamo_alta": 0.532
+  },
+  "sadness": {
+   "F1": 0.427,
+   "soglia": 0.15,
+   "soglia_alta": 0.29,
+   "richiamo_alta": 0.282
+  },
+  "surprise": {
+   "F1": 0.428,
+   "soglia": 0.11,
+   "soglia_alta": 2.0,
+   "richiamo_alta": 0.0
+  },
+  "neutral": {
+   "F1": 0.609,
+   "soglia": 0.28,
+   "soglia_alta": 0.53,
+   "richiamo_alta": 0.332
+  }
+ },
+ "prova": {
+  "it": {
+   "F1_macro": 0.39042947326909655,
+   "esatta_prima": 0.5273631811141968,
+   "precisione_nominate": 0.6727664155005382,
+   "frasi_nominate": 0.30016583747927034
+  },
+  "en": {
+   "F1_macro": 0.4402292248349483,
+   "esatta_prima": 0.5807996988296509,
+   "precisione_nominate": 0.6848319709355132,
+   "frasi_nominate": 0.3556292611018979
+  },
+  "es": {
+   "F1_macro": 0.39374679671584945,
+   "esatta_prima": 0.5389717817306519,
+   "precisione_nominate": 0.6622481442205727,
+   "frasi_nominate": 0.3055094895890916
+  },
+  "fr": {
+   "F1_macro": 0.38818041933468833,
+   "esatta_prima": 0.52828449010849,
+   "precisione_nominate": 0.6769983686786297,
+   "frasi_nominate": 0.2997973097475585
+  },
+  "de": {
+   "F1_macro": 0.3953295147590872,
+   "esatta_prima": 0.5384190082550049,
+   "precisione_nominate": 0.6689509752240379,
+   "frasi_nominate": 0.30882623917449786
+  },
+  "nl": {
+   "F1_macro": 0.3782550254172188,
+   "esatta_prima": 0.5288373231887817,
+   "precisione_nominate": 0.6597031335898845,
+   "frasi_nominate": 0.29813893495485533
+  },
+  "pt": {
+   "F1_macro": 0.3972999267110895,
+   "esatta_prima": 0.5435783863067627,
+   "precisione_nominate": 0.6717791411042945,
+   "frasi_nominate": 0.3204348627234199
+  }
+ },
+ "sempre_neutro": {
+  "F1_macro": 0.017693770050299023,
+  "esatta_prima": 0.3292795419692993
+ }
+}

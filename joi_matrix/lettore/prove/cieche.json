@@ -1,0 +1,483 @@
+[
+ {
+  "tipo": "f",
+  "tema": "capitale Canada",
+  "q": {
+   "it": "qual è la capitale del Canada?",
+   "en": "what is the capital of Canada?",
+   "es": "¿cuál es la capital de Canadá?",
+   "fr": "quelle est la capitale du Canada ?",
+   "de": "was ist die Hauptstadt von Kanada?",
+   "nl": "wat is de hoofdstad van Canada?",
+   "pt": "qual é a capital do Canadá?"
+  },
+  "attese": [
+   "ottawa"
+  ]
+ },
+ {
+  "tipo": "f",
+  "tema": "Notte stellata",
+  "q": {
+   "it": "chi ha dipinto la Notte stellata?",
+   "en": "who painted The Starry Night?",
+   "es": "¿quién pintó La noche estrellada?",
+   "fr": "qui a peint La Nuit étoilée ?",
+   "de": "wer hat die Sternennacht gemalt?",
+   "nl": "wie heeft De sterrennacht geschilderd?",
+   "pt": "quem pintou A Noite Estrelada?"
+  },
+  "attese": [
+   "gogh"
+  ]
+ },
+ {
+  "tipo": "f",
+  "tema": "fine seconda guerra mondiale",
+  "q": {
+   "it": "quando è finita la seconda guerra mondiale?",
+   "en": "when did World War II end?",
+   "es": "¿cuándo terminó la Segunda Guerra Mundial?",
+   "fr": "quand s'est terminée la Seconde Guerre mondiale ?",
+   "de": "wann endete der Zweite Weltkrieg?",
+   "nl": "wanneer eindigde de Tweede Wereldoorlog?",
+   "pt": "quando terminou a Segunda Guerra Mundial?"
+  },
+  "attese": [
+   "1945"
+  ]
+ },
+ {
+  "tipo": "f",
+  "tema": "pianeti",
+  "q": {
+   "it": "quanti pianeti ci sono nel sistema solare?",
+   "en": "how many planets are there in the solar system?",
+   "es": "¿cuántos planetas hay en el sistema solar?",
+   "fr": "combien de planètes y a-t-il dans le système solaire ?",
+   "de": "wie viele Planeten gibt es im Sonnensystem?",
+   "nl": "hoeveel planeten zijn er in het zonnestelsel?",
+   "pt": "quantos planetas existem no sistema solar?"
+  },
+  "attese": [
+   "\\b(8|otto|eight|ocho|huit|acht|oito)\\b"
+  ]
+ },
+ {
+  "tipo": "f",
+  "tema": "Piccolo principe",
+  "q": {
+   "it": "chi ha scritto Il piccolo principe?",
+   "en": "who wrote The Little Prince?",
+   "es": "¿quién escribió El principito?",
+   "fr": "qui a écrit Le Petit Prince ?",
+   "de": "wer hat Der kleine Prinz geschrieben?",
+   "nl": "wie schreef De kleine prins?",
+   "pt": "quem escreveu O Pequeno Príncipe?"
+  },
+  "attese": [
+   "exup[eé]ry"
+  ]
+ },
+ {
+  "tipo": "f",
+  "tema": "altezza Monte Bianco",
+  "q": {
+   "it": "quanto è alto il Monte Bianco?",
+   "en": "how high is Mont Blanc?",
+   "es": "¿cuánto mide el Mont Blanc?",
+   "fr": "quelle est la hauteur du mont Blanc ?",
+   "de": "wie hoch ist der Mont Blanc?",
+   "nl": "hoe hoog is de Mont Blanc?",
+   "pt": "qual é a altura do Monte Branco?"
+  },
+  "attese": [
+   "4[ .,\\u00a0\\u202f']?8(0[5-9]|1[01])"
+  ]
+ },
+ {
+  "tipo": "f",
+  "tema": "moneta Polonia",
+  "q": {
+   "it": "che moneta si usa in Polonia?",
+   "en": "what currency is used in Poland?",
+   "es": "¿qué moneda se usa en Polonia?",
+   "fr": "quelle est la monnaie de la Pologne ?",
+   "de": "welche Währung hat Polen?",
+   "nl": "welke munt gebruiken ze in Polen?",
+   "pt": "que moeda se usa na Polônia?"
+  },
+  "attese": [
+   "z[lł]ot|\\bPLN|esloti"
+  ]
+ },
+ {
+  "tipo": "f",
+  "tema": "Quattro stagioni",
+  "q": {
+   "it": "chi ha composto Le quattro stagioni?",
+   "en": "who composed The Four Seasons?",
+   "es": "¿quién compuso Las cuatro estaciones?",
+   "fr": "qui a composé Les Quatre Saisons ?",
+   "de": "wer hat Die vier Jahreszeiten komponiert?",
+   "nl": "wie componeerde De vier jaargetijden?",
+   "pt": "quem compôs As Quatro Estações?"
+  },
+  "attese": [
+   "vivaldi"
+  ]
+ },
+ {
+  "tipo": "f",
+  "tema": "nascita Napoleone",
+  "q": {
+   "it": "quando è nato Napoleone Bonaparte?",
+   "en": "when was Napoleon Bonaparte born?",
+   "es": "¿cuándo nació Napoleón Bonaparte?",
+   "fr": "quand est né Napoléon Bonaparte ?",
+   "de": "wann wurde Napoleon Bonaparte geboren?",
+   "nl": "wanneer is Napoleon Bonaparte geboren?",
+   "pt": "quando nasceu Napoleão Bonaparte?"
+  },
+  "attese": [
+   "1769"
+  ]
+ },
+ {
+  "tipo": "f",
+  "tema": "continente Egitto",
+  "q": {
+   "it": "in quale continente si trova l'Egitto?",
+   "en": "on which continent is Egypt?",
+   "es": "¿en qué continente está Egipto?",
+   "fr": "sur quel continent se trouve l'Égypte ?",
+   "de": "auf welchem Kontinent liegt Ägypten?",
+   "nl": "op welk continent ligt Egypte?",
+   "pt": "em que continente fica o Egito?"
+  },
+  "attese": [
+   "[aá]fri[ck]|afrique"
+  ]
+ },
+ {
+  "tipo": "d",
+  "tema": "nascita autrice Harry Potter",
+  "q": {
+   "it": "dov'è nata l'autrice di Harry Potter?",
+   "en": "where was the author of Harry Potter born?",
+   "es": "¿dónde nació la autora de Harry Potter?",
+   "fr": "où est née l'autrice de Harry Potter ?",
+   "de": "wo wurde die Autorin von Harry Potter geboren?",
+   "nl": "waar is de schrijfster van Harry Potter geboren?",
+   "pt": "onde nasceu a autora de Harry Potter?"
+  },
+  "attese": [
+   "\\byate\\b"
+  ]
+ },
+ {
+  "tipo": "d",
+  "tema": "capitale paese Machu Picchu",
+  "q": {
+   "it": "qual è la capitale del paese in cui si trova Machu Picchu?",
+   "en": "what is the capital of the country where Machu Picchu is located?",
+   "es": "¿cuál es la capital del país donde está Machu Picchu?",
+   "fr": "quelle est la capitale du pays où se trouve le Machu Picchu ?",
+   "de": "was ist die Hauptstadt des Landes, in dem Machu Picchu liegt?",
+   "nl": "wat is de hoofdstad van het land waar Machu Picchu ligt?",
+   "pt": "qual é a capital do país onde fica Machu Picchu?"
+  },
+  "attese": [
+   "\\blima\\b"
+  ]
+ },
+ {
+  "tipo": "d",
+  "tema": "presidente sbarco Luna",
+  "q": {
+   "it": "chi era il presidente degli Stati Uniti quando l'uomo è andato sulla Luna?",
+   "en": "who was the US president when man first landed on the Moon?",
+   "es": "¿quién era el presidente de Estados Unidos cuando el hombre llegó a la Luna?",
+   "fr": "qui était le président des États-Unis quand l'homme a marché sur la Lune ?",
+   "de": "wer war Präsident der USA, als der erste Mensch auf dem Mond landete?",
+   "nl": "wie was president van de VS toen de eerste mens op de maan landde?",
+   "pt": "quem era o presidente dos Estados Unidos quando o homem chegou à Lua?"
+  },
+  "attese": [
+   "nixon"
+  ]
+ },
+ {
+  "tipo": "d",
+  "tema": "più grande Spagna Italia",
+  "q": {
+   "it": "è più grande la Spagna o l'Italia?",
+   "en": "which is larger, Spain or Italy?",
+   "es": "¿qué es más grande, España o Italia?",
+   "fr": "quel pays est le plus grand, l'Espagne ou l'Italie ?",
+   "de": "welches Land ist größer, Spanien oder Italien?",
+   "nl": "welk land is groter, Spanje of Italië?",
+   "pt": "qual é maior, a Espanha ou a Itália?"
+  },
+  "attese": [
+   "spagna|spain|españa|espagne|spanien|spanje|espanha"
+  ]
+ },
+ {
+  "tipo": "d",
+  "tema": "età Mozart",
+  "q": {
+   "it": "quanti anni aveva Mozart quando è morto?",
+   "en": "how old was Mozart when he died?",
+   "es": "¿qué edad tenía Mozart cuando murió?",
+   "fr": "quel âge avait Mozart à sa mort ?",
+   "de": "wie alt war Mozart, als er starb?",
+   "nl": "hoe oud was Mozart toen hij stierf?",
+   "pt": "quantos anos tinha Mozart quando morreu?"
+  },
+  "attese": [
+   "\\b35\\b"
+  ]
+ },
+ {
+  "tipo": "d",
+  "tema": "fiume Sudamerica",
+  "q": {
+   "it": "qual è il fiume più lungo del Sudamerica?",
+   "en": "what is the longest river in South America?",
+   "es": "¿cuál es el río más largo de Sudamérica?",
+   "fr": "quel est le plus long fleuve d'Amérique du Sud ?",
+   "de": "was ist der längste Fluss Südamerikas?",
+   "nl": "wat is de langste rivier van Zuid-Amerika?",
+   "pt": "qual é o rio mais longo da América do Sul?"
+  },
+  "attese": [
+   "ama[sz]on|rio delle amazzoni|amazzoni"
+  ]
+ },
+ {
+  "tipo": "d",
+  "tema": "mondiali 2014",
+  "q": {
+   "it": "chi ha vinto i mondiali di calcio del 2014?",
+   "en": "who won the 2014 World Cup?",
+   "es": "¿quién ganó el Mundial de fútbol de 2014?",
+   "fr": "qui a gagné la Coupe du monde de football 2014 ?",
+   "de": "wer hat die Fußball-Weltmeisterschaft 2014 gewonnen?",
+   "nl": "wie won het WK voetbal in 2014?",
+   "pt": "quem ganhou a Copa do Mundo de 2014?"
+  },
+  "attese": [
+   "german|aleman|allemagne|deutsch|duits|alemanha|tedesc"
+  ]
+ },
+ {
+  "tipo": "d",
+  "tema": "lingua paese Vienna",
+  "q": {
+   "it": "che lingua si parla nel paese che ha Vienna come capitale?",
+   "en": "what language is spoken in the country whose capital is Vienna?",
+   "es": "¿qué idioma se habla en el país cuya capital es Viena?",
+   "fr": "quelle langue parle-t-on dans le pays dont la capitale est Vienne ?",
+   "de": "welche Sprache spricht man in dem Land, dessen Hauptstadt Wien ist?",
+   "nl": "welke taal spreekt men in het land met Wenen als hoofdstad?",
+   "pt": "que língua se fala no país cuja capital é Viena?"
+  },
+  "attese": [
+   "tedesc|german|alem[aá]n|allemand|deutsch|duits|alemão"
+  ]
+ },
+ {
+  "tipo": "c",
+  "tema": "pelle d’oca",
+  "q": {
+   "it": "perché viene la pelle d'oca?",
+   "en": "why do we get goosebumps?",
+   "es": "¿por qué se nos pone la piel de gallina?",
+   "fr": "pourquoi a-t-on la chair de poule ?",
+   "de": "warum bekommt man eine Gänsehaut?",
+   "nl": "waarom krijg je kippenvel?",
+   "pt": "por que ficamos arrepiados?"
+  },
+  "attese": [
+   "fredd|cold|fr[ií]o|froid|kält|kalt|\\bkou|emozion|emotion|emoci|emoç|muscol|muscle|músc|muskel|spier"
+  ]
+ },
+ {
+  "tipo": "c",
+  "tema": "microonde",
+  "q": {
+   "it": "come fa il microonde a scaldare il cibo?",
+   "en": "how does a microwave heat food?",
+   "es": "¿cómo calienta la comida el microondas?",
+   "fr": "comment le micro-ondes chauffe-t-il les aliments ?",
+   "de": "wie erhitzt die Mikrowelle das Essen?",
+   "nl": "hoe verwarmt een magnetron het eten?",
+   "pt": "como o micro-ondas esquenta a comida?"
+  },
+  "attese": [
+   "molec|molek|moléc|acqua|water|agua|\\beau\\b|wasser|água"
+  ]
+ },
+ {
+  "tipo": "c",
+  "tema": "gatti al buio",
+  "q": {
+   "it": "perché i gatti vedono al buio?",
+   "en": "why can cats see in the dark?",
+   "es": "¿por qué los gatos ven en la oscuridad?",
+   "fr": "pourquoi les chats voient-ils dans le noir ?",
+   "de": "warum können Katzen im Dunkeln sehen?",
+   "nl": "waarom kunnen katten in het donker zien?",
+   "pt": "por que os gatos enxergam no escuro?"
+  },
+  "attese": [
+   "tapetum|retina|r[ée]tine|netzhaut|netvlies|bastoncell|\\brods?\\b|bastones|bâtonnet|stäbchen|staafjes|bastonete|riflett|reflect|refle[jtc]|réfléch|reflekt|weerkaats|pupil"
+  ]
+ },
+ {
+  "tipo": "c",
+  "tema": "frigorifero",
+  "q": {
+   "it": "come funziona il frigorifero?",
+   "en": "how does a refrigerator work?",
+   "es": "¿cómo funciona un frigorífico?",
+   "fr": "comment fonctionne un réfrigérateur ?",
+   "de": "wie funktioniert ein Kühlschrank?",
+   "nl": "hoe werkt een koelkast?",
+   "pt": "como funciona uma geladeira?"
+  },
+  "attese": [
+   "compress|kompress|evapor|évapor|verdampf|verdamp|refrigerant|refrigerante|réfrigérant|kältemittel|koudemiddel|koelmiddel"
+  ]
+ },
+ {
+  "tipo": "c",
+  "tema": "zanzare",
+  "q": {
+   "it": "perché le zanzare pungono?",
+   "en": "why do mosquitoes bite?",
+   "es": "¿por qué pican los mosquitos?",
+   "fr": "pourquoi les moustiques piquent-ils ?",
+   "de": "warum stechen Mücken?",
+   "nl": "waarom steken muggen?",
+   "pt": "por que os mosquitos picam?"
+  },
+  "attese": [
+   "sangu|blood|\\bsang\\b|blut|bloed|uova|\\beggs?\\b|huevo|œuf|oeuf|\\beier|\\bovos"
+  ]
+ },
+ {
+  "tipo": "c",
+  "tema": "sudare",
+  "q": {
+   "it": "perché si suda?",
+   "en": "why do we sweat?",
+   "es": "¿por qué sudamos?",
+   "fr": "pourquoi transpire-t-on ?",
+   "de": "warum schwitzt man?",
+   "nl": "waarom zweten we?",
+   "pt": "por que suamos?"
+  },
+  "attese": [
+   "temperatur|températur|raffredd|cool|enfri|refroid|refrig|kühl|koel|afkoel|resfri|calore|\\bheat|calor|chaleur|wärme|warmte"
+  ]
+ },
+ {
+  "tipo": "c",
+  "tema": "nuvole",
+  "q": {
+   "it": "come si formano le nuvole?",
+   "en": "how do clouds form?",
+   "es": "¿cómo se forman las nubes?",
+   "fr": "comment se forment les nuages ?",
+   "de": "wie entstehen Wolken?",
+   "nl": "hoe ontstaan wolken?",
+   "pt": "como se formam as nuvens?"
+  },
+  "attese": [
+   "vapo|dampf|damp|condens|kondens"
+  ]
+ },
+ {
+  "tipo": "c",
+  "tema": "vulcani",
+  "q": {
+   "it": "perché i vulcani eruttano?",
+   "en": "why do volcanoes erupt?",
+   "es": "¿por qué entran en erupción los volcanes?",
+   "fr": "pourquoi les volcans entrent-ils en éruption ?",
+   "de": "warum brechen Vulkane aus?",
+   "nl": "waarom barsten vulkanen uit?",
+   "pt": "por que os vulcões entram em erupção?"
+  },
+  "attese": [
+   "magma"
+  ]
+ },
+ {
+  "tipo": "c",
+  "tema": "stagioni",
+  "q": {
+   "it": "perché ci sono le stagioni?",
+   "en": "why are there seasons?",
+   "es": "¿por qué hay estaciones del año?",
+   "fr": "pourquoi y a-t-il des saisons ?",
+   "de": "warum gibt es Jahreszeiten?",
+   "nl": "waarom zijn er seizoenen?",
+   "pt": "por que existem as estações do ano?"
+  },
+  "attese": [
+   "inclin|tilt|neig|schräg|geneigt|\\basse\\b|\\baxis|\\baxe|\\beje\\b|achse|\\bas\\b|aardas|\\beixo"
+  ]
+ },
+ {
+  "tipo": "c",
+  "tema": "formaggio",
+  "q": {
+   "it": "come si fa il formaggio?",
+   "en": "how is cheese made?",
+   "es": "¿cómo se hace el queso?",
+   "fr": "comment fait-on le fromage ?",
+   "de": "wie wird Käse gemacht?",
+   "nl": "hoe wordt kaas gemaakt?",
+   "pt": "como se faz queijo?"
+  },
+  "attese": [
+   "latte|milk|leche|\\blait|milch|melk|leite",
+   "coagul|cagli|rennet|curd|cuaj|caill|présure|\\blab|gerinn|dickleg|strem|wrongel|coalh|ferment"
+  ]
+ },
+ {
+  "tipo": "c",
+  "tema": "carie",
+  "q": {
+   "it": "perché vengono le carie?",
+   "en": "why do teeth get cavities?",
+   "es": "¿por qué salen caries en los dientes?",
+   "fr": "pourquoi a-t-on des caries ?",
+   "de": "warum bekommt man Karies?",
+   "nl": "waarom krijg je gaatjes in je tanden?",
+   "pt": "por que aparecem cáries nos dentes?"
+  },
+  "attese": [
+   "batter|bakter|bactér|acid|ácid|säur|\\bzuur|zuren|zuccher|sugar|azúcar|sucre|zucker|suiker|açúcar"
+  ]
+ },
+ {
+  "tipo": "c",
+  "tema": "pile",
+  "q": {
+   "it": "come funziona una pila?",
+   "en": "how does a battery work?",
+   "es": "¿cómo funciona una pila?",
+   "fr": "comment fonctionne une pile électrique ?",
+   "de": "wie funktioniert eine Batterie?",
+   "nl": "hoe werkt een batterij?",
+   "pt": "como funciona uma pilha?"
+  },
+  "attese": [
+   "chimic|chemic|quími|chimi|chemi|elettrod|electrod|électrod|elektrod|elettrol|electrol|électrol|elektrol|eletrod|eletról|anod|ânod|catod|kathod"
+  ]
+ }
+]

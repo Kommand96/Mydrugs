@@ -1,0 +1,2174 @@
+{
+ "errori": [],
+ "avvisi": [],
+ "turni": [
+  {
+   "q": "Ciao",
+   "t": "Ciao! Che piacere sentirti. Come stai?",
+   "ms": 1231,
+   "se": null,
+   "predErrSelf": 0
+  },
+  {
+   "q": "Mi piace la montagna",
+   "t": "Bello! Da quanto tempo ti piace la montagna?",
+   "ms": 948,
+   "se": {
+    "previsti": {
+     "esito": 0,
+     "eco": 0,
+     "coinvolgimento": 1.5,
+     "sorpresa": 1,
+     "emozione": 0
+    },
+    "reali": {
+     "esito": 1,
+     "eco": 0,
+     "coinvolgimento": 1.6094379124341003,
+     "sorpresa": 10.132780611845838,
+     "emozione": 0.5001927642072931
+    },
+    "accoglienza": 1,
+    "registro": "naturale",
+    "ramo": "dialogo",
+    "gnomon": {
+     "esito": {
+      "errori": {
+       "joi_se": 1,
+       "last_value": 1,
+       "historical_mean": 1
+      },
+      "vantaggio": 0,
+      "stato": "complete"
+     },
+     "eco": {
+      "errori": {
+       "joi_se": 0,
+       "last_value": 0,
+       "historical_mean": 0
+      },
+      "vantaggio": 0,
+      "stato": "complete"
+     },
+     "coinvolgimento": {
+      "errori": {
+       "joi_se": 0.10943791243410028,
+       "last_value": 0.10943791243410028,
+       "historical_mean": 0.10943791243410028
+      },
+      "vantaggio": 0,
+      "stato": "complete"
+     },
+     "sorpresa": {
+      "errori": {
+       "joi_se": 9.132780611845838,
+       "last_value": 9.132780611845838,
+       "historical_mean": 9.132780611845838
+      },
+      "vantaggio": 0,
+      "stato": "complete"
+     },
+     "emozione": {
+      "errori": {
+       "joi_se": 0.5001927642072931,
+       "last_value": 0.5001927642072931,
+       "historical_mean": 0.5001927642072931
+      },
+      "vantaggio": 0,
+      "stato": "complete"
+     }
+    },
+    "hrr": [
+     [
+      "ramo:diretta",
+      "accoglienza",
+      1
+     ],
+     [
+      "previsione:esito",
+      "vantaggio",
+      0
+     ],
+     [
+      "previsione:eco",
+      "vantaggio",
+      0
+     ],
+     [
+      "previsione:coinvolgimento",
+      "vantaggio",
+      0
+     ],
+     [
+      "previsione:sorpresa",
+      "vantaggio",
+      0
+     ],
+     [
+      "previsione:emozione",
+      "vantaggio",
+      0
+     ]
+    ]
+   },
+   "predErrSelf": 0.3363228190721161
+  },
+  {
+   "q": "Sì, esatto!",
+   "t": "Non ho materiale pertinente per rispondere a questo.",
+   "ms": 816,
+   "se": {
+    "previsti": {
+     "esito": 0.03906584483672497,
+     "eco": 0,
+     "coinvolgimento": 1.5042752845064056,
+     "sorpresa": 1.3567797903102197,
+     "emozione": 0.01954045291497467
+    },
+    "reali": {
+     "esito": 1,
+     "eco": 0,
+     "coinvolgimento": 1.0986122886681098,
+     "sorpresa": 11.856720837316166,
+     "emozione": 0
+    },
+    "accoglienza": 1,
+    "registro": "naturale",
+    "ramo": "dialogo",
+    "gnomon": {
+     "esito": {
+      "errori": {
+       "joi_se": 0.9609341551632751,
+       "last_value": 0,
+       "historical_mean": 0
+      },
+      "vantaggio": -0.48,
+      "stato": "complete"
+     },
+     "eco": {
+      "errori": {
+       "joi_se": 0,
+       "last_value": 0,
+       "historical_mean": 0
+      },
+      "vantaggio": 0,
+      "stato": "complete"
+     },
+     "coinvolgimento": {
+      "errori": {
+       "joi_se": 0.4056629958382958,
+       "last_value": 0.5108256237659905,
+       "historical_mean": 0.5108256237659905
+      },
+      "vantaggio": 0.018,
+      "stato": "complete"
+     },
+     "sorpresa": {
+      "errori": {
+       "joi_se": 10.499941047005946,
+       "last_value": 1.7239402254703275,
+       "historical_mean": 1.7239402254703275
+      },
+      "vantaggio": -0.878,
+      "stato": "complete"
+     },
+     "emozione": {
+      "errori": {
+       "joi_se": 0.01954045291497467,
+       "last_value": 0.5001927642072931,
+       "historical_mean": 0.5001927642072931
+      },
+      "vantaggio": 0.24,
+      "stato": "complete"
+     }
+    },
+    "hrr": [
+     [
+      "ramo:diretta",
+      "accoglienza",
+      1
+     ],
+     [
+      "previsione:esito",
+      "vantaggio",
+      -0.24023353879081877
+     ],
+     [
+      "previsione:eco",
+      "vantaggio",
+      0
+     ],
+     [
+      "previsione:coinvolgimento",
+      "vantaggio",
+      0.008763552327307892
+     ],
+     [
+      "previsione:sorpresa",
+      "vantaggio",
+      -0.4388000410767809
+     ],
+     [
+      "previsione:emozione",
+      "vantaggio",
+      0.1201630778230796
+     ]
+    ]
+   },
+   "predErrSelf": 0.3215683816092204
+  },
+  {
+   "q": "Oggi ho camminato molto in montagna",
+   "t": "Non ho materiale pertinente per rispondere a questo.",
+   "ms": 957,
+   "se": {
+    "previsti": {
+     "esito": 0.03222399492903812,
+     "eco": 0,
+     "coinvolgimento": 1.4944865421014606,
+     "sorpresa": 1.3248029208614551,
+     "emozione": 0.00726639217191377
+    },
+    "reali": {
+     "esito": 0,
+     "eco": 0,
+     "coinvolgimento": 1.9459101490553132,
+     "sorpresa": 10.444569026852047,
+     "emozione": 0
+    },
+    "accoglienza": -0.2,
+    "registro": "conversazionale",
+    "ramo": "nomaterial",
+    "gnomon": {
+     "esito": {
+      "errori": {
+       "joi_se": 0.03222399492903812,
+       "last_value": 1,
+       "historical_mean": 1
+      },
+      "vantaggio": 0.484,
+      "stato": "complete"
+     },
+     "eco": {
+      "errori": {
+       "joi_se": 0,
+       "last_value": 0,
+       "historical_mean": 0
+      },
+      "vantaggio": 0,
+      "stato": "complete"
+     },
+     "coinvolgimento": {
+      "errori": {
+       "joi_se": 0.45142360695385264,
+       "last_value": 0.8472978603872034,
+       "historical_mean": 0.5918850485042082
+      },
+      "vantaggio": 0.023,
+      "stato": "complete"
+     },
+     "sorpresa": {
+      "errori": {
+       "joi_se": 9.119766105990593,
+       "last_value": 1.4121518104641186,
+       "historical_mean": 0.5501816977289558
+      },
+      "vantaggio": -0.857,
+      "stato": "complete"
+     },
+     "emozione": {
+      "errori": {
+       "joi_se": 0.00726639217191377,
+       "last_value": 0,
+       "historical_mean": 0.25009638210364654
+      },
+      "vantaggio": -0.004,
+      "stato": "complete"
+     }
+    },
+    "hrr": [
+     [
+      "ramo:recupero",
+      "accoglienza",
+      -0.2
+     ],
+     [
+      "previsione:esito",
+      "vantaggio",
+      0.001140308317947795
+     ],
+     [
+      "previsione:eco",
+      "vantaggio",
+      0
+     ],
+     [
+      "previsione:coinvolgimento",
+      "vantaggio",
+      0.01364578163766946
+     ],
+     [
+      "previsione:sorpresa",
+      "vantaggio",
+      -0.5781861743265752
+     ],
+     [
+      "previsione:emozione",
+      "vantaggio",
+      0.0788976531867341
+     ]
+    ]
+   },
+   "predErrSelf": 0.20139181439503542
+  },
+  {
+   "q": "No, non è vero",
+   "t": "Posso provare a dirlo in un altro modo.",
+   "ms": 898,
+   "se": {
+    "previsti": {
+     "esito": 0.03078247732579594,
+     "eco": 0,
+     "coinvolgimento": 1.5124382255761102,
+     "sorpresa": 1.690149697459172,
+     "emozione": 0.006746889040533843
+    },
+    "reali": {
+     "esito": -1,
+     "eco": 0,
+     "coinvolgimento": 1.6094379124341003,
+     "sorpresa": 11.560522751367175,
+     "emozione": 0
+    },
+    "accoglienza": -1,
+    "registro": "conversazionale",
+    "ramo": "nomaterial",
+    "gnomon": {
+     "esito": {
+      "errori": {
+       "joi_se": 1.0307824773257959,
+       "last_value": 1,
+       "historical_mean": 1.6666666666666665
+      },
+      "vantaggio": -0.015,
+      "stato": "complete"
+     },
+     "eco": {
+      "errori": {
+       "joi_se": 0,
+       "last_value": 0,
+       "historical_mean": 0
+      },
+      "vantaggio": 0,
+      "stato": "complete"
+     },
+     "coinvolgimento": {
+      "errori": {
+       "joi_se": 0.0969996868579901,
+       "last_value": 0.33647223662121295,
+       "historical_mean": 0.058117795714925924
+      },
+      "vantaggio": -0.006,
+      "stato": "complete"
+     },
+     "sorpresa": {
+      "errori": {
+       "joi_se": 9.870373053908004,
+       "last_value": 1.115953724515128,
+       "historical_mean": 0.7491659260291588
+      },
+      "vantaggio": -0.912,
+      "stato": "complete"
+     },
+     "emozione": {
+      "errori": {
+       "joi_se": 0.006746889040533843,
+       "last_value": 0,
+       "historical_mean": 0.16673092140243104
+      },
+      "vantaggio": -0.003,
+      "stato": "complete"
+     }
+    },
+    "hrr": [
+     [
+      "ramo:recupero",
+      "accoglienza",
+      -0.6
+     ],
+     [
+      "previsione:esito",
+      "vantaggio",
+      -0.002992578427263637
+     ],
+     [
+      "previsione:eco",
+      "vantaggio",
+      0
+     ],
+     [
+      "previsione:coinvolgimento",
+      "vantaggio",
+      0.00861425743062442
+     ],
+     [
+      "previsione:sorpresa",
+      "vantaggio",
+      -0.6616698089419025
+     ],
+     [
+      "previsione:emozione",
+      "vantaggio",
+      0.05832987875998385
+     ]
+    ]
+   },
+   "predErrSelf": 0.30439372061005937
+  },
+  {
+   "q": "Che cosa pensi del mare?",
+   "t": "La gente o lo studente.",
+   "ms": 796,
+   "se": {
+    "previsti": {
+     "esito": -0.00975312358912028,
+     "eco": 0,
+     "coinvolgimento": 1.5170873916102692,
+     "sorpresa": 2.0507400034196577,
+     "emozione": 0.007392370364795628
+    },
+    "reali": {
+     "esito": 0,
+     "eco": 0,
+     "coinvolgimento": 1.791759469228055,
+     "sorpresa": 11.919488439693781,
+     "emozione": 0
+    },
+    "accoglienza": -0.2,
+    "registro": "conversazionale",
+    "ramo": "stub",
+    "gnomon": {
+     "esito": {
+      "errori": {
+       "joi_se": 0.00975312358912028,
+       "last_value": 1,
+       "historical_mean": 0.25
+      },
+      "vantaggio": 0.12,
+      "stato": "complete"
+     },
+     "eco": {
+      "errori": {
+       "joi_se": 0,
+       "last_value": 0,
+       "historical_mean": 0
+      },
+      "vantaggio": 0,
+      "stato": "complete"
+     },
+     "coinvolgimento": {
+      "errori": {
+       "joi_se": 0.2746720776177858,
+       "last_value": 0.18232155679395468,
+       "historical_mean": 0.22590990358014906
+      },
+      "vantaggio": -0.008,
+      "stato": "complete"
+     },
+     "sorpresa": {
+      "errori": {
+       "joi_se": 9.868748436274124,
+       "last_value": 0.3589656883266059,
+       "historical_mean": 0.9208401328484737
+      },
+      "vantaggio": -0.895,
+      "stato": "complete"
+     },
+     "emozione": {
+      "errori": {
+       "joi_se": 0.007392370364795628,
+       "last_value": 0,
+       "historical_mean": 0.12504819105182327
+      },
+      "vantaggio": -0.004,
+      "stato": "complete"
+     }
+    },
+    "hrr": [
+     [
+      "ramo:recupero",
+      "accoglienza",
+      -0.4666666666666666
+     ],
+     [
+      "previsione:esito",
+      "vantaggio",
+      0.021630624899277064
+     ],
+     [
+      "previsione:eco",
+      "vantaggio",
+      0
+     ],
+     [
+      "previsione:coinvolgimento",
+      "vantaggio",
+      0.005266000143244978
+     ],
+     [
+      "previsione:sorpresa",
+      "vantaggio",
+      -0.7082940132220351
+     ],
+     [
+      "previsione:emozione",
+      "vantaggio",
+      0.04592466597150752
+     ]
+    ]
+   },
+   "predErrSelf": 0.20824525404146693
+  },
+  {
+   "q": "Interessante, grazie",
+   "t": "Prego, figurati!",
+   "ms": 919,
+   "se": {
+    "previsti": {
+     "esito": 0.04275937832487711,
+     "eco": 0,
+     "coinvolgimento": 1.5080782177703331,
+     "sorpresa": 2.273546056086686,
+     "emozione": 0.015469077433021287
+    },
+    "reali": {
+     "esito": 1,
+     "eco": 0,
+     "coinvolgimento": 1.0986122886681098,
+     "sorpresa": 8.995291105736905,
+     "emozione": 0.5001927642072931
+    },
+    "accoglienza": 1,
+    "registro": "naturale",
+    "ramo": "mondo",
+    "gnomon": {
+     "esito": {
+      "errori": {
+       "joi_se": 0.9572406216751229,
+       "last_value": 1,
+       "historical_mean": 0.8
+      },
+      "vantaggio": -0.079,
+      "stato": "complete"
+     },
+     "eco": {
+      "errori": {
+       "joi_se": 0,
+       "last_value": 0,
+       "historical_mean": 0
+      },
+      "vantaggio": 0,
+      "stato": "complete"
+     },
+     "coinvolgimento": {
+      "errori": {
+       "joi_se": 0.40946592910222335,
+       "last_value": 0.6931471805599452,
+       "historical_mean": 0.512419257695826
+      },
+      "vantaggio": 0.017,
+      "stato": "complete"
+     },
+     "sorpresa": {
+      "errori": {
+       "joi_se": 6.721745049650219,
+       "last_value": 2.924197333956876,
+       "historical_mean": 2.187525227678096
+      },
+      "vantaggio": -0.453,
+      "stato": "complete"
+     },
+     "emozione": {
+      "errori": {
+       "joi_se": 0.4847236867742718,
+       "last_value": 0.5001927642072931,
+       "historical_mean": 0.40015421136583446
+      },
+      "vantaggio": 0.008,
+      "stato": "complete"
+     }
+    },
+    "hrr": [
+     [
+      "ramo:diretta",
+      "accoglienza",
+      1
+     ],
+     [
+      "previsione:esito",
+      "vantaggio",
+      0.004922135609803979
+     ],
+     [
+      "previsione:eco",
+      "vantaggio",
+      0
+     ],
+     [
+      "previsione:coinvolgimento",
+      "vantaggio",
+      0.007248148135859778
+     ],
+     [
+      "previsione:sorpresa",
+      "vantaggio",
+      -0.6658153413845647
+     ],
+     [
+      "previsione:emozione",
+      "vantaggio",
+      0.03955964476234137
+     ]
+    ]
+   },
+   "predErrSelf": 0.2922801961413513
+  },
+  {
+   "q": "Il mare d'inverno è bellissimo",
+   "t": "Questo mi sembra un punto rilevante.",
+   "ms": 962,
+   "se": {
+    "previsti": {
+     "esito": 0.07018162943972843,
+     "eco": 0,
+     "coinvolgimento": 1.493018608571378,
+     "sorpresa": 2.4133036277616524,
+     "emozione": 0.030512263248345994
+    },
+    "reali": {
+     "esito": 0,
+     "eco": 0,
+     "coinvolgimento": 1.791759469228055,
+     "sorpresa": 8.29545601658652,
+     "emozione": 0
+    },
+    "accoglienza": -0.2,
+    "registro": "naturale",
+    "ramo": "dialogo",
+    "gnomon": {
+     "esito": {
+      "errori": {
+       "joi_se": 0.07018162943972843,
+       "last_value": 1,
+       "historical_mean": 0.3333333333333333
+      },
+      "vantaggio": 0.132,
+      "stato": "complete"
+     },
+     "eco": {
+      "errori": {
+       "joi_se": 0,
+       "last_value": 0,
+       "historical_mean": 0
+      },
+      "vantaggio": 0,
+      "stato": "complete"
+     },
+     "coinvolgimento": {
+      "errori": {
+       "joi_se": 0.29874086065667704,
+       "last_value": 0.6931471805599452,
+       "historical_mean": 0.2661311324800901
+      },
+      "vantaggio": -0.005,
+      "stato": "complete"
+     },
+     "sorpresa": {
+      "errori": {
+       "joi_se": 5.882152388824868,
+       "last_value": 0.6998350891503851,
+       "historical_mean": 2.522772778882132
+      },
+      "vantaggio": -0.518,
+      "stato": "complete"
+     },
+     "emozione": {
+      "errori": {
+       "joi_se": 0.030512263248345994,
+       "last_value": 0.5001927642072931,
+       "historical_mean": 0.16673092140243104
+      },
+      "vantaggio": 0.235,
+      "stato": "complete"
+     }
+    },
+    "hrr": [
+     [
+      "ramo:diretta",
+      "accoglienza",
+      0.7
+     ],
+     [
+      "previsione:esito",
+      "vantaggio",
+      0.023015523657946617
+     ],
+     [
+      "previsione:eco",
+      "vantaggio",
+      0
+     ],
+     [
+      "previsione:coinvolgimento",
+      "vantaggio",
+      0.005436276302722978
+     ],
+     [
+      "previsione:sorpresa",
+      "vantaggio",
+      -0.6447319683249766
+     ],
+     [
+      "previsione:emozione",
+      "vantaggio",
+      0.06745687415050311
+     ]
+    ]
+   },
+   "predErrSelf": 0.13767046573386071
+  },
+  {
+   "q": "Ma che dici?",
+   "t": "I matematici spesso costruiscono dimostrazioni basate su congetture non ancora dimostrate, anche quando queste sono considerate altamente probabili. La congettura di Riemann rappresenta uno dei problemi matematici più importanti irrisolti e la sua dimostrazione o confutazione avrebbe implicazioni profonde per la matematica pura, particolarmente per la teoria analitica dei numeri e la distribuzione dei numeri primi. Andrew Wiles ha dimostrato la congettura di Fermat nel 1995. I matematici non possono dimostrare una congettura semplicemente testandola su un numero enorme di casi perché la matematica formale si basa sulla verità dimostrabile, e qualsiasi numero di casi a sostegno di una congettura universalmente quantificata è insufficiente per stabilire la sua veridicità.",
+   "ms": 5385,
+   "se": {
+    "previsti": {
+     "esito": 0.0013366345804179391,
+     "eco": 0,
+     "coinvolgimento": 1.525316803271595,
+     "sorpresa": 2.502999131504718,
+     "emozione": 0.012456388289736154
+    },
+    "reali": {
+     "esito": -1,
+     "eco": 0,
+     "coinvolgimento": 1.3862943611198906,
+     "sorpresa": 11.449866121917117,
+     "emozione": 0
+    },
+    "accoglienza": -1,
+    "registro": "conversazionale",
+    "ramo": "stub",
+    "gnomon": {
+     "esito": {
+      "errori": {
+       "joi_se": 1.001336634580418,
+       "last_value": 1,
+       "historical_mean": 1.2857142857142856
+      },
+      "vantaggio": 0.142,
+      "stato": "complete"
+     },
+     "eco": {
+      "errori": {
+       "joi_se": 0,
+       "last_value": 0,
+       "historical_mean": 0
+      },
+      "vantaggio": 0,
+      "stato": "complete"
+     },
+     "coinvolgimento": {
+      "errori": {
+       "joi_se": 0.13902244215170434,
+       "last_value": 0.4054651081081644,
+       "historical_mean": 0.1773527088395157
+      },
+      "vantaggio": 0.006,
+      "stato": "complete"
+     },
+     "sorpresa": {
+      "errori": {
+       "joi_se": 8.9468669904124,
+       "last_value": 3.154410105330596,
+       "historical_mean": 0.9920334377173408
+      },
+      "vantaggio": -0.795,
+      "stato": "complete"
+     },
+     "emozione": {
+      "errori": {
+       "joi_se": 0.012456388289736154,
+       "last_value": 0,
+       "historical_mean": 0.1429122183449409
+      },
+      "vantaggio": -0.006,
+      "stato": "complete"
+     }
+    },
+    "hrr": [
+     [
+      "ramo:recupero",
+      "accoglienza",
+      -0.6
+     ],
+     [
+      "previsione:esito",
+      "vantaggio",
+      0.03791218639657001
+     ],
+     [
+      "previsione:eco",
+      "vantaggio",
+      0
+     ],
+     [
+      "previsione:coinvolgimento",
+      "vantaggio",
+      0.005555288987545343
+     ],
+     [
+      "previsione:sorpresa",
+      "vantaggio",
+      -0.6635758916930428
+     ],
+     [
+      "previsione:emozione",
+      "vantaggio",
+      0.05824624061358171
+     ]
+    ]
+   },
+   "predErrSelf": 0.28495072350032025
+  },
+  {
+   "q": "Raccontami qualcosa",
+   "t": "La differenza fondamentale tra storia e narrazione rappresenta uno dei concetti centrali nella teoria della narrazione. Gli elementi fondamentali che definiscono una storia di finzione sono quelli che costituiscono la struttura stessa dell'opera narrativa. L'interazione tra aspettative del pubblico e scelte narrative dei personaggi principali rappresenta un elemento fondamentale nello sviluppo della trama di una storia tradizionale. Secondo la teoria delle narrative comparative sviluppata nell'approccio sociomatematico, la differenza tra narrazione astratta e generalizzata riguarda i livelli di astrazione e formalizzazione della struttura narrativa.",
+   "ms": 1875,
+   "se": {
+    "previsti": {
+     "esito": 0.05190232142945785,
+     "eco": 0,
+     "coinvolgimento": 1.4971158722854694,
+     "sorpresa": 2.236591634325272,
+     "emozione": 0.024470268469422123
+    },
+    "reali": {
+     "esito": 0,
+     "eco": 0,
+     "coinvolgimento": 1.0986122886681098,
+     "sorpresa": 8.746949502604437,
+     "emozione": 0
+    },
+    "accoglienza": -0.2,
+    "registro": "naturale",
+    "ramo": "knowledge",
+    "gnomon": {
+     "esito": {
+      "errori": {
+       "joi_se": 0.05190232142945785,
+       "last_value": 1,
+       "historical_mean": 0.125
+      },
+      "vantaggio": 0.037,
+      "stato": "complete"
+     },
+     "eco": {
+      "errori": {
+       "joi_se": 0,
+       "last_value": 0,
+       "historical_mean": 0
+      },
+      "vantaggio": 0,
+      "stato": "complete"
+     },
+     "coinvolgimento": {
+      "errori": {
+       "joi_se": 0.3985035836173596,
+       "last_value": 0.2876820724517808,
+       "historical_mean": 0.442865692686357
+      },
+      "vantaggio": 0.007,
+      "stato": "complete"
+     },
+     "sorpresa": {
+      "errori": {
+       "joi_se": 6.510357868279165,
+       "last_value": 2.7029166193126795,
+       "historical_mean": 1.834887361310006
+      },
+      "vantaggio": -0.468,
+      "stato": "complete"
+     },
+     "emozione": {
+      "errori": {
+       "joi_se": 0.024470268469422123,
+       "last_value": 0,
+       "historical_mean": 0.12504819105182327
+      },
+      "vantaggio": -0.012,
+      "stato": "complete"
+     }
+    },
+    "hrr": [
+     [
+      "ramo:diretta",
+      "accoglienza",
+      0.5199999999999999
+     ],
+     [
+      "previsione:esito",
+      "vantaggio",
+      0.03776070338420347
+     ],
+     [
+      "previsione:eco",
+      "vantaggio",
+      0
+     ],
+     [
+      "previsione:coinvolgimento",
+      "vantaggio",
+      0.005759555193910627
+     ],
+     [
+      "previsione:sorpresa",
+      "vantaggio",
+      -0.6417949093601397
+     ],
+     [
+      "previsione:emozione",
+      "vantaggio",
+      0.05041497674154918
+     ]
+    ]
+   },
+   "predErrSelf": 0.15112786914271661
+  },
+  {
+   "q": "Bello!",
+   "t": "Che bella notizia, sono contenta per te! Raccontami di più.",
+   "ms": 842,
+   "se": {
+    "previsti": {
+     "esito": 0.05018096122332678,
+     "eco": 0,
+     "coinvolgimento": 1.479664398386654,
+     "sorpresa": 2.466679167393502,
+     "emozione": 0.023701986512990235
+    },
+    "reali": {
+     "esito": 1,
+     "eco": 0,
+     "coinvolgimento": 0.6931471805599453,
+     "sorpresa": 11.686316417493558,
+     "emozione": 0.5001927642072931
+    },
+    "accoglienza": 1,
+    "registro": "naturale",
+    "ramo": "knowledge",
+    "gnomon": {
+     "esito": {
+      "errori": {
+       "joi_se": 0.9498190387766732,
+       "last_value": 1,
+       "historical_mean": 0.8888888888888888
+      },
+      "vantaggio": -0.03,
+      "stato": "complete"
+     },
+     "eco": {
+      "errori": {
+       "joi_se": 0,
+       "last_value": 0,
+       "historical_mean": 0
+      },
+      "vantaggio": 0,
+      "stato": "complete"
+     },
+     "coinvolgimento": {
+      "errori": {
+       "joi_se": 0.7865172178267087,
+       "last_value": 0.4054651081081645,
+       "historical_mean": 0.7991235016071484
+      },
+      "vantaggio": 0.002,
+      "stato": "complete"
+     },
+     "sorpresa": {
+      "errori": {
+       "joi_se": 9.219637250100057,
+       "last_value": 2.9393669148891206,
+       "historical_mean": 1.3083559270580043
+      },
+      "vantaggio": -0.791,
+      "stato": "complete"
+     },
+     "emozione": {
+      "errori": {
+       "joi_se": 0.47649077769430287,
+       "last_value": 0.5001927642072931,
+       "historical_mean": 0.3890388166056724
+      },
+      "vantaggio": 0.012,
+      "stato": "complete"
+     }
+    },
+    "hrr": [
+     [
+      "ramo:diretta",
+      "accoglienza",
+      0.6
+     ],
+     [
+      "previsione:esito",
+      "vantaggio",
+      0.030938125551393903
+     ],
+     [
+      "previsione:eco",
+      "vantaggio",
+      0
+     ],
+     [
+      "previsione:coinvolgimento",
+      "vantaggio",
+      0.005393704404193559
+     ],
+     [
+      "previsione:sorpresa",
+      "vantaggio",
+      -0.6567282316545463
+     ],
+     [
+      "previsione:emozione",
+      "vantaggio",
+      0.04655857839304377
+     ]
+    ]
+   },
+   "predErrSelf": 0.3532409672433224
+  },
+  {
+   "q": "Le stelle di notte mi fanno pensare",
+   "t": "Non ho materiale pertinente per rispondere a questo.",
+   "ms": 717,
+   "se": {
+    "previsti": {
+     "esito": 0.0742042656716244,
+     "eco": 0,
+     "coinvolgimento": 1.46505368957574,
+     "sorpresa": 2.683925852360666,
+     "emozione": 0.03531238021400232
+    },
+    "reali": {
+     "esito": 0,
+     "eco": 0,
+     "coinvolgimento": 2.0794415416798357,
+     "sorpresa": 9.397039853570682,
+     "emozione": 0
+    },
+    "accoglienza": -0.2,
+    "registro": "naturale",
+    "ramo": "dialogo",
+    "gnomon": {
+     "esito": {
+      "errori": {
+       "joi_se": 0.0742042656716244,
+       "last_value": 1,
+       "historical_mean": 0.2
+      },
+      "vantaggio": 0.063,
+      "stato": "complete"
+     },
+     "eco": {
+      "errori": {
+       "joi_se": 0,
+       "last_value": 0,
+       "historical_mean": 0
+      },
+      "vantaggio": 0,
+      "stato": "complete"
+     },
+     "coinvolgimento": {
+      "errori": {
+       "joi_se": 0.6143878521040957,
+       "last_value": 1.3862943611198904,
+       "historical_mean": 0.6670832096734569
+      },
+      "vantaggio": 0.009,
+      "stato": "complete"
+     },
+     "sorpresa": {
+      "errori": {
+       "joi_se": 6.713114001210016,
+       "last_value": 2.2892765639228756,
+       "historical_mean": 1.1117562295706733
+      },
+      "vantaggio": -0.56,
+      "stato": "complete"
+     },
+     "emozione": {
+      "errori": {
+       "joi_se": 0.03531238021400232,
+       "last_value": 0.5001927642072931,
+       "historical_mean": 0.15005782926218791
+      },
+      "vantaggio": 0.057,
+      "stato": "complete"
+     }
+    },
+    "hrr": [
+     [
+      "ramo:diretta",
+      "accoglienza",
+      0.48571428571428565
+     ],
+     [
+      "previsione:esito",
+      "vantaggio",
+      0.033843556607102435
+     ],
+     [
+      "previsione:eco",
+      "vantaggio",
+      0
+     ],
+     [
+      "previsione:coinvolgimento",
+      "vantaggio",
+      0.005701782148802647
+     ],
+     [
+      "previsione:sorpresa",
+      "vantaggio",
+      -0.647947099428127
+     ],
+     [
+      "previsione:emozione",
+      "vantaggio",
+      0.0475416825867755
+     ]
+    ]
+   },
+   "predErrSelf": 0.16569353968289952
+  },
+  {
+   "q": "Hai ragione",
+   "t": "Non ho materiale pertinente per rispondere a questo.",
+   "ms": 810,
+   "se": {
+    "previsti": {
+     "esito": -0.024404897274344365,
+     "eco": 0,
+     "coinvolgimento": 1.5183441839310692,
+     "sorpresa": 3.1820559969565165,
+     "emozione": 0.016013009675657316
+    },
+    "reali": {
+     "esito": 1,
+     "eco": 0,
+     "coinvolgimento": 1.0986122886681098,
+     "sorpresa": 10.713076319017906,
+     "emozione": 0
+    },
+    "accoglienza": 1,
+    "registro": "conversazionale",
+    "ramo": "nomaterial",
+    "gnomon": {
+     "esito": {
+      "errori": {
+       "joi_se": 1.0244048972743445,
+       "last_value": 1,
+       "historical_mean": 0.8181818181818181
+      },
+      "vantaggio": -0.103,
+      "stato": "complete"
+     },
+     "eco": {
+      "errori": {
+       "joi_se": 0,
+       "last_value": 0,
+       "historical_mean": 0
+      },
+      "vantaggio": 0,
+      "stato": "complete"
+     },
+     "coinvolgimento": {
+      "errori": {
+       "joi_se": 0.4197318952629594,
+       "last_value": 0.980829253011726,
+       "historical_mean": 0.37438997149040154
+      },
+      "vantaggio": -0.008,
+      "stato": "complete"
+     },
+     "sorpresa": {
+      "errori": {
+       "joi_se": 7.53102032206139,
+       "last_value": 1.3160364654472243,
+       "historical_mean": 0.3053489840193411
+      },
+      "vantaggio": -0.723,
+      "stato": "complete"
+     },
+     "emozione": {
+      "errori": {
+       "joi_se": 0.016013009675657316,
+       "last_value": 0,
+       "historical_mean": 0.13641620842017085
+      },
+      "vantaggio": -0.008,
+      "stato": "complete"
+     }
+    },
+    "hrr": [
+     [
+      "ramo:recupero",
+      "accoglienza",
+      -0.27999999999999997
+     ],
+     [
+      "previsione:esito",
+      "vantaggio",
+      0.022430631927655303
+     ],
+     [
+      "previsione:eco",
+      "vantaggio",
+      0
+     ],
+     [
+      "previsione:coinvolgimento",
+      "vantaggio",
+      0.0045968846951169005
+     ],
+     [
+      "previsione:sorpresa",
+      "vantaggio",
+      -0.6541654356261335
+     ],
+     [
+      "previsione:emozione",
+      "vantaggio",
+      0.04291266696805849
+     ]
+    ]
+   },
+   "predErrSelf": 0.2686532603116599
+  },
+  {
+   "q": "Il tempo passa in fretta",
+   "t": "Non ho materiale pertinente per rispondere a questo.",
+   "ms": 766,
+   "se": {
+    "previsti": {
+     "esito": 0.017527759381834214,
+     "eco": 0,
+     "coinvolgimento": 1.501204739036882,
+     "sorpresa": 3.4666427189869493,
+     "emozione": 0.015787638919510794
+    },
+    "reali": {
+     "esito": 0,
+     "eco": 0,
+     "coinvolgimento": 1.791759469228055,
+     "sorpresa": 7.937865545245025,
+     "emozione": 0
+    },
+    "accoglienza": -0.2,
+    "registro": "conversazionale",
+    "ramo": "nomaterial",
+    "gnomon": {
+     "esito": {
+      "errori": {
+       "joi_se": 0.017527759381834214,
+       "last_value": 1,
+       "historical_mean": 0.25
+      },
+      "vantaggio": 0.116,
+      "stato": "complete"
+     },
+     "eco": {
+      "errori": {
+       "joi_se": 0,
+       "last_value": 0,
+       "historical_mean": 0
+      },
+      "vantaggio": 0,
+      "stato": "complete"
+     },
+     "coinvolgimento": {
+      "errori": {
+       "joi_se": 0.29055473019117306,
+       "last_value": 0.6931471805599452,
+       "historical_mean": 0.3499563733604105
+      },
+      "vantaggio": 0.01,
+      "stato": "complete"
+     },
+     "sorpresa": {
+      "errori": {
+       "joi_se": 4.471222826258075,
+       "last_value": 2.7752107737728817,
+       "historical_mean": 2.4953075384218195
+      },
+      "vantaggio": -0.198,
+      "stato": "complete"
+     },
+     "emozione": {
+      "errori": {
+       "joi_se": 0.015787638919510794,
+       "last_value": 0,
+       "historical_mean": 0.12504819105182327
+      },
+      "vantaggio": -0.008,
+      "stato": "complete"
+     }
+    },
+    "hrr": [
+     [
+      "ramo:recupero",
+      "accoglienza",
+      -0.26666666666666666
+     ],
+     [
+      "previsione:esito",
+      "vantaggio",
+      0.029646438726226656
+     ],
+     [
+      "previsione:eco",
+      "vantaggio",
+      0
+     ],
+     [
+      "previsione:coinvolgimento",
+      "vantaggio",
+      0.0050048377079186445
+     ],
+     [
+      "previsione:sorpresa",
+      "vantaggio",
+      -0.6190443658690175
+     ],
+     [
+      "previsione:emozione",
+      "vantaggio",
+      0.039004475704380495
+     ]
+    ]
+   },
+   "predErrSelf": 0.10244115402833512
+  },
+  {
+   "q": "Non ha senso",
+   "t": "Registrato: Non ha senso.",
+   "ms": 636,
+   "se": {
+    "previsti": {
+     "esito": 0.016047427897788548,
+     "eco": 0,
+     "coinvolgimento": 1.512804139626851,
+     "sorpresa": 3.6330069082629954,
+     "emozione": 0.015161540623821336
+    },
+    "reali": {
+     "esito": -1,
+     "eco": 0,
+     "coinvolgimento": 1.3862943611198906,
+     "sorpresa": 6.938678553027489,
+     "emozione": 0
+    },
+    "accoglienza": -1,
+    "registro": "conversazionale",
+    "ramo": "nomaterial",
+    "gnomon": {
+     "esito": {
+      "errori": {
+       "joi_se": 1.0160474278977885,
+       "last_value": 1,
+       "historical_mean": 1.2307692307692308
+      },
+      "vantaggio": 0.107,
+      "stato": "complete"
+     },
+     "eco": {
+      "errori": {
+       "joi_se": 0,
+       "last_value": 0,
+       "historical_mean": 0
+      },
+      "vantaggio": 0,
+      "stato": "complete"
+     },
+     "coinvolgimento": {
+      "errori": {
+       "joi_se": 0.12650977850696044,
+       "last_value": 0.4054651081081644,
+       "historical_mean": 0.08242845577547775
+      },
+      "vantaggio": -0.007,
+      "stato": "complete"
+     },
+     "sorpresa": {
+      "errori": {
+       "joi_se": 3.3056716447644936,
+       "last_value": 0.9991869922175356,
+       "historical_mean": 3.3025477969145998
+      },
+      "vantaggio": 0,
+      "stato": "complete"
+     },
+     "emozione": {
+      "errori": {
+       "joi_se": 0.015161540623821336,
+       "last_value": 0,
+       "historical_mean": 0.11542909943245225
+      },
+      "vantaggio": -0.008,
+      "stato": "complete"
+     }
+    },
+    "hrr": [
+     [
+      "ramo:recupero",
+      "accoglienza",
+      -0.37142857142857144
+     ],
+     [
+      "previsione:esito",
+      "vantaggio",
+      0.03519747177690484
+     ],
+     [
+      "previsione:eco",
+      "vantaggio",
+      0
+     ],
+     [
+      "previsione:coinvolgimento",
+      "vantaggio",
+      0.0041225716486449
+     ],
+     [
+      "previsione:sorpresa",
+      "vantaggio",
+      -0.5748492243630154
+     ],
+     [
+      "previsione:emozione",
+      "vantaggio",
+      0.03567695813178827
+     ]
+    ]
+   },
+   "predErrSelf": 0.17345132236434951
+  },
+  {
+   "q": "Oggi sono molto felice, ho superato l'esame",
+   "t": "Complimenti! Che bella notizia, te lo meriti. Come ti senti adesso?",
+   "ms": 654,
+   "se": {
+    "previsti": {
+     "esito": 0.03924396281549973,
+     "eco": 0,
+     "coinvolgimento": 1.493566854640957,
+     "sorpresa": 3.2744736357646405,
+     "emozione": 0.026954555593690425
+    },
+    "reali": {
+     "esito": 0,
+     "eco": 0,
+     "coinvolgimento": 2.0794415416798357,
+     "sorpresa": 7.310633314442511,
+     "emozione": 1
+    },
+    "accoglienza": 0.39999999999999997,
+    "registro": "naturale",
+    "ramo": "ack",
+    "gnomon": {
+     "esito": {
+      "errori": {
+       "joi_se": 0.03924396281549973,
+       "last_value": 1,
+       "historical_mean": 0.14285714285714285
+      },
+      "vantaggio": 0.052,
+      "stato": "complete"
+     },
+     "eco": {
+      "errori": {
+       "joi_se": 0,
+       "last_value": 0,
+       "historical_mean": 0
+      },
+      "vantaggio": 0,
+      "stato": "complete"
+     },
+     "coinvolgimento": {
+      "errori": {
+       "joi_se": 0.5858746870388787,
+       "last_value": 0.6931471805599452,
+       "historical_mean": 0.6166064716255728
+      },
+      "vantaggio": 0.005,
+      "stato": "complete"
+     },
+     "sorpresa": {
+      "errori": {
+       "joi_se": 4.036159678677871,
+       "last_value": 0.37195476141502226,
+       "historical_mean": 2.6946967642913924
+      },
+      "vantaggio": -0.134,
+      "stato": "complete"
+     },
+     "emozione": {
+      "errori": {
+       "joi_se": 0.9730454444063096,
+       "last_value": 1,
+       "historical_mean": 0.8928158362412943
+      },
+      "vantaggio": 0.013,
+      "stato": "complete"
+     }
+    },
+    "hrr": [
+     [
+      "ramo:conferma",
+      "accoglienza",
+      0.39999999999999997
+     ],
+     [
+      "previsione:esito",
+      "vantaggio",
+      0.05180659002082156
+     ],
+     [
+      "previsione:eco",
+      "vantaggio",
+      0
+     ],
+     [
+      "previsione:coinvolgimento",
+      "vantaggio",
+      0.005121964097782354
+     ],
+     [
+      "previsione:sorpresa",
+      "vantaggio",
+      -0.13414629143864784
+     ],
+     [
+      "previsione:emozione",
+      "vantaggio",
+      0.01347727779684521
+     ]
+    ]
+   },
+   "predErrSelf": 0.20148129053036765
+  },
+  {
+   "q": "Sono un po' triste e stanca",
+   "t": "Mi dispiace che ti senta così. Ti va di raccontarmi cosa è successo?",
+   "ms": 675,
+   "se": {
+    "previsti": {
+     "esito": 0.08035205705490724,
+     "eco": 0,
+     "coinvolgimento": 1.4965618060553882,
+     "sorpresa": 3.2009786381916925,
+     "emozione": 0.05620568554277401
+    },
+    "reali": {
+     "esito": 0,
+     "eco": 0,
+     "coinvolgimento": 1.9459101490553132,
+     "sorpresa": 7.487484397504488,
+     "emozione": -1
+    },
+    "accoglienza": -0.8,
+    "registro": "naturale",
+    "ramo": "dialogo",
+    "gnomon": {
+     "esito": {
+      "errori": {
+       "joi_se": 0.08035205705490724,
+       "last_value": 0,
+       "historical_mean": 0.13333333333333333
+      },
+      "vantaggio": 0.026,
+      "stato": "complete"
+     },
+     "eco": {
+      "errori": {
+       "joi_se": 0,
+       "last_value": 0,
+       "historical_mean": 0
+      },
+      "vantaggio": 0,
+      "stato": "complete"
+     },
+     "coinvolgimento": {
+      "errori": {
+       "joi_se": 0.449348342999925,
+       "last_value": 0.13353139262452252,
+       "historical_mean": 0.44196798089267886
+      },
+      "vantaggio": -0.001,
+      "stato": "complete"
+     },
+     "sorpresa": {
+      "errori": {
+       "joi_se": 4.286505759312796,
+       "last_value": 0.17685108306197694,
+       "historical_mean": 2.338199230276656
+      },
+      "vantaggio": -0.411,
+      "stato": "complete"
+     },
+     "emozione": {
+      "errori": {
+       "joi_se": 1.056205685542774,
+       "last_value": 2,
+       "historical_mean": 1.1667052195081253
+      },
+      "vantaggio": 0.055,
+      "stato": "complete"
+     }
+    },
+    "hrr": [
+     [
+      "ramo:diretta",
+      "accoglienza",
+      -0.8
+     ],
+     [
+      "previsione:esito",
+      "vantaggio",
+      0.039148614080017304
+     ],
+     [
+      "previsione:eco",
+      "vantaggio",
+      0
+     ],
+     [
+      "previsione:coinvolgimento",
+      "vantaggio",
+      0.0019459518732873327
+     ],
+     [
+      "previsione:sorpresa",
+      "vantaggio",
+      -0.2725558795318649
+     ],
+     [
+      "previsione:emozione",
+      "vantaggio",
+      0.034363522389760454
+     ]
+    ]
+   },
+   "predErrSelf": 0.21436416754602156
+  },
+  {
+   "q": "Thank you so much, that is wonderful",
+   "t": "You're welcome, I'm here whenever you want. I hope things get better soon.",
+   "ms": 690,
+   "se": {
+    "previsti": {
+     "esito": 0.0920034817556271,
+     "eco": 0,
+     "coinvolgimento": 1.4939457931079334,
+     "sorpresa": 3.4977997000334264,
+     "emozione": 0.025261888385454623
+    },
+    "reali": {
+     "esito": 1,
+     "eco": 0,
+     "coinvolgimento": 2.0794415416798357,
+     "sorpresa": 7.390571268554416,
+     "emozione": 0
+    },
+    "accoglienza": 1,
+    "registro": "naturale",
+    "ramo": "dialogo",
+    "gnomon": {
+     "esito": {
+      "errori": {
+       "joi_se": 0.9079965182443729,
+       "last_value": 1,
+       "historical_mean": 0.875
+      },
+      "vantaggio": -0.016,
+      "stato": "complete"
+     },
+     "eco": {
+      "errori": {
+       "joi_se": 0,
+       "last_value": 0,
+       "historical_mean": 0
+      },
+      "vantaggio": 0,
+      "stato": "complete"
+     },
+     "coinvolgimento": {
+      "errori": {
+       "joi_se": 0.5854957485719023,
+       "last_value": 0.13353139262452252,
+       "historical_mean": 0.547876374711409
+      },
+      "vantaggio": -0.006,
+      "stato": "complete"
+     },
+     "sorpresa": {
+      "errori": {
+       "joi_se": 3.892771568520989,
+       "last_value": 0.09691312895007265,
+       "historical_mean": 2.2889749073344365
+      },
+      "vantaggio": -0.38,
+      "stato": "complete"
+     },
+     "emozione": {
+      "errori": {
+       "joi_se": 0.025261888385454623,
+       "last_value": 1,
+       "historical_mean": 0.09378614328886745
+      },
+      "vantaggio": 0.034,
+      "stato": "complete"
+     }
+    },
+    "hrr": [
+     [
+      "ramo:diretta",
+      "accoglienza",
+      0.09999999999999998
+     ],
+     [
+      "previsione:esito",
+      "vantaggio",
+      0.020599656345949388
+     ],
+     [
+      "previsione:eco",
+      "vantaggio",
+      0
+     ],
+     [
+      "previsione:coinvolgimento",
+      "vantaggio",
+      -0.0007926639656136283
+     ],
+     [
+      "previsione:sorpresa",
+      "vantaggio",
+      -0.3082325343402738
+     ],
+     [
+      "previsione:emozione",
+      "vantaggio",
+      0.034329724077075775
+     ]
+    ]
+   },
+   "predErrSelf": 0.19069779698579925
+  },
+  {
+   "q": "Come vanno le tue previsioni?",
+   "t": "Dopo ogni risposta prevedo come reagirai, e gnomon confronta la mia previsione con quello che succede davvero e con due previsioni di riferimento. Finora ho 17 previsioni valutate; la mia abilità rispetto al riferimento migliore (0% = come lui, più alto = meglio) è: esito 16%, eco 0%, coinvolgimento 5%, sorpresa -251%, emozione 32%. Ogni risultato lo metto nella mia memoria olografica, e uso come sono state accolte le mie risposte per scegliere lo stile.",
+   "ms": 1111,
+   "se": {
+    "previsti": {
+     "esito": 0.10310819328564665,
+     "eco": 0,
+     "coinvolgimento": 1.510401624865786,
+     "sorpresa": 3.388700558556125,
+     "emozione": 0.029143067653632913
+    },
+    "reali": {
+     "esito": 0,
+     "eco": 0,
+     "coinvolgimento": 1.791759469228055,
+     "sorpresa": 7.124523919028634,
+     "emozione": 0
+    },
+    "accoglienza": -0.2,
+    "registro": "naturale",
+    "ramo": "estero",
+    "gnomon": {
+     "esito": {
+      "errori": {
+       "joi_se": 0.10310819328564665,
+       "last_value": 1,
+       "historical_mean": 0.17647058823529413
+      },
+      "vantaggio": 0.037,
+      "stato": "complete"
+     },
+     "eco": {
+      "errori": {
+       "joi_se": 0,
+       "last_value": 0,
+       "historical_mean": 0
+      },
+      "vantaggio": 0,
+      "stato": "complete"
+     },
+     "coinvolgimento": {
+      "errori": {
+       "joi_se": 0.28135784436226885,
+       "last_value": 0.2876820724517808,
+       "historical_mean": 0.22796628021778065
+      },
+      "vantaggio": -0.009,
+      "stato": "complete"
+     },
+     "sorpresa": {
+      "errori": {
+       "joi_se": 3.7358233604725086,
+       "last_value": 0.266047349525782,
+       "historical_mean": 2.4203766740758406
+      },
+      "vantaggio": -0.347,
+      "stato": "complete"
+     },
+     "emozione": {
+      "errori": {
+       "joi_se": 0.029143067653632913,
+       "last_value": 0,
+       "historical_mean": 0.08826931133069878
+      },
+      "vantaggio": 0.03,
+      "stato": "complete"
+     }
+    },
+    "hrr": [
+     [
+      "ramo:diretta",
+      "accoglienza",
+      -1.850371707708594e-17
+     ],
+     [
+      "previsione:esito",
+      "vantaggio",
+      0.024620041628167978
+     ],
+     [
+      "previsione:eco",
+      "vantaggio",
+      0
+     ],
+     [
+      "previsione:coinvolgimento",
+      "vantaggio",
+      -0.0028191464802305626
+     ],
+     [
+      "previsione:sorpresa",
+      "vantaggio",
+      -0.3179188010288735
+     ],
+     [
+      "previsione:emozione",
+      "vantaggio",
+      0.03313807351744007
+     ]
+    ]
+   },
+   "predErrSelf": 0.09732018811545376
+  },
+  {
+   "q": "Ciao di nuovo",
+   "t": "Non ho materiale pertinente per rispondere a questo.",
+   "ms": 895,
+   "dopoRicarica": true
+  },
+  {
+   "q": "Sì, proprio così",
+   "t": "Resto con un margine di incertezza su questo punto.",
+   "ms": 786,
+   "dopoRicarica": true
+  }
+ ],
+ "pronta_s": 27.652,
+ "gnomon_s": 27.699,
+ "avvio": {
+  "pronto": true,
+  "errore": null,
+  "msAvvio": 0,
+  "turni": 0,
+  "ultimo": null,
+  "storico": [],
+  "attesa": null
+ },
+ "linea": "gnomon 1.4.0 (in JavaScript, parità bit per bit col Python), avviato in 0 ms · 18 previsioni valutate · abilità rispetto al riferimento migliore: esito +0.17, eco +0.00, coinvolgimento +0.04, sorpresa -2.59, emozione +0.33 · ultimo turno: previsto eco 0.00 / reale 0.00, esito 0.10 / 0, emozione 0.03 / 0.00, accoglienza -0.20 (registro:naturale, lunghezza:lunga, forma:affermazione) · stile: conversazionale ×1.00, naturale ×1.00, aforisma ×1.00, breve ×1.00, media ×1.00, lunga ×1.00, domanda ×1.00, affermazione ×1.00",
+ "riassunto": {
+  "serie": {
+   "esito": {
+    "n": 18,
+    "mae": {
+     "joi_se": 0.5181699488074804,
+     "last_value": 0.8888888888888888,
+     "historical_mean": 0.6209008493322218
+    },
+    "abilita": 0.165454598162055
+   },
+   "eco": {
+    "n": 18,
+    "mae": {
+     "joi_se": 0,
+     "last_value": 0,
+     "historical_mean": 0
+    },
+    "abilita": 0
+   },
+   "coinvolgimento": {
+    "n": 18,
+    "mae": {
+     "joi_se": 0.3735392884497145,
+     "last_value": 0.51027165449172,
+     "historical_mean": 0.38901909416975
+    },
+    "abilita": 0.03979189184292531
+   },
+   "sorpresa": {
+    "n": 18,
+    "mae": {
+     "joi_se": 6.874703220198295,
+     "last_value": 1.9142219578652808,
+     "historical_mean": 2.1599828584151712
+    },
+    "abilita": -2.591382489345639
+   },
+   "emozione": {
+    "n": 18,
+    "mae": {
+     "joi_se": 0.20754016158870844,
+     "last_value": 0.3889531436246533,
+     "historical_mean": 0.30748184557104496
+    },
+    "abilita": 0.32503279599069723
+   }
+  },
+  "orologio": 19,
+  "esecuzioni": 285,
+  "reali": 90,
+  "valutazioni": 270
+ },
+ "hrr": {
+  "risultati": {
+   "ramo:diretta → accoglienza": {
+    "media": 0.355,
+    "varianza": 0.0002,
+    "n": 10,
+    "peso": 4,
+    "classe": "risultato della previsione"
+   },
+   "previsione:esito → vantaggio": {
+    "media": 0.034,
+    "varianza": 0.000111,
+    "n": 18,
+    "peso": 4,
+    "classe": "risultato della previsione"
+   },
+   "previsione:eco → vantaggio": {
+    "media": -0.001,
+    "varianza": 0.000111,
+    "n": 18,
+    "peso": 4,
+    "classe": "risultato della previsione"
+   },
+   "previsione:coinvolgimento → vantaggio": {
+    "media": 0.005,
+    "varianza": 0.000111,
+    "n": 18,
+    "peso": 4,
+    "classe": "risultato della previsione"
+   },
+   "previsione:sorpresa → vantaggio": {
+    "media": -0.536,
+    "varianza": 0.000111,
+    "n": 18,
+    "peso": 4,
+    "classe": "risultato della previsione"
+   },
+   "previsione:emozione → vantaggio": {
+    "media": 0.034,
+    "varianza": 0.000111,
+    "n": 18,
+    "peso": 4,
+    "classe": "risultato della previsione"
+   },
+   "ramo:recupero → accoglienza": {
+    "media": -0.386,
+    "varianza": 0.000286,
+    "n": 7,
+    "peso": 4,
+    "classe": "risultato della previsione"
+   },
+   "ramo:conferma → accoglienza": {
+    "media": 0.416,
+    "varianza": 0.002,
+    "n": 1,
+    "peso": 4,
+    "classe": "risultato della previsione"
+   }
+  },
+  "statistiche": {
+   "tracce": 2,
+   "chiuse": 1,
+   "neuroni": 2048,
+   "fatti": 61,
+   "episodi": 19,
+   "relazioni": 19,
+   "rumoreAttiva": 0.011497359945726867,
+   "r": 0.05,
+   "sonni": 0,
+   "ultimaScrittura": {
+    "ms": 6.6000000005587935,
+    "fatti": 2
+   }
+  }
+ },
+ "stile": {
+  "conversazionale": 1,
+  "naturale": 1,
+  "aforisma": 1
+ },
+ "WpredSelf": {
+  "nelBrain": false,
+  "nelSalvataggio": false
+ },
+ "byte_salvataggio_previsione": 87166,
+ "vista": [
+  "\"d\":512",
+  "\"k\":8"
+ ],
+ "sonno": [
+  "memoria HRR: oblio ×0.98 della traccia attiva; rumore r scelto per evidenza marginale: 0.02 (log-evidenze r=0.02: -29.4, r=0.05: -29.5, r=0.1: -29.6, r=0.25: -29.9); nuova fattorizzazione di Cholesky esatta (deriva di quella aggiornata in linea: 2.4e-6) in 386 ms"
+ ],
+ "prima_ricarica": {
+  "turni": 18,
+  "riassunto": {
+   "serie": {
+    "esito": {
+     "n": 18,
+     "mae": {
+      "joi_se": 0.5181699488074804,
+      "last_value": 0.8888888888888888,
+      "historical_mean": 0.6209008493322218
+     },
+     "abilita": 0.165454598162055
+    },
+    "eco": {
+     "n": 18,
+     "mae": {
+      "joi_se": 0,
+      "last_value": 0,
+      "historical_mean": 0
+     },
+     "abilita": 0
+    },
+    "coinvolgimento": {
+     "n": 18,
+     "mae": {
+      "joi_se": 0.3735392884497145,
+      "last_value": 0.51027165449172,
+      "historical_mean": 0.38901909416975
+     },
+     "abilita": 0.03979189184292531
+    },
+    "sorpresa": {
+     "n": 18,
+     "mae": {
+      "joi_se": 6.874703220198295,
+      "last_value": 1.9142219578652808,
+      "historical_mean": 2.1599828584151712
+     },
+     "abilita": -2.591382489345639
+    },
+    "emozione": {
+     "n": 18,
+     "mae": {
+      "joi_se": 0.20754016158870844,
+      "last_value": 0.3889531436246533,
+      "historical_mean": 0.30748184557104496
+     },
+     "abilita": 0.32503279599069723
+    }
+   },
+   "orologio": 19,
+   "esecuzioni": 285,
+   "reali": 90,
+   "valutazioni": 270
+  }
+ },
+ "ricarica_s": 26.73,
+ "dopo_ricarica": {
+  "turni": 19,
+  "riassunto": {
+   "serie": {
+    "esito": {
+     "n": 19,
+     "mae": {
+      "joi_se": 0.5444574564916747,
+      "last_value": 0.8947368421052632,
+      "historical_mean": 0.6320815063849119
+     },
+     "abilita": 0.13862777032409768
+    },
+    "eco": {
+     "n": 19,
+     "mae": {
+      "joi_se": 0,
+      "last_value": 0,
+      "historical_mean": 0
+     },
+     "abilita": 0
+    },
+    "coinvolgimento": {
+     "n": 19,
+     "mae": {
+      "joi_se": 0.36152891025691475,
+      "last_value": 0.5047555204715328,
+      "historical_mean": 0.3785530166469114
+     },
+     "abilita": 0.04497152483630995
+    },
+    "sorpresa": {
+     "n": 19,
+     "mae": {
+      "joi_se": 6.555283104036351,
+      "last_value": 1.936224224320016,
+      "historical_mean": 2.2893614618564313
+     },
+     "abilita": -2.3856012241239806
+    },
+    "emozione": {
+     "n": 19,
+     "mae": {
+      "joi_se": 0.1979349794509145,
+      "last_value": 0.3684819255391452,
+      "historical_mean": 0.29568624636736973
+     },
+     "abilita": 0.33059118615549676
+    }
+   },
+   "orologio": 21,
+   "esecuzioni": 315,
+   "reali": 95,
+   "valutazioni": 285
+  },
+  "ultimo": [
+   "esito",
+   "eco",
+   "coinvolgimento",
+   "sorpresa",
+   "emozione"
+  ]
+ }
+}

@@ -1,0 +1,12 @@
+righe 4073 messaggi 1126 tratti in 10 s
+contrasto (oggi)                   apertura 0.498  chiusura 0.622  tutte e due 0.377  su 1044  (14 s)
+ricompensa da zero                 apertura 0.464  chiusura 0.614  tutte e due 0.357  su 1044  (17 s)
+ricompensa, dopo il contrasto      apertura 0.501  chiusura 0.613  tutte e due 0.371  su 1044  (24 s)
+ricompensa, dopo, l2 .0003         apertura 0.488  chiusura 0.600  tutte e due 0.350  su 1044  (32 s)
+graduata, dopo il contrasto        apertura 0.499  chiusura 0.616  tutte e due 0.368  su 1044  (40 s)
+contrasto (oggi) differenza 0.0 [0. 0.]
+ricompensa da zero differenza -0.02 [-0.045  0.005]
+ricompensa, dopo il contrasto differenza -0.007 [-0.018  0.005]
+ricompensa, dopo, l2 .0003 differenza -0.028 [-0.041 -0.014]
+graduata, dopo il contrasto differenza -0.01 [-0.021  0.002]
+

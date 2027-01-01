@@ -1,0 +1,38 @@
+{
+ "albedo_mc": [
+  0.0751902346949598,
+  0.05112390832501758,
+  0.03044086340914847
+ ],
+ "media_texture_anello_intero": [
+  0.07522196461969695,
+  0.051143485016705466,
+  0.030451309186255916
+ ],
+ "con_cornea": [
+  0.07219028578419198,
+  0.05726009898520617,
+  0.04457992192845942
+ ],
+ "senza_cornea": [
+  0.06990810830416105,
+  0.04928714255378636,
+  0.03161551516182518
+ ],
+ "rapporto_con": [
+  0.9601018812756955,
+  1.1200258521155715,
+  1.4644762643316387
+ ],
+ "rapporto_senza": [
+  0.9297498350387138,
+  0.96407227398277,
+  1.0385879906521867
+ ],
+ "nota": "cielo bianco uniforme; anello r tra pupilla+0,6 mm e limbo-0,8 mm sull'immagine; la media della texture su questo anello differisce un poco da quella sull'anello intero",
+ "media_texture_stesso_anello": [
+  0.07862202545715824,
+  0.05339145875950653,
+  0.031751137541594726
+ ]
+}

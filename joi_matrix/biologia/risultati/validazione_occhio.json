@@ -1,0 +1,197 @@
+[
+ {
+  "prova": "potenza dell'occhio a 589 nm (D)",
+  "valore": 60.39,
+  "atteso": "60,4 ± 0,5",
+  "fonte": "NAVARRO85",
+  "superata": true,
+  "tipo": "verifica",
+  "nota": ""
+ },
+ {
+  "prova": "ingrandimento retinico (mm per grado)",
+  "valore": 0.2886,
+  "atteso": "0,288 ± 0,01",
+  "fonte": "DRASDO74",
+  "superata": true,
+  "tipo": "validazione",
+  "nota": ""
+ },
+ {
+  "prova": "aberrazione cromatica longitudinale 400-700 nm (D), dispersione come l'acqua",
+  "valore": 1.35,
+  "atteso": "2.10 ± 0,35",
+  "fonte": "THIBOS92",
+  "superata": false,
+  "tipo": "validazione",
+  "nota": "nessuna calibrazione"
+ },
+ {
+  "prova": "fuoco a 555 nm, pupilla 3 mm (D)",
+  "valore": -0.23,
+  "atteso": "|x| < 0,5",
+  "fonte": "NAVARRO85",
+  "superata": true,
+  "tipo": "verifica",
+  "nota": ""
+ },
+ {
+  "prova": "aberrazione sferica Z(4,0) a 6 mm (µm)",
+  "valore": 0.236,
+  "atteso": "0,128 ± 0,19 (2 DS)",
+  "fonte": "SALMON06",
+  "superata": true,
+  "tipo": "validazione",
+  "nota": ""
+ },
+ {
+  "prova": "accomodazione 4 D, oggetto a 25 cm (D)",
+  "valore": -0.01,
+  "atteso": "|x| < 0,5",
+  "fonte": "NAVARRO85",
+  "superata": true,
+  "tipo": "verifica",
+  "nota": ""
+ },
+ {
+  "prova": "picco della sensibilità dei bastoncelli in energia (nm)",
+  "valore": 505.0,
+  "atteso": "507 ± 4 (CIE V'(λ))",
+  "fonte": "GOV00",
+  "superata": true,
+  "tipo": "validazione",
+  "nota": ""
+ },
+ {
+  "prova": "scarto log10 dalla curva scotopica CIE 420-620 nm",
+  "valore": 0.039,
+  "atteso": "< 0,15",
+  "fonte": "GOV00",
+  "superata": true,
+  "tipo": "validazione",
+  "nota": ""
+ },
+ {
+  "prova": "picco della luminosità fotopica 2L+M in energia (nm)",
+  "valore": 555.0,
+  "atteso": "555 ± 8 (CIE V(λ))",
+  "fonte": "DARTNALL83",
+  "superata": true,
+  "tipo": "validazione",
+  "nota": ""
+ },
+ {
+  "prova": "bastoncelli saturi alla luce del giorno (frazione di canali chiusi a 10^4 R*/s)",
+  "valore": 0.996,
+  "atteso": "> 0,9",
+  "fonte": "BAYLOR84",
+  "superata": true,
+  "tipo": "validazione",
+  "nota": ""
+ },
+ {
+  "prova": "coni non saturi a 10^6 R*/s (frazione chiusa)",
+  "valore": 0.613,
+  "atteso": "< 0,9",
+  "fonte": "ANGUEYRA13",
+  "superata": true,
+  "tipo": "validazione",
+  "nota": ""
+ },
+ {
+  "prova": "legge di Weber nei coni: intensità di dimezzamento I0 (R*/s)",
+  "valore": 8549,
+  "atteso": "1000-10000",
+  "fonte": "ANGUEYRA13",
+  "superata": true,
+  "tipo": "validazione",
+  "nota": ""
+ },
+ {
+  "prova": "coni più rapidi su fondo luminoso (tempo al picco 10^5 / buio)",
+  "valore": 0.59,
+  "atteso": "< 0,8",
+  "fonte": "SCHNAPF90",
+  "superata": true,
+  "tipo": "validazione",
+  "nota": ""
+ },
+ {
+  "prova": "bastoncelli: lampo che dà metà risposta massima (R*)",
+  "valore": 20.0,
+  "atteso": "10-100",
+  "fonte": "BAYLOR84",
+  "superata": true,
+  "tipo": "validazione",
+  "nota": ""
+ },
+ {
+  "prova": "riproducibilità della risposta a un fotone (CV dell'ampiezza)",
+  "valore": 0.403,
+  "atteso": "0,15-0,35",
+  "fonte": "HAMER03+BAYLOR84",
+  "superata": false,
+  "tipo": "validazione",
+  "nota": "6 passi di fosforilazione (ipotesi)"
+ },
+ {
+  "prova": "rottura bastoncelli-coni dopo sbiancamento forte (min)",
+  "valore": 12.6,
+  "atteso": "7-15",
+  "fonte": "HECHT37",
+  "superata": true,
+  "tipo": "validazione",
+  "nota": "dipende da costanti stimate (tau di rigenerazione, elevazione)"
+ },
+ {
+  "prova": "pupilla: buio 0,001 cd/m² e luce 10^4 cd/m² (mm)",
+  "valore": [
+   7.67,
+   2.15
+  ],
+  "atteso": "buio 6-8,5; luce 2-3,5",
+  "fonte": "WATSON12",
+  "superata": true,
+  "tipo": "verifica",
+  "nota": ""
+ },
+ {
+  "prova": "riflesso pupillare: latenza della costrizione (s)",
+  "valore": 0.24,
+  "atteso": "0,18-0,35",
+  "fonte": "ELLIS81",
+  "superata": true,
+  "tipo": "verifica",
+  "nota": ""
+ },
+ {
+  "prova": "frequenza di picco della sensibilità al contrasto (cicli/grado)",
+  "valore": 3.05,
+  "atteso": "2-6",
+  "fonte": "CAMPBELL68",
+  "superata": true,
+  "tipo": "validazione",
+  "nota": "ottica x apertura dei coni x campo recettivo midget; senza rumore"
+ },
+ {
+  "prova": "limite di campionamento dei coni in fovea (cicli/grado)",
+  "valore": 69.2,
+  "atteso": "50-75 (acuità massima 50-60)",
+  "fonte": "CURCIO90",
+  "superata": true,
+  "tipo": "validazione",
+  "nota": ""
+ },
+ {
+  "prova": "immagine dei coni S più sfocata (MTF a 10 cicli/grado, L vs S)",
+  "valore": [
+   0.599,
+   0.003
+  ],
+  "atteso": "S < L",
+  "fonte": "THIBOS92",
+  "superata": true,
+  "tipo": "validazione",
+  "nota": ""
+ }
+]

@@ -1,0 +1,20 @@
+// Fatti sulle domande umane. node fatti_prova.js val|test [grezzo.json]   (val: taratura dei pesi e della soglia -> risultati/taratura_fatti.json; test: una volta sola)
+'use strict'; const SOGLIA = +(process.env.JOI_PREC || .82); const fs = require('fs'), path = require('path'), { J } = require('./nodo.js'), parte = process.argv[2] || 'val', LL = (process.env.JOI_L || 'it,en,es,fr,de,nl,pt').split(',');
+const X = fs.readFileSync('/home/user/vere/legate.jsonl', 'utf8').trim().split('\n').map(JSON.parse).filter(d => d.p === parte);
+function giusta(b, ris) {   // null se la domanda non ha una risposta confrontabile
+  const rr = ris.filter(r => ['entity', 'date', 'number', 'number_with_unit', 'numerical'].includes(r[0]) && r[1] != null); if (!rr.length) return null;
+  const vv = J.valori(b.e, b.p).map(J.grezzo); if (b.it === 'eta') return null;
+  const si = rr.some(([t, y]) => vv.some(([k, v]) => { if (t === 'entity') return k === 'e' && v === y; const s = String(y); if (t === 'date') return k === 'd' && v.slice(0, 4) === s.slice(0, 4); const n = parseFloat(s); return k === 'n' && Math.abs(v - n) <= 0.03 * Math.abs(n) || k === 'd' && +v.slice(0, 4) === n; }));
+  return si || !/^(popolazione|stagioni|episodi|capo_stato|capo_governo|dirigente|codice)$/.test(b.it) ? si : null;
+}
+(async () => {
+  for (const L of LL) await J.prepara(L); const M = J._M(), G = []; for (const L of LL) for (const d of X) { const q = d.q[L]; if (!q || q.length > 200) continue; const T = J.analizza(q, L, true).filter(b => !M.solo_articolo.includes(b.it)); if (T.length) G.push({ L, q, d, T }); }
+  const prova = P => G.map(({ L, q, d, T }) => { let b = null, m = -1e9; for (const t of T) { const s = J.punti(t, P); if (s > m) { m = s; b = t; } } if (b.ok === undefined) b.ok = giusta(b, d.ris); return { L, q, s: m, prob: b.prob, it: b.it, e: b.e, p: b.p, ok: b.ok, f: d.f, leg: !!d.i }; });
+  const conta = (R, so) => { const a = R.filter(r => r.s >= so), c = a.filter(r => r.ok !== null); return { risposte: a.length, confrontabili: c.length, giuste: c.filter(r => r.ok).length, precisione: c.length ? c.filter(r => r.ok).length / c.length : 0 }; };
+  if (parte === 'val') {
+    let best = null; const g = []; for (const len of [.2, .5, 1]) for (const noto of [0, .1, .25]) for (const alias of [.3, .8]) for (const ign of [.2, .4, .8, 1.5]) for (const rel of [.2, .5, 1, 2]) g.push({ len, noto, alias, ign, rel });
+    for (const P of g) { const R = prova(P), ss = R.filter(r => r.ok !== null).map(r => r.s).sort((a, b) => a - b); let m = null; for (let i = 0; i < ss.length; i += Math.ceil(ss.length / 120)) { const c = conta(R, ss[i]); if (c.precisione >= SOGLIA && (!m || c.giuste > m.giuste)) m = { ...c, soglia: ss[i] }; } if (m && (!best || m.giuste > best.m.giuste)) best = { P, m, R }; }
+    if (!best) return console.log('precisione 80% mai raggiunta'); console.log(JSON.stringify(best.P)); const o = { ...best.P, soglia: best.m.soglia }; fs.writeFileSync(path.join(__dirname, '../risultati/taratura_fatti.json'), JSON.stringify(o)); const tot = LL.reduce((a, L) => a + X.filter(d => d.q[L]).length, 0); console.log('domande', tot, JSON.stringify(best.m));
+    for (const L of LL) console.log(L, JSON.stringify(conta(best.R.filter(r => r.L === L), o.soglia))); const mal = best.R.filter(r => r.s >= o.soglia && r.ok === false), sen = best.R.filter(r => r.s >= o.soglia && r.ok === null); const vedi = (t, a, n) => { console.log('--', t, a.length); for (let i = 0; i < a.length; i += Math.max(1, Math.floor(a.length / n))) { const r = a[i], x = J.rende(r, r.L); console.log(r.L, r.it, r.prob.toFixed(2), r.s.toFixed(2), '|', r.q, '=>', x && x.testo.slice(0, 170)); } }; vedi('sbagliate', mal, 22); vedi('senza confronto', sen, 12); vedi('giuste', best.R.filter(r => r.s >= o.soglia && r.ok), 14);
+  } else { const R = prova(M.pesi), so = M.pesi.soglia, r = {}; for (const L of LL) r[L] = { domande: X.filter(d => d.q[L]).length, ...conta(R.filter(x => x.L === L), so) }; r.insieme = conta(R, so); fs.writeFileSync(path.join(__dirname, '../risultati/fatti_prova.json'), JSON.stringify(r, null, 1)); console.log(JSON.stringify(r)); }
+})();

@@ -1,0 +1,138 @@
+[
+ {
+  "nome": "a occhi chiusi",
+  "passi": [
+   "cosa vedi?",
+   {
+    "attesa": "Corpo in movimento"
+   },
+   "what do you see?",
+   {
+    "attesa": "moving body"
+   },
+   "di che colore è la palla?",
+   {
+    "attesa": "mai la tua"
+   },
+   {
+    "js": "JoiVede.linea()"
+   },
+   {
+    "attesa": "occhi chiusi"
+   },
+   {
+    "js": "String(JoiVede.spinta(brain))"
+   },
+   {
+    "attesa": "null"
+   }
+  ]
+ },
+ {
+  "nome": "vai alla finestra: si apre la scheda e ci va",
+  "passi": [
+   "vai alla finestra",
+   {
+    "attesa": "ci vado"
+   },
+   {
+    "js": "new Promise(r=>{const t=Date.now(),i=setInterval(()=>{let v;try{v=(joiScheda697() && joiScheda697().stato().vita && joiScheda697().stato().vita.attiva && 'viva')}catch(e){v=null} if(v||Date.now()-t>110000){clearInterval(i);r(v||'MAI')}},300)})"
+   },
+   {
+    "attesa": "viva"
+   },
+   {
+    "js": "new Promise(r=>{const t=Date.now(),i=setInterval(()=>{let v;try{v=(joiScheda697().stato().vita.cammina && 'cammina')}catch(e){v=null} if(v||Date.now()-t>60000){clearInterval(i);r(v||'MAI')}},300)})"
+   },
+   {
+    "attesa": "cammina"
+   },
+   {
+    "js": "joiMoto697()"
+   },
+   {
+    "attesa": "passi del motore al secondo"
+   },
+   "cosa vedi?",
+   {
+    "attesa": "occhi simulati|stanza simulata"
+   },
+   {
+    "js": "new Promise(r=>{const t=Date.now(),i=setInterval(()=>{let v;try{v=(joiScheda697().stato().vita.fatti>0 && joiMoto697())}catch(e){v=null} if(v||Date.now()-t>110000){clearInterval(i);r(v||'MAI')}},300)})"
+   },
+   {
+    "attesa": "camminata"
+   },
+   {
+    "js": "JSON.stringify(joiScheda697().stato().vita.dove)"
+   }
+  ]
+ },
+ {
+  "nome": "che cosa vede",
+  "passi": [
+   {
+    "js": "new Promise(r=>{const t=Date.now(),i=setInterval(()=>{let v;try{v=(JoiVede.viste(1e9).length>=2 && JoiVede.linea())}catch(e){v=null} if(v||Date.now()-t>110000){clearInterval(i);r(v||'MAI')}},300)})"
+   },
+   {
+    "attesa": "immagini al Cervello"
+   },
+   "cosa vedi?",
+   {
+    "attesa": "vedo"
+   },
+   "what can you see?",
+   {
+    "attesa": "simulated eyes"
+   },
+   "was siehst du?",
+   {
+    "attesa": "simulierten Augen"
+   },
+   "c'è luce?",
+   {
+    "attesa": "pupille"
+   },
+   "dov'è la finestra?",
+   {
+    "attesa": "finestra|occhiata"
+   },
+   "di che colore è la palla?",
+   {
+    "attesa": "palla|occhiata"
+   },
+   {
+    "js": "(()=>{const v=JoiVede.spinta(brain);return v?'spinta '+Math.hypot(...v).toFixed(2):'niente'})()"
+   },
+   {
+    "attesa": "spinta"
+   }
+  ]
+ },
+ {
+  "nome": "le frasi di sempre non cambiano",
+  "passi": [
+   "cosa vedi nel mio futuro?",
+   {
+    "mai": "occhi simulati"
+   },
+   "vai a dormire",
+   {
+    "mai": "ci vado"
+   },
+   "fai 3 squat",
+   {
+    "attesa": "3 squat"
+   }
+  ]
+ },
+ {
+  "nome": "dimentica",
+  "passi": [
+   "dimentica quello che ti ho raccontato",
+   {
+    "attesa": "."
+   }
+  ]
+ }
+]

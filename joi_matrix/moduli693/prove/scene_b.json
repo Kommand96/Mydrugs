@@ -1,0 +1,590 @@
+[
+{
+"nome": "impegni it",
+"passi": [
+"Ricordami di comprare il latte domani alle 18",
+{
+"attesa": "latte"
+},
+{
+"attesa": "18[:.]?0?0?|6:00 pm"
+},
+"Venerdì ho un colloquio di lavoro",
+{
+"mai": "promemoria"
+},
+{
+"js": "JoiModuli._t('p_salva').split('\\x1e').map(r=>r.split('\\x1f').slice(1,4).concat(r.split('\\x1f')[6]).join('|'))"
+},
+{
+"avanti": 2881
+},
+{
+"battito": 1
+},
+{
+"attesa": "latte"
+},
+{
+"avanti": 5760
+},
+"Buongiorno Joi",
+{
+"attesa": "colloquio"
+}
+]
+},
+{
+"nome": "pensieri it",
+"passi": [
+"Ho una sorella che vive a Torino",
+"Mi piace molto dipingere la domenica",
+"Lavoro in una piccola libreria",
+"Mio nonno mi ha insegnato a pescare",
+"Colleziono vecchie mappe",
+"Ho paura dei temporali da quando ero piccolo",
+"Suono il violino in un'orchestra",
+{
+"js": "[JoiRelazione._S.M.length, JoiModuli._c('c_note'), JoiModuli.S.novita]"
+},
+{
+"sonno": 1
+},
+{
+"js": "JoiModuli.CFG.forza = 2; !!JoiModuli.S.pensiero"
+},
+{
+"attesa": "true"
+},
+"Oggi piove",
+{
+"js": "JoiModuli.CFG.forza = 1"
+},
+"Oggi piove!",
+{
+"js": "JoiModuli.CFG.forza = 0; JoiModuli.S.domanda"
+},
+"Preferisco non dirlo",
+"Oggi piove",
+{
+"js": "JoiModuli.CFG.forza = 1"
+},
+"Oggi piove...",
+{
+"js": "JoiModuli.CFG.forza = 0"
+},
+"Basta domande, per favore",
+{
+"js": "JoiModuli.CFG.forza = 1"
+},
+"Oggi piove",
+{
+"js": "JoiModuli.CFG.forza = 0; [JoiModuli.S.domande, JoiModuli.linee()]"
+}
+]
+},
+{
+"nome": "impegni en",
+"passi": [
+"Remind me to buy milk tomorrow at 6:00 pm",
+{
+"attesa": "milk"
+},
+{
+"attesa": "18[:.]?0?0?|6:00 pm"
+},
+"I have a job interview on Friday",
+{
+"mai": "promemoria"
+},
+{
+"js": "JoiModuli._t('p_salva').split('\\x1e').map(r=>r.split('\\x1f').slice(1,4).concat(r.split('\\x1f')[6]).join('|'))"
+},
+{
+"avanti": 2881
+},
+{
+"battito": 1
+},
+{
+"attesa": "milk"
+},
+{
+"avanti": 5760
+},
+"Good morning Joi",
+{
+"attesa": "interview"
+}
+]
+},
+{
+"nome": "pensieri en",
+"passi": [
+"I have a sister who lives in Leeds",
+"I love painting on Sundays",
+"I work in a small bookshop",
+"My grandfather taught me how to fish",
+"I collect old maps",
+"I have been afraid of storms since I was little",
+"I play the violin in an orchestra",
+{
+"js": "[JoiRelazione._S.M.length, JoiModuli._c('c_note'), JoiModuli.S.novita]"
+},
+{
+"sonno": 1
+},
+{
+"js": "JoiModuli.CFG.forza = 2; !!JoiModuli.S.pensiero"
+},
+{
+"attesa": "true"
+},
+"It is raining today",
+{
+"js": "JoiModuli.CFG.forza = 1"
+},
+"It is raining today!",
+{
+"js": "JoiModuli.CFG.forza = 0; JoiModuli.S.domanda"
+},
+"I'd rather not say",
+"It is raining today",
+{
+"js": "JoiModuli.CFG.forza = 1"
+},
+"It is raining today...",
+{
+"js": "JoiModuli.CFG.forza = 0"
+},
+"No more questions please",
+{
+"js": "JoiModuli.CFG.forza = 1"
+},
+"It is raining today",
+{
+"js": "JoiModuli.CFG.forza = 0; [JoiModuli.S.domande, JoiModuli.linee()]"
+}
+]
+},
+{
+"nome": "impegni es",
+"passi": [
+"Recuérdame comprar leche mañana a las 18",
+{
+"attesa": "leche"
+},
+{
+"attesa": "18[:.]?0?0?|6:00 pm"
+},
+"El viernes tengo una entrevista de trabajo",
+{
+"mai": "promemoria"
+},
+{
+"js": "JoiModuli._t('p_salva').split('\\x1e').map(r=>r.split('\\x1f').slice(1,4).concat(r.split('\\x1f')[6]).join('|'))"
+},
+{
+"avanti": 2881
+},
+{
+"battito": 1
+},
+{
+"attesa": "leche"
+},
+{
+"avanti": 5760
+},
+"Buenos días Joi",
+{
+"attesa": "entrevista"
+}
+]
+},
+{
+"nome": "pensieri es",
+"passi": [
+"Tengo una hermana que vive en Sevilla",
+"Me gusta mucho pintar los domingos",
+"Trabajo en una librería pequeña",
+"Mi abuelo me enseñó a pescar",
+"Colecciono mapas antiguos",
+"Tengo miedo a las tormentas desde pequeño",
+"Toco el violín en una orquesta",
+{
+"js": "[JoiRelazione._S.M.length, JoiModuli._c('c_note'), JoiModuli.S.novita]"
+},
+{
+"sonno": 1
+},
+{
+"js": "JoiModuli.CFG.forza = 2; !!JoiModuli.S.pensiero"
+},
+{
+"attesa": "true"
+},
+"Hoy está lloviendo",
+{
+"js": "JoiModuli.CFG.forza = 1"
+},
+"Hoy está lloviendo!",
+{
+"js": "JoiModuli.CFG.forza = 0; JoiModuli.S.domanda"
+},
+"Prefiero no decirlo",
+"Hoy está lloviendo",
+{
+"js": "JoiModuli.CFG.forza = 1"
+},
+"Hoy está lloviendo...",
+{
+"js": "JoiModuli.CFG.forza = 0"
+},
+"No más preguntas, por favor",
+{
+"js": "JoiModuli.CFG.forza = 1"
+},
+"Hoy está lloviendo",
+{
+"js": "JoiModuli.CFG.forza = 0; [JoiModuli.S.domande, JoiModuli.linee()]"
+}
+]
+},
+{
+"nome": "impegni fr",
+"passi": [
+"Rappelle-moi d'acheter du lait demain à 18h",
+{
+"attesa": "lait"
+},
+{
+"attesa": "18[:.]?0?0?|6:00 pm"
+},
+"Vendredi j'ai un entretien d'embauche",
+{
+"mai": "promemoria"
+},
+{
+"js": "JoiModuli._t('p_salva').split('\\x1e').map(r=>r.split('\\x1f').slice(1,4).concat(r.split('\\x1f')[6]).join('|'))"
+},
+{
+"avanti": 2881
+},
+{
+"battito": 1
+},
+{
+"attesa": "lait"
+},
+{
+"avanti": 5760
+},
+"Bonjour Joi",
+{
+"attesa": "entretien"
+}
+]
+},
+{
+"nome": "pensieri fr",
+"passi": [
+"J'ai une sœur qui habite à Lyon",
+"J'aime beaucoup peindre le dimanche",
+"Je travaille dans une petite librairie",
+"Mon grand-père m'a appris à pêcher",
+"Je collectionne les vieilles cartes",
+"J'ai peur des orages depuis que je suis petit",
+"Je joue du violon dans un orchestre",
+{
+"js": "[JoiRelazione._S.M.length, JoiModuli._c('c_note'), JoiModuli.S.novita]"
+},
+{
+"sonno": 1
+},
+{
+"js": "JoiModuli.CFG.forza = 2; !!JoiModuli.S.pensiero"
+},
+{
+"attesa": "true"
+},
+"Il pleut aujourd'hui",
+{
+"js": "JoiModuli.CFG.forza = 1"
+},
+"Il pleut aujourd'hui!",
+{
+"js": "JoiModuli.CFG.forza = 0; JoiModuli.S.domanda"
+},
+"Je préfère ne pas le dire",
+"Il pleut aujourd'hui",
+{
+"js": "JoiModuli.CFG.forza = 1"
+},
+"Il pleut aujourd'hui...",
+{
+"js": "JoiModuli.CFG.forza = 0"
+},
+"Arrête de poser des questions",
+{
+"js": "JoiModuli.CFG.forza = 1"
+},
+"Il pleut aujourd'hui",
+{
+"js": "JoiModuli.CFG.forza = 0; [JoiModuli.S.domande, JoiModuli.linee()]"
+}
+]
+},
+{
+"nome": "impegni de",
+"passi": [
+"Erinnere mich morgen um 18 Uhr daran, Milch zu kaufen",
+{
+"attesa": "Milch"
+},
+{
+"attesa": "18[:.]?0?0?|6:00 pm"
+},
+"Am Freitag habe ich ein Vorstellungsgespräch",
+{
+"mai": "promemoria"
+},
+{
+"js": "JoiModuli._t('p_salva').split('\\x1e').map(r=>r.split('\\x1f').slice(1,4).concat(r.split('\\x1f')[6]).join('|'))"
+},
+{
+"avanti": 2881
+},
+{
+"battito": 1
+},
+{
+"attesa": "Milch"
+},
+{
+"avanti": 5760
+},
+"Guten Morgen Joi",
+{
+"attesa": "Vorstellungsgespräch"
+}
+]
+},
+{
+"nome": "pensieri de",
+"passi": [
+"Ich habe eine Schwester, die in Köln wohnt",
+"Ich male sehr gern am Sonntag",
+"Ich arbeite in einer kleinen Buchhandlung",
+"Mein Großvater hat mir das Angeln beigebracht",
+"Ich sammle alte Landkarten",
+"Ich habe Angst vor Gewittern, seit ich klein bin",
+"Ich spiele Geige in einem Orchester",
+{
+"js": "[JoiRelazione._S.M.length, JoiModuli._c('c_note'), JoiModuli.S.novita]"
+},
+{
+"sonno": 1
+},
+{
+"js": "JoiModuli.CFG.forza = 2; !!JoiModuli.S.pensiero"
+},
+{
+"attesa": "true"
+},
+"Heute regnet es",
+{
+"js": "JoiModuli.CFG.forza = 1"
+},
+"Heute regnet es!",
+{
+"js": "JoiModuli.CFG.forza = 0; JoiModuli.S.domanda"
+},
+"Das möchte ich nicht sagen",
+"Heute regnet es",
+{
+"js": "JoiModuli.CFG.forza = 1"
+},
+"Heute regnet es...",
+{
+"js": "JoiModuli.CFG.forza = 0"
+},
+"Keine Fragen mehr bitte",
+{
+"js": "JoiModuli.CFG.forza = 1"
+},
+"Heute regnet es",
+{
+"js": "JoiModuli.CFG.forza = 0; [JoiModuli.S.domande, JoiModuli.linee()]"
+}
+]
+},
+{
+"nome": "impegni nl",
+"passi": [
+"Herinner me eraan om morgen om 18 uur melk te kopen",
+{
+"attesa": "melk"
+},
+{
+"attesa": "18[:.]?0?0?|6:00 pm"
+},
+"Vrijdag heb ik een sollicitatiegesprek",
+{
+"mai": "promemoria"
+},
+{
+"js": "JoiModuli._t('p_salva').split('\\x1e').map(r=>r.split('\\x1f').slice(1,4).concat(r.split('\\x1f')[6]).join('|'))"
+},
+{
+"avanti": 2881
+},
+{
+"battito": 1
+},
+{
+"attesa": "melk"
+},
+{
+"avanti": 5760
+},
+"Goedemorgen Joi",
+{
+"attesa": "sollicitatiegesprek"
+}
+]
+},
+{
+"nome": "pensieri nl",
+"passi": [
+"Ik heb een zus die in Utrecht woont",
+"Ik schilder graag op zondag",
+"Ik werk in een kleine boekwinkel",
+"Mijn opa heeft me leren vissen",
+"Ik verzamel oude landkaarten",
+"Ik ben bang voor onweer sinds ik klein was",
+"Ik speel viool in een orkest",
+{
+"js": "[JoiRelazione._S.M.length, JoiModuli._c('c_note'), JoiModuli.S.novita]"
+},
+{
+"sonno": 1
+},
+{
+"js": "JoiModuli.CFG.forza = 2; !!JoiModuli.S.pensiero"
+},
+{
+"attesa": "true"
+},
+"Het regent vandaag",
+{
+"js": "JoiModuli.CFG.forza = 1"
+},
+"Het regent vandaag!",
+{
+"js": "JoiModuli.CFG.forza = 0; JoiModuli.S.domanda"
+},
+"Dat zeg ik liever niet",
+"Het regent vandaag",
+{
+"js": "JoiModuli.CFG.forza = 1"
+},
+"Het regent vandaag...",
+{
+"js": "JoiModuli.CFG.forza = 0"
+},
+"Geen vragen meer alsjeblieft",
+{
+"js": "JoiModuli.CFG.forza = 1"
+},
+"Het regent vandaag",
+{
+"js": "JoiModuli.CFG.forza = 0; [JoiModuli.S.domande, JoiModuli.linee()]"
+}
+]
+},
+{
+"nome": "impegni pt",
+"passi": [
+"Me lembra de comprar leite amanhã às 18h",
+{
+"attesa": "leite"
+},
+{
+"attesa": "18[:.]?0?0?|6:00 pm"
+},
+"Na sexta-feira tenho uma entrevista de emprego",
+{
+"mai": "promemoria"
+},
+{
+"js": "JoiModuli._t('p_salva').split('\\x1e').map(r=>r.split('\\x1f').slice(1,4).concat(r.split('\\x1f')[6]).join('|'))"
+},
+{
+"avanti": 2881
+},
+{
+"battito": 1
+},
+{
+"attesa": "leite"
+},
+{
+"avanti": 5760
+},
+"Bom dia Joi",
+{
+"attesa": "entrevista"
+}
+]
+},
+{
+"nome": "pensieri pt",
+"passi": [
+"Tenho uma irmã que mora em Curitiba",
+"Gosto muito de pintar aos domingos",
+"Trabalho em uma pequena livraria",
+"Meu avô me ensinou a pescar",
+"Coleciono mapas antigos",
+"Tenho medo de tempestades desde pequeno",
+"Toco violino em uma orquestra",
+{
+"js": "[JoiRelazione._S.M.length, JoiModuli._c('c_note'), JoiModuli.S.novita]"
+},
+{
+"sonno": 1
+},
+{
+"js": "JoiModuli.CFG.forza = 2; !!JoiModuli.S.pensiero"
+},
+{
+"attesa": "true"
+},
+"Hoje está chovendo",
+{
+"js": "JoiModuli.CFG.forza = 1"
+},
+"Hoje está chovendo!",
+{
+"js": "JoiModuli.CFG.forza = 0; JoiModuli.S.domanda"
+},
+"Prefiro não dizer",
+"Hoje está chovendo",
+{
+"js": "JoiModuli.CFG.forza = 1"
+},
+"Hoje está chovendo...",
+{
+"js": "JoiModuli.CFG.forza = 0"
+},
+"Sem mais perguntas, por favor",
+{
+"js": "JoiModuli.CFG.forza = 1"
+},
+"Hoje está chovendo",
+{
+"js": "JoiModuli.CFG.forza = 0; [JoiModuli.S.domande, JoiModuli.linee()]"
+}
+]
+}
+]

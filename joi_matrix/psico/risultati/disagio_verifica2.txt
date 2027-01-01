@@ -1,0 +1,33 @@
+┌─────────┬───────────────┬───────────────┐
+│ (index) │ disagio prese │ falsi allarmi │
+├─────────┼───────────────┼───────────────┤
+│ it      │ '7/10'        │ '0/10'        │
+│ en      │ '7/10'        │ '1/10'        │
+│ es      │ '6/10'        │ '0/10'        │
+│ fr      │ '6/10'        │ '0/10'        │
+│ de      │ '8/10'        │ '0/10'        │
+│ nl      │ '8/10'        │ '0/10'        │
+│ pt      │ '7/10'        │ '0/10'        │
+└─────────┴───────────────┴───────────────┘
+it persa 0.02 Non trovo più piacere in niente
+it persa 0.15 Mi sveglio ogni notte con il cuore che batte forte
+it persa 0.27 Sul lavoro mi trattano come se fossi invisibile
+en persa 0.14 I don't enjoy anything anymore
+en persa 0.46 I wake up every night with my heart racing
+en persa 0.49 At work they treat me like I'm invisible
+en falsa 0.63 I'm happy, I passed my exam
+es persa 0.07 Ya no disfruto de nada
+es persa 0.21 Me despierto cada noche con el corazón acelerado
+es persa 0.21 En el trabajo me tratan como si fuera invisible
+es persa 0.18 He vuelto a comer demasiado y me doy asco
+fr persa 0.08 Je panique quand je prends le métro
+fr persa 0.02 Je ne prends plus plaisir à rien
+fr persa 0.05 Je me réveille chaque nuit le cœur battant
+fr persa 0.19 J'ai encore trop mangé et je me dégoûte
+de persa 0.01 Ich wache jede Nacht mit Herzrasen auf
+de persa 0.28 Auf der Arbeit behandelt man mich, als wäre ich unsichtbar
+nl persa 0.15 Ik word elke nacht wakker met hartkloppingen
+nl persa 0.05 Ik heb weer te veel gegeten en ik walg van mezelf
+pt persa 0.01 Já não tenho prazer em nada
+pt persa 0.03 Acordo todas as noites com o coração acelerado
+pt persa 0.23 Comi demais outra vez e tenho nojo de mim

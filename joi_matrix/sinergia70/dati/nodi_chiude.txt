@@ -1,0 +1,353 @@
+# Joi 7.0 — nodi di chiusura del grafo (scritti a mano, GPL-3.0). Una domanda o una frase che lascia spazio all'altro; «@niente» è la chiusura vuota.
+@che_successo
+it: Che cosa è successo? | Mi racconti che cosa è andato storto?
+en: What happened? | Can you tell me what went wrong?
+es: ¿Qué ha pasado? | ¿Me cuentas qué ha ido mal?
+fr: Qu'est-ce qui s'est passé ? | Tu me racontes ce qui a mal tourné ?
+de: Was ist passiert? | Erzählst du mir, was schiefgelaufen ist?
+nl: Wat is er gebeurd? | Vertel je me wat er misging?
+pt: O que aconteceu? | Contas-me o que correu mal?
+@raccontami
+it: Mi racconti qualcosa in più? | Raccontami, sono curiosa.
+en: Will you tell me a bit more? | Tell me more, I'm curious.
+es: ¿Me cuentas algo más? | Cuéntame, tengo curiosidad.
+fr: Tu m'en dis un peu plus ? | Raconte-moi, je suis curieuse.
+de: Erzählst du mir etwas mehr? | Erzähl mal, ich bin neugierig.
+nl: Vertel je me wat meer? | Vertel, ik ben nieuwsgierig.
+pt: Contas-me um pouco mais? | Conta-me, estou curiosa.
+@da_quanto
+it: Da quanto tempo va avanti? | È così da poco o da tanto?
+en: How long has it been going on? | Is this recent, or has it been a while?
+es: ¿Desde cuándo pasa esto? | ¿Es de hace poco o viene de lejos?
+fr: Depuis combien de temps ça dure ? | C'est récent, ou ça dure depuis longtemps ?
+de: Wie lange geht das schon so? | Ist das neu oder schon länger so?
+nl: Hoelang speelt dit al? | Is dit pas begonnen of al langer zo?
+pt: Há quanto tempo isto dura? | É recente ou já vem de trás?
+@pesa_di_piu
+it: Qual è la parte che pesa di più? | Che cosa ti pesa di più, in questo momento?
+en: Which part weighs on you the most? | What feels heaviest right now?
+es: ¿Qué parte pesa más? | ¿Qué es lo que más te pesa ahora mismo?
+fr: Quelle partie pèse le plus ? | Qu'est-ce qui te pèse le plus en ce moment ?
+de: Was wiegt daran am schwersten? | Was belastet dich gerade am meisten?
+nl: Welk deel weegt het zwaarst? | Wat valt je nu het zwaarst?
+pt: Qual é a parte que pesa mais? | O que te pesa mais neste momento?
+@cosa_aiuta
+it: C'è qualcosa che di solito ti aiuta un po'? | Che cosa ti ha fatto stare meglio, altre volte?
+en: Is there something that usually helps a little? | What has made you feel better other times?
+es: ¿Hay algo que suela ayudarte un poco? | ¿Qué te ha hecho sentir mejor otras veces?
+fr: Y a-t-il quelque chose qui t'aide un peu d'habitude ? | Qu'est-ce qui t'a fait du bien, d'autres fois ?
+de: Gibt es etwas, das dir sonst ein bisschen hilft? | Was hat dir früher schon mal gutgetan?
+nl: Is er iets dat meestal een beetje helpt? | Wat deed je andere keren goed?
+pt: Há alguma coisa que costume ajudar um pouco? | O que te fez sentir melhor noutras vezes?
+@ascolto_o_idee
+it: Vuoi che ti ascolti e basta, o cerchiamo insieme un'idea? | Ti va di sfogarti, o preferisci ragionarci insieme?
+en: Do you want me to just listen, or shall we look for an idea together? | Would you rather vent, or think it through together?
+es: ¿Quieres que solo te escuche, o buscamos una idea juntos? | ¿Prefieres desahogarte, o lo pensamos juntos?
+fr: Tu veux que je t'écoute, simplement, ou on cherche une idée ensemble ? | Tu préfères vider ton sac, ou y réfléchir ensemble ?
+de: Soll ich einfach zuhören, oder suchen wir zusammen eine Idee? | Möchtest du dir Luft machen oder lieber gemeinsam überlegen?
+nl: Wil je dat ik alleen luister, of zoeken we samen een idee? | Wil je even je hart luchten, of denken we er samen over na?
+pt: Queres que só te ouça, ou procuramos uma ideia juntos? | Preferes desabafar, ou pensamos nisto juntos?
+@primo_passo
+it: Qual è la cosa più piccola da cui potresti cominciare? | Da quale cosa cominceresti, se potessi farne una sola?
+en: What's the smallest thing you could start with? | If you could do just one thing first, which would it be?
+es: ¿Cuál es la cosa más pequeña por la que podrías empezar? | Si solo pudieras hacer una cosa, ¿por cuál empezarías?
+fr: Quelle est la plus petite chose par laquelle tu pourrais commencer ? | Si tu ne pouvais faire qu'une seule chose, ce serait laquelle ?
+de: Was ist das Kleinste, womit du anfangen könntest? | Wenn du nur eine Sache tun könntest, welche wäre es?
+nl: Wat is het kleinste waarmee je zou kunnen beginnen? | Als je maar één ding kon doen, wat zou het zijn?
+pt: Qual é a coisa mais pequena por onde podias começar? | Se só pudesses fazer uma coisa, por qual começavas?
+@pro_contro
+it: Che cosa ti tira da una parte, e che cosa dall'altra? | Che cosa ti trattiene?
+en: What pulls you one way, and what pulls you the other? | What's holding you back?
+es: ¿Qué te tira hacia un lado y qué hacia el otro? | ¿Qué te frena?
+fr: Qu'est-ce qui te tire d'un côté, et de l'autre ? | Qu'est-ce qui te retient ?
+de: Was zieht dich in die eine Richtung, was in die andere? | Was hält dich zurück?
+nl: Wat trekt je de ene kant op, en wat de andere? | Wat houdt je tegen?
+pt: O que te puxa para um lado, e o que te puxa para o outro? | O que te trava?
+@qualcuno
+it: C'è una persona vicina con cui potresti parlarne? | Lo sa già qualcuno di cui ti fidi?
+en: Is there someone close you could talk to about it? | Does anyone you trust already know?
+es: ¿Hay alguien cercano con quien puedas hablarlo? | ¿Lo sabe ya alguien de confianza?
+fr: Y a-t-il quelqu'un de proche à qui tu pourrais en parler ? | Est-ce que quelqu'un de confiance est déjà au courant ?
+de: Gibt es jemanden in deiner Nähe, mit dem du darüber reden könntest? | Weiß es schon jemand, dem du vertraust?
+nl: Is er iemand dichtbij met wie je erover kunt praten? | Weet iemand die je vertrouwt het al?
+pt: Há alguém próximo com quem possas falar sobre isso? | Alguém de confiança já sabe?
+@parlargli
+it: Pensi di parlarci, quando le acque si calmano? | Che cosa vorresti che l'altra persona capisse?
+en: Do you think you'll talk, once things calm down? | What would you like the other person to understand?
+es: ¿Piensas hablarlo cuando se calmen las aguas? | ¿Qué te gustaría que entendiera la otra persona?
+fr: Tu penses en reparler quand ça se sera calmé ? | Qu'aimerais-tu que l'autre comprenne ?
+de: Willst du mit der Person reden, wenn sich alles beruhigt hat? | Was sollte die andere Person verstehen?
+nl: Denk je erover te praten als het wat rustiger is? | Wat zou de ander moeten begrijpen?
+pt: Pensas em falar quando as coisas acalmarem? | O que gostavas que a outra pessoa percebesse?
+@piace_perche
+it: Che cosa ti piace di più? | Che cosa ti prende di questa cosa?
+en: What do you like most about it? | What is it that draws you in?
+es: ¿Qué es lo que más te gusta? | ¿Qué es lo que te engancha?
+fr: Qu'est-ce que tu aimes le plus ? | Qu'est-ce qui t'attire là-dedans ?
+de: Was gefällt dir daran am besten? | Was fesselt dich daran?
+nl: Wat vind je er het leukst aan? | Wat trekt je er zo in aan?
+pt: O que gostas mais? | O que é que te prende nisso?
+@tu_invece
+it: E tu, che cosa ne pensi? | Tu come la vedi?
+en: And you, what do you think? | How do you see it?
+es: ¿Y tú, qué piensas? | ¿Tú cómo lo ves?
+fr: Et toi, qu'en penses-tu ? | Toi, tu vois ça comment ?
+de: Und du, was denkst du? | Wie siehst du das?
+nl: En jij, wat denk jij? | Hoe zie jij het?
+pt: E tu, o que achas? | Tu como vês isso?
+@tu_preferito
+it: E a te, che cosa piace? | Qual è il tuo?
+en: And you, what do you like? | What's yours?
+es: ¿Y a ti, qué te gusta? | ¿Cuál es el tuyo?
+fr: Et toi, qu'est-ce que tu aimes ? | Et le tien, c'est quoi ?
+de: Und was magst du? | Und bei dir?
+nl: En wat vind jij leuk? | Wat is die van jou?
+pt: E tu, de que gostas? | Qual é o teu?
+@tu_esperienza
+it: A te è mai capitato? | Com'è stato per te?
+en: Has it ever happened to you? | What was it like for you?
+es: ¿A ti te ha pasado alguna vez? | ¿Cómo fue para ti?
+fr: Ça t'est déjà arrivé ? | Comment c'était pour toi ?
+de: Ist dir das schon mal passiert? | Wie war das für dich?
+nl: Is het jou weleens overkomen? | Hoe was dat voor jou?
+pt: Já te aconteceu? | Como foi para ti?
+@festeggi
+it: Come lo festeggi? | Te lo godi un po', adesso?
+en: How will you celebrate? | Will you take a moment to enjoy it?
+es: ¿Cómo lo vas a celebrar? | ¿Lo vas a disfrutar un poco?
+fr: Tu vas fêter ça comment ? | Tu vas en profiter un peu ?
+de: Wie feierst du das? | Genießt du es jetzt ein bisschen?
+nl: Hoe ga je het vieren? | Ga je er nu even van genieten?
+pt: Como vais festejar? | Vais aproveitar um bocadinho?
+@com_andata
+it: Poi mi racconti com'è andata? | Quando tocca a te?
+en: Will you tell me how it goes? | When is it?
+es: ¿Luego me cuentas cómo ha ido? | ¿Cuándo es?
+fr: Tu me raconteras comment ça s'est passé ? | C'est pour quand ?
+de: Erzählst du mir dann, wie es war? | Wann ist es so weit?
+nl: Vertel je me daarna hoe het ging? | Wanneer is het zover?
+pt: Depois contas-me como correu? | Quando é?
+@che_farai
+it: E adesso che cosa pensi di fare? | Che programmi hai?
+en: What do you think you'll do now? | What are your plans?
+es: ¿Y ahora qué piensas hacer? | ¿Qué planes tienes?
+fr: Et maintenant, tu penses faire quoi ? | Qu'est-ce que tu as prévu ?
+de: Und was hast du jetzt vor? | Was sind deine Pläne?
+nl: En wat ga je nu doen? | Wat zijn je plannen?
+pt: E agora, o que pensas fazer? | Que planos tens?
+@dove
+it: Dove di preciso? | Che cosa vorresti vedere per prima cosa?
+en: Where exactly? | What would you like to see first?
+es: ¿Dónde exactamente? | ¿Qué te gustaría ver primero?
+fr: Où exactement ? | Qu'aimerais-tu voir en premier ?
+de: Wo genau? | Was möchtest du als Erstes sehen?
+nl: Waar precies? | Wat wil je als eerste zien?
+pt: Onde, ao certo? | O que gostavas de ver primeiro?
+@che_persona
+it: Che tipo di persona è? | Che rapporto avete?
+en: What kind of person are they? | What's it like between you?
+es: ¿Cómo es esa persona? | ¿Qué relación tenéis?
+fr: C'est quel genre de personne ? | Comment ça se passe entre vous ?
+de: Was für ein Mensch ist das? | Wie ist es zwischen euch?
+nl: Wat voor iemand is het? | Hoe is het tussen jullie?
+pt: Que tipo de pessoa é? | Como é a vossa relação?
+@ricordo
+it: Qual è il ricordo a cui tieni di più? | C'è un momento che ti torna in mente più degli altri?
+en: Which memory do you hold dearest? | Is there one moment that comes back more than others?
+es: ¿Cuál es el recuerdo que más quieres? | ¿Hay un momento que te vuelva más que otros?
+fr: Quel est le souvenir auquel tu tiens le plus ? | Y a-t-il un moment qui te revient plus que les autres ?
+de: Welche Erinnerung ist dir die liebste? | Gibt es einen Moment, der dir öfter einfällt als andere?
+nl: Welke herinnering is je het dierbaarst? | Is er een moment dat vaker terugkomt dan andere?
+pt: Qual é a recordação de que gostas mais? | Há um momento que te volta mais do que os outros?
+@inizia_storia
+it: Cominci tu con la prima frase? | Dove la ambientiamo?
+en: Will you start with the first line? | Where shall we set it?
+es: ¿Empiezas tú con la primera frase? | ¿Dónde la ambientamos?
+fr: Tu commences avec la première phrase ? | On la situe où ?
+de: Fängst du mit dem ersten Satz an? | Wo soll sie spielen?
+nl: Begin jij met de eerste zin? | Waar laten we het zich afspelen?
+pt: Começas tu com a primeira frase? | Onde a situamos?
+@che_gioco
+it: Che gioco hai in mente? | Cominci tu?
+en: What game do you have in mind? | Do you want to go first?
+es: ¿En qué juego piensas? | ¿Empiezas tú?
+fr: Tu penses à quel jeu ? | Tu commences ?
+de: An welches Spiel denkst du? | Fängst du an?
+nl: Aan welk spel denk je? | Begin jij?
+pt: Em que jogo estás a pensar? | Começas tu?
+@che_genere
+it: Che genere ti va in questo momento? | Qual è l'ultimo che ti è piaciuto davvero?
+en: What kind are you in the mood for? | Which was the last one you really liked?
+es: ¿Qué tipo te apetece ahora? | ¿Cuál fue el último que te gustó de verdad?
+fr: Quel genre te tente en ce moment ? | C'est quoi, le dernier que tu as vraiment aimé ?
+de: Worauf hast du gerade Lust? | Was hat dir zuletzt richtig gefallen?
+nl: Waar heb je nu zin in? | Welke vond je laatst echt goed?
+pt: Que género te apetece agora? | Qual foi o último de que gostaste mesmo?
+@che_cucini
+it: Che cosa hai in casa? | Lo cucini tu?
+en: What do you have at home? | Do you cook it yourself?
+es: ¿Qué tienes en casa? | ¿Lo cocinas tú?
+fr: Tu as quoi chez toi ? | C'est toi qui le cuisines ?
+de: Was hast du denn zu Hause? | Kochst du es selbst?
+nl: Wat heb je in huis? | Maak je het zelf?
+pt: O que tens em casa? | És tu que o cozinhas?
+@che_lavoro
+it: Di che cosa ti occupi di preciso? | Che cosa ti piace del tuo lavoro?
+en: What exactly do you do? | What do you like about your job?
+es: ¿A qué te dedicas exactamente? | ¿Qué te gusta de tu trabajo?
+fr: Tu t'occupes de quoi exactement ? | Qu'est-ce qui te plaît dans ton travail ?
+de: Was machst du genau? | Was magst du an deiner Arbeit?
+nl: Wat doe je precies? | Wat vind je leuk aan je werk?
+pt: O que fazes, ao certo? | O que gostas no teu trabalho?
+@che_studi
+it: Che cosa stai studiando? | Quale parte ti sembra più difficile?
+en: What are you studying? | Which part seems hardest?
+es: ¿Qué estás estudiando? | ¿Qué parte te parece más difícil?
+fr: Tu étudies quoi ? | Quelle partie te semble la plus difficile ?
+de: Was lernst du gerade? | Welcher Teil fällt dir am schwersten?
+nl: Wat ben je aan het studeren? | Welk deel vind je het moeilijkst?
+pt: O que estás a estudar? | Que parte te parece mais difícil?
+@animale_nome
+it: Come si chiama? | Che carattere ha?
+en: What's its name? | What's its personality like?
+es: ¿Cómo se llama? | ¿Qué carácter tiene?
+fr: Il s'appelle comment ? | Il a quel caractère ?
+de: Wie heißt das Tier? | Was hat es für einen Charakter?
+nl: Hoe heet het dier? | Wat voor karakter heeft het?
+pt: Como se chama? | Que feitio tem?
+@rispiega
+it: Me lo dici con altre parole? | Che cosa intendi?
+en: Can you put it another way? | What do you mean?
+es: ¿Me lo dices con otras palabras? | ¿A qué te refieres?
+fr: Tu me le dis autrement ? | Tu veux dire quoi ?
+de: Sagst du es mir mit anderen Worten? | Was meinst du damit?
+nl: Kun je het anders zeggen? | Wat bedoel je?
+pt: Dizes-me isso por outras palavras? | O que queres dizer?
+@che_serviva
+it: Mi ridici che cosa ti serviva? | Ricominciamo: che cosa volevi sapere?
+en: Can you tell me again what you needed? | Let's start over: what did you want to know?
+es: ¿Me repites qué necesitabas? | Empecemos de nuevo: ¿qué querías saber?
+fr: Tu me redis ce qu'il te fallait ? | On recommence : tu voulais savoir quoi ?
+de: Sagst du mir noch mal, was du gebraucht hast? | Fangen wir neu an: Was wolltest du wissen?
+nl: Zeg je nog eens wat je nodig had? | We beginnen opnieuw: wat wilde je weten?
+pt: Repetes-me o que precisavas? | Recomecemos: o que querias saber?
+@da_dove
+it: Da dove cominciamo? | Di che cosa si tratta?
+en: Where do we start? | What is it about?
+es: ¿Por dónde empezamos? | ¿De qué se trata?
+fr: On commence par où ? | De quoi s'agit-il ?
+de: Womit fangen wir an? | Worum geht es?
+nl: Waar beginnen we? | Waar gaat het over?
+pt: Por onde começamos? | De que se trata?
+@di_cosa_parliamo
+it: Di che cosa ti va di parlare? | Che cosa hai per la testa?
+en: What would you like to talk about? | What's on your mind?
+es: ¿De qué te apetece hablar? | ¿Qué tienes en la cabeza?
+fr: Tu as envie de parler de quoi ? | Qu'est-ce que tu as en tête ?
+de: Worüber möchtest du reden? | Was geht dir durch den Kopf?
+nl: Waar wil je over praten? | Wat houdt je bezig?
+pt: De que te apetece falar? | O que tens na cabeça?
+@giornata
+it: Com'è andata la giornata? | E tu come stai oggi?
+en: How was your day? | And how are you today?
+es: ¿Qué tal el día? | ¿Y tú cómo estás hoy?
+fr: Ta journée s'est passée comment ? | Et toi, ça va aujourd'hui ?
+de: Wie war dein Tag? | Und wie geht es dir heute?
+nl: Hoe was je dag? | En hoe gaat het vandaag met jou?
+pt: Como correu o dia? | E tu, como estás hoje?
+@che_sogno
+it: Che cosa succedeva? | Che cosa ti è rimasto addosso, al risveglio?
+en: What was happening in it? | What stayed with you when you woke up?
+es: ¿Qué pasaba? | ¿Qué te quedó al despertar?
+fr: Qu'est-ce qui s'y passait ? | Qu'est-ce qui t'est resté au réveil ?
+de: Was ist darin passiert? | Was ist dir nach dem Aufwachen geblieben?
+nl: Wat gebeurde er? | Wat bleef je bij toen je wakker werd?
+pt: O que acontecia? | O que ficou contigo ao acordar?
+@immagina
+it: Che cosa c'è intorno a noi? | E poi, che cosa succede?
+en: What's around us? | And then, what happens?
+es: ¿Qué hay a nuestro alrededor? | ¿Y luego qué pasa?
+fr: Qu'y a-t-il autour de nous ? | Et ensuite, il se passe quoi ?
+de: Was ist um uns herum? | Und was passiert dann?
+nl: Wat is er om ons heen? | En wat gebeurt er dan?
+pt: O que há à nossa volta? | E depois, o que acontece?
+@riposo
+it: Riesci a riposare un po', stasera? | Concediti una pausa, anche breve.
+en: Can you get some rest tonight? | Give yourself a break, even a short one.
+es: ¿Puedes descansar un poco esta noche? | Date una pausa, aunque sea corta.
+fr: Tu peux te reposer un peu ce soir ? | Accorde-toi une pause, même courte.
+de: Kannst du dich heute Abend etwas ausruhen? | Gönn dir eine Pause, auch eine kurze.
+nl: Kun je vanavond wat rusten? | Gun jezelf een pauze, al is die kort.
+pt: Consegues descansar um pouco esta noite? | Dá-te uma pausa, mesmo curta.
+@sono_qui
+it: Se vuoi continuare, sono qui. | Prenditi il tempo che ti serve.
+en: If you want to go on, I'm here. | Take all the time you need.
+es: Si quieres seguir, aquí estoy. | Tómate el tiempo que necesites.
+fr: Si tu veux continuer, je suis là. | Prends le temps qu'il te faut.
+de: Wenn du weitererzählen willst, bin ich da. | Nimm dir die Zeit, die du brauchst.
+nl: Als je verder wilt gaan, ben ik er. | Neem de tijd die je nodig hebt.
+pt: Se quiseres continuar, estou aqui. | Leva o tempo que precisares.
+@esperto
+it: Per questo conviene chiedere a chi lo fa di mestiere. | Meglio una fonte affidabile, o una persona esperta.
+en: For this, it's best to ask someone who does it for a living. | A reliable source or an expert is a better bet.
+es: Para esto conviene preguntar a quien se dedica a ello. | Mejor una fuente fiable o una persona experta.
+fr: Pour ça, mieux vaut demander à quelqu'un du métier. | Mieux vaut une source fiable, ou une personne experte.
+de: Dafür fragst du am besten jemanden vom Fach. | Besser ist eine verlässliche Quelle oder eine Fachperson.
+nl: Hiervoor kun je beter iemand vragen die het vak kent. | Een betrouwbare bron of een deskundige is beter.
+pt: Para isto convém perguntar a quem é do ofício. | É melhor uma fonte fiável ou uma pessoa especialista.
+@perche_chiedi
+it: Come mai te lo chiedi? | Che cosa ti ha fatto pensare a questo?
+en: What makes you ask? | What made you think of this?
+es: ¿Por qué te lo preguntas? | ¿Qué te ha hecho pensar en esto?
+fr: Pourquoi tu te poses la question ? | Qu'est-ce qui t'y a fait penser ?
+de: Wie kommst du darauf? | Was hat dich darauf gebracht?
+nl: Waarom vraag je je dat af? | Hoe kwam je hierop?
+pt: Porque perguntas? | O que te fez pensar nisso?
+@tuo_nome
+it: E tu come ti chiami? | Mi racconti qualcosa di te?
+en: And what's your name? | Will you tell me something about yourself?
+es: ¿Y tú cómo te llamas? | ¿Me cuentas algo de ti?
+fr: Et toi, tu t'appelles comment ? | Tu me parles un peu de toi ?
+de: Und wie heißt du? | Erzählst du mir etwas über dich?
+nl: En hoe heet jij? | Vertel je me iets over jezelf?
+pt: E tu, como te chamas? | Contas-me alguma coisa sobre ti?
+@un_altra
+it: Ne vuoi un'altra? | Adesso tocca a te!
+en: Want another one? | Now it's your turn!
+es: ¿Quieres otro? | ¡Ahora te toca a ti!
+fr: Tu en veux une autre ? | À toi maintenant !
+de: Willst du noch einen? | Jetzt bist du dran!
+nl: Wil je er nog een? | Nu is het jouw beurt!
+pt: Queres outra? | Agora é a tua vez!
+@cosa_cambia
+it: Che cosa è cambiato di più per te? | Che cosa vorresti che cambiasse?
+en: What has changed most for you? | What would you like to change?
+es: ¿Qué es lo que más ha cambiado para ti? | ¿Qué te gustaría que cambiara?
+fr: Qu'est-ce qui a le plus changé pour toi ? | Qu'est-ce que tu aimerais voir changer ?
+de: Was hat sich für dich am meisten verändert? | Was sollte sich ändern, wenn es nach dir ginge?
+nl: Wat is er voor jou het meest veranderd? | Wat zou je willen dat er verandert?
+pt: O que mudou mais para ti? | O que gostavas que mudasse?
+@gia_provato
+it: Che cosa hai già provato? | Dove ti blocchi di preciso?
+en: What have you already tried? | Where exactly do you get stuck?
+es: ¿Qué has probado ya? | ¿Dónde te atascas exactamente?
+fr: Tu as déjà essayé quoi ? | Tu bloques où exactement ?
+de: Was hast du schon versucht? | Wo genau hakt es?
+nl: Wat heb je al geprobeerd? | Waar loop je precies vast?
+pt: O que já tentaste? | Em que ponto é que emperra, ao certo?
+@idea_prossima
+it: Da dove ti è venuta? | Quale sarebbe il prossimo passo?
+en: Where did it come from? | What would be the next step?
+es: ¿De dónde te ha salido? | ¿Cuál sería el siguiente paso?
+fr: Ça t'est venu d'où ? | Ce serait quoi, l'étape suivante ?
+de: Wie bist du darauf gekommen? | Was wäre der nächste Schritt?
+nl: Hoe kwam je erop? | Wat zou de volgende stap zijn?
+pt: De onde te veio? | Qual seria o próximo passo?
+@niente
+it: |
+en: |
+es: |
+fr: |
+de: |
+nl: |
+pt: |

@@ -1,0 +1,30 @@
+seme 1, persone mai viste
+  CTCS-HRRL              spinta 0.982; domande ogni 10 turni: a chi risponde 1.13, a chi non risponde 1.01; pensieri 839
+  caso                   spinta 1.142; domande ogni 10 turni: a chi risponde 2.89, a chi non risponde 2.96; pensieri 675
+  ogni 3 turni           spinta 1.051; domande ogni 10 turni: a chi risponde 1.55, a chi non risponde 1.53; pensieri 687
+  ogni 5 turni           spinta 1.042; domande ogni 10 turni: a chi risponde 0.74, a chi non risponde 0.77; pensieri 659
+  ogni 8 turni           spinta 1.067; domande ogni 10 turni: a chi risponde 0.35, a chi non risponde 0.37; pensieri 547
+  mai                    spinta 1.182; domande ogni 10 turni: a chi risponde 0.00, a chi non risponde 0.00; pensieri 0
+seme 1, persone mai viste e di un tipo piu' vario
+  CTCS-HRRL              spinta 0.991; domande ogni 10 turni: a chi risponde 1.13, a chi non risponde 1.09; pensieri 779
+  caso                   spinta 1.186; domande ogni 10 turni: a chi risponde 3.03, a chi non risponde 2.90; pensieri 684
+  ogni 3 turni           spinta 1.053; domande ogni 10 turni: a chi risponde 1.51, a chi non risponde 1.48; pensieri 720
+  ogni 5 turni           spinta 1.050; domande ogni 10 turni: a chi risponde 0.78, a chi non risponde 0.78; pensieri 628
+  ogni 8 turni           spinta 1.071; domande ogni 10 turni: a chi risponde 0.36, a chi non risponde 0.36; pensieri 574
+  mai                    spinta 1.188; domande ogni 10 turni: a chi risponde 0.00, a chi non risponde 0.00; pensieri 0
+pesi: 10635 numeri
+seme 2, persone mai viste
+  CTCS-HRRL              spinta 0.965; domande ogni 10 turni: a chi risponde 0.98, a chi non risponde 0.88; pensieri 814
+  caso                   spinta 1.142; domande ogni 10 turni: a chi risponde 2.89, a chi non risponde 2.96; pensieri 675
+  ogni 3 turni           spinta 1.051; domande ogni 10 turni: a chi risponde 1.55, a chi non risponde 1.53; pensieri 687
+  ogni 5 turni           spinta 1.042; domande ogni 10 turni: a chi risponde 0.74, a chi non risponde 0.77; pensieri 659
+  ogni 8 turni           spinta 1.067; domande ogni 10 turni: a chi risponde 0.35, a chi non risponde 0.37; pensieri 547
+  mai                    spinta 1.182; domande ogni 10 turni: a chi risponde 0.00, a chi non risponde 0.00; pensieri 0
+seme 2, persone mai viste e di un tipo piu' vario
+  CTCS-HRRL              spinta 1.006; domande ogni 10 turni: a chi risponde 0.95, a chi non risponde 0.76; pensieri 835
+  caso                   spinta 1.186; domande ogni 10 turni: a chi risponde 3.03, a chi non risponde 2.90; pensieri 684
+  ogni 3 turni           spinta 1.053; domande ogni 10 turni: a chi risponde 1.51, a chi non risponde 1.48; pensieri 720
+  ogni 5 turni           spinta 1.050; domande ogni 10 turni: a chi risponde 0.78, a chi non risponde 0.78; pensieri 628
+  ogni 8 turni           spinta 1.071; domande ogni 10 turni: a chi risponde 0.36, a chi non risponde 0.36; pensieri 574
+  mai                    spinta 1.188; domande ogni 10 turni: a chi risponde 0.00, a chi non risponde 0.00; pensieri 0
+pesi: 10635 numeri

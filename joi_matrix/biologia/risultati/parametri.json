@@ -1,0 +1,538 @@
+{
+ "bersaglio.iride.L_marrone_scuro": {
+  "valore": 28.0,
+  "unita": "CIELAB L*",
+  "intervallo": [
+   22,
+   35
+  ],
+  "fonte": null,
+  "tipo": "ipotesi",
+  "nota": "marrone scuro richiesto; valore indicativo"
+ },
+ "bersaglio.pelle.ITA_viso": {
+  "valore": 45.0,
+  "unita": "gradi",
+  "intervallo": [
+   41,
+   55
+  ],
+  "fonte": "CHARDON91",
+  "tipo": "ipotesi",
+  "nota": "classe \"chiara\" (41-55°): carnagione chiara e luminosa richiesta"
+ },
+ "bersaglio.pelle.a_viso": {
+  "valore": 10.0,
+  "unita": "CIELAB a*",
+  "intervallo": [
+   8,
+   14
+  ],
+  "fonte": "CHARDON91",
+  "tipo": "stimato",
+  "nota": "guancia di pelle chiara: rossore sano"
+ },
+ "capelli.melanina": {
+  "valore": 0.62,
+  "unita": "scala 0-1 di Cycles",
+  "intervallo": [
+   0.5,
+   0.8
+  ],
+  "fonte": null,
+  "tipo": "ipotesi",
+  "nota": "castano medio"
+ },
+ "capelli.rossore": {
+  "valore": 0.28,
+  "unita": "frazione feomelanina",
+  "intervallo": [
+   0.15,
+   0.4
+  ],
+  "fonte": null,
+  "tipo": "ipotesi",
+  "nota": ""
+ },
+ "gene.SLC24A5.fattore_per_allele": {
+  "valore": 0.62,
+  "unita": "x melanina epidermica",
+  "intervallo": [
+   0.5,
+   0.75
+  ],
+  "fonte": "LAMASON05",
+  "tipo": "ipotesi",
+  "nota": "A111T spiega circa 25-38% della differenza di indice di melanina tra Europei e Africani occidentali"
+ },
+ "gene.SLC45A2.fattore_per_allele": {
+  "valore": 0.75,
+  "unita": "x melanina epidermica",
+  "intervallo": [
+   0.6,
+   0.9
+  ],
+  "fonte": null,
+  "tipo": "ipotesi",
+  "nota": "L374F, effetto minore di SLC24A5"
+ },
+ "gene.TYR.fattore_per_allele": {
+  "valore": 0.9,
+  "unita": "x melanina epidermica",
+  "intervallo": [
+   0.8,
+   1.0
+  ],
+  "fonte": null,
+  "tipo": "ipotesi",
+  "nota": ""
+ },
+ "gene.pigmentazione.forza_alleli": {
+  "valore": 2.250534683687444,
+  "unita": "esponente sugli effetti degli alleli",
+  "intervallo": [
+   0.5,
+   6.0
+  ],
+  "fonte": null,
+  "tipo": "calibrato",
+  "nota": "calibrata su ITA 45.0° del viso"
+ },
+ "iride.anisotropia_g": {
+  "valore": 0.6,
+  "unita": "-",
+  "intervallo": [
+   0.3,
+   0.8
+  ],
+  "fonte": null,
+  "tipo": "ipotesi",
+  "nota": "fibrille piccole: diffusione poco in avanti"
+ },
+ "iride.frazione_eumelanina": {
+  "valore": 0.6,
+  "unita": "eu/(eu+feo)",
+  "intervallo": [
+   0.3,
+   0.9
+  ],
+  "fonte": "PROTA98",
+  "tipo": "ipotesi",
+  "nota": "irides marroni: eumelanina prevalente"
+ },
+ "iride.indice_rifrazione": {
+  "valore": 1.37,
+  "unita": "-",
+  "intervallo": [
+   1.36,
+   1.4
+  ],
+  "fonte": null,
+  "tipo": "stimato",
+  "nota": "tessuto connettivo idratato"
+ },
+ "iride.melanina_stroma_blu": {
+  "valore": 0.002,
+  "unita": "frazione di volume",
+  "intervallo": [
+   0.0,
+   0.005
+  ],
+  "fonte": "PROTA98",
+  "tipo": "stimato",
+  "nota": "occhi azzurri: quasi niente melanina nello stroma"
+ },
+ "iride.melanina_stroma_marrone": {
+  "valore": 0.05511170731924481,
+  "unita": "frazione di volume",
+  "intervallo": [
+   0.03,
+   0.2
+  ],
+  "fonte": "PROTA98",
+  "tipo": "calibrato",
+  "nota": "calibrata su L* 28.0 (marrone scuro)"
+ },
+ "iride.strato_anteriore.melanina_x_stroma": {
+  "valore": 8.0,
+  "unita": "x",
+  "intervallo": [
+   1,
+   10
+  ],
+  "fonte": "PROTA98",
+  "tipo": "ipotesi",
+  "nota": "negli occhi scuri lo strato anteriore è il più pigmentato"
+ },
+ "iride.strato_anteriore.mus_ridotto_500nm": {
+  "valore": 100.0,
+  "unita": "cm^-1",
+  "intervallo": [
+   50,
+   400
+  ],
+  "fonte": null,
+  "tipo": "ipotesi",
+  "nota": "melanociti e fibroblasti fitti: diffusione quasi neutra"
+ },
+ "iride.strato_anteriore.spessore": {
+  "valore": 30.0,
+  "unita": "µm",
+  "intervallo": [
+   10,
+   40
+  ],
+  "fonte": null,
+  "tipo": "stimato",
+  "nota": ""
+ },
+ "iride.stroma.esponente_scattering": {
+  "valore": 2.8,
+  "unita": "-",
+  "intervallo": [
+   2,
+   4
+  ],
+  "fonte": null,
+  "tipo": "ipotesi",
+  "nota": "tra Rayleigh (4) e fibre più grandi (1-2)"
+ },
+ "iride.stroma.mus_ridotto_500nm": {
+  "valore": 30.0,
+  "unita": "cm^-1",
+  "intervallo": [
+   20,
+   150
+  ],
+  "fonte": null,
+  "tipo": "ipotesi",
+  "nota": "scelto perché l'iride senza melanina sia azzurra e chiara (vedi validazione)"
+ },
+ "iride.stroma.sangue": {
+  "valore": 0.015,
+  "unita": "frazione di volume",
+  "intervallo": [
+   0.005,
+   0.03
+  ],
+  "fonte": null,
+  "tipo": "ipotesi",
+  "nota": "vasi radiali dello stroma"
+ },
+ "iride.stroma.spessore": {
+  "valore": 330.0,
+  "unita": "µm",
+  "intervallo": [
+   250,
+   450
+  ],
+  "fonte": null,
+  "tipo": "stimato",
+  "nota": ""
+ },
+ "occhio.umore_acqueo.indice": {
+  "valore": 1.3374,
+  "unita": "-",
+  "intervallo": null,
+  "fonte": "NAVARRO85",
+  "tipo": "misurato",
+  "nota": ""
+ },
+ "pelle.anisotropia_g": {
+  "valore": 0.8,
+  "unita": "-",
+  "intervallo": [
+   0.75,
+   0.9
+  ],
+  "fonte": "JACQ13",
+  "tipo": "misurato",
+  "nota": ""
+ },
+ "pelle.derma.esponente_scattering": {
+  "valore": 1.421,
+  "unita": "-",
+  "intervallo": [
+   1.0,
+   1.6
+  ],
+  "fonte": "JACQ13",
+  "tipo": "misurato",
+  "nota": ""
+ },
+ "pelle.derma.mus_ridotto_500nm": {
+  "valore": 46.0,
+  "unita": "cm^-1",
+  "intervallo": [
+   30,
+   60
+  ],
+  "fonte": "JACQ13",
+  "tipo": "misurato",
+  "nota": "media delle misure di pelle"
+ },
+ "pelle.epidermide.scattering_x_derma": {
+  "valore": 2.0,
+  "unita": "x derma",
+  "intervallo": [
+   1.0,
+   2.0
+  ],
+  "fonte": "JACQ13",
+  "tipo": "calibrato",
+  "nota": "estremo alto: con valori più bassi il modello non raggiunge la pelle chiara"
+ },
+ "pelle.frazione_eumelanina": {
+  "valore": 0.74,
+  "unita": "eu/(eu+feo)",
+  "intervallo": [
+   0.7,
+   0.78
+  ],
+  "fonte": "DELBINO15",
+  "tipo": "misurato",
+  "nota": "rapporto costante tra i fototipi nell'epidermide umana"
+ },
+ "pelle.indice_rifrazione": {
+  "valore": 1.4,
+  "unita": "-",
+  "intervallo": [
+   1.37,
+   1.45
+  ],
+  "fonte": "JACQ13",
+  "tipo": "misurato",
+  "nota": ""
+ },
+ "pelle.ipoderma.scattering_x_derma": {
+  "valore": 0.5,
+  "unita": "x derma",
+  "intervallo": [
+   0.3,
+   0.8
+  ],
+  "fonte": "JACQ13",
+  "tipo": "stimato",
+  "nota": ""
+ },
+ "pelle.melanina_ancestrale": {
+  "valore": 0.2,
+  "unita": "frazione di volume",
+  "intervallo": [
+   0.18,
+   0.43
+  ],
+  "fonte": "JACQ98",
+  "tipo": "stimato",
+  "nota": "pelle scura 18-43% (Jacques 1998); genotipo con soli alleli ancestrali"
+ },
+ "pelle.melanina_epidermica_risultante": {
+  "valore": 0.00637107428262969,
+  "unita": "frazione di volume",
+  "intervallo": [
+   0.013,
+   0.063
+  ],
+  "fonte": "JACQ98",
+  "tipo": "calibrato",
+  "nota": "Jacques 1998 stima 1,3-6,3% per la pelle chiara: vedi limiti"
+ },
+ "pelle.melanina_relativa_per_regione": {
+  "valore": {
+   "viso": 1.0,
+   "corpo": 1.0,
+   "labbra": 0.35,
+   "palmo": 0.2,
+   "orecchio": 1.0
+  },
+  "unita": "x corpo",
+  "intervallo": null,
+  "fonte": null,
+  "tipo": "ipotesi",
+  "nota": "palmi e labbra con meno melanina"
+ },
+ "pelle.sangue.ipoderma": {
+  "valore": 0.005,
+  "unita": "frazione di volume",
+  "intervallo": [
+   0.002,
+   0.02
+  ],
+  "fonte": "MEGL02",
+  "tipo": "stimato",
+  "nota": ""
+ },
+ "pelle.sangue.papillare": {
+  "valore": 0.02,
+  "unita": "frazione di volume",
+  "intervallo": [
+   0.01,
+   0.05
+  ],
+  "fonte": "MEGL02",
+  "tipo": "stimato",
+  "nota": ""
+ },
+ "pelle.sangue.plesso": {
+  "valore": 0.08,
+  "unita": "frazione di volume",
+  "intervallo": [
+   0.03,
+   0.3
+  ],
+  "fonte": "MEGL02",
+  "tipo": "stimato",
+  "nota": ""
+ },
+ "pelle.sangue.reticolare": {
+  "valore": 0.01,
+  "unita": "frazione di volume",
+  "intervallo": [
+   0.005,
+   0.04
+  ],
+  "fonte": "MEGL02",
+  "tipo": "stimato",
+  "nota": ""
+ },
+ "pelle.sangue.scala": {
+  "valore": 0.5877454792253496,
+  "unita": "x",
+  "intervallo": [
+   0.5,
+   2.0
+  ],
+  "fonte": null,
+  "tipo": "calibrato",
+  "nota": "calibrato su a* 10.0 del viso"
+ },
+ "pelle.sangue_relativo_per_regione": {
+  "valore": {
+   "viso": 1.25,
+   "corpo": 1.0,
+   "labbra": 4.0,
+   "palmo": 1.1,
+   "orecchio": 1.5
+  },
+  "unita": "x corpo",
+  "intervallo": null,
+  "fonte": null,
+  "tipo": "ipotesi",
+  "nota": "labbra molto vascolarizzate e senza strato corneo spesso"
+ },
+ "pelle.saturazione_O2_capillare": {
+  "valore": 0.75,
+  "unita": "-",
+  "intervallo": [
+   0.6,
+   0.9
+  ],
+  "fonte": "MEGL02",
+  "tipo": "stimato",
+  "nota": "miscela di sangue arterioso e venoso nei plessi"
+ },
+ "pelle.spessori_per_regione": {
+  "valore": {
+   "viso": [
+    10,
+    45,
+    100,
+    80,
+    1100
+   ],
+   "corpo": [
+    15,
+    60,
+    100,
+    80,
+    1500
+   ],
+   "labbra": [
+    2,
+    40,
+    60,
+    120,
+    800
+   ],
+   "palmo": [
+    300,
+    120,
+    120,
+    80,
+    1400
+   ],
+   "orecchio": [
+    10,
+    45,
+    80,
+    60,
+    600
+   ]
+  },
+  "unita": "µm",
+  "intervallo": "SC 10-20 (viso, avambraccio), 300-600 (palmo); epidermide viva 40-120; derma 0,6-2,5 mm",
+  "fonte": "SANDBY03+EGAWA07+SKIN-03",
+  "tipo": "stimato",
+  "nota": "valori tipici per regione, non misure su una persona"
+ },
+ "sangue.emoglobina": {
+  "valore": 150.0,
+  "unita": "g/L",
+  "intervallo": [
+   120,
+   160
+  ],
+  "fonte": "PRAHL99",
+  "tipo": "misurato",
+  "nota": "donna adulta 120-155 g/L"
+ },
+ "sclera.mus_ridotto_500nm": {
+  "valore": 250.0,
+  "unita": "cm^-1",
+  "intervallo": [
+   150,
+   400
+  ],
+  "fonte": null,
+  "tipo": "stimato",
+  "nota": "collagene denso e disordinato"
+ },
+ "sclera.sangue_episclera": {
+  "valore": 0.003,
+  "unita": "frazione di volume",
+  "intervallo": [
+   0.001,
+   0.01
+  ],
+  "fonte": null,
+  "tipo": "ipotesi",
+  "nota": ""
+ },
+ "sclera.spessore": {
+  "valore": 0.5,
+  "unita": "mm",
+  "intervallo": [
+   0.4,
+   0.7
+  ],
+  "fonte": null,
+  "tipo": "stimato",
+  "nota": ""
+ },
+ "spettro.eumelanina.A": {
+  "valore": 660000000000.0,
+  "unita": "cm^-1 nm^3.33",
+  "intervallo": null,
+  "fonte": "JACQ98+DONNER06",
+  "tipo": "misurato",
+  "nota": ""
+ },
+ "spettro.feomelanina.A": {
+  "valore": 2900000000000000.0,
+  "unita": "cm^-1 nm^4.75",
+  "intervallo": null,
+  "fonte": "DONNER06",
+  "tipo": "misurato",
+  "nota": ""
+ }
+}

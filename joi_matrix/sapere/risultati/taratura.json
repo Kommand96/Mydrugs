@@ -1,0 +1,121 @@
+{
+ "pesi": {
+  "sin": 0.5,
+  "bm": 0.15,
+  "bt": 0.3,
+  "bm0": 6,
+  "tit": 0.8,
+  "titSin": 0.8,
+  "cos": 1,
+  "tipo": 0.15,
+  "pos": 0.1,
+  "frase": 0.5
+ },
+ "soglie": {
+  "it": 1.27,
+  "en": 1.27,
+  "es": 0.72,
+  "fr": 1.26,
+  "de": 1.23,
+  "nl": 0.62,
+  "pt": 1.22
+ },
+ "validazione": {
+  "it": {
+   "R1": [
+    0.9375,
+    0.45,
+    0.8333
+   ],
+   "accettate_giuste": 0.652,
+   "accettate_sbagliate": 0.07,
+   "sviluppo_giuste": 0.7916666666666666,
+   "sviluppo_sbagliate": 0.041666666666666664,
+   "tolte_accettate": 0.194,
+   "fuori_accettate": 0.0325
+  },
+  "en": {
+   "R1": [
+    0.924,
+    0.612,
+    0.7917
+   ],
+   "accettate_giuste": 0.654,
+   "accettate_sbagliate": 0.126,
+   "sviluppo_giuste": 0.7083333333333334,
+   "sviluppo_sbagliate": 0.125,
+   "tolte_accettate": 0.252,
+   "fuori_accettate": 0.095
+  },
+  "es": {
+   "R1": [
+    0.9385,
+    0.4031,
+    0.7917
+   ],
+   "accettate_giuste": 0.71,
+   "accettate_sbagliate": 0.11,
+   "sviluppo_giuste": 0.7083333333333334,
+   "sviluppo_sbagliate": 0.125,
+   "tolte_accettate": 0.428,
+   "fuori_accettate": 0.06
+  },
+  "fr": {
+   "R1": [
+    0.908,
+    0.324,
+    0.6667
+   ],
+   "accettate_giuste": 0.498,
+   "accettate_sbagliate": 0.106,
+   "sviluppo_giuste": 0.5833333333333334,
+   "sviluppo_sbagliate": 0.08333333333333333,
+   "tolte_accettate": 0.224,
+   "fuori_accettate": 0.0625
+  },
+  "de": {
+   "R1": [
+    0.948,
+    0.364,
+    0.75
+   ],
+   "accettate_giuste": 0.542,
+   "accettate_sbagliate": 0.078,
+   "sviluppo_giuste": 0.7083333333333334,
+   "sviluppo_sbagliate": 0.125,
+   "tolte_accettate": 0.144,
+   "fuori_accettate": 0.0475
+  },
+  "nl": {
+   "R1": [
+    0.9866,
+    0.4059,
+    0.75
+   ],
+   "accettate_giuste": 0.728,
+   "accettate_sbagliate": 0.08,
+   "sviluppo_giuste": 0.625,
+   "sviluppo_sbagliate": 0.20833333333333334,
+   "tolte_accettate": 0.32,
+   "fuori_accettate": 0.020588235294117647
+  },
+  "pt": {
+   "R1": [
+    0.9615,
+    0.4468,
+    0.8333
+   ],
+   "accettate_giuste": 0.658,
+   "accettate_sbagliate": 0.054,
+   "sviluppo_giuste": 0.75,
+   "sviluppo_sbagliate": 0.041666666666666664,
+   "tolte_accettate": 0.206,
+   "fuori_accettate": 0.040268456375838924
+  }
+ },
+ "R1": [
+  0.943446709943908,
+  0.4294129237077497,
+  0.7738095238095237
+ ]
+}

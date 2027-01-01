@@ -1,0 +1,16 @@
+credenze provate: 500005; scelte diverse: 0; differenza massima nelle distribuzioni: 8.88e-16
+con α = 3 (quello della pagina) Joi passa da un enunciato all'altro a queste credenze: {
+  '0.00000': 'no',
+  '0.12125': 'prob_no',
+  '0.40402': 'incerto',
+  '0.59599': 'prob_si',
+  '0.87876': 'si'
+}
+ascoltatore pragmatico L1(vero | enunciato), α = 3: { si: 1, prob_si: 0.9781, incerto: 0.5, prob_no: 0.0219, no: 0 }
+ascoltatore della credenza (estensione), α = 3: [
+  'si: media 0.851, 90 % in [0.609, 0.99]',
+  'prob_si: media 0.678, 90 % in [0.309, 0.961]',
+  'incerto: media 0.500, 90 % in [0.125, 0.875]',
+  'prob_no: media 0.322, 90 % in [0.039, 0.691]',
+  'no: media 0.149, 90 % in [0.01, 0.391]'
+]

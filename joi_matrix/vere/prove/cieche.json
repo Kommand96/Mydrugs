@@ -1,0 +1,493 @@
+[
+ {
+  "tipo": "f",
+  "tema": "capitale Australia",
+  "q": {
+   "it": "qual è la capitale dell'Australia?",
+   "en": "what is the capital of Australia?",
+   "es": "¿cuál es la capital de Australia?",
+   "fr": "quelle est la capitale de l'Australie ?",
+   "de": "was ist die Hauptstadt von Australien?",
+   "nl": "wat is de hoofdstad van Australië?",
+   "pt": "qual é a capital da Austrália?"
+  },
+  "attese": [
+   "canberra|camberra"
+  ]
+ },
+ {
+  "tipo": "f",
+  "tema": "altezza Everest",
+  "q": {
+   "it": "quanto è alto l'Everest?",
+   "en": "how tall is Mount Everest?",
+   "es": "¿cuánto mide el Everest?",
+   "fr": "quelle est la hauteur de l'Everest ?",
+   "de": "wie hoch ist der Mount Everest?",
+   "nl": "hoe hoog is de Mount Everest?",
+   "pt": "qual é a altura do Everest?"
+  },
+  "attese": [
+   "8[ .,\\u00a0\\u202f']?84[4-9]"
+  ]
+ },
+ {
+  "tipo": "f",
+  "tema": "nascita Leonardo",
+  "q": {
+   "it": "quando è nato Leonardo da Vinci?",
+   "en": "when was Leonardo da Vinci born?",
+   "es": "¿cuándo nació Leonardo da Vinci?",
+   "fr": "quand est né Léonard de Vinci ?",
+   "de": "wann wurde Leonardo da Vinci geboren?",
+   "nl": "wanneer is Leonardo da Vinci geboren?",
+   "pt": "quando nasceu Leonardo da Vinci?"
+  },
+  "attese": [
+   "1452"
+  ]
+ },
+ {
+  "tipo": "f",
+  "tema": "autore Don Chisciotte",
+  "q": {
+   "it": "chi ha scritto Don Chisciotte?",
+   "en": "who wrote Don Quixote?",
+   "es": "¿quién escribió Don Quijote?",
+   "fr": "qui a écrit Don Quichotte ?",
+   "de": "wer hat Don Quijote geschrieben?",
+   "nl": "wie schreef Don Quichot?",
+   "pt": "quem escreveu Dom Quixote?"
+  },
+  "attese": [
+   "cervantes"
+  ]
+ },
+ {
+  "tipo": "f",
+  "tema": "abitanti Giappone",
+  "q": {
+   "it": "quanti abitanti ha il Giappone?",
+   "en": "how many people live in Japan?",
+   "es": "¿cuántos habitantes tiene Japón?",
+   "fr": "combien d'habitants y a-t-il au Japon ?",
+   "de": "wie viele Einwohner hat Japan?",
+   "nl": "hoeveel inwoners heeft Japan?",
+   "pt": "quantos habitantes tem o Japão?"
+  },
+  "attese": [
+   "\\b12[1-8]([ .,\\u00a0\\u202f']\\d|\\s*(mil|mio))"
+  ]
+ },
+ {
+  "tipo": "f",
+  "tema": "simbolo oro",
+  "q": {
+   "it": "qual è il simbolo chimico dell'oro?",
+   "en": "what is the chemical symbol for gold?",
+   "es": "¿cuál es el símbolo químico del oro?",
+   "fr": "quel est le symbole chimique de l'or ?",
+   "de": "was ist das chemische Symbol für Gold?",
+   "nl": "wat is het chemische symbool van goud?",
+   "pt": "qual é o símbolo químico do ouro?"
+  },
+  "attese": [
+   "\\bAu\\b"
+  ]
+ },
+ {
+  "tipo": "f",
+  "tema": "autore Gioconda",
+  "q": {
+   "it": "chi ha dipinto la Gioconda?",
+   "en": "who painted the Mona Lisa?",
+   "es": "¿quién pintó la Gioconda?",
+   "fr": "qui a peint la Joconde ?",
+   "de": "wer hat die Mona Lisa gemalt?",
+   "nl": "wie heeft de Mona Lisa geschilderd?",
+   "pt": "quem pintou a Mona Lisa?"
+  },
+  "attese": [
+   "leonardo|léonard|vinci"
+  ]
+ },
+ {
+  "tipo": "f",
+  "tema": "moneta Svizzera",
+  "q": {
+   "it": "che moneta si usa in Svizzera?",
+   "en": "what currency is used in Switzerland?",
+   "es": "¿qué moneda se usa en Suiza?",
+   "fr": "quelle monnaie utilise-t-on en Suisse ?",
+   "de": "welche Währung hat die Schweiz?",
+   "nl": "welke munt gebruiken ze in Zwitserland?",
+   "pt": "que moeda se usa na Suíça?"
+  },
+  "attese": [
+   "franc|frank|\\bCHF"
+  ]
+ },
+ {
+  "tipo": "f",
+  "tema": "morte Mozart",
+  "q": {
+   "it": "quando è morto Mozart?",
+   "en": "when did Mozart die?",
+   "es": "¿cuándo murió Mozart?",
+   "fr": "quand est mort Mozart ?",
+   "de": "wann ist Mozart gestorben?",
+   "nl": "wanneer is Mozart overleden?",
+   "pt": "quando morreu Mozart?"
+  },
+  "attese": [
+   "1791"
+  ]
+ },
+ {
+  "tipo": "f",
+  "tema": "fusione ferro",
+  "q": {
+   "it": "a che temperatura fonde il ferro?",
+   "en": "at what temperature does iron melt?",
+   "es": "¿a qué temperatura se funde el hierro?",
+   "fr": "à quelle température fond le fer ?",
+   "de": "bei welcher Temperatur schmilzt Eisen?",
+   "nl": "bij welke temperatuur smelt ijzer?",
+   "pt": "a que temperatura derrete o ferro?"
+  },
+  "attese": [
+   "1[ .,\\u00a0\\u202f]?5[34]\\d|1[ .,\\u00a0\\u202f]?81\\d|2[ .,\\u00a0\\u202f]?800"
+  ]
+ },
+ {
+  "tipo": "f",
+  "tema": "lunghezza Nilo",
+  "q": {
+   "it": "quanto è lungo il Nilo?",
+   "en": "how long is the Nile?",
+   "es": "¿cuánto mide el Nilo?",
+   "fr": "quelle est la longueur du Nil ?",
+   "de": "wie lang ist der Nil?",
+   "nl": "hoe lang is de Nijl?",
+   "pt": "qual é o comprimento do Nilo?"
+  },
+  "attese": [
+   "6[ .,\\u00a0\\u202f']?[5-8]\\d\\d"
+  ]
+ },
+ {
+  "tipo": "f",
+  "tema": "scoperta penicillina",
+  "q": {
+   "it": "chi ha scoperto la penicillina?",
+   "en": "who discovered penicillin?",
+   "es": "¿quién descubrió la penicilina?",
+   "fr": "qui a découvert la pénicilline ?",
+   "de": "wer hat das Penicillin entdeckt?",
+   "nl": "wie ontdekte penicilline?",
+   "pt": "quem descobriu a penicilina?"
+  },
+  "attese": [
+   "fleming"
+  ]
+ },
+ {
+  "tipo": "f",
+  "tema": "regista Schindler",
+  "q": {
+   "it": "chi è il regista di Schindler's List?",
+   "en": "who directed Schindler's List?",
+   "es": "¿quién dirigió La lista de Schindler?",
+   "fr": "qui a réalisé La Liste de Schindler ?",
+   "de": "wer führte bei Schindlers Liste Regie?",
+   "nl": "wie regisseerde Schindler's List?",
+   "pt": "quem realizou A Lista de Schindler?"
+  },
+  "attese": [
+   "spielberg"
+  ]
+ },
+ {
+  "tipo": "f",
+  "tema": "lingua Brasile",
+  "q": {
+   "it": "che lingua si parla in Brasile?",
+   "en": "what language do they speak in Brazil?",
+   "es": "¿qué idioma se habla en Brasil?",
+   "fr": "quelle langue parle-t-on au Brésil ?",
+   "de": "welche Sprache spricht man in Brasilien?",
+   "nl": "welke taal spreken ze in Brazilië?",
+   "pt": "que língua se fala no Brasil?"
+  },
+  "attese": [
+   "portogh|portugu|portugai|portugies|portugees"
+  ]
+ },
+ {
+  "tipo": "f",
+  "tema": "nascita Einstein",
+  "q": {
+   "it": "dov'è nato Einstein?",
+   "en": "where was Einstein born?",
+   "es": "¿dónde nació Einstein?",
+   "fr": "où est né Einstein ?",
+   "de": "wo wurde Einstein geboren?",
+   "nl": "waar is Einstein geboren?",
+   "pt": "onde nasceu Einstein?"
+  },
+  "attese": [
+   "\\bulm[a]?\\b"
+  ]
+ },
+ {
+  "tipo": "c",
+  "tema": "sbadiglio",
+  "q": {
+   "it": "perché sbadigliamo?",
+   "en": "why do we yawn?",
+   "es": "¿por qué bostezamos?",
+   "fr": "pourquoi est-ce qu'on bâille ?",
+   "de": "warum gähnen wir?",
+   "nl": "waarom gapen we?",
+   "pt": "por que bocejamos?"
+  },
+  "attese": [
+   "sbadigl|yawn|bostez|b[âa]ill|gähn|gaap|gapen|geeuw|bocej",
+   "sonn|stanch|sleep|tired|sueño|cansan|sommeil|fatigu|schlaf|müd|slaap|moe|sono|ossig|oxyg|oxíg|sauerst|zuurst|cervel|brain|cerebr|cerveau|gehirn|hersen|cérebr"
+  ]
+ },
+ {
+  "tipo": "c",
+  "tema": "foglie",
+  "q": {
+   "it": "perché le foglie cambiano colore in autunno?",
+   "en": "why do leaves change colour in autumn?",
+   "es": "¿por qué las hojas cambian de color en otoño?",
+   "fr": "pourquoi les feuilles changent-elles de couleur en automne ?",
+   "de": "warum werden die Blätter im Herbst bunt?",
+   "nl": "waarom verkleuren bladeren in de herfst?",
+   "pt": "por que as folhas mudam de cor no outono?"
+  },
+  "attese": [
+   "clorof|chlorop|caroten|karoten|antoci|anthoc|pigment"
+  ]
+ },
+ {
+  "tipo": "c",
+  "tema": "fusa",
+  "q": {
+   "it": "perché i gatti fanno le fusa?",
+   "en": "why do cats purr?",
+   "es": "¿por qué ronronean los gatos?",
+   "fr": "pourquoi les chats ronronnent-ils ?",
+   "de": "warum schnurren Katzen?",
+   "nl": "waarom spinnen katten?",
+   "pt": "por que os gatos ronronam?"
+  },
+  "attese": [
+   "\\bfusa|purr|ronron|schnurr|spinnen|gespin|snorren",
+   "gatt|\\bcat|gato|chat|katze|kat"
+  ]
+ },
+ {
+  "tipo": "c",
+  "tema": "mare salato",
+  "q": {
+   "it": "perché il mare è salato?",
+   "en": "why is the sea salty?",
+   "es": "¿por qué el mar es salado?",
+   "fr": "pourquoi la mer est-elle salée ?",
+   "de": "warum ist das Meer salzig?",
+   "nl": "waarom is de zee zout?",
+   "pt": "por que o mar é salgado?"
+  },
+  "attese": [
+   "\\bsal|\\bsel\\b|salz|zout",
+   "rocc|rock|roca|roch|gestein|gesteen|rocha|fium|river|\\brío|fleuve|rivi|fluss|flüss|rivier|\\brio|miner|eros|sodi|natri"
+  ]
+ },
+ {
+  "tipo": "c",
+  "tema": "sogni",
+  "q": {
+   "it": "perché sogniamo?",
+   "en": "why do we dream?",
+   "es": "¿por qué soñamos?",
+   "fr": "pourquoi est-ce qu'on rêve ?",
+   "de": "warum träumen wir?",
+   "nl": "waarom dromen we?",
+   "pt": "por que sonhamos?"
+  },
+  "attese": [
+   "sogn|dream|sueñ|soñ|r[êe]v|tr[aä]um|dro[om]|sonh",
+   "\\bREM\\b|MOR\\b|paradox|sonno|sleep|dormi|sommeil|schlaf|slaap|\\bsono\\b|cervel|brain|cerebr|cérebr|gehirn|hersen"
+  ]
+ },
+ {
+  "tipo": "c",
+  "tema": "miele",
+  "q": {
+   "it": "come fanno le api a fare il miele?",
+   "en": "how do bees make honey?",
+   "es": "¿cómo hacen la miel las abejas?",
+   "fr": "comment les abeilles font-elles le miel ?",
+   "de": "wie machen Bienen Honig?",
+   "nl": "hoe maken bijen honing?",
+   "pt": "como é que as abelhas fazem o mel?"
+  },
+  "attese": [
+   "nettar|nectar|néctar|nektar",
+   "\\bapi?\\b|\\bbee|abeja|abeille|biene|bij|abelha"
+  ]
+ },
+ {
+  "tipo": "c",
+  "tema": "cipolle",
+  "q": {
+   "it": "perché le cipolle fanno piangere?",
+   "en": "why do onions make you cry?",
+   "es": "¿por qué la cebolla hace llorar?",
+   "fr": "pourquoi les oignons font-ils pleurer ?",
+   "de": "warum muss man beim Zwiebelschneiden weinen?",
+   "nl": "waarom moet je huilen van uien?",
+   "pt": "por que a cebola faz chorar?"
+  },
+  "attese": [
+   "cipoll|onion|ceboll|oignon|zwiebel|\\bui(en)?\\b|cebola",
+   "lacri|tear|lágrim|larme|tränen|traan|tranen|irrit|reiz|solf|sulf|sulph|azuf|soufr|schwefel|zwavel|enxof"
+  ]
+ },
+ {
+  "tipo": "c",
+  "tema": "ghiaccio",
+  "q": {
+   "it": "perché il ghiaccio galleggia sull'acqua?",
+   "en": "why does ice float on water?",
+   "es": "¿por qué flota el hielo en el agua?",
+   "fr": "pourquoi la glace flotte-t-elle sur l'eau ?",
+   "de": "warum schwimmt Eis auf dem Wasser?",
+   "nl": "waarom drijft ijs op water?",
+   "pt": "por que o gelo flutua na água?"
+  },
+  "attese": [
+   "dens|dicht|masse volum",
+   "ghiacc|\\bice\\b|hielo|glace|\\beis|\\bijs|gelo"
+  ]
+ },
+ {
+  "tipo": "c",
+  "tema": "sapone",
+  "q": {
+   "it": "come fa il sapone a pulire?",
+   "en": "how does soap clean things?",
+   "es": "¿cómo limpia el jabón?",
+   "fr": "comment le savon nettoie-t-il ?",
+   "de": "wie macht Seife sauber?",
+   "nl": "hoe maakt zeep schoon?",
+   "pt": "como é que o sabão limpa?"
+  },
+  "attese": [
+   "sapon|soap|jab[oó]n|savon|seife|zeep|sab[aãõ]",
+   "grass|\\bfat|\\boil|grasa|gras|\\bfett|\\bvet|gordur|tensioatt|surfact|tensioact|tensid|micel|mizell|oppervlakte|olio|aceite|öl|óleo"
+  ]
+ },
+ {
+  "tipo": "c",
+  "tema": "singhiozzo",
+  "q": {
+   "it": "perché viene il singhiozzo?",
+   "en": "why do we get hiccups?",
+   "es": "¿por qué da hipo?",
+   "fr": "pourquoi a-t-on le hoquet ?",
+   "de": "warum bekommt man Schluckauf?",
+   "nl": "waarom krijg je de hik?",
+   "pt": "por que temos soluços?"
+  },
+  "attese": [
+   "diafram|diaphr|zwerchfell|middenrif"
+  ]
+ },
+ {
+  "tipo": "c",
+  "tema": "uccelli migratori",
+  "q": {
+   "it": "come fanno gli uccelli a sapere dove migrare?",
+   "en": "how do birds know where to migrate?",
+   "es": "¿cómo saben las aves hacia dónde migrar?",
+   "fr": "comment les oiseaux savent-ils où migrer ?",
+   "de": "woher wissen Vögel, wohin sie ziehen müssen?",
+   "nl": "hoe weten vogels waar ze naartoe moeten trekken?",
+   "pt": "como é que as aves sabem para onde migrar?"
+  },
+  "attese": [
+   "migra|zug|trek",
+   "magnet|magnét|stell|\\bstar|estrell|étoile|stern|sterren|estrela|\\bsol\\w*\\b|\\bsun|sonne|\\bzon|orient|navig"
+  ]
+ },
+ {
+  "tipo": "c",
+  "tema": "capelli bianchi",
+  "q": {
+   "it": "perché vengono i capelli bianchi?",
+   "en": "why does hair turn grey?",
+   "es": "¿por qué salen canas?",
+   "fr": "pourquoi les cheveux deviennent-ils blancs ?",
+   "de": "warum werden Haare grau?",
+   "nl": "waarom wordt haar grijs?",
+   "pt": "por que aparecem cabelos brancos?"
+  },
+  "attese": [
+   "melan|mélan|pigment"
+  ]
+ },
+ {
+  "tipo": "c",
+  "tema": "pane",
+  "q": {
+   "it": "perché il pane lievita?",
+   "en": "why does bread rise?",
+   "es": "¿por qué sube el pan?",
+   "fr": "pourquoi le pain lève-t-il ?",
+   "de": "warum geht Brotteig auf?",
+   "nl": "waarom rijst brood?",
+   "pt": "por que o pão cresce?"
+  },
+  "attese": [
+   "lievit|yeast|levadura|levure|levain|hefe|gist|levedur|ferment|gär|\\bCO2|anidride|dioxid|dióxid|dioxyde|kohlend|koold"
+  ]
+ },
+ {
+  "tipo": "c",
+  "tema": "fasi lunari",
+  "q": {
+   "it": "perché la Luna cambia forma?",
+   "en": "why does the Moon change shape?",
+   "es": "¿por qué cambia de forma la Luna?",
+   "fr": "pourquoi la Lune change-t-elle de forme ?",
+   "de": "warum ändert der Mond seine Form?",
+   "nl": "waarom verandert de maan van vorm?",
+   "pt": "por que a Lua muda de forma?"
+  },
+  "attese": [
+   "\\bfas[ei]|phase|mondphas|schijngest|\\bfase",
+   "luce|luz|light|lumi[eè]re|licht|illumin|ilumin|éclair|beleucht|verlicht|\\bsol[e]?\\b|\\bsun|soleil|sonne|\\bzon"
+  ]
+ },
+ {
+  "tipo": "c",
+  "tema": "dormire poco",
+  "q": {
+   "it": "cosa succede se non si dorme abbastanza?",
+   "en": "what happens if you don't sleep enough?",
+   "es": "¿qué pasa si no duermes lo suficiente?",
+   "fr": "que se passe-t-il si on ne dort pas assez ?",
+   "de": "was passiert, wenn man zu wenig schläft?",
+   "nl": "wat gebeurt er als je te weinig slaapt?",
+   "pt": "o que acontece se não dormirmos o suficiente?"
+  },
+  "attese": [
+   "sonno|insonn|sleep|sueño|insomn|sommeil|schlaf|slaap|slape|\\bsono\\b|insón|insôn",
+   "stanch|fatig|tired|cansan|müd|moe|concentr|konzentr|memor|mémoir|gedächt|geheug|irritab|reizbar|prikkel|attenz|attent|atenci|aufmerk|aandacht|atenç|salute|health|salud|santé|gesund|gezond|saúde|sonnol|somnol|slaper"
+  ]
+ }
+]

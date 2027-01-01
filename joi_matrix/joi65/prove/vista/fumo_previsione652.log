@@ -1,0 +1,28 @@
+Ciao -> Ciao! Che piacere sentirti. Come stai?  (1231 ms)
+Mi piace la montagna -> Bello! Da quanto tempo ti piace la montagna?  (948 ms) | acc 1.00 emo 0.50 esito 1 naturale gnomon sì
+Sì, esatto! -> Non ho materiale pertinente per rispondere a questo.  (816 ms) | acc 1.00 emo 0.00 esito 1 naturale gnomon sì
+Oggi ho camminato molto in montagna -> Non ho materiale pertinente per rispondere a questo.  (957 ms) | acc -0.20 emo 0.00 esito 0 conversazionale gnomon sì
+No, non è vero -> Posso provare a dirlo in un altro modo.  (898 ms) | acc -1.00 emo 0.00 esito -1 conversazionale gnomon sì
+Che cosa pensi del mare? -> La gente o lo studente.  (796 ms) | acc -0.20 emo 0.00 esito 0 conversazionale gnomon sì
+Interessante, grazie -> Prego, figurati!  (919 ms) | acc 1.00 emo 0.50 esito 1 naturale gnomon sì
+Il mare d'inverno è bellissimo -> Questo mi sembra un punto rilevante.  (962 ms) | acc -0.20 emo 0.00 esito 0 naturale gnomon sì
+Ma che dici? -> I matematici spesso costruiscono dimostrazioni basate su congetture non ancora dimostrate,  (5385 ms) | acc -1.00 emo 0.00 esito -1 conversazionale gnomon sì
+Raccontami qualcosa -> La differenza fondamentale tra storia e narrazione rappresenta uno dei concetti centrali n  (1875 ms) | acc -0.20 emo 0.00 esito 0 naturale gnomon sì
+Bello! -> Che bella notizia, sono contenta per te! Raccontami di più.  (842 ms) | acc 1.00 emo 0.50 esito 1 naturale gnomon sì
+Le stelle di notte mi fanno pensare -> Non ho materiale pertinente per rispondere a questo.  (717 ms) | acc -0.20 emo 0.00 esito 0 naturale gnomon sì
+Hai ragione -> Non ho materiale pertinente per rispondere a questo.  (810 ms) | acc 1.00 emo 0.00 esito 1 conversazionale gnomon sì
+Il tempo passa in fretta -> Non ho materiale pertinente per rispondere a questo.  (766 ms) | acc -0.20 emo 0.00 esito 0 conversazionale gnomon sì
+Non ha senso -> Registrato: Non ha senso.  (636 ms) | acc -1.00 emo 0.00 esito -1 conversazionale gnomon sì
+Oggi sono molto felice, ho superato l'esame -> Complimenti! Che bella notizia, te lo meriti. Come ti senti adesso?  (654 ms) | acc 0.40 emo 1.00 esito 0 naturale gnomon sì
+Sono un po' triste e stanca -> Mi dispiace che ti senta così. Ti va di raccontarmi cosa è successo?  (675 ms) | acc -0.80 emo -1.00 esito 0 naturale gnomon sì
+Thank you so much, that is wonderful -> You're welcome, I'm here whenever you want. I hope things get better soon.  (690 ms) | acc 1.00 emo 0.00 esito 1 naturale gnomon sì
+Come vanno le tue previsioni? -> Dopo ogni risposta prevedo come reagirai, e gnomon confronta la mia previsione con quello   (1111 ms) | acc -0.20 emo 0.00 esito 0 naturale gnomon sì
+[ricarica] Ciao di nuovo -> Non ho materiale pertinente per rispondere a questo.  (895 ms)
+[ricarica] Sì, proprio così -> Resto con un margine di incertezza su questo punto.  (786 ms)
+linea: gnomon 1.4.0 (in JavaScript, parità bit per bit col Python), avviato in 0 ms · 18 previsioni valutate · abilità rispetto al riferimento migliore: esito +0.17, eco +0.00, coinvolgimento +0.04, sorpresa -2.59, emozione +0.33 · ultimo turno: previsto eco 0.00 / reale 0.00, esito 0.10 / 0, emozione 0.03 / 0.00, accoglienza -0.20 (registro:naturale, lunghezza:lunga, forma:affermazione) · stile: conversazionale ×1.00, naturale ×1.00, aforisma ×1.00, breve ×1.00, media ×1.00, lunga ×1.00, domanda ×1.00, affermazione ×1.00
+hrr: {"ramo:diretta → accoglienza":{"media":0.355,"varianza":0.0002,"n":10,"peso":4,"classe":"risultato della previsione"},"previsione:esito → vantaggio":{"media":0.034,"varianza":0.000111,"n":18,"peso":4,"classe":"risultato della previsione"},"previsione:eco → vantaggio":{"media":-0.001,"varianza":0.000111,"n":18,"peso":4,"classe":"risultato della previsione"},"previsione:coinvolgimento → vantaggio":{"media":0.005,"varianza":0.000111,"n":18,"peso":4,"classe":"risultato della previsione"},"previsione:sorpresa → vantaggio":{"media":-0.536,"varianza":0.000111,"n":18,"peso":4,"classe":"risultato della previsione"},"previsione:emozione → vantaggio":{"media":0.034,"varianza":0.000111,"n":18,"peso":4,"classe":"risultato della previsione"},"ramo:recupero → accoglienza":{"media":-0.386,"varianza":0.000286,"n":7,"peso":4,"classe":"risultato della previsione"},"ramo:conferma → accoglienza":{"media":0.416,"varianza":0.002,"n":1,"peso":4,"classe":"risultato della previsione"}}
+stile: {"conversazionale":1,"naturale":1,"aforisma":1} WpredSelf: {"nelBrain":false,"nelSalvataggio":false}
+pronta 27.652 s; gnomon 27.699 s ( 0 ms ); ricarica 26.73 s
+prima 18 dopo 19 ["esito","eco","coinvolgimento","sorpresa","emozione"]
+errori [] 
+avvisi []

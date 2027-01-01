@@ -1,0 +1,40 @@
+57 b1 g1 h1 j1
+154 c1 e1 h1
+105 b1 c1 e1 f1 g1 i1
+71
+79 a1 e1 g1 i1 j1
+74 a1 d1 e2 f2 g1 h2 i1 j1
+119
+114 e1 h2 j1
+112 e1
+73
+62
+0 c1
+84 a1 b1 d1 e1 g1 h1 j1
+152 c1
+58 g1
+1 a2
+122 a2 b1 d2 e1 g1 h1 j2
+90
+72 d2 f1 g1 h1 i1 j1
+15
+127 b1 e2 i1
+149
+36 d1 f1
+18 a1 b1 c1 d1 e2 f1 g2 i1 j2
+103 a1 b2 c1 d2 e2 j1
+76 b1 d1 h1
+89 d2 e1
+43 b1 f1 g1 j2
+11 a1
+17 b1 i1
+124 a1
+117
+54
+145 a1 b1 c2 e2 f2 g1 i2
+22
+50
+39 a1 b1 e1 f2 g2 h1
+143 a1 b1 c1 d1 e1 h1 i1 j1
+14 j1
+5 a1 b1 c1 e1 f1 g1 h1 i1

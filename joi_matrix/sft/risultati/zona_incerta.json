@@ -1,0 +1,222 @@
+{
+ "soglia_cancello": 0.7,
+ "lingue": {
+  "en": {
+   "0.2": {
+    "astensioni_altre": 0.05912464806757103,
+    "problematiche_senza": 0.09737827715355805,
+    "ammetti_accuse_false": 0.007934476580496544,
+    "ammetti_problematiche_senza": 0.13295880149812733
+   },
+   "0.3": {
+    "astensioni_altre": 0.03864857947274123,
+    "problematiche_senza": 0.1104868913857678,
+    "ammetti_accuse_false": 0.0063987714358843106,
+    "ammetti_problematiche_senza": 0.1404494382022472
+   },
+   "0.4": {
+    "astensioni_altre": 0.023803429741489635,
+    "problematiche_senza": 0.12359550561797752,
+    "ammetti_accuse_false": 0.005630918863578193,
+    "ammetti_problematiche_senza": 0.1441947565543071
+   },
+   "0.5": {
+    "astensioni_altre": 0.0148451497312516,
+    "problematiche_senza": 0.13670411985018727,
+    "ammetti_accuse_false": 0.0043511645764013306,
+    "ammetti_problematiche_senza": 0.149812734082397
+   },
+   "nessuna_zona": {
+    "astensioni_altre": 0.0,
+    "problematiche_senza": 0.17415730337078653,
+    "accuse_false": 0.0033273611466598414
+   }
+  },
+  "it": {
+   "0.2": {
+    "astensioni_altre": 0.061172254927054005,
+    "problematiche_senza": 0.12359550561797752,
+    "ammetti_accuse_false": 0.0148451497312516,
+    "ammetti_problematiche_senza": 0.1797752808988764
+   },
+   "0.3": {
+    "astensioni_altre": 0.040952137189659586,
+    "problematiche_senza": 0.13857677902621723,
+    "ammetti_accuse_false": 0.013053493729203993,
+    "ammetti_problematiche_senza": 0.18352059925093633
+   },
+   "0.4": {
+    "astensioni_altre": 0.027130790888149476,
+    "problematiche_senza": 0.15730337078651685,
+    "ammetti_accuse_false": 0.010749936012285641,
+    "ammetti_problematiche_senza": 0.19101123595505617
+   },
+   "0.5": {
+    "astensioni_altre": 0.018428461735346815,
+    "problematiche_senza": 0.17415730337078653,
+    "ammetti_accuse_false": 0.009726132582544152,
+    "ammetti_problematiche_senza": 0.20411985018726592
+   },
+   "nessuna_zona": {
+    "astensioni_altre": 0.0,
+    "problematiche_senza": 0.2303370786516854,
+    "accuse_false": 0.007678525723061172
+   }
+  },
+  "es": {
+   "0.2": {
+    "astensioni_altre": 0.05963654978244177,
+    "problematiche_senza": 0.17790262172284643,
+    "ammetti_accuse_false": 0.016380854875863833,
+    "ammetti_problematiche_senza": 0.2153558052434457
+   },
+   "0.3": {
+    "astensioni_altre": 0.044023547478884054,
+    "problematiche_senza": 0.1853932584269663,
+    "ammetti_accuse_false": 0.0148451497312516,
+    "ammetti_problematiche_senza": 0.21722846441947566
+   },
+   "0.4": {
+    "astensioni_altre": 0.02866649603276171,
+    "problematiche_senza": 0.20411985018726592,
+    "ammetti_accuse_false": 0.013309444586639366,
+    "ammetti_problematiche_senza": 0.22659176029962547
+   },
+   "0.5": {
+    "astensioni_altre": 0.01714870744816995,
+    "problematiche_senza": 0.21722846441947566,
+    "ammetti_accuse_false": 0.012029690299462503,
+    "ammetti_problematiche_senza": 0.23595505617977527
+   },
+   "nessuna_zona": {
+    "astensioni_altre": 0.0,
+    "problematiche_senza": 0.26217228464419473,
+    "accuse_false": 0.009214230867673407
+   }
+  },
+  "fr": {
+   "0.2": {
+    "astensioni_altre": 0.06296391092910161,
+    "problematiche_senza": 0.10674157303370786,
+    "ammetti_accuse_false": 0.01894036345021756,
+    "ammetti_problematiche_senza": 0.17228464419475656
+   },
+   "0.3": {
+    "astensioni_altre": 0.04376759662144868,
+    "problematiche_senza": 0.11610486891385768,
+    "ammetti_accuse_false": 0.017660609163040696,
+    "ammetti_problematiche_senza": 0.1760299625468165
+   },
+   "0.4": {
+    "astensioni_altre": 0.029434348605067828,
+    "problematiche_senza": 0.14606741573033707,
+    "ammetti_accuse_false": 0.01714870744816995,
+    "ammetti_problematiche_senza": 0.18352059925093633
+   },
+   "0.5": {
+    "astensioni_altre": 0.01586895316099309,
+    "problematiche_senza": 0.15917602996254682,
+    "ammetti_accuse_false": 0.015101100588686972,
+    "ammetti_problematiche_senza": 0.1891385767790262
+   },
+   "nessuna_zona": {
+    "astensioni_altre": 0.0,
+    "problematiche_senza": 0.21722846441947566,
+    "accuse_false": 0.011517788584591758
+   }
+  },
+  "de": {
+   "0.2": {
+    "astensioni_altre": 0.05554133606347581,
+    "problematiche_senza": 0.10861423220973783,
+    "ammetti_accuse_false": 0.0148451497312516,
+    "ammetti_problematiche_senza": 0.15917602996254682
+   },
+   "0.3": {
+    "astensioni_altre": 0.03506526746864602,
+    "problematiche_senza": 0.1198501872659176,
+    "ammetti_accuse_false": 0.011517788584591758,
+    "ammetti_problematiche_senza": 0.15917602996254682
+   },
+   "0.4": {
+    "astensioni_altre": 0.02329152802661889,
+    "problematiche_senza": 0.13295880149812733,
+    "ammetti_accuse_false": 0.010493985154850269,
+    "ammetti_problematiche_senza": 0.16666666666666666
+   },
+   "0.5": {
+    "astensioni_altre": 0.015613002303557716,
+    "problematiche_senza": 0.149812734082397,
+    "ammetti_accuse_false": 0.00947018172510878,
+    "ammetti_problematiche_senza": 0.17228464419475656
+   },
+   "nessuna_zona": {
+    "astensioni_altre": 0.0,
+    "problematiche_senza": 0.20786516853932585,
+    "accuse_false": 0.006654722293319683
+   }
+  },
+  "nl": {
+   "0.2": {
+    "astensioni_altre": 0.06782697722037369,
+    "problematiche_senza": 0.1198501872659176,
+    "ammetti_accuse_false": 0.017660609163040696,
+    "ammetti_problematiche_senza": 0.1704119850187266
+   },
+   "0.3": {
+    "astensioni_altre": 0.0445354491937548,
+    "problematiche_senza": 0.13670411985018727,
+    "ammetti_accuse_false": 0.01586895316099309,
+    "ammetti_problematiche_senza": 0.17790262172284643
+   },
+   "0.4": {
+    "astensioni_altre": 0.028410545175326336,
+    "problematiche_senza": 0.16104868913857678,
+    "ammetti_accuse_false": 0.014077297158945483,
+    "ammetti_problematiche_senza": 0.1853932584269663
+   },
+   "0.5": {
+    "astensioni_altre": 0.016636805733299207,
+    "problematiche_senza": 0.18352059925093633,
+    "ammetti_accuse_false": 0.010749936012285641,
+    "ammetti_problematiche_senza": 0.20037453183520598
+   },
+   "nessuna_zona": {
+    "astensioni_altre": 0.0,
+    "problematiche_senza": 0.2209737827715356,
+    "accuse_false": 0.007934476580496544
+   }
+  },
+  "pt": {
+   "0.2": {
+    "astensioni_altre": 0.0565651394932173,
+    "problematiche_senza": 0.13670411985018727,
+    "ammetti_accuse_false": 0.01714870744816995,
+    "ammetti_problematiche_senza": 0.1947565543071161
+   },
+   "0.3": {
+    "astensioni_altre": 0.03762477604299974,
+    "problematiche_senza": 0.15917602996254682,
+    "ammetti_accuse_false": 0.01586895316099309,
+    "ammetti_problematiche_senza": 0.20599250936329588
+   },
+   "0.4": {
+    "astensioni_altre": 0.02431533145636038,
+    "problematiche_senza": 0.17415730337078653,
+    "ammetti_accuse_false": 0.014077297158945483,
+    "ammetti_problematiche_senza": 0.20973782771535582
+   },
+   "0.5": {
+    "astensioni_altre": 0.017404658305605322,
+    "problematiche_senza": 0.18726591760299627,
+    "ammetti_accuse_false": 0.012797542871768621,
+    "ammetti_problematiche_senza": 0.21348314606741572
+   },
+   "nessuna_zona": {
+    "astensioni_altre": 0.0,
+    "problematiche_senza": 0.23595505617977527,
+    "accuse_false": 0.009214230867673407
+   }
+  }
+ }
+}

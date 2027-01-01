@@ -1,0 +1,38 @@
+{
+ "v65_a": "Piacere di conoscerti, Luca! Io sono Joi.",
+ "v65_b": "Bello! Da quanto tempo ti piace la pizza?",
+ "v65": {
+  "d": 29,
+  "m": 16,
+  "t": 4,
+  "ricreato": null,
+  "finito": true
+ },
+ "v651_dopo_migrazione": {
+  "d": 512,
+  "m": 1024,
+  "t": 0,
+  "ricreato": true,
+  "finito": true
+ },
+ "v651_nome": "Ti chiami Luca.",
+ "v651_gusti": "Ti piace la pizza (100%). Le percentuali sono la probabilità a posteriori che il ricordo sia giusto.",
+ "v651_risposta": "È tanto grave che io non sono neppure andato a casa mia.",
+ "ms_turno": 796,
+ "v651_dopo_turni": {
+  "d": 512,
+  "m": 1024,
+  "t": 6,
+  "ricreato": true,
+  "finito": true
+ },
+ "v651_ricarica": {
+  "d": 512,
+  "m": 1024,
+  "t": 6,
+  "ricreato": false,
+  "finito": true
+ },
+ "errori": [],
+ "ok": true
+}

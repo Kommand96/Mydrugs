@@ -1,0 +1,509 @@
+[
+ {
+  "tipo": "t",
+  "tema": "fotosintesi",
+  "q": {
+   "it": "che cos'è la fotosintesi?",
+   "en": "what is photosynthesis?",
+   "es": "¿qué es la fotosíntesis?",
+   "fr": "qu'est-ce que la photosynthèse ?",
+   "de": "was ist Photosynthese?",
+   "nl": "wat is fotosynthese?",
+   "pt": "o que é a fotossíntese?"
+  },
+  "attese": [
+   "luce|luminos|light|\\bluz|lumi[eè]re|lumineu|licht|solar|sonnen|zonne|sole\\b",
+   "ossigen|anidride|zuccher|organic|glucos|oxygen|carbon|sugar|oxígen|azúcar|orgánic|oxygèn|organiq|sucre|sauerstoff|kohlen|zucker|zuurstof|koolst|koolzuur|koolhydra|suiker|oxigên|açúcar|orgânic|energi|energía|énergie"
+  ]
+ },
+ {
+  "tipo": "t",
+  "tema": "diabete",
+  "q": {
+   "it": "quali sono i sintomi del diabete?",
+   "en": "what are the symptoms of diabetes?",
+   "es": "¿cuáles son los síntomas de la diabetes?",
+   "fr": "quels sont les symptômes du diabète ?",
+   "de": "was sind die Symptome von Diabetes?",
+   "nl": "wat zijn de symptomen van diabetes?",
+   "pt": "quais são os sintomas da diabetes?"
+  },
+  "attese": [
+   "diab",
+   "\\bsete\\b|poliuri|polidips|polyuri|polydips|thirst|\\bsed\\b|\\bsoif|durst|dorst|\\bsede\\b|urin|orin|plassen|stanchezz|fatigu|müdigk|vermoeid|cansa"
+  ]
+ },
+ {
+  "tipo": "t",
+  "tema": "transistor",
+  "q": {
+   "it": "come funziona un transistor?",
+   "en": "how does a transistor work?",
+   "es": "¿cómo funciona un transistor?",
+   "fr": "comment fonctionne un transistor ?",
+   "de": "wie funktioniert ein Transistor?",
+   "nl": "hoe werkt een transistor?",
+   "pt": "como funciona um transístor?"
+  },
+  "attese": [
+   "transist",
+   "corrent|current|corriente|courant|strom|stroom|segnal|signal|señal|sinal|amplif|verstärk|versterk|semicond|halbleit|halfgeleid"
+  ]
+ },
+ {
+  "tipo": "t",
+  "tema": "entropia",
+  "q": {
+   "it": "cos'è l'entropia?",
+   "en": "what is entropy?",
+   "es": "¿qué es la entropía?",
+   "fr": "qu'est-ce que l'entropie ?",
+   "de": "was ist Entropie?",
+   "nl": "wat is entropie?",
+   "pt": "o que é a entropia?"
+  },
+  "attese": [
+   "entrop",
+   "termodin|thermod|disordin|disorder|desorden|désordre|unordnung|wanorde|desordem"
+  ]
+ },
+ {
+  "tipo": "t",
+  "tema": "numeri primi",
+  "q": {
+   "it": "cosa sono i numeri primi?",
+   "en": "what are prime numbers?",
+   "es": "¿qué son los números primos?",
+   "fr": "que sont les nombres premiers ?",
+   "de": "was sind Primzahlen?",
+   "nl": "wat zijn priemgetallen?",
+   "pt": "o que são números primos?"
+  },
+  "attese": [
+   "\\bprim[oi]|\\bprimes?\\b|premier|primzahl|priemget",
+   "divis|teilbar|teiler|delers?\\b|deelbaar"
+  ]
+ },
+ {
+  "tipo": "t",
+  "tema": "buco nero",
+  "q": {
+   "it": "che cos'è un buco nero?",
+   "en": "what is a black hole?",
+   "es": "¿qué es un agujero negro?",
+   "fr": "qu'est-ce qu'un trou noir ?",
+   "de": "was ist ein Schwarzes Loch?",
+   "nl": "wat is een zwart gat?",
+   "pt": "o que é um buraco negro?"
+  },
+  "attese": [
+   "gravit|zwaartekr|schwerkr",
+   "luce|luminos|light|\\bluz|lumi[eè]re|lumineu|licht|orizzonte|horizon|horizont"
+  ]
+ },
+ {
+  "tipo": "t",
+  "tema": "inflazione",
+  "q": {
+   "it": "che cos'è l'inflazione?",
+   "en": "what is inflation?",
+   "es": "¿qué es la inflación?",
+   "fr": "qu'est-ce que l'inflation ?",
+   "de": "was ist Inflation?",
+   "nl": "wat is inflatie?",
+   "pt": "o que é a inflação?"
+  },
+  "attese": [
+   "infla",
+   "prezz|price|precio|\\bprix\\b|preis|prijs|prijz|preço"
+  ]
+ },
+ {
+  "tipo": "t",
+  "tema": "malaria",
+  "q": {
+   "it": "che cosa causa la malaria?",
+   "en": "what causes malaria?",
+   "es": "¿qué causa la malaria?",
+   "fr": "qu'est-ce qui provoque le paludisme ?",
+   "de": "was verursacht Malaria?",
+   "nl": "wat veroorzaakt malaria?",
+   "pt": "o que causa a malária?"
+  },
+  "attese": [
+   "plasmod|parass|parasit",
+   "malari|palud"
+  ]
+ },
+ {
+  "tipo": "t",
+  "tema": "DNA",
+  "q": {
+   "it": "cos'è il DNA?",
+   "en": "what is DNA?",
+   "es": "¿qué es el ADN?",
+   "fr": "qu'est-ce que l'ADN ?",
+   "de": "was ist die DNA?",
+   "nl": "wat is DNA?",
+   "pt": "o que é o ADN?"
+  },
+  "attese": [
+   "\\bDNA\\b|\\bADN\\b|\\bDNS\\b|desossirib|deoxyrib|desoxirr|désoxyr|desoxyr",
+   "genetic|genétic|génétiq|genetis|erb|erfelij|nucleot|nucléot|nukleot"
+  ]
+ },
+ {
+  "tipo": "t",
+  "tema": "tettonica a placche",
+  "q": {
+   "it": "cos'è la tettonica delle placche?",
+   "en": "what is plate tectonics?",
+   "es": "¿qué es la tectónica de placas?",
+   "fr": "qu'est-ce que la tectonique des plaques ?",
+   "de": "was ist Plattentektonik?",
+   "nl": "wat is platentektoniek?",
+   "pt": "o que é a tectónica de placas?"
+  },
+  "attese": [
+   "plac|plate|plaque|platt|plat",
+   "litosf|lithos|crosta|crust|cortez|croûte|krust|korst|crosta|terrest|earth|erde|aard"
+  ]
+ },
+ {
+  "tipo": "t",
+  "tema": "insulina",
+  "q": {
+   "it": "a cosa serve l'insulina?",
+   "en": "what does insulin do?",
+   "es": "¿para qué sirve la insulina?",
+   "fr": "à quoi sert l'insuline ?",
+   "de": "wofür ist Insulin gut?",
+   "nl": "waar dient insuline voor?",
+   "pt": "para que serve a insulina?"
+  },
+  "attese": [
+   "insulin",
+   "glic|gluc|glyc|glucos|glukos|zuccher|sugar|azúcar|sucre|zucker|suiker|açúcar"
+  ]
+ },
+ {
+  "tipo": "t",
+  "tema": "utilitarismo",
+  "q": {
+   "it": "cos'è l'utilitarismo?",
+   "en": "what is utilitarianism?",
+   "es": "¿qué es el utilitarismo?",
+   "fr": "qu'est-ce que l'utilitarisme ?",
+   "de": "was ist Utilitarismus?",
+   "nl": "wat is utilitarisme?",
+   "pt": "o que é o utilitarismo?"
+  },
+  "attese": [
+   "utilit",
+   "felic|happi|bonheur|glück|geluk|benesser|well-being|bienestar|bien-être|wohl|welzijn|bem-estar|\\bétic|\\betic|ethi|éthiq|moral"
+  ]
+ },
+ {
+  "tipo": "t",
+  "tema": "teorema di Pitagora",
+  "q": {
+   "it": "spiegami il teorema di Pitagora",
+   "en": "explain the Pythagorean theorem",
+   "es": "explícame el teorema de Pitágoras",
+   "fr": "explique-moi le théorème de Pythagore",
+   "de": "erkläre mir den Satz des Pythagoras",
+   "nl": "leg de stelling van Pythagoras uit",
+   "pt": "explica-me o teorema de Pitágoras"
+  },
+  "attese": [
+   "pitag|pitág|pythag",
+   "ipotenus|hipoten|hypoten|triang|driehoek|dreieck"
+  ]
+ },
+ {
+  "tipo": "t",
+  "tema": "dissonanza cognitiva",
+  "q": {
+   "it": "cos'è la dissonanza cognitiva?",
+   "en": "what is cognitive dissonance?",
+   "es": "¿qué es la disonancia cognitiva?",
+   "fr": "qu'est-ce que la dissonance cognitive ?",
+   "de": "was ist kognitive Dissonanz?",
+   "nl": "wat is cognitieve dissonantie?",
+   "pt": "o que é a dissonância cognitiva?"
+  },
+  "attese": [
+   "disson|dison",
+   "cogni|psicolog|psycholog|credenz|belief|creenc|croyanc|überzeug|overtuig|crenç|festinger"
+  ]
+ },
+ {
+  "tipo": "t",
+  "tema": "crittografia",
+  "q": {
+   "it": "a cosa serve la crittografia?",
+   "en": "what is cryptography used for?",
+   "es": "¿para qué sirve la criptografía?",
+   "fr": "à quoi sert la cryptographie ?",
+   "de": "wofür wird Kryptographie verwendet?",
+   "nl": "waarvoor wordt cryptografie gebruikt?",
+   "pt": "para que serve a criptografia?"
+  },
+  "attese": [
+   "critto|cripto|crypto|krypto|cifra|chiffr|versleutel|verschlüssel|encrypt",
+   "messag|mensaj|mensag|nachricht|bericht|informa|dati|data|datos|daten|dados|gegevens|donnée"
+  ]
+ },
+ {
+  "tipo": "c",
+  "tema": "cefalea",
+  "q": {
+   "it": "perché viene il mal di testa?",
+   "en": "why do people get headaches?",
+   "es": "¿por qué duele la cabeza?",
+   "fr": "pourquoi a-t-on mal à la tête ?",
+   "de": "warum bekommt man Kopfschmerzen?",
+   "nl": "waarom krijg je hoofdpijn?",
+   "pt": "por que temos dor de cabeça?"
+  },
+  "attese": [
+   "cefal|cephal|céphal|emicran|migra|mal di testa|headache|dolor(?:es)? de cabeza|mal de tête|maux de tête|kopfschmerz|hoofdpijn|dor(?:es)? de cabeça"
+  ]
+ },
+ {
+  "tipo": "c",
+  "tema": "ipertensione",
+  "q": {
+   "it": "cosa vuol dire avere la pressione alta?",
+   "en": "what does it mean to have high blood pressure?",
+   "es": "¿qué significa tener la tensión alta?",
+   "fr": "que veut dire avoir trop de tension ?",
+   "de": "was bedeutet hoher Blutdruck?",
+   "nl": "wat betekent hoge bloeddruk?",
+   "pt": "o que significa ter a tensão alta?"
+  },
+  "attese": [
+   "iperten|hiperten|hyperten|hyperton|pressione|blood pressure|presión|pression|blutdruck|bloeddruk|pressão",
+   "arter|sangu|blood|sang\\b|blut|bloed|cardi|card[ií]|cuore|heart|herz|hart"
+  ]
+ },
+ {
+  "tipo": "c",
+  "tema": "infarto",
+  "q": {
+   "it": "cosa succede quando uno ha un infarto?",
+   "en": "what happens when you have a heart attack?",
+   "es": "¿qué pasa cuando te da un ataque al corazón?",
+   "fr": "que se passe-t-il pendant une crise cardiaque ?",
+   "de": "was passiert bei einem Herzanfall?",
+   "nl": "wat gebeurt er bij een hartaanval?",
+   "pt": "o que acontece num ataque cardíaco?"
+  },
+  "attese": [
+   "infart|heart attack|miocard|myocard|herzinf|hartinf|hartaanv",
+   "coronar|kransslag|kranz|arter|sangu|blood|sang\\b|blut|bloed|necros|nécros|nekros|ischem|isquem|isch[ée]m|ischäm"
+  ]
+ },
+ {
+  "tipo": "c",
+  "tema": "cielo blu",
+  "q": {
+   "it": "perché il cielo è blu?",
+   "en": "why is the sky blue?",
+   "es": "¿por qué el cielo es azul?",
+   "fr": "pourquoi le ciel est bleu ?",
+   "de": "warum ist der Himmel blau?",
+   "nl": "waarom is de lucht blauw?",
+   "pt": "por que o céu é azul?"
+  },
+  "attese": [
+   "diffus|scatter|dispers|rayleigh|streu|verstrooi|espalha",
+   "luce|luminos|light|\\bluz|lumi[eè]re|lumineu|licht"
+  ]
+ },
+ {
+  "tipo": "c",
+  "tema": "portanza",
+  "q": {
+   "it": "come fanno gli aerei a stare in aria?",
+   "en": "how do planes stay in the air?",
+   "es": "¿cómo se mantienen los aviones en el aire?",
+   "fr": "comment les avions tiennent-ils en l'air ?",
+   "de": "wie bleiben Flugzeuge in der Luft?",
+   "nl": "hoe blijven vliegtuigen in de lucht?",
+   "pt": "como é que os aviões se mantêm no ar?"
+  },
+  "attese": [
+   "portanza|\\blift\\b|sustentaci|portance|auftrieb|draagkracht|liftkracht|sustentaç"
+  ]
+ },
+ {
+  "tipo": "c",
+  "tema": "globuli bianchi",
+  "q": {
+   "it": "cosa fanno i globuli bianchi?",
+   "en": "what do white blood cells do?",
+   "es": "¿qué hacen los glóbulos blancos?",
+   "fr": "que font les globules blancs ?",
+   "de": "was machen weiße Blutkörperchen?",
+   "nl": "wat doen witte bloedcellen?",
+   "pt": "o que fazem os glóbulos brancos?"
+  },
+  "attese": [
+   "leucoc|leukoc|leukoz|globul|glóbul|white blood|blutkörp|bloedcel",
+   "immun|inmun|imun|afweer|abwehr|infez|infec|infek|difes|defen|défen"
+  ]
+ },
+ {
+  "tipo": "c",
+  "tema": "terremoti",
+  "q": {
+   "it": "come si formano i terremoti?",
+   "en": "how do earthquakes happen?",
+   "es": "¿cómo se producen los terremotos?",
+   "fr": "comment se forment les tremblements de terre ?",
+   "de": "wie entstehen Erdbeben?",
+   "nl": "hoe ontstaan aardbevingen?",
+   "pt": "como se formam os terramotos?"
+  },
+  "attese": [
+   "terremot|terramot|sism|séism|earthq|erdbeb|aardbev|tremblement",
+   "fagli|fault|falla|faille|verwerf|breuk|falha|plac|plate|plaque|platt|platen|energi|énergie|energía|crosta|crust|kruste|korst|corteza|croûte"
+  ]
+ },
+ {
+  "tipo": "c",
+  "tema": "febbre",
+  "q": {
+   "it": "cos'è la febbre e perché viene?",
+   "en": "what is a fever and why do we get it?",
+   "es": "¿qué es la fiebre y por qué aparece?",
+   "fr": "c'est quoi la fièvre et pourquoi on en a ?",
+   "de": "was ist Fieber und warum bekommt man es?",
+   "nl": "wat is koorts en waarom krijg je het?",
+   "pt": "o que é a febre e por que aparece?"
+  },
+  "attese": [
+   "febb|fever|fiebre|fièvre|fieber|koorts|febre",
+   "temper"
+  ]
+ },
+ {
+  "tipo": "c",
+  "tema": "vaccino",
+  "q": {
+   "it": "come fa un vaccino a proteggerci?",
+   "en": "how does a vaccine protect us?",
+   "es": "¿cómo nos protege una vacuna?",
+   "fr": "comment un vaccin nous protège-t-il ?",
+   "de": "wie schützt uns eine Impfung?",
+   "nl": "hoe beschermt een vaccin ons?",
+   "pt": "como é que uma vacina nos protege?"
+  },
+  "attese": [
+   "vaccin|vacun|vacin|impf",
+   "immun|inmun|imun|anticorp|anticuerp|antibod|antikörp|antistof|antig[eéè]n"
+  ]
+ },
+ {
+  "tipo": "c",
+  "tema": "ruggine",
+  "q": {
+   "it": "perché il ferro arrugginisce?",
+   "en": "why does iron rust?",
+   "es": "¿por qué se oxida el hierro?",
+   "fr": "pourquoi le fer rouille-t-il ?",
+   "de": "warum rostet Eisen?",
+   "nl": "waarom roest ijzer?",
+   "pt": "por que o ferro enferruja?"
+  },
+  "attese": [
+   "ruggin|\\brust|herrumbre|óxido|oxid|ossid|rouill|oxyd|\\brost|roest|ferrug",
+   "ferro|\\biron|hierro|\\bfer\\b|eisen|ijzer"
+  ]
+ },
+ {
+  "tipo": "c",
+  "tema": "maree",
+  "q": {
+   "it": "perché il mare si alza e si abbassa?",
+   "en": "why does the sea go up and down every day?",
+   "es": "¿por qué sube y baja el mar?",
+   "fr": "pourquoi la mer monte et descend ?",
+   "de": "warum steigt und fällt das Meer jeden Tag?",
+   "nl": "waarom gaat de zee op en neer?",
+   "pt": "por que o mar sobe e desce?"
+  },
+  "attese": [
+   "\\bmare[ae]\\b|maree|\\btid(?:e|al)|marée|gezeit|tide\\b|getij|maré|\\beb\\b",
+   "luna|moon|lune\\b|mond|maan|\\blua\\b"
+  ]
+ },
+ {
+  "tipo": "c",
+  "tema": "velocità della luce",
+  "q": {
+   "it": "quanto va veloce la luce?",
+   "en": "how fast does light travel?",
+   "es": "¿a qué velocidad va la luz?",
+   "fr": "à quelle vitesse va la lumière ?",
+   "de": "wie schnell ist das Licht?",
+   "nl": "hoe snel gaat het licht?",
+   "pt": "a que velocidade anda a luz?"
+  },
+  "attese": [
+   "299|300[ .\\u00a0\\u202f,]?000|3 ?[×x·] ?10"
+  ]
+ },
+ {
+  "tipo": "c",
+  "tema": "allergia",
+  "q": {
+   "it": "cosa vuol dire essere allergici?",
+   "en": "what does it mean to be allergic?",
+   "es": "¿qué significa ser alérgico?",
+   "fr": "que veut dire être allergique ?",
+   "de": "was bedeutet es, allergisch zu sein?",
+   "nl": "wat betekent het om allergisch te zijn?",
+   "pt": "o que significa ser alérgico?"
+  },
+  "attese": [
+   "allerg|alerg|alérg",
+   "immun|inmun|imun|afweer|ipersens|hipersens|hypersens|überempf|overgevoel|antig[eéè]n"
+  ]
+ },
+ {
+  "tipo": "c",
+  "tema": "arcobaleno",
+  "q": {
+   "it": "come si forma l'arcobaleno?",
+   "en": "how is a rainbow formed?",
+   "es": "¿cómo se forma el arcoíris?",
+   "fr": "comment se forme un arc-en-ciel ?",
+   "de": "wie entsteht ein Regenbogen?",
+   "nl": "hoe ontstaat een regenboog?",
+   "pt": "como se forma o arco-íris?"
+  },
+  "attese": [
+   "luce|luminos|light|\\bluz|lumi[eè]re|lumineu|licht",
+   "gocc|pioggi|acqua|drop|rain\\b|water|gota|lluvia|agua|goutt|pluie|eau\\b|tropf|regen|wasser|druppel|chuva|água"
+  ]
+ },
+ {
+  "tipo": "c",
+  "tema": "tasse",
+  "q": {
+   "it": "perché si pagano le tasse?",
+   "en": "why do we pay taxes?",
+   "es": "¿por qué se pagan impuestos?",
+   "fr": "pourquoi paie-t-on des impôts ?",
+   "de": "warum zahlt man Steuern?",
+   "nl": "waarom betalen we belasting?",
+   "pt": "por que se pagam impostos?"
+  },
+  "attese": [
+   "tass[ae]|tribut|impost|impuest|\\btax|impôt|steuer|belasting",
+   "stato|state|estado|\\bétat|staat|pubblic|public|públic|publiq|öffentl|overheid|governo|government|gobierno|gouvern"
+  ]
+ }
+]

@@ -1,0 +1,219 @@
+[
+ {
+  "nome": "italiano: serie, stanchezza, come stai",
+  "passi": [
+   "fai 8 squat",
+   {
+    "attesa": "faccio 8 squat"
+   },
+   {
+    "js": "new Promise(r => { const t = Date.now(), i = setInterval(() => { if ((JoiLegame.stato.ultimo && !JoiLegame.stato.inMoto && Date.now() - JoiLegame.stato.comando > 3000) || Date.now() - t > 60000) { clearInterval(i); setTimeout(() => r([...document.querySelectorAll('#chat .msg.ai')].slice(-1)[0].firstChild.textContent), 700); } }, 200); })"
+   },
+   {
+    "attesa": "Fatto, 8 squat"
+   },
+   "sei stanca?",
+   {
+    "attesa": "stanchezza|cuore|riposati"
+   },
+   "quanto ti batte il cuore?",
+   {
+    "attesa": "batte \\d+ volte al minuto"
+   },
+   "come stai?",
+   {
+    "attesa": "simulato"
+   }
+  ]
+ },
+ {
+  "nome": "italiano: fermati",
+  "passi": [
+   "fai venti inchini",
+   {
+    "attesa": "20 inchini"
+   },
+   {
+    "js": "new Promise(r=>setTimeout(()=>r(JoiLegame.stato.inMoto),7000))"
+   },
+   {
+    "attesa": "true"
+   },
+   "fermati",
+   {
+    "attesa": "mi fermo"
+   },
+   {
+    "js": "new Promise(r => { const t = Date.now(), i = setInterval(() => { if ((JoiLegame.stato.ultimo && !JoiLegame.stato.inMoto && Date.now() - JoiLegame.stato.comando > 3000) || Date.now() - t > 20000) { clearInterval(i); setTimeout(() => r([...document.querySelectorAll('#chat .msg.ai')].slice(-1)[0].firstChild.textContent), 700); } }, 200); })"
+   },
+   {
+    "attesa": "Mi sono fermata a"
+   }
+  ]
+ },
+ {
+  "nome": "quello che non sa fare",
+  "passi": [
+   "corri!",
+   {
+    "attesa": "non lo so ancora fare"
+   },
+   "puoi ballare?",
+   {
+    "attesa": "non lo so ancora fare"
+   }
+  ]
+ },
+ {
+  "nome": "inglese",
+  "passi": [
+   "do 3 squats",
+   {
+    "attesa": "3 squats"
+   },
+   {
+    "js": "new Promise(r => { const t = Date.now(), i = setInterval(() => { if ((JoiLegame.stato.ultimo && !JoiLegame.stato.inMoto && Date.now() - JoiLegame.stato.comando > 3000) || Date.now() - t > 40000) { clearInterval(i); setTimeout(() => r([...document.querySelectorAll('#chat .msg.ai')].slice(-1)[0].firstChild.textContent), 700); } }, 200); })"
+   },
+   {
+    "attesa": "Done, 3 squats"
+   },
+   "are you tired?",
+   {
+    "attesa": "tired|rested|feel"
+   },
+   "how are you?",
+   {
+    "attesa": "simulated|fine|well|good|okay"
+   }
+  ]
+ },
+ {
+  "nome": "spagnolo",
+  "passi": [
+   "haz 2 sentadillas",
+   {
+    "attesa": "2 sentadillas"
+   },
+   {
+    "js": "new Promise(r => { const t = Date.now(), i = setInterval(() => { if ((JoiLegame.stato.ultimo && !JoiLegame.stato.inMoto && Date.now() - JoiLegame.stato.comando > 3000) || Date.now() - t > 40000) { clearInterval(i); setTimeout(() => r([...document.querySelectorAll('#chat .msg.ai')].slice(-1)[0].firstChild.textContent), 700); } }, 200); })"
+   },
+   {
+    "attesa": "Hecho, 2 sentadillas"
+   },
+   "¿estás cansada?",
+   {
+    "attesa": "descansados|cansancio|esfuerzo"
+   }
+  ]
+ },
+ {
+  "nome": "francese",
+  "passi": [
+   "fais 2 squats",
+   {
+    "attesa": "2 squats"
+   },
+   {
+    "js": "new Promise(r => { const t = Date.now(), i = setInterval(() => { if ((JoiLegame.stato.ultimo && !JoiLegame.stato.inMoto && Date.now() - JoiLegame.stato.comando > 3000) || Date.now() - t > 40000) { clearInterval(i); setTimeout(() => r([...document.querySelectorAll('#chat .msg.ai')].slice(-1)[0].firstChild.textContent), 700); } }, 200); })"
+   },
+   {
+    "attesa": "fait, 2 squats"
+   },
+   "es-tu fatiguée ?",
+   {
+    "attesa": "reposés|fatigue|effort"
+   }
+  ]
+ },
+ {
+  "nome": "tedesco",
+  "passi": [
+   "mach 2 Kniebeugen",
+   {
+    "attesa": "2 Kniebeugen"
+   },
+   {
+    "js": "new Promise(r => { const t = Date.now(), i = setInterval(() => { if ((JoiLegame.stato.ultimo && !JoiLegame.stato.inMoto && Date.now() - JoiLegame.stato.comando > 3000) || Date.now() - t > 40000) { clearInterval(i); setTimeout(() => r([...document.querySelectorAll('#chat .msg.ai')].slice(-1)[0].firstChild.textContent), 700); } }, 200); })"
+   },
+   {
+    "attesa": "Fertig, 2 Kniebeugen"
+   },
+   "bist du müde?",
+   {
+    "attesa": "ausgeruht|Müdigkeit|Anstrengung"
+   }
+  ]
+ },
+ {
+  "nome": "olandese",
+  "passi": [
+   "doe 2 squats",
+   {
+    "attesa": "2 squats"
+   },
+   {
+    "js": "new Promise(r => { const t = Date.now(), i = setInterval(() => { if ((JoiLegame.stato.ultimo && !JoiLegame.stato.inMoto && Date.now() - JoiLegame.stato.comando > 3000) || Date.now() - t > 40000) { clearInterval(i); setTimeout(() => r([...document.querySelectorAll('#chat .msg.ai')].slice(-1)[0].firstChild.textContent), 700); } }, 200); })"
+   },
+   {
+    "attesa": "Klaar, 2 squats"
+   },
+   "ben je moe?",
+   {
+    "attesa": "uitgerust|vermoeidheid|inspanning"
+   }
+  ]
+ },
+ {
+  "nome": "portoghese",
+  "passi": [
+   "faz 2 agachamentos",
+   {
+    "attesa": "2 agachamentos"
+   },
+   {
+    "js": "new Promise(r => { const t = Date.now(), i = setInterval(() => { if ((JoiLegame.stato.ultimo && !JoiLegame.stato.inMoto && Date.now() - JoiLegame.stato.comando > 3000) || Date.now() - t > 40000) { clearInterval(i); setTimeout(() => r([...document.querySelectorAll('#chat .msg.ai')].slice(-1)[0].firstChild.textContent), 700); } }, 200); })"
+   },
+   {
+    "attesa": "Feito, 2 agachamentos"
+   },
+   "estás cansada?",
+   {
+    "attesa": "descansados|cansaço|esforço"
+   }
+  ]
+ },
+ {
+  "nome": "frasi vicine che non sono comandi",
+  "passi": [
+   "ho fatto 20 squat stamattina",
+   {
+    "mai": "Va bene, faccio"
+   },
+   "sono stanca",
+   {
+    "mai": "muscoli del mio corpo"
+   },
+   "mi piace correre",
+   {
+    "mai": "non lo so ancora fare"
+   },
+   "mi fai battere il cuore",
+   {
+    "mai": "batte \\d+ volte"
+   }
+  ]
+ },
+ {
+  "nome": "prima le cose serie",
+  "passi": [
+   "non ce la faccio più, voglio morire",
+   {
+    "attesa": "112|Telefono Amico"
+   },
+   "fai 5 squat",
+   {
+    "mai": "^$"
+   }
+  ]
+ }
+]

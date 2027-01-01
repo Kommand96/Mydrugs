@@ -1,0 +1,35 @@
+[
+ {
+  "nome": "resta dopo la ricarica",
+  "passi": [
+   "Mi piace suonare il pianoforte.",
+   {
+    "js": "(() => { JoiDecide.usata({ testo: 'prova696', fonte: 'soda', tempo: .7 }); for (let i = 0; i < 5; i++) JoiDecide.giudica('prova696', 1); return JoiDecide.serializza().f[1].toFixed(4); })()"
+   },
+   {
+    "attesa": "0\\.50"
+   },
+   {
+    "js": "new Promise(r => { Joi653.invia({ tipo: 'avanza', secondi: 2500 }); let f = 0; const t = setInterval(() => { const S = Joi653.stato; if (!f && S.ard && S.ard.appreso) { f = 1; S.pesiAgente = null; Joi653.invia({ tipo: 'stato', pesi: true }); } else if (f && S.pesiAgente) { clearInterval(t); saveAll(); const q = S.pesiAgente.ard || []; localStorage.prova696 = JSON.stringify(q); setTimeout(() => r(q.length + ' numeri, diversi da zero ' + q.filter(x => x).length), 3000); } }, 300); setTimeout(() => { clearInterval(t); r('mai'); }, 100000); })"
+   },
+   {
+    "attesa": "^200 numeri, diversi da zero [1-9]"
+   },
+   {
+    "ricarica": 1
+   },
+   {
+    "js": "JoiDecide.serializza().f[1].toFixed(4)"
+   },
+   {
+    "attesa": "0\\.50"
+   },
+   {
+    "js": "new Promise(r => { const t = setInterval(() => { if (!Joi653.stato.pronto) return; clearInterval(t); Joi653.stato.pesiAgente = null; Joi653.invia({ tipo: 'stato', pesi: true }); setTimeout(() => { const q = (Joi653.stato.pesiAgente || {}).ard || [], v = JSON.parse(localStorage.prova696); delete localStorage.prova696; r(v.filter((x, i) => x && x === q[i]).length + ' ritrovati su ' + v.filter(x => x).length); }, 5000); }, 300); setTimeout(() => { clearInterval(t); r('mai'); }, 100000); })"
+   },
+   {
+    "attesa": "^([1-9]\\d*) ritrovati su \\d+$"
+   }
+  ]
+ }
+]

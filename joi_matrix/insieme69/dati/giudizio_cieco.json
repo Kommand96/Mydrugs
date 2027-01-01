@@ -1,0 +1,354 @@
+[
+ {
+  "prima": "Ciao. Sto bene, credo. Solo un po' sopraffatta da tutto quello che sta succedendo al lavoro.",
+  "q": "Sì, è solo che mi sento davvero inadeguata. Nelle notti in cui non faccio molte mance, inizio a dubitare se sono bravo nel mio lavoro. Mi sta prendendo un peso sulla fiducia.",
+  "X": "Che bella notizia, sono contenta per te! Raccontami di più.",
+  "Y": "Capisco. Sembra che questo ti stia pesando un bel po'. Quando hai notato per la prima volta questi sentimenti?",
+  "chiave": "X=6.8",
+  "voto": "Y"
+ },
+ {
+  "prima": "Ci ho pensato un po'. Cioè, a volte la folla è strana o potrebbe essere una serata lenta, ma non sempre mi fa sentire meglio.",
+  "q": "Certo, sono aperta a questo. Penso che aiuterebbe a capire cosa sta succedendo davvero.",
+  "X": "È un buon punto di partenza. Iniziamo identificando situazioni specifiche in cui questo pensiero viene fuori e esaminare cosa sta accadendo in quei momenti. Ti viene in mente un esempio recente?",
+  "Y": "Ok, beh, prendi questo progetto a cui stiamo lavorando insieme. Continui ad aggiungere tutti questi passaggi extra che non sono necessari. Ci sta rallentando e rendendo le cose più complicate di quanto debbano essere.",
+  "chiave": "X=6.9",
+  "voto": "X"
+ },
+ {
+  "prima": "Certo, sono aperta a questo. Penso che aiuterebbe a capire cosa sta succedendo davvero.",
+  "q": "Beh, spesso penso cose come \"Non sono abbastanza bravo,\" \"I clienti non mi piacciono\" e \"Non avrò mai successo in questo lavoro.\"",
+  "X": "Sembra un pensiero difficile da portare in giro. Consideriamo se ci sono prove che supportano questo pensiero e se ci sono delle prove che potrebbero contraddirlo.",
+  "Y": "Che bella notizia, sono contenta per te! Raccontami di più.",
+  "chiave": "X=6.9",
+  "voto": "X"
+ },
+ {
+  "prima": "Forse potrei tracciare le punte che faccio sopra le notti differenti e vedere se ci sono alcuno schema. Tipo, paragonare le notti occupate a lenti notti o diversi turni che lavoro.",
+  "q": "Sembra una buona idea. Penso che potrebbe aiutarmi a vedere se c'è qualcosa di più della mia performance.",
+  "X": "Che bella notizia, sono contenta per te! Raccontami di più.",
+  "Y": "Eccellente, è un buon inizio. Hai qualche domanda o altro di cui vorresti parlare oggi?",
+  "chiave": "X=6.8",
+  "voto": "Y"
+ },
+ {
+  "prima": "Sì, sono disposto a provarci. Voglio solo sentirmi più sicura del mio lavoro.",
+  "q": "Sembra rassicurante. Sono pronto a iniziare a lavorare su questo e spero di vedere qualche miglioramento.",
+  "X": "Mi fa piacere sentirlo. Faremo un passo alla volta e lavoreremo insieme per affrontare queste sfide. Sono sicura che inizierai presto a vedere dei progressi.",
+  "Y": "Che bella notizia, sono contenta per te! Raccontami di più.",
+  "chiave": "X=6.9",
+  "voto": "X"
+ },
+ {
+  "prima": "So che essere vegetariani è più salutare per me, e credo davvero nei benefici ambientali. Concentrarsi su quelli più potrebbe aiutare.",
+  "q": "Mi sento un po' meglio. È bello pensare alle cose buone invece di solo i commenti negativi.",
+  "X": "Che bella notizia, sono contenta per te! Raccontami di più.",
+  "Y": "Apprezzo che tu lo condivida. Potresti dirmi un po' come sono iniziati questi pensieri negativi?",
+  "chiave": "X=6.8",
+  "voto": "X"
+ },
+ {
+  "prima": "Credo di sì. Trovo difficile vederla in qualsiasi altro modo, perché sembra così reale al momento.",
+  "q": "Beh, ho già passato altri test e ho avuto buoni voti negli altri corsi.",
+  "X": "Che bella notizia, sono contenta per te! Raccontami di più.",
+  "Y": "E quali prove ci potrebbero essere che contraddicono il pensiero che hai \"fallito\"?",
+  "chiave": "X=6.8",
+  "voto": "="
+ },
+ {
+  "prima": "Forse è stata solo una brutta giornata, o forse non mi sono preparato nel modo più efficace possibile per quel test in particolare.",
+  "q": "Mi sentirei meno sopraffatto, credo. Potrebbe aiutarmi a vederlo come qualcosa su cui posso migliorare piuttosto che un giudizio finale sulle mie capacità.",
+  "X": "Che bella notizia, sono contenta per te! Raccontami di più.",
+  "Y": "Assolutamente. Iniziare piccolo può essere molto efficace. L'importante è fare quei passi e vedere come funzionano. Che ne dici se lo stabiliamo come un obiettivo per te questa settimana?",
+  "chiave": "X=6.8",
+  "voto": "Y"
+ },
+ {
+  "prima": "Mi sentirei meno sopraffatto, credo. Potrebbe aiutarmi a vederlo come qualcosa su cui posso migliorare piuttosto che un giudizio finale sulle mie capacità.",
+  "q": "Potrei sentirmi più motivato a trovare nuove strategie di studio e di approccio feedback come guida per aiutarmi a migliorare piuttosto che qualcosa da temere.",
+  "X": "Fantastico. Che ne dici se guardiamo anche ad alcune strategie per gestire quelle sensazioni iniziali di stress quando si presentano? Quali sono alcuni metodi che hai trovato utili per affrontare lo stress?",
+  "Y": "Che bella notizia, sono contenta per te! Raccontami di più.",
+  "chiave": "X=6.9",
+  "voto": "X"
+ },
+ {
+  "prima": "In che anno è stato pubblicato?",
+  "q": "Ciao. Non sono fantastico, ad essere onesti. Solo sopraffatta e un po' persa.",
+  "X": "Che bella notizia, sono contenta per te! Raccontami di più.",
+  "Y": "Grazie per averlo condiviso con me. Puoi dirmi di più su cosa ti ha travolto ultimamente?",
+  "chiave": "X=6.8",
+  "voto": "Y"
+ },
+ {
+  "prima": "Continuo a pensare di essere un pessimo agricoltore. Se non riesco a coltivare un semplice raccolto come il mais, cosa dice di me?",
+  "q": "Beh, il mais non è cresciuto bene, e mi sembra una prova concreta. Ma... immagino che gli altri miei raccolti stiano andando bene. È solo che mi sto concentrando tanto sul mais.",
+  "X": "Che bella notizia, sono contenta per te! Raccontami di più.",
+  "Y": "È comprensibile sentirsi così quando le cose sembrano fuori dal tuo controllo. Pensi che ci siano altri fattori che contribuiscono alle loro lotte che potrebbero non essere collegati ai tuoi sforzi?",
+  "chiave": "X=6.8",
+  "voto": "Y"
+ },
+ {
+  "prima": "Non ne sono sicuro. È difficile vedere dove finisco e dove inizia l'agricoltura. Forse concentrarmi su quello che faccio bene al di fuori dell'agricoltura potrebbe aiutare?",
+  "q": "Credo di poter prendere nota delle cose che sto facendo bene con gli altri miei raccolti e magari passare un po' di tempo sui miei hobby. Mi piace il giardinaggio e la pittura.",
+  "X": "Che bella notizia, sono contenta per te! Raccontami di più.",
+  "Y": "Sembrano esperienze meravigliose. Come ti senti quando pensi a questi aspetti positivi ora?",
+  "chiave": "X=6.8",
+  "voto": "Y"
+ },
+ {
+  "prima": "Beh, ho bruciato i biscotti, no? E non è stata la prima volta che ho incasinato una ricetta. Mi sembra di non avere quello che serve.",
+  "q": "Cioè, ho fatto delle cose belle in passato. La gente ha già fatto i complimenti alle mie torte e al mio pane. Ma quei momenti sembrano così lontani.",
+  "X": "Sembra che sia stata un'esperienza difficile per te. Com'è che questo ti ha colpito in altri settori della tua vita?",
+  "Y": "Che bella notizia, sono contenta per te! Raccontami di più.",
+  "chiave": "X=6.9",
+  "voto": "X"
+ },
+ {
+  "prima": "Qual è il genere?",
+  "q": "Ciao, grazie. Mi sento un po' giù, onestamente. È stato difficile lavorare ultimamente.",
+  "X": "C’è gratitudine nelle tue parole. Che cosa ti ha toccato di più?",
+  "Y": "Ti ascolto. Vuoi dirmi qualcosa in più?",
+  "chiave": "X=6.8",
+  "voto": "Y"
+ },
+ {
+  "prima": "Non proprio. Non ho intrapreso azioni specifiche per affrontarlo. Mi sento bloccata e non so cosa fare.",
+  "q": "Ho capito che i miei pensieri negativi stavano cominciando ad influenzare la mia salute mentale e soddisfazione generale con la vita. Devo trovare un modo per superare questa cosa.",
+  "X": "Sembra che tu abbia fatto molto per trovare un po' di sollievo. Quando questi pensieri negativi emergono, che tipo di impatto hanno sulla tua vita quotidiana?",
+  "Y": "Che bella notizia, sono contenta per te! Raccontami di più.",
+  "chiave": "X=6.9",
+  "voto": "X"
+ },
+ {
+  "prima": "Sì, tendo a concentrarmi sugli aspetti negativi, come essere trascurato, e mi dimentico di qualsiasi feedback positivo o risultati che ho avuto.",
+  "q": "Sì, sarei aperta a questo. Penso che aiuterebbe a guardare le cose in maniera più obiettiva.",
+  "X": "Penso che fornirà alcune preziose intuizioni. Possiamo poi lavorare su come rielaborare alcuni di questi pensieri in prospettive più equilibrate e realistiche. Che te ne pare?",
+  "Y": "Ha senso che tu ti sentiresti così, vista la situazione. Ti viene in mente qualcosa che possa aiutare a rendere la situazione più gestibile?",
+  "chiave": "X=6.9",
+  "voto": "="
+ },
+ {
+  "prima": "Immagino che significherebbe concentrarsi di più sui positivi, come il fatto che sono in grado di correre e competere a tutti, e forse godersi il cameratismo con gli altri corridori più.",
+  "q": "Adoro la sensazione di libertà e di forza quando corro. Mi piace anche l'aspetto comunitario e quanto siano favorevoli gli altri corridori.",
+  "X": "I dubbi possono essere molto potenti e difficili da superare. Hai notato dei modelli specifici nel tuo pensiero quando sorgono questi dubbi?",
+  "Y": "Che bella notizia, sono contenta per te! Raccontami di più.",
+  "chiave": "X=6.9",
+  "voto": "Y"
+ },
+ {
+  "prima": "Adoro la sensazione di libertà e di forza quando corro. Mi piace anche l'aspetto comunitario e quanto siano favorevoli gli altri corridori.",
+  "q": "Penso che mi aiuterebbe ad essere meno duro con me stesso e apprezzare i miei sforzi e progressi di più, invece di solo il risultato finale.",
+  "X": "Questi sono punti di forza importanti da riconoscere. Concentrarsi su questi aspetti positivi può fornire una visione più equilibrata delle tue abilità. Come ti senti quando pensi a questi punti di forza?",
+  "Y": "Che bella notizia, sono contenta per te! Raccontami di più.",
+  "chiave": "X=6.9",
+  "voto": "X"
+ },
+ {
+  "prima": "Penso che mi aiuterebbe ad essere meno duro con me stesso e apprezzare i miei sforzi e progressi di più, invece di solo il risultato finale.",
+  "q": "Penso che sarebbe molto utile. È una cosa su cui devo assolutamente lavorare.",
+  "X": "Mi fa piacere sentirlo. Possiamo continuare ad esplorare questi pensieri e lavorare su come rafforzare gli aspetti positivi che vanno avanti. Che te ne pare?",
+  "Y": "Che bella notizia, sono contenta per te! Raccontami di più.",
+  "chiave": "X=6.9",
+  "voto": "X"
+ },
+ {
+  "prima": "Le lasagne vegetariane sono la mia specialità, sono un po' un pazzo della salute",
+  "q": "Ciao, sono un po' nervoso, ad essere sincero, ma sono felice di essere qui anche io. Penso che questo sia un passo che dovevo fare.",
+  "X": "Si sente un po’ di agitazione. Che cosa ti preoccupa di più?",
+  "Y": "Che bella notizia, sono contenta per te! Raccontami di più.",
+  "chiave": "X=6.9",
+  "voto": "X"
+ },
+ {
+  "prima": "Penso spesso di non essere capace o di non appartenere a me. Sento di essere un peso per gli altri e di non essere all'altezza delle aspettative che la gente ha di me.",
+  "q": "Di sicuro mi fanno sentire meno in me stessa. È come se non importasse quello che faccio, non riesco a scuotere la sensazione che non sono abbastanza bravo o che non merito le stesse cose degli altri.",
+  "X": "Sembra molto difficile da affrontare. Sentirsi come gli altri ti vedono negativamente può essere abbastanza schiacciante. Riesci a ricordare una situazione specifica in cui ti sentivi così?",
+  "Y": "Che bella notizia, sono contenta per te! Raccontami di più.",
+  "chiave": "X=6.9",
+  "voto": "X"
+ },
+ {
+  "prima": "Di sicuro mi fanno sentire meno in me stessa. È come se non importasse quello che faccio, non riesco a scuotere la sensazione che non sono abbastanza bravo o che non merito le stesse cose degli altri.",
+  "q": "Beh, al lavoro, quando faccio fatica con i compiti o ho bisogno di aiuto, mi sento come un peso per i miei colleghi. Anche quando si tratta di fare amicizia o uscire con qualcuno, ho lottato con il pensiero che nessuno avrebbe voluto stare con qualcuno su una sedia a rotelle.",
+  "X": "Che bella notizia, sono contenta per te! Raccontami di più.",
+  "Y": "Capisco. Hai condiviso qualcuno di questi sentimenti con i tuoi amici o colleghi?",
+  "chiave": "X=6.8",
+  "voto": "Y"
+ },
+ {
+  "prima": "Sì, sono disposto a provarci. So che questi pensieri mi feriscono, ma non so come cambiarli.",
+  "q": "Beh, ho bisogno di aiuto per alcuni compiti, e questo mi fa sentire un peso. Ma i miei colleghi non si sono mai lamentati, e alcuni hanno persino detto che apprezzano il lavoro che faccio.",
+  "X": "Che bella notizia, sono contenta per te! Raccontami di più.",
+  "Y": "Grazie per averlo condiviso. Diamo un'occhiata a questo pensiero: \"Farò un casino.\" Quali prove hai che supportano questa credenza?",
+  "chiave": "X=6.8",
+  "voto": "Y"
+ },
+ {
+  "prima": "Forse... Credo di essere stato così concentrato sui miei limiti che non sempre mi accorgo dei positivi.",
+  "q": "Forse se ci penso diversamente, potrei vedere che avere bisogno di aiuto non significa che sono un fardello. Significa solo che ho esigenze diverse, e va bene.",
+  "X": "Che bella notizia, sono contenta per te! Raccontami di più.",
+  "Y": "Esatto. Considerando i risultati alternativi può aiutare a spostare la nostra attenzione. Come ti senti a pensare a questa possibilità?",
+  "chiave": "X=6.8",
+  "voto": "Y"
+ },
+ {
+  "prima": "Forse se ci penso diversamente, potrei vedere che avere bisogno di aiuto non significa che sono un fardello. Significa solo che ho esigenze diverse, e va bene.",
+  "q": "Ha senso. Penso che ci vorrà un po' di tempo per internalizzare, ma riconoscere che i miei bisogni non mi fanno sentire meno prezioso come un buon passo.",
+  "X": "Che bella notizia, sono contenta per te! Raccontami di più.",
+  "Y": "È un atteggiamento meraviglioso. Fare piccoli passi in nuove aree può fare una grande differenza. Continueremo anche a lavorare insieme per sfidare e rielaborare quei pensieri negativi. Che te ne pare?",
+  "chiave": "X=6.8",
+  "voto": "Y"
+ },
+ {
+  "prima": "Immagino sia la mancanza di prove. Non ho un lavoro a tempo pieno da mostrare per i miei sforzi, quindi mi sembra solo parole vuote.",
+  "q": "Penso che ottenere un lavoro a tempo pieno sarebbe la prova definitiva. Ma anche i risultati a breve termine o i feedback positivi degli studenti potrebbero aiutare un po '.",
+  "X": "Che bella notizia, sono contenta per te! Raccontami di più.",
+  "Y": "Ottimo. Quando pensi che \"non gli piacerò,\" quali prove pensi sostengano questo pensiero? E ci sono prove che potrebbero contraddirlo?",
+  "chiave": "X=6.8",
+  "voto": "Y"
+ },
+ {
+  "prima": "Penso che ottenere un lavoro a tempo pieno sarebbe la prova definitiva. Ma anche i risultati a breve termine o i feedback positivi degli studenti potrebbero aiutare un po '.",
+  "q": "Sì, alcuni dei miei studenti mi hanno ringraziato per averli aiutati, e ho visto dei miglioramenti nei loro voti, il che mi fa sentire bene. Ma mi sembra ancora che non sia abbastanza rispetto ad avere un lavoro a tempo pieno.",
+  "X": "È un'ottima osservazione. A volte, riconoscere i nostri successi può aiutare a bilanciare le ipotesi negative. Quali sono le competenze o i punti di forza che porti a questo nuovo lavoro?",
+  "Y": "Che bella notizia, sono contenta per te! Raccontami di più.",
+  "chiave": "X=6.9",
+  "voto": "X"
+ },
+ {
+  "prima": "Sono un po' nervosa, ma sembra un buon modo per ottenere delle risposte vere.",
+  "q": "Ok, sono disposto a provarci. Devo davvero cambiare quello che provo per tutto questo.",
+  "X": "Eccellente. Per iniziare, cerchiamo di identificare alcuni obiettivi specifici. Ti viene in mente un primo passo realistico che potresti fare?",
+  "Y": "Ok, vedo un paio di cose che possiamo cambiare. Iniziamo con il tuo obiettivo.",
+  "chiave": "X=6.9",
+  "voto": "X"
+ },
+ {
+  "prima": "Immagino di cercare di guardare le cose in modo diverso, ma non so come. Mi vedo così da tanto tempo.",
+  "q": "Potrebbe funzionare. Potrebbe aiutare a parlare di casi specifici e vedere se c'è un altro modo di guardarli.",
+  "X": "Che bella notizia, sono contenta per te! Raccontami di più.",
+  "Y": "Potrebbe essere un buon inizio. Che ne dici di iniziare ad esplorare modi per bilanciare i tuoi pensieri e costruire su quei momenti positivi? Come ti senti a riguardo?",
+  "chiave": "X=6.8",
+  "voto": "Y"
+ },
+ {
+  "prima": "E 'estremamente divertente! Mi piace molto.",
+  "q": "Speravo che mi facessero sentire meglio, ma invece, mi fanno stare peggio perché finisco per paragonarmi alle persone nei tutorial.",
+  "X": "Dev'essere molto doloroso sentirsi in questo modo. Quando non rispondi, che tipo di pensieri ti passano per la mente?",
+  "Y": "Che bella notizia, sono contenta per te! Raccontami di più.",
+  "chiave": "X=6.9",
+  "voto": "X"
+ },
+ {
+  "prima": "Speravo che mi facessero sentire meglio, ma invece, mi fanno stare peggio perché finisco per paragonarmi alle persone nei tutorial.",
+  "q": "Praticare senza sentirti così? Non lo so... Forse mi piacerebbe di nuovo. Mi concentrerei su quello che mi piace del drumming piuttosto che su quello che faccio sempre male.",
+  "X": "Che bella notizia, sono contenta per te! Raccontami di più.",
+  "Y": "Quando hai quei pensieri, come ti fa sentire e cosa fai dopo?",
+  "chiave": "X=6.8",
+  "voto": "Y"
+ },
+ {
+  "prima": "When I think about it that way, I guess it doesn't completely match up with my entire career. But then I just think that maybe I got lucky before or something, and the hurricane revealed my true incompetence.",
+  "q": "Okay, I'm willing to try.",
+  "X": "I'm reading you in English. Ask me anything in English and I will answer with what I remember; personal facts, rules and commands are recorded for now only when you write them in Italian. In your sentence I recognise — verbs: try; adjectives: willing.",
+  "Y": "Great to hear. We'll start by identifying these thinking patterns and then challenge the negative beliefs that arise. How does that sound?",
+  "chiave": "X=6.8",
+  "voto": "Y"
+ },
+ {
+  "prima": "Tal vez podría rastrear los consejos que hago en diferentes noches y ver si hay algún patrón. Compare las noches ocupadas con las noches lentas o los diferentes turnos que trabajo.",
+  "q": "Eso suena bien. Creo que podría ayudarme a ver si hay algo más que mi actuación.",
+  "X": "Exactamente, probar nuevos enfoques pueden abrir más posibilidades. Consideremos también la posibilidad de crear algunas declaraciones positivas que se alineen con tus metas, como: \"Estoy progresando hacia la búsqueda del trabajo adecuado para mí\". ¿Qué te parece eso?",
+  "Y": "Te leo en español. Pregúntame lo que quieras en español y te respondo con lo que recuerdo; los hechos personales, las reglas y los comandos todavía los registro solo si me los escribes en italiano. En tu frase reconozco — sustantivos: actuación; verbos: suena, Creo, ayudarme, ver, hay.",
+  "chiave": "X=6.9",
+  "voto": "X"
+ },
+ {
+  "prima": "Sí, estoy dispuesto a intentarlo. Sólo quiero sentirme más confiado en mi trabajo.",
+  "q": "Suena tranquilizador. Estoy listo para empezar a trabajar en esto y espero ver alguna mejora.",
+  "X": "Genial. Trabajaremos juntos en esto y encontraremos una manera de aliviar esas preocupaciones. Gracias por compartir.",
+  "Y": "Definitivamente será mucho trabajo, pero estoy lista para ello. Además, ahora tenemos experiencia, así que creo que estaremos mejor preparados.",
+  "chiave": "X=6.9",
+  "voto": "X"
+ },
+ {
+  "prima": "Quelle année a-t-elle été nommée l'une des 100 premières personnes par Time Magazine ?",
+  "q": "Bonjour, merci de me voir. Dernièrement, j'ai ressenti beaucoup de détresse et de culpabilité parce que je pense que mes parents me considèrent comme une personne horrible. J'ai été élevé bouddhiste, mais j'ai exploré différentes croyances et choix de style de vie, et ça a été vraiment dur pour moi.",
+  "X": "Je t’écoute. Tu veux m’en dire un peu plus ?",
+  "Y": "Il y a de la gratitude dans tes mots. Qu’est-ce qui t’a le plus touché ?",
+  "chiave": "X=6.9",
+  "voto": "X"
+ },
+ {
+  "prima": "C'est sûr, presque comme si c'était un fait. Mais une partie de moi se demande si je réfléchis trop.",
+  "q": "Oui, je pense que ça aiderait.",
+  "X": "Ok, alors trouve quelqu'un qui est prêt et va le chercher.",
+  "Y": "Je comprends. Nos pensées peuvent être très puissantes. Parfois, nous interprétons des situations d'une manière qui se sent réelle, mais qui ne reflète peut-être pas l'ensemble de la situation. Peux-tu penser à des preuves qui pourraient aller à l'encontre de ces croyances ?",
+  "chiave": "X=6.8",
+  "voto": "Y"
+ },
+ {
+  "prima": "Sans doute de la nourriture mexicaine comme mes parents l'ont fait dans leur restaurant.",
+  "q": "Ich glaube, es könnte helfen. Es macht sicherlich mehr Sinn, als nur anzunehmen, dass ich jedes Mal verletzt werde, wenn ich spiele.",
+  "X": "Ich höre dir zu. Möchtest du mir mehr erzählen?",
+  "Y": "In dem, was du sagst, liegt Hoffnung. Woher kommt sie?",
+  "chiave": "X=6.9",
+  "voto": "Y"
+ },
+ {
+  "prima": "In welchem Jahr wurde sie von Time Magazine als eine der 100 besten Personen bezeichnet?",
+  "q": "Hallo, mein Schatz. Mir geht es gut, schätze ich. Ein bisschen ängstlich, um ehrlich zu sein.",
+  "X": "Man merkt deine Bewunderung. Was beeindruckt dich am meisten?",
+  "Y": "Ich höre dir zu. Möchtest du mir mehr erzählen?",
+  "chiave": "X=6.8",
+  "voto": "Y"
+ },
+ {
+  "prima": "Ich würde es gerne wieder genießen, ohne so viel Druck zu empfinden. Ich möchte spielen können, ohne mich ständig mit anderen zu vergleichen und mich wertlos zu fühlen, wenn ich mich nicht messen kann.",
+  "q": "Ich wäre bereit, es zu versuchen. Ich will nur wieder die Dinge genießen, die ich mal geliebt habe.",
+  "X": "Das ist ein guter Plan. Denken Sie daran, offene Kommunikation ist der Schlüssel in jeder Beziehung. Und wenn du Unterstützung brauchst, dann komm zu mir.",
+  "Y": "Wunderbar! Wir werden das gemeinsam angehen, einen Schritt nach dem anderen. Gibt es noch etwas, das du besprechen möchtest oder andere Bedenken, die du im Moment hast?",
+  "chiave": "X=6.8",
+  "voto": "Y"
+ },
+ {
+  "prima": "Meistens, wenn ich sehe, wie gut andere in Spielen im Vergleich zu mir tun. Es ist, als wären sie mühelos erfolgreich, während ich versagen.",
+  "q": "Okay, ich bin offen dafür. Es wäre schön, wenn man sich nicht die ganze Zeit so besiegt fühlt.",
+  "X": "Wenn sie dich immer wieder runterbringt, musst du dich vielleicht trennen. Die Leute versuchen, andere ständig zu ändern und es funktioniert nie, Sie beide verdienen es, mit jemandem glücklich zu sein, der Sie respektieren kann.",
+  "Y": "Diese Momente könnten wichtig sein, um sich darauf zu konzentrieren. Wenn du deinen Glauben auf etwas Ausgewogeneres umstellen würdest, wie könnte das aussehen?",
+  "chiave": "X=6.8",
+  "voto": "Y"
+ },
+ {
+  "prima": "Ik bedoel, ik heb er een beetje over nagedacht. Soms is de menigte gewoon raar of het is misschien een rustige nacht, maar het geeft me niet altijd een beter gevoel.",
+  "q": "Natuurlijk, daar sta ik voor open. Ik denk dat het helpt om te begrijpen wat er echt aan de hand is.",
+  "X": "Geweldig. Om te beginnen, kun je een recente tijd bedenken waarin je vooral bezorgd was over je baan en deelde wat er door je hoofd ging?",
+  "Y": "Ik lees je in het Nederlands. Vraag me in het Nederlands wat je maar wilt en ik antwoord met wat ik me herinner; persoonlijke feiten, regels en opdrachten sla ik voorlopig alleen op als je ze in het Italiaans schrijft. In je zin herken ik — zelfstandige naamwoorden: hand; werkwoorden: sta, denk, helpt, begrijpen; bijvoeglijke naamwoorden: Natuurlijk, open, echt.",
+  "chiave": "X=6.9",
+  "voto": "X"
+ },
+ {
+  "prima": "Ja, ik ben bereid om het te proberen. Ik wil gewoon meer vertrouwen in mijn werk.",
+  "q": "Het klinkt geruststellend. Ik ben klaar om hier aan te werken en hopelijk wat verbetering te zien.",
+  "X": "Geweldig. We zullen die negatieve gedachten onderzoeken en ernaar streven om ze te reframen om meer evenwichtige en hoopvolle perspectieven te creëren. Bedankt voor je openheid vandaag. We nemen het stap voor stap en werken samen aan deze reis.",
+  "Y": "Ik waardeer je bereidheid om te leren en te groeien in je rol, medewerkers A. Het laat zien dat je toegewijd bent aan je werk en het succes van ons team.",
+  "chiave": "X=6.9",
+  "voto": "X"
+ },
+ {
+  "prima": "Het zou kunnen helpen. Misschien dat ze niet geïnformeerd of nieuwsgierig zijn... zodat hun commentaar minder hard aanvoelt.",
+  "q": "Ja, ik denk het wel. Ik zal proberen het de volgende keer zo te zien, maar het zal niet makkelijk zijn.",
+  "X": "Uitstekend. Nadat je de kans hebt gehad om dit uit te proberen, kunnen we samen nadenken over je ervaring. We zullen bespreken wat goed werkte en welke uitdagingen je tegenkwam. Hoe klinkt dat als de volgende stap?",
+  "Y": "Dat zal best. Vergeet niet om de dingen stap voor stap te doen en probeer niet te veel tegelijk te doen. Als je hulp nodig hebt, laat het me dan weten.",
+  "chiave": "X=6.9",
+  "voto": "X"
+ },
+ {
+  "prima": "Emocionalmente, sinto-me ansioso e derrotado. Fisicamente, fico tenso e minhas mãos às vezes tremem, tornando ainda mais difícil digitar.",
+  "q": "Talvez algo como: \"É verdade que sou mais lento agora, mas posso melhorar com a prática\"?",
+  "X": "Isso soa como excelentes maneiras de tornar sua prática mais agradável. Como você se sente agora, depois de discutir essas ideias?",
+  "Y": "Ao se optar pela mediação, é inevitável que as partes negociem questões dos mais diversos tipos. Antes de ter a aceitação dos dias de hoje a mediação foi utilizada com maior frequência em conflitos entre indivíduos, para mais tarde passar a se tornar mais popular no ambiente empresarial. Aristóteles, em Ética a Nicômaco, fez um estudo acerca do que seria justiça, que para este filósofo (1987) “a justiça é o principal fundamento da ordem do mundo. A construção do raciocínio aristotélico é profunda sendo necessário compreender alguns conceitos que são formados no decorrer da construção filosófica de Aristóteles.",
+  "chiave": "X=6.9",
+  "voto": "X"
+ }
+]

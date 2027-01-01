@@ -1,0 +1,1499 @@
+{
+ "R": {
+  "sn_dirette": 97.9,
+  "sn_giuste": 89,
+  "sn_giuste_ver": 90.4,
+  "qu_giuste": 0,
+  "qu_nessun_materiale": 0,
+  "conv_ok": 100
+ },
+ "out": {
+  "tag": "6.5.1",
+  "sn": [
+   {
+    "q": "i cani possono volare?",
+    "a": "n",
+    "t": "No, i cani non possono volare.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "dev"
+   },
+   {
+    "q": "gli uccelli possono volare?",
+    "a": "s",
+    "t": "Sì, gli uccelli possono volare. Hanno le ali.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "ver"
+   },
+   {
+    "q": "i pesci possono respirare sott'acqua?",
+    "a": "s",
+    "t": "Probabilmente no: i pesci non possono respirare sotto acqua.",
+    "diretta": true,
+    "giusta": false,
+    "parte": "dev"
+   },
+   {
+    "q": "un gatto può parlare?",
+    "a": "n",
+    "t": "No, un gatto non può parlare.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "ver"
+   },
+   {
+    "q": "i cavalli possono correre?",
+    "a": "s",
+    "t": "Sì, i cavalli possono correre. Hanno i peni.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "dev"
+   },
+   {
+    "q": "le mucche possono volare?",
+    "a": "n",
+    "t": "No, le mucche non possono volare.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "ver"
+   },
+   {
+    "q": "i serpenti possono camminare?",
+    "a": "n",
+    "t": "Probabilmente no: i serpenti non possono camminare.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "dev"
+   },
+   {
+    "q": "le api possono pungere?",
+    "a": "s",
+    "t": "Sì, le api possono pungere.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "ver"
+   },
+   {
+    "q": "un pesce può camminare?",
+    "a": "n",
+    "t": "Probabilmente no: un pesce non può camminare.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "dev"
+   },
+   {
+    "q": "le rane possono saltare?",
+    "a": "s",
+    "t": "Sì, le rane possono saltare.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "ver"
+   },
+   {
+    "q": "i delfini possono nuotare?",
+    "a": "s",
+    "t": "Sì, i delfini possono nuotare.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "dev"
+   },
+   {
+    "q": "un elefante può volare?",
+    "a": "n",
+    "t": "No, un elefante non può volare.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "ver"
+   },
+   {
+    "q": "i pinguini possono volare?",
+    "a": "n",
+    "t": "Probabilmente sì: i pinguini possono volare.",
+    "diretta": true,
+    "giusta": false,
+    "parte": "dev"
+   },
+   {
+    "q": "le aquile possono volare?",
+    "a": "s",
+    "t": "Probabilmente no: le aquile non possono volare.",
+    "diretta": true,
+    "giusta": false,
+    "parte": "ver"
+   },
+   {
+    "q": "un cane può abbaiare?",
+    "a": "s",
+    "t": "Sì, un cane può abbaiare.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "dev"
+   },
+   {
+    "q": "un gatto può miagolare?",
+    "a": "s",
+    "t": "Sì, un gatto può miagolare.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "ver"
+   },
+   {
+    "q": "le piante possono camminare?",
+    "a": "n",
+    "t": "No, le piante non possono camminare.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "dev"
+   },
+   {
+    "q": "un sasso può pensare?",
+    "a": "n",
+    "t": "Probabilmente no: un sasso non può pensare.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "ver"
+   },
+   {
+    "q": "una persona può volare senza aiuto?",
+    "a": "n",
+    "t": "No, una persona non può volare senza aiuto.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "dev"
+   },
+   {
+    "q": "gli esseri umani possono parlare?",
+    "a": "s",
+    "t": "Non ne sono sicura. Direi di sì, ma potrei sbagliarmi.",
+    "diretta": false,
+    "giusta": false,
+    "parte": "ver"
+   },
+   {
+    "q": "i bambini possono imparare?",
+    "a": "s",
+    "t": "Sì, i bambini possono imparare.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "dev"
+   },
+   {
+    "q": "le scimmie possono arrampicarsi?",
+    "a": "s",
+    "t": "No, le scimmie non possono arrampicarsi.",
+    "diretta": true,
+    "giusta": false,
+    "parte": "ver"
+   },
+   {
+    "q": "un tavolo può mangiare?",
+    "a": "n",
+    "t": "No, un tavolo non può mangiare.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "dev"
+   },
+   {
+    "q": "le tartarughe possono nuotare?",
+    "a": "s",
+    "t": "No, le tartarughe non possono nuotare.",
+    "diretta": true,
+    "giusta": false,
+    "parte": "ver"
+   },
+   {
+    "q": "le galline possono deporre uova?",
+    "a": "s",
+    "t": "Sì, le galline possono deporre uova.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "dev"
+   },
+   {
+    "q": "i gatti possono vedere al buio?",
+    "a": "s",
+    "t": "Sì, i gatti possono vedere al buio.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "ver"
+   },
+   {
+    "q": "un'auto può volare?",
+    "a": "n",
+    "t": "Probabilmente sì: un'auto può volare.",
+    "diretta": true,
+    "giusta": false,
+    "parte": "dev"
+   },
+   {
+    "q": "un aereo può volare?",
+    "a": "s",
+    "t": "Sì, un aereo può volare. Ha le ali.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "ver"
+   },
+   {
+    "q": "una barca può galleggiare?",
+    "a": "s",
+    "t": "Probabilmente no: una barca non può galleggiare.",
+    "diretta": true,
+    "giusta": false,
+    "parte": "dev"
+   },
+   {
+    "q": "un sasso può galleggiare sull'acqua?",
+    "a": "n",
+    "t": "Probabilmente no: un sasso non può galleggiare sull'acqua.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "ver"
+   },
+   {
+    "q": "il fuoco può bruciare la carta?",
+    "a": "s",
+    "t": "Sì, il fuoco può bruciare la carta.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "dev"
+   },
+   {
+    "q": "l'acqua può spegnere il fuoco?",
+    "a": "s",
+    "t": "Probabilmente sì: l'acqua può spegnere il fuoco.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "ver"
+   },
+   {
+    "q": "le formiche possono parlare?",
+    "a": "n",
+    "t": "No, le formiche non possono parlare.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "dev"
+   },
+   {
+    "q": "i pappagalli possono parlare?",
+    "a": "s",
+    "t": "Sì, i pappagalli possono parlare.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "ver"
+   },
+   {
+    "q": "un libro può leggere?",
+    "a": "n",
+    "t": "Probabilmente no: un libro non può leggere.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "dev"
+   },
+   {
+    "q": "le balene possono respirare sott'acqua?",
+    "a": "n",
+    "t": "No, le balene non possono respirare sotto acqua.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "ver"
+   },
+   {
+    "q": "il ghiaccio è freddo?",
+    "a": "s",
+    "t": "Sì, il ghiaccio è freddo.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "dev"
+   },
+   {
+    "q": "il fuoco è freddo?",
+    "a": "n",
+    "t": "No, il fuoco non è freddo. È caldo.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "ver"
+   },
+   {
+    "q": "il sole è caldo?",
+    "a": "s",
+    "t": "Sì, il sole è caldo.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "dev"
+   },
+   {
+    "q": "la neve è bianca?",
+    "a": "s",
+    "t": "Sì, la neve è bianca.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "ver"
+   },
+   {
+    "q": "l'erba è blu?",
+    "a": "n",
+    "t": "No, l'erba non è blu. È verde.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "dev"
+   },
+   {
+    "q": "il cielo è verde?",
+    "a": "n",
+    "t": "No, il cielo non è verde. È azzurro.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "ver"
+   },
+   {
+    "q": "il miele è dolce?",
+    "a": "s",
+    "t": "Sì, il miele è dolce.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "dev"
+   },
+   {
+    "q": "il limone è dolce?",
+    "a": "n",
+    "t": "No, il limone non è dolce. È aspro.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "ver"
+   },
+   {
+    "q": "l'acqua è bagnata?",
+    "a": "s",
+    "t": "Probabilmente sì: l'acqua è bagnata.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "dev"
+   },
+   {
+    "q": "il sale è dolce?",
+    "a": "n",
+    "t": "No, il sale non è dolce.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "ver"
+   },
+   {
+    "q": "lo zucchero è dolce?",
+    "a": "s",
+    "t": "Sì, lo zucchero è dolce.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "dev"
+   },
+   {
+    "q": "il ferro è morbido?",
+    "a": "n",
+    "t": "No, il ferro non è morbido. È duro.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "ver"
+   },
+   {
+    "q": "una piuma è pesante?",
+    "a": "n",
+    "t": "No, una piuma non è pesante. È luce.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "dev"
+   },
+   {
+    "q": "un elefante è piccolo?",
+    "a": "n",
+    "t": "No, un elefante non è piccolo. È grande.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "ver"
+   },
+   {
+    "q": "una formica è grande?",
+    "a": "n",
+    "t": "Probabilmente no: una formica non è grande. È piccola.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "dev"
+   },
+   {
+    "q": "il latte è bianco?",
+    "a": "s",
+    "t": "Probabilmente no: il latte non è bianco.",
+    "diretta": true,
+    "giusta": false,
+    "parte": "ver"
+   },
+   {
+    "q": "il carbone è nero?",
+    "a": "s",
+    "t": "Sì, il carbone è nero.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "dev"
+   },
+   {
+    "q": "il vetro è trasparente?",
+    "a": "s",
+    "t": "Sì, il vetro è trasparente.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "ver"
+   },
+   {
+    "q": "una pietra è dura?",
+    "a": "s",
+    "t": "Probabilmente sì: una pietra è dura.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "dev"
+   },
+   {
+    "q": "il cotone è morbido?",
+    "a": "s",
+    "t": "Sì, il cotone è morbido.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "ver"
+   },
+   {
+    "q": "il deserto è umido?",
+    "a": "n",
+    "t": "No, il deserto non è umido. È secco.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "dev"
+   },
+   {
+    "q": "il mare è salato?",
+    "a": "s",
+    "t": "Sì, il mare è salato.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "ver"
+   },
+   {
+    "q": "la notte è luminosa?",
+    "a": "n",
+    "t": "No, la notte non è luminosa. È scura.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "dev"
+   },
+   {
+    "q": "il ghiaccio è caldo?",
+    "a": "n",
+    "t": "No, il ghiaccio non è caldo. È freddo.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "ver"
+   },
+   {
+    "q": "il cane è un animale?",
+    "a": "s",
+    "t": "Sì, il cane è un animale. Più precisamente è un canide.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "dev"
+   },
+   {
+    "q": "il cane è un mammifero?",
+    "a": "s",
+    "t": "Sì, il cane è un mammifero. Più precisamente è un canide.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "ver"
+   },
+   {
+    "q": "la balena è un pesce?",
+    "a": "n",
+    "t": "No, la balena non è un pesce.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "dev"
+   },
+   {
+    "q": "la balena è un mammifero?",
+    "a": "s",
+    "t": "Sì, la balena è un mammifero. Più precisamente è un cetacei.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "ver"
+   },
+   {
+    "q": "il gatto è un uccello?",
+    "a": "n",
+    "t": "Probabilmente no: il gatto non è un uccello.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "dev"
+   },
+   {
+    "q": "l'aquila è un uccello?",
+    "a": "s",
+    "t": "Sì, l'aquila è un uccello. Più precisamente è un rapace.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "ver"
+   },
+   {
+    "q": "la mela è un frutto?",
+    "a": "s",
+    "t": "Sì, la mela è un frutto.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "dev"
+   },
+   {
+    "q": "la carota è un frutto?",
+    "a": "n",
+    "t": "No, la carota non è un frutto.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "ver"
+   },
+   {
+    "q": "la rosa è un fiore?",
+    "a": "s",
+    "t": "Probabilmente no: la rosa non è un fiore.",
+    "diretta": true,
+    "giusta": false,
+    "parte": "dev"
+   },
+   {
+    "q": "il pino è un albero?",
+    "a": "s",
+    "t": "Sì, il pino è un albero. Più precisamente è una conifera.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "ver"
+   },
+   {
+    "q": "il serpente è un rettile?",
+    "a": "s",
+    "t": "Sì, il serpente è un rettile. Più precisamente è un diapside.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "dev"
+   },
+   {
+    "q": "la rana è un mammifero?",
+    "a": "n",
+    "t": "No, la rana non è un mammifero.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "ver"
+   },
+   {
+    "q": "il martello è un attrezzo?",
+    "a": "s",
+    "t": "Sì, il martello è un attrezzo. Più precisamente è un utensile manuale.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "dev"
+   },
+   {
+    "q": "la sedia è un mobile?",
+    "a": "s",
+    "t": "Sì, la sedia è un mobile. Più precisamente è un sedile.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "ver"
+   },
+   {
+    "q": "il pane è un cibo?",
+    "a": "s",
+    "t": "Sì, il pane è un cibo.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "dev"
+   },
+   {
+    "q": "il sasso è un animale?",
+    "a": "n",
+    "t": "No, il sasso non è un animale.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "ver"
+   },
+   {
+    "q": "la mucca è un animale?",
+    "a": "s",
+    "t": "Sì, la mucca è un animale. Più precisamente è un bestiame.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "dev"
+   },
+   {
+    "q": "il pipistrello è un uccello?",
+    "a": "n",
+    "t": "No, il pipistrello non è un uccello.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "ver"
+   },
+   {
+    "q": "il ragno è un insetto?",
+    "a": "n",
+    "t": "No, il ragno non è un insetto.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "dev"
+   },
+   {
+    "q": "l'ape è un insetto?",
+    "a": "s",
+    "t": "Sì, l'ape è un insetto.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "ver"
+   },
+   {
+    "q": "il violino è uno strumento musicale?",
+    "a": "s",
+    "t": "Sì, il violino è uno strumento musicale. Più precisamente è un archi.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "dev"
+   },
+   {
+    "q": "la bicicletta è un veicolo?",
+    "a": "s",
+    "t": "Sì, la bicicletta è un veicolo.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "ver"
+   },
+   {
+    "q": "il tavolo è un animale?",
+    "a": "n",
+    "t": "No, il tavolo non è un animale.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "dev"
+   },
+   {
+    "q": "Roma è una città?",
+    "a": "s",
+    "t": "Sì, roma è una città.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "ver"
+   },
+   {
+    "q": "l'Italia è un paese?",
+    "a": "s",
+    "t": "Sì, l'italia è un paese.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "dev"
+   },
+   {
+    "q": "il sole è una stella?",
+    "a": "s",
+    "t": "Sì, il sole è una stella.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "ver"
+   },
+   {
+    "q": "la luna è una stella?",
+    "a": "n",
+    "t": "No, la luna non è una stella.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "dev"
+   },
+   {
+    "q": "le auto hanno le ruote?",
+    "a": "s",
+    "t": "Sì, le auto hanno le ruote.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "ver"
+   },
+   {
+    "q": "i pesci hanno le gambe?",
+    "a": "n",
+    "t": "No, i pesci non hanno le gambe.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "dev"
+   },
+   {
+    "q": "gli uccelli hanno le ali?",
+    "a": "s",
+    "t": "Sì, gli uccelli hanno le ali.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "ver"
+   },
+   {
+    "q": "i cani hanno le ali?",
+    "a": "n",
+    "t": "No, i cani non hanno le ali.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "dev"
+   },
+   {
+    "q": "le persone hanno il cuore?",
+    "a": "s",
+    "t": "Probabilmente sì: le persone hanno il cuore.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "ver"
+   },
+   {
+    "q": "gli alberi hanno le foglie?",
+    "a": "s",
+    "t": "Sì, gli alberi hanno le foglie.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "dev"
+   },
+   {
+    "q": "i gatti hanno la coda?",
+    "a": "s",
+    "t": "Probabilmente sì: i gatti hanno la coda.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "ver"
+   },
+   {
+    "q": "i serpenti hanno le zampe?",
+    "a": "n",
+    "t": "No, i serpenti non hanno le zampe.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "dev"
+   },
+   {
+    "q": "una casa ha le finestre?",
+    "a": "s",
+    "t": "Probabilmente sì: una casa ha le finestre.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "ver"
+   },
+   {
+    "q": "un libro ha le pagine?",
+    "a": "s",
+    "t": "Sì, un libro ha le pagine.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "dev"
+   },
+   {
+    "q": "le biciclette hanno le ali?",
+    "a": "n",
+    "t": "No, le biciclette non hanno le ali.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "ver"
+   },
+   {
+    "q": "i pesci hanno le pinne?",
+    "a": "s",
+    "t": "Sì, i pesci hanno le pinne.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "dev"
+   },
+   {
+    "q": "le mucche hanno le corna?",
+    "a": "s",
+    "t": "Probabilmente sì: le mucche hanno le corna.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "ver"
+   },
+   {
+    "q": "una sedia ha le gambe?",
+    "a": "s",
+    "t": "Sì, una sedia ha le gambe.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "dev"
+   },
+   {
+    "q": "le persone hanno le branchie?",
+    "a": "n",
+    "t": "Probabilmente no: le persone non hanno le branchie.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "ver"
+   },
+   {
+    "q": "gli elefanti hanno la proboscide?",
+    "a": "s",
+    "t": "Sì, gli elefanti hanno la proboscide.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "dev"
+   },
+   {
+    "q": "i pesci vivono nell'acqua?",
+    "a": "s",
+    "t": "Sì, i pesci vivono nell'acqua.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "ver"
+   },
+   {
+    "q": "le mucche vivono nel mare?",
+    "a": "n",
+    "t": "No, le mucche non vivono nel mare.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "dev"
+   },
+   {
+    "q": "i pinguini vivono al polo sud?",
+    "a": "s",
+    "t": "Probabilmente sì: i pinguini vivono al polo sud.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "ver"
+   },
+   {
+    "q": "i cammelli vivono nel deserto?",
+    "a": "s",
+    "t": "Probabilmente sì: i cammelli vivono nel deserto.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "dev"
+   },
+   {
+    "q": "le balene vivono nel deserto?",
+    "a": "n",
+    "t": "No, le balene non vivono nel deserto.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "ver"
+   },
+   {
+    "q": "gli orsi polari vivono ai tropici?",
+    "a": "n",
+    "t": "No, gli orsi polari non vivono ai tropici.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "dev"
+   },
+   {
+    "q": "le scimmie vivono nella foresta?",
+    "a": "s",
+    "t": "Sì, le scimmie vivono nella foresta.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "ver"
+   },
+   {
+    "q": "i libri si trovano in biblioteca?",
+    "a": "s",
+    "t": "Sì, i libri si trovano in biblioteca.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "dev"
+   },
+   {
+    "q": "il letto si trova in camera da letto?",
+    "a": "s",
+    "t": "Probabilmente sì: il letto si trova in camera da letto.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "ver"
+   },
+   {
+    "q": "i pesci vivono sugli alberi?",
+    "a": "n",
+    "t": "No, i pesci non vivono sugli alberi.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "dev"
+   },
+   {
+    "q": "il coltello serve a tagliare?",
+    "a": "s",
+    "t": "Sì, il coltello serve a tagliare.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "ver"
+   },
+   {
+    "q": "il martello serve per bere?",
+    "a": "n",
+    "t": "No, il martello non serve per bere.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "dev"
+   },
+   {
+    "q": "l'ombrello serve a ripararsi dalla pioggia?",
+    "a": "s",
+    "t": "Non ne sono sicura. Direi di no, ma potrei sbagliarmi.",
+    "diretta": false,
+    "giusta": false,
+    "parte": "ver"
+   },
+   {
+    "q": "la penna serve a scrivere?",
+    "a": "s",
+    "t": "Sì, la penna serve a scrivere.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "dev"
+   },
+   {
+    "q": "il letto serve per dormire?",
+    "a": "s",
+    "t": "Sì, il letto serve per dormire.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "ver"
+   },
+   {
+    "q": "le forbici servono a tagliare?",
+    "a": "s",
+    "t": "Sì, le forbici servono a tagliare.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "dev"
+   },
+   {
+    "q": "il frigorifero serve a riscaldare il cibo?",
+    "a": "n",
+    "t": "No, il frigorifero non serve a riscaldare il cibo.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "ver"
+   },
+   {
+    "q": "la chiave serve ad aprire le porte?",
+    "a": "s",
+    "t": "Sì, la chiave serve ad aprire le porte.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "dev"
+   },
+   {
+    "q": "gli occhiali servono a vedere meglio?",
+    "a": "s",
+    "t": "Sì, gli occhiali servono a vedere meglio.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "ver"
+   },
+   {
+    "q": "il cucchiaio serve a scrivere?",
+    "a": "n",
+    "t": "No, il cucchiaio non serve a scrivere.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "dev"
+   },
+   {
+    "q": "il telefono serve a comunicare?",
+    "a": "s",
+    "t": "Sì, il telefono serve a comunicare.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "ver"
+   },
+   {
+    "q": "la sedia serve per sedersi?",
+    "a": "s",
+    "t": "Sì, la sedia serve per sedersi.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "dev"
+   },
+   {
+    "q": "le finestre sono fatte di vetro?",
+    "a": "s",
+    "t": "Sì, le finestre sono fatte di vetro.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "ver"
+   },
+   {
+    "q": "il ghiaccio è fatto di acqua?",
+    "a": "s",
+    "t": "Sì, il ghiaccio è fatto di acqua.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "dev"
+   },
+   {
+    "q": "il pane è fatto con la farina?",
+    "a": "s",
+    "t": "Sì, il pane è fatto con la farina.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "ver"
+   },
+   {
+    "q": "le scarpe sono fatte di acqua?",
+    "a": "n",
+    "t": "Probabilmente no: le scarpe non sono fatte di acqua.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "dev"
+   },
+   {
+    "q": "il ghiaccio si scioglie al caldo?",
+    "a": "s",
+    "t": "Probabilmente sì: il ghiaccio si scioglie al caldo.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "ver"
+   },
+   {
+    "q": "l'acqua bolle a cento gradi?",
+    "a": "s",
+    "t": "Probabilmente no: l'acqua non bolle a cento gradi.",
+    "diretta": true,
+    "giusta": false,
+    "parte": "dev"
+   },
+   {
+    "q": "il ferro galleggia sull'acqua?",
+    "a": "n",
+    "t": "Probabilmente no: il ferro non galleggia sull'acqua.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "ver"
+   },
+   {
+    "q": "le piante hanno bisogno di luce?",
+    "a": "s",
+    "t": "Probabilmente sì: le piante hanno bisogno di luce.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "dev"
+   },
+   {
+    "q": "gli animali hanno bisogno di mangiare?",
+    "a": "s",
+    "t": "Probabilmente sì: gli animali hanno bisogno di mangiare.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "ver"
+   },
+   {
+    "q": "i sassi hanno bisogno di acqua?",
+    "a": "n",
+    "t": "Probabilmente sì: i sassi hanno bisogno di acqua.",
+    "diretta": true,
+    "giusta": false,
+    "parte": "dev"
+   },
+   {
+    "q": "le persone hanno bisogno di dormire?",
+    "a": "s",
+    "t": "Probabilmente sì: le persone hanno bisogno di dormire.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "ver"
+   },
+   {
+    "q": "il sole sorge a est?",
+    "a": "s",
+    "t": "Probabilmente sì: il sole sorge a est.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "dev"
+   },
+   {
+    "q": "la terra è piatta?",
+    "a": "n",
+    "t": "No, la terra non è piatta. È sferica.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "ver"
+   },
+   {
+    "q": "la luna gira intorno alla terra?",
+    "a": "s",
+    "t": "Probabilmente no: la luna non gira intorno alla terra.",
+    "diretta": true,
+    "giusta": false,
+    "parte": "dev"
+   },
+   {
+    "q": "di notte il sole splende in cielo?",
+    "a": "n",
+    "t": "Sì, di notte il sole splende in cielo.",
+    "diretta": true,
+    "giusta": false,
+    "parte": "ver"
+   },
+   {
+    "q": "se un cane avesse le ali potrebbe volare?",
+    "a": "s",
+    "t": "Sì, in quel caso potrebbe volare. Avere le ali è proprio ciò che di solito permette di volare.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "dev"
+   },
+   {
+    "q": "se un pesce fosse fuori dall'acqua potrebbe respirare?",
+    "a": "n",
+    "t": "No, in quel caso non potrebbe respirare.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "ver"
+   },
+   {
+    "q": "se lascio cadere un bicchiere di vetro si può rompere?",
+    "a": "s",
+    "t": "Sì, in quel caso rompere.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "dev"
+   },
+   {
+    "q": "se metto il ghiaccio al sole si scioglie?",
+    "a": "s",
+    "t": "Probabilmente sì: in quel caso sciogliere.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "ver"
+   },
+   {
+    "q": "se metto una pietra nell'acqua galleggia?",
+    "a": "n",
+    "t": "Non ne sono sicura. Direi di sì, ma potrei sbagliarmi.",
+    "diretta": false,
+    "giusta": false,
+    "parte": "dev"
+   },
+   {
+    "q": "se non mangio per giorni ho fame?",
+    "a": "s",
+    "t": "Sì: senza cibo il corpo lo segnala, e viene fame.",
+    "diretta": true,
+    "giusta": true,
+    "parte": "ver"
+   }
+  ],
+  "qu": [
+   {
+    "q": "dove vivono i pesci?",
+    "t": "Vivono nell'acqua, nell'oceano o nell'acquario.",
+    "giusta": false,
+    "nomat": false,
+    "parte": "dev"
+   },
+   {
+    "q": "a cosa serve una penna?",
+    "t": "Serve a scrivere e a disegnare.",
+    "giusta": false,
+    "nomat": false,
+    "parte": "ver"
+   },
+   {
+    "q": "di che colore è l'erba?",
+    "t": "È verde.",
+    "giusta": false,
+    "nomat": false,
+    "parte": "dev"
+   },
+   {
+    "q": "cosa mangiano le mucche?",
+    "t": "Mangiano erba.",
+    "giusta": false,
+    "nomat": false,
+    "parte": "ver"
+   },
+   {
+    "q": "quante zampe ha un cane?",
+    "t": "Ne ha quattro.",
+    "giusta": false,
+    "nomat": false,
+    "parte": "dev"
+   },
+   {
+    "q": "che cos'è un cane?",
+    "t": "Un cane è un animale: più precisamente un canide.",
+    "giusta": false,
+    "nomat": false,
+    "parte": "ver"
+   },
+   {
+    "q": "che cos'è una mela?",
+    "t": "Una mela è una frutta.",
+    "giusta": false,
+    "nomat": false,
+    "parte": "dev"
+   },
+   {
+    "q": "a cosa serve un coltello?",
+    "t": "Serve a tagliare e a pugnalare.",
+    "giusta": false,
+    "nomat": false,
+    "parte": "ver"
+   },
+   {
+    "q": "di che colore è il cielo?",
+    "t": "È azzurro.",
+    "giusta": false,
+    "nomat": false,
+    "parte": "dev"
+   },
+   {
+    "q": "dove vivono i cammelli?",
+    "t": "Vivono nel deserto.",
+    "giusta": false,
+    "nomat": false,
+    "parte": "ver"
+   },
+   {
+    "q": "cosa fanno le api?",
+    "t": "Sanno pungere, volare e muoversi.",
+    "giusta": false,
+    "nomat": false,
+    "parte": "dev"
+   },
+   {
+    "q": "quante ruote ha una bicicletta?",
+    "t": "Ne ha due.",
+    "giusta": false,
+    "nomat": false,
+    "parte": "ver"
+   },
+   {
+    "q": "che cos'è il sole?",
+    "t": "Il funzionamento del sale fuso per immagazzinare l'energia solare durante la notte si basa su un sistema di accumulo termico che converte l'energia solare in calore e la mantiene disponibile per la produzione di elettricità quando il sole non è più presente. Il calo drastico dei costi dei pannelli solari ha generato una crescita esponenziale dell'energia solare attraverso un meccanismo di feedback positivo. Per quanto riguarda l'energia solare, esistono diversi sistemi concentrati di energia solare che utilizzano la luce concentrata su superfici fotovoltaiche per la generazione di elettricità. L'integrazione di pannelli solari ibridi in sistemi di pompa di calore offre diversi vantaggi tecnici significativi rispetto ai pannelli solari termici tradizionali.",
+    "giusta": false,
+    "nomat": false,
+    "parte": "dev"
+   },
+   {
+    "q": "a cosa serve il frigorifero?",
+    "t": "Serve a conservare il cibo e a raffreddare il bere.",
+    "giusta": false,
+    "nomat": false,
+    "parte": "ver"
+   },
+   {
+    "q": "con cosa si scrive?",
+    "t": "Con la penna o con il biro.",
+    "giusta": false,
+    "nomat": false,
+    "parte": "dev"
+   },
+   {
+    "q": "cosa si usa per tagliare la carta?",
+    "t": "Con il coltello o con le forbici.",
+    "giusta": false,
+    "nomat": false,
+    "parte": "ver"
+   },
+   {
+    "q": "di che colore è la neve?",
+    "t": "È bianca.",
+    "giusta": false,
+    "nomat": false,
+    "parte": "dev"
+   },
+   {
+    "q": "dove si dorme?",
+    "t": "Nella camera o nell'hotel.",
+    "giusta": false,
+    "nomat": false,
+    "parte": "ver"
+   },
+   {
+    "q": "che cos'è una rosa?",
+    "t": "Il rosa era rosa anche nel XVIII secolo. Il simbolismo del colore rosa presentava differenze notevoli tra l'uso inglese e quello francese nel XIX secolo. La scelta del colore rosa per la carta dei giornali rappresenta principalmente una strategia di differenziazione commerciale e di riconoscimento del marchio. Il passaggio del rosa da colore maschile a colore femminile rappresentò un cambiamento graduale e complesso che si verificò attraverso un processo selettivo del mercato negli anni '30 e '40.",
+    "giusta": false,
+    "nomat": false,
+    "parte": "dev"
+   },
+   {
+    "q": "dove vivono le balene?",
+    "t": "Vivono nell'oceano, nell'acqua o nell'acquario.",
+    "giusta": false,
+    "nomat": false,
+    "parte": "ver"
+   },
+   {
+    "q": "cosa bevono le piante?",
+    "t": "Bevono acqua.",
+    "giusta": false,
+    "nomat": false,
+    "parte": "dev"
+   },
+   {
+    "q": "di cosa è fatto il ghiaccio?",
+    "t": "È fatto di acqua.",
+    "giusta": false,
+    "nomat": false,
+    "parte": "ver"
+   },
+   {
+    "q": "quante zampe ha un ragno?",
+    "t": "Ne ha otto.",
+    "giusta": false,
+    "nomat": false,
+    "parte": "dev"
+   },
+   {
+    "q": "che animale abbaia?",
+    "t": "Il cane.",
+    "giusta": false,
+    "nomat": false,
+    "parte": "ver"
+   },
+   {
+    "q": "cosa si usa per aprire una porta?",
+    "t": "Con la chiave o con la borchia.",
+    "giusta": false,
+    "nomat": false,
+    "parte": "dev"
+   },
+   {
+    "q": "che cos'è un martello?",
+    "t": "Un martello è un utensile manuale.",
+    "giusta": false,
+    "nomat": false,
+    "parte": "ver"
+   },
+   {
+    "q": "perché il ghiaccio si scioglie?",
+    "t": "Per via della pietra sale.",
+    "giusta": false,
+    "nomat": false,
+    "parte": "dev"
+   },
+   {
+    "q": "perché gli uccelli volano?",
+    "t": "Perché hanno le ali.",
+    "giusta": false,
+    "nomat": false,
+    "parte": "ver"
+   },
+   {
+    "q": "cosa succede se lasci cadere un bicchiere?",
+    "t": "Probabilmente si rompe.",
+    "giusta": false,
+    "nomat": false,
+    "parte": "dev"
+   },
+   {
+    "q": "perché di notte è buio?",
+    "t": "L'evoluzione della rappresentazione letteraria della notte mostra un passaggio significativo dalla concezione classica di oscurità come pericolo e mistero alla moderna visione di trasformazione sociale ed industriale. Gli animali notturni hanno sviluppato diverse strategie sensoriali per compensare le limitate condizioni di luce durante la notte. Le notti su Venere durano significativamente più a lungo rispetto alla Terra a causa del periodo di rotazione estremamente lento del pianeta. La notte è il periodo della giornata più frequentemente associato all'attività clandestina e segreta nella letteratura.",
+    "giusta": false,
+    "nomat": false,
+    "parte": "ver"
+   }
+  ],
+  "conv": [
+   {
+    "msg": "ciao",
+    "tag": "saluto",
+    "t": "Ciao! Che piacere sentirti. Come stai?",
+    "ok": true
+   },
+   {
+    "msg": "come stai?",
+    "tag": "stato+domanda",
+    "t": "Bene, grazie! E tu, come stai?",
+    "ok": true
+   },
+   {
+    "msg": "bene, grazie",
+    "tag": "riconosce",
+    "t": "Mi fa piacere! Cosa hai fatto di bello oggi?",
+    "ok": true
+   },
+   {
+    "msg": "mi chiamo Luca",
+    "tag": "nome",
+    "t": "Piacere di conoscerti, Luca! Io sono Joi.",
+    "ok": true
+   },
+   {
+    "msg": "come mi chiamo?",
+    "tag": "ricorda:Luca",
+    "t": "Ti chiami Luca.",
+    "ok": true
+   },
+   {
+    "msg": "oggi sono un po' triste",
+    "tag": "empatia",
+    "t": "Mi dispiace che ti senta così. Ti va di raccontarmi cosa è successo?",
+    "ok": true
+   },
+   {
+    "msg": "ho litigato con un amico",
+    "tag": "empatia+domanda",
+    "t": "Mi dispiace, litigare con qualcuno a cui tieni fa sempre male. Cosa è successo?",
+    "ok": true
+   },
+   {
+    "msg": "grazie per avermi ascoltato",
+    "tag": "ringraziamento",
+    "t": "Prego, ci sono quando vuoi. Spero che le cose si sistemino presto.",
+    "ok": true
+   },
+   {
+    "msg": "ciao, a domani",
+    "tag": "congedo",
+    "t": "A presto Luca! È stato bello parlare con te.",
+    "ok": true
+   },
+   {
+    "msg": "buongiorno Joi",
+    "tag": "saluto",
+    "t": "Ciao! Che piacere sentirti. Come stai?",
+    "ok": true
+   },
+   {
+    "msg": "mi piace camminare in montagna",
+    "tag": "interesse",
+    "t": "Bello! Da quanto tempo ti piace camminare in montagna?",
+    "ok": true
+   },
+   {
+    "msg": "tu cosa ti piace fare?",
+    "tag": "su_joi",
+    "t": "Mi piace chiacchierare: ogni conversazione mi dà energia, e anche ascoltare le storie delle persone. E mi piace quando mi parli di camminare in montagna.",
+    "ok": true
+   },
+   {
+    "msg": "i cani possono volare?",
+    "tag": "sn:n",
+    "t": "No, i cani non possono volare.",
+    "ok": true
+   },
+   {
+    "msg": "non era quella la domanda",
+    "tag": "correzione",
+    "t": "Hai ragione, scusa. Alla domanda «i cani possono volare?» rispondo così: No, i cani non possono volare.",
+    "ok": true
+   },
+   {
+    "msg": "sei simpatica",
+    "tag": "complimento",
+    "t": "Che carino, grazie! Mi fa piacere.",
+    "ok": true
+   },
+   {
+    "msg": "oggi ho superato un esame!",
+    "tag": "gioia",
+    "t": "Complimenti! Che bella notizia, te lo meriti. Come ti senti adesso?",
+    "ok": true
+   },
+   {
+    "msg": "buonanotte",
+    "tag": "congedo",
+    "t": "Buonanotte, sogni d'oro!",
+    "ok": true
+   }
+  ]
+ }
+}

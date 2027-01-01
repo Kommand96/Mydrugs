@@ -1,0 +1,6231 @@
+{
+ "conf": "senza_stile",
+ "ripetizione": 2,
+ "turni": 160,
+ "errori": [],
+ "prima_meta": {
+  "n": 39,
+  "lunghezze": {
+   "lunga": 12,
+   "breve": 13,
+   "media": 14
+  },
+  "registri": {
+   "naturale": 39
+  },
+  "accoglienza_media": 0.068
+ },
+ "seconda_meta": {
+  "n": 33,
+  "lunghezze": {
+   "lunga": 9,
+   "breve": 8,
+   "media": 16
+  },
+  "registri": {
+   "naturale": 33
+  },
+  "accoglienza_media": 0.074
+ },
+ "totale": {
+  "n": 72,
+  "lunghezze": {
+   "lunga": 21,
+   "breve": 21,
+   "media": 30
+  },
+  "registri": {
+   "naturale": 72
+  },
+  "accoglienza_media": 0.071
+ },
+ "stile_finale": {
+  "registro:conversazionale": 1,
+  "registro:naturale": 1,
+  "registro:aforisma": 1,
+  "lunghezza:breve": 1,
+  "lunghezza:media": 1,
+  "lunghezza:lunga": 1,
+  "forma:domanda": 1,
+  "forma:affermazione": 1
+ },
+ "gnomon": {
+  "serie": {
+   "esito": {
+    "n": 159,
+    "mae": {
+     "joi_se": 0.5749546808571026,
+     "last_value": 0.8867924528301887,
+     "historical_mean": 0.7424632864817569
+    },
+    "abilita": 0.22561197122407506
+   },
+   "eco": {
+    "n": 159,
+    "mae": {
+     "joi_se": 0.005819159501033546,
+     "last_value": 0.006289308176100629,
+     "historical_mean": 0.006141902515723271
+    },
+    "abilita": 0.052547726679722184
+   },
+   "coinvolgimento": {
+    "n": 159,
+    "mae": {
+     "joi_se": 0.3345085671471808,
+     "last_value": 0.30812953890626027,
+     "historical_mean": 0.24000279052221277
+    },
+    "abilita": -0.3937694908435714
+   },
+   "sorpresa": {
+    "n": 159,
+    "mae": {
+     "joi_se": 0.11702828194666245,
+     "last_value": 0.13565410346738455,
+     "historical_mean": 0.12315201012079464
+    },
+    "abilita": 0.049724955103255586
+   },
+   "emozione": {
+    "n": 159,
+    "mae": {
+     "joi_se": 0.1561455380915235,
+     "last_value": 0.25567958501318017,
+     "historical_mean": 0.1680453581126475
+    },
+    "abilita": 0.070813143277347
+   }
+  },
+  "orologio": 160,
+  "esecuzioni": 1515,
+  "reali": 500,
+  "valutazioni": 1500
+ },
+ "hrr": {
+  "ramo:recupero → accoglienza": {
+   "media": 0.335,
+   "n": 117
+  },
+  "previsione:esito → vantaggio": {
+   "media": 0.086,
+   "n": 159
+  },
+  "previsione:eco → vantaggio": {
+   "media": 0,
+   "n": 159
+  },
+  "previsione:coinvolgimento → vantaggio": {
+   "media": -0.017,
+   "n": 159
+  },
+  "previsione:sorpresa → vantaggio": {
+   "media": 0.001,
+   "n": 159
+  },
+  "previsione:emozione → vantaggio": {
+   "media": 0.006,
+   "n": 159
+  },
+  "stile:registro:naturale → accoglienza": {
+   "media": -0.085,
+   "n": 71
+  },
+  "stile:lunghezza:lunga → accoglienza": {
+   "media": -0.998,
+   "n": 21
+  },
+  "stile:forma:affermazione → accoglienza": {
+   "media": -0.083,
+   "n": 71
+  },
+  "ramo:diretta → accoglienza": {
+   "media": -0.664,
+   "n": 41
+  },
+  "stile:lunghezza:breve → accoglienza": {
+   "media": 0.996,
+   "n": 21
+  },
+  "stile:lunghezza:media → accoglienza": {
+   "media": -0.204,
+   "n": 29
+  },
+  "ramo:conferma → accoglienza": {
+   "media": -0.207,
+   "n": 1
+  }
+ },
+ "linea": "gnomon 1.4.0 (in JavaScript, parità bit per bit col Python), avviato in 0 ms · 159 previsioni valutate · abilità rispetto al riferimento migliore: esito +0.23, eco +0.05, coinvolgimento -0.39, sorpresa +0.05, emozione +0.07 · ultimo turno: previsto eco 0.00 / reale 0.00, esito 0.57 / 1, emozione -0.02 / 0.00, accoglienza 1.00 (registro:conversazionale, lunghezza:breve, forma:affermazione) · stile: conversazionale ×1.00, naturale ×1.00, aforisma ×1.00, breve ×1.00, media ×1.00, lunga ×1.00, domanda ×1.00, affermazione ×1.00",
+ "dettaglio": [
+  {
+   "i": 0,
+   "q": "L'obiettivo è svelare il cerchio di mani intrecciate.",
+   "reazione": 0,
+   "risposta": "Non ho materiale pertinente per rispondere a questo.",
+   "ramo": "nomaterial",
+   "registro": "conversazionale",
+   "lunghezza": "breve",
+   "previsti": {
+    "esito": 0,
+    "eco": 0,
+    "coinvolgimento": 1.5,
+    "sorpresa": 1,
+    "emozione": 0
+   },
+   "osservato": null,
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 1,
+   "q": "Sì, esatto. La fauna è rappresentata da cervi, orsi, capre selvatiche, gru dal collo nero.",
+   "reazione": 1,
+   "risposta": "La fauna è rappresentata da cervi, orsi, capre selvatiche, gru dal collo nero.",
+   "ramo": "retrieved",
+   "registro": "naturale",
+   "lunghezza": "lunga",
+   "previsti": {
+    "esito": 0.02891357965422457,
+    "eco": 0,
+    "coinvolgimento": 1.5367950953875478,
+    "sorpresa": 1.0233255642053818,
+    "emozione": 0
+   },
+   "osservato": {
+    "reali": {
+     "esito": 1,
+     "eco": 0,
+     "coinvolgimento": 2.772588722239781,
+     "sorpresa": 1.8067338767572383,
+     "emozione": 0
+    },
+    "accoglienza": 1,
+    "registro": "conversazionale",
+    "vantaggio": 0
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 2,
+   "q": "No, non è vero. Nel loro reciproco amore i due giovani trovano finalmente una ragione di vita.",
+   "reazione": -1,
+   "risposta": "Che bella notizia, sono contenta per te! Raccontami di più.",
+   "ramo": "dialogo",
+   "registro": "naturale",
+   "lunghezza": "media",
+   "previsti": {
+    "esito": -0.014373922241367285,
+    "eco": 0,
+    "coinvolgimento": 1.5787916510637678,
+    "sorpresa": 1.035411242675795,
+    "emozione": 0.01823556370217257
+   },
+   "osservato": {
+    "reali": {
+     "esito": -1,
+     "eco": 0,
+     "coinvolgimento": 2.8903717578961645,
+     "sorpresa": 1.4826503193819571,
+     "emozione": 0.5001927642072931
+    },
+    "accoglienza": -0.8499421707378121,
+    "registro": "naturale",
+    "vantaggio": 0.4855432101728877
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 3,
+   "q": "Oggi, l'economia del paese è fortemente legata al turismo invernale.",
+   "reazione": 0,
+   "risposta": "L'economia si basa soprattutto sul turismo, invernale ed estivo.",
+   "ramo": "retrieved",
+   "registro": "naturale",
+   "lunghezza": "breve",
+   "previsti": {
+    "esito": -0.008079328211133475,
+    "eco": 0,
+    "coinvolgimento": 1.6289926212505306,
+    "sorpresa": 1.0533628347438522,
+    "emozione": 0.019975139623049563
+   },
+   "osservato": {
+    "reali": {
+     "esito": 0,
+     "eco": 0,
+     "coinvolgimento": 2.3978952727983707,
+     "sorpresa": 1.2287542089013368,
+     "emozione": 0
+    },
+    "accoglienza": -0.2,
+    "registro": "naturale",
+    "vantaggio": -0.007186961120683642
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 4,
+   "q": "Sì, esatto. Nel tentativo di scoprire la sua funzione, ha rimosso l'organo da un cane.",
+   "reazione": 1,
+   "risposta": "Nel tentativo di scoprire la sua funzione, ha rimosso l'organo da un cane.",
+   "ramo": "retrieved",
+   "registro": "naturale",
+   "lunghezza": "lunga",
+   "previsti": {
+    "esito": 0.02209656162559194,
+    "eco": 0,
+    "coinvolgimento": 1.671150866032541,
+    "sorpresa": 1.0535557164049771,
+    "emozione": 0.021064082159072683
+   },
+   "osservato": {
+    "reali": {
+     "esito": 1,
+     "eco": 0,
+     "coinvolgimento": 2.772588722239781,
+     "sorpresa": 1.1669380831807117,
+     "emozione": 0
+    },
+    "accoglienza": 1,
+    "registro": "naturale",
+    "vantaggio": -0.004039664105566776
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 5,
+   "q": "No, non è vero. Il castello, invece, è ormai diroccato.",
+   "reazione": -1,
+   "risposta": "Il castello, invece, è ormai diroccato.",
+   "ramo": "retrieved",
+   "registro": "naturale",
+   "lunghezza": "breve",
+   "previsti": {
+    "esito": -0.003680624520421458,
+    "eco": 0,
+    "coinvolgimento": 1.7061032797604099,
+    "sorpresa": 1.0491822327718086,
+    "emozione": 0.01715801865901911
+   },
+   "osservato": {
+    "reali": {
+     "esito": -1,
+     "eco": 0,
+     "coinvolgimento": 2.3978952727983707,
+     "sorpresa": 0.8821834015736697,
+     "emozione": 0
+    },
+    "accoglienza": -1,
+    "registro": "naturale",
+    "vantaggio": 0.11395171918720404
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 6,
+   "q": "Sì, esatto. Con l'aiuto degli altri e di altre campagne realizzate precedentemente.",
+   "reazione": 1,
+   "risposta": "Che bella notizia, sono contenta per te! Raccontami di più.",
+   "ramo": "dialogo",
+   "registro": "naturale",
+   "lunghezza": "media",
+   "previsti": {
+    "esito": 0.022780316494685916,
+    "eco": 0,
+    "coinvolgimento": 1.7082813464853237,
+    "sorpresa": 1.03897309574363,
+    "emozione": 0.03581176129030977
+   },
+   "osservato": {
+    "reali": {
+     "esito": 1,
+     "eco": 0,
+     "coinvolgimento": 2.5649493574615367,
+     "sorpresa": 1.0835107505147792,
+     "emozione": 0.5902049146162082
+    },
+    "accoglienza": 1,
+    "registro": "naturale",
+    "vantaggio": -0.0018403122602107524
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 7,
+   "q": "Essere una mosca cocchiera.",
+   "reazione": 0,
+   "risposta": "Non ho materiale pertinente per rispondere a questo.",
+   "ramo": "nomaterial",
+   "registro": "conversazionale",
+   "lunghezza": "breve",
+   "previsti": {
+    "esito": 0.04765960167272547,
+    "eco": 0,
+    "coinvolgimento": 1.7242513512123487,
+    "sorpresa": 1.0505400849254545,
+    "emozione": 0.03725160225201271
+   },
+   "osservato": {
+    "reali": {
+     "esito": 0,
+     "eco": 0,
+     "coinvolgimento": 1.6094379124341003,
+     "sorpresa": 1.0301493322988469,
+     "emozione": 0
+    },
+    "accoglienza": -0.2,
+    "registro": "naturale",
+    "vantaggio": 0.07194317508599037
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 8,
+   "q": "Sì, esatto. Gesù gli risponde con la parabola.",
+   "reazione": 1,
+   "risposta": "Non e' semplice rispondere con certezza a questo.",
+   "ramo": "stub",
+   "registro": "conversazionale",
+   "lunghezza": "breve",
+   "previsti": {
+    "esito": 0.09086931410235162,
+    "eco": 0,
+    "coinvolgimento": 1.7422666337614483,
+    "sorpresa": 1.04656913932398,
+    "emozione": 0.03507472362069423
+   },
+   "osservato": {
+    "reali": {
+     "esito": 1,
+     "eco": 0,
+     "coinvolgimento": 2.1972245773362196,
+     "sorpresa": 0.9882910506649877,
+     "emozione": 0
+    },
+    "accoglienza": 1,
+    "registro": "conversazionale",
+    "vantaggio": -0.04759877059220868
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 9,
+   "q": "Sì, esatto. Chiese di essere sollevata della sua posizione, ufficialmente a causa di motivi di salute.",
+   "reazione": 1,
+   "risposta": "Che bella notizia, sono contenta per te! Raccontami di più.",
+   "ramo": "dialogo",
+   "registro": "naturale",
+   "lunghezza": "media",
+   "previsti": {
+    "esito": 0.08324934087450682,
+    "eco": 0,
+    "coinvolgimento": 1.7530860610205639,
+    "sorpresa": 1.030283509842317,
+    "emozione": 0.05128670983079886
+   },
+   "osservato": {
+    "reali": {
+     "esito": 1,
+     "eco": 0,
+     "coinvolgimento": 2.833213344056216,
+     "sorpresa": 0.9004588397611818,
+     "emozione": 0.5902049146162082
+    },
+    "accoglienza": 1,
+    "registro": "conversazionale",
+    "vantaggio": -0.07956534294882417
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 10,
+   "q": "Sono tre le principali piante più diffuse sul suo territorio: noce, olivo e vite.",
+   "reazione": 0,
+   "risposta": "L'economia è prevalentemente agricola: le coltivazioni più diffuse sono cereali, vite, olivo.",
+   "ramo": "retrieved",
+   "registro": "naturale",
+   "lunghezza": "media",
+   "previsti": {
+    "esito": 0.09171202655664998,
+    "eco": 0,
+    "coinvolgimento": 1.819616057716916,
+    "sorpresa": 1.035683042026228,
+    "emozione": 0.05596031593702989
+   },
+   "osservato": {
+    "reali": {
+     "esito": 0,
+     "eco": 0,
+     "coinvolgimento": 2.70805020110221,
+     "sorpresa": 1.048033194752613,
+     "emozione": 0
+    },
+    "accoglienza": -0.2,
+    "registro": "naturale",
+    "vantaggio": 0.12504199622941325
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 11,
+   "q": "Il maschio e la femmina vivono insieme durante il periodo pre-riproduttivo.",
+   "reazione": 0,
+   "risposta": "Il maschio e la femmina rimangono colorati durante tutto l'anno.",
+   "ramo": "retrieved",
+   "registro": "naturale",
+   "lunghezza": "media",
+   "previsti": {
+    "esito": 0.08714871576712128,
+    "eco": 0,
+    "coinvolgimento": 1.8497035733986673,
+    "sorpresa": 1.0192586904902956,
+    "emozione": 0.05336231371610331
+   },
+   "osservato": {
+    "reali": {
+     "esito": 0,
+     "eco": 0,
+     "coinvolgimento": 2.4849066497880004,
+     "sorpresa": 0.6729523236396151,
+     "emozione": 0
+    },
+    "accoglienza": -0.2,
+    "registro": "naturale",
+    "vantaggio": 0.104143986721675
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 12,
+   "q": "Ma è stato rilasciato un nuovo sistema di simulazione virtuale.",
+   "reazione": 0,
+   "risposta": "Oggi, in alcuni campi, per risparmiare e ottimizzare sul lavoro si usa la simulazione virtuale.",
+   "ramo": "retrieved",
+   "registro": "naturale",
+   "lunghezza": "lunga",
+   "previsti": {
+    "esito": 0.0743780834508509,
+    "eco": 0,
+    "coinvolgimento": 1.870131681993202,
+    "sorpresa": 1.017924322215267,
+    "emozione": 0.05400361130808191
+   },
+   "osservato": {
+    "reali": {
+     "esito": 0,
+     "eco": 0,
+     "coinvolgimento": 2.3978952727983707,
+     "sorpresa": 0.9421766119810921,
+     "emozione": 0
+    },
+    "accoglienza": -0.2,
+    "registro": "naturale",
+    "vantaggio": 0.0927892784800757
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 13,
+   "q": "No, non è vero. Ci sono anche diversi quotidiani specializzati.",
+   "reazione": -1,
+   "risposta": "Ci sono anche diversi quotidiani specializzati.",
+   "ramo": "retrieved",
+   "registro": "naturale",
+   "lunghezza": "breve",
+   "previsti": {
+    "esito": 0.061417957292516666,
+    "eco": 0,
+    "coinvolgimento": 1.9021248328284512,
+    "sorpresa": 1.0069557888125702,
+    "emozione": 0.05333049952671063
+   },
+   "osservato": {
+    "reali": {
+     "esito": -1,
+     "eco": 0,
+     "coinvolgimento": 2.3978952727983707,
+     "sorpresa": 0.6975396628721566,
+     "emozione": 0
+    },
+    "accoglienza": -1,
+    "registro": "naturale",
+    "vantaggio": 0.08781095827457452
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 14,
+   "q": "Sì, esatto. Questo distacco blocca la telepatia con il branco abbandonato.",
+   "reazione": 1,
+   "risposta": "Mi dispiace che ti senta così. Ti va di raccontarmi cosa è successo?",
+   "ramo": "dialogo",
+   "registro": "naturale",
+   "lunghezza": "lunga",
+   "previsti": {
+    "esito": 0.05152340126685246,
+    "eco": 0,
+    "coinvolgimento": 1.8772297728037737,
+    "sorpresa": 0.9880926664912256,
+    "emozione": 0.02343391502666835
+   },
+   "osservato": {
+    "reali": {
+     "esito": 1,
+     "eco": 0,
+     "coinvolgimento": 2.4849066497880004,
+     "sorpresa": 0.6688145157751636,
+     "emozione": -0.5001927642072931
+    },
+    "accoglienza": 0.8499421707378121,
+    "registro": "naturale",
+    "vantaggio": -0.046214098276818605
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 15,
+   "q": "No, non è vero. Le fiere sono anche un catalizzatore di innovazioni.",
+   "reazione": -1,
+   "risposta": "Le fiere sono anche un catalizzatore di innovazioni.",
+   "ramo": "retrieved",
+   "registro": "naturale",
+   "lunghezza": "breve",
+   "previsti": {
+    "esito": 0.06696283672482746,
+    "eco": 0,
+    "coinvolgimento": 1.9444069644437971,
+    "sorpresa": 0.9773673297430893,
+    "emozione": 0.026585196596636818
+   },
+   "osservato": {
+    "reali": {
+     "esito": -1,
+     "eco": 0,
+     "coinvolgimento": 2.5649493574615367,
+     "sorpresa": 0.56897416641006,
+     "emozione": 0
+    },
+    "accoglienza": -1,
+    "registro": "naturale",
+    "vantaggio": 0.0813811565094309
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 16,
+   "q": "Sì, esatto. Le commende non le causarono danni.",
+   "reazione": 1,
+   "risposta": "Mi dispiace che ti senta così. Ti va di raccontarmi cosa è successo?",
+   "ramo": "dialogo",
+   "registro": "naturale",
+   "lunghezza": "lunga",
+   "previsti": {
+    "esito": 0.03659337580060367,
+    "eco": 0,
+    "coinvolgimento": 1.9107976666185027,
+    "sorpresa": 0.9654540519317688,
+    "emozione": 0.002545200323086541
+   },
+   "osservato": {
+    "reali": {
+     "esito": 1,
+     "eco": 0,
+     "coinvolgimento": 2.1972245773362196,
+     "sorpresa": 0.8679601477744837,
+     "emozione": -0.5001927642072931
+    },
+    "accoglienza": 0.8499421707378121,
+    "registro": "naturale",
+    "vantaggio": -0.0331852483042529
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 17,
+   "q": "No, non è vero. Questa poesia è qualcosa che non può esistere se non nella testa del poeta.",
+   "reazione": -1,
+   "risposta": "Questa poesia è qualcosa che non può esistere se non nella testa del poeta.",
+   "ramo": "retrieved",
+   "registro": "naturale",
+   "lunghezza": "lunga",
+   "previsti": {
+    "esito": 0.02063610839417106,
+    "eco": 0,
+    "coinvolgimento": 1.9798310167410484,
+    "sorpresa": 0.961760324220912,
+    "emozione": 0.005198607830741261
+   },
+   "osservato": {
+    "reali": {
+     "esito": -1,
+     "eco": 0,
+     "coinvolgimento": 2.9444389791664403,
+     "sorpresa": 0.756769353533939,
+     "emozione": 0
+    },
+    "accoglienza": -1,
+    "registro": "naturale",
+    "vantaggio": 0.07545331209969819
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 18,
+   "q": "No, non è vero. Harry si convincerà così a prendersi una felice vacanza con la moglie.",
+   "reazione": -1,
+   "risposta": "Che bella notizia, sono contenta per te! Raccontami di più.",
+   "ramo": "dialogo",
+   "registro": "naturale",
+   "lunghezza": "media",
+   "previsti": {
+    "esito": -0.019154848894426178,
+    "eco": 0,
+    "coinvolgimento": 1.9718407491508447,
+    "sorpresa": 0.94898597182629,
+    "emozione": 0.02090732814214111
+   },
+   "osservato": {
+    "reali": {
+     "esito": -1,
+     "eco": 0,
+     "coinvolgimento": 2.833213344056216,
+     "sorpresa": 0.66153548858622,
+     "emozione": 0.5902049146162082
+    },
+    "accoglienza": -0.8229385256151376,
+    "registro": "naturale",
+    "vantaggio": 0.04850547521467918
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 19,
+   "q": "Gli ufficiali tuttavia non gli credettero.",
+   "reazione": 0,
+   "risposta": "Non ho materiale pertinente per rispondere a questo.",
+   "ramo": "nomaterial",
+   "registro": "conversazionale",
+   "lunghezza": "breve",
+   "previsti": {
+    "esito": 0.056978342475423376,
+    "eco": 0,
+    "coinvolgimento": 1.980699806664367,
+    "sorpresa": 0.9640486328898692,
+    "emozione": 0.02605869714750259
+   },
+   "osservato": {
+    "reali": {
+     "esito": 0,
+     "eco": 0,
+     "coinvolgimento": 1.9459101490553132,
+     "sorpresa": 0.9707946857682799,
+     "emozione": 0
+    },
+    "accoglienza": -0.2,
+    "registro": "naturale",
+    "vantaggio": 0.01820035333056469
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 20,
+   "q": "Sì, esatto. Esiste anche una rara versione \"test pressing\" su label bianca.",
+   "reazione": 1,
+   "risposta": "Esiste anche una rara versione \"test pressing\" su label bianca.",
+   "ramo": "retrieved",
+   "registro": "naturale",
+   "lunghezza": "media",
+   "previsti": {
+    "esito": 0.03498904538167479,
+    "eco": 0,
+    "coinvolgimento": 2.0169616659650202,
+    "sorpresa": 0.9434208687595175,
+    "emozione": 0.02349257513456576
+   },
+   "osservato": {
+    "reali": {
+     "esito": 1,
+     "eco": 0,
+     "coinvolgimento": 2.5649493574615367,
+     "sorpresa": 0.7277541073457717,
+     "emozione": 0
+    },
+    "accoglienza": 1,
+    "registro": "conversazionale",
+    "vantaggio": 0.002173381764027482
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 21,
+   "q": "Ha avuto esperienze anche nel campo del teatro e della pittura.",
+   "reazione": 0,
+   "risposta": "Ha anche avuto alcune esperienze come dialoghista.",
+   "ramo": "retrieved",
+   "registro": "naturale",
+   "lunghezza": "breve",
+   "previsti": {
+    "esito": 0.06906904158976929,
+    "eco": 0,
+    "coinvolgimento": 2.050749883514823,
+    "sorpresa": 0.9420982390229791,
+    "emozione": 0.023183678190377175
+   },
+   "osservato": {
+    "reali": {
+     "esito": 0,
+     "eco": 0,
+     "coinvolgimento": 2.4849066497880004,
+     "sorpresa": 0.842014305815371,
+     "emozione": 0
+    },
+    "accoglienza": -0.2,
+    "registro": "naturale",
+    "vantaggio": 0.0325054773091626
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 22,
+   "q": "Sì, esatto. Una banda di irochesi venne reclutata come scout per la spedizione.",
+   "reazione": 1,
+   "risposta": "Una banda di irochesi venne reclutata come scout per la spedizione.",
+   "ramo": "retrieved",
+   "registro": "naturale",
+   "lunghezza": "media",
+   "previsti": {
+    "esito": 0.07118800024962936,
+    "eco": 0,
+    "coinvolgimento": 2.0578198494372484,
+    "sorpresa": 0.9246246784113059,
+    "emozione": 0.021440833609332677
+   },
+   "osservato": {
+    "reali": {
+     "esito": 1,
+     "eco": 0,
+     "coinvolgimento": 2.6390573296152584,
+     "sorpresa": 0.5521164348378323,
+     "emozione": 0
+    },
+    "accoglienza": 1,
+    "registro": "naturale",
+    "vantaggio": -0.013084526824163
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 23,
+   "q": "Questo tipo di legame può essere reversibile o irreversibile.",
+   "reazione": 0,
+   "risposta": "Il legame è considerato irreversibile.",
+   "ramo": "retrieved",
+   "registro": "naturale",
+   "lunghezza": "breve",
+   "previsti": {
+    "esito": 0.10834769606700093,
+    "eco": 0,
+    "coinvolgimento": 2.0858538790726504,
+    "sorpresa": 0.9167899286261663,
+    "emozione": 0.02132061831576779
+   },
+   "osservato": {
+    "reali": {
+     "esito": 0,
+     "eco": 0,
+     "coinvolgimento": 2.302585092994046,
+     "sorpresa": 0.716843030125534,
+     "emozione": 0
+    },
+    "accoglienza": -0.2,
+    "registro": "naturale",
+    "vantaggio": 0.0325878180570035
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 24,
+   "q": "Sì, esatto. La torre campanaria si alza in posizione arretrata sulla sinistra e unita alla chiesa.",
+   "reazione": 1,
+   "risposta": "La torre campanaria si alza sulla parte sinistra della struttura in posizione arretrata.",
+   "ramo": "retrieved",
+   "registro": "naturale",
+   "lunghezza": "lunga",
+   "previsti": {
+    "esito": 0.0778806145447908,
+    "eco": 0,
+    "coinvolgimento": 2.1042012934029986,
+    "sorpresa": 0.9117257734464067,
+    "emozione": 0.02579679346010929
+   },
+   "osservato": {
+    "reali": {
+     "esito": 1,
+     "eco": 0,
+     "coinvolgimento": 2.833213344056216,
+     "sorpresa": 0.8313174621165668,
+     "emozione": 0
+    },
+    "accoglienza": 1,
+    "registro": "naturale",
+    "vantaggio": -0.011043543270847389
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 25,
+   "q": "No, non è vero. Questi animali possedevano degli insoliti denti triangolari, simili a quelli delle balene fossili.",
+   "reazione": -1,
+   "risposta": "Questi animali possedevano degli insoliti denti triangolari, simili a quelli delle balene fossili.",
+   "ramo": "retrieved",
+   "registro": "naturale",
+   "lunghezza": "lunga",
+   "previsti": {
+    "esito": 0.029579339856037903,
+    "eco": 0,
+    "coinvolgimento": 2.140134074034438,
+    "sorpresa": 0.901700522699066,
+    "emozione": 0.025301064412097486
+   },
+   "osservato": {
+    "reali": {
+     "esito": -1,
+     "eco": 0,
+     "coinvolgimento": 2.8903717578961645,
+     "sorpresa": 0.6312522162318199,
+     "emozione": 0
+    },
+    "accoglienza": -1,
+    "registro": "naturale",
+    "vantaggio": 0.04439302606093798
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 26,
+   "q": "No, non è vero. Ha proseguito l'attività scrivendo altri libri di ufologia, misteri, fantascienza, avventura e guerra.",
+   "reazione": -1,
+   "risposta": "Mi dispiace che ti senta così. Ti va di raccontarmi cosa è successo?",
+   "ramo": "dialogo",
+   "registro": "naturale",
+   "lunghezza": "lunga",
+   "previsti": {
+    "esito": -0.04706797687490634,
+    "eco": 0,
+    "coinvolgimento": 2.1233291670777654,
+    "sorpresa": 0.8905862504697013,
+    "emozione": -0.004312984596491418
+   },
+   "osservato": {
+    "reali": {
+     "esito": -1,
+     "eco": 0,
+     "coinvolgimento": 2.8903717578961645,
+     "sorpresa": 0.5747090089784739,
+     "emozione": -0.5902049146162082
+    },
+    "accoglienza": -1,
+    "registro": "naturale",
+    "vantaggio": 0.04521033007198105
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 27,
+   "q": "No, non è vero. La produzione è oggi di tipo casalingo e riguarda pochissime famiglie dell'isola.",
+   "reazione": -1,
+   "risposta": "La produzione è oggi di tipo casalingo e riguarda pochissime famiglie dell'isola.",
+   "ramo": "retrieved",
+   "registro": "naturale",
+   "lunghezza": "media",
+   "previsti": {
+    "esito": -0.013287830302939115,
+    "eco": 0,
+    "coinvolgimento": 2.1786707444656916,
+    "sorpresa": 0.8834247144159697,
+    "emozione": -0.00549006602301062
+   },
+   "osservato": {
+    "reali": {
+     "esito": -1,
+     "eco": 0,
+     "coinvolgimento": 2.833213344056216,
+     "sorpresa": 0.6703099654732175,
+     "emozione": 0
+    },
+    "accoglienza": -1,
+    "registro": "naturale",
+    "vantaggio": 0.061995526898991626
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 28,
+   "q": "Il clima è continentale, con estati calde e umide e inverni freddi e nevosi.",
+   "reazione": 0,
+   "risposta": "Mi dispiace che ti senta così. Ti va di raccontarmi cosa è successo?",
+   "ramo": "dialogo",
+   "registro": "naturale",
+   "lunghezza": "lunga",
+   "previsti": {
+    "esito": -0.08997435026734452,
+    "eco": 0,
+    "coinvolgimento": 2.1673533043901463,
+    "sorpresa": 0.874718877738349,
+    "emozione": -0.021423322261428866
+   },
+   "osservato": {
+    "reali": {
+     "esito": 0,
+     "eco": 0,
+     "coinvolgimento": 2.70805020110221,
+     "sorpresa": 0.661304347339709,
+     "emozione": -0.5001927642072931
+    },
+    "accoglienza": -0.5001156585243758,
+    "registro": "naturale",
+    "vantaggio": 0.01187460336704896
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 29,
+   "q": "No, non è vero. Di origini povere non si conosce il nome del suo maestro.",
+   "reazione": -1,
+   "risposta": "Mi dispiace che ti senta così. Ti va di raccontarmi cosa è successo?",
+   "ramo": "dialogo",
+   "registro": "naturale",
+   "lunghezza": "lunga",
+   "previsti": {
+    "esito": -0.13110810713739887,
+    "eco": 0,
+    "coinvolgimento": 2.1938808352031787,
+    "sorpresa": 0.8671421508516747,
+    "emozione": -0.04316027525813858
+   },
+   "osservato": {
+    "reali": {
+     "esito": -1,
+     "eco": 0,
+     "coinvolgimento": 2.772588722239781,
+     "sorpresa": 0.7141824482729849,
+     "emozione": -0.5001927642072931
+    },
+    "accoglienza": -1,
+    "registro": "naturale",
+    "vantaggio": 0.06284431799081514
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 30,
+   "q": "No, non è vero. Egli compose soprattutto per orchestra e brani di musica da camera.",
+   "reazione": -1,
+   "risposta": "Questo mi sembra un punto rilevante.",
+   "ramo": "stub",
+   "registro": "conversazionale",
+   "lunghezza": "breve",
+   "previsti": {
+    "esito": 0.01768555702506898,
+    "eco": 0,
+    "coinvolgimento": 2.184062554345207,
+    "sorpresa": 0.8889713116902092,
+    "emozione": -0.030197549724939342
+   },
+   "osservato": {
+    "reali": {
+     "esito": -1,
+     "eco": 0,
+     "coinvolgimento": 2.772588722239781,
+     "sorpresa": 0.7658862394410284,
+     "emozione": 0
+    },
+    "accoglienza": -1,
+    "registro": "naturale",
+    "vantaggio": 0.06555405356869942
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 31,
+   "q": "Sì, esatto. Le funzioni periodiche più note sono le funzioni reali di variabile reale.",
+   "reazione": 1,
+   "risposta": "Le funzioni periodiche più note sono le funzioni reali di variabile reale.",
+   "ramo": "retrieved",
+   "registro": "naturale",
+   "lunghezza": "media",
+   "previsti": {
+    "esito": -0.0351113966230318,
+    "eco": 0,
+    "coinvolgimento": 2.236079718795898,
+    "sorpresa": 0.8600351917163698,
+    "emozione": -0.039568753942201836
+   },
+   "osservato": {
+    "reali": {
+     "esito": 1,
+     "eco": 0,
+     "coinvolgimento": 2.70805020110221,
+     "sorpresa": 0.5911366721747259,
+     "emozione": 0
+    },
+    "accoglienza": 1,
+    "registro": "conversazionale",
+    "vantaggio": 0.02550944517920123
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 32,
+   "q": "Gli ingredienti sono amalgamati in forma di piccole palle, che vengono quindi fritte.",
+   "reazione": 0,
+   "risposta": "Preferisco restare cauto su questo punto per ora.",
+   "ramo": "stub",
+   "registro": "conversazionale",
+   "lunghezza": "breve",
+   "previsti": {
+    "esito": 0.0631367836109608,
+    "eco": 0,
+    "coinvolgimento": 2.2140920785328615,
+    "sorpresa": 0.8750480341934033,
+    "emozione": -0.02685816986348241
+   },
+   "osservato": {
+    "reali": {
+     "esito": 0,
+     "eco": 0,
+     "coinvolgimento": 2.6390573296152584,
+     "sorpresa": 0.7657077684409487,
+     "emozione": 0
+    },
+    "accoglienza": -0.2,
+    "registro": "naturale",
+    "vantaggio": -0.0175556983115159
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 33,
+   "q": "Sì, esatto. È rimasta ancora in loco una capanna di legno.",
+   "reazione": 1,
+   "risposta": "Preferisco restare cauto su questo punto per ora.",
+   "ramo": "stub",
+   "registro": "conversazionale",
+   "lunghezza": "breve",
+   "previsti": {
+    "esito": 0.10535487010900335,
+    "eco": 0,
+    "coinvolgimento": 2.2183922089785613,
+    "sorpresa": 0.8758987199736478,
+    "emozione": -0.025256641391237344
+   },
+   "osservato": {
+    "reali": {
+     "esito": 1,
+     "eco": 0,
+     "coinvolgimento": 2.4849066497880004,
+     "sorpresa": 0.8551599910565356,
+     "emozione": 0
+    },
+    "accoglienza": 1,
+    "registro": "conversazionale",
+    "vantaggio": 0.03156839180548038
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 34,
+   "q": "Sì, esatto. Per tale motivo si iniziò a pensare alla costruzione di un secondo padiglione.",
+   "reazione": 1,
+   "risposta": "Questo mi sembra nuovo rispetto a prima.",
+   "ramo": "stub",
+   "registro": "conversazionale",
+   "lunghezza": "breve",
+   "previsti": {
+    "esito": 0.14441602480751495,
+    "eco": 0,
+    "coinvolgimento": 2.2399521306944115,
+    "sorpresa": 0.8674393370936492,
+    "emozione": -0.024168793693476565
+   },
+   "osservato": {
+    "reali": {
+     "esito": 1,
+     "eco": 0,
+     "coinvolgimento": 2.772588722239781,
+     "sorpresa": 0.6948052559045181,
+     "emozione": 0
+    },
+    "accoglienza": 1,
+    "registro": "conversazionale",
+    "vantaggio": 0.052677435054501676
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 35,
+   "q": "Sì, esatto. Inoltre, questi lavori sono stati eseguiti per sopportare il maggior flusso di viaggiatori.",
+   "reazione": 1,
+   "risposta": "Questo mi sembra un punto rilevante.",
+   "ramo": "stub",
+   "registro": "conversazionale",
+   "lunghezza": "breve",
+   "previsti": {
+    "esito": 0.18140757491537626,
+    "eco": 0,
+    "coinvolgimento": 2.2529379461756673,
+    "sorpresa": 0.8568681804317563,
+    "emozione": -0.022149646945694636
+   },
+   "osservato": {
+    "reali": {
+     "esito": 1,
+     "eco": 0,
+     "coinvolgimento": 2.772588722239781,
+     "sorpresa": 0.5585928403375171,
+     "emozione": 0
+    },
+    "accoglienza": 1,
+    "registro": "conversazionale",
+    "vantaggio": 0.04095801240375746
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 36,
+   "q": "Sì, esatto. La competenza spetta alla commissione tributaria.",
+   "reazione": 1,
+   "risposta": "E' una domanda che mi porta a un altro stato.",
+   "ramo": "stub",
+   "registro": "conversazionale",
+   "lunghezza": "media",
+   "previsti": {
+    "esito": 0.15145577607065336,
+    "eco": 0,
+    "coinvolgimento": 2.218748343699329,
+    "sorpresa": 0.8568808538760742,
+    "emozione": -0.02433895098407618
+   },
+   "osservato": {
+    "reali": {
+     "esito": 1,
+     "eco": 0,
+     "coinvolgimento": 2.1972245773362196,
+     "sorpresa": 0.7784762061899623,
+     "emozione": 0
+    },
+    "accoglienza": 1,
+    "registro": "conversazionale",
+    "vantaggio": 0.043828787457688145
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 37,
+   "q": "Istanbul divenne la sua seconda patria.",
+   "reazione": 0,
+   "risposta": "Non ho materiale pertinente per rispondere a questo.",
+   "ramo": "nomaterial",
+   "registro": "conversazionale",
+   "lunghezza": "breve",
+   "previsti": {
+    "esito": 0.21040278057120634,
+    "eco": 0,
+    "coinvolgimento": 2.226743470641715,
+    "sorpresa": 0.8542997305861527,
+    "emozione": -0.01968711357976111
+   },
+   "osservato": {
+    "reali": {
+     "esito": 0,
+     "eco": 0,
+     "coinvolgimento": 1.9459101490553132,
+     "sorpresa": 0.8172463267561746,
+     "emozione": 0
+    },
+    "accoglienza": -0.2,
+    "registro": "conversazionale",
+    "vantaggio": -0.02885288803532668
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 38,
+   "q": "Sì, esatto. Anfitrione conquistò la città e saputo quanto accaduto la uccise.",
+   "reazione": 1,
+   "risposta": "Mi dispiace che ti senta così. Ti va di raccontarmi cosa è successo?",
+   "ramo": "dialogo",
+   "registro": "naturale",
+   "lunghezza": "lunga",
+   "previsti": {
+    "esito": -0.021133705456819047,
+    "eco": 0,
+    "coinvolgimento": 2.2289771553736553,
+    "sorpresa": 0.8459646789957294,
+    "emozione": -0.04827889593951381
+   },
+   "osservato": {
+    "reali": {
+     "esito": 1,
+     "eco": 0,
+     "coinvolgimento": 2.5649493574615367,
+     "sorpresa": 0.8443640384066127,
+     "emozione": -0.5902049146162082
+    },
+    "accoglienza": 0.8229385256151376,
+    "registro": "conversazionale",
+    "vantaggio": 0.04270139028560316
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 39,
+   "q": "No, non è vero. Il distretto ha al suo interno cinque valli che si incontrano al suo centro.",
+   "reazione": -1,
+   "risposta": "Il distretto ha al suo interno cinque valli che si incontrano al suo centro.",
+   "ramo": "retrieved",
+   "registro": "naturale",
+   "lunghezza": "lunga",
+   "previsti": {
+    "esito": 0.02261113484373467,
+    "eco": 0,
+    "coinvolgimento": 2.292892746942245,
+    "sorpresa": 0.8399509772204958,
+    "emozione": -0.04493420979505121
+   },
+   "osservato": {
+    "reali": {
+     "esito": -1,
+     "eco": 0,
+     "coinvolgimento": 2.9444389791664403,
+     "sorpresa": 0.7917862957395846,
+     "emozione": 0
+    },
+    "accoglienza": -1,
+    "registro": "naturale",
+    "vantaggio": 0.07306685272840951
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 40,
+   "q": "No, non è vero. Al termine del rito la salma fu tumulata nello stesso edificio.",
+   "reazione": -1,
+   "risposta": "Al termine del rito la salma fu tumulata nello stesso edificio.",
+   "ramo": "retrieved",
+   "registro": "naturale",
+   "lunghezza": "media",
+   "previsti": {
+    "esito": 0.03397217379409098,
+    "eco": 0,
+    "coinvolgimento": 2.285079710480991,
+    "sorpresa": 0.848400489696272,
+    "emozione": -0.04662908519434158
+   },
+   "osservato": {
+    "reali": {
+     "esito": -1,
+     "eco": 0,
+     "coinvolgimento": 2.772588722239781,
+     "sorpresa": 0.9146827612795855,
+     "emozione": 0
+    },
+    "accoglienza": -1,
+    "registro": "naturale",
+    "vantaggio": 0.03556943257813261
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 41,
+   "q": "Viene quindi emanato un verdetto di colpevolezza.",
+   "reazione": 0,
+   "risposta": "Non ho materiale pertinente per rispondere a questo.",
+   "ramo": "nomaterial",
+   "registro": "conversazionale",
+   "lunghezza": "breve",
+   "previsti": {
+    "esito": 0.18153927177005988,
+    "eco": 0,
+    "coinvolgimento": 2.2445473120285495,
+    "sorpresa": 0.8611728703217113,
+    "emozione": -0.039141347012435955
+   },
+   "osservato": {
+    "reali": {
+     "esito": 0,
+     "eco": 0,
+     "coinvolgimento": 2.0794415416798357,
+     "sorpresa": 0.8367793484008722,
+     "emozione": 0
+    },
+    "accoglienza": -0.2,
+    "registro": "naturale",
+    "vantaggio": -0.001361086897045491
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 42,
+   "q": "Sì, esatto. La squadra ottenne il quindicesimo posto.",
+   "reazione": 1,
+   "risposta": "La squadra ottenne il quindicesimo posto.",
+   "ramo": "retrieved",
+   "registro": "naturale",
+   "lunghezza": "breve",
+   "previsti": {
+    "esito": 0.13376899004006884,
+    "eco": 0,
+    "coinvolgimento": 2.2879331492374857,
+    "sorpresa": 0.8506525529884428,
+    "emozione": -0.04089738955639519
+   },
+   "osservato": {
+    "reali": {
+     "esito": 1,
+     "eco": 0,
+     "coinvolgimento": 2.1972245773362196,
+     "sorpresa": 0.8028206769528874,
+     "emozione": 0
+    },
+    "accoglienza": 1,
+    "registro": "conversazionale",
+    "vantaggio": 0.09076963588502995
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 43,
+   "q": "Sì, esatto. Il mobile imbottito resta una delle vocazioni dell'area.",
+   "reazione": 1,
+   "risposta": "Il mobile imbottito resta una delle vocazioni dell'area.",
+   "ramo": "retrieved",
+   "registro": "naturale",
+   "lunghezza": "breve",
+   "previsti": {
+    "esito": 0.17307340414082606,
+    "eco": 0,
+    "coinvolgimento": 2.29131002043386,
+    "sorpresa": 0.8545688148337545,
+    "emozione": -0.03932841220823886
+   },
+   "osservato": {
+    "reali": {
+     "esito": 1,
+     "eco": 0,
+     "coinvolgimento": 2.3978952727983707,
+     "sorpresa": 0.9239102789254616,
+     "emozione": 0
+    },
+    "accoglienza": 1,
+    "registro": "naturale",
+    "vantaggio": 0.05125949502003441
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 44,
+   "q": "Sì, esatto. L'uso della prospettiva è molto libero.",
+   "reazione": 1,
+   "risposta": "Che bella notizia, sono contenta per te! Raccontami di più.",
+   "ramo": "dialogo",
+   "registro": "naturale",
+   "lunghezza": "media",
+   "previsti": {
+    "esito": 0.051352717115726025,
+    "eco": 0,
+    "coinvolgimento": 2.1976765543058776,
+    "sorpresa": 0.8591930130787675,
+    "emozione": -0.021569692410663307
+   },
+   "osservato": {
+    "reali": {
+     "esito": 1,
+     "eco": 0,
+     "coinvolgimento": 2.1972245773362196,
+     "sorpresa": 0.6594450338009609,
+     "emozione": 0.5001927642072931
+    },
+    "accoglienza": 1,
+    "registro": "naturale",
+    "vantaggio": 0.05528670207041303
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 45,
+   "q": "Con queste ultime raccomandazioni la visione scomparve.",
+   "reazione": 0,
+   "risposta": "Non ho materiale pertinente per rispondere a questo.",
+   "ramo": "nomaterial",
+   "registro": "conversazionale",
+   "lunghezza": "breve",
+   "previsti": {
+    "esito": 0.2809581922347311,
+    "eco": 0,
+    "coinvolgimento": 2.223597848767417,
+    "sorpresa": 0.8583225322068688,
+    "emozione": -0.013004112380662186
+   },
+   "osservato": {
+    "reali": {
+     "esito": 0,
+     "eco": 0,
+     "coinvolgimento": 2.0794415416798357,
+     "sorpresa": 0.8040448443793666,
+     "emozione": 0
+    },
+    "accoglienza": -0.2,
+    "registro": "naturale",
+    "vantaggio": 0.021198641442136987
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 46,
+   "q": "Sì, esatto. Nei suoi scritti fu particolarmente attenta a temi spirituali.",
+   "reazione": 1,
+   "risposta": "Non e' semplice rispondere con certezza a questo.",
+   "ramo": "stub",
+   "registro": "conversazionale",
+   "lunghezza": "breve",
+   "previsti": {
+    "esito": 0.3119870267268882,
+    "eco": 0,
+    "coinvolgimento": 2.229993770552481,
+    "sorpresa": 0.8572621643132413,
+    "emozione": -0.012192232677067896
+   },
+   "osservato": {
+    "reali": {
+     "esito": 1,
+     "eco": 0,
+     "coinvolgimento": 2.4849066497880004,
+     "sorpresa": 0.8022404490682568,
+     "emozione": 0
+    },
+    "accoglienza": 1,
+    "registro": "conversazionale",
+    "vantaggio": 0.07797909611736553
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 47,
+   "q": "Sì, esatto. Abile con entrambi i piedi e di testa, sapeva fare salti e acrobazie spettacolari.",
+   "reazione": 1,
+   "risposta": "Abile con entrambi i piedi e di testa, sapeva fare salti e acrobazie spettacolari.",
+   "ramo": "retrieved",
+   "registro": "naturale",
+   "lunghezza": "lunga",
+   "previsti": {
+    "esito": 0.10997069783742969,
+    "eco": 0,
+    "coinvolgimento": 2.294909439466821,
+    "sorpresa": 0.835863257955408,
+    "emozione": -0.013794851100806593
+   },
+   "osservato": {
+    "reali": {
+     "esito": 1,
+     "eco": 0,
+     "coinvolgimento": 2.833213344056216,
+     "sorpresa": 0.6537096149656382,
+     "emozione": 0
+    },
+    "accoglienza": 1,
+    "registro": "conversazionale",
+    "vantaggio": 0.09349351336344414
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 48,
+   "q": "No, non è vero. Durante la riproduzione i maschi si esibiscono in voli di pattugliamento.",
+   "reazione": -1,
+   "risposta": "Durante la riproduzione i maschi si esibiscono in voli di pattugliamento.",
+   "ramo": "retrieved",
+   "registro": "naturale",
+   "lunghezza": "media",
+   "previsti": {
+    "esito": 0.12195064891160522,
+    "eco": 0,
+    "coinvolgimento": 2.278308765406949,
+    "sorpresa": 0.8381162917345785,
+    "emozione": -0.0163471024149986
+   },
+   "osservato": {
+    "reali": {
+     "esito": -1,
+     "eco": 0,
+     "coinvolgimento": 2.772588722239781,
+     "sorpresa": 0.7486605052976911,
+     "emozione": 0
+    },
+    "accoglienza": -1,
+    "registro": "naturale",
+    "vantaggio": 0.03876465108128513
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 49,
+   "q": "Possiede una scuola calcio.",
+   "reazione": 0,
+   "risposta": "Acerno possiede due squadre di calcio.",
+   "ramo": "retrieved",
+   "registro": "naturale",
+   "lunghezza": "breve",
+   "previsti": {
+    "esito": 0.20929772203203584,
+    "eco": 0,
+    "coinvolgimento": 2.279761293057753,
+    "sorpresa": 0.8428544665626359,
+    "emozione": -0.011692322509517822
+   },
+   "osservato": {
+    "reali": {
+     "esito": 0,
+     "eco": 0,
+     "coinvolgimento": 1.6094379124341003,
+     "sorpresa": 0.9859595608208006,
+     "emozione": 0
+    },
+    "accoglienza": -0.2,
+    "registro": "naturale",
+    "vantaggio": 0.0015246755441973917
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 50,
+   "q": "Sì, esatto. Per la maggior parte della sua vita fu cieca.",
+   "reazione": 1,
+   "risposta": "Per la maggior parte della sua vita fu cieca.",
+   "ramo": "retrieved",
+   "registro": "naturale",
+   "lunghezza": "breve",
+   "previsti": {
+    "esito": 0.24304259891477892,
+    "eco": 0,
+    "coinvolgimento": 2.2827618456681837,
+    "sorpresa": 0.8383889962910497,
+    "emozione": -0.010830907824688181
+   },
+   "osservato": {
+    "reali": {
+     "esito": 1,
+     "eco": 0,
+     "coinvolgimento": 2.4849066497880004,
+     "sorpresa": 0.697397335655236,
+     "emozione": 0
+    },
+    "accoglienza": 1,
+    "registro": "naturale",
+    "vantaggio": 0.02652386101601789
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 51,
+   "q": "Sì, esatto. Sin da giovane si occupa di politica.",
+   "reazione": 1,
+   "risposta": "Sin da giovane si occupa di politica.",
+   "ramo": "retrieved",
+   "registro": "naturale",
+   "lunghezza": "breve",
+   "previsti": {
+    "esito": 0.27471759328944295,
+    "eco": 0,
+    "coinvolgimento": 2.2752367495589114,
+    "sorpresa": 0.8354859349822634,
+    "emozione": -0.009835645918969873
+   },
+   "osservato": {
+    "reali": {
+     "esito": 1,
+     "eco": 0,
+     "coinvolgimento": 2.302585092994046,
+     "sorpresa": 0.7104771294731957,
+     "emozione": 0
+    },
+    "accoglienza": 1,
+    "registro": "naturale",
+    "vantaggio": 0.012146299457389431
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 52,
+   "q": "Sì, esatto. Tutto in lei rivelava un’ansia contenuta e spasmodica.",
+   "reazione": 1,
+   "risposta": "Mi dispiace che ti senta così. Ti va di raccontarmi cosa è successo?",
+   "ramo": "dialogo",
+   "registro": "naturale",
+   "lunghezza": "lunga",
+   "previsti": {
+    "esito": 0.025553582714024248,
+    "eco": 0,
+    "coinvolgimento": 2.2253155843245165,
+    "sorpresa": 0.8420076947121888,
+    "emozione": -0.030635444662332034
+   },
+   "osservato": {
+    "reali": {
+     "esito": 1,
+     "eco": 0,
+     "coinvolgimento": 2.3978952727983707,
+     "sorpresa": 0.736474729337343,
+     "emozione": -0.5001927642072931
+    },
+    "accoglienza": 0.8499421707378121,
+    "registro": "naturale",
+    "vantaggio": 0.012358796644721504
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 53,
+   "q": "No, non è vero. Si tratta di un album strumentale.",
+   "reazione": -1,
+   "risposta": "Si tratta di un album strumentale pubblicato in maniera indipendente.",
+   "ramo": "retrieved",
+   "registro": "naturale",
+   "lunghezza": "media",
+   "previsti": {
+    "esito": 0.16654420043367305,
+    "eco": 0,
+    "coinvolgimento": 2.2312217293507963,
+    "sorpresa": 0.8372634920587613,
+    "emozione": -0.030636908204306656
+   },
+   "osservato": {
+    "reali": {
+     "esito": -1,
+     "eco": 0,
+     "coinvolgimento": 2.3978952727983707,
+     "sorpresa": 0.7071544199171228,
+     "emozione": 0
+    },
+    "accoglienza": -1,
+    "registro": "naturale",
+    "vantaggio": 0.11222320864298785
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 54,
+   "q": "I due si baciano con una certa passione prima che il ragazzo si imbarchi.",
+   "reazione": 0,
+   "risposta": "Che bella notizia, sono contenta per te! Raccontami di più.",
+   "ramo": "dialogo",
+   "registro": "naturale",
+   "lunghezza": "media",
+   "previsti": {
+    "esito": 0.06868943902821226,
+    "eco": 0,
+    "coinvolgimento": 2.187571895439206,
+    "sorpresa": 0.8483994943251227,
+    "emozione": -0.006982307905051579
+   },
+   "osservato": {
+    "reali": {
+     "esito": 0,
+     "eco": 0,
+     "coinvolgimento": 2.70805020110221,
+     "sorpresa": 0.7947279722370549,
+     "emozione": 0.5902049146162082
+    },
+    "accoglienza": 0.15412294876972488,
+    "registro": "naturale",
+    "vantaggio": 0.026102899783163477
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 55,
+   "q": "Un sistema monetario basato sulla riduzione delle emissioni è differente dai crediti di emissione.",
+   "reazione": 0,
+   "risposta": "I crediti verranno riconosciuti in base alla riduzione di emissione ottenuta dai progetti.",
+   "ramo": "retrieved",
+   "registro": "naturale",
+   "lunghezza": "lunga",
+   "previsti": {
+    "esito": 0.08924926032984887,
+    "eco": 0,
+    "coinvolgimento": 2.294701984086342,
+    "sorpresa": 0.8273373736549631,
+    "emozione": -0.0032169787370244915
+   },
+   "osservato": {
+    "reali": {
+     "esito": 0,
+     "eco": 0,
+     "coinvolgimento": 2.70805020110221,
+     "sorpresa": 0.7325285588593348,
+     "emozione": 0
+    },
+    "accoglienza": -0.2,
+    "registro": "naturale",
+    "vantaggio": 0.05940528048589387
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 56,
+   "q": "No, non è vero. Non avreste mai commesso un atto tanto selvaggiamente inutile, voi due.",
+   "reazione": -1,
+   "risposta": "Mi dispiace che ti senta così. Ti va di raccontarmi cosa è successo?",
+   "ramo": "dialogo",
+   "registro": "naturale",
+   "lunghezza": "lunga",
+   "previsti": {
+    "esito": -0.07783587227026109,
+    "eco": 0,
+    "coinvolgimento": 2.246584640352236,
+    "sorpresa": 0.8337751822124315,
+    "emozione": -0.026467006123893033
+   },
+   "osservato": {
+    "reali": {
+     "esito": -1,
+     "eco": 0,
+     "coinvolgimento": 2.772588722239781,
+     "sorpresa": 0.6623559440821333,
+     "emozione": -0.5001927642072931
+    },
+    "accoglienza": -1,
+    "registro": "naturale",
+    "vantaggio": 0.04912536983507554
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 57,
+   "q": "No, non è vero. Entrambe sono state pubblicate in edizione standard ed in versione speciale nello stesso giorno.",
+   "reazione": -1,
+   "risposta": "Oltre alla standard, due versioni alternative del gioco sono state pubblicate.",
+   "ramo": "retrieved",
+   "registro": "naturale",
+   "lunghezza": "media",
+   "previsti": {
+    "esito": 0.08591695267191501,
+    "eco": 0,
+    "coinvolgimento": 2.289517308514742,
+    "sorpresa": 0.8279124563843211,
+    "emozione": -0.01971485506998841
+   },
+   "osservato": {
+    "reali": {
+     "esito": -1,
+     "eco": 0,
+     "coinvolgimento": 2.9444389791664403,
+     "sorpresa": 0.7358368290155286,
+     "emozione": 0
+    },
+    "accoglienza": -1,
+    "registro": "naturale",
+    "vantaggio": 0.10141793613513056
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 58,
+   "q": "Folto gruppo di pesci di medie dimensioni, solitamente vegetariani.",
+   "reazione": 0,
+   "risposta": "Non ho materiale pertinente per rispondere a questo.",
+   "ramo": "nomaterial",
+   "registro": "conversazionale",
+   "lunghezza": "breve",
+   "previsti": {
+    "esito": 0.28463673790325744,
+    "eco": 0,
+    "coinvolgimento": 2.2525346050199455,
+    "sorpresa": 0.8347318828291861,
+    "emozione": -0.019531132941840817
+   },
+   "osservato": {
+    "reali": {
+     "esito": 0,
+     "eco": 0,
+     "coinvolgimento": 2.302585092994046,
+     "sorpresa": 0.6740481967444424,
+     "emozione": 0
+    },
+    "accoglienza": -0.2,
+    "registro": "naturale",
+    "vantaggio": 0.019541523664042493
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 59,
+   "q": "Sì, esatto. A causa di questo rischio in ambito alpinistico l'uso del bulino è estremamente ridotto.",
+   "reazione": 1,
+   "risposta": "Mi dispiace che ti senta così. Ti va di raccontarmi cosa è successo?",
+   "ramo": "dialogo",
+   "registro": "naturale",
+   "lunghezza": "lunga",
+   "previsti": {
+    "esito": -0.10374999215644562,
+    "eco": 0,
+    "coinvolgimento": 2.2929602148551402,
+    "sorpresa": 0.8200077137460187,
+    "emozione": -0.0367139240776712
+   },
+   "osservato": {
+    "reali": {
+     "esito": 1,
+     "eco": 0,
+     "coinvolgimento": 2.833213344056216,
+     "sorpresa": 0.6770125442496162,
+     "emozione": -0.5001927642072931
+    },
+    "accoglienza": 0.8499421707378121,
+    "registro": "conversazionale",
+    "vantaggio": 0.06419336895162875
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 60,
+   "q": "No, non è vero. Io sono venuto al mondo per essere calpestato dagli uomini!",
+   "reazione": -1,
+   "risposta": "Io sono venuto al mondo per essere calpestato dagli uomini!",
+   "ramo": "retrieved",
+   "registro": "naturale",
+   "lunghezza": "media",
+   "previsti": {
+    "esito": 0.07925562102252391,
+    "eco": 0,
+    "coinvolgimento": 2.316836381303335,
+    "sorpresa": 0.815554135670943,
+    "emozione": -0.0334348857039107
+   },
+   "osservato": {
+    "reali": {
+     "esito": -1,
+     "eco": 0,
+     "coinvolgimento": 2.70805020110221,
+     "sorpresa": 0.8015137842428876,
+     "emozione": 0
+    },
+    "accoglienza": -1,
+    "registro": "naturale",
+    "vantaggio": 0.16124999607822282
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 61,
+   "q": "Un buon letargo invernale porterà alla pianta una abbondante fioritura a fine primavera.",
+   "reazione": 0,
+   "risposta": "Che bella notizia, sono contenta per te! Raccontami di più.",
+   "ramo": "dialogo",
+   "registro": "naturale",
+   "lunghezza": "media",
+   "previsti": {
+    "esito": -0.020952395041228318,
+    "eco": 0,
+    "coinvolgimento": 2.283049623717617,
+    "sorpresa": 0.8216306410872664,
+    "emozione": -0.011633926840253028
+   },
+   "osservato": {
+    "reali": {
+     "esito": 0,
+     "eco": 0,
+     "coinvolgimento": 2.6390573296152584,
+     "sorpresa": 0.7197606288030877,
+     "emozione": 0.5001927642072931
+    },
+    "accoglienza": 0.10011565852437582,
+    "registro": "naturale",
+    "vantaggio": 0.054122189488738044
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 62,
+   "q": "Per proteggerlo, portava con sé una pistola.",
+   "reazione": 0,
+   "risposta": "Non ho materiale pertinente per rispondere a questo.",
+   "ramo": "nomaterial",
+   "registro": "conversazionale",
+   "lunghezza": "breve",
+   "previsti": {
+    "esito": 0.2964246882206139,
+    "eco": 0,
+    "coinvolgimento": 2.3096135228617074,
+    "sorpresa": 0.8209085611996446,
+    "emozione": -0.023118713479566278
+   },
+   "osservato": {
+    "reali": {
+     "esito": 0,
+     "eco": 0,
+     "coinvolgimento": 2.0794415416798357,
+     "sorpresa": 0.8474710717731675,
+     "emozione": 0
+    },
+    "accoglienza": -0.2,
+    "registro": "naturale",
+    "vantaggio": 0.09889880247938584
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 63,
+   "q": "Sì, esatto. I piccoli si presentano completamente verdi a eccezione di una macchia gialla sulla fronte.",
+   "reazione": 1,
+   "risposta": "Questo mi porta verso uno stato piu' stabile.",
+   "ramo": "stub",
+   "registro": "conversazionale",
+   "lunghezza": "breve",
+   "previsti": {
+    "esito": 0.3280789567503148,
+    "eco": 0,
+    "coinvolgimento": 2.341562563326234,
+    "sorpresa": 0.8153946221661681,
+    "emozione": -0.022264340515804337
+   },
+   "osservato": {
+    "reali": {
+     "esito": 1,
+     "eco": 0,
+     "coinvolgimento": 2.833213344056216,
+     "sorpresa": 0.7365246293031562,
+     "emozione": 0
+    },
+    "accoglienza": 1,
+    "registro": "conversazionale",
+    "vantaggio": 0.023212344110306926
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 64,
+   "q": "Sì, esatto. Dopo sembra che si sia dedicato all'insegnamento del violino.",
+   "reazione": 1,
+   "risposta": "Dopo sembra che si sia dedicato all'insegnamento del violino.",
+   "ramo": "retrieved",
+   "registro": "naturale",
+   "lunghezza": "breve",
+   "previsti": {
+    "esito": 0.24674644795883677,
+    "eco": 0,
+    "coinvolgimento": 2.416257982716089,
+    "sorpresa": 0.797967209465652,
+    "emozione": -0.018348411062822603
+   },
+   "osservato": {
+    "reali": {
+     "esito": 1,
+     "eco": 0,
+     "coinvolgimento": 2.4849066497880004,
+     "sorpresa": 0.8544767925595074,
+     "emozione": 0
+    },
+    "accoglienza": 1,
+    "registro": "conversazionale",
+    "vantaggio": 0.03903947837515742
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 65,
+   "q": "Sì, esatto. Di essa rimangono oggi solo rovine.",
+   "reazione": 1,
+   "risposta": "Mi dispiace che ti senta così. Ti va di raccontarmi cosa è successo?",
+   "ramo": "dialogo",
+   "registro": "naturale",
+   "lunghezza": "lunga",
+   "previsti": {
+    "esito": -0.08271010338176646,
+    "eco": 0,
+    "coinvolgimento": 2.348845127495587,
+    "sorpresa": 0.8120536132435435,
+    "emozione": -0.03291330363533845
+   },
+   "osservato": {
+    "reali": {
+     "esito": 1,
+     "eco": 0,
+     "coinvolgimento": 2.1972245773362196,
+     "sorpresa": 0.8510520597181487,
+     "emozione": -0.5001927642072931
+    },
+    "accoglienza": 0.8499421707378121,
+    "registro": "naturale",
+    "vantaggio": -0.01725177602058159
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 66,
+   "q": "No, non è vero. Rimase presto orfana del padre, impiegato, che lasciò la famiglia in precarie condizioni economiche.",
+   "reazione": -1,
+   "risposta": "Mi sembra di riconoscere qualcosa di gia' detto.",
+   "ramo": "stub",
+   "registro": "conversazionale",
+   "lunghezza": "breve",
+   "previsti": {
+    "esito": 0.36026468921549337,
+    "eco": 0,
+    "coinvolgimento": 2.3421030419644393,
+    "sorpresa": 0.8147271970289321,
+    "emozione": -0.03836445735493486
+   },
+   "osservato": {
+    "reali": {
+     "esito": -1,
+     "eco": 0,
+     "coinvolgimento": 2.9444389791664403,
+     "sorpresa": 0.5060762286040482,
+     "emozione": 0
+    },
+    "accoglienza": -1,
+    "registro": "naturale",
+    "vantaggio": 0.18198005169088322
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 67,
+   "q": "Sì, esatto. Un marito usa lo zio malato per i suoi maneggi.",
+   "reazione": 1,
+   "risposta": "Mi dispiace che ti senta così. Ti va di raccontarmi cosa è successo?",
+   "ramo": "dialogo",
+   "registro": "naturale",
+   "lunghezza": "lunga",
+   "previsti": {
+    "esito": -0.10809256622164894,
+    "eco": 0,
+    "coinvolgimento": 2.3819881778867393,
+    "sorpresa": 0.8020206707563291,
+    "emozione": -0.04378501150583042
+   },
+   "osservato": {
+    "reali": {
+     "esito": 1,
+     "eco": 0,
+     "coinvolgimento": 2.5649493574615367,
+     "sorpresa": 0.9826338508634072,
+     "emozione": -0.5001927642072931
+    },
+    "accoglienza": 0.8499421707378121,
+    "registro": "conversazionale",
+    "vantaggio": 0.07075734460774669
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 68,
+   "q": "No, non è vero. Umorismo fino al sarcasmo.",
+   "reazione": -1,
+   "risposta": "Vorrei restare su questo punto ancora un momento.",
+   "ramo": "stub",
+   "registro": "conversazionale",
+   "lunghezza": "breve",
+   "previsti": {
+    "esito": 0.37171587209900225,
+    "eco": 0,
+    "coinvolgimento": 2.369004849906752,
+    "sorpresa": 0.8173667555990641,
+    "emozione": -0.058572333610149296
+   },
+   "osservato": {
+    "reali": {
+     "esito": -1,
+     "eco": 0,
+     "coinvolgimento": 2.1972245773362196,
+     "sorpresa": 0.829299645672171,
+     "emozione": 0
+    },
+    "accoglienza": -1,
+    "registro": "naturale",
+    "vantaggio": 0.1634212831108245
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 69,
+   "q": "Sì, esatto. Huawei disse che avrebbe provveduto a un \"servizio di aggiornamento più conveniente\".",
+   "reazione": 1,
+   "risposta": "Huawei disse che avrebbe provveduto a un \"servizio di aggiornamento più conveniente\".",
+   "ramo": "retrieved",
+   "registro": "naturale",
+   "lunghezza": "media",
+   "previsti": {
+    "esito": 0.14420111000406916,
+    "eco": 0,
+    "coinvolgimento": 2.4086424645535116,
+    "sorpresa": 0.79760802922238,
+    "emozione": -0.03864229463524069
+   },
+   "osservato": {
+    "reali": {
+     "esito": 1,
+     "eco": 0,
+     "coinvolgimento": 2.70805020110221,
+     "sorpresa": 0.7476575200516673,
+     "emozione": 0
+    },
+    "accoglienza": 1,
+    "registro": "conversazionale",
+    "vantaggio": 0.10773293604950113
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 70,
+   "q": "Il sapore risulta più o meno aromatizzato a seconda della miscela di tali aromi.",
+   "reazione": 0,
+   "risposta": "Preferisco restare cauto su questo punto per ora.",
+   "ramo": "stub",
+   "registro": "conversazionale",
+   "lunghezza": "breve",
+   "previsti": {
+    "esito": 0.39786325351099333,
+    "eco": 0,
+    "coinvolgimento": 2.3997631054875086,
+    "sorpresa": 0.8099409427797203,
+    "emozione": -0.05493664931189542
+   },
+   "osservato": {
+    "reali": {
+     "esito": 0,
+     "eco": 0,
+     "coinvolgimento": 2.70805020110221,
+     "sorpresa": 0.7211461886740409,
+     "emozione": 0
+    },
+    "accoglienza": -0.2,
+    "registro": "naturale",
+    "vantaggio": 0.021649444997965422
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 71,
+   "q": "Sì, esatto. Sono sufficientemente forte.",
+   "reazione": 1,
+   "risposta": "Non ho ancora una risposta chiara per questo.",
+   "ramo": "stub",
+   "registro": "conversazionale",
+   "lunghezza": "breve",
+   "previsti": {
+    "esito": 0.42480924151345717,
+    "eco": 0,
+    "coinvolgimento": 2.383996899632007,
+    "sorpresa": 0.8016511142346558,
+    "emozione": -0.05347144660990662
+   },
+   "osservato": {
+    "reali": {
+     "esito": 1,
+     "eco": 0,
+     "coinvolgimento": 1.791759469228055,
+     "sorpresa": 0.6881352252457139,
+     "emozione": 0
+    },
+    "accoglienza": 1,
+    "registro": "conversazionale",
+    "vantaggio": 0.1208066267554967
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 72,
+   "q": "Sì, esatto. Il siluro, di cui si è accennato, era a prua, integrato con la struttura.",
+   "reazione": 1,
+   "risposta": "Il siluro, di cui si è accennato, era a prua, integrato con la struttura.",
+   "ramo": "retrieved",
+   "registro": "naturale",
+   "lunghezza": "lunga",
+   "previsti": {
+    "esito": 0.08693546045583564,
+    "eco": 0,
+    "coinvolgimento": 2.4655837882110623,
+    "sorpresa": 0.7738630269199125,
+    "emozione": -0.0413909440082071
+   },
+   "osservato": {
+    "reali": {
+     "esito": 1,
+     "eco": 0,
+     "coinvolgimento": 2.833213344056216,
+     "sorpresa": 0.6634611204905881,
+     "emozione": 0
+    },
+    "accoglienza": 1,
+    "registro": "conversazionale",
+    "vantaggio": 0.10302962075672861
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 73,
+   "q": "No, non è vero. Era perciò un semidio ma a quanto pare ben presto divenne un vero dio.",
+   "reazione": -1,
+   "risposta": "Era perciò un semidio ma a quanto pare ben presto divenne un vero dio.",
+   "ramo": "retrieved",
+   "registro": "naturale",
+   "lunghezza": "lunga",
+   "previsti": {
+    "esito": 0.03949801155881205,
+    "eco": 0,
+    "coinvolgimento": 2.4896998630134934,
+    "sorpresa": 0.7735627631827979,
+    "emozione": -0.03980441985136882
+   },
+   "osservato": {
+    "reali": {
+     "esito": -1,
+     "eco": 0,
+     "coinvolgimento": 2.9444389791664403,
+     "sorpresa": 0.808133092183347,
+     "emozione": 0
+    },
+    "accoglienza": -1,
+    "registro": "naturale",
+    "vantaggio": 0.09715726977208217
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 74,
+   "q": "No, non è vero. La si può considerare una religione fondata sulle opere.",
+   "reazione": -1,
+   "risposta": "La si può considerare una religione fondata sulle opere.",
+   "ramo": "retrieved",
+   "registro": "naturale",
+   "lunghezza": "breve",
+   "previsti": {
+    "esito": 0.23619234380869675,
+    "eco": 0.0048116704090590354,
+    "coinvolgimento": 2.4916126108641325,
+    "sorpresa": 0.7707444125725884,
+    "emozione": -0.045772192393212494
+   },
+   "osservato": {
+    "reali": {
+     "esito": -1,
+     "eco": 0.125,
+     "coinvolgimento": 2.6390573296152584,
+     "sorpresa": 0.6216443982143621,
+     "emozione": 0
+    },
+    "accoglienza": -1,
+    "registro": "naturale",
+    "vantaggio": 0.10525099422059392
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 75,
+   "q": "Sì, esatto. Si hanno così a disposizione principi attivi molto più persistenti.",
+   "reazione": 1,
+   "risposta": "Si hanno così a disposizione principi attivi molto più persistenti.",
+   "ramo": "retrieved",
+   "registro": "naturale",
+   "lunghezza": "media",
+   "previsti": {
+    "esito": 0.12341303117500349,
+    "eco": 0.004609825996625132,
+    "coinvolgimento": 2.4458032993851426,
+    "sorpresa": 0.7749365393029001,
+    "emozione": -0.030202357978821932
+   },
+   "osservato": {
+    "reali": {
+     "esito": 1,
+     "eco": 0,
+     "coinvolgimento": 2.5649493574615367,
+     "sorpresa": 0.7210899773541792,
+     "emozione": 0
+    },
+    "accoglienza": 1,
+    "registro": "naturale",
+    "vantaggio": 0.0243461719043484
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 76,
+   "q": "Dopo questa esperienza iniziano un tour in giro per l'Italia.",
+   "reazione": 0,
+   "risposta": "Non ho materiale pertinente per rispondere a questo.",
+   "ramo": "nomaterial",
+   "registro": "conversazionale",
+   "lunghezza": "breve",
+   "previsti": {
+    "esito": 0.40852967823711706,
+    "eco": 0.0037732310803510437,
+    "coinvolgimento": 2.434807128563529,
+    "sorpresa": 0.7920392961113313,
+    "emozione": -0.04666529480150579
+   },
+   "osservato": {
+    "reali": {
+     "esito": 0,
+     "eco": 0,
+     "coinvolgimento": 2.3978952727983707,
+     "sorpresa": 0.9776450065952246,
+     "emozione": 0
+    },
+    "accoglienza": -0.2,
+    "registro": "naturale",
+    "vantaggio": 0.032043484412498255
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 77,
+   "q": "Sì, esatto. Hill ha raramente lavorato come sideman dopo gli anni sessanta, preferendo suonare composizioni sue.",
+   "reazione": 1,
+   "risposta": "Hill ha raramente lavorato come sideman dopo gli anni sessanta, preferendo suonare composizioni sue.",
+   "ramo": "retrieved",
+   "registro": "naturale",
+   "lunghezza": "lunga",
+   "previsti": {
+    "esito": 0.04242424447528358,
+    "eco": 0.0051737635776687805,
+    "coinvolgimento": 2.54459703519223,
+    "sorpresa": 0.7615737019440252,
+    "emozione": -0.034480084024416574
+   },
+   "osservato": {
+    "reali": {
+     "esito": 1,
+     "eco": 0,
+     "coinvolgimento": 2.833213344056216,
+     "sorpresa": 0.6532308412071282,
+     "emozione": 0
+    },
+    "accoglienza": 1,
+    "registro": "conversazionale",
+    "vantaggio": 0.12613983911855853
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 78,
+   "q": "No, non è vero. Il nome specifico è dovuto all'insolito colore grigio bluastro.",
+   "reazione": -1,
+   "risposta": "Mi dispiace che ti senta così. Ti va di raccontarmi cosa è successo?",
+   "ramo": "dialogo",
+   "registro": "naturale",
+   "lunghezza": "lunga",
+   "previsti": {
+    "esito": -0.1792528892296585,
+    "eco": 0.004307078366553351,
+    "coinvolgimento": 2.4910725250686108,
+    "sorpresa": 0.7709376805539568,
+    "emozione": -0.050508167199716625
+   },
+   "osservato": {
+    "reali": {
+     "esito": -1,
+     "eco": 0,
+     "coinvolgimento": 2.6390573296152584,
+     "sorpresa": 0.740900840362521,
+     "emozione": -0.5001927642072931
+    },
+    "accoglienza": -1,
+    "registro": "naturale",
+    "vantaggio": 0.0725378777623582
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 79,
+   "q": "No, non è vero. Fino ad ora il lupo himalayano non era mai stato studiato geneticamente.",
+   "reazione": -1,
+   "risposta": "Fino ad ora il lupo himalayano non era mai stato studiato geneticamente.",
+   "ramo": "retrieved",
+   "registro": "naturale",
+   "lunghezza": "media",
+   "previsti": {
+    "esito": 0.07871449706572126,
+    "eco": 0.004135979324122654,
+    "coinvolgimento": 2.5246071379844053,
+    "sorpresa": 0.7642133117540462,
+    "emozione": -0.045978838139318794
+   },
+   "osservato": {
+    "reali": {
+     "esito": -1,
+     "eco": 0,
+     "coinvolgimento": 2.833213344056216,
+     "sorpresa": 0.7249506580349296,
+     "emozione": 0
+    },
+    "accoglienza": -1,
+    "registro": "naturale",
+    "vantaggio": 0.15212644461482927
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 80,
+   "q": "Comprare la gatta nel sacco.",
+   "reazione": 0,
+   "risposta": "Posso provare a dirlo in un altro modo.",
+   "ramo": "stub",
+   "registro": "conversazionale",
+   "lunghezza": "breve",
+   "previsti": {
+    "esito": 0.3796836251674371,
+    "eco": 0.0033608982419661934,
+    "coinvolgimento": 2.481802795338098,
+    "sorpresa": 0.777964291241752,
+    "emozione": -0.05935071343623065
+   },
+   "osservato": {
+    "reali": {
+     "esito": 0,
+     "eco": 0,
+     "coinvolgimento": 1.791759469228055,
+     "sorpresa": 0.9182066118610702,
+     "emozione": 0
+    },
+    "accoglienza": -0.2,
+    "registro": "naturale",
+    "vantaggio": -0.008107248532860628
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 81,
+   "q": "Sì, esatto. Occasionalmente può essere grigio chiaro.",
+   "reazione": 1,
+   "risposta": "Mi dispiace che ti senta così. Ti va di raccontarmi cosa è successo?",
+   "ramo": "dialogo",
+   "registro": "naturale",
+   "lunghezza": "lunga",
+   "previsti": {
+    "esito": -0.19843318125421416,
+    "eco": 0.003944970278429224,
+    "coinvolgimento": 2.4890618990141458,
+    "sorpresa": 0.762183266799406,
+    "emozione": -0.061180424849341775
+   },
+   "osservato": {
+    "reali": {
+     "esito": 1,
+     "eco": 0,
+     "coinvolgimento": 2.0794415416798357,
+     "sorpresa": 0.641390769408877,
+     "emozione": -0.5001927642072931
+    },
+    "accoglienza": 0.8499421707378121,
+    "registro": "conversazionale",
+    "vantaggio": 0.14296681258371857
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 82,
+   "q": "No, non è vero. Questo sistema ha ampiamente influenzato il locale dialetto anglo-cornico, come si sente ad es.",
+   "reazione": -1,
+   "risposta": "Questo sistema ha ampiamente influenzato il locale dialetto anglo-cornico, come si sente ad es.",
+   "ramo": "retrieved",
+   "registro": "naturale",
+   "lunghezza": "lunga",
+   "previsti": {
+    "esito": -0.043683584274448295,
+    "eco": 0.013386926902191353,
+    "coinvolgimento": 2.5449886591170334,
+    "sorpresa": 0.7471659485311178,
+    "emozione": -0.06597018028557469
+   },
+   "osservato": {
+    "reali": {
+     "esito": -1,
+     "eco": 0.25,
+     "coinvolgimento": 2.9444389791664403,
+     "sorpresa": 0.56818321638681,
+     "emozione": 0
+    },
+    "accoglienza": -1,
+    "registro": "naturale",
+    "vantaggio": 0.16171659062710708
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 83,
+   "q": "No, non è vero. I cantanti però decisero di continuare ugualmente, suddividendo fra di loro profitti e perdite.",
+   "reazione": -1,
+   "risposta": "Mi dispiace che ti senta così. Ti va di raccontarmi cosa è successo?",
+   "ramo": "dialogo",
+   "registro": "naturale",
+   "lunghezza": "lunga",
+   "previsti": {
+    "esito": -0.2727766539154101,
+    "eco": 0.014685707847154074,
+    "coinvolgimento": 2.531952413929631,
+    "sorpresa": 0.7467765804976964,
+    "emozione": -0.07645608393673822
+   },
+   "osservato": {
+    "reali": {
+     "esito": -1,
+     "eco": 0,
+     "coinvolgimento": 2.9444389791664403,
+     "sorpresa": 0.646882930953331,
+     "emozione": -0.5001927642072931
+    },
+    "accoglienza": -1,
+    "registro": "naturale",
+    "vantaggio": 0.05309179213722415
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 84,
+   "q": "No, non è vero. L'iscrizione è conosciuta grazie alle registrazioni del tempo.",
+   "reazione": -1,
+   "risposta": "Che bella notizia, sono contenta per te! Raccontami di più.",
+   "ramo": "dialogo",
+   "registro": "naturale",
+   "lunghezza": "media",
+   "previsti": {
+    "esito": -0.12130014482151281,
+    "eco": 0.01125935395073238,
+    "coinvolgimento": 2.4549583815207967,
+    "sorpresa": 0.7650767514681105,
+    "emozione": -0.045403833040439164
+   },
+   "osservato": {
+    "reali": {
+     "esito": -1,
+     "eco": 0,
+     "coinvolgimento": 2.5649493574615367,
+     "sorpresa": 0.7621601419960291,
+     "emozione": 0.5001927642072931
+    },
+    "accoglienza": -0.8499421707378121,
+    "registro": "naturale",
+    "vantaggio": 0.13638832695770509
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 85,
+   "q": "Il radiatore era inclinato.",
+   "reazione": 0,
+   "risposta": "Non ho materiale pertinente per rispondere a questo.",
+   "ramo": "nomaterial",
+   "registro": "conversazionale",
+   "lunghezza": "breve",
+   "previsti": {
+    "esito": 0.341198117046376,
+    "eco": 0.008716638035223026,
+    "coinvolgimento": 2.4890142460628564,
+    "sorpresa": 0.754532224587102,
+    "emozione": -0.07796938553172642
+   },
+   "osservato": {
+    "reali": {
+     "esito": 0,
+     "eco": 0,
+     "coinvolgimento": 1.6094379124341003,
+     "sorpresa": 0.7352234855708629,
+     "emozione": 0
+    },
+    "accoglienza": -0.2,
+    "registro": "naturale",
+    "vantaggio": -0.029400072410756407
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 86,
+   "q": "Sì, esatto. Lo spettacolo viene tradotto in coreano.",
+   "reazione": 1,
+   "risposta": "Questo mi sembra un punto rilevante.",
+   "ramo": "stub",
+   "registro": "conversazionale",
+   "lunghezza": "breve",
+   "previsti": {
+    "esito": 0.3676480813685522,
+    "eco": 0.008339166489100243,
+    "coinvolgimento": 2.4673203417794647,
+    "sorpresa": 0.7507138849294998,
+    "emozione": -0.07401190929226668
+   },
+   "osservato": {
+    "reali": {
+     "esito": 1,
+     "eco": 0,
+     "coinvolgimento": 2.1972245773362196,
+     "sorpresa": 0.6324177928733689,
+     "emozione": 0
+    },
+    "accoglienza": 1,
+    "registro": "conversazionale",
+    "vantaggio": 0.18622405852318802
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 87,
+   "q": "Sì, esatto. La maggior parte degli episodi contiene una morale.",
+   "reazione": 1,
+   "risposta": "La maggior parte degli episodi contiene una morale.",
+   "ramo": "retrieved",
+   "registro": "naturale",
+   "lunghezza": "breve",
+   "previsti": {
+    "esito": 0.22100632983041638,
+    "eco": 0.009744023312026263,
+    "coinvolgimento": 2.549185577410122,
+    "sorpresa": 0.7301300274686098,
+    "emozione": -0.06814436477053555
+   },
+   "osservato": {
+    "reali": {
+     "esito": 1,
+     "eco": 0,
+     "coinvolgimento": 2.3978952727983707,
+     "sorpresa": 0.7669265976284249,
+     "emozione": 0
+    },
+    "accoglienza": 1,
+    "registro": "conversazionale",
+    "vantaggio": 0.1838240406842761
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 88,
+   "q": "Sì, esatto. Leggenda questa molto simile a quella citata prima.",
+   "reazione": 1,
+   "risposta": "Vorrei restare su questo punto ancora un momento.",
+   "ramo": "stub",
+   "registro": "conversazionale",
+   "lunghezza": "breve",
+   "previsti": {
+    "esito": 0.4268302054039415,
+    "eco": 0.007592772207540168,
+    "coinvolgimento": 2.460488918864691,
+    "sorpresa": 0.7537630131876256,
+    "emozione": -0.068025584811058
+   },
+   "osservato": {
+    "reali": {
+     "esito": 1,
+     "eco": 0,
+     "coinvolgimento": 2.3978952727983707,
+     "sorpresa": 0.8096936209782511,
+     "emozione": 0
+    },
+    "accoglienza": 1,
+    "registro": "naturale",
+    "vantaggio": 0.09487816491520817
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 89,
+   "q": "Sì, esatto. Si fece in silenzio il matrimonio civile e vivemmo assieme d'accordo.",
+   "reazione": 1,
+   "risposta": "Si fece in silenzio il matrimonio civile e vivemmo assieme d'accordo.",
+   "ramo": "retrieved",
+   "registro": "naturale",
+   "lunghezza": "media",
+   "previsti": {
+    "esito": 0.11160216765871518,
+    "eco": 0.009051796466550362,
+    "coinvolgimento": 2.4824128651898216,
+    "sorpresa": 0.742776169229436,
+    "emozione": -0.04676852199560504
+   },
+   "osservato": {
+    "reali": {
+     "esito": 1,
+     "eco": 0,
+     "coinvolgimento": 2.6390573296152584,
+     "sorpresa": 0.6861561031973068,
+     "emozione": 0
+    },
+    "accoglienza": 1,
+    "registro": "conversazionale",
+    "vantaggio": 0.16654010270197073
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 90,
+   "q": "Il bordo di questo cratere è circolare, ma piuttosto eroso ed irregolare come altezza.",
+   "reazione": 0,
+   "risposta": "È un cratere di forma circolare con un bordo poco eroso.",
+   "ramo": "retrieved",
+   "registro": "naturale",
+   "lunghezza": "media",
+   "previsti": {
+    "esito": 0.10360609176193294,
+    "eco": 0.008604536379159557,
+    "coinvolgimento": 2.4837841157206517,
+    "sorpresa": 0.743840908885604,
+    "emozione": -0.044029500938176445
+   },
+   "osservato": {
+    "reali": {
+     "esito": 0,
+     "eco": 0,
+     "coinvolgimento": 2.70805020110221,
+     "sorpresa": 0.7172862079736327,
+     "emozione": 0
+    },
+    "accoglienza": -0.2,
+    "registro": "naturale",
+    "vantaggio": 0.02232391617064241
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 91,
+   "q": "Sarebbero state scene divertenti.",
+   "reazione": 0,
+   "risposta": "Che bella notizia, sono contenta per te! Raccontami di più.",
+   "ramo": "dialogo",
+   "registro": "naturale",
+   "lunghezza": "media",
+   "previsti": {
+    "esito": -0.041461787148755966,
+    "eco": 0.009054860993797913,
+    "coinvolgimento": 2.390170536144363,
+    "sorpresa": 0.7702784236295892,
+    "emozione": -0.011654071052563638
+   },
+   "osservato": {
+    "reali": {
+     "esito": 0,
+     "eco": 0,
+     "coinvolgimento": 1.6094379124341003,
+     "sorpresa": 1.103244683025856,
+     "emozione": 0.5001927642072931
+    },
+    "accoglienza": 0.10011565852437582,
+    "registro": "naturale",
+    "vantaggio": 0.026321954119033528
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 92,
+   "q": "La pavimentazione del porticato è in basolato di porfido posato a opus incertum.",
+   "reazione": 0,
+   "risposta": "Questo ha la pavimentazione a opus incertum.",
+   "ramo": "retrieved",
+   "registro": "naturale",
+   "lunghezza": "breve",
+   "previsti": {
+    "esito": 0.2696596201848439,
+    "eco": 0.007844524583975289,
+    "coinvolgimento": 2.5106240185557587,
+    "sorpresa": 0.7480620880046729,
+    "emozione": -0.037515779014756
+   },
+   "osservato": {
+    "reali": {
+     "esito": 0,
+     "eco": 0,
+     "coinvolgimento": 2.6390573296152584,
+     "sorpresa": 0.8214485751073762,
+     "emozione": 0
+    },
+    "accoglienza": -0.2,
+    "registro": "naturale",
+    "vantaggio": 0.04176910642562202
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 93,
+   "q": "Sì, esatto. La traduzione delle tre strofe è dello stesso poeta.",
+   "reazione": 1,
+   "risposta": "La traduzione delle tre strofe è dello stesso poeta.",
+   "ramo": "retrieved",
+   "registro": "naturale",
+   "lunghezza": "breve",
+   "previsti": {
+    "esito": 0.30504551978517225,
+    "eco": 0.007642476812805295,
+    "coinvolgimento": 2.532420761393076,
+    "sorpresa": 0.7419225469405133,
+    "emozione": -0.03674184243239578
+   },
+   "osservato": {
+    "reali": {
+     "esito": 1,
+     "eco": 0,
+     "coinvolgimento": 2.4849066497880004,
+     "sorpresa": 0.704089018221957,
+     "emozione": 0
+    },
+    "accoglienza": 1,
+    "registro": "naturale",
+    "vantaggio": 0.05670481009242195
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 94,
+   "q": "Sì, esatto. L'anno successivo conseguì anche un master in scienze.",
+   "reazione": 1,
+   "risposta": "L'anno successivo conseguì anche un master in scienze.",
+   "ramo": "retrieved",
+   "registro": "naturale",
+   "lunghezza": "breve",
+   "previsti": {
+    "esito": 0.33615153488873567,
+    "eco": 0.007306262949371659,
+    "coinvolgimento": 2.527350672394464,
+    "sorpresa": 0.746454860410795,
+    "emozione": -0.034822536988791286
+   },
+   "osservato": {
+    "reali": {
+     "esito": 1,
+     "eco": 0,
+     "coinvolgimento": 2.3978952727983707,
+     "sorpresa": 0.8466677227399116,
+     "emozione": 0
+    },
+    "accoglienza": 1,
+    "registro": "naturale",
+    "vantaggio": 0.058772759892586124
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 95,
+   "q": "Sì, esatto. Dopo la scomparsa del suo \"leader\", la banda si sciolse definitivamente.",
+   "reazione": 1,
+   "risposta": "Dopo la scomparsa del suo \"leader\", la banda si sciolse definitivamente.",
+   "ramo": "retrieved",
+   "registro": "naturale",
+   "lunghezza": "media",
+   "previsti": {
+    "esito": 0.1907215291113282,
+    "eco": 0.007118842413337577,
+    "coinvolgimento": 2.484978683984415,
+    "sorpresa": 0.7538457144447218,
+    "emozione": -0.016176322217058718
+   },
+   "osservato": {
+    "reali": {
+     "esito": 1,
+     "eco": 0,
+     "coinvolgimento": 2.6390573296152584,
+     "sorpresa": 0.6839950906310768,
+     "emozione": 0
+    },
+    "accoglienza": 1,
+    "registro": "naturale",
+    "vantaggio": 0.05870076744436781
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 96,
+   "q": "Verso la fine del conflitto venne riadattato per compiere attacchi kamikaze.",
+   "reazione": 0,
+   "risposta": "Mi dispiace che ti senta così. Ti va di raccontarmi cosa è successo?",
+   "ramo": "dialogo",
+   "registro": "naturale",
+   "lunghezza": "lunga",
+   "previsti": {
+    "esito": -0.1534895546392308,
+    "eco": 0.010704027595308783,
+    "coinvolgimento": 2.504929572325108,
+    "sorpresa": 0.7423629172059943,
+    "emozione": -0.03704615022914634
+   },
+   "osservato": {
+    "reali": {
+     "esito": 0,
+     "eco": 0,
+     "coinvolgimento": 2.4849066497880004,
+     "sorpresa": 0.6262389887509765,
+     "emozione": -0.5991047653993959
+    },
+    "accoglienza": -0.5594628592396376,
+    "registro": "naturale",
+    "vantaggio": 0.014014235444335901
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 97,
+   "q": "No, non è vero. Il cartone animato ha come punto di forza lo humour nero.",
+   "reazione": -1,
+   "risposta": "Che bella notizia, sono contenta per te! Raccontami di più.",
+   "ramo": "dialogo",
+   "registro": "naturale",
+   "lunghezza": "media",
+   "previsti": {
+    "esito": -0.0024260332699040134,
+    "eco": 0.007198320957873106,
+    "coinvolgimento": 2.4187618204038874,
+    "sorpresa": 0.7601166188162667,
+    "emozione": -0.011128073369257526
+   },
+   "osservato": {
+    "reali": {
+     "esito": -1,
+     "eco": 0,
+     "coinvolgimento": 2.772588722239781,
+     "sorpresa": 0.6268016589349706,
+     "emozione": 0.5001927642072931
+    },
+    "accoglienza": -0.8499421707378121,
+    "registro": "naturale",
+    "vantaggio": 0.17049477731961538
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 98,
+   "q": "Sono stati rivisitati anche i proiettori, il logo e il paraurti.",
+   "reazione": 0,
+   "risposta": "Registrato: sei stati rivisitati anche i proiettori, il logo e il paraurti.",
+   "ramo": "ack",
+   "registro": "naturale",
+   "lunghezza": "media",
+   "previsti": {
+    "esito": 0.06311807097845834,
+    "eco": 0.0059961716158011755,
+    "coinvolgimento": 2.387211619282356,
+    "sorpresa": 0.7631951382224628,
+    "emozione": -0.015494369901734518
+   },
+   "osservato": {
+    "reali": {
+     "esito": 0,
+     "eco": 0,
+     "coinvolgimento": 2.4849066497880004,
+     "sorpresa": 0.6360307162036496,
+     "emozione": 0
+    },
+    "accoglienza": -0.2,
+    "registro": "naturale",
+    "vantaggio": 0.061286983365047995
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 99,
+   "q": "Queste reazioni tuttavia sono estremamente rare.",
+   "reazione": 0,
+   "risposta": "Tuttavia, le lesioni ai conducenti sono estremamente rare.",
+   "ramo": "retrieved",
+   "registro": "naturale",
+   "lunghezza": "breve",
+   "previsti": {
+    "esito": 0.32958083613758393,
+    "eco": 0.005827031966882446,
+    "coinvolgimento": 2.5221143326778246,
+    "sorpresa": 0.7326928660972065,
+    "emozione": -0.03823155990923399
+   },
+   "osservato": {
+    "reali": {
+     "esito": 0,
+     "eco": 0,
+     "coinvolgimento": 1.9459101490553132,
+     "sorpresa": 0.8402436287486478,
+     "emozione": 0
+    },
+    "accoglienza": -0.2,
+    "registro": "naturale",
+    "vantaggio": 0.04656596451077083
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 100,
+   "q": "Sì, esatto. I due concerti sono stati registrati per creare un album live.",
+   "reazione": 1,
+   "risposta": "I due concerti sono stati registrati per creare un album live.",
+   "ramo": "retrieved",
+   "registro": "naturale",
+   "lunghezza": "media",
+   "previsti": {
+    "esito": 0.17844461031424913,
+    "eco": 0.0055893509149546865,
+    "coinvolgimento": 2.47529949981139,
+    "sorpresa": 0.7380658872808924,
+    "emozione": -0.021908927587780833
+   },
+   "osservato": {
+    "reali": {
+     "esito": 1,
+     "eco": 0,
+     "coinvolgimento": 2.6390573296152584,
+     "sorpresa": 0.5978614489388996,
+     "emozione": 0
+    },
+    "accoglienza": 1,
+    "registro": "naturale",
+    "vantaggio": 0.10229041806879197
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 101,
+   "q": "I grassi altamente insaturi a catena lunga interferiscono con la sintesi.",
+   "reazione": 0,
+   "risposta": "Gli acidi grassi insaturi possono essere separati dalla distillazione estrattiva a pressioni ridotte.",
+   "ramo": "retrieved",
+   "registro": "naturale",
+   "lunghezza": "lunga",
+   "previsti": {
+    "esito": 0.04655184838807868,
+    "eco": 0.00736740135439319,
+    "coinvolgimento": 2.5421592324794844,
+    "sorpresa": 0.7267003171429978,
+    "emozione": -0.027290817100203105
+   },
+   "osservato": {
+    "reali": {
+     "esito": 0,
+     "eco": 0,
+     "coinvolgimento": 2.4849066497880004,
+     "sorpresa": 0.7805669832827873,
+     "emozione": 0
+    },
+    "accoglienza": -0.2,
+    "registro": "naturale",
+    "vantaggio": 0.004527694842875435
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 102,
+   "q": "No, non è vero. Inoltre curò la benefica istituzione di un monte frumentario.",
+   "reazione": -1,
+   "risposta": "Che bella notizia, sono contenta per te! Raccontami di più.",
+   "ramo": "dialogo",
+   "registro": "naturale",
+   "lunghezza": "media",
+   "previsti": {
+    "esito": -0.026140921975740087,
+    "eco": 0.005898723421285868,
+    "coinvolgimento": 2.4094362158809317,
+    "sorpresa": 0.7566296061594302,
+    "emozione": 0.014211156285304699
+   },
+   "osservato": {
+    "reali": {
+     "esito": -1,
+     "eco": 0,
+     "coinvolgimento": 2.6390573296152584,
+     "sorpresa": 0.75867998854471,
+     "emozione": 0.5902049146162082
+    },
+    "accoglienza": -0.8229385256151376,
+    "registro": "naturale",
+    "vantaggio": 0.054849075805960656
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 103,
+   "q": "Si sono disputati due gironi con la formula del round-robin.",
+   "reazione": 0,
+   "risposta": "Non ho materiale pertinente per rispondere a questo.",
+   "ramo": "nomaterial",
+   "registro": "conversazionale",
+   "lunghezza": "breve",
+   "previsti": {
+    "esito": 0.5145090526869621,
+    "eco": 0.0036146766067306785,
+    "coinvolgimento": 2.466559560757333,
+    "sorpresa": 0.7468803830063478,
+    "emozione": -0.020938151989753448
+   },
+   "osservato": {
+    "reali": {
+     "esito": 1,
+     "eco": 0,
+     "coinvolgimento": 2.3978952727983707,
+     "sorpresa": 0.7311764459496753,
+     "emozione": 0
+    },
+    "accoglienza": 1,
+    "registro": "naturale",
+    "vantaggio": -0.07557046098787001
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 104,
+   "q": "Sì, esatto. Le monete commemorative hanno dimensioni e metalli identici a quelle regolari.",
+   "reazione": 1,
+   "risposta": "Le monete commemorative hanno dimensioni e metalli identici a quelle regolari.",
+   "ramo": "retrieved",
+   "registro": "naturale",
+   "lunghezza": "media",
+   "previsti": {
+    "esito": 0.18582656425692934,
+    "eco": 0.004646253372224042,
+    "coinvolgimento": 2.4841078259057947,
+    "sorpresa": 0.738851272538573,
+    "emozione": 0.0039791161514422715
+   },
+   "osservato": {
+    "reali": {
+     "esito": 1,
+     "eco": 0,
+     "coinvolgimento": 2.6390573296152584,
+     "sorpresa": 0.661823436335468,
+     "emozione": 0
+    },
+    "accoglienza": 1,
+    "registro": "conversazionale",
+    "vantaggio": 0.19475452634348106
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 105,
+   "q": "Ma senza supporti tecnicamente adeguati.",
+   "reazione": 0,
+   "risposta": "Non ho materiale pertinente per rispondere a questo.",
+   "ramo": "nomaterial",
+   "registro": "conversazionale",
+   "lunghezza": "breve",
+   "previsti": {
+    "esito": 0.5291022834397444,
+    "eco": 0.003259001824732529,
+    "coinvolgimento": 2.4480561744283245,
+    "sorpresa": 0.7503844233168144,
+    "emozione": -0.020593022066027106
+   },
+   "osservato": {
+    "reali": {
+     "esito": 0,
+     "eco": 0,
+     "coinvolgimento": 1.791759469228055,
+     "sorpresa": 0.9080315029638067,
+     "emozione": 0
+    },
+    "accoglienza": -0.2,
+    "registro": "naturale",
+    "vantaggio": -0.03041328212846467
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 106,
+   "q": "Sì, esatto. Le condizioni a cui erano sottoposti i costruttori delle opere assedio furono difficili.",
+   "reazione": 1,
+   "risposta": "Mi dispiace che ti senta così. Ti va di raccontarmi cosa è successo?",
+   "ramo": "dialogo",
+   "registro": "naturale",
+   "lunghezza": "lunga",
+   "previsti": {
+    "esito": -0.1595020456843476,
+    "eco": 0.008262160271330792,
+    "coinvolgimento": 2.4876164919939834,
+    "sorpresa": 0.7402076221468243,
+    "emozione": 0.0007458666822341945
+   },
+   "osservato": {
+    "reali": {
+     "esito": 1,
+     "eco": 0,
+     "coinvolgimento": 2.772588722239781,
+     "sorpresa": 0.7126577263077046,
+     "emozione": -0.5001927642072931
+    },
+    "accoglienza": 0.8499421707378121,
+    "registro": "conversazionale",
+    "vantaggio": 0.1864261417198722
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 107,
+   "q": "No, non è vero. I compiti di suo padre portano la famiglia a numerosi spostamenti.",
+   "reazione": -1,
+   "risposta": "I compiti di suo padre portano la famiglia a numerosi spostamenti.",
+   "ramo": "retrieved",
+   "registro": "naturale",
+   "lunghezza": "media",
+   "previsti": {
+    "esito": 0.1673392039522864,
+    "eco": 0.004031766450843545,
+    "coinvolgimento": 2.4704672566990604,
+    "sorpresa": 0.7430157737783175,
+    "emozione": -0.01405095167606579
+   },
+   "osservato": {
+    "reali": {
+     "esito": -1,
+     "eco": 0,
+     "coinvolgimento": 2.772588722239781,
+     "sorpresa": 0.6606745122193246,
+     "emozione": 0
+    },
+    "accoglienza": -1,
+    "registro": "naturale",
+    "vantaggio": 0.18912602284217378
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 108,
+   "q": "A est, sulla punta del promontorio, ci sono le rovine di un'antica costruzione.",
+   "reazione": 0,
+   "risposta": "Mi dispiace che ti senta così. Ti va di raccontarmi cosa è successo?",
+   "ramo": "dialogo",
+   "registro": "naturale",
+   "lunghezza": "lunga",
+   "previsti": {
+    "esito": -0.2052180088819949,
+    "eco": 0.007770113820973823,
+    "coinvolgimento": 2.503253968811447,
+    "sorpresa": 0.7387357333560621,
+    "emozione": -0.01672854697449433
+   },
+   "osservato": {
+    "reali": {
+     "esito": 0,
+     "eco": 0,
+     "coinvolgimento": 2.6390573296152584,
+     "sorpresa": 0.77874683068619,
+     "emozione": -0.5001927642072931
+    },
+    "accoglienza": -0.5001156585243758,
+    "registro": "naturale",
+    "vantaggio": -0.005544601976143204
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 109,
+   "q": "No, non è vero. Poco dopo la pubblicazione dell'album la band affrontò altri cambiamenti di formazione.",
+   "reazione": -1,
+   "risposta": "Poco dopo la pubblicazione dell'album la band affrontò altri cambiamenti di formazione.",
+   "ramo": "retrieved",
+   "registro": "naturale",
+   "lunghezza": "media",
+   "previsti": {
+    "esito": 0.12857951317999644,
+    "eco": 0.0035533305062997326,
+    "coinvolgimento": 2.4728519995511857,
+    "sorpresa": 0.7474908146433991,
+    "emozione": -0.03462459146640784
+   },
+   "osservato": {
+    "reali": {
+     "esito": -1,
+     "eco": 0,
+     "coinvolgimento": 2.833213344056216,
+     "sorpresa": 0.6723639894076203,
+     "emozione": 0
+    },
+    "accoglienza": -1,
+    "registro": "naturale",
+    "vantaggio": 0.18073400444099746
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 110,
+   "q": "Non richiediamo un'email per inviare una versione di prova del software per qualche giorno.",
+   "reazione": 0,
+   "risposta": "Non richiediamo un'e-mail per inviare una versione di prova del software per qualche giorno.",
+   "ramo": "retrieved",
+   "registro": "naturale",
+   "lunghezza": "lunga",
+   "previsti": {
+    "esito": -0.015583021503385953,
+    "eco": 0.0053632872094986715,
+    "coinvolgimento": 2.5455022058966215,
+    "sorpresa": 0.7370462810650973,
+    "emozione": -0.03390079092109819
+   },
+   "osservato": {
+    "reali": {
+     "esito": 0,
+     "eco": 0,
+     "coinvolgimento": 2.70805020110221,
+     "sorpresa": 0.8320983506512287,
+     "emozione": 0
+    },
+    "accoglienza": -0.2,
+    "registro": "naturale",
+    "vantaggio": -0.01741475658999822
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 111,
+   "q": "No, non è vero. Ovunque andasse, ha dato prova di incredibile bravura nei concerti in cui ha partecipato.",
+   "reazione": -1,
+   "risposta": "Resto con un margine di incertezza su questo punto.",
+   "ramo": "stub",
+   "registro": "conversazionale",
+   "lunghezza": "breve",
+   "previsti": {
+    "esito": 0.4544976694515752,
+    "eco": 0.006460272014508684,
+    "coinvolgimento": 2.4779072182290305,
+    "sorpresa": 0.7505535548139005,
+    "emozione": -0.056056361736888854
+   },
+   "osservato": {
+    "reali": {
+     "esito": -1,
+     "eco": 0.125,
+     "coinvolgimento": 2.9444389791664403,
+     "sorpresa": 0.5773078870687736,
+     "emozione": 0
+    },
+    "accoglienza": -1,
+    "registro": "naturale",
+    "vantaggio": 0.07029151075169299
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 112,
+   "q": "Sì, esatto. Deve essere eseguito prima di poter confrontare gruppi mediante analisi della varianza.",
+   "reazione": 1,
+   "risposta": "Questo mi porta verso uno stato piu' stabile.",
+   "ramo": "stub",
+   "registro": "conversazionale",
+   "lunghezza": "breve",
+   "previsti": {
+    "esito": 0.4794710916465099,
+    "eco": 0.006241271470626109,
+    "coinvolgimento": 2.4928720253592243,
+    "sorpresa": 0.7511083271848634,
+    "emozione": -0.053918272638598115
+   },
+   "osservato": {
+    "reali": {
+     "esito": 1,
+     "eco": 0,
+     "coinvolgimento": 2.70805020110221,
+     "sorpresa": 0.7829566332980783,
+     "emozione": 0
+    },
+    "accoglienza": 1,
+    "registro": "conversazionale",
+    "vantaggio": 0.1647488347257876
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 113,
+   "q": "Sì, esatto. Palmer decise di scegliere il riposo forzato anziché l'operazione.",
+   "reazione": 1,
+   "risposta": "Che bella notizia, sono contenta per te! Raccontami di più.",
+   "ramo": "dialogo",
+   "registro": "naturale",
+   "lunghezza": "media",
+   "previsti": {
+    "esito": -0.037139140475629516,
+    "eco": 0.00808064112078887,
+    "coinvolgimento": 2.4357306343453047,
+    "sorpresa": 0.7623645281561784,
+    "emozione": 0.0009303914566470713
+   },
+   "osservato": {
+    "reali": {
+     "esito": 1,
+     "eco": 0,
+     "coinvolgimento": 2.4849066497880004,
+     "sorpresa": 0.8092769765915844,
+     "emozione": 0.5001927642072931
+    },
+    "accoglienza": 1,
+    "registro": "conversazionale",
+    "vantaggio": 0.16161054582325496
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 114,
+   "q": "Tuttavia, esso può essere utilizzato per definire e costruire un'ontologia.",
+   "reazione": 0,
+   "risposta": "Questo mi sembra un punto rilevante.",
+   "ramo": "stub",
+   "registro": "conversazionale",
+   "lunghezza": "breve",
+   "previsti": {
+    "esito": 0.5031712961853649,
+    "eco": 0.005694525708492163,
+    "coinvolgimento": 2.4852410673959935,
+    "sorpresa": 0.7542252199225596,
+    "emozione": -0.02919892789082862
+   },
+   "osservato": {
+    "reali": {
+     "esito": 0,
+     "eco": 0,
+     "coinvolgimento": 2.3978952727983707,
+     "sorpresa": 0.7136634165403744,
+     "emozione": 0
+    },
+    "accoglienza": -0.2,
+    "registro": "naturale",
+    "vantaggio": 0.05955542976218524
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 115,
+   "q": "Sì, esatto. Sutil viene multato di dollari per guida non prudente.",
+   "reazione": 1,
+   "risposta": "Vorrei restare su questo punto ancora un momento.",
+   "ramo": "stub",
+   "registro": "conversazionale",
+   "lunghezza": "breve",
+   "previsti": {
+    "esito": 0.5242091054989483,
+    "eco": 0.00536310083705031,
+    "coinvolgimento": 2.4768812798148496,
+    "sorpresa": 0.7564215903843081,
+    "emozione": -0.02713043241958452
+   },
+   "osservato": {
+    "reali": {
+     "esito": 1,
+     "eco": 0,
+     "coinvolgimento": 2.4849066497880004,
+     "sorpresa": 0.7370156178087552,
+     "emozione": 0
+    },
+    "accoglienza": 1,
+    "registro": "conversazionale",
+    "vantaggio": 0.15783564809268247
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 116,
+   "q": "Sì, esatto. Le rocce più antiche affiorano quindi alla base del versante occidentale della catena.",
+   "reazione": 1,
+   "risposta": "Non ho ancora una risposta chiara per questo.",
+   "ramo": "stub",
+   "registro": "conversazionale",
+   "lunghezza": "breve",
+   "previsti": {
+    "esito": 0.5449011518626026,
+    "eco": 0.005081878654699718,
+    "coinvolgimento": 2.486866562018715,
+    "sorpresa": 0.7592693743904981,
+    "emozione": -0.02663555726247811
+   },
+   "osservato": {
+    "reali": {
+     "esito": 1,
+     "eco": 0,
+     "coinvolgimento": 2.772588722239781,
+     "sorpresa": 0.7931056953039496,
+     "emozione": 0
+    },
+    "accoglienza": 1,
+    "registro": "conversazionale",
+    "vantaggio": 0.13710455274947414
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 117,
+   "q": "Sì, esatto. Questo darà al discorso un senso di continuità e renderà più facile seguirne il filo logico.",
+   "reazione": 1,
+   "risposta": "Posso provare a dirlo in un altro modo.",
+   "ramo": "stub",
+   "registro": "conversazionale",
+   "lunghezza": "breve",
+   "previsti": {
+    "esito": 0.5670749597439272,
+    "eco": 0.004942882660140023,
+    "coinvolgimento": 2.5203976148539677,
+    "sorpresa": 0.7449636234382133,
+    "emozione": -0.025472500666741043
+   },
+   "osservato": {
+    "reali": {
+     "esito": 1,
+     "eco": 0,
+     "coinvolgimento": 2.9444389791664403,
+     "sorpresa": 0.5116945548579805,
+     "emozione": 0
+    },
+    "accoglienza": 1,
+    "registro": "conversazionale",
+    "vantaggio": 0.11620057593130129
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 118,
+   "q": "Sì, esatto. Nel primo gioco possono essere sfidati vicino alla sponda del fiume.",
+   "reazione": 1,
+   "risposta": "Preferisco restare cauto su questo punto per ora.",
+   "ramo": "stub",
+   "registro": "conversazionale",
+   "lunghezza": "breve",
+   "previsti": {
+    "esito": 0.5824649468118163,
+    "eco": 0.004606006057293009,
+    "coinvolgimento": 2.4962144397054793,
+    "sorpresa": 0.7481925820612451,
+    "emozione": -0.023377341239990548
+   },
+   "osservato": {
+    "reali": {
+     "esito": 1,
+     "eco": 0,
+     "coinvolgimento": 2.6390573296152584,
+     "sorpresa": 0.6609831618570696,
+     "emozione": 0
+    },
+    "accoglienza": 1,
+    "registro": "conversazionale",
+    "vantaggio": 0.1116624798719636
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 119,
+   "q": "Sì, esatto. Riprendendo il titolo dalla minaccia fantasma di un altro film lodato da pochi e criticato da tanti.",
+   "reazione": 1,
+   "risposta": "Mi dispiace che ti senta così. Ti va di raccontarmi cosa è successo?",
+   "ramo": "dialogo",
+   "registro": "naturale",
+   "lunghezza": "lunga",
+   "previsti": {
+    "esito": -0.19235338177194383,
+    "eco": 0.010402970110494018,
+    "coinvolgimento": 2.547514914186932,
+    "sorpresa": 0.7317786297962878,
+    "emozione": -0.005302907131676563
+   },
+   "osservato": {
+    "reali": {
+     "esito": 1,
+     "eco": 0,
+     "coinvolgimento": 2.995732273553991,
+     "sorpresa": 0.6211792491155183,
+     "emozione": -0.5001927642072931
+    },
+    "accoglienza": 0.8499421707378121,
+    "registro": "conversazionale",
+    "vantaggio": 0.11935747340590813
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 120,
+   "q": "No, non è vero. Altro campo di interesse fu la storia della medicina.",
+   "reazione": -1,
+   "risposta": "Altro campo di interesse fu la storia della medicina.",
+   "ramo": "retrieved",
+   "registro": "naturale",
+   "lunghezza": "breve",
+   "previsti": {
+    "esito": 0.36703133835562546,
+    "eco": 0.005839977372534031,
+    "coinvolgimento": 2.5700822861641814,
+    "sorpresa": 0.7278146108684911,
+    "emozione": -0.0360891282403958
+   },
+   "osservato": {
+    "reali": {
+     "esito": -1,
+     "eco": 0,
+     "coinvolgimento": 2.6390573296152584,
+     "sorpresa": 0.6400290938041925,
+     "emozione": 0
+    },
+    "accoglienza": -1,
+    "registro": "naturale",
+    "vantaggio": 0.2680516908859719
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 121,
+   "q": "Sì, esatto. La raccolta viene effettuata da agosto in poi.",
+   "reazione": 1,
+   "risposta": "La raccolta viene effettuata da agosto in poi.",
+   "ramo": "retrieved",
+   "registro": "naturale",
+   "lunghezza": "breve",
+   "previsti": {
+    "esito": 0.39024533110263726,
+    "eco": 0.005492858961050882,
+    "coinvolgimento": 2.545196241845262,
+    "sorpresa": 0.7329865936818356,
+    "emozione": -0.0338670299274399
+   },
+   "osservato": {
+    "reali": {
+     "esito": 1,
+     "eco": 0,
+     "coinvolgimento": 2.3978952727983707,
+     "sorpresa": 0.7492462732959305,
+     "emozione": 0
+    },
+    "accoglienza": 1,
+    "registro": "naturale",
+    "vantaggio": 0.0428906691778127
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 122,
+   "q": "Sì, esatto. Essa è racchiusa in un perimetro poligonale, comprensivo di terrapieni e di sette baluardi.",
+   "reazione": 1,
+   "risposta": "Essa è racchiusa in un perimetro poligonale, comprensivo di terrapieni e di sette baluardi.",
+   "ramo": "retrieved",
+   "registro": "naturale",
+   "lunghezza": "lunga",
+   "previsti": {
+    "esito": 0.06107027787153416,
+    "eco": 0.008027712341411291,
+    "coinvolgimento": 2.5638192689156805,
+    "sorpresa": 0.7289431617113169,
+    "emozione": -0.020083211460653477
+   },
+   "osservato": {
+    "reali": {
+     "esito": 1,
+     "eco": 0,
+     "coinvolgimento": 2.833213344056216,
+     "sorpresa": 0.6135390599797875,
+     "emozione": 0
+    },
+    "accoglienza": 1,
+    "registro": "naturale",
+    "vantaggio": 0.05449766555131863
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 123,
+   "q": "No, non è vero. Vi sono poche informazioni sulla loro origine e dettagli sul loro regno.",
+   "reazione": -1,
+   "risposta": "Vi sono poche informazioni sulla loro origine e dettagli sul loro regno.",
+   "ramo": "retrieved",
+   "registro": "naturale",
+   "lunghezza": "media",
+   "previsti": {
+    "esito": 0.1730513808749582,
+    "eco": 0.005268779540490391,
+    "coinvolgimento": 2.5285773371859626,
+    "sorpresa": 0.7433978833003154,
+    "emozione": -0.018752697549540613
+   },
+   "osservato": {
+    "reali": {
+     "esito": -1,
+     "eco": 0,
+     "coinvolgimento": 2.833213344056216,
+     "sorpresa": 0.8238884248536086,
+     "emozione": 0
+    },
+    "accoglienza": -1,
+    "registro": "naturale",
+    "vantaggio": 0.1257148610642329
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 124,
+   "q": "Quest'ultima ramificazione, tuttavia, non venne mai realizzata.",
+   "reazione": 0,
+   "risposta": "Che bella notizia, sono contenta per te! Raccontami di più.",
+   "ramo": "dialogo",
+   "registro": "naturale",
+   "lunghezza": "media",
+   "previsti": {
+    "esito": -0.012688875291636412,
+    "eco": 0.005430777556623935,
+    "coinvolgimento": 2.412578913126039,
+    "sorpresa": 0.7664822811839195,
+    "emozione": 0.01444417060163419
+   },
+   "osservato": {
+    "reali": {
+     "esito": 0,
+     "eco": 0,
+     "coinvolgimento": 2.0794415416798357,
+     "sorpresa": 0.8398349251473041,
+     "emozione": 0.5001927642072931
+    },
+    "accoglienza": 0.10011565852437582,
+    "registro": "naturale",
+    "vantaggio": 0.0540993095625209
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 125,
+   "q": "Frattanto cominciava a lavorare anche all'Accademia e all'Istituto universitario di economia e commercio.",
+   "reazione": 0,
+   "risposta": "Non ho materiale pertinente per rispondere a questo.",
+   "ramo": "nomaterial",
+   "registro": "conversazionale",
+   "lunghezza": "breve",
+   "previsti": {
+    "esito": 0.5784215509747382,
+    "eco": 0.0029717718352219556,
+    "coinvolgimento": 2.504615295125113,
+    "sorpresa": 0.7459145656118857,
+    "emozione": -0.024592107582332677
+   },
+   "osservato": {
+    "reali": {
+     "esito": 0,
+     "eco": 0,
+     "coinvolgimento": 2.6390573296152584,
+     "sorpresa": 0.606790840289027,
+     "emozione": 0
+    },
+    "accoglienza": -0.2,
+    "registro": "naturale",
+    "vantaggio": 0.1342805623541818
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 126,
+   "q": "Sì, esatto. Vorrei vivere in campagna, forse perché sono costretto a vivere in città...",
+   "reazione": 1,
+   "risposta": "Non ho ancora una risposta chiara per questo.",
+   "ramo": "stub",
+   "registro": "conversazionale",
+   "lunghezza": "breve",
+   "previsti": {
+    "esito": 0.5952696588532377,
+    "eco": 0.002799192747666547,
+    "coinvolgimento": 2.5050757935135852,
+    "sorpresa": 0.7439062087358171,
+    "emozione": -0.023302868341858962
+   },
+   "osservato": {
+    "reali": {
+     "esito": 1,
+     "eco": 0,
+     "coinvolgimento": 2.70805020110221,
+     "sorpresa": 0.6489924860368304,
+     "emozione": 0
+    },
+    "accoglienza": 1,
+    "registro": "conversazionale",
+    "vantaggio": 0.16421077548736912
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 127,
+   "q": "Sì, esatto. La fermata è utilizzata esclusivamente a servizio regionale, con treni a corta percorrenza.",
+   "reazione": 1,
+   "risposta": "La fermata è utilizzata esclusivamente a servizio regionale, con treni a corta percorrenza.",
+   "ramo": "retrieved",
+   "registro": "naturale",
+   "lunghezza": "lunga",
+   "previsti": {
+    "esito": 0.03578005710853202,
+    "eco": 0.007086000208280509,
+    "coinvolgimento": 2.577945548807995,
+    "sorpresa": 0.7285347059382704,
+    "emozione": 0.001683627478083328
+   },
+   "osservato": {
+    "reali": {
+     "esito": 1,
+     "eco": 0,
+     "coinvolgimento": 2.772588722239781,
+     "sorpresa": 0.7226733546937912,
+     "emozione": 0
+    },
+    "accoglienza": 1,
+    "registro": "conversazionale",
+    "vantaggio": 0.17263482942661884
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 128,
+   "q": "No, non è vero. Il trabucco milanese ha servito di base per la formazione del catasto.",
+   "reazione": -1,
+   "risposta": "Il trabucco milanese ha servito di base per la formazione del catasto.",
+   "ramo": "retrieved",
+   "registro": "naturale",
+   "lunghezza": "media",
+   "previsti": {
+    "esito": 0.147253245682897,
+    "eco": 0.004203272377713032,
+    "coinvolgimento": 2.5121294497958044,
+    "sorpresa": 0.7432334122656927,
+    "emozione": 0.005152785347844125
+   },
+   "osservato": {
+    "reali": {
+     "esito": -1,
+     "eco": 0,
+     "coinvolgimento": 2.833213344056216,
+     "sorpresa": 0.7096056279858036,
+     "emozione": 0
+    },
+    "accoglienza": -1,
+    "registro": "naturale",
+    "vantaggio": 0.10710997144573398
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 129,
+   "q": "Solo raramente è riconosciuta come una patologia da chi ne soffre.",
+   "reazione": 0,
+   "risposta": "Mi dispiace che ti senta così. Ti va di raccontarmi cosa è successo?",
+   "ramo": "dialogo",
+   "registro": "naturale",
+   "lunghezza": "lunga",
+   "previsti": {
+    "esito": -0.2674164542630185,
+    "eco": 0.008064275443430897,
+    "coinvolgimento": 2.5309061741783703,
+    "sorpresa": 0.7403140660172173,
+    "emozione": -0.00005001243781473834
+   },
+   "osservato": {
+    "reali": {
+     "esito": 0,
+     "eco": 0,
+     "coinvolgimento": 2.4849066497880004,
+     "sorpresa": 0.883609803832866,
+     "emozione": -0.5001927642072931
+    },
+    "accoglienza": -0.5001156585243758,
+    "registro": "naturale",
+    "vantaggio": 0.0357483771585515
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 130,
+   "q": "No, non è vero. All'epoca il secondo turno corrispondeva agli ottavi di finale.",
+   "reazione": -1,
+   "risposta": "All'epoca il secondo turno corrispondeva agli ottavi di finale.",
+   "ramo": "retrieved",
+   "registro": "naturale",
+   "lunghezza": "breve",
+   "previsti": {
+    "esito": 0.329882870112536,
+    "eco": 0.00360417108258137,
+    "coinvolgimento": 2.5668877859310926,
+    "sorpresa": 0.7342569257856149,
+    "emozione": -0.029711448114111874
+   },
+   "osservato": {
+    "reali": {
+     "esito": -1,
+     "eco": 0,
+     "coinvolgimento": 2.6390573296152584,
+     "sorpresa": 0.6382836675098047,
+     "emozione": 0
+    },
+    "accoglienza": -1,
+    "registro": "naturale",
+    "vantaggio": 0.25870822713150926
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 131,
+   "q": "Sì, esatto. Abbandonata la carriera di insegnante, si è dedicata alla scrittura a tempo pieno.",
+   "reazione": 1,
+   "risposta": "Mi dispiace che ti senta così. Ti va di raccontarmi cosa è successo?",
+   "ramo": "dialogo",
+   "registro": "naturale",
+   "lunghezza": "lunga",
+   "previsti": {
+    "esito": -0.28226402974993253,
+    "eco": 0.0075536985901841925,
+    "coinvolgimento": 2.5321213724890255,
+    "sorpresa": 0.7352918394062343,
+    "emozione": -0.015352209106754054
+   },
+   "osservato": {
+    "reali": {
+     "esito": 1,
+     "eco": 0,
+     "coinvolgimento": 2.772588722239781,
+     "sorpresa": 0.6105614250325185,
+     "emozione": -0.5001927642072931
+    },
+    "accoglienza": 0.8499421707378121,
+    "registro": "naturale",
+    "vantaggio": 0.055566435056268015
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 132,
+   "q": "No, non è vero. Ha paura che il suocero possa scoprire che non vogliono sposare le figlie.",
+   "reazione": -1,
+   "risposta": "Mi dispiace che ti senta così. Ti va di raccontarmi cosa è successo?",
+   "ramo": "dialogo",
+   "registro": "naturale",
+   "lunghezza": "lunga",
+   "previsti": {
+    "esito": -0.31128515514387906,
+    "eco": 0.00725123053048455,
+    "coinvolgimento": 2.556506209884326,
+    "sorpresa": 0.7308024836254774,
+    "emozione": -0.03727375143491712
+   },
+   "osservato": {
+    "reali": {
+     "esito": -1,
+     "eco": 0,
+     "coinvolgimento": 2.8903717578961645,
+     "sorpresa": 0.6984898758670018,
+     "emozione": -0.5001927642072931
+    },
+    "accoglienza": -1,
+    "registro": "naturale",
+    "vantaggio": 0.2661320148749663
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 133,
+   "q": "No, non è vero. Ma non ha ben chiaro come fare per coinvolgere i partecipanti al post evento.",
+   "reazione": -1,
+   "risposta": "Ma non ha ben chiaro come fare per coinvolgere i partecipanti al post evento.",
+   "ramo": "retrieved",
+   "registro": "naturale",
+   "lunghezza": "lunga",
+   "previsti": {
+    "esito": -0.06994750435528824,
+    "eco": 0.005652318562412176,
+    "coinvolgimento": 2.6067396085172563,
+    "sorpresa": 0.7312663195010174,
+    "emozione": -0.050652749565318275
+   },
+   "osservato": {
+    "reali": {
+     "esito": -1,
+     "eco": 0,
+     "coinvolgimento": 2.9444389791664403,
+     "sorpresa": 0.7673802413841666,
+     "emozione": 0
+    },
+    "accoglienza": -1,
+    "registro": "naturale",
+    "vantaggio": 0.24939257757193956
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 134,
+   "q": "No, non è vero. Il disturbo è molto diffuso in caso di emicrania.",
+   "reazione": -1,
+   "risposta": "Questo mi sembra nuovo rispetto a prima.",
+   "ramo": "stub",
+   "registro": "conversazionale",
+   "lunghezza": "breve",
+   "previsti": {
+    "esito": 0.516166772385778,
+    "eco": 0.0014543355123613053,
+    "coinvolgimento": 2.5470343582620587,
+    "sorpresa": 0.73466219132348,
+    "emozione": -0.06720761984158155
+   },
+   "osservato": {
+    "reali": {
+     "esito": -1,
+     "eco": 0,
+     "coinvolgimento": 2.6390573296152584,
+     "sorpresa": 0.49279565939970615,
+     "emozione": 0
+    },
+    "accoglienza": -1,
+    "registro": "naturale",
+    "vantaggio": 0.11309875217764409
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 135,
+   "q": "Sì, esatto. Le teorie sviluppate dagli ufologi per spiegare il fenomeno sono molteplici.",
+   "reazione": 1,
+   "risposta": "Le teorie sviluppate dagli ufologi per spiegare il fenomeno sono molteplici.",
+   "ramo": "retrieved",
+   "registro": "naturale",
+   "lunghezza": "media",
+   "previsti": {
+    "esito": 0.07717334095255984,
+    "eco": 0.00286276360507418,
+    "coinvolgimento": 2.514579111614027,
+    "sorpresa": 0.742421061133441,
+    "emozione": -0.043443300112095164
+   },
+   "osservato": {
+    "reali": {
+     "esito": 1,
+     "eco": 0,
+     "coinvolgimento": 2.6390573296152584,
+     "sorpresa": 0.7493113387835775,
+     "emozione": 0
+    },
+    "accoglienza": 1,
+    "registro": "conversazionale",
+    "vantaggio": 0.179958386192889
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 136,
+   "q": "Sua impresa era ad ogni costo e sua passione dominante l'amore dell'impossibile.",
+   "reazione": 0,
+   "risposta": "Che bella notizia, sono contenta per te! Raccontami di più.",
+   "ramo": "dialogo",
+   "registro": "naturale",
+   "lunghezza": "media",
+   "previsti": {
+    "esito": -0.10874353714249249,
+    "eco": 0.0032853467494847813,
+    "coinvolgimento": 2.4474227650729414,
+    "sorpresa": 0.7560118194960934,
+    "emozione": -0.006910974138614213
+   },
+   "osservato": {
+    "reali": {
+     "esito": 0,
+     "eco": 0,
+     "coinvolgimento": 2.5649493574615367,
+     "sorpresa": 0.7675442774255155,
+     "emozione": 0.5902049146162082
+    },
+    "accoglienza": 0.15412294876972488,
+    "registro": "naturale",
+    "vantaggio": 0.03953832952372008
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 137,
+   "q": "I lavori tuttavia proseguirono a rilento anche per la mancanza di acqua in zona.",
+   "reazione": 0,
+   "risposta": "Mi dispiace che ti senta così. Ti va di raccontarmi cosa è successo?",
+   "ramo": "dialogo",
+   "registro": "naturale",
+   "lunghezza": "lunga",
+   "previsti": {
+    "esito": -0.3671650678013922,
+    "eco": 0.006393081132954073,
+    "coinvolgimento": 2.5689105935768546,
+    "sorpresa": 0.7235413979198064,
+    "emozione": -0.029238864417360143
+   },
+   "osservato": {
+    "reali": {
+     "esito": 0,
+     "eco": 0,
+     "coinvolgimento": 2.70805020110221,
+     "sorpresa": 0.5969679022199524,
+     "emozione": -0.5001927642072931
+    },
+    "accoglienza": -0.5001156585243758,
+    "registro": "naturale",
+    "vantaggio": 0.008128231428753754
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 138,
+   "q": "No, non è vero. Tutte le melodie sono registrate nella forma bar.",
+   "reazione": -1,
+   "risposta": "Le melodie \"moderatamente fiorite\" di tutte queste tre sono scritte nella forma bar.",
+   "ramo": "retrieved",
+   "registro": "naturale",
+   "lunghezza": "lunga",
+   "previsti": {
+    "esito": -0.12053416520065735,
+    "eco": 0.004801544857996888,
+    "coinvolgimento": 2.595566997666669,
+    "sorpresa": 0.7224835809532328,
+    "emozione": -0.03662431995283458
+   },
+   "osservato": {
+    "reali": {
+     "esito": -1,
+     "eco": 0,
+     "coinvolgimento": 2.5649493574615367,
+     "sorpresa": 0.7033802603056485,
+     "emozione": 0
+    },
+    "accoglienza": -1,
+    "registro": "naturale",
+    "vantaggio": 0.24608253390069612
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 139,
+   "q": "No, non è vero. I figli di una famiglia patchwork non sono necessariamente parenti biologici.",
+   "reazione": -1,
+   "risposta": "I figli di una famiglia patchwork non sono necessariamente parenti biologici.",
+   "ramo": "retrieved",
+   "registro": "naturale",
+   "lunghezza": "media",
+   "previsti": {
+    "esito": 0.023973716734804897,
+    "eco": 0.002188884539540719,
+    "coinvolgimento": 2.527800946666134,
+    "sorpresa": 0.7339179808359807,
+    "emozione": -0.03179996320857263
+   },
+   "osservato": {
+    "reali": {
+     "esito": -1,
+     "eco": 0,
+     "coinvolgimento": 2.772588722239781,
+     "sorpresa": 0.6225951723909392,
+     "emozione": 0
+    },
+    "accoglienza": -1,
+    "registro": "naturale",
+    "vantaggio": 0.09151708260032865
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 140,
+   "q": "Questo, secondo le indiscrezioni, era dovuto a un atteggiamento di discriminazione religiosa.",
+   "reazione": 0,
+   "risposta": "Non ho materiale pertinente per rispondere a questo.",
+   "ramo": "nomaterial",
+   "registro": "conversazionale",
+   "lunghezza": "breve",
+   "previsti": {
+    "esito": 0.49221788492758445,
+    "eco": 0.0007694388552384735,
+    "coinvolgimento": 2.55014302479289,
+    "sorpresa": 0.7284073627518148,
+    "emozione": -0.05314572373114527
+   },
+   "osservato": {
+    "reali": {
+     "esito": 0,
+     "eco": 0,
+     "coinvolgimento": 2.5649493574615367,
+     "sorpresa": 0.6241198252718084,
+     "emozione": 0
+    },
+    "accoglienza": -0.2,
+    "registro": "naturale",
+    "vantaggio": 0.01926314163259755
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 141,
+   "q": "Sì, esatto. Un ricercato di buon cuore salva la vita della figlia dello sceriffo.",
+   "reazione": 1,
+   "risposta": "Che bella notizia, sono contenta per te! Raccontami di più.",
+   "ramo": "dialogo",
+   "registro": "naturale",
+   "lunghezza": "media",
+   "previsti": {
+    "esito": -0.14369547793917697,
+    "eco": 0.0026173491321824093,
+    "coinvolgimento": 2.462447447726703,
+    "sorpresa": 0.747477151460012,
+    "emozione": -0.01022480226492288
+   },
+   "osservato": {
+    "reali": {
+     "esito": 1,
+     "eco": 0,
+     "coinvolgimento": 2.70805020110221,
+     "sorpresa": 0.8812151237862015,
+     "emozione": 0.5001927642072931
+    },
+    "accoglienza": 1,
+    "registro": "conversazionale",
+    "vantaggio": 0.21485894246379222
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 142,
+   "q": "La bocca è piccola ma può allungarsi a tubo per catturare le prede.",
+   "reazione": 0,
+   "risposta": "La bocca può allungarsi a tubo e le mascelle non sono molto allungate.",
+   "ramo": "retrieved",
+   "registro": "naturale",
+   "lunghezza": "lunga",
+   "previsti": {
+    "esito": -0.13767700198504812,
+    "eco": 0.004444224468269764,
+    "coinvolgimento": 2.6256226758712877,
+    "sorpresa": 0.7131113025177124,
+    "emozione": -0.016124639458535914
+   },
+   "osservato": {
+    "reali": {
+     "esito": 0,
+     "eco": 0,
+     "coinvolgimento": 2.6390573296152584,
+     "sorpresa": 0.708205969431577,
+     "emozione": 0
+    },
+    "accoglienza": -0.2,
+    "registro": "naturale",
+    "vantaggio": -0.009347738969588487
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 143,
+   "q": "No, non è vero. Secondo la loro mitologia all'inizio dei tempi esisteva solo acqua.",
+   "reazione": -1,
+   "risposta": "Secondo la loro mitologia all'inizio dei tempi esisteva solo acqua.",
+   "ramo": "retrieved",
+   "registro": "naturale",
+   "lunghezza": "media",
+   "previsti": {
+    "esito": 0.013463293741132133,
+    "eco": 0.0018856122223972682,
+    "coinvolgimento": 2.5730202975007823,
+    "sorpresa": 0.7252642642755791,
+    "emozione": -0.012221621577923671
+   },
+   "osservato": {
+    "reali": {
+     "esito": -1,
+     "eco": 0,
+     "coinvolgimento": 2.70805020110221,
+     "sorpresa": 0.7051349764592288,
+     "emozione": 0
+    },
+    "accoglienza": -1,
+    "registro": "naturale",
+    "vantaggio": 0.1313385009925241
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 144,
+   "q": "Il vocabolario per gli uomini è essenzialmente forme varie di ritmi.",
+   "reazione": 0,
+   "risposta": "Preferisco restare cauto su questo punto per ora.",
+   "ramo": "stub",
+   "registro": "conversazionale",
+   "lunghezza": "breve",
+   "previsti": {
+    "esito": 0.48694836851645085,
+    "eco": 0.0004671493665930008,
+    "coinvolgimento": 2.5653515381661207,
+    "sorpresa": 0.7345223855952578,
+    "emozione": -0.026555423846167228
+   },
+   "osservato": {
+    "reali": {
+     "esito": 0,
+     "eco": 0,
+     "coinvolgimento": 2.4849066497880004,
+     "sorpresa": 0.8007829419677741,
+     "emozione": 0
+    },
+    "accoglienza": -0.2,
+    "registro": "naturale",
+    "vantaggio": 0.055768353129433935
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 145,
+   "q": "Sì, esatto. Fu però l'inizio di un lento declino per il fantino.",
+   "reazione": 1,
+   "risposta": "Fu però l'inizio di un lento declino per il fantino.",
+   "ramo": "retrieved",
+   "registro": "naturale",
+   "lunghezza": "media",
+   "previsti": {
+    "esito": 0.027339514014403626,
+    "eco": 0.001741560963889251,
+    "coinvolgimento": 2.561217249528341,
+    "sorpresa": 0.7276687655405171,
+    "emozione": -0.010417260164199225
+   },
+   "osservato": {
+    "reali": {
+     "esito": 1,
+     "eco": 0,
+     "coinvolgimento": 2.5649493574615367,
+     "sorpresa": 0.6359361341510299,
+     "emozione": 0
+    },
+    "accoglienza": 1,
+    "registro": "conversazionale",
+    "vantaggio": 0.19659918425822542
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 146,
+   "q": "Nella stratigrafia sono state rinvenute sepolture di epoca romana.",
+   "reazione": 0,
+   "risposta": "Nel suo territorio si sono rinvenute sepolture italiche e monete greche e romane.",
+   "ramo": "retrieved",
+   "registro": "naturale",
+   "lunghezza": "lunga",
+   "previsti": {
+    "esito": -0.15775657812249155,
+    "eco": 0.004150260566107758,
+    "coinvolgimento": 2.6490090786289917,
+    "sorpresa": 0.7112748838030285,
+    "emozione": -0.013599864404030788
+   },
+   "osservato": {
+    "reali": {
+     "esito": 0,
+     "eco": 0,
+     "coinvolgimento": 2.302585092994046,
+     "sorpresa": 0.9152990211811113,
+     "emozione": 0
+    },
+    "accoglienza": -0.2,
+    "registro": "naturale",
+    "vantaggio": 0.03320524299279819
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 147,
+   "q": "No, non è vero. In seguito ha pubblicato altri quattro romanzi e un saggio.",
+   "reazione": -1,
+   "risposta": "Che bella notizia, sono contenta per te! Raccontami di più.",
+   "ramo": "dialogo",
+   "registro": "naturale",
+   "lunghezza": "media",
+   "previsti": {
+    "esito": -0.17898000381267887,
+    "eco": 0.0021552562822268685,
+    "coinvolgimento": 2.4950403430305803,
+    "sorpresa": 0.7415282897047566,
+    "emozione": 0.008898060521253682
+   },
+   "osservato": {
+    "reali": {
+     "esito": -1,
+     "eco": 0,
+     "coinvolgimento": 2.70805020110221,
+     "sorpresa": 0.6681315323119095,
+     "emozione": 0.5001927642072931
+    },
+    "accoglienza": -0.8499421707378121,
+    "registro": "naturale",
+    "vantaggio": 0.12575328906124578
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 148,
+   "q": "La facciata, per mancanza di fondi rimase incompiuta per molti anni.",
+   "reazione": 0,
+   "risposta": "Mi dispiace che ti senta così. Ti va di raccontarmi cosa è successo?",
+   "ramo": "dialogo",
+   "registro": "naturale",
+   "lunghezza": "lunga",
+   "previsti": {
+    "esito": -0.4583006170104707,
+    "eco": 0.005232901654098511,
+    "coinvolgimento": 2.609636771027633,
+    "sorpresa": 0.7133638820050983,
+    "emozione": -0.008723404150919989
+   },
+   "osservato": {
+    "reali": {
+     "esito": 0,
+     "eco": 0,
+     "coinvolgimento": 2.4849066497880004,
+     "sorpresa": 0.718766493285895,
+     "emozione": -0.5001927642072931
+    },
+    "accoglienza": -0.5001156585243758,
+    "registro": "naturale",
+    "vantaggio": -0.07386500190633943
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 149,
+   "q": "No, non è vero. In questo periodo iniziò anche a praticare l'uso della katana.",
+   "reazione": -1,
+   "risposta": "Questa domanda tocca qualcosa che sto ancora integrando.",
+   "ramo": "stub",
+   "registro": "conversazionale",
+   "lunghezza": "breve",
+   "previsti": {
+    "esito": 0.4664131013702554,
+    "eco": 0.000019646939223132815,
+    "coinvolgimento": 2.583146801715631,
+    "sorpresa": 0.7256832297538658,
+    "emozione": -0.02269855828870246
+   },
+   "osservato": {
+    "reali": {
+     "esito": -1,
+     "eco": 0,
+     "coinvolgimento": 2.70805020110221,
+     "sorpresa": 0.5541712807238642,
+     "emozione": 0
+    },
+    "accoglienza": -1,
+    "registro": "naturale",
+    "vantaggio": 0.22915030850523532
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 150,
+   "q": "Sì, esatto. Non ottiene punti validi per la classifica mondiale.",
+   "reazione": 1,
+   "risposta": "Non e' semplice rispondere con certezza a questo.",
+   "ramo": "stub",
+   "registro": "conversazionale",
+   "lunghezza": "breve",
+   "previsti": {
+    "esito": 0.5012018733543855,
+    "eco": 0.0001901548890609512,
+    "coinvolgimento": 2.6024392177226767,
+    "sorpresa": 0.7148679758123677,
+    "emozione": -0.022273167953509736
+   },
+   "osservato": {
+    "reali": {
+     "esito": 1,
+     "eco": 0,
+     "coinvolgimento": 2.3978952727983707,
+     "sorpresa": 0.6855052193516976,
+     "emozione": 0
+    },
+    "accoglienza": 1,
+    "registro": "conversazionale",
+    "vantaggio": 0.2644565506851277
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 151,
+   "q": "Sì, esatto. Il ciborio presenta colonne tortili e due belle statuette che arricchiscono il primo ordine.",
+   "reazione": 1,
+   "risposta": "Che bella notizia, sono contenta per te! Raccontami di più.",
+   "ramo": "dialogo",
+   "registro": "naturale",
+   "lunghezza": "media",
+   "previsti": {
+    "esito": -0.15951243617907587,
+    "eco": 0.001879151741629528,
+    "coinvolgimento": 2.514035370709469,
+    "sorpresa": 0.7301524293627293,
+    "emozione": 0.0016026540358765862
+   },
+   "osservato": {
+    "reali": {
+     "esito": 1,
+     "eco": 0,
+     "coinvolgimento": 2.833213344056216,
+     "sorpresa": 0.713273062605912,
+     "emozione": 0.5001927642072931
+    },
+    "accoglienza": 1,
+    "registro": "conversazionale",
+    "vantaggio": 0.28185093667719274
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 152,
+   "q": "Rappresenta un tipo di castrazione effettuata mediante la somministrazione di ormoni.",
+   "reazione": 0,
+   "risposta": "Posso provare a dirlo in un altro modo.",
+   "ramo": "stub",
+   "registro": "conversazionale",
+   "lunghezza": "breve",
+   "previsti": {
+    "esito": 0.5262921747377272,
+    "eco": 0.00009738632793624709,
+    "coinvolgimento": 2.6054164785869647,
+    "sorpresa": 0.7200423848920211,
+    "emozione": 0.0011689556461568825
+   },
+   "osservato": {
+    "reali": {
+     "esito": 0,
+     "eco": 0,
+     "coinvolgimento": 2.4849066497880004,
+     "sorpresa": 0.836526855501472,
+     "emozione": 0
+    },
+    "accoglienza": -0.2,
+    "registro": "naturale",
+    "vantaggio": -0.048506218089537936
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 153,
+   "q": "Sì, esatto. È stato vicecapo di gabinetto e capo dell'ufficio legislativo nel ministero dei lavori pubblici.",
+   "reazione": 1,
+   "risposta": "Questo cambia un poco il mio stato interno.",
+   "ramo": "stub",
+   "registro": "conversazionale",
+   "lunghezza": "breve",
+   "previsti": {
+    "esito": 0.5474636221366633,
+    "eco": 0.00009989633228756198,
+    "coinvolgimento": 2.6087247425591893,
+    "sorpresa": 0.723338857555246,
+    "emozione": 0.0010115622992729494
+   },
+   "osservato": {
+    "reali": {
+     "esito": 1,
+     "eco": 0,
+     "coinvolgimento": 2.833213344056216,
+     "sorpresa": 0.7606016799229616,
+     "emozione": 0
+    },
+    "accoglienza": 1,
+    "registro": "conversazionale",
+    "vantaggio": 0.2787710873688636
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 154,
+   "q": "Sì, esatto. Il giorno successivo sembra che tutto sia finito.",
+   "reazione": 1,
+   "risposta": "Questo cambia un poco il mio stato interno.",
+   "ramo": "stub",
+   "registro": "conversazionale",
+   "lunghezza": "breve",
+   "previsti": {
+    "esito": 0.5671993469974572,
+    "eco": 0.00007403642626362578,
+    "coinvolgimento": 2.5925662174544724,
+    "sorpresa": 0.7264950178513427,
+    "emozione": 0.0010758148830042292
+   },
+   "osservato": {
+    "reali": {
+     "esito": 1,
+     "eco": 0,
+     "coinvolgimento": 2.3978952727983707,
+     "sorpresa": 0.7689553914355743,
+     "emozione": 0
+    },
+    "accoglienza": 1,
+    "registro": "conversazionale",
+    "vantaggio": 0.28935681106833167
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 155,
+   "q": "Sì, esatto. Per stendersi sulle seggiole a sdraio o per prendere l’aperitivo al bar.",
+   "reazione": 1,
+   "risposta": "Per stendersi sulle seggiole a sdraio o per prendere l’aperitivo al bar.",
+   "ramo": "retrieved",
+   "registro": "naturale",
+   "lunghezza": "media",
+   "previsti": {
+    "esito": 0.0805006357778829,
+    "eco": 0.001317028264797044,
+    "coinvolgimento": 2.5831859492364826,
+    "sorpresa": 0.7224104789156852,
+    "emozione": 0.007793174283171821
+   },
+   "osservato": {
+    "reali": {
+     "esito": 1,
+     "eco": 0,
+     "coinvolgimento": 2.70805020110221,
+     "sorpresa": 0.6665642660677139,
+     "emozione": 0
+    },
+    "accoglienza": 1,
+    "registro": "conversazionale",
+    "vantaggio": 0.2992246734987286
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 156,
+   "q": "Gli mancano ancora meno di due anni per giungere a fine pena.",
+   "reazione": 0,
+   "risposta": "Mi dispiace che ti senta così. Ti va di raccontarmi cosa è successo?",
+   "ramo": "dialogo",
+   "registro": "naturale",
+   "lunghezza": "lunga",
+   "previsti": {
+    "esito": -0.40506369890958055,
+    "eco": 0.0049330666726521465,
+    "coinvolgimento": 2.6277347785904834,
+    "sorpresa": 0.7089158787865352,
+    "emozione": -0.010409231852890548
+   },
+   "osservato": {
+    "reali": {
+     "esito": 0,
+     "eco": 0,
+     "coinvolgimento": 2.5649493574615367,
+     "sorpresa": 0.8521443141717278,
+     "emozione": -0.5001927642072931
+    },
+    "accoglienza": -0.5001156585243758,
+    "registro": "naturale",
+    "vantaggio": -0.02462531788894145
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 157,
+   "q": "No, non è vero. La data di tale pubblicazione varia a seconda delle fonti.",
+   "reazione": -1,
+   "risposta": "La data di tale pubblicazione varia a seconda delle fonti.",
+   "ramo": "retrieved",
+   "registro": "naturale",
+   "lunghezza": "media",
+   "previsti": {
+    "esito": 0.060604860188357076,
+    "eco": 0.001136287846871779,
+    "coinvolgimento": 2.5995727621265408,
+    "sorpresa": 0.7218983869371494,
+    "emozione": -0.014762603837290215
+   },
+   "osservato": {
+    "reali": {
+     "esito": -1,
+     "eco": 0,
+     "coinvolgimento": 2.70805020110221,
+     "sorpresa": 0.6175585279020199,
+     "emozione": 0
+    },
+    "accoglienza": -1,
+    "registro": "naturale",
+    "vantaggio": 0.2181568494547903
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 158,
+   "q": "Una volta presi tutti e quattro si ricomincia con una nuova banda identica.",
+   "reazione": 0,
+   "risposta": "Non ho materiale pertinente per rispondere a questo.",
+   "ramo": "nomaterial",
+   "registro": "conversazionale",
+   "lunghezza": "breve",
+   "previsti": {
+    "esito": 0.5716217618274698,
+    "eco": 0,
+    "coinvolgimento": 2.622293473848846,
+    "sorpresa": 0.722982967698762,
+    "emozione": -0.01572231136867572
+   },
+   "osservato": {
+    "reali": {
+     "esito": 0,
+     "eco": 0,
+     "coinvolgimento": 2.6390573296152584,
+     "sorpresa": 0.8300703818024794,
+     "emozione": 0
+    },
+    "accoglienza": -0.2,
+    "registro": "naturale",
+    "vantaggio": -0.030302430094178538
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  },
+  {
+   "i": 159,
+   "q": "Sì, esatto. Il loro nome li definisce come contenuti nel nucleo delle cellule.",
+   "reazione": 1,
+   "risposta": "Il loro nome li definisce come contenuti nel nucleo delle cellule.",
+   "ramo": "retrieved",
+   "registro": "naturale",
+   "lunghezza": "media",
+   "previsti": {
+    "esito": 0.07257045658246754,
+    "eco": 0.0010982283739238803,
+    "coinvolgimento": 2.611272769773112,
+    "sorpresa": 0.7212723157580675,
+    "emozione": -0.013404473969780263
+   },
+   "osservato": {
+    "reali": {
+     "esito": 1,
+     "eco": 0,
+     "coinvolgimento": 2.6390573296152584,
+     "sorpresa": 0.6238713528577225,
+     "emozione": 0
+    },
+    "accoglienza": 1,
+    "registro": "conversazionale",
+    "vantaggio": 0.3014358809137349
+   },
+   "stile": {
+    "registro:conversazionale": 1,
+    "registro:naturale": 1,
+    "registro:aforisma": 1,
+    "lunghezza:breve": 1,
+    "lunghezza:media": 1,
+    "lunghezza:lunga": 1,
+    "forma:domanda": 1,
+    "forma:affermazione": 1
+   }
+  }
+ ]
+}

@@ -1,0 +1,3 @@
+// Fa camminare Joi nella pagina aperta: node vai697.js <porta CDP> <meta> [js nella pagina]. GPL-3.0.
+const { chromium } = require('playwright'); (async () => { const b = await chromium.connectOverCDP('http://127.0.0.1:' + process.argv[2], { timeout: 60000 }), p = b.contexts()[0].pages()[0]; let f = null; for (const q of p.frames()) if (await q.evaluate(() => typeof joiCorpo !== 'undefined' && !!joiCorpo.tempi).catch(() => 0)) { f = q; break; }
+  if (process.argv[4]) console.log(await f.evaluate(process.argv[4])); if (process.argv[3]) console.log(JSON.stringify(await f.evaluate(m => joiCorpo.vai(m === 'centro' ? [0, 0] : m), process.argv[3]))); process.exit(0); })();

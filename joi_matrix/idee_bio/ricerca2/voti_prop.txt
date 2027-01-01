@@ -1,0 +1,32 @@
+105 dia1
+79 emo1
+74 asc1
+119 sap1
+114 dia1
+73 sap1
+84 asc1
+90 sap1
+127 dia1
+18 dia1
+103 emo1
+76 dia1
+89 asc1
+43 emo2
+11 sap1
+145 dia1 asc1
+50 asc1
+143 asc1
+85 asc1
+41 sap2 con1
+156 asc1
+157 asc1
+94 asc1
+116 mon1
+52 sap1 asc1
+69 asc1
+83 asc1
+125 sap1 con1
+65 asc1
+23 mon1
+113 asc1
+61 asc1

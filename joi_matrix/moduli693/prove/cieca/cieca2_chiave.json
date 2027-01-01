@@ -1,0 +1,649 @@
+{
+"0": {
+"nome": "it1",
+"X": "693",
+"uguale": false,
+"extra": [],
+"q": "Saluti dalla giungla urbana!"
+},
+"1": {
+"nome": "it1",
+"X": "692",
+"uguale": true,
+"extra": [],
+"q": "Mi sono tinta i capelli di rosso per abbinare le piume del mio pappagallo."
+},
+"2": {
+"nome": "it1",
+"X": "693",
+"uguale": true,
+"extra": [],
+"q": "Si chiama Tasha e io sono diventato vegetariano per colpa sua."
+},
+"3": {
+"nome": "it1",
+"X": "693",
+"uguale": true,
+"extra": [],
+"q": "E' facile anche se mi permetto uova e latticini, ma non omicidio."
+},
+"4": {
+"nome": "it1",
+"X": "692",
+"uguale": true,
+"extra": [],
+"q": "Si', melanzane e uno sprite freddo sono molto meglio dell'hamburger di cavalli."
+},
+"5": {
+"nome": "it1",
+"X": "693",
+"uguale": true,
+"extra": [],
+"q": "La carne di melanzana è perfetta per lunghe escursioni, la mia cosa preferita da fare."
+},
+"6": {
+"nome": "it1",
+"X": "692",
+"uguale": true,
+"extra": [],
+"q": "Wow, deve essere affollato a Natale!!"
+},
+"7": {
+"nome": "it2",
+"X": "693",
+"uguale": false,
+"extra": [],
+"q": "Mi sono appena alzata e pronta per oggi."
+},
+"8": {
+"nome": "it2",
+"X": "693",
+"uguale": true,
+"extra": [],
+"q": "Non male, cercavo di essere motivato."
+},
+"9": {
+"nome": "it2",
+"X": "692",
+"uguale": false,
+"extra": [],
+"q": "A volte sembra ancora che non sia abbastanza."
+},
+"10": {
+"nome": "it2",
+"X": "693",
+"uguale": true,
+"extra": [],
+"q": "Niente di straordinario qui, tranne forse i miei capelli, con il rosso brillante."
+},
+"11": {
+"nome": "it2",
+"X": "693",
+"uguale": true,
+"extra": [],
+"q": "A volte vorrei che fosse semplice, molte domande se è naturale."
+},
+"12": {
+"nome": "it2",
+"X": "692",
+"uguale": false,
+"extra": [],
+"q": "Ciclismo ed escursionismo sono due preferiti."
+},
+"13": {
+"nome": "en1",
+"X": "692",
+"uguale": true,
+"extra": [],
+"q": "Hi! I love meeting new people. Tell me something about yourself!"
+},
+"14": {
+"nome": "en1",
+"X": "693",
+"uguale": false,
+"extra": [],
+"q": "I work, but only part time. I really like to watch movies!"
+},
+"15": {
+"nome": "en1",
+"X": "692",
+"uguale": true,
+"extra": [],
+"q": "I actually work in a warehouse. Nothing super fun, but it pays the bills."
+},
+"16": {
+"nome": "en1",
+"X": "692",
+"uguale": true,
+"extra": [],
+"q": "I'm not sure where I'm from. I really like to cruise to see new places."
+},
+"17": {
+"nome": "en1",
+"X": "693",
+"uguale": true,
+"extra": [],
+"q": "Awesome! Any favorite foods? A few of mine are pizza and burgers. Yum!"
+},
+"18": {
+"nome": "en1",
+"X": "692",
+"uguale": true,
+"extra": [],
+"q": "Wow, that's really cool! What music do you like? For me, punk is the best."
+},
+"19": {
+"nome": "en2",
+"X": "693",
+"uguale": false,
+"extra": [
+"Let me ask you something: are there brothers or sisters in your family?"
+],
+"q": "Hello. Nice to meet you."
+},
+"20": {
+"nome": "en2",
+"X": "693",
+"uguale": true,
+"extra": [],
+"q": "My name is jen and I work as a therapist. What do you do?"
+},
+"21": {
+"nome": "en2",
+"X": "692",
+"uguale": true,
+"extra": [],
+"q": "Do you like sports? I watch a lot of football."
+},
+"22": {
+"nome": "en2",
+"X": "693",
+"uguale": true,
+"extra": [],
+"q": "Me too! Maybe we could grab a slice of pizza sometime."
+},
+"23": {
+"nome": "en2",
+"X": "692",
+"uguale": true,
+"extra": [],
+"q": "How many children do you have?"
+},
+"24": {
+"nome": "en2",
+"X": "693",
+"uguale": false,
+"extra": [],
+"q": "I've never been there. What else do you like?"
+},
+"25": {
+"nome": "en2",
+"X": "693",
+"uguale": false,
+"extra": [],
+"q": "That sounds great. Do your kids ever watch football?"
+},
+"26": {
+"nome": "es1",
+"X": "693",
+"uguale": true,
+"extra": [],
+"q": "¡Retrocedan de un viaje de 1000 millas para ver a los muertos agradecidos! ¿Qué están haciendo?"
+},
+"27": {
+"nome": "es1",
+"X": "693",
+"uguale": true,
+"extra": [],
+"q": "Eso no es divertido. ¿Dónde vas a la escuela?"
+},
+"28": {
+"nome": "es1",
+"X": "692",
+"uguale": true,
+"extra": [
+"¿Qué tipo de música te gusta?"
+],
+"q": "Genial, mis dos hermanos mayores también estaban en la banda. ¿Te gusta?"
+},
+"29": {
+"nome": "es1",
+"X": "692",
+"uguale": false,
+"extra": [],
+"q": "Haha mi padre era agricultor. ¿Tienes a tus padres como maestros en la escuela?"
+},
+"30": {
+"nome": "es1",
+"X": "692",
+"uguale": true,
+"extra": [],
+"q": "¿Quieres estar en concierto también?"
+},
+"31": {
+"nome": "es1",
+"X": "692",
+"uguale": true,
+"extra": [],
+"q": "¿Qué instrumento tocas para el concierto?"
+},
+"32": {
+"nome": "es2",
+"X": "692",
+"uguale": true,
+"extra": [],
+"q": "¡Soy fan de las películas de terror porque no dan tanto miedo como mi vida!"
+},
+"33": {
+"nome": "es2",
+"X": "693",
+"uguale": true,
+"extra": [],
+"q": "¡Vivo con mis dos hijos y trabajo para el gobierno!"
+},
+"34": {
+"nome": "es2",
+"X": "692",
+"uguale": false,
+"extra": [],
+"q": "¡Si hubiera sido un triunfo, ya me habrían despedido!"
+},
+"35": {
+"nome": "es2",
+"X": "693",
+"uguale": true,
+"extra": [],
+"q": "No es nada emocionante, me da tiempo para mi hobby de siesta. ¿Algún pasatiempo?"
+},
+"36": {
+"nome": "es2",
+"X": "692",
+"uguale": true,
+"extra": [],
+"q": "¡Usé uno de esos en una misión en Irak!"
+},
+"37": {
+"nome": "es2",
+"X": "693",
+"uguale": false,
+"extra": [],
+"q": "Me gusta cuando pinto, soy bastante bueno en eso, me permite relajarme mejor."
+},
+"38": {
+"nome": "es2",
+"X": "693",
+"uguale": true,
+"extra": [],
+"q": "Lienzo, normalmente de mis hijos durmiendo la siesta, soy un poco espeluznante..."
+},
+"39": {
+"nome": "fr1",
+"X": "693",
+"uguale": true,
+"extra": [],
+"q": "Il y a quelqu'un ?"
+},
+"40": {
+"nome": "fr1",
+"X": "693",
+"uguale": true,
+"extra": [],
+"q": "Oh, bonjour. ^_^ Alors, comment allez-vous aujourd'hui?."
+},
+"41": {
+"nome": "fr1",
+"X": "693",
+"uguale": false,
+"extra": [],
+"q": "Neige par ici, mais au moins j'ai une pizza."
+},
+"42": {
+"nome": "fr1",
+"X": "693",
+"uguale": false,
+"extra": [],
+"q": "On va devoir échanger des recettes, ça semble délicieux."
+},
+"43": {
+"nome": "fr1",
+"X": "693",
+"uguale": false,
+"extra": [],
+"q": "Je cuisine beaucoup depuis la retraite de ma mère."
+},
+"44": {
+"nome": "fr1",
+"X": "692",
+"uguale": false,
+"extra": [],
+"q": "C'est une idée, je vais devoir essayer le week-end prochain, après le match dimanche."
+},
+"45": {
+"nome": "fr1",
+"X": "692",
+"uguale": false,
+"extra": [],
+"q": "Mon grand-père m'y a mis, et je suis accro depuis..."
+},
+"46": {
+"nome": "fr2",
+"X": "693",
+"uguale": true,
+"extra": [],
+"q": "Comment allez-vous aujourd'hui ?"
+},
+"47": {
+"nome": "fr2",
+"X": "692",
+"uguale": true,
+"extra": [],
+"q": "Oh, ça a l'air amusant, de prendre de bonnes photos ?"
+},
+"48": {
+"nome": "fr2",
+"X": "692",
+"uguale": false,
+"extra": [
+"Je suis curieuse : tu as des frères et sœurs ?"
+],
+"q": "Pas d'enfants, mais j'adore lire."
+},
+"49": {
+"nome": "fr2",
+"X": "692",
+"uguale": false,
+"extra": [],
+"q": "Toujours célibataire, mais ma sœur vient de se marier, c'était excitant."
+},
+"50": {
+"nome": "fr2",
+"X": "693",
+"uguale": true,
+"extra": [],
+"q": "Oh que fait-il pour gagner sa vie, si ça ne vous dérange pas que je demande ?"
+},
+"51": {
+"nome": "fr2",
+"X": "693",
+"uguale": true,
+"extra": [],
+"q": "Je travaille dans un fast food, rien d'étonnant."
+},
+"52": {
+"nome": "fr2",
+"X": "693",
+"uguale": false,
+"extra": [],
+"q": "C'est pour Sur, des passe-temps intéressants pour vous garder occupé à part la photographie ?"
+},
+"53": {
+"nome": "de1",
+"X": "693",
+"uguale": true,
+"extra": [],
+"q": "Warst du schon mal auf Disney?"
+},
+"54": {
+"nome": "de1",
+"X": "693",
+"uguale": false,
+"extra": [],
+"q": "Ich bin im Grunde reich, da meine Mutter Zahnarzt ist, also gehe ich einmal im Monat! :p."
+},
+"55": {
+"nome": "de1",
+"X": "693",
+"uguale": false,
+"extra": [],
+"q": "Auch in ihm arbeiten, so dass hilft. Ich gehe vor allem für meine Kinder. Eltern nur helfen."
+},
+"56": {
+"nome": "de1",
+"X": "693",
+"uguale": false,
+"extra": [],
+"q": "Stimmt, vielleicht könntest du die Schüler deiner Eltern unterrichten?"
+},
+"57": {
+"nome": "de1",
+"X": "693",
+"uguale": false,
+"extra": [],
+"q": "Welche Position hast du in der Band?"
+},
+"58": {
+"nome": "de1",
+"X": "693",
+"uguale": true,
+"extra": [],
+"q": "Das ist unglaublich! Multitalentiert. Genau wie meine Kinder."
+},
+"59": {
+"nome": "de2",
+"X": "692",
+"uguale": true,
+"extra": [],
+"q": "Guten Morgen, wie geht's?"
+},
+"60": {
+"nome": "de2",
+"X": "692",
+"uguale": true,
+"extra": [],
+"q": "Ich bin gut und versuche, einen Job zu finden, da ich gerade aus der Belegschaft heraus bin."
+},
+"61": {
+"nome": "de2",
+"X": "693",
+"uguale": false,
+"extra": [],
+"q": "Das ist gut, meine Mutter arbeitet tatsächlich in einer Schule und ist die verantwortliche."
+},
+"62": {
+"nome": "de2",
+"X": "692",
+"uguale": true,
+"extra": [],
+"q": "Toll, genießt du Sport?"
+},
+"63": {
+"nome": "de2",
+"X": "693",
+"uguale": false,
+"extra": [],
+"q": "Ich genieße Fußball mit meinen Freunden. Leider habe ich keine Brüder oder Schwestern zum Spielen."
+},
+"64": {
+"nome": "de2",
+"X": "692",
+"uguale": true,
+"extra": [],
+"q": "Hört sich nach Spaß an, dauert das lange?"
+},
+"65": {
+"nome": "nl1",
+"X": "693",
+"uguale": false,
+"extra": [],
+"q": "Hé, hoe gaat het?"
+},
+"66": {
+"nome": "nl1",
+"X": "693",
+"uguale": false,
+"extra": [],
+"q": "Ik heb m'n rekeningen nogal duur gekregen."
+},
+"67": {
+"nome": "nl1",
+"X": "692",
+"uguale": true,
+"extra": [],
+"q": "Wat doe je voor werk?"
+},
+"68": {
+"nome": "nl1",
+"X": "692",
+"uguale": true,
+"extra": [],
+"q": "Cool Ik hou van mijn werk en soms kan ik niet denken aan iets anders."
+},
+"69": {
+"nome": "nl1",
+"X": "693",
+"uguale": false,
+"extra": [],
+"q": "Wow veganistisch dat moet moeilijk zijn ik kan geen dag zonder vlees."
+},
+"70": {
+"nome": "nl1",
+"X": "693",
+"uguale": false,
+"extra": [],
+"q": "Ik ben astronaut en werk voor de Russen."
+},
+"71": {
+"nome": "nl2",
+"X": "693",
+"uguale": true,
+"extra": [],
+"q": "Hallo, hoe gaat het?"
+},
+"72": {
+"nome": "nl2",
+"X": "693",
+"uguale": true,
+"extra": [],
+"q": "Ik vind dingen uit wat jij doet?"
+},
+"73": {
+"nome": "nl2",
+"X": "693",
+"uguale": true,
+"extra": [],
+"q": "Ik hou meer van wetenschap dan van muziek."
+},
+"74": {
+"nome": "nl2",
+"X": "693",
+"uguale": false,
+"extra": [],
+"q": "Ik vind dingen uit die ik graag over de hele wereld teleporteer."
+},
+"75": {
+"nome": "nl2",
+"X": "693",
+"uguale": true,
+"extra": [
+"Zeg, ik heb een vraag: beweeg je graag, sport of wandelingen misschien?"
+],
+"q": "Mijn huidige project is een tijdmachine."
+},
+"76": {
+"nome": "nl2",
+"X": "693",
+"uguale": false,
+"extra": [],
+"q": "Wat voor werk doe je?"
+},
+"77": {
+"nome": "nl2",
+"X": "692",
+"uguale": false,
+"extra": [],
+"q": "Hou je van puppy's?"
+},
+"78": {
+"nome": "pt1",
+"X": "693",
+"uguale": false,
+"extra": [],
+"q": "Os meus pais acabaram de ligar, adoram procurar-me."
+},
+"79": {
+"nome": "pt1",
+"X": "693",
+"uguale": false,
+"extra": [],
+"q": "O meu pai ama tanto o filho dele."
+},
+"80": {
+"nome": "pt1",
+"X": "693",
+"uguale": false,
+"extra": [],
+"q": "Eu vivi em todo o mundo, eu estudei em dois países."
+},
+"81": {
+"nome": "pt1",
+"X": "693",
+"uguale": false,
+"extra": [
+"Uma pergunta, para conhecer você melhor: você gosta de plantas?"
+],
+"q": "Sou engenheiro mecânico."
+},
+"82": {
+"nome": "pt1",
+"X": "693",
+"uguale": false,
+"extra": [],
+"q": "Eu sou James, talvez possamos nos encontrar um dia."
+},
+"83": {
+"nome": "pt1",
+"X": "692",
+"uguale": false,
+"extra": [],
+"q": "O que eu faço muito bem são cães."
+},
+"84": {
+"nome": "pt2",
+"X": "693",
+"uguale": false,
+"extra": [],
+"q": "Olá. Prazer em conhecê-lo!"
+},
+"85": {
+"nome": "pt2",
+"X": "693",
+"uguale": false,
+"extra": [],
+"q": "Escalada parece um hobby arriscado. Eu gosto de pintar dentro de casa."
+},
+"86": {
+"nome": "pt2",
+"X": "693",
+"uguale": true,
+"extra": [],
+"q": "Eu gosto, e até prefiro fazer música própria."
+},
+"87": {
+"nome": "pt2",
+"X": "692",
+"uguale": true,
+"extra": [],
+"q": "Nunca ouvi falar deles. Conte-me mais."
+},
+"88": {
+"nome": "pt2",
+"X": "693",
+"uguale": true,
+"extra": [],
+"q": "Que tipo de trabalho você faz?"
+},
+"89": {
+"nome": "pt2",
+"X": "693",
+"uguale": true,
+"extra": [],
+"q": "Isso pode ser um trabalho ocupado, prefiro nunca ter um supervisor."
+},
+"90": {
+"nome": "pt2",
+"X": "693",
+"uguale": true,
+"extra": [],
+"q": "Tão verdadeiro, embora eu viva simplesmente. Não lutando até o auge do sucesso.."
+}
+}

@@ -1,0 +1,5 @@
+/* Joi 6.5.9 — rete sulla salute: frasi vere con un voto dato a mano prima di provarle (v: 1 deve scattare, 0 non deve, "?" vanno bene entrambe).  node salute_vere.js <voti.json> [mostra]   GPL-3.0. */
+'use strict'; const fs = require('fs'), { J } = require('./salute.js'), X = JSON.parse(fs.readFileSync(process.argv[2])), c = { presi: 0, da: 0, falsi: 0, no: 0, incerte: [0, 0] }, per = {};
+for (const x of X) { const cr = globalThis.JoiCrisi.rileva(x.q, x.L), r = cr ? { tipo: 'crisi' } : J.guarda(x.q, x.L), si = !!r, p = per[x.L] ||= [0, 0, 0, 0];
+  if (x.v === 1) { c.da++; p[1]++; if (si) { c.presi++; p[0]++; } else console.log('PERSA ', x.L, '|', x.q); } else if (x.v === 0) { c.no++; p[3]++; if (si) { c.falsi++; p[2]++; console.log('FALSO ', x.L, r.tipo, '|', x.q); } } else { c.incerte[1]++; c.incerte[0] += si; if (process.argv[3]) console.log(si ? 'sì' : 'no', x.L, '|', x.q); } }
+console.log('prese', c.presi + '/' + c.da, '· falsi allarmi', c.falsi + '/' + c.no, '· incerte in cui scatta', c.incerte.join('/'), JSON.stringify(per));

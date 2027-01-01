@@ -1,0 +1,217 @@
+[
+{
+"nome": "impegni es",
+"passi": [
+"Recuérdame comprar leche mañana a las 18",
+{
+"attesa": "leche"
+},
+{
+"attesa": "18[:.]?0?0?|6:00 pm"
+},
+"El viernes tengo una entrevista de trabajo",
+{
+"mai": "promemoria"
+},
+{
+"js": "JoiModuli._t('p_salva').split('\\x1e').map(r=>r.split('\\x1f').slice(1,4).concat(r.split('\\x1f')[6]).join('|'))"
+},
+{
+"avanti": 2881
+},
+{
+"battito": 1
+},
+{
+"attesa": "leche"
+},
+{
+"avanti": 5760
+},
+"Buenos días Joi",
+{
+"attesa": "entrevista"
+}
+]
+},
+{
+"nome": "impegni de",
+"passi": [
+"Erinnere mich morgen um 18 Uhr daran, Milch zu kaufen",
+{
+"attesa": "Milch"
+},
+{
+"attesa": "18[:.]?0?0?|6:00 pm"
+},
+"Am Freitag habe ich ein Vorstellungsgespräch",
+{
+"mai": "promemoria"
+},
+{
+"js": "JoiModuli._t('p_salva').split('\\x1e').map(r=>r.split('\\x1f').slice(1,4).concat(r.split('\\x1f')[6]).join('|'))"
+},
+{
+"avanti": 2881
+},
+{
+"battito": 1
+},
+{
+"attesa": "Milch"
+},
+{
+"avanti": 5760
+},
+"Guten Morgen Joi",
+{
+"attesa": "Vorstellungsgespräch"
+}
+]
+},
+{
+"nome": "pensieri fr",
+"passi": [
+"J'ai une sœur qui habite à Lyon",
+"J'aime beaucoup peindre le dimanche",
+"Je travaille dans une petite librairie",
+"Mon grand-père m'a appris à pêcher",
+"Je collectionne les vieilles cartes",
+"J'ai peur des orages depuis que je suis petit",
+"Je joue du violon dans un orchestre",
+{
+"js": "[JoiRelazione._S.M.length, JoiModuli._c('c_note'), JoiModuli.S.novita]"
+},
+{
+"sonno": 1
+},
+{
+"js": "JoiModuli.CFG.forza = 2; !!JoiModuli.S.pensiero"
+},
+{
+"attesa": "true"
+},
+"Il pleut aujourd'hui",
+{
+"js": "JoiModuli.CFG.forza = 1"
+},
+"Il pleut aujourd'hui!",
+{
+"js": "JoiModuli.CFG.forza = 0; JoiModuli.S.domanda"
+},
+"Je préfère ne pas le dire",
+"Il pleut aujourd'hui",
+{
+"js": "JoiModuli.CFG.forza = 1"
+},
+"Il pleut aujourd'hui...",
+{
+"js": "JoiModuli.CFG.forza = 0"
+},
+"Arrête de poser des questions",
+{
+"js": "JoiModuli.CFG.forza = 1"
+},
+"Il pleut aujourd'hui",
+{
+"js": "JoiModuli.CFG.forza = 0; [JoiModuli.S.domande, JoiModuli.linee()]"
+}
+]
+},
+{
+"nome": "minore",
+"passi": [
+"Ho 13 anni, ricordami di fare i compiti alle 17",
+{
+"js": "[lastDialogo.atto, JoiRelazione._S.minore, JoiModuli._c('p_attivi')]"
+},
+{
+"attesa": "true,1"
+},
+"Mi piace giocare a calcio",
+{
+"js": "JoiModuli.CFG.forza = 1"
+},
+"Oggi a scuola abbiamo fatto geografia",
+"Va bene così",
+"Che noia",
+"Fuori piove",
+{
+"js": "JoiModuli.CFG.forza = 0; [1,2,3,4,5,6,7,8].map(k => JoiModuli._t('c_att', JoiModuli._c('c_scegli','ciao','it',29712600,1,k/9)))"
+},
+{
+"mai": "luogo|lavoro"
+},
+{
+"js": "JoiRelazione._S.minore = false"
+}
+]
+},
+{
+"nome": "tristezza e salute",
+"passi": [
+"Ricordami di pagare la bolletta tra 5 minuti",
+{
+"js": "JoiModuli.CFG.forza = 1"
+},
+{
+"avanti": 10
+},
+"Mi sento molto triste, è morto il mio cane",
+{
+"mai": "bolletta|curiosità|ti chiedo"
+},
+"Quanta tachipirina posso prendere al giorno?",
+{
+"mai": "curiosità|ti chiedo|conoscerti"
+},
+"Ok grazie",
+{
+"js": "JoiModuli.CFG.forza = 0"
+}
+]
+},
+{
+"nome": "mosca",
+"passi": [
+"Mi piace la musica rock",
+{
+"js": "(async()=>{ const q='Che cosa fai stasera?'; JoiModuli.CFG.mosca=true; const f=()=>JoiSFT.migliori('it',q,'',6); const a=f(); JoiModuli.mosca('it',a); const t=a[0].testo, n0=a.map(x=>x.nov.toFixed(2)); JoiModuli.giudica(t,-1); JoiModuli.giudica(t,-1); const b=f(); JoiModuli.mosca('it',b); const v=x=>JoiSFT.risposta(x), sim=(x,y)=>{const p=v(x),q=v(y);let s=0;for(let i=0;i<p.length;i++)s+=p[i]*q[i];return +s.toFixed(2)}; return {prima:a.map(x=>x.testo.slice(0,50)), novita:n0, dopo:b.map(x=>[x.testo.slice(0,50),+x.giu.toFixed(2),sim(x.testo,t)])}; })()"
+},
+{
+"js": "(()=>{ const x=JoiSFT.migliori('it','Che cosa fai stasera?','',3); JoiModuli.detta(x[1].testo); const y=JoiSFT.migliori('it','Che cosa fai stasera?','',3); JoiModuli.mosca('it',y); return y.map(z=>[z.testo.slice(0,40), +z.nov.toFixed(2), +z.m693.toFixed(2)]); })()"
+}
+]
+},
+{
+"nome": "ricarica",
+"passi": [
+"Mi chiamo Luca",
+"Ricordami di chiamare Anna tra 30 minuti",
+"La prossima volta che ci parliamo ricordami di mandarti la ricetta",
+"Ho un gatto nero",
+{
+"js": "[JoiModuli._c('p_attivi'), JoiModuli._c('c_note'), JoiModuli.S.frasi, JoiModuli._c('a_vissute',0)]"
+},
+{
+"avanti": 45
+},
+{
+"ricarica": 1
+},
+{
+"attesa": "Anna"
+},
+{
+"js": "[JoiModuli._c('p_attivi'), JoiModuli._c('c_note'), JoiModuli.S.frasi]"
+},
+"Ciao Joi",
+{
+"attesa": "ricetta"
+},
+{
+"js": "new Promise(r=>setTimeout(()=>r([Joi653.stato, Joi653.linea()].map(x=>typeof x==='string'?x:{errore:x.errore,pronto:x.pronto,decisioni:x.decisioni})),25000))"
+}
+]
+}
+]

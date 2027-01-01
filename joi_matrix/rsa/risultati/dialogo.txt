@@ -1,0 +1,124 @@
+» giochiamo alle facce
+[rsa_gioco] Giochiamo con i giochi di riferimento del modello RSA (Frank & Goodman 2012): con una parola sola bisogna farsi capire, e ci si riesce meglio se si ragiona su che cosa l'altro avrebbe detto al posto nostro. Puoi dire «mostrami i calcoli», «alfa 4», «il cappello costa 6», «prior 0,3 0,7», «tocca a te», «basta giocare».
+
+Ci sono due facce. La prima ha gli occhiali. La seconda ha gli occhiali e il cappello.
+Pensa a una delle facce e indicamela con una parola sola: cappello, occhiali o baffi. Io indovino quale intendi.
+
+» occhiali
+[rsa_gioco] Dico la prima (75 %). Alla lettera «occhiali» va bene per la prima e la seconda (0,50 e 0,50), ma la prima si può indicare solo con «occhiali», mentre chi pensa alla seconda dice «occhiali» il 33 % delle volte (può dire anche «cappello»). Ho indovinato?
+
+» sì!
+[rsa_gioco] Bene! Siamo a 1 su 1 per me.
+
+Ora tocca a me parlare. Ci sono due facce. La prima ha il cappello. La seconda ha il cappello, gli occhiali e i baffi.
+Ho in mente una di queste facce. La mia parola è: «baffi». Quale faccia intendo?
+
+» la prima
+[rsa_gioco] No, era la seconda. Ho detto «baffi» perché, per la seconda, è la parola con cui un ascoltatore che prende le parole alla lettera la trova meglio: P_S(· | seconda) → cappello 0,20 · occhiali 0,40 · baffi 0,40. Tu sei a 0 su 1.
+
+Ora tocca a te parlare. Ci sono due facce. La prima ha il cappello e gli occhiali. La seconda ha gli occhiali.
+Pensa a una delle facce e indicamela con una parola sola: cappello, occhiali o baffi. Io indovino quale intendi.
+
+» mostrami i calcoli
+[rsa_gioco] I calcoli di questa scena (α = 1,0, costi 0, prior piatto), come nelle tabelle del handout:
+· il lessico ⟦·⟧:
+   cappello → prima 1,00 · seconda 0
+   occhiali → prima 1,00 · seconda 1,00
+   baffi → prima 0 · seconda 0
+· normalizza le righe: P_Lit:
+   cappello → prima 1,00 · seconda 0
+   occhiali → prima 0,50 · seconda 0,50
+   baffi → prima 0 · seconda 0
+· trasponi:
+   prima → cappello 1,00 · occhiali 0,50 · baffi 0
+   seconda → cappello 0 · occhiali 0,50 · baffi 0
+· normalizza le righe: P_S:
+   prima → cappello 0,67 · occhiali 0,33 · baffi 0
+   seconda → cappello 0 · occhiali 1,00 · baffi 0
+· trasponi:
+   cappello → prima 0,67 · seconda 0
+   occhiali → prima 0,33 · seconda 1,00
+   baffi → prima 0 · seconda 0
+· normalizza le righe: P_L:
+   cappello → prima 1,00 · seconda 0
+   occhiali → prima 0,25 · seconda 0,75
+   baffi → prima 0 · seconda 0
+
+» tocca a me
+[rsa_gioco] Ci sono tre facce. La prima ha gli occhiali e i baffi. La seconda ha gli occhiali. La terza ha il cappello e gli occhiali.
+Pensa a una delle facce e indicamela con una parola sola: cappello, occhiali o baffi. Io indovino quale intendi.
+
+» baffi
+[rsa_gioco] Dico la prima (100 %). Ho indovinato?
+
+» no, era la terza
+[rsa_gioco] Ah, era la terza. Per me «baffi» la indicava al 0 %: un parlante che ragiona come me l'avrebbe scelta per la terza solo il 0 % delle volte. Siamo a 1 su 2 per me.
+
+Ora tocca a me parlare. Ci sono due facce. La prima ha il cappello, gli occhiali e i baffi. La seconda ha gli occhiali.
+Ho in mente una di queste facce. La mia parola è: «occhiali». Quale faccia intendo?
+
+» alfa 4
+[rsa_gioco] Fatto: α = 4,0, costi 0, prior piatto. Più α è alto, più il parlante sceglie la parola più informativa e più forte è l'implicatura (paragrafo 6).
+
+» il cappello costa 6
+[rsa_gioco] Fatto: α = 4,0, «cappello» costa 6,0, prior piatto. Una parola che costa molto smette di fare concorrenza a quelle che la implicano, e l'implicatura sparisce (paragrafo 5).
+
+» punteggio
+[rsa_gioco] Io 1 su 2, tu 0 su 1. α = 4,0, «cappello» costa 6,0, prior piatto.
+
+» basta giocare
+[rsa_gioco] Va bene, smettiamo. Io ho indovinato 1 volte su 2, tu 0 su 1.
+
+» cosa vuol dire alcuni?
+[rsa_implicatura] «alcuni», alla lettera, è vero in 3 casi: «pochi», «molti ma non tutti», «tutti». Ma di solito si capisce «pochi» (63 % contro 33 % alla lettera): se fosse di più, chi parla avrebbe detto «molti» o «tutti». È un'implicatura scalare: nessuno 0 %, pochi 63 %, molti ma non tutti 25 %, tutti 11 %.
+
+» se dico spesso intendo sempre?
+[rsa_implicatura] «spesso», alla lettera, è vero in 2 casi: «spesso ma non sempre», «sempre». Ma di solito si capisce «spesso ma non sempre» (69 % contro 50 % alla lettera): se fosse di più, chi parla avrebbe detto «sempre». È un'implicatura scalare: mai 0 %, ogni tanto 0 %, spesso ma non sempre 69 %, sempre 31 %.
+
+» cosa capisci se dico che è bello?
+[rsa_implicatura] «bello», alla lettera, è vero in 2 casi: «bello», «bellissimo». Ma di solito si capisce «bello» (69 % contro 50 % alla lettera): se fosse di più, chi parla avrebbe detto «bellissimo». È un'implicatura scalare: carino 0 %, bello 69 %, bellissimo 31 %.
+
+» cosa vuol dire bellissimo?
+[rsa_implicatura] «bellissimo», alla lettera, è vero solo se è «bellissimo». Non c'è niente da escludere, quindi nessuna implicatura: si capisce proprio quello.
+
+» cosa vuol dire mi piace un po'?
+[rsa_implicatura] «mi piace un po'», alla lettera, è vero in 4 casi: «poco», «abbastanza», «molto», «moltissimo». Ma di solito si capisce «poco» (56 % contro 25 % alla lettera): se fosse di più, chi parla avrebbe detto «mi piace» o «mi piace molto» o «adoro». È un'implicatura scalare: poco 56 %, abbastanza 24 %, molto 13 %, moltissimo 7 %.
+
+» cos'è un'implicatura?
+[rsa_implicatura] Un'implicatura scalare è ciò che si capisce senza che venga detto: «alcuni» alla lettera vuol dire «almeno uno», ma si capisce «non tutti», perché chi intendeva «tutti» avrebbe detto «tutti». Il modello RSA la ricava così: un ascoltatore immagina un parlante che sceglie la parola più informativa fra quelle vere. Chiedimi per esempio «cosa vuol dire alcuni?», «cosa capisci se dico spesso?».
+
+» mi piace il caffè
+(niente: passa al resto di Joi)
+
+» adoro la pizza
+(niente: passa al resto di Joi)
+
+» mi piace molto il mare
+(niente: passa al resto di Joi)
+
+» quanto mi piace il caffè?
+[rsa_gusti] Mi hai detto «mi piace il caffè». Lo capisco come «abbastanza» (55 %), non come il massimo: se fosse così avresti detto «adoro» (15 %).
+
+» quanto mi piace la pizza?
+[rsa_gusti] Mi hai detto «adoro la pizza». Lo capisco come «moltissimo» (100 %).
+
+» quanto mi piace il calcio?
+[rsa_gusti] Non mi hai ancora detto quanto ti piace calcio.
+
+» perché hai detto probabilmente?
+[rsa] Quando rispondo sì o no sul mondo, ho una credenza tarata (la probabilità che sia vero) e scelgo fra «sì», «probabilmente sì», «non ne sono sicura», «probabilmente no» e «no» con il parlante del modello RSA: la parola che fa arrivare chi mi ascolta più vicino a ciò che credo, meno un piccolo costo per le risposte più lunghe (α = 3). Non ho ancora risposto a una domanda così in questa conversazione.
+
+» cos'è l'rsa?
+[rsa] Il modello Rational Speech Acts (Frank & Goodman 2012) è un modo di capire e di parlare ragionando sull'altro. Un ascoltatore letterale prende le parole per quello che dicono; un parlante sceglie la parola che porta quell'ascoltatore al punto giusto, meno il suo costo, con una razionalità α; l'ascoltatore pragmatico ragiona su quel parlante: «se intendeva l'altra cosa, avrebbe detto un'altra parola». Si lega alle massime di Grice: Qualità = tutti gli agenti danno probabilità 0 agli enunciati falsi; Quantità = il parlante preferisce gli enunciati informativi; Modo = la funzione di costo C; Relazione = l'RSA di base non la tratta direttamente, ma il prior sui referenti aiuta. Lo uso per scegliere come risponderti sì o no, per capire «alcuni», «spesso», «mi piace», e nel gioco delle facce: dimmi «giochiamo alle facce».
+
+» come stai?
+(niente: passa al resto di Joi)
+
+» quanto sei alta?
+(niente: passa al resto di Joi)
+
+» perché hai detto probabilmente? (dopo una risposta con credenza 0,71)
+L'ultima volta credevo che fosse vero al 71 %. Il parlante RSA dava: «sì» 15 %, «probabilmente sì» 46 %, «non ne sono sicura» 30 %, «probabilmente no» 9 %, «no» 0 %. Ho detto «probabilmente sì», la più probabile. Chi sente «probabilmente sì» e ragiona su di me capisce che la mia sicurezza sta fra 31 % e 96 % (in media 68 %).
+
+diagnostica: gioco delle facce: fermo · Joi indovina 1/2 · tu 0/1 · gusti con grado: 3 · ultima risposta sì/no: «prob_si» con credenza 0,71
+salvataggio: {"punti":{"joiIndovina":1,"joiTenta":2,"tuIndovini":0,"tuTenti":1},"gusti":[{"cosa":"caffè","testo":"il caffè","parola":"mi piace","L1":[0,0.5499153976311336,0.2961082910321491,0.1539763113367174],"t":1797774966740},{"cosa":"pizza","testo":"la pizza","parola":"adoro","L1":[0,0,0,1],"t":1797774966740

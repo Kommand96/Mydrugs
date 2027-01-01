@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<!-- Joi 6.9.1 — prova con persone: quale versione risponde meglio, e quali frasi suonano naturali. Nessuna rete, nessun nome. GPL-3.0. Costruita da persone_prova_pagina.py -->
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Joi — prova con persone</title>
+<style>
+:root{--fondo:#f4f6f5;--carta:#fff;--testo:#1c2622;--tenue:#5b6963;--riga:#d5dedA;--verde:#1f6f5c;--verdeChiaro:#e2efea;--persona:#e9ecef}
+@media(prefers-color-scheme:dark){:root{--fondo:#121815;--carta:#1b2320;--testo:#e6ece9;--tenue:#9dada6;--riga:#32403a;--verde:#6cc3ab;--verdeChiaro:#21382f;--persona:#2a332f}}
+*{box-sizing:border-box}body{margin:0;background:var(--fondo);color:var(--testo);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:980px;margin:0 auto;padding:24px 16px 96px}h1{font-size:1.6rem;line-height:1.25;margin:.4em 0 .6em;text-wrap:balance}h2{font-size:1.2rem;margin:1.2em 0 .6em}p{max-width:65ch}
+button{font:inherit;color:inherit;background:var(--carta);border:1px solid var(--riga);border-radius:10px;padding:12px 18px;min-height:48px;cursor:pointer}button:hover{border-color:var(--verde)}button:focus-visible,textarea:focus-visible{outline:3px solid var(--verde);outline-offset:2px}
+button.scelto{background:var(--verde);border-color:var(--verde);color:var(--fondo)}button.primo{background:var(--verde);border-color:var(--verde);color:var(--fondo);font-weight:600}button:disabled{opacity:.45;cursor:default}
+.fila{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}.scelte{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:18px 0}
+.avanza{height:6px;background:var(--riga);border-radius:3px;overflow:hidden}.avanza i{display:block;height:100%;background:var(--verde)}.conto{color:var(--tenue);font-size:.9rem;margin:6px 0 0;font-variant-numeric:tabular-nums}
+.due{display:grid;grid-template-columns:1fr 1fr;gap:16px}.versione{background:var(--carta);border:1px solid var(--riga);border-radius:14px;padding:14px}.versione h3{margin:0 0 8px;font-size:1rem}
+.b{padding:9px 13px;border-radius:12px;margin:8px 0;max-width:92%;overflow-wrap:anywhere}.b small{display:block;color:var(--tenue);font-size:.78rem}.p{background:var(--persona);margin-left:auto}.j{background:var(--verdeChiaro)}
+.inizio{max-width:640px;margin:0 auto 8px}.frase{background:var(--carta);border:1px solid var(--riga);border-radius:14px;padding:22px;font-size:1.25rem;margin:14px 0}
+.voti{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.capi{display:flex;justify-content:space-between;color:var(--tenue);font-size:.9rem;margin:6px 2px 14px}textarea{width:100%;font:inherit;color:inherit;background:var(--carta);border:1px solid var(--riga);border-radius:10px;padding:10px}
+@media(max-width:680px){.due{grid-template-columns:1fr}.scelte button{padding:12px 6px}}
+</style></head><body><main id="m"></main>
+<script>
+const D = /*DATI*/null, T = /*TESTI*/null, m = document.getElementById('m'); let l = null, L, s = 0, R, ordC, ordF;
+const e = (t, a = {}, ...f) => { const x = document.createElement(t); for (const k in a) k === 'su' ? x.addEventListener('click', a[k]) : k === 'classe' ? x.className = a[k] : x.setAttribute(k, a[k]); x.append(...f.filter(z => z != null)); return x; };
+const caso = n => crypto.getRandomValues(new Uint32Array(1))[0] % n, mischia = A => { A = A.slice(); for (let i = A.length - 1; i > 0; i--) { const j = caso(i + 1); [A[i], A[j]] = [A[j], A[i]]; } return A; };
+const mostra = (...f) => { m.replaceChildren(...f); scrollTo(0, 0); }, passi = () => ordC.length + ordF.length;
+function lingue() { mostra(e('h1', {}, 'Joi'), e('div', { classe: 'fila' }, ...Object.keys(T).map(k => e('button', { su: () => { l = k; L = T[k]; document.documentElement.lang = k; benvenuto(); } }, T[k].nome)))); }
+function benvenuto() { let madre = null; const via = e('button', { classe: 'primo', disabled: '', su: () => { R = { v: 1, lingua: l, madre, codice: Array.from({ length: 8 }, () => 'abcdefghjkmnpqrstuvwxyz23456789'[caso(31)]).join(''), confronti: {}, frasi: {} }; ordC = mischia(D[l].confronti).map(c => ({ c, primo: caso(2) ? 'a' : 'b' })); ordF = mischia(D[l].frasi); s = 0; passo(); } }, L.inizia);
+  const b = [true, false].map(v => e('button', { su: () => { madre = v; b.forEach((x, i) => x.classList.toggle('scelto', i === (v ? 0 : 1))); via.disabled = false; } }, v ? L.si : L.no)); mostra(e('h1', {}, L.titolo), ...L.intro.map(t => e('p', {}, t.replace('{n}', D[l].confronti.length))), e('h2', {}, L.madre), e('div', { classe: 'fila' }, ...b), via); }
+const bolla = (chi, t) => e('div', { classe: 'b ' + chi }, e('small', {}, chi === 'p' ? L.persona : 'Joi'), t);
+const capo = () => [e('div', { classe: 'avanza' }, Object.assign(e('i'), { style: `width:${100 * s / passi()}%` })), e('p', { classe: 'conto' }, `${s + 1} / ${passi()}`)];
+const piede = (ok, prima) => { const a = e('button', { classe: 'primo', su: () => { prima && prima(); s++; passo(); } }, L.avanti); a.disabled = !ok(); return [a, e('div', { classe: 'fila' }, s ? e('button', { su: () => { prima && prima(); s--; passo(); } }, L.indietro) : null, a)]; };
+function passo() { if (s >= passi()) return fine(); if (s < ordC.length) confronto(ordC[s]); else frase(ordF[s - ordC.length]); }
+function confronto({ c, primo }) { const sec = primo === 'a' ? 'b' : 'a', scelta = () => (R.confronti[c.id] || {}).scelta, [a, p] = piede(() => scelta()), B = [[primo, L.A], ['pari', L.pari], [sec, L.B]].map(([v, t]) => { const x = e('button', { su: () => { R.confronti[c.id] = { scelta: v, primo }; B.forEach(y => y.classList.toggle('scelto', y === x)); a.disabled = false; } }, t); x.classList.toggle('scelto', scelta() === v); return x; });
+  mostra(...capo(), e('div', { classe: 'inizio' }, ...c.inizio.map((t, i) => bolla(i % 2 ? 'j' : 'p', t))), e('div', { classe: 'due' }, ...[[primo, 'A'], [sec, 'B']].map(([v, n]) => e('section', { classe: 'versione' }, e('h3', {}, n), ...c[v].map((t, i) => bolla((i + c.inizio.length) % 2 ? 'j' : 'p', t))))), e('h2', {}, L.quale), e('div', { classe: 'scelte' }, ...B), p); }
+function frase(f) { const r = () => R.frasi[f.id] || {}, n = e('textarea', { rows: 2, placeholder: L.nota, 'aria-label': L.nota }); n.value = r().nota || ''; const [a, p] = piede(() => r().voto, () => { if (r().voto) R.frasi[f.id].nota = n.value.trim().slice(0, 300); }), B = [1, 2, 3, 4, 5].map(v => { const x = e('button', { su: () => { R.frasi[f.id] = { ...r(), voto: v }; B.forEach(y => y.classList.toggle('scelto', y === x)); a.disabled = false; } }, String(v)); x.classList.toggle('scelto', r().voto === v); return x; });
+  mostra(...capo(), e('h2', {}, L.naturale), e('div', { classe: 'frase' }, f.t), e('div', { classe: 'voti' }, ...B), e('div', { classe: 'capi' }, e('span', {}, '1 · ' + L.uno), e('span', {}, L.cinque + ' · 5')), n, p); }
+function fine() { const t = JSON.stringify(R), c = e('button', { su: async () => { try { await navigator.clipboard.writeText(t); c.textContent = L.copiato; } catch (_) { z.select(); document.execCommand('copy'); c.textContent = L.copiato; } } }, L.copia), z = e('textarea', { rows: 4, readonly: '' }); z.value = t;
+  mostra(e('h1', {}, L.fine), e('p', {}, L.finetesto), e('div', { classe: 'fila' }, e('button', { classe: 'primo', su: () => { const a = e('a', { href: URL.createObjectURL(new Blob([t], { type: 'application/json' })), download: `joi-prova-${l}-${R.codice}.json` }); document.body.append(a); a.click(); a.remove(); } }, L.salva), c), z, e('div', { classe: 'fila' }, e('button', { su: () => { s = passi() - 1; passo(); } }, L.indietro))); }
+lingue();
+</script></body></html>

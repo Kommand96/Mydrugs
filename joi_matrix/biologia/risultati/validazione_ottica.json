@@ -1,0 +1,161 @@
+[
+ {
+  "prova": "MC: riflettanza diffusa",
+  "valore": 0.09749,
+  "atteso": [
+   0.09669,
+   0.09809000000000001
+  ],
+  "fonte": "VANDEHULST80",
+  "superata": true,
+  "nota": ""
+ },
+ {
+  "prova": "MC: trasmissione totale",
+  "valore": 0.66092,
+  "atteso": [
+   0.65896,
+   0.66296
+  ],
+  "fonte": "VANDEHULST80",
+  "superata": true,
+  "nota": ""
+ },
+ {
+  "prova": "riflettanza a 700 nm (pelle chiara)",
+  "valore": 0.561,
+  "atteso": [
+   0.45,
+   0.7
+  ],
+  "fonte": "ANDERSON81",
+  "superata": true,
+  "nota": ""
+ },
+ {
+  "prova": "riflettanza a 450 nm (pelle chiara)",
+  "valore": 0.231,
+  "atteso": [
+   0.15,
+   0.4
+  ],
+  "fonte": "ANDERSON81",
+  "superata": true,
+  "nota": ""
+ },
+ {
+  "prova": "bande Q dell'ossiemoglobina (W tra 540 e 580 nm)",
+  "valore": [
+   0.248,
+   0.279,
+   0.25
+  ],
+  "atteso": "R(560) > R(540) e R(580)",
+  "fonte": "PRAHL99",
+  "superata": true,
+  "nota": ""
+ },
+ {
+  "prova": "diffusione sotto la pelle: rosso > verde > blu (mm)",
+  "valore": [
+   0.747,
+   0.428,
+   0.243
+  ],
+  "atteso": "decrescente",
+  "fonte": "JACQ13",
+  "superata": true,
+  "nota": ""
+ },
+ {
+  "prova": "genotipo ancestrale SLC24A5/SLC45A2: pelle scura (ITA)",
+  "valore": -29.2,
+  "atteso": [
+   -60,
+   28
+  ],
+  "fonte": "LAMASON05+CHARDON91",
+  "superata": true,
+  "nota": "direzione dell'effetto, non entità"
+ },
+ {
+  "prova": "rossore (sangue x2): aumento di a*",
+  "valore": 5.54,
+  "atteso": [
+   2,
+   15
+  ],
+  "fonte": "PRAHL99",
+  "superata": true,
+  "nota": ""
+ },
+ {
+  "prova": "cianosi (saturazione 35%): calo di a*",
+  "valore": -2.49,
+  "atteso": [
+   -15,
+   -0.5
+  ],
+  "fonte": "PRAHL99",
+  "superata": true,
+  "nota": ""
+ },
+ {
+  "prova": "il rosso arriva più in profondità (frazione dell'assorbimento oltre il derma papillare, 650 vs 450 nm)",
+  "valore": [
+   0.849,
+   0.666
+  ],
+  "atteso": "650 > 450",
+  "fonte": "JACQ13",
+  "superata": true,
+  "nota": "prima formulazione (assorbimento assoluto) sbagliata: il blu è assorbito di più ovunque"
+ },
+ {
+  "prova": "HERC2 G/G: iride azzurra (b* < 0) senza pigmento blu",
+  "valore": -1.1,
+  "atteso": [
+   -40,
+   0
+  ],
+  "fonte": "STURM08",
+  "superata": true,
+  "nota": ""
+ },
+ {
+  "prova": "HERC2 A/A: iride marrone (b* > 0, L* < 40)",
+  "valore": [
+   28.1,
+   3.4,
+   11.4
+  ],
+  "atteso": "b*>0, L*<40",
+  "fonte": "STURM08",
+  "superata": true,
+  "nota": ""
+ },
+ {
+  "prova": "eterozigote A/G: intermedio per luminosità",
+  "valore": [
+   58.0,
+   42.0,
+   28.1
+  ],
+  "atteso": "G/G > A/G > A/A",
+  "fonte": "STURM08",
+  "superata": true,
+  "nota": ""
+ },
+ {
+  "prova": "sclera bianca (L* > 80, |a*|,|b*| < 8)",
+  "valore": [
+   87.6,
+   -2.2,
+   5.6
+  ],
+  "atteso": "bianca",
+  "fonte": null,
+  "superata": true,
+  "nota": ""
+ }
+]

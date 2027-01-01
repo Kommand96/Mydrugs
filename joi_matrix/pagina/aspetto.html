@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Joi — pelle, occhi e capelli (WebGL2)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Joi MATRIX — GPL-3.0. Versione per il browser della resa di Cycles (strumenti/aspetto_blender.py).
+     Dati: dati/testa.json (strumenti/esporta_pagina.py), dati/fili.bin + fili.json (strumenti/esporta_fili.py).
+     Serve un server HTTP locale (fetch dei dati): python3 -m http.server nella cartella pagina. -->
+<style>
+  html, body { margin: 0; background: #101216; color: #d8dce3; font: 14px/1.45 system-ui, sans-serif; }
+  #tela { display: block; margin: 0 auto; cursor: grab; }
+  #pannello { position: fixed; top: 10px; left: 10px; max-width: 360px; background: rgba(16,18,22,.86);
+              padding: 10px 14px; border-radius: 8px; }
+  #pannello h1 { font-size: 16px; margin: 0 0 6px; }
+  #pannello p { margin: 4px 0; color: #aab1bd; }
+  #pannello button { margin: 4px 4px 0 0; background: #2a2f38; color: #e6e9ee; border: 1px solid #3b4250;
+                     border-radius: 5px; padding: 4px 9px; cursor: pointer; }
+  #stato { color: #8fd18f; }
+  body.confronto #pannello { display: none; }
+</style>
+</head>
+<body>
+<canvas id="tela"></canvas>
+<div id="pannello">
+  <h1>Joi — pelle, occhi e capelli</h1>
+  <p>Pelle: diffusione sottocutanea con il profilo Monte Carlo per canale (stesso albedo e stessa
+     distanza media dal bordo della resa Cycles). Occhio: cornea di Navarro calcolata nel frammento
+     (rifrazione nell'umor acqueo, riflessi delle luci), iride e sclera dalle albedo spettrali.
+     Capelli, sopracciglia e ciglia: i fili della scena Blender.</p>
+  <p>Trascina per ruotare, rotella per avvicinarti.</p>
+  <button id="b_ritratto">Ritratto (camera di Cycles)</button>
+  <button id="b_occhio">Occhio</button>
+  <button id="b_profilo">Profilo</button>
+  <p id="stato">caricamento…</p>
+</div>
+<script>
+'use strict';
+const Q = new URLSearchParams(location.search);
+const CONFRONTO = Q.has('confronto');
+const SS = Math.max(1, Math.min(3, parseInt(Q.get('ss') || (CONFRONTO ? '2' : '1'))));
+if (CONFRONTO) document.body.classList.add('confronto');
+const stato = t => { document.getElementById('stato').textContent = t; };
+
+// ---------------------------------------------------------------- matematica minima (colonne)
+const V3 = {
+  sub: (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]],
+  add: (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]],
+  mul: (a, s) => [a[0] * s, a[1] * s, a[2] * s],
+  dot: (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2],
+  cross: (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]],
+  len: a => Math.hypot(a[0], a[1], a[2]),
+  norm: a => { const l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / l, a[1] / l, a[2] / l]; },
+};
+function prospettiva(fovy, asp, n, f) {
+  const t = 1 / Math.tan(fovy / 2);
+  return [t / asp, 0, 0, 0, 0, t, 0, 0, 0, 0, (f + n) / (n - f), -1, 0, 0, 2 * f * n / (n - f), 0];
+}
+function guardaDa(eye, tgt, up) {
+  const z = V3.norm(V3.sub(eye, tgt)), x = V3.norm(V3.cross(up, z)), y = V3.cross(z, x);
+  return [x[0], y[0], z[0], 0, x[1], y[1], z[1], 0, x[2], y[2], z[2], 0,
+          -V3.dot(x, eye), -V3.dot(y, eye), -V3.dot(z, eye), 1];
+}
+function mm4(a, b) {
+  const o = new Array(16).fill(0);
+  for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) for (let k = 0; k < 4; k++) o[c * 4 + r] += a[k * 4 + r] * b[c * 4 + k];
+  return o;
+}
+// rotazione di minimo arco da +Z a d (come Vector.rotation_difference di Blender), matrice 3x3 per colonne
+function arcoMinimo(d) {
+  const z = [0, 0, 1], c = V3.dot(z, d);
+  let ax = V3.cross(z, d); const s = V3.len(ax);
+  if (s < 1e-9) return [1, 0, 0, 0, 1, 0, 0, 0, 1];
+  ax = V3.mul(ax, 1 / s);
+  const [x, y, w] = ax, C = 1 - c;
+  return [c + x * x * C, y * x * C + w * s, w * x * C - y * s,
+          x * y * C - w * s, c + y * y * C, w * y * C + x * s,
+          x * w * C + y * s, y * w * C - x * s, c + w * w * C];
+}
+const b64 = (s, T) => { const b = atob(s), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return new T(u.buffer); };
+const srgb2lin = c => (c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4));
+
+// ---------------------------------------------------------------- GL
+const tela = document.getElementById('tela');
+const gl = tela.getContext('webgl2', { antialias: false, preserveDrawingBuffer: true });
+if (!gl) { stato('WebGL2 non disponibile'); throw new Error('webgl2'); }
+if (!gl.getExtension('EXT_color_buffer_float')) { stato('manca EXT_color_buffer_float'); throw new Error('cbf'); }
+
+function compila(vs, fs) {
+  const p = gl.createProgram();
+  for (const [t, src] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) {
+    const s = gl.createShader(t); gl.shaderSource(s, src); gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) {
+      const righe = src.split('\n').map((r, i) => (i + 1) + ': ' + r).join('\n');
+      console.error(gl.getShaderInfoLog(s) + '\n' + righe); throw new Error('shader: ' + gl.getShaderInfoLog(s));
+    }
+    gl.attachShader(p, s);
+  }
+  gl.linkProgram(p);
+  if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error('link: ' + gl.getProgramInfoLog(p));
+  const U = {}, n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS);
+  for (let i = 0; i < n; i++) { const a = gl.getActiveUniform(p, i), nm = a.name.replace(/\[0\]$/, ''); U[nm] = gl.getUniformLocation(p, a.name); }
+  return { p, U };
+}
+function tex2D(w, h, intf, fmt, tipo, dati, filtro) {
+  const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t);
+  gl.texImage2D(gl.TEXTURE_2D, 0, intf, w, h, 0, fmt, tipo, dati || null);
+  const f = filtro || gl.NEAREST;
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, f); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, f);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  return t;
+}
+async function immagine(url, srgb) {
+  const im = new Image(); im.src = url; await im.decode();
+  const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t);
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+  gl.texImage2D(gl.TEXTURE_2D, 0, srgb ? gl.SRGB8_ALPHA8 : gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, im);
+  gl.generateMipmap(gl.TEXTURE_2D);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  return t;
+}
+
+// ---------------------------------------------------------------- GLSL comune: luci ad area e ombre
+const COMUNE = `
+#define PI 3.14159265
+uniform vec3 uLc[3], uLx[3], uLy[3], uLz[3], uLe[3];   // centro, semilati X/Y, asse Z locale (= -emissione), radianza
+uniform mat4 uLm[3];                                    // vista-proiezione della mappa d'ombra
+uniform float uLnear, uLfar, uLtan, uLvero[3];
+uniform highp sampler2D uSh0, uSh1, uSh2;
+uniform vec3 uMondo;                                   // radianza del cielo (uniforme)
+float lato(vec3 a, vec3 b, vec3 n) {
+  float c = clamp(dot(a, b), -0.9999, 0.9999);
+  vec3 x = cross(a, b); float l = length(x);
+  return l > 1e-7 ? acos(c) * dot(n, x / l) : 0.0;
+}
+// integrale del coseno sul rettangolo emittente (formula di Lambert per poligoni): E = Le * questo
+float coseno_rett(vec3 p, vec3 n, int i) {
+  vec3 c = uLc[i];
+  if (dot(p - c, -uLz[i]) <= 0.0) return 0.0;
+  vec3 v0 = normalize(c - uLx[i] - uLy[i] - p), v1 = normalize(c + uLx[i] - uLy[i] - p);
+  vec3 v2 = normalize(c + uLx[i] + uLy[i] - p), v3 = normalize(c - uLx[i] + uLy[i] - p);
+  return max(0.0, 0.5 * (lato(v0, v1, n) + lato(v1, v2, n) + lato(v2, v3, n) + lato(v3, v0, n)));
+}
+float prof_lin(float d) { float z = d * 2.0 - 1.0; return 2.0 * uLnear * uLfar / (uLfar + uLnear - z * (uLfar - uLnear)); }
+float leggi_ombra(int i, vec2 uv) {
+  if (i == 0) return texture(uSh0, uv).r;
+  if (i == 1) return texture(uSh1, uv).r;
+  return texture(uSh2, uv).r;
+}
+const vec2 POISSON[16] = vec2[16](vec2(-0.94201624,-0.39906216), vec2(0.94558609,-0.76890725), vec2(-0.094184101,-0.92938870),
+  vec2(0.34495938,0.29387760), vec2(-0.91588581,0.45771432), vec2(-0.81544232,-0.87912464), vec2(-0.38277543,0.27676845),
+  vec2(0.97484398,0.75648379), vec2(0.44323325,-0.97511554), vec2(0.53742981,-0.47373420), vec2(-0.26496911,-0.41893023),
+  vec2(0.79197514,0.19090188), vec2(-0.24188840,0.99706507), vec2(-0.81409955,0.91437590), vec2(0.19984126,0.78641367),
+  vec2(0.14383161,-0.14100790));
+// ombra morbida (PCSS): penombra dalla dimensione della luce e dalla distanza dell'occlusore
+float ombra(vec3 p, vec3 n, int i) {
+  if (uLvero[i] < 0.5) return 1.0;
+  vec3 q = p + n * 0.0006;
+  vec4 h = uLm[i] * vec4(q, 1.0);
+  vec3 s = h.xyz / h.w * 0.5 + 0.5;
+  if (any(lessThan(s.xy, vec2(0.0))) || any(greaterThan(s.xy, vec2(1.0)))) return 1.0;
+  float zr = h.w;                                       // profondità lineare del ricevitore
+  float W = 2.0 * zr * uLtan;                           // larghezza del frustum al ricevitore (m)
+  float L = 2.0 * length(uLx[i]);                       // lato della luce
+  float ang = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) * 6.2831853;
+  mat2 R = mat2(cos(ang), sin(ang), -sin(ang), cos(ang));
+  // bias del piano del ricevitore: a distanza r sulla mappa la superficie inclinata di theta rispetto
+  // alla luce si avvicina alla luce di r*tan(theta); senza questo il filtro largo fa ombra al viso stesso
+  vec3 Ld = normalize(uLc[i] - p);
+  float ct = max(abs(dot(n, Ld)), 0.08), tt = min(sqrt(1.0 - ct * ct) / ct, 4.0);
+  float cerca = 0.03 / W, somma = 0.0, nb = 0.0;
+  for (int k = 0; k < 16; k++) {
+    vec2 o = R * POISSON[k] * cerca;
+    float zb = prof_lin(leggi_ombra(i, s.xy + o));
+    if (zb < zr - 0.0008 - length(o) * W * tt) { somma += zb; nb += 1.0; }
+  }
+  if (nb < 0.5) return 1.0;
+  float zb = somma / nb;
+  float pen = clamp(L * (zr - zb) / zb * 0.5, 0.0004, 0.06) / W;
+  float lit = 0.0;
+  for (int k = 0; k < 16; k++) {
+    for (int j = 0; j < 2; j++) {
+      vec2 o = R * POISSON[k] * pen * (j == 0 ? 1.0 : 0.5);
+      lit += prof_lin(leggi_ombra(i, s.xy + o)) < zr - 0.0008 - length(o) * W * tt ? 0.0 : 1.0;
+    }
+  }
+  return lit / 32.0;
+}
+// punto rappresentativo del rettangolo per il riflesso speculare (Karis 2013)
+vec3 punto_rapp(vec3 p, vec3 R, int i) {
+  vec3 c = uLc[i], z = uLz[i];
+  float dn = dot(R, z);
+  vec3 q = c;
+  if (abs(dn) > 1e-5) { float t = dot(c - p, z) / dn; if (t > 0.0) q = p + R * t; }
+  vec3 d = q - c, ax = normalize(uLx[i]), ay = normalize(uLy[i]);
+  float hx = length(uLx[i]), hy = length(uLy[i]);
+  return c + ax * clamp(dot(d, ax), -hx, hx) + ay * clamp(dot(d, ay), -hy, hy);
+}
+float ggx(vec3 N, vec3 V, vec3 L, float a, float F0) {
+  vec3 H = normalize(V + L);
+  float nl = max(dot(N, L), 0.0), nv = max(dot(N, V), 1e-4), nh = max(dot(N, H), 0.0), vh = max(dot(V, H), 0.0);
+  float a2 = a * a, d = nh * nh * (a2 - 1.0) + 1.0, D = a2 / (PI * d * d);
+  float k = a * 0.5, G = nl / (nl * (1.0 - k) + k) * nv / (nv * (1.0 - k) + k);
+  float F = F0 + (1.0 - F0) * pow(1.0 - vh, 5.0);
+  return D * G * F / max(4.0 * nl * nv, 1e-4);
+}
+// speculare di una luce ad area: GGX nel punto rappresentativo, normalizzazione dell'energia
+vec3 spec_luce(vec3 p, vec3 N, vec3 V, float a, float F0, int i) {
+  vec3 R = reflect(-V, N), q = punto_rapp(p, R, i), L = q - p;
+  float d = length(L); L /= d;
+  float cl = dot(-L, -uLz[i]);
+  if (cl <= 0.0 || dot(N, L) <= 0.0) return vec3(0.0);
+  float area = 4.0 * length(uLx[i]) * length(uLy[i]);
+  float ap = clamp(a + sqrt(area / PI) / (2.0 * d), 0.0, 1.0);
+  float norm = (a * a) / (ap * ap);
+  return uLe[i] * (area * cl / (d * d)) * dot(N, L) * ggx(N, V, L, ap, F0) * norm;
+}
+// riflesso a specchio: il raggio riflesso colpisce il rettangolo? (cornea, film lacrimale)
+vec3 specchio(vec3 p, vec3 R) {
+  vec3 L = uMondo;
+  for (int i = 0; i < 3; i++) {
+    vec3 c = uLc[i], z = uLz[i];
+    float dn = dot(R, z);
+    if (dn <= 1e-5) continue;                           // il fronte emittente guarda verso -Z locale
+    float t = dot(c - p, z) / dn;
+    if (t <= 0.0) continue;
+    vec3 d = p + R * t - c;
+    if (abs(dot(d, normalize(uLx[i]))) < length(uLx[i]) && abs(dot(d, normalize(uLy[i]))) < length(uLy[i])) L = uLe[i];
+  }
+  return L;
+}
+`;
+
+// ---------------------------------------------------------------- shader
+const VS_PELLE = `#version 300 es
+layout(location=0) in vec3 aP; layout(location=1) in vec3 aN; layout(location=2) in vec2 aT; layout(location=3) in float aO;
+uniform mat4 uVP;
+out vec3 vP; out vec3 vN; out vec2 vT; out float vO;
+void main() { vP = aP; vN = aN; vT = aT; vO = aO; gl_Position = uVP * vec4(aP, 1.0); }`;
+
+const FS_PELLE = `#version 300 es
+precision highp float;
+${COMUNE}
+in vec3 vP; in vec3 vN; in vec2 vT; in float vO;
+uniform sampler2D uTex; uniform vec3 uCam, uRapV, uRapL; uniform float uRugV, uRugL, uRugS;
+layout(location=0) out vec4 o0; layout(location=1) out vec4 o1; layout(location=2) out vec4 o2;
+float h3(vec3 p) { return fract(sin(dot(p, vec3(127.1, 311.7, 74.7))) * 43758.5453); }
+float rumore(vec3 x) {
+  vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
+  return mix(mix(mix(h3(i), h3(i + vec3(1,0,0)), f.x), mix(h3(i + vec3(0,1,0)), h3(i + vec3(1,1,0)), f.x), f.y),
+             mix(mix(h3(i + vec3(0,0,1)), h3(i + vec3(1,0,1)), f.x), mix(h3(i + vec3(0,1,1)), h3(i + vec3(1,1,1)), f.x), f.y), f.z);
+}
+void main() {
+  vec3 base = texture(uTex, vec2(vT.x, 1.0 - vT.y)).rgb; // colore di base di Cycles (lineare); PNG dall'alto, UV dal basso
+  vec3 s8 = pow(max(base, 1e-5), vec3(1.0 / 2.2));
+  float lab = smoothstep(0.26, 0.32, (s8.r - s8.g) / max(s8.r, 1e-3));   // maschera delle labbra dal colore
+  vec3 alb = base * mix(uRapV, uRapL, lab);             // albedo MC
+  vec3 N = normalize(vN);
+  if (!gl_FrontFacing) N = -N;
+  vec3 V = normalize(uCam - vP);
+  // micro-rilievo (pori, ~0,2 mm) solo per lo speculare
+  vec3 q = vP * 5200.0; float e = 0.35;
+  vec3 g = vec3(rumore(q + vec3(e,0,0)) - rumore(q - vec3(e,0,0)), rumore(q + vec3(0,e,0)) - rumore(q - vec3(0,e,0)),
+                rumore(q + vec3(0,0,e)) - rumore(q - vec3(0,0,e)));
+  vec3 Ns = normalize(N - 0.06 * (g - N * dot(g, N)));
+  float rug = mix(uRugV, uRugL, lab), a = rug * rug;
+  vec3 E = vec3(0.0), S = vec3(0.0);
+  for (int i = 0; i < 3; i++) {
+    float sh = ombra(vP, N, i);
+    E += uLe[i] * coseno_rett(vP, N, i) * sh;
+    S += (spec_luce(vP, Ns, V, a, 0.0278, i) + 0.12 * spec_luce(vP, Ns, V, uRugS * uRugS, 0.0337, i)) * sh;
+  }
+  vec3 dif = E / PI + uMondo;                            // radianza diffusa per albedo 1
+  vec3 sa = sqrt(alb);
+  o0 = vec4(dif * sa, 1.0);
+  o1 = vec4(S, 1.0);
+  o2 = vec4(sa, 1.0);
+}`;
+
+// occhio: il frammento del bulbo MakeHuman lancia il raggio nell'occhio anatomico (mm, asse +Z)
+const FS_OCCHIO = `#version 300 es
+precision highp float;
+${COMUNE}
+in vec3 vP; in vec3 vN; in vec2 vT; in float vO;
+uniform vec3 uCam, uCe[2]; uniform mat3 uRe[2];
+uniform float uRs, uRl, uZa, uRc, uQc, uN, uRp, uRimg;
+uniform sampler2D uIride, uSclera;
+layout(location=0) out vec4 o0; layout(location=1) out vec4 o1; layout(location=2) out vec4 o2;
+float sag(float r) { return r * r / (uRc * (1.0 + sqrt(max(0.0, 1.0 - (1.0 + uQc) * r * r / (uRc * uRc))))); }
+float z_iride(float r) {
+  float rr = uRl - 0.05;
+  return uZa - 3.6 - 0.3 * pow(clamp((r - uRp) / (rr - uRp), 0.0, 1.0), 1.5);
+}
+vec3 luce_diffusa(vec3 pw, vec3 nw) {
+  vec3 E = vec3(0.0);
+  for (int i = 0; i < 3; i++) E += uLe[i] * coseno_rett(pw, nw, i) * ombra(pw, nw, i);
+  return E / PI + uMondo;
+}
+vec3 spec_luci(vec3 pw, vec3 nw, vec3 vw, float a, float F0) {
+  vec3 S = vec3(0.0);
+  for (int i = 0; i < 3; i++) S += spec_luce(pw, nw, vw, a, F0, i) * ombra(pw, nw, i);
+  return S;
+}
+float fresnel(float c, float n) {
+  float s = sqrt(max(0.0, 1.0 - (1.0 - c * c) / (n * n)));
+  float rs = (c - n * s) / (c + n * s), rp = (n * c - s) / (n * c + s);
+  return 0.5 * (rs * rs + rp * rp);
+}
+void main() {
+  int k = vO > 1.5 ? 1 : 0;
+  mat3 R = uRe[k]; vec3 C = uCe[k];
+  vec3 o = transpose(R) * (uCam - C) * 1000.0;
+  vec3 d = normalize(transpose(R) * (vP - uCam));
+  // cornea: (1+Q) w^2 - 2 R w + r^2 = 0 con w = Za - z
+  float tc = -1.0;
+  {
+    float ow = uZa - o.z, dw = -d.z;
+    float A = (1.0 + uQc) * dw * dw + d.x * d.x + d.y * d.y;
+    float B = 2.0 * ((1.0 + uQc) * ow * dw - uRc * dw + o.x * d.x + o.y * d.y);
+    float Cq = (1.0 + uQc) * ow * ow - 2.0 * uRc * ow + o.x * o.x + o.y * o.y;
+    float D = B * B - 4.0 * A * Cq;
+    if (D > 0.0) {
+      float sq = sqrt(D);
+      for (int j = 0; j < 2; j++) {
+        float t = (-B + (j == 0 ? -sq : sq)) / (2.0 * A);
+        vec3 p = o + d * t; float w = uZa - p.z;
+        if (t > 0.0 && length(p.xy) <= uRl && w >= 0.0 && w <= sag(uRl) + 1e-3) { tc = t; break; }
+      }
+    }
+  }
+  // sclera: sfera di raggio uRs, senza la calotta davanti al limbo
+  float ts = -1.0;
+  {
+    float b = dot(o, d), c = dot(o, o) - uRs * uRs, D = b * b - c;
+    if (D > 0.0) {
+      float sq = sqrt(D);
+      for (int j = 0; j < 2; j++) {
+        float t = -b + (j == 0 ? -sq : sq);
+        vec3 p = o + d * t;
+        if (t > 0.0 && !(p.z > 0.0 && length(p.xy) < uRl)) { ts = t; break; }
+      }
+    }
+  }
+  vec3 vw = -(R * d);
+  vec3 L;
+  if (tc > 0.0 && (ts < 0.0 || tc < ts)) {
+    vec3 p = o + d * tc; float w = uZa - p.z;
+    vec3 n = normalize(vec3(p.xy, uRc - (1.0 + uQc) * w));
+    float ci = max(dot(-d, n), 0.0);
+    float F = fresnel(ci, uN);
+    vec3 pw = C + R * p * 0.001, nw = R * n;
+    vec3 rifl = specchio(pw, reflect(-vw, nw));
+    vec3 d1 = refract(d, n, 1.0 / uN);
+    // marcia del raggio fino all'iride o al fondo della pupilla
+    vec3 col = vec3(0.0);
+    float s0 = 0.0, s1 = 0.0; bool colpito = false; vec3 q = p;
+    for (int j = 1; j <= 40; j++) {
+      s1 = float(j) * 0.15; q = p + d1 * s1; float r = length(q.xy);
+      if (r >= uRl - 0.05) { colpito = true; break; }
+      if ((r >= uRp && q.z < z_iride(r)) || q.z < uZa - 3.72) { colpito = true; break; }
+      s0 = s1;
+    }
+    for (int j = 0; j < 6; j++) {
+      float sm = 0.5 * (s0 + s1); vec3 qm = p + d1 * sm; float r = length(qm.xy);
+      bool dentro = (r >= uRp && qm.z < z_iride(r)) || qm.z < uZa - 3.72 || r >= uRl - 0.05;
+      if (dentro) s1 = sm; else s0 = sm;
+    }
+    q = p + d1 * s1;
+    float r = length(q.xy);
+    vec3 qw = C + R * q * 0.001;
+    if (r < uRp && q.z < uZa - 3.6) {
+      col = vec3(0.012, 0.004, 0.003) * luce_diffusa(qw, R * vec3(0.0, 0.0, 1.0));
+    } else {
+      float rr = uRl - 0.05, dz = -0.3 * 1.5 * pow(clamp((r - uRp) / (rr - uRp), 0.0, 1.0), 0.5) / (rr - uRp);
+      vec3 ni = normalize(vec3(-dz * q.xy / max(r, 1e-4), 1.0));
+      vec2 uv = vec2((q.x + uRimg) / (2.0 * uRimg), (uRimg - q.y) / (2.0 * uRimg));
+      vec3 alb = texture(uIride, uv).rgb;
+      col = alb * luce_diffusa(qw, R * ni);
+    }
+    L = F * rifl + (1.0 - F) * col;
+  } else if (ts > 0.0) {
+    vec3 p = o + d * ts, n = p / uRs;
+    vec3 pw = C + R * p * 0.001, nw = R * n;
+    float lat = asin(clamp(p.y / uRs, -1.0, 1.0)), lon = atan(p.x, p.z);
+    vec2 uv = vec2((lon + PI) / (2.0 * PI), 1.0 - (lat + PI / 2.0) / PI);
+    vec3 alb = texture(uSclera, uv).rgb;
+    float ci = max(dot(vw, nw), 0.0), Fc = fresnel(ci, 1.336);
+    vec3 base = alb * luce_diffusa(pw, nw) + spec_luci(pw, nw, vw, 0.1225, 0.04);
+    L = Fc * specchio(pw, reflect(-vw, nw)) + (1.0 - Fc) * base;
+  } else discard;
+  o0 = vec4(0.0); o1 = vec4(L, 1.0); o2 = vec4(0.0);
+}`;
+
+// fili: segmenti di 1 pixel, copertura = diametro / impronta del pixel; Kajiya-Kay con due lobi
+const VS_FILI = `#version 300 es
+layout(location=0) in vec3 aQ; layout(location=1) in float aR; layout(location=2) in vec3 aTg;
+uniform mat4 uVP; uniform vec3 uMin, uMax; uniform float uRmax, uPx, uM;
+out vec3 vP; out vec3 vTg; out float vA; out float vS; out float vU;
+void main() {
+  vP = uMin + aQ * (uMax - uMin);
+  vTg = aTg;
+  gl_Position = uVP * vec4(vP, 1.0);
+  float imp = gl_Position.w * uPx;                       // metri per pixel a questa profondità
+  vA = clamp(2.0 * aR * uRmax / imp, 0.0, 1.0);
+  int id = gl_VertexID / int(uM);
+  vS = fract(sin(float(id) * 12.9898) * 43758.5453);
+  vU = float(gl_VertexID - id * int(uM)) / (uM - 1.0);
+}`;
+const FS_FILI = `#version 300 es
+precision highp float;
+${COMUNE}
+in vec3 vP; in vec3 vTg; in float vA; in float vS; in float vU;
+uniform vec3 uCam, uKd, uKs2; uniform float uKs1, uP1, uP2, uCas, uSpos1, uSpos2;
+layout(location=0) out vec4 o0; layout(location=1) out vec4 o1;
+float kk(vec3 T, vec3 L, vec3 V, float sh, float p) {
+  // lobo speculare di Kajiya-Kay con lo spostamento angolare delle scaglie della cuticola
+  float tl = dot(T, L), tv = dot(T, V);
+  float a = asin(clamp(tl, -1.0, 1.0)) + asin(clamp(tv, -1.0, 1.0)) - 2.0 * sh;
+  return pow(max(cos(a * 0.5), 0.0), p);
+}
+void main() {
+  vec3 T = normalize(vTg), V = normalize(uCam - vP);
+  vec3 kd = uKd * (1.0 + uCas * (vS - 0.5) * 2.0);
+  vec3 Lo = uMondo * kd * PI * PI * 0.5;              // cielo: integrale di sin(T,L) sul semispazio
+  for (int i = 0; i < 3; i++) {
+    float sh = ombra(vP, V, i);
+    float area = 4.0 * length(uLx[i]) * length(uLy[i]) / 16.0;
+    vec3 acc = vec3(0.0);
+    for (int a = 0; a < 4; a++) for (int b = 0; b < 4; b++) {          // la luce ad area in 4x4 punti
+      vec3 q = uLc[i] + uLx[i] * (float(a) * 0.5 - 0.75) + uLy[i] * (float(b) * 0.5 - 0.75);
+      vec3 L = q - vP; float d = length(L); L /= d;
+      float cl = dot(L, uLz[i]);
+      if (cl <= 0.0) continue;
+      float st = sqrt(max(0.0, 1.0 - dot(T, L) * dot(T, L)));
+      acc += (area * cl / (d * d)) * (kd * st + uKs1 * kk(T, L, V, uSpos1, uP1) + uKs2 * kk(T, L, V, uSpos2, uP2));
+    }
+    Lo += uLe[i] * sh * acc;
+  }
+  o0 = vec4(0.0, 0.0, 0.0, vA);
+  o1 = vec4(Lo * vA, vA);
+}`;
+
+const VS_OMBRA = `#version 300 es
+layout(location=0) in vec3 aP;
+uniform mat4 uVP; uniform vec3 uMin, uMax; uniform float uQ;
+void main() { vec3 p = uQ > 0.5 ? uMin + aP * (uMax - uMin) : aP; gl_Position = uVP * vec4(p, 1.0); }`;
+const FS_OMBRA = `#version 300 es
+precision highp float; out vec4 o; void main() { o = vec4(1.0); }`;
+
+const VS_SCHERMO = `#version 300 es
+out vec2 vUV; void main() { vec2 p = vec2((gl_VertexID << 1) & 2, gl_VertexID & 2); vUV = p; gl_Position = vec4(p * 2.0 - 1.0, 0.0, 1.0); }`;
+// diffusione sottocutanea separabile: il prodotto L(x) L(y) della funzione di riga MC conserva le
+// marginali, cioè la risposta al bordo misurata (E|x|) lungo gli assi dello schermo
+const NTAP = 25;
+const FS_SSS = `#version 300 es
+precision highp float;
+in vec2 vUV;
+uniform sampler2D uIn, uProf; uniform vec2 uDir; uniform float uMmPx, uNear, uFar;
+uniform float uX[${NTAP}]; uniform vec3 uW[${NTAP}], uWl[${NTAP}];
+uniform sampler2D uAlb;
+out vec4 o;
+float lin(float d) { float z = d * 2.0 - 1.0; return 2.0 * uNear * uFar / (uFar + uNear - z * (uFar - uNear)); }
+void main() {
+  ivec2 ip = ivec2(gl_FragCoord.xy);
+  vec4 c = texelFetch(uIn, ip, 0);
+  if (c.a < 0.5) { o = c; return; }
+  vec3 sa = texelFetch(uAlb, ip, 0).rgb;
+  vec3 s8 = pow(max(sa * sa, 1e-5), vec3(1.0 / 2.2));
+  float lab = smoothstep(0.26, 0.32, (s8.r - s8.g) / max(s8.r, 1e-3));
+  float z = lin(texelFetch(uProf, ip, 0).r);
+  float pxmm = uMmPx * z;
+  vec2 ts = 1.0 / vec2(textureSize(uIn, 0));
+  vec3 acc = vec3(0.0);
+  for (int k = 0; k < ${NTAP}; k++) {
+    vec2 uv = (gl_FragCoord.xy + uDir * (uX[k] / pxmm)) * ts;
+    vec4 s = texture(uIn, uv);
+    float zs = lin(texture(uProf, uv).r);
+    float m = s.a * clamp(1.0 - abs(zs - z) * 1000.0 / (1.5 + abs(uX[k])), 0.0, 1.0);
+    acc += mix(uW[k], uWl[k], lab) * mix(c.rgb, s.rgb, m);
+  }
+  o = vec4(acc, c.a);
+}`;
+const FS_FINALE = `#version 300 es
+precision highp float;
+in vec2 vUV;
+uniform sampler2D uD, uS, uA; uniform float uEsp; uniform int uSS, uModo;
+out vec4 o;
+vec3 oetf(vec3 c) { c = clamp(c, 0.0, 1.0); return mix(12.92 * c, 1.055 * pow(c, vec3(1.0 / 2.4)) - 0.055, step(0.0031308, c)); }
+void main() {
+  ivec2 b = ivec2(gl_FragCoord.xy) * uSS;
+  vec3 acc = vec3(0.0);
+  for (int j = 0; j < uSS; j++) for (int i = 0; i < uSS; i++) {
+    ivec2 p = b + ivec2(i, j);
+    vec4 d = texelFetch(uD, p, 0);
+    vec3 c = (d.rgb * texelFetch(uA, p, 0).rgb + texelFetch(uS, p, 0).rgb) * exp2(uEsp);
+    acc += uModo == 1 ? vec3(step(0.95, d.a)) : oetf(c);  // vista «Standard»: sRGB con taglio a 1
+  }
+  o = vec4(acc / float(uSS * uSS), 1.0);
+}`;
+
+// ---------------------------------------------------------------- avvio
+(async function () {
+  const [testa, fj, fb] = await Promise.all([
+    fetch('dati/testa.json').then(r => r.json()),
+    fetch('dati/fili.json').then(r => r.json()),
+    fetch('dati/fili.bin').then(r => r.arrayBuffer())]);
+  const P = testa.parametri;
+  stato('texture…');
+  const [tPelle, tIride, tSclera] = await Promise.all([
+    immagine('dati/pelle.png', true), immagine('dati/iride.png', true), immagine('dati/sclera.png', true)]);
+
+  // --- geometria della pelle
+  const pe = testa.pelle;
+  const vaoPelle = gl.createVertexArray(); gl.bindVertexArray(vaoPelle);
+  const attr = (loc, arr, n) => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, arr, gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, n, gl.FLOAT, false, 0, 0); };
+  attr(0, b64(pe.pos, Float32Array), 3); attr(1, b64(pe.nor, Float32Array), 3); attr(2, b64(pe.uv, Float32Array), 2);
+  attr(3, b64(pe.occhio, Float32Array), 1);
+  const idxPelle = b64(pe.idx, Uint32Array), idxOcchi = b64(pe.idx_occhi, Uint32Array);
+  const ibPelle = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ibPelle); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, idxPelle, gl.STATIC_DRAW);
+  const vaoOcchi = gl.createVertexArray(); gl.bindVertexArray(vaoOcchi);
+  attr(0, b64(pe.pos, Float32Array), 3); attr(1, b64(pe.nor, Float32Array), 3); attr(2, b64(pe.uv, Float32Array), 2);
+  attr(3, b64(pe.occhio, Float32Array), 1);
+  const ibOcchi = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ibOcchi); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, idxOcchi, gl.STATIC_DRAW);
+
+  // --- fili: posizioni quantizzate, raggio, tangente; indici di segmento
+  const fili = [];
+  for (const nome of ['Capelli', 'Sopracciglia', 'Ciglia']) {
+    const f = fj[nome], n = f.curve, m = f.punti_per_curva, np_ = n * m;
+    const q = new Uint16Array(fb, f.offset_pos, np_ * 3), r = new Uint16Array(fb, f.offset_raggio, np_);
+    const tg = new Int8Array(np_ * 3);
+    for (let c = 0; c < n; c++) for (let k = 0; k < m; k++) {
+      const a = c * m + Math.max(0, k - 1), b = c * m + Math.min(m - 1, k + 1);
+      const d = [0, 1, 2].map(j => (q[b * 3 + j] - q[a * 3 + j]) / 65535 * (f.max[j] - f.min[j]));
+      const l = Math.hypot(d[0], d[1], d[2]) || 1;
+      for (let j = 0; j < 3; j++) tg[(c * m + k) * 3 + j] = Math.round(d[j] / l * 127);
+    }
+    const id = new Uint32Array(n * (m - 1) * 2);
+    let w = 0;
+    for (let c = 0; c < n; c++) for (let k = 0; k < m - 1; k++) { id[w++] = c * m + k; id[w++] = c * m + k + 1; }
+    const vao = gl.createVertexArray(); gl.bindVertexArray(vao);
+    let bb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, bb); gl.bufferData(gl.ARRAY_BUFFER, q, gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.UNSIGNED_SHORT, true, 0, 0);
+    bb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, bb); gl.bufferData(gl.ARRAY_BUFFER, r, gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 1, gl.UNSIGNED_SHORT, true, 0, 0);
+    bb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, bb); gl.bufferData(gl.ARRAY_BUFFER, tg, gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(2); gl.vertexAttribPointer(2, 3, gl.BYTE, true, 0, 0);
+    const ib = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, id, gl.STATIC_DRAW);
+    fili.push({ nome, f, vao, n: id.length, m });
+  }
+  gl.bindVertexArray(null);
+
+  // --- modello dei fili adattato in esporta_fili.py alla radianza di un campione spesso di fili in
+  // Cycles sotto 9 direzioni del sole (la diffusione multipla dentro la massa entra nei coefficienti)
+
+  // --- luci ad area di Cycles: radianza Le = P / (pi A) per il colore della luce
+  const luci = P.luci.map(l => {
+    const f = V3.norm(V3.sub(l.mira, l.pos)), Z = V3.mul(f, -1);
+    const up = [0, 0, 1], Y = V3.norm(V3.sub(up, V3.mul(Z, V3.dot(up, Z)))), X = V3.cross(Y, Z);
+    const h = l.lato_m / 2, A = l.lato_m * l.lato_m, Le = l.potenza_W / (Math.PI * A);
+    return { c: l.pos, x: V3.mul(X, h), y: V3.mul(Y, h), z: Z, Le: l.colore.map(c => c * Le), mira: l.mira };
+  });
+  const mondo = P.mondo.colore_srgb8.map(c => srgb2lin(c / 255) * P.mondo.intensita);
+
+  // --- mappe d'ombra (una per luce, prospettiche dal centro della luce)
+  const SHN = 2048, LNEAR = 0.5, LFAR = 6.0, LFOV = 14 * Math.PI / 180;
+  const ombre = luci.map(l => {
+    const t = tex2D(SHN, SHN, gl.DEPTH_COMPONENT32F, gl.DEPTH_COMPONENT, gl.FLOAT, null, gl.NEAREST);
+    const fb_ = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, fb_);
+    gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, t, 0);
+    const VP = mm4(prospettiva(LFOV, 1, LNEAR, LFAR), guardaDa(l.c, [0, -0.02, 1.57], Math.abs(l.z[2]) > 0.99 ? [0, 1, 0] : [0, 0, 1]));
+    return { t, fb: fb_, VP };
+  });
+
+  // --- programmi
+  const prPelle = compila(VS_PELLE, FS_PELLE), prOcchio = compila(VS_PELLE, FS_OCCHIO);
+  const prFili = compila(VS_FILI, FS_FILI), prOmbra = compila(VS_OMBRA, FS_OMBRA);
+  const prSSS = compila(VS_SCHERMO, FS_SSS), prFin = compila(VS_SCHERMO, FS_FINALE);
+  const vaoVuoto = gl.createVertexArray();
+
+  function luciUniform(pr) {
+    const U = pr.U;
+    gl.uniform3fv(U.uLc, luci.flatMap(l => l.c)); gl.uniform3fv(U.uLx, luci.flatMap(l => l.x));
+    gl.uniform3fv(U.uLy, luci.flatMap(l => l.y)); gl.uniform3fv(U.uLz, luci.flatMap(l => l.z));
+    gl.uniform3fv(U.uLe, luci.flatMap(l => l.Le));
+    gl.uniformMatrix4fv(U.uLm, false, ombre.flatMap(o => o.VP));
+    gl.uniform1f(U.uLnear, LNEAR); gl.uniform1f(U.uLfar, LFAR); gl.uniform1f(U.uLtan, Math.tan(LFOV / 2));
+    gl.uniform1fv(U.uLvero, Q.get('ombre') === '0' ? [0, 0, 0] : [1, 1, 1]);
+    gl.uniform3fv(U.uMondo, mondo);
+    ombre.forEach((o, i) => { gl.activeTexture(gl.TEXTURE5 + i); gl.bindTexture(gl.TEXTURE_2D, o.t); gl.uniform1i(U['uSh' + i], 5 + i); });
+  }
+
+  // --- occhi: centro (arretrato) e rotazione verso il punto guardato (come guarda() in Blender)
+  const occhi = ['l', 'r'].map(k => V3.add(P.occhio.centri[k], [0, P.occhio.arretramento_mm / 1000, 0]));
+  const O = P.occhio;
+  const sagJ = r => r * r / (O.cornea_R_mm * (1 + Math.sqrt(1 - (1 + O.cornea_Q) * r * r / (O.cornea_R_mm ** 2))));
+  const Za = Math.sqrt(O.r_sclera_mm ** 2 - O.r_limbo_mm ** 2) + sagJ(O.r_limbo_mm);
+
+  // --- kernel della diffusione: tappe non uniformi (più fitte al centro) pesate con l'integrale della LSF
+  function kernel(lsf) {
+    const x = P.lsf_x_mm, xmax = 4.0, N = (NTAP - 1) / 2, X = [], W = [[], [], []];
+    for (let k = -N; k <= N; k++) X.push(Math.sign(k) * xmax * (Math.abs(k) / N) ** 2);
+    const bordi = X.map((v, i) => i === 0 ? -1e9 : 0.5 * (X[i - 1] + v)).concat([1e9]);
+    for (let c = 0; c < 3; c++) {
+      let tot = 0;
+      for (let i = 0; i < NTAP; i++) {
+        let s = 0; const a = Math.max(-5, bordi[i]), b = Math.min(5, bordi[i + 1]), M = 200;
+        for (let j = 0; j < M; j++) {
+          const u = Math.abs(a + (j + 0.5) / M * (b - a)), t = u / x[1], i0 = Math.min(x.length - 2, Math.floor(t)), f = t - i0;
+          s += Math.max(0, lsf[c][i0] * (1 - f) + lsf[c][i0 + 1] * f) * (b - a) / M;
+        }
+        W[c].push(s); tot += s;
+      }
+      W[c] = W[c].map(v => v / tot);
+    }
+    return { X, W: X.map((_, i) => [W[0][i], W[1][i], W[2][i]]) };
+  }
+  const KV = kernel(P.lsf), KL = kernel(P.lsf_labbra);
+
+  // --- bersagli di resa
+  let RT = null;
+  function bersagli(w, h) {
+    if (RT && RT.w === w && RT.h === h) return RT;
+    const c0 = tex2D(w, h, gl.RGBA16F, gl.RGBA, gl.HALF_FLOAT, null, gl.LINEAR);
+    const c1 = tex2D(w, h, gl.RGBA16F, gl.RGBA, gl.HALF_FLOAT, null, gl.NEAREST);
+    const c2 = tex2D(w, h, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, null, gl.NEAREST);
+    const pr = tex2D(w, h, gl.DEPTH_COMPONENT24, gl.DEPTH_COMPONENT, gl.UNSIGNED_INT, null, gl.NEAREST);
+    const fb_ = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, fb_);
+    gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, c0, 0);
+    gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT1, gl.TEXTURE_2D, c1, 0);
+    gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT2, gl.TEXTURE_2D, c2, 0);
+    gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, pr, 0);
+    const pp = [0, 1].map(() => { const t = tex2D(w, h, gl.RGBA16F, gl.RGBA, gl.HALF_FLOAT, null, gl.LINEAR);
+      const f = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, f); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0); return { t, f }; });
+    RT = { w, h, c0, c1, c2, pr, fb: fb_, pp };
+    return RT;
+  }
+
+  // --- camera
+  const VISTE = {
+    ritratto: { pos: P.camera.pos, mira: P.camera.mira, lente: 85, w: 1000, h: 1250 },
+    occhio: { pos: V3.add(P.occhio.centri.r, [-0.03, -0.25 - P.occhio.centri.r[1], 0.005]), mira: P.occhio.centri.r, lente: 135, w: 1200, h: 700 },
+    profilo: { pos: [-0.75, -0.30, P.camera.mira[2] + 0.035], mira: [0, 0, P.camera.mira[2] - 0.005], lente: 85, w: 1000, h: 1250 },
+  };
+  VISTE.occhio.pos = [P.occhio.centri.r[0] - 0.03, -0.25, P.occhio.centri.r[2] + 0.005];
+  let vista = Object.assign({}, VISTE[Q.get('vista') || 'ritratto']);
+
+  function disegna() {
+    const W = vista.w, H = vista.h, w = W * SS, h = H * SS;
+    tela.width = W; tela.height = H;
+    if (!CONFRONTO) { const s = Math.min(1, (innerHeight - 4) / H, (innerWidth - 4) / W); tela.style.width = W * s + 'px'; tela.style.height = H * s + 'px'; }
+    // sensore di 36 mm sul lato maggiore (sensor fit AUTO di Blender)
+    const fovy = H >= W ? 2 * Math.atan(18 / vista.lente) : 2 * Math.atan(18 / vista.lente * H / W);
+    const NEAR = 0.02, FAR = 10;
+    const VP = mm4(prospettiva(fovy, W / H, NEAR, FAR), guardaDa(vista.pos, vista.mira, [0, 0, 1]));
+    const R = bersagli(w, h);
+
+    // 1) ombre: pelle (senza i bulbi MakeHuman) e fili
+    gl.useProgram(prOmbra.p); gl.enable(gl.DEPTH_TEST); gl.disable(gl.BLEND); gl.disable(gl.CULL_FACE);
+    for (const o of ombre) {
+      gl.bindFramebuffer(gl.FRAMEBUFFER, o.fb); gl.viewport(0, 0, SHN, SHN); gl.drawBuffers([gl.NONE]);
+      gl.clearDepth(1); gl.clear(gl.DEPTH_BUFFER_BIT);
+      gl.uniformMatrix4fv(prOmbra.U.uVP, false, o.VP); gl.uniform1f(prOmbra.U.uQ, 0);
+      gl.bindVertexArray(vaoPelle); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ibPelle); gl.drawElements(gl.TRIANGLES, idxPelle.length, gl.UNSIGNED_INT, 0);
+      gl.uniform1f(prOmbra.U.uQ, 1);
+      for (const F of fili) { gl.uniform3fv(prOmbra.U.uMin, F.f.min); gl.uniform3fv(prOmbra.U.uMax, F.f.max);
+        gl.bindVertexArray(F.vao); gl.drawElements(gl.LINES, F.n, gl.UNSIGNED_INT, 0); }
+    }
+
+    // 2) passata principale
+    gl.bindFramebuffer(gl.FRAMEBUFFER, R.fb); gl.viewport(0, 0, w, h);
+    gl.drawBuffers([gl.COLOR_ATTACHMENT0, gl.COLOR_ATTACHMENT1, gl.COLOR_ATTACHMENT2]);
+    gl.clearBufferfv(gl.COLOR, 0, [0, 0, 0, 0]); gl.clearBufferfv(gl.COLOR, 1, [...mondo, 1]); gl.clearBufferfv(gl.COLOR, 2, [0, 0, 0, 0]);
+    gl.clearDepth(1); gl.clear(gl.DEPTH_BUFFER_BIT);
+    gl.depthMask(true);
+    gl.useProgram(prPelle.p); luciUniform(prPelle);
+    gl.uniformMatrix4fv(prPelle.U.uVP, false, VP); gl.uniform3fv(prPelle.U.uCam, vista.pos);
+    gl.uniform3fv(prPelle.U.uRapV, P.rapporto_albedo.viso); gl.uniform3fv(prPelle.U.uRapL, P.rapporto_albedo.labbra);
+    gl.uniform1f(prPelle.U.uRugV, P.rugosita.viso); gl.uniform1f(prPelle.U.uRugL, P.rugosita.labbra); gl.uniform1f(prPelle.U.uRugS, P.rugosita_strato);
+    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tPelle); gl.uniform1i(prPelle.U.uTex, 0);
+    gl.bindVertexArray(vaoPelle); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ibPelle); gl.drawElements(gl.TRIANGLES, idxPelle.length, gl.UNSIGNED_INT, 0);
+    // occhi
+    gl.useProgram(prOcchio.p); luciUniform(prOcchio);
+    const Uo = prOcchio.U;
+    gl.uniformMatrix4fv(Uo.uVP, false, VP); gl.uniform3fv(Uo.uCam, vista.pos);
+    gl.uniform3fv(Uo.uCe, occhi.flat());
+    gl.uniformMatrix3fv(Uo.uRe, false, occhi.flatMap(c => arcoMinimo(V3.norm(V3.sub(vista.pos, c)))));
+    gl.uniform1f(Uo.uRs, O.r_sclera_mm); gl.uniform1f(Uo.uRl, O.r_limbo_mm); gl.uniform1f(Uo.uZa, Za);
+    gl.uniform1f(Uo.uRc, O.cornea_R_mm); gl.uniform1f(Uo.uQc, O.cornea_Q); gl.uniform1f(Uo.uN, O.n_acqueo);
+    gl.uniform1f(Uo.uRp, O.pupilla_reale_mm / 2); gl.uniform1f(Uo.uRimg, O.r_img_iride_mm);
+    gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, tIride); gl.uniform1i(Uo.uIride, 1);
+    gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, tSclera); gl.uniform1i(Uo.uSclera, 2);
+    gl.bindVertexArray(vaoOcchi); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ibOcchi); gl.drawElements(gl.TRIANGLES, idxOcchi.length, gl.UNSIGNED_INT, 0);
+    // fili: fusione premoltiplicata, senza scrivere la profondità, solo nei bersagli 0 e 1;
+    // l'alfa del bersaglio 0 (pelle) scende sotto i capelli: maschera della pelle visibile
+    gl.drawBuffers([gl.COLOR_ATTACHMENT0, gl.COLOR_ATTACHMENT1, gl.NONE]);
+    gl.enable(gl.BLEND); gl.blendFuncSeparate(gl.ONE, gl.ONE_MINUS_SRC_ALPHA, gl.ZERO, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
+    gl.useProgram(prFili.p); luciUniform(prFili);
+    const Uf = prFili.U;
+    gl.uniformMatrix4fv(Uf.uVP, false, VP); gl.uniform3fv(Uf.uCam, vista.pos);
+    gl.uniform1f(Uf.uPx, 2 * Math.tan(fovy / 2) / h);
+    for (const F of fili) {
+      const Mo = F.f.modello_pagina;
+      gl.uniform1f(Uf.uKs1, Mo.ks1); gl.uniform3fv(Uf.uKs2, Mo.ks2); gl.uniform1f(Uf.uP1, Mo.p1); gl.uniform1f(Uf.uP2, Mo.p2);
+      gl.uniform1f(Uf.uSpos1, Mo.sp1); gl.uniform1f(Uf.uSpos2, Mo.sp2);
+      gl.uniform3fv(Uf.uMin, F.f.min); gl.uniform3fv(Uf.uMax, F.f.max); gl.uniform1f(Uf.uRmax, F.f.raggio_max_m);
+      gl.uniform1f(Uf.uM, F.m); gl.uniform3fv(Uf.uKd, Mo.kd); gl.uniform1f(Uf.uCas, F.f.colore_casuale);
+      gl.bindVertexArray(F.vao); gl.drawElements(gl.LINES, F.n, gl.UNSIGNED_INT, 0);
+    }
+    gl.disable(gl.BLEND); gl.depthMask(true); gl.disable(gl.DEPTH_TEST);
+
+    // 3) diffusione sottocutanea: orizzontale poi verticale
+    gl.useProgram(prSSS.p); gl.bindVertexArray(vaoVuoto);
+    const Us = prSSS.U;
+    gl.uniform1f(Us.uMmPx, 1000 * 2 * Math.tan(fovy / 2) / h); gl.uniform1f(Us.uNear, NEAR); gl.uniform1f(Us.uFar, FAR);
+    gl.uniform1fv(Us.uX, KV.X); gl.uniform3fv(Us.uW, KV.W.flat()); gl.uniform3fv(Us.uWl, KL.W.flat());
+    gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, R.pr); gl.uniform1i(Us.uProf, 1);
+    gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, R.c2); gl.uniform1i(Us.uAlb, 2);
+    gl.uniform1i(Us.uIn, 0);
+    [[R.c0, R.pp[0], [1, 0]], [R.pp[0].t, R.pp[1], [0, 1]]].forEach(([src, dst, dir]) => {
+      gl.bindFramebuffer(gl.FRAMEBUFFER, dst.f); gl.drawBuffers([gl.COLOR_ATTACHMENT0]); gl.viewport(0, 0, w, h);
+      gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, src); gl.uniform2fv(Us.uDir, dir);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    });
+
+    // 4) composizione, esposizione e vista Standard
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, W, H);
+    gl.useProgram(prFin.p);
+    const Ufn = prFin.U;
+    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, R.pp[1].t); gl.uniform1i(Ufn.uD, 0);
+    gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, R.c1); gl.uniform1i(Ufn.uS, 1);
+    gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, R.c2); gl.uniform1i(Ufn.uA, 2);
+    gl.uniform1f(Ufn.uEsp, P.esposizione); gl.uniform1i(Ufn.uSS, SS); gl.uniform1i(Ufn.uModo, Q.get('modo') === 'maschera' ? 1 : 0);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4));   // attende la fine del calcolo
+  }
+
+  let attesa = false;
+  function ridisegna() { if (attesa) return; attesa = true; requestAnimationFrame(() => { attesa = false; const t0 = performance.now(); disegna();
+    stato(`pronto — ${(performance.now() - t0).toFixed(0)} ms; capelli ${fj.Capelli.curve} fili`); window.__fatto = true; }); }
+
+  // --- controlli: orbita attorno al punto mirato
+  let trascina = null;
+  tela.addEventListener('pointerdown', e => { trascina = [e.clientX, e.clientY]; tela.setPointerCapture(e.pointerId); });
+  tela.addEventListener('pointerup', () => { trascina = null; });
+  tela.addEventListener('pointermove', e => {
+    if (!trascina) return;
+    const dx = (e.clientX - trascina[0]) * 0.006, dy = (e.clientY - trascina[1]) * 0.006; trascina = [e.clientX, e.clientY];
+    const v = V3.sub(vista.pos, vista.mira), r = V3.len(v);
+    let az = Math.atan2(v[1], v[0]) - dx, el = Math.asin(v[2] / r) + dy;
+    el = Math.max(-1.2, Math.min(1.2, el));
+    vista.pos = V3.add(vista.mira, [r * Math.cos(el) * Math.cos(az), r * Math.cos(el) * Math.sin(az), r * Math.sin(el)]);
+    ridisegna();
+  });
+  tela.addEventListener('wheel', e => { e.preventDefault();
+    const v = V3.sub(vista.pos, vista.mira), s = Math.exp(e.deltaY * 0.001);
+    vista.pos = V3.add(vista.mira, V3.mul(v, Math.max(0.12 / V3.len(v), Math.min(3 / V3.len(v), s)))); ridisegna(); }, { passive: false });
+  for (const k of Object.keys(VISTE)) document.getElementById('b_' + k).onclick = () => { vista = Object.assign({}, VISTE[k]); ridisegna(); };
+  addEventListener('resize', ridisegna);
+  ridisegna();
+})().catch(e => { stato('errore: ' + e.message); console.error(e); window.__errore = String(e); });
+</script>
+</body>
+</html>

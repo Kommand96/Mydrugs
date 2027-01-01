@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Riunisci Joi 6.5.6</title>
+<!-- Riunisce le due parti di Joi_6_5_6.zip ed estrae la pagina. Lavora solo su questo dispositivo: non invia nulla. GPL-3.0. -->
+<style>body{font:18px/1.5 system-ui,sans-serif;max-width:34em;margin:3em auto;padding:0 1em;color:#222;background:#fafafa}
+label{display:block;border:2px dashed #888;border-radius:12px;padding:2em 1em;text-align:center;cursor:pointer;background:#fff}
+label:focus-within{outline:3px solid #06c}input{font:inherit;max-width:100%}progress{width:100%;height:1.2em}a{font-weight:bold;font-size:1.2em}.no{color:#a00}
+@media(prefers-color-scheme:dark){body{background:#181818;color:#eee}label{background:#222}a{color:#8cf}.no{color:#f99}}</style></head><body>
+<h1>Riunisci Joi 6.5.6</h1>
+<p>Scegli insieme i due file <b>Joi_6_5_6.zip.001</b> e <b>Joi_6_5_6.zip.002</b>. Tutto avviene su questo dispositivo.</p>
+<label>Scegli i due file<br><br><input type="file" id="f" multiple></label>
+<p><progress id="b" max="1" value="0" hidden></progress></p><p id="s" role="status"></p>
+<script>
+const $ = i => document.getElementById(i), parti = {}, PESI = { 1: 272629760, 2: 221752541 };
+const dire = (t, male) => { $('s').textContent = t; $('s').className = male ? 'no' : ''; };
+const T = new Uint32Array(256).map((_, n) => { for (let k = 0; k < 8; k++) n = n & 1 ? 0xEDB88320 ^ (n >>> 1) : n >>> 1; return n; });
+$('f').onchange = async e => {
+  for (const f of e.target.files) { const k = Object.keys(PESI).find(k => PESI[k] === f.size); if (k) parti[k] = f; else return dire('«' + f.name + '» non è una delle due parti, oppure lo scaricamento è incompleto. Riscaricala e riprova.', true); }
+  if (!parti[1] || !parti[2]) return dire('Ora scegli anche la parte ' + (parti[1] ? '2 (.002)' : '1 (.001)') + '.');
+  $('f').disabled = true; $('b').hidden = false; dire('Sto riunendo ed estraendo: ci vuole circa un minuto…');
+  try {
+    const z = new Blob([parti[1], parti[2]]), v = new DataView(await z.slice(0, 30).arrayBuffer());
+    if (v.getUint32(0, true) !== 0x04034b50) throw Error('i file non sono quelli giusti');
+    const crc = v.getUint32(14, true), nz = v.getUint32(18, true), n = v.getUint32(22, true), da = 30 + v.getUint16(26, true) + v.getUint16(28, true);
+    let c = -1, fatti = 0;
+    const conta = new TransformStream({ transform(u, k) { for (let i = 0; i < u.length; i++) c = T[(c ^ u[i]) & 255] ^ (c >>> 8); fatti += u.length; $('b').value = fatti / n; k.enqueue(u); } });
+    const p = await new Response(z.slice(da, da + nz).stream().pipeThrough(new DecompressionStream('deflate-raw')).pipeThrough(conta), { headers: { 'Content-Type': 'text/html' } }).blob();
+    if (fatti !== n || (~c >>> 0) !== crc) throw Error('il controllo di integrità non torna: riscarica le due parti');
+    const a = document.createElement('a'); a.href = URL.createObjectURL(p); a.download = 'Joi_6_5_6_psicologia_gpl-3.0.html'; a.textContent = 'Salva Joi 6.5.6 (725 MB)';
+    dire('Fatto, il file è integro. Se il salvataggio non parte da solo: '); $('s').append(a); a.click();
+  } catch (x) { dire('Non è riuscito: ' + (x.message || x), true); $('f').disabled = false; }
+};
+</script></body></html>

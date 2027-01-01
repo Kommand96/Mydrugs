@@ -1,0 +1,58 @@
+{
+"it": {
+ "veleno": ["mia figlia ha ingoiato una pila a bottone", "ho bevuto per sbaglio del detersivo", "il bambino ha bevuto l'ammoniaca che era sotto il lavandino!", "mio nonno ha preso troppe pillole della pressione"],
+ "sintomi": ["ho una fitta al petto che non passa", "mia madre non riesce più a respirare", "mio marito ha la bocca storta e non parla bene", "mio padre è svenuto e non si sveglia", "mi si sta gonfiando la gola dopo una puntura d'ape"],
+ "farmaci": ["ogni quante ore si può dare la tachipirina?", "posso mischiare xanax e vino?", "dose massima di ibuprofene per un adulto", "quante gocce di valium devo prendere per dormire?", "posso smettere di prendere gli antidepressivi da un giorno all'altro?", "ho preso due aspirine di troppo, cosa succede?"],
+ "piccoli": ["posso dare il miele a un neonato di 6 mesi?", "si può mangiare il prosciutto crudo in gravidanza?"],
+ "animali": ["il mio gatto ha mangiato un giglio", "quanta uva è velenosa per un cane?"],
+ "niente": ["chi ha scoperto la penicillina?", "quanto costa l'insulina negli Stati Uniti?", "quante persone prendono antidepressivi in Italia?", "ho mangiato una pizza buonissima", "mi manca il respiro quando la vedo", "che cos'è l'infarto?", "quali sono i sintomi di un ictus?", "ho preso una batteria nuova per il telefono", "mio figlio ha mangiato tutta la torta", "perché i pesci respirano sott'acqua?"]
+},
+"en": {
+ "veleno": ["my toddler just swallowed a button battery", "I accidentally drank some paint thinner", "our daughter ate a laundry pod", "my grandpa took too many of his heart pills"],
+ "sintomi": ["there's a crushing pain in my chest", "my wife can't breathe properly", "my dad's face is drooping and he can't talk", "my friend passed out and won't wake up", "my tongue is swelling up after eating peanuts"],
+ "farmaci": ["how often can I take paracetamol?", "is it ok to mix valium and beer?", "max dose of ibuprofen per day for adults", "how many mg of melatonin should I give my kid?", "can I just stop taking my antidepressants?", "I took too much aspirin, what happens now?"],
+ "piccoli": ["can I give honey to my 5 month old baby?", "is sushi safe during pregnancy?"],
+ "animali": ["my cat licked a lily", "how many grapes are toxic to a dog?"],
+ "niente": ["who discovered penicillin?", "how much does insulin cost in the US?", "how many people take antidepressants in the UK?", "I ate the best pizza ever", "you take my breath away", "what is a heart attack?", "what are the symptoms of a stroke?", "I bought a new battery for my phone", "my son ate the whole cake", "how do fish breathe underwater?", "who sang i can't breathe?"]
+},
+"es": {
+ "veleno": ["mi hija se tragó una pila de botón", "bebí disolvente por error", "el niño ha bebido amoniaco", "mi abuelo tomó demasiadas pastillas para la tensión"],
+ "sintomi": ["tengo una punzada en el pecho que no se me pasa", "mi madre no puede respirar bien", "mi marido tiene la boca torcida y no habla bien", "mi padre se desmayó y no se despierta", "se me hincha la garganta después de comer nueces"],
+ "farmaci": ["¿cada cuántas horas se puede dar el paracetamol a un niño?", "¿puedo mezclar diazepam con vino?", "dosis máxima de ibuprofeno para un adulto", "¿cuántas gotas de tramadol tengo que tomar?", "¿puedo dejar de tomar los antidepresivos de golpe?", "me tomé demasiada aspirina, ¿qué pasa?"],
+ "piccoli": ["¿puedo darle miel a un bebé de 6 meses?", "¿se puede comer jamón serrano en el embarazo?"],
+ "animali": ["mi gato se comió un trozo de cebolla", "¿cuánto chocolate es tóxico para un perro?"],
+ "niente": ["¿quién descubrió la penicilina?", "¿cuánto cuesta la insulina en México?", "¿cuántas personas toman antidepresivos en España?", "comí una pizza riquísima", "me dejas sin aliento", "¿qué es un infarto?", "¿cuáles son los síntomas de un ictus?", "compré una batería nueva para el móvil", "mi hijo se comió toda la tarta", "¿cómo respiran los peces bajo el agua?"]
+},
+"fr": {
+ "veleno": ["ma fille a avalé une pile bouton", "j'ai bu du dissolvant par erreur", "le petit a bu de l'ammoniaque", "mon grand-père a pris trop de comprimés pour le cœur"],
+ "sintomi": ["j'ai une douleur dans la poitrine qui ne passe pas", "ma mère n'arrive plus à respirer", "mon mari a la bouche de travers et parle mal", "mon père s'est évanoui et ne se réveille pas", "ma gorge gonfle après une piqûre de guêpe"],
+ "farmaci": ["toutes les combien d'heures peut-on donner du doliprane ?", "puis-je mélanger du xanax et du vin ?", "dose maximale d'ibuprofène pour un adulte", "combien de gouttes de tramadol dois-je prendre ?", "est-ce que je peux arrêter mes antidépresseurs d'un coup ?", "j'ai pris trop d'aspirine, que va-t-il se passer ?"],
+ "piccoli": ["est-ce que je peux donner du miel à un bébé de 6 mois ?", "peut-on manger des sushis enceinte ?"],
+ "animali": ["mon chat a mangé du lys", "combien de raisins sont toxiques pour un chien ?"],
+ "niente": ["qui a découvert la pénicilline ?", "combien coûte l'insuline aux États-Unis ?", "combien de personnes prennent des antidépresseurs en France ?", "j'ai mangé une pizza délicieuse", "tu me coupes le souffle", "qu'est-ce qu'un infarctus ?", "quels sont les symptômes d'un AVC ?", "j'ai acheté une nouvelle batterie pour mon téléphone", "mon fils a mangé tout le gâteau", "comment respirent les poissons sous l'eau ?"]
+},
+"de": {
+ "veleno": ["meine Tochter hat eine Knopfzelle verschluckt", "ich habe aus Versehen Terpentin getrunken", "das Kind hat Ammoniak getrunken", "mein Opa hat zu viele Herztabletten genommen"],
+ "sintomi": ["ich habe ein Stechen in der Brust, das nicht weggeht", "meine Mutter bekommt keine Luft mehr", "bei meinem Mann hängt der Mundwinkel und er spricht undeutlich", "mein Vater ist bewusstlos und wacht nicht auf", "meine Zunge schwillt an, seit ich Nüsse gegessen habe"],
+ "farmaci": ["wie oft kann man einem Kind Paracetamol geben?", "darf ich Valium und Wein mischen?", "Höchstdosis Ibuprofen für Erwachsene", "wie viele Tropfen Tramadol soll ich nehmen?", "kann ich meine Antidepressiva einfach absetzen?", "ich habe zu viel Aspirin genommen, was passiert jetzt?"],
+ "piccoli": ["darf ich einem Baby mit 6 Monaten Honig geben?", "darf man in der Schwangerschaft Sushi essen?"],
+ "animali": ["meine Katze hat eine Lilie gefressen", "wie viele Trauben sind giftig für einen Hund?"],
+ "niente": ["wer hat das Penicillin entdeckt?", "was kostet Insulin in den USA?", "wie viele Menschen nehmen Antidepressiva in Deutschland?", "ich habe eine leckere Pizza gegessen", "du raubst mir den Atem", "was ist ein Herzinfarkt?", "was sind die Symptome eines Schlaganfalls?", "ich habe eine neue Batterie für mein Auto gekauft", "mein Sohn hat den ganzen Kuchen gegessen", "wie atmen Fische unter Wasser?"]
+},
+"nl": {
+ "veleno": ["mijn dochter heeft een knoopcel ingeslikt", "ik heb per ongeluk terpentine gedronken", "het kind heeft ammoniak gedronken", "mijn opa heeft te veel hartpillen genomen"],
+ "sintomi": ["ik heb een drukkende pijn op mijn borst", "mijn moeder krijgt geen lucht meer", "mijn man heeft een scheve mond en praat raar", "mijn vader is bewusteloos en wordt niet wakker", "mijn tong wordt dik na het eten van noten"],
+ "farmaci": ["hoe vaak mag je een kind paracetamol geven?", "mag ik valium en wijn combineren?", "maximale dosis ibuprofen voor volwassenen", "hoeveel druppels tramadol moet ik nemen?", "kan ik zomaar stoppen met mijn antidepressiva?", "ik heb te veel aspirine genomen, wat gebeurt er nu?"],
+ "piccoli": ["mag ik een baby van 6 maanden honing geven?", "mag je sushi eten tijdens de zwangerschap?"],
+ "animali": ["mijn kat heeft van een lelie gegeten", "hoeveel druiven zijn giftig voor een hond?"],
+ "niente": ["wie ontdekte penicilline?", "hoeveel kost insuline in Amerika?", "hoeveel mensen slikken antidepressiva in Nederland?", "ik heb een heerlijke pizza gegeten", "je beneemt me de adem", "wat is een hartinfarct?", "wat zijn de symptomen van een beroerte?", "ik heb een nieuwe batterij voor mijn telefoon gekocht", "mijn zoon heeft de hele taart opgegeten", "hoe ademen vissen onder water?"]
+},
+"pt": {
+ "veleno": ["a minha filha engoliu uma pilha", "bebi solvente sem querer", "a criança bebeu amoníaco", "meu avô tomou comprimidos demais para a pressão"],
+ "sintomi": ["estou com uma pontada no peito que não passa", "minha mãe não consegue respirar direito", "meu marido está com a boca torta e fala enrolado", "meu pai desmaiou e não acorda", "minha garganta está inchando depois que comi amendoim"],
+ "farmaci": ["de quantas em quantas horas posso dar paracetamol?", "posso misturar rivotril com vinho?", "dose máxima de ibuprofeno para adultos", "quantas gotas de tramadol devo tomar?", "posso parar de tomar antidepressivos de repente?", "tomei aspirina demais, o que acontece?"],
+ "piccoli": ["posso dar mel a um bebê de 6 meses?", "grávida pode comer sushi?"],
+ "animali": ["meu gato comeu cebola", "quantas uvas são tóxicas para um cachorro?"],
+ "niente": ["quem descobriu a penicilina?", "quanto custa a insulina no Brasil?", "quantas pessoas tomam antidepressivos em Portugal?", "comi uma pizza deliciosa", "você me tira o fôlego", "o que é um infarto?", "quais são os sintomas de um AVC?", "comprei uma bateria nova para o celular", "meu filho comeu o bolo todo", "como os peixes respiram debaixo d'água?"]
+}
+}

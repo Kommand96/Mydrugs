@@ -1,0 +1,368 @@
+{
+ "SN": [
+  [
+   "i gatti possono volare?",
+   "n"
+  ],
+  [
+   "le farfalle possono volare?",
+   "s"
+  ],
+  [
+   "i leoni possono nuotare?",
+   "s"
+  ],
+  [
+   "un cavallo può parlare?",
+   "n"
+  ],
+  [
+   "i topi possono volare?",
+   "n"
+  ],
+  [
+   "le galline possono volare?",
+   "s"
+  ],
+  [
+   "le lumache possono correre veloci?",
+   "n"
+  ],
+  [
+   "un lupo può ululare?",
+   "s"
+  ],
+  [
+   "un albero può camminare?",
+   "n"
+  ],
+  [
+   "una sedia può pensare?",
+   "n"
+  ],
+  [
+   "i neonati possono guidare?",
+   "n"
+  ],
+  [
+   "le zanzare possono pungere?",
+   "s"
+  ],
+  [
+   "un treno può volare?",
+   "n"
+  ],
+  [
+   "un elicottero può volare?",
+   "s"
+  ],
+  [
+   "una nave può galleggiare?",
+   "s"
+  ],
+  [
+   "i coccodrilli possono nuotare?",
+   "s"
+  ],
+  [
+   "il sangue è rosso?",
+   "s"
+  ],
+  [
+   "il carbone è bianco?",
+   "n"
+  ],
+  [
+   "la lava è calda?",
+   "s"
+  ],
+  [
+   "la neve è calda?",
+   "n"
+  ],
+  [
+   "il cioccolato è dolce?",
+   "s"
+  ],
+  [
+   "una montagna è piccola?",
+   "n"
+  ],
+  [
+   "il diamante è duro?",
+   "s"
+  ],
+  [
+   "il burro è duro?",
+   "n"
+  ],
+  [
+   "l'oceano è salato?",
+   "s"
+  ],
+  [
+   "la sabbia è bagnata?",
+   "n"
+  ],
+  [
+   "il caffè è amaro?",
+   "s"
+  ],
+  [
+   "il cielo è azzurro?",
+   "s"
+  ],
+  [
+   "una banana è gialla?",
+   "s"
+  ],
+  [
+   "la notte è buia?",
+   "s"
+  ],
+  [
+   "il leone è un animale?",
+   "s"
+  ],
+  [
+   "il delfino è un pesce?",
+   "n"
+  ],
+  [
+   "il pinguino è un uccello?",
+   "s"
+  ],
+  [
+   "la tigre è un mammifero?",
+   "s"
+  ],
+  [
+   "il pomodoro è un animale?",
+   "n"
+  ],
+  [
+   "la quercia è un albero?",
+   "s"
+  ],
+  [
+   "il coltello è un animale?",
+   "n"
+  ],
+  [
+   "la farfalla è un insetto?",
+   "s"
+  ],
+  [
+   "il lupo è un uccello?",
+   "n"
+  ],
+  [
+   "la chitarra è uno strumento musicale?",
+   "s"
+  ],
+  [
+   "Parigi è una città?",
+   "s"
+  ],
+  [
+   "la Francia è una città?",
+   "n"
+  ],
+  [
+   "gli uccelli hanno le piume?",
+   "s"
+  ],
+  [
+   "i cani hanno le branchie?",
+   "n"
+  ],
+  [
+   "le macchine hanno il volante?",
+   "s"
+  ],
+  [
+   "i pesci hanno le ali?",
+   "n"
+  ],
+  [
+   "le persone hanno due gambe?",
+   "s"
+  ],
+  [
+   "i tavoli hanno le gambe?",
+   "s"
+  ],
+  [
+   "le giraffe hanno il collo lungo?",
+   "s"
+  ],
+  [
+   "le lumache hanno il guscio?",
+   "s"
+  ],
+  [
+   "gli orsi vivono nella foresta?",
+   "s"
+  ],
+  [
+   "i delfini vivono nel deserto?",
+   "n"
+  ],
+  [
+   "le mucche vivono nella fattoria?",
+   "s"
+  ],
+  [
+   "i pesci vivono nel cielo?",
+   "n"
+  ],
+  [
+   "le forbici servono a tagliare?",
+   "s"
+  ],
+  [
+   "la scopa serve a mangiare?",
+   "n"
+  ],
+  [
+   "il forno serve a cucinare?",
+   "s"
+  ],
+  [
+   "il pettine serve a pettinarsi?",
+   "s"
+  ],
+  [
+   "le scarpe servono a volare?",
+   "n"
+  ],
+  [
+   "il sapone serve a lavarsi?",
+   "s"
+  ],
+  [
+   "il vino è fatto con l'uva?",
+   "s"
+  ],
+  [
+   "il formaggio è fatto con il latte?",
+   "s"
+  ],
+  [
+   "le case sono fatte di formaggio?",
+   "n"
+  ],
+  [
+   "le piante hanno bisogno di acqua?",
+   "s"
+  ],
+  [
+   "le pietre hanno bisogno di mangiare?",
+   "n"
+  ],
+  [
+   "il fuoco ha bisogno di ossigeno?",
+   "s"
+  ],
+  [
+   "se un gatto avesse le ali potrebbe volare?",
+   "s"
+  ],
+  [
+   "se metto il burro al sole si scioglie?",
+   "s"
+  ],
+  [
+   "se lascio cadere un uovo si rompe?",
+   "s"
+  ],
+  [
+   "se metto un pezzo di legno nell'acqua galleggia?",
+   "s"
+  ]
+ ],
+ "QU": [
+  [
+   "dove vivono i delfini?",
+   []
+  ],
+  [
+   "a cosa serve una matita?",
+   []
+  ],
+  [
+   "di che colore è il sangue?",
+   []
+  ],
+  [
+   "che cos'è un gatto?",
+   []
+  ],
+  [
+   "quante zampe ha un gatto?",
+   []
+  ],
+  [
+   "che cos'è una quercia?",
+   []
+  ],
+  [
+   "a cosa servono le forbici?",
+   []
+  ],
+  [
+   "di che colore è il carbone?",
+   []
+  ],
+  [
+   "che animale miagola?",
+   []
+  ],
+  [
+   "dove vivono le scimmie?",
+   []
+  ],
+  [
+   "che cos'è una banana?",
+   []
+  ],
+  [
+   "di cosa è fatto il pane?",
+   []
+  ],
+  [
+   "cosa fanno gli uccelli?",
+   []
+  ],
+  [
+   "quante ruote ha un'auto?",
+   []
+  ],
+  [
+   "con cosa si taglia?",
+   []
+  ],
+  [
+   "perché i pesci nuotano?",
+   []
+  ],
+  [
+   "che cos'è la luna?",
+   []
+  ],
+  [
+   "a cosa serve un letto?",
+   []
+  ],
+  [
+   "di che colore è il limone?",
+   []
+  ],
+  [
+   "che animale nuota?",
+   []
+  ]
+ ],
+ "CONV": [],
+ "nota": "ricostruite da misura64_6.5_cieca.json (le parole accettate delle domande aperte non sono salvate: il confronto si fa sul testo delle risposte)"
+}

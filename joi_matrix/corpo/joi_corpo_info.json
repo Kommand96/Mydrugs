@@ -1,0 +1,214 @@
+{
+ "altezza_m": 1.6923,
+ "massa_kg": 59.12,
+ "scala_scheletro": 0.9426,
+ "fattore_massa": 0.6967,
+ "fattore_forza_sup": 0.585,
+ "fattore_forza_inf": 0.743,
+ "geni_C5": {
+  "ACTN3": 0.0,
+  "MYH7": 0.0,
+  "MYOD1": 0.0,
+  "DMD": 0.0
+ },
+ "fattore_forza_geni": 1.0,
+ "fattore_vmax_geni": 1.0,
+ "muscoli": 416,
+ "articolazioni": 123,
+ "segmenti": 103,
+ "forza_muscolare_totale_N": 84259.8,
+ "forza_originale_N": 142030.7,
+ "posa_in_piedi": {
+  "inclinazione_gradi": 5.27,
+  "caviglia_gradi": 6.01,
+  "baricentro_y": 0.0783,
+  "appoggio_y": [
+   -0.0045,
+   0.1311
+  ]
+ },
+ "tendini_calibrati": [
+  [
+   "Ps_L1_TP_r",
+   1.6
+  ],
+  [
+   "Ps_L2_TP_r",
+   1.42
+  ],
+  [
+   "Ps_L2_L3_IVD_r",
+   1.37
+  ],
+  [
+   "Ps_L3_L4_IVD_r",
+   1.54
+  ],
+  [
+   "Ps_L4_TP_r",
+   1.46
+  ],
+  [
+   "Ps_L4_L5_IVD_r",
+   1.28
+  ],
+  [
+   "Ps_L1_TP_l",
+   1.6
+  ],
+  [
+   "Ps_L2_TP_l",
+   1.42
+  ],
+  [
+   "Ps_L2_L3_IVD_l",
+   1.37
+  ],
+  [
+   "Ps_L3_L4_IVD_l",
+   1.54
+  ],
+  [
+   "Ps_L4_TP_l",
+   1.46
+  ],
+  [
+   "Ps_L4_L5_IVD_l",
+   1.28
+  ],
+  [
+   "rect_abd_r",
+   1.39
+  ],
+  [
+   "rect_abd_l",
+   1.39
+  ],
+  [
+   "LTpT_T1_r",
+   1.32
+  ],
+  [
+   "LTpT_R6_r",
+   1.19
+  ],
+  [
+   "LTpT_T1_l",
+   1.32
+  ],
+  [
+   "LTpT_R6_l",
+   1.19
+  ],
+  [
+   "QL_post_I.2-L2_r",
+   1.29
+  ],
+  [
+   "QL_post_I.2-L2_l",
+   1.29
+  ],
+  [
+   "EO1_r",
+   1.49
+  ],
+  [
+   "EO1_l",
+   1.49
+  ],
+  [
+   "DELT1",
+   1.23
+  ],
+  [
+   "DELT2",
+   1.35
+  ],
+  [
+   "PECM1",
+   1.17
+  ],
+  [
+   "BIClong",
+   1.19
+  ],
+  [
+   "BRA",
+   1.15
+  ],
+  [
+   "BRD",
+   1.4
+  ],
+  [
+   "RI2",
+   1.16
+  ],
+  [
+   "DELT1_l",
+   1.23
+  ],
+  [
+   "DELT2_l",
+   1.35
+  ],
+  [
+   "PECM1_l",
+   1.17
+  ],
+  [
+   "BIClong_l",
+   1.19
+  ],
+  [
+   "BRA_l",
+   1.15
+  ],
+  [
+   "BRD_l",
+   1.4
+  ],
+  [
+   "RI2_l",
+   1.16
+  ],
+  [
+   "bfsh_r",
+   1.17
+  ],
+  [
+   "gaslat_r",
+   1.35
+  ],
+  [
+   "gasmed_r",
+   1.37
+  ],
+  [
+   "psoas_r",
+   1.09
+  ],
+  [
+   "bfsh_l",
+   1.17
+  ],
+  [
+   "gaslat_l",
+   1.35
+  ],
+  [
+   "gasmed_l",
+   1.37
+  ],
+  [
+   "psoas_l",
+   1.09
+  ]
+ ],
+ "vertici_pelle": 14677,
+ "triangoli_pelle": 27036,
+ "fonti": {
+  "scheletro_muscoli": "MyoSuite myo_sim myofullbody (Apache-2.0)",
+  "pelle_pesi": "MakeHuman/MPFB2 (CC0)"
+ }
+}

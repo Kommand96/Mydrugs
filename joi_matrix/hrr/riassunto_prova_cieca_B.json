@@ -1,0 +1,167 @@
+{
+ "descrizione": "Prova cieca della memoria HRR di Joi 6.5 sull'insieme B (righe dispari di Common Voice 21.0 it, CC0), semi 11-13, parametri fissati prima sull'insieme A (taratura_memoria_A.jsonl). kalman: Kalman completo, chiusura 0.03, priore 0.002; hebb: HRR classica a sovrapposizione con la stessa lettura bayesiana, configurazione migliore sull'insieme A (0.03, 0.01); unica: Kalman completo senza neurogenesi (una sola traccia).",
+ "risultati": [
+  {
+   "turni": 300,
+   "variante": "hebb",
+   "semi": [
+    11,
+    12,
+    13
+   ],
+   "tracce": 53.3,
+   "episodi": {
+    "brier": 0.00022,
+    "ece": 0.00037,
+    "auroc": 1.0,
+    "precisione": 0.9369,
+    "richiamo": 0.97977,
+    "parlato_giusto_dette": 0.982,
+    "parlato_giusto_mai": 0.98
+   },
+   "fatti_accuratezza": 1.0,
+   "casa_giusta": [
+    true,
+    true,
+    true
+   ],
+   "ms_scrittura_turno": 0.22,
+   "ms_lettura_parola": 4.07333
+  },
+  {
+   "turni": 300,
+   "variante": "kalman",
+   "semi": [
+    11,
+    12,
+    13
+   ],
+   "tracce": 48.7,
+   "episodi": {
+    "brier": 0.0,
+    "ece": 0.0,
+    "auroc": 1.0,
+    "precisione": 0.99833,
+    "richiamo": 1.0,
+    "parlato_giusto_dette": 1.0,
+    "parlato_giusto_mai": 1.0
+   },
+   "fatti_accuratezza": 1.0,
+   "casa_giusta": [
+    true,
+    true,
+    true
+   ],
+   "ms_scrittura_turno": 9.02667,
+   "ms_lettura_parola": 3.96333
+  },
+  {
+   "turni": 300,
+   "variante": "unica",
+   "semi": [
+    11,
+    12,
+    13
+   ],
+   "tracce": 1.0,
+   "episodi": {
+    "brier": 0.00343,
+    "ece": 0.00143,
+    "auroc": 0.7571,
+    "precisione": 0.0,
+    "richiamo": 0.0,
+    "parlato_giusto_dette": 0.0,
+    "parlato_giusto_mai": 1.0
+   },
+   "fatti_accuratezza": 0.52103,
+   "casa_giusta": [
+    true,
+    true,
+    false
+   ],
+   "ms_scrittura_turno": 8.96667,
+   "ms_lettura_parola": 1.85
+  },
+  {
+   "turni": 1000,
+   "variante": "hebb",
+   "semi": [
+    11,
+    12,
+    13
+   ],
+   "tracce": 171.0,
+   "episodi": {
+    "brier": 0.00016,
+    "ece": 0.0003,
+    "auroc": 1.0,
+    "precisione": 0.8822,
+    "richiamo": 0.9695,
+    "parlato_giusto_dette": 0.97767,
+    "parlato_giusto_mai": 0.84667
+   },
+   "fatti_accuratezza": 0.99147,
+   "casa_giusta": [
+    true,
+    true,
+    true
+   ],
+   "ms_scrittura_turno": 0.21,
+   "ms_lettura_parola": 13.71
+  },
+  {
+   "turni": 1000,
+   "variante": "kalman",
+   "semi": [
+    11,
+    12,
+    13
+   ],
+   "tracce": 161.3,
+   "episodi": {
+    "brier": 1e-05,
+    "ece": 0.0,
+    "auroc": 1.0,
+    "precisione": 0.995,
+    "richiamo": 1.0,
+    "parlato_giusto_dette": 1.0,
+    "parlato_giusto_mai": 1.0
+   },
+   "fatti_accuratezza": 1.0,
+   "casa_giusta": [
+    true,
+    true,
+    true
+   ],
+   "ms_scrittura_turno": 8.76333,
+   "ms_lettura_parola": 13.06667
+  },
+  {
+   "turni": 1000,
+   "variante": "unica",
+   "semi": [
+    11,
+    12,
+    13
+   ],
+   "tracce": 1.0,
+   "episodi": {
+    "brier": 0.00146,
+    "ece": 0.00053,
+    "auroc": 0.62837,
+    "precisione": 0.0,
+    "richiamo": 0.0,
+    "parlato_giusto_dette": 0.0,
+    "parlato_giusto_mai": 1.0
+   },
+   "fatti_accuratezza": 0.18933,
+   "casa_giusta": [
+    false,
+    false,
+    true
+   ],
+   "ms_scrittura_turno": 8.81667,
+   "ms_lettura_parola": 6.04333
+  }
+ ]
+}

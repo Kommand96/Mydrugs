@@ -1,0 +1,3 @@
+{"build": "wasm_f32", "flag": "emcc -O3 -msimd128 -ffast-math", "d": 1024, "byte_covarianza": 4194304, "ms_rango1": 0.909, "ms_osservazione_completa_cholesky": 133.2, "cholesky_ok": 1}
+{"build": "wasm_f64", "flag": "emcc -O3 -msimd128 -ffast-math (typedef double)", "d": 1024, "byte_covarianza": 8388608, "ms_rango1": 1.944, "ms_osservazione_completa_cholesky": 260.2, "cholesky_ok": 1}
+{"build": "nativo_f32", "flag": "gcc -O3 -march=native -ffast-math", "d": 1024, "byte_covarianza": 4194304, "ms_rango1": 0.359, "ms_osservazione_completa_cholesky": 30.4, "cholesky_ok": 1}

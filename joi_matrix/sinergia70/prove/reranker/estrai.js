@@ -1,0 +1,11 @@
+// Fattibilità: i primi 20 candidati della banca per i 160 messaggi della seconda prova cieca, con la lettura del grafo. Solo lettura della pagina. GPL-3.0.
+const { chromium } = require('playwright'), path = require('path'), fs = require('fs');
+(async () => { const c = await chromium.launch({ args: ['--no-sandbox', '--js-flags=--max-old-space-size=8192'] }), p = await c.newPage();
+await p.goto('file://' + path.resolve(process.argv[2]), { timeout: 900000 }); await p.waitForFunction("document.getElementById('btnSend') && !document.getElementById('btnSend').disabled && window.Joi653 && Joi653.stato.pronto", null, { timeout: 900000 });
+const M = JSON.parse(fs.readFileSync(process.argv[3])).map(c => c[0]); const L = [...new Set(M.map(m => m.L))], out = [];
+for (const l of L) { const X = M.map((m, i) => ({ ...m, i })).filter(m => m.L === l); const r = await p.evaluate(async ([l, X]) => { await JoiSFT.banca(l); await JoiSinergia.carica(); const G = JoiSinergia.G, d = (a, b) => { let s = 0; for (let i = 0; i < a.length; i++) s += a[i] * b[i]; return s; }, giu = x => Math.round(x * 1e4) / 1e4;
+  const nodi = g => g.map(n => (n[l] || []).filter(Boolean).map(t => JoiSFT.risposta(t))), A = nodi(G.apre), C = nodi(G.chiude), o = [];
+  for (const m of X) { const V = await JoiRelazione.vettore(m.q, l), R = JoiSinergia.leggiGrafo(JoiSinergia.tratti(m.q, V)), K = JoiSFT.migliori(l, m.q, '', 20);
+    o.push({ i: m.i, L: l, f: m.f, q: m.q, soglia: JoiSFT.soglia(l), pa: [...R.pa].map(giu), pc: [...R.pc].map(giu), s: [...R.s].map(x => giu(x - R.logZ)), cand: K.map(k => { const v = JoiSFT.risposta(k.testo); return { t: k.testo, cos: giu(k.cos), punti: giu(k.punti), fonte: k.fonte, a: A.map(n => n.length ? giu(Math.max(...n.map(x => d(x, v)))) : -1), c: C.map(n => n.length ? giu(Math.max(...n.map(x => d(x, v)))) : -1) }; }) }); }
+  return o; }, [l, X]); out.push(...r); console.log(l, r.length); }
+const nomi = await p.evaluate(() => ({ apre: JoiSinergia.G.apre.map(n => n.n), chiude: JoiSinergia.G.chiude.map(n => n.n) })); out.sort((a, b) => a.i - b.i); fs.writeFileSync(process.argv[4], JSON.stringify({ nomi, R: out })); await c.close(); })().catch(e => { console.error(String(e).slice(0, 800)); process.exit(1); });

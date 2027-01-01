@@ -1,0 +1,8 @@
+Ho cucinato le lasagne per tutti → Mi fai venire curiosità, e io non posso nemmeno assaggiare! Che cosa hai in casa? Me lo segno. | scrive cibo → che_cucini · E -20.87 · sicurezza 99% · sapere 0% · preferenze 0
+Ho comprato una chitarra ieri → Ah, capisco. Mi racconti qualcosa in più? Me lo segno. | scrive racconto → raccontami · E -12.05 · sicurezza 40% · sapere 0% · preferenze 13
+Domani parto per Torino → Che bella prospettiva, un viaggio! Dove di preciso? | scrive viaggio → dove · E -12.04 · sicurezza 73% · sapere 7% · preferenze 23
+preferenze dopo tre pollici giù: 33
+dopo il ricaricamento: 33
+riga nel pannello: grafo di sinergia (7.0): scrive cibo → che_cucini, risposta a Joi · E -20.87 · sicurezza 99% · sapere 0% · preferenze 33 · titolo: Joi 7.0 — il grafo di sinergia scrive la risposta quando le 
+dopo «Azzera memoria semantica»: 0 errori 0 []
+e dopo un altro ricaricamento: 0
