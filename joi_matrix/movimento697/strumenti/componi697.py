@@ -8,7 +8,7 @@ def corpo():
     s = leggi('joi65', 'corpo.html')
     def metti(m):
         t = leggi(*m.group(1).split('/')); t = re.sub(r"^'use strict';\n", '', t, flags=re.M); assert '</script' not in t, m.group(1); return t
-    s, n = re.subn(r'/\*@@([a-z0-9_/.]+)@@\*/', metti, s); assert n == 4, n; return s
+    s, n = re.subn(r'/\*@@([a-z0-9_/.]+)@@\*/', metti, s); assert n == 6, n; return s
 def b64(b): return base64.b64encode(b)
 def grezzo(id, b): return f'<script type="application/octet-stream" id="{id}">'.encode() + b64(b) + b'</script>\n'
 def gz(id, b): return f'<script type="application/octet-stream" id="{id}" data-gz="1">'.encode() + b64(gzip.compress(b, 9, mtime=0)) + b'</script>\n'

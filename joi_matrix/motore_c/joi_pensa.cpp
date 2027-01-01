@@ -17,7 +17,7 @@ struct Scelta { double par[NV], viva[NS]; };
 // i tratti: si prova un tratto intero, e si passa al prossimo solo quando è riuscito.  Un tratto finisce quando comincia la fase del tratto dopo (l'ultimo: quando sta in piedi)
 const int TR[12] = {0, 0, 1, 1, 1, 2, 3, 3, 4, 4, 5, 5};
 // sotto BENE un tratto riuscito si tiene subito; dopo BASTA prove si tiene il migliore fra i riusciti; dopo MOLTE senza riuscire si rifà il tratto prima
-int BASTA = 6, MOLTE = 36; double BENE = .5;
+int BASTA = 6, MOLTE = 14; double BENE = .5;
 struct Nodo { int passo; double av; std::vector<char> mot; void* al; Scelta u; };
 struct Caso { unsigned long long z; double u() { z += 0x9E3779B97F4A7C15ull; unsigned long long x = z; x = (x ^ (x >> 30)) * 0xBF58476D1CE4E5B9ull; x = (x ^ (x >> 27)) * 0x94D049BB133111EBull; x ^= x >> 31; return (x >> 11) * (1. / 9007199254740992.); } double n() { double a = u(), b = u(); return sqrt(-2 * log(a + 1e-300)) * cos(2 * M_PI * b); } };
 }
@@ -40,6 +40,7 @@ struct JoiPensa {
     double x = d->subtree_com[0] - u[9], y = d->subtree_com[1] - u[10], e = hypot(x, y); if (ip < 0) { for (int i = 0; i < 10; i++) { prima[i][0] = x; prima[i][1] = y; prima[i][2] = d->subtree_com[0]; prima[i][3] = d->subtree_com[1]; } ip = 0; }
     double vx = (x - prima[ip][0]) / .1, vy = (y - prima[ip][1]) / .1; const double vc[2] = {(d->subtree_com[0] - prima[ip][2]) / .1, (d->subtree_com[1] - prima[ip][3]) / .1}; prima[ip][0] = x; prima[ip][1] = y; prima[ip][2] = d->subtree_com[0]; prima[ip][3] = d->subtree_com[1]; ip = (ip + 1) % 10;
     auto q = [](double z) { return z * z; }; double ez = d->subtree_com[2] - u[11]; bool male_ = false;
+    if (f == JA_GOMITI && u[1] < .015 && ja_prona_scarto(a) > 2.5) return 0;      // da una posizione storta (un braccio sotto, una coscia accavallata) non si comincia a spingere
     if (f >= JA_GOMITI) costo = q(hypot(x + .25 * vx, y + .25 * vy) / (f < JA_ALTE ? .1 : .05)) + q(u[6] / .25);
     if (f == JA_BAMBINA || f == JA_RACCOLTA) { double g = ja_gomiti(a); costo += q(g / .5); male_ = (g > .9 || ez < -.06) && (f == JA_RACCOLTA || u[1] > .8); }
     if (f >= JA_ALTE) { costo += q(ez / .08); male_ = e > .12 || u[6] > .33 || fabs(ez) > .16; }

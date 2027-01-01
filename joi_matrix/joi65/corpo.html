@@ -54,6 +54,8 @@
   <div id="pmc" style="color:#aeb5c0;font-size:11.5px;margin-top:4px;white-space:pre-line"></div>
   <div class="gruppo">Luce della stanza</div>
   <div id="luce"></div>
+  <div class="gruppo">Terreno di prova (al posto della stanza; gli occhi intanto riposano)</div>
+  <div id="terreni"></div>
   <div class="gruppo">Movimenti (gli episodi del test cieco)</div>
   <div id="movimenti"></div>
   <div class="gruppo">Serie (si ferma da sola quando è stanca)</div>
@@ -157,6 +159,8 @@ float ombra(vec3 p, vec3 n) {
 /*@@occhi697/js/stanza697.js@@*/
 /*@@occhi697/js/vista697.js@@*/
 /*@@movimento697/js/strada697.js@@*/
+/*@@terreno698/js/terreni698.js@@*/
+/*@@terreno698/js/suolo698.js@@*/
 // pelle: diffusione «avvolta» (approssimazione della diffusione sottocutanea) e GGX, alla luce della stanza (finestra, lampada, luce che rimbalza).
 // La stessa pelle, in cd/m², la vedono gli occhi di Joi quando abbassa lo sguardo. È una resa semplificata del corpo intero, non tarata su Cycles (la versione tarata è la scheda Aspetto).
 const FS_PELLE = `#version 300 es
@@ -357,16 +361,16 @@ function mostraVitali(v) {
   }
   // l'esposizione di chi guarda: si adatta alla luce della stanza ma non del tutto, così la notte resta notte
   const esposizione = pv => .2 / (stanza.lux / Math.PI + .25 * stanza.diretta([pv[0], pv[1], 1.2]) + .12);      // conta anche la luce che le arriva addosso: vicino alla finestra la pelle non si brucia
-  let camOra = null, quota = 0;
+  let camOra = null, quota = 0, suolo = null;      // suolo: il terreno di prova (6.9.8), quando c'è prende il posto della stanza
   function disegna() {
     if (!posaCorr) return;
     const dpr = Math.min(2, devicePixelRatio || 1) * gara.scala, W = Math.max(1, Math.round(tela.clientWidth * dpr)), H = Math.max(1, Math.round(tela.clientHeight * dpr));
     if (tela.width !== W || tela.height !== H) { tela.width = W; tela.height = H; }
-    const pv = preparaPosa(); mira = V3.add(V3.mul(mira, 0.85), V3.mul([pv[0], pv[1], quota || Math.max(0.5, pv[2] - 0.05)], 0.15)); if (quota) mira = [pv[0], pv[1], quota];
+    const pv = preparaPosa(); mira = V3.add(V3.mul(mira, 0.85), V3.mul([pv[0], pv[1], quota || (suolo && suolo.attivo ? pv[2] - 0.05 : Math.max(0.5, pv[2] - 0.05))], 0.15)); if (quota) mira = [pv[0], pv[1], quota];
     const cam = V3.add(mira, [dist * Math.cos(el) * Math.cos(az), dist * Math.cos(el) * Math.sin(az), dist * Math.sin(el)]);
     const VP = mm4(prospettiva(30 * Math.PI / 180, W / H, 0.05, 40), guardaDa(cam, mira, [0, 0, 1])); camOra = { cam, mira, W, H }; const e = esposizione(pv); espo = espo ? espo * .9 + e * .1 : e;
     gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, W, H); gl.clearColor(0.078, 0.086, 0.10, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-    stanza.disegna(VP, cam, espo, true); pelle(VP, cam, espo, 0, true);
+    if (suolo && suolo.attivo) suolo.disegna(VP, cam, espo, stanza); else stanza.disegna(VP, cam, espo, true); pelle(VP, cam, espo, 0, true);
   }
   // Prima il corpo, poi gli occhi, poi lo schermo. Un fotogramma nuovo solo quando la scheda video ha finito il precedente; se è lenta (o non c'è, e disegna il processore)
   // la scena perde definizione e poi fotogrammi, così il motore resta a 100 cicli al secondo e gli occhi non restano in fila. Con una scheda video normale non cambia nulla.

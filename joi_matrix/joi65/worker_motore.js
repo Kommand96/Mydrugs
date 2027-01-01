@@ -179,6 +179,11 @@ onmessage = async ev => {
     } else if (m.cmd === 'voglia') {            // dal sé: quanto ha bisogno di muoversi, con quale vigore, quanto è sveglia
       Object.assign(VITA, m.v);
     } else if (m.cmd === 'tempi') { postMessage({ tipo: 'vita', che: 'tempi', t: tempi(m.azzera) });
+    } else if (m.cmd === 'terreno') {          // il suolo cambia: la fisica prende la griglia (o il pendio) e Joi si rimette in piedi dov'è la partenza
+      if (corre) return; if (VITA.terra === 2) W._jv_resta(); for (const k in m.attriti || {}) W._jv_materiale(+k, m.attriti[k][0], m.attriti[k][1] || 0.02);
+      if (m.tipo === 'griglia') { const g = m.g, n = g.nx * g.ny, q = W._malloc(4 * n), t = g.materiali ? W._malloc(n) : 0; W.HEAPU8.set(new Uint8Array(g.quote.buffer, g.quote.byteOffset, 4 * n), q); if (t) W.HEAPU8.set(g.materiali, t); W._jv_griglia(g.nx, g.ny, g.x0, g.y0, g.cella, q, t); W._free(q); if (t) W._free(t); }
+      else W._jv_terreno(m.tipo === 'pendio' ? 1 : 0, (m.gradi || 0) * Math.PI / 180, m.verso || 0, m.materiale || 0);
+      VITA.poi = null; VITA.mete = []; VITA.riposa = 0; VITA.riprova = 0; VITA.chiesto = VITA.scelta = false; vivi(m.luogo || [0, 0, 0]); posaVita();
     } else if (m.cmd === 'mete') { VITA.mete = m.mete;
     } else if (m.cmd === 'vai' || m.cmd === 'cammina' || m.cmd === 'raggiungi' || m.cmd === 'posa') {      // chiesto da chi parla con lei: viene prima della sua scelta
       if (!VITA.attiva) return; if (VITA.terra) { if (m.cmd === 'vai' || m.cmd === 'cammina') { VITA.poi = m; postMessage({ tipo: 'vita', che: 'comando', cmd: m.cmd, r: 1, terra: true }); } return; } VITA.chiesto = true;      // a terra: prima si rialza, poi fa ciò che le è stato chiesto VITA.scelta = false; let r = 1;
