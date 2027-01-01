@@ -8,7 +8,7 @@
 extern "C" {
 #endif
 typedef struct JoiAlzata JoiAlzata;
-enum { JA_GIU, JA_GIRA, JA_PRONA, JA_GOMITI, JA_BAMBINA, JA_ALTE, JA_PIEDE, JA_SU, JA_FATTO, JA_NFASI };
+enum { JA_GIU, JA_GIRA, JA_PRONA, JA_GOMITI, JA_BAMBINA, JA_RACCOLTA, JA_ALTE, JA_PIEDE, JA_SU, JA_FATTO, JA_NFASI };
 JoiAlzata* ja_crea(const mjModel* m, const JoiParametri* p, JoiMotore* s);
 void ja_libera(JoiAlzata* x);
 void ja_inizia(JoiAlzata* x);                  // dal corpo com'è adesso; da qui guida lei
@@ -16,6 +16,7 @@ int  ja_fase(const JoiAlzata* x);              // JA_FATTO: in piedi, può ripre
 void ja_stato(const JoiAlzata* x, double* u);  // 12 numeri: fase, tempo nella fase, tentativi, inclinazione, giro, altezza del bacino, errore di posa, …
 const double* ja_posa(const JoiAlzata* x);     // posa voluta adesso
 void ja_prova(JoiAlzata* x, const char* posa, int fase);   // solo per le prove
+void ja_riprendi(JoiAlzata* x, int fase, double verso);      // solo per le prove: riparte dall'inizio di una fase con il corpo com'è
 #ifdef __cplusplus
 }
 #endif

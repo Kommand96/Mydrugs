@@ -75,8 +75,8 @@ void joi_tetto(JoiMotore* s, const double* tetto);   // attivazione massima per 
 //   centro di pressione di ogni piede (x, y del destro, x, y del sinistro: chiesto come momento nullo attorno a quel punto),
 //   ognuno col suo peso (0 = non chiesto);  peso: quanto conta ogni grado di libertà nella traiettoria (NULL = 1 per tutti).
 //   quota (Joi 6.9.8): a che altezza sta il centro di pressione di ogni piede (m), se il suolo non è piatto.
-//   vuoto (Joi 6.9.8): peso della richiesta che un piede (destro, sinistro) non spinga a terra, anche se la sfiora: è in volo.
-typedef struct { double forza[3], momento[3], carico[2], pressione[4], w_forza[3], w_momento[3], w_carico, w_pressione; const double* peso; double quota[2]; double vuoto[2]; } JoiObiettivi;
+//   vuoto (Joi 6.9.8): peso della richiesta che una gamba o un braccio (gamba destra, sinistra, braccio destro, sinistro) non spinga a terra, anche se la sfiora: è in volo.
+typedef struct { double forza[3], momento[3], carico[2], pressione[4], w_forza[3], w_momento[3], w_carico, w_pressione; const double* peso; double quota[2]; double vuoto[4]; } JoiObiettivi;
 typedef void (*JoiGuida)(void* ctx, double t, double* q, double* qd, double* qdd, JoiObiettivi* o);
 void joi_guida(JoiMotore* s, JoiGuida g, void* ctx);     // NULL: torna agli episodi
 void joi_a_terra(JoiMotore* s, int si);                  // Joi 6.9.8: 1 = è a terra e il motore continua (per rialzarsi); 0 = una caduta ferma tutto, come sempre
