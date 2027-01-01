@@ -1,0 +1,2 @@
+# raccogli.sh <da: prefisso stati> <fase di partenza> <a: prefisso> <fase da raggiungere> <json> <secondi> "semi" "stati"
+cd /dev/shm/tmp; for sm in $7; do for i in $8; do echo "$sm $i"; done; done | DA=$1 FA=$2 A=$3 ME=$4 JS=$5 SE=$6 xargs -P 4 -L 1 sh -c 'SEME=$0 META=$ME SECONDI=$SE SCRIVI=/home/user/v698/stati/$A$0_$1.bin bash /home/user/v698/con.sh $JS ./pensa 0 0 0 f /home/user/v698/stati/$DA$1.bin $FA | sed "s/^/$0 $1: /"' | cut -c1-230

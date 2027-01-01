@@ -20,7 +20,7 @@ struct Caso { unsigned long long z; double u() { z += 0x9E3779B97F4A7C15ull; uns
 }
 struct JoiPensa {
   const mjModel* m; JoiMotore* s; JoiAlzata* a; JoiPmc* pm; void* vergine; double* leva[NV]; double base[NV]; Scelta adesso; Caso caso;
-  std::vector<Nodo> strada, via, scelta; Scelta migliore; double meglio, verso, vale, somma, costo, prima[10][2]; int quale, contati, ip; int fase0, passo, fine, falliti, prove, male, pmc, esito, rami; long fatti, max_; std::vector<double> q0, v0, a0;
+  std::vector<Nodo> strada, via, scelta; Scelta migliore; double meglio, verso, vale, somma, costo, prima[10][2]; int quale, contati, ip; int meta_ = 99, fase0, passo, fine, falliti, prove, male, pmc, esito, rami; long fatti, max_; std::vector<double> q0, v0, a0;
   std::vector<double> piano; int pp, pn;      // in esecuzione: prossimo cambio, quanti
   void butta(std::vector<Nodo>& v, size_t da_) { for (size_t i = da_; i < v.size(); i++) ja_butta(v[i].al); v.resize(da_); }
   void metti(const Scelta& u) { adesso = u; for (int i = 0; i < NV; i++) *leva[i] = u.par[i]; mju_copy(ja_viva(a), u.viva, NS); }
@@ -32,12 +32,18 @@ struct JoiPensa {
   int avanti(double* av) {
     int r = joi_passo(s); passo++; mjData* d = joi_dati(s); costo = 0; if (!r) { *av = pmc ? JA_FATTO * 100 + .002 * pmc : 0; return 0; }
     if (pmc) { *av = JA_FATTO * 100 + .002 * pmc; return ++pmc > 250 ? 2 : 1; }
-    double u[12]; ja_stato(a, u); int f = (int)u[0]; *av = f * 100 + u[1]; if (u[2] > 0) return 0;
+    double u[12]; ja_stato(a, u); int f = (int)u[0]; *av = f * 100 + u[1]; if (u[2] > 0) return 0; if (f >= meta_ && u[1] > .015) return 2;
     double x = d->subtree_com[0] - u[9], y = d->subtree_com[1] - u[10], e = hypot(x, y); if (ip < 0) { for (int i = 0; i < 10; i++) { prima[i][0] = x; prima[i][1] = y; } ip = 0; }
     double vx = (x - prima[ip][0]) / .1, vy = (y - prima[ip][1]) / .1; prima[ip][0] = x; prima[ip][1] = y; ip = (ip + 1) % 10;
-    auto q = [](double z) { return z * z; }; if (f >= JA_GOMITI) costo = q(hypot(x + .25 * vx, y + .25 * vy) / (f < JA_ALTE ? .1 : .05)) + q(u[6] / .25) + (f >= JA_PIEDE ? q(ja_scarto_appoggi(a) / .06) : 0);
-    if (f >= JA_ALTE && e > .12) { if (++male > 15) return 0; } else male = 0;
+    auto q = [](double z) { return z * z; }; double ez = d->subtree_com[2] - u[11]; bool male_ = false;
+    if (f >= JA_GOMITI) costo = q(hypot(x + .25 * vx, y + .25 * vy) / (f < JA_ALTE ? .1 : .05)) + q(u[6] / .25);
+    if (f >= JA_ALTE) { costo += q(ez / .08); male_ = e > .12 || u[6] > .33 || fabs(ez) > .16; }
+    if (f >= JA_PIEDE) { double sa = ja_scarto_appoggi(a); costo += q(fmin(sa, .3) / .08); male_ = male_ || sa > .33; }
+    if (f == JA_MEZZA || f == JA_SU) { double o[2]; ja_piede_davanti(a, o); costo += q(fmax(fabs(o[0] + .33) - .10, 0) / .06) + q(fmax(fabs(o[1] + .20) - .08, 0) / .06); }      // il piede davanti dev'essere davvero davanti
+    if (male_) { if (++male > 15) return 0; } else male = 0;
     if (f == JA_FATTO) { joi_a_terra(s, 0); jp_parti(pm, d->qpos); pmc = 1; } return 1; }
+  // nel mezzo del passo in ginocchio non si giudica: si aspetta di vedere dove atterra il piede
+  bool sospeso() { double u[12]; ja_stato(a, u); int f = (int)u[0]; return f == JA_PIEDE || (f == JA_MEZZA && u[1] < .3); }
   Scelta cambia(const Scelta& u0) { static const double S[3] = {.5, 1, 2}; Scelta u = u0; double k = S[(int)(caso.u() * 3)], p = .15 + .5 * caso.u(); bool capo = caso.u() < .25; for (int i = 0; i < NV; i++) { if (capo) u.par[i] = base[i]; if (caso.u() > p) continue; double z = caso.n() * k * LEVE[i].s; if (LEVE[i].t == 'l') u.par[i] *= exp(z); else u.par[i] += z; } for (int i = 0; i < NS; i++) { if (capo) u.viva[i] = 0; if (caso.u() < p) u.viva[i] = .5 * u.viva[i] + caso.n() * k * SV[i]; } return u; }
   void prova() { const Nodo& n = strada.back(); Scelta u = quale && caso.u() < .35 && vale < 1000 ? cambia(migliore) : quale ? cambia(n.u) : n.u; torna(n); metti(u); somma = 0; contati = 0; butta(via, 0); prove++; }
   void nuovo() { quale = 0; vale = 1e9; butta(scelta, 0); prova(); }
@@ -48,10 +54,16 @@ void jr_libera(JoiPensa* r) { r->butta(r->scelta, 0); r->butta(r->strada, 0); r-
 void jr_inizia(JoiPensa* r, const double* qpos, const double* qvel, const double* act, int fase, double verso, unsigned seme, double secondi) {
   const mjModel* m = r->m; r->q0.assign(qpos, qpos + m->nq); r->v0.assign(qvel, qvel + m->nv); r->a0.assign(act, act + m->na); r->fase0 = fase; r->verso = verso; r->caso.z = seme * 7919ull + 1; r->max_ = (long)(secondi * 100); r->butta(r->strada, 0); r->butta(r->via, 0);
   r->butta(r->scelta, 0); r->parti(); Scelta u; memcpy(u.par, r->base, sizeof u.par); memset(u.viva, 0, sizeof u.viva); r->metti(u); r->punto(&r->strada, 0); r->meglio = 0; r->falliti = 0; r->prove = 0; r->esito = 0; r->fatti = 0; r->fine = 0; r->rami = 0; r->nuovo(); }
+// per addestrare fuori dalla pagina: un tentativo solo, senza pensare, e quanto vale (0 perfetto, sopra 1 caduta).  dopo: secondi da reggere nella fase d'arrivo
+double jr_voto(JoiPensa* r, const double* qpos, const double* qvel, const double* act, int fase, double verso, int meta, double dopo, double* durata) {
+  const mjModel* m = r->m; r->q0.assign(qpos, qpos + m->nq); r->v0.assign(qvel, qvel + m->nv); r->a0.assign(act, act + m->na); r->fase0 = fase; r->verso = verso; r->butta(r->strada, 0); r->butta(r->via, 0); r->butta(r->scelta, 0); r->parti(); int mm = r->meta_; r->meta_ = 99; double somma = 0, ult = 0; int n = 0, v = 1, bene = 0;
+  for (; n < 2000; n++) { double av, u[12]; v = r->avanti(&av); if (v == 0) break; somma += fmin(r->costo, 20); ult = .97 * ult + .03 * fmin(r->costo, 20); if (v == 2) { bene = 1; break; } if (meta <= JA_FATTO && !r->pmc) { ja_stato(r->a, u); if ((int)u[0] >= meta && u[1] >= dopo) { bene = 1; n++; break; } } }
+  r->meta_ = mm; if (durata) *durata = .01 * n; return bene ? .02 * somma / (n ? n : 1) + .04 * ult : 1 + 1 / (1 + .01 * n) + .01 * fmin(somma / (n + 1), 20); }
+void jr_meta(JoiPensa* r, int fase) { r->meta_ = fase; }
 int jr_giro(JoiPensa* r, int passi) {
   for (; passi > 0 && !r->esito; passi--) { double av; int v = r->avanti(&av); r->fatti++; r->somma += r->costo; r->contati++; int n0 = r->strada.back().passo;
-    if (v == 1) { if (!r->pmc && r->passo % OGNI == 0) r->punto(&r->via, av); if (r->passo < 9000 && (r->pmc || r->passo - n0 < GUARDA)) continue; if (r->passo >= 9000) v = 0; }
-    double J = v == 2 ? -1 : v == 0 ? 1e6 - r->contati : r->somma / r->contati + .5 * r->costo;
+    if (v == 1) { if (!r->pmc && r->passo % OGNI == 0) r->punto(&r->via, av); if (r->passo < 9000 && (r->pmc || r->passo - n0 < GUARDA || (r->passo - n0 < 3 * GUARDA && r->sospeso()))) continue; if (r->passo >= 9000) v = 0; }
+    double J = v == 2 ? -1 : v == 0 ? 1e6 - r->contati : r->somma / r->contati + r->costo;
     if (J < r->vale) { r->vale = J; r->migliore = r->adesso; r->butta(r->scelta, 0); r->scelta.swap(r->via); }
     if (v == 2 || ++r->quale >= QUANTE * (1 + (r->falliti > 2)) || (r->quale == 1 && J < BENE)) {
       if (r->vale < 1000) { r->strada.back().u = r->migliore; for (Nodo& n : r->scelta) { if (v == 2 || n.passo <= n0 + TIENE) r->strada.push_back(std::move(n)); else ja_butta(n.al); } r->scelta.clear(); if (r->strada.back().av > r->meglio + .3) { r->meglio = r->strada.back().av; r->falliti = 0; } }

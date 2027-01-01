@@ -271,6 +271,7 @@ void ja_riprendi(JoiAlzata* x, int fase, double verso) { x->tentativi = 0; x->fi
 double ja_durata(const JoiAlzata* x) { return x->fase_T; }
 double ja_scarto_appoggi(const JoiAlzata* x) { const mjData* d = joi_dati(x->s); int b[4] = {x->calcn[0], x->calcn[1], x->tib[0], x->tib[1]}; double m_ = 0; for (int i = 0; i < 4; i++) m_ = fmax(m_, hypot(d->xpos[3 * b[i]] - x->k->xpos[3 * b[i]], d->xpos[3 * b[i] + 1] - x->k->xpos[3 * b[i] + 1])); return m_; }
 void ja_dove(const JoiAlzata* x, double* u) { const mjData* d = joi_dati(x->s); int b[6] = {x->calcn[0], x->calcn[1], x->tib[0], x->tib[1], x->mano[0], x->mano[1]}; for (int i = 0; i < 6; i++) for (int z = 0; z < 3; z++) { u[6 * i + z] = d->xpos[3 * b[i] + z]; u[6 * i + 3 + z] = x->k->xpos[3 * b[i] + z]; } }
+void ja_piede_davanti(const JoiAlzata* x, double* u) { u[0] = x->pdx; u[1] = x->pdy; }
 int ja_npar(void) { return NVOCI; }
 const char* ja_nome(int i) { return VOCI[i].n; }
 double* ja_par(int i) { return VOCI[i].p; }
