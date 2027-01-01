@@ -40,6 +40,7 @@ struct JoiPensa {
     double vx = (x - prima[ip][0]) / .1, vy = (y - prima[ip][1]) / .1; prima[ip][0] = x; prima[ip][1] = y; ip = (ip + 1) % 10;
     auto q = [](double z) { return z * z; }; double ez = d->subtree_com[2] - u[11]; bool male_ = false;
     if (f >= JA_GOMITI) costo = q(hypot(x + .25 * vx, y + .25 * vy) / (f < JA_ALTE ? .1 : .05)) + q(u[6] / .25);
+    if (f == JA_BAMBINA || f == JA_RACCOLTA) { double g = ja_gomiti(a); costo += q(g / .5); male_ = g > .9 && (f == JA_RACCOLTA || u[1] > .8); }
     if (f >= JA_ALTE) { costo += q(ez / .08); male_ = e > .12 || u[6] > .33 || fabs(ez) > .16; }
     if (f >= JA_PIEDE) { double sa = ja_scarto_appoggi(a); costo += q(fmin(sa, .3) / .08); male_ = male_ || sa > (f == JA_SU ? .16 : .33) || (f == JA_SU && (fabs(ez) > .11 || e > .10)); }
     if (f == JA_MEZZA || f == JA_SU) { double o[2]; ja_piede_davanti(a, o); costo += q(fmax(fabs(o[0] + .33) - .10, 0) / .06) + q(fmax(fabs(o[1] + .20) - .08, 0) / .06); }      // il piede davanti dev'essere davvero davanti

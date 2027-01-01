@@ -13,6 +13,8 @@
 #include "joi_pmc.h"
 #include "joi_terreno.h"
 #include "joi_previsione.h"
+#include "joi_alzata.h"
+#include "joi_pensa.h"
 
 static mjModel* M = NULL;
 static JoiParametri P;
@@ -28,7 +30,7 @@ static int da_mettere = 0;
 // Joi 6.9.7: il PMC (piano) con la sua rete neurale (previsione), e il corpo che vive da solo invece di seguire un episodio
 static JoiPmc* PM = NULL;
 static JoiPrevisione* PV = NULL;
-static int libero = 0;
+static int libero = 0, rialzo = 0;      // rialzo: 0 in piedi, 1 a terra, 2 pensa, 3 si rialza (Joi 6.9.8, più sotto)
 
 EMSCRIPTEN_KEEPALIVE int jp_carica(void) {
   char err[1000] = "";
@@ -147,7 +149,7 @@ EMSCRIPTEN_KEEPALIVE int jv_avvia(double x, double y, double giro) {
   if (ha_episodio) { joi_libera_episodio(&E); ha_episodio = 0; }
   memset(&E, 0, sizeof E); E.n = 2; E.dt = 1; E.nq = M->nq; E.nv = M->nv; E.Q = (double*)calloc(2 * M->nq, 8); E.QD = (double*)calloc(2 * M->nv, 8); E.QDD = (double*)calloc(2 * M->nv, 8); if (!E.Q || !E.QD || !E.QDD) return 0;
   double* q = E.Q; mju_copy(q, q0, M->nq); if (giro != 0) { double a[4] = {cos(giro / 2), 0, 0, sin(giro / 2)}, b[4], v[3] = {q0[0], q0[1], q0[2]}; mju_mulQuat(b, a, q0 + 3); mju_copy(q + 3, b, 4); mju_rotVecQuat(q, v, a); } q[0] += x; q[1] += y; joi_guida(S, NULL, NULL); if (jt_attivo) jp_in_piedi(PM, q); mju_copy(E.Q + M->nq, q, M->nq); E.durata = 1e9; ha_episodio = 1; libero = 0;
-  joi_guida(S, NULL, NULL); if (!avvia_corpo()) return 0; jp_parti(PM, q); libero = 1; if (ferma_n >= FERMA_A) je_continua(EN, FERMA, FERMA_QUOTA); else ferma_n = 0; memset(&MV, 0, sizeof MV); memset(&PE, 0, sizeof PE); memset(POSA, 0, sizeof POSA); return 1;
+  joi_guida(S, NULL, NULL); if (!avvia_corpo()) return 0; jp_parti(PM, q); libero = 1; rialzo = 0; if (ferma_n >= FERMA_A) je_continua(EN, FERMA, FERMA_QUOTA); else ferma_n = 0; memset(&MV, 0, sizeof MV); memset(&PE, 0, sizeof PE); memset(POSA, 0, sizeof POSA); return 1;
 }
 static int dritta(void);
 static void quieta(const mjData* d) {
@@ -190,6 +192,33 @@ EMSCRIPTEN_KEEPALIVE double jv_meta(double x, double y, double strada, double gi
   double e[JE_USCITE], u[JQ_N]; je_leggi(EN, e); JoiMovimento m; memset(&m, 0, sizeof m); m.tipo = 1; m.passi = (int)fmin(9, ceil(strada / L) + ceil(fabs(giro) / g) + 1); m.lungo = L * .8; m.gira = giro / fmax(m.passi, 1); m.td = jp_par(PM)[JP_TD]; m.tp = jp_par(PM)[JP_TP];
   jq_prevedi(PV, POSA, &m, e + 8, u, NULL); u[JQ_CADUTA] = jv_rischio(strada, giro); double w = jq_valore(u, PE.b, PE.vigore, PE.prudenza, NULL) + interesse; if (w > PE.best) { PE.best = w; PE.m = m; PE.vai = 1; PE.L = PASSO_LUNGO; PE.g = PASSO_GIRA; PE.x = x; PE.y = y; mju_copy(PE.u, u, JQ_N); } return w;
 }
+// ---------------------------------------------------------------- Joi 6.9.8: caduta, pensiero, rialzo
+// 0 in piedi; 1 a terra, il corpo si sta fermando; 2 ferma a terra, pensa (il corpo che si vede non si muove); 3 esegue ciò che ha pensato
+static JoiAlzata* AL = NULL; static JoiPensa* RI = NULL; static long rialzo_n = 0; static double *RQ = NULL, *RV, *RA, *RP = NULL, *RT = NULL, conti_r[16];
+static double quanto_si_muove(const mjData* d) { double v = 0; for (int i = 0; i < M->nv; i++) v += d->qvel[i] * d->qvel[i]; return sqrt(v / M->nv); }
+// dopo una caduta: il corpo si lascia andare finché non è fermo
+EMSCRIPTEN_KEEPALIVE int jv_a_terra(void) {
+  if (!PM) return 0; if (!AL) { AL = ja_crea(M, &P, S); RI = jr_crea(M, S, AL, PM); RQ = (double*)calloc(M->nq, 8); RV = (double*)calloc(M->nv, 8); RA = (double*)calloc(M->na, 8); RT = (double*)calloc(P.nmus, 8); if (!AL || !RI) return 0; }
+  memset(&MV, 0, sizeof MV); memset(&PE, 0, sizeof PE); E.spinta = 0; libero = 1; if (EN) je_continua(EN, NULL, 0); ja_inizia(AL); rialzo = 1; rialzo_n = 0; return 1; }
+EMSCRIPTEN_KEEPALIVE int jv_rialzo(void) { return rialzo; }
+// comincia a pensare come rialzarsi da come sta adesso.  secondi: quanto al massimo può provare nella mente
+EMSCRIPTEN_KEEPALIVE void jv_pensa(unsigned seme, double secondi) {
+  mjData* d = joi_dati(S); mju_copy(RQ, d->qpos, M->nq); mju_copy(RV, d->qvel, M->nv); mju_copy(RA, d->act, M->na);
+  if (EN && fatica) { memcpy(RT, je_tetto(EN), sizeof(double) * P.nmus); joi_tetto(S, RT); }      // la stanchezza di adesso vale per tutto il rialzo: nella mente e nel corpo dev'essere la stessa
+  jr_inizia(RI, RQ, RV, RA, -1, 0, seme, secondi); rialzo = 2; }
+// n passi di pensiero (10 ms l'uno, nella mente).  0 pensa ancora, 1 ha trovato (si può eseguire), -1 non ha trovato
+EMSCRIPTEN_KEEPALIVE int jv_pensa_giro(int n) { return rialzo == 2 ? jr_giro(RI, n) : 0; }
+EMSCRIPTEN_KEEPALIVE double* jv_pensa_conti(void) { if (RI) jr_conti(RI, conti_r); return conti_r; }
+EMSCRIPTEN_KEEPALIVE int jv_esegui(void) { if (rialzo != 2) return 0; int n = jr_piano(RI, NULL, 0); RP = (double*)realloc(RP, n * 8); jr_piano(RI, RP, n); if (!jr_esegui(RI, RQ, RV, RA, RP, n)) return 0; rialzo = 3; return 1; }
+// non ha trovato: il corpo torna com'era prima di pensare, a terra
+EMSCRIPTEN_KEEPALIVE void jv_resta(void) { if (rialzo != 2) return; joi_riparti(S, RQ, RV, RA); ja_inizia(AL); joi_tetto(S, EN && fatica ? je_tetto(EN) : NULL); rialzo = 1; rialzo_n = 0; }
+static int passo_rialzo(void) {
+  mjData* d = joi_dati(S); int r;
+  if (rialzo == 1) { r = joi_passo(S); if (EN) je_osserva(EN, d, .01); rialzo_n++; return rialzo_n > 100 && (quanto_si_muove(d) < .25 || rialzo_n > 600) ? 4 : r ? 1 : 0; }      // 4: è ferma, può pensare
+  if (rialzo == 2) return 1;
+  r = jr_passo(RI); if (EN) je_osserva(EN, d, .01); if (r == 1) return 1;
+  rialzo = 0; joi_tetto(S, EN && fatica ? je_tetto(EN) : NULL); if (!r) return 0; memset(POSA, 0, sizeof POSA); ferma_n = 0; return 5;      // 5: di nuovo in piedi, da qui guida il PMC
+}
 static void pensa(void) {
   double e[JE_USCITE], u[JQ_N]; JoiMovimento m; je_leggi(EN, e); double w = jq_scegli(PV, POSA, e + 8, PE.b, PE.vigore, PE.prudenza, PE.quali, 4, &m, u); if (w > PE.best) { PE.best = w; PE.m = m; PE.vai = 0; mju_copy(PE.u, u, JQ_N); } PE.fatti += 4;
   if (PE.fatti >= PE.n) { PE.attivo = 0; if (PE.best > 0 || !dritta()) {      // stare ferma è sempre possibile, ma non in una posa storta: da lì si torna dritti comunque
@@ -197,7 +226,7 @@ static void pensa(void) {
 }
 // un passo di 10 ms del corpo libero. 0: è caduta; 1: va; 2: ha appena finito un movimento (vedi jv_esito)
 EMSCRIPTEN_KEEPALIVE int jv_passo(void) {
-  if (!libero) return 0; if (PE.attivo) pensa(); int vivo = joi_passo(S); mjData* d = joi_dati(S); if (EN) { je_umana(EN, MV.attivo && MV.m.tipo ? (double)JE_CAMMINO_UMANO / JE_CAMMINO_SUO : 1); je_osserva(EN, d, 0.01); } if (ferma_n < FERMA_A) quieta(d); if (!MV.attivo) return vivo;
+  if (!libero) return 0; if (rialzo) return passo_rialzo(); if (PE.attivo) pensa(); int vivo = joi_passo(S); mjData* d = joi_dati(S); if (EN) { je_umana(EN, MV.attivo && MV.m.tipo ? (double)JE_CAMMINO_UMANO / JE_CAMMINO_SUO : 1); je_osserva(EN, d, 0.01); } if (ferma_n < FERMA_A) quieta(d); if (!MV.attivo) return vivo;
   double u[16]; jp_stato(PM, u); MV.dcm = fmax(MV.dcm, u[6]); const double* qr = jp_posa_voluta(PM); double z = 0; for (int i = 0; i < P.ntrk; i++) { int dof = P.trk[i]; if (dof < 6) continue; int a = M->jnt_qposadr[M->dof_jntid[dof]]; double c = d->qpos[a] - qr[a]; z += c * c; } MV.err += z / (P.ntrk - 6); MV.k++;
   double t = d->time - MV.t0; int fine = !vivo; if (MV.tipo ? u[0] == JF_FERMA && u[2] == 0 && t > 1 : u[11] <= 0) { if (++MV.tau > 25) fine = 1; } if (t > 90) fine = 1; if (!fine) return vivo;
   double e[JE_USCITE]; je_leggi(EN, e); MV.attivo = 0; double* v = MV.vero; v[0] = !vivo; v[1] = t; v[2] = MV.dcm; v[3] = 57.2958 * sqrt(MV.err / (MV.k + 1)); double T0 = EN0[0], T1 = conti[0] + e[0], dT = fmax(T1 - T0, 1e-3); v[4] = (conti[1] + e[1] * e[0] - EN0[1]) / dT; for (int r = 0; r < JE_REGIONI; r++) v[5 + r] = (conti[15 + r] + e[15 + r] * e[0] - EN0[15 + r]) / dT; v[12] = e[22]; MV.errore = PV ? jq_impara(PV, MV.qui, &MV.m, MV.fat, v) : 0; return vivo ? 2 : 0;

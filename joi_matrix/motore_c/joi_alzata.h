@@ -19,6 +19,7 @@ void ja_prova(JoiAlzata* x, const char* posa, int fase);   // solo per le prove
 double ja_scarto_appoggi(const JoiAlzata* x);      // di quanto piedi e ginocchia sono lontani da dove li vuole il piano (m)
 void ja_dove(const JoiAlzata* x, double* u);              // solo per le prove: talloni, ginocchia e mani, veri e voluti
 void ja_piede_davanti(const JoiAlzata* x, double* u);     // dove è atterrato il piede davanti, dal ginocchio d'appoggio (m: di lato, avanti col segno meno)
+double ja_gomiti(const JoiAlzata* x);     // di quanto il gomito più lontano dal piano si è piegato (rad): se il braccio che regge cede, il busto cade
 double ja_durata(const JoiAlzata* x);      // quanto dura la fase in corso
 // le manopole (per il pensiero, joi_pensa.h), gli spostamenti dal vivo (8 numeri: dove andare) e le copie della strada in corso
 int ja_npar(void); const char* ja_nome(int i); void ja_scosta(int i, char tipo, double d); void ja_applica(const JoiAlzata* x); int ja_valore(const char* nome, double v); void ja_correggi(const double* c320);
