@@ -679,9 +679,15 @@ static void risolvi_M(const JoiMotore* s, const mjModel* m, const mjData* d, dou
   }
 }
 
+// La presa dei piedi (Joi 6.9.8).  Il cono d'attrito a piramide dà a ogni direzione solo l'attrito che il risolutore le ha assegnato: sotto una spinta
+// di lato costante un piede scivola piano anche molto sotto il limite.  Rialzandosi (e sui terreni) la fisica usa il cono ellittico, quello vero, e toglie
+// lo scivolamento che resta; il calcolo dei muscoli continua a ragionare sugli spigoli della piramide.
+int pv_presa = 0, pv_presa_m = 1;
+static int presa(const JoiMotore* s) { return s->a_terra ? 5 : jt_attivo ? pv_presa : 0; }
+static void suolo_vero(const JoiMotore* s, int si) { mjOption* o = &((mjModel*)s->m)->opt; int g = presa(s); o->noslip_tolerance = 1e-6; o->noslip_iterations = si ? g : pv_presa_m ? g : 0; o->cone = si && g ? mjCONE_ELLIPTIC : mjCONE_PYRAMIDAL; o->impratio = si && g ? 10 : 1; }
 // di quale piede è il contatto della riga i (0 destro, 1 sinistro, -1 nessuno dei due)
 static int piede_di(const JoiMotore* s, const mjData* d, int i) {
-  if (d->efc_type[i] != mjCNSTR_CONTACT_PYRAMIDAL) return -1;
+  if (d->efc_type[i] != mjCNSTR_CONTACT_PYRAMIDAL && (d->efc_type[i] != mjCNSTR_CONTACT_ELLIPTIC || i != d->contact[d->efc_id[i]].efc_address)) return -1;
   const mjContact* t = d->contact + d->efc_id[i];
   for (int g = 0; g < 2; g++) for (int q = 0; q < 4; q++) if (t->geom[g] >= 0 && s->m->geom_bodyid[t->geom[g]] == s->piede[q]) return q / 2;
   return -1;
@@ -756,7 +762,7 @@ static void maestro_passo(JoiMotore* s, mjData* d, const double* q_rif, const do
   mjData* dl = d;
   int nv = m->nv, nx = p->nx, nm = p->nmus, ntrk = p->ntrk, sparsa = mj_isSparse(m);
   CRONO_INIZIO;
-  mj_forward(m, dl);
+  suolo_vero(s, 0); mj_forward(m, dl); suolo_vero(s, 1);
   CRONO(0);
   // accelerazioni volute
   mj_differentiatePos(m, s->e, 1.0, dl->qpos, q_rif);
@@ -997,7 +1003,7 @@ int joi_passo(JoiMotore* s) {
     }
     const double* rf = riflessi_eccitazione(s);
     for (int j = 0; j < nm; j++) d->ctrl[p->mus[j]] = limita(u[j] + rf[j], 0.0, s->tetto ? s->tetto[j] : 1.0);
-    if (k == 0) { mj_forwardSkip(m, d, mjSTAGE_VEL, 1); mj_checkAcc(m, d); mj_Euler(m, d); }     // Joi 6.9.7: posizioni e velocità sono quelle appena usate dal maestro
+    if (k == 0 && !presa(s)) { mj_forwardSkip(m, d, mjSTAGE_VEL, 1); mj_checkAcc(m, d); mj_Euler(m, d); }     // Joi 6.9.7: posizioni e velocità sono quelle appena usate dal maestro
     else mj_step(m, d);
     riflessi_osserva(s, d);
   }
@@ -1047,7 +1053,7 @@ static void memoria(JoiMotore* s, Nastro* t) {
     NA(&z->lam_valido, 1); NA(&z->nc_prec, 1); NA(&z->primale, 1); NA(z->lam, z->p->ntrk + JOI_RIGHE_F); NA(z->x_prec, n); NA(z->Lm_x, n); NA(z->x, n); NA(z->libero, n); NA(z->libero_prec, n); NA(z->z_prec, K); NA(z->chiave_prec, K); }
 #undef NA
 }
-void joi_ripristina(JoiMotore* s, const void* b) { Nastro t = {(char*)b, 0, 2}; memoria(s, &t); mj_forward(s->m, s->d); mj_setState(s->m, s->d, (const mjtNum*)b, mjSTATE_INTEGRATION); }
+void joi_ripristina(JoiMotore* s, const void* b) { Nastro t = {(char*)b, 0, 2}; memoria(s, &t); suolo_vero(s, 1); mj_forward(s->m, s->d); mj_setState(s->m, s->d, (const mjtNum*)b, mjSTATE_INTEGRATION); }
 size_t joi_istantanea(JoiMotore* s, void* b) { Nastro t = {(char*)b, 0, b ? 1 : 0}; memoria(s, &t); if (b) joi_ripristina(s, b); return t.n; }
 void joi_riparti(JoiMotore* s, const double* qpos, const double* qvel, const double* act) {
   const mjModel* m = s->m; mjData* d = s->d; double t_ = d->time; mj_resetData(m, d); d->time = t_; memcpy(d->qpos, qpos, sizeof(double) * m->nq); memcpy(d->qvel, qvel, sizeof(double) * m->nv); memcpy(d->act, act, sizeof(double) * m->na); mj_forward(m, d);
@@ -1059,9 +1065,7 @@ void joi_riparti(JoiMotore* s, const double* qpos, const double* qvel, const dou
   s->ha_rif = 0; s->caduta = 0; riflessi_azzera(s); riflessi_osserva(s, d);
 }
 // l'attrito del simulatore è morbido: sotto una spinta di lato che dura, il piede striscia di centimetri al secondo.  Nel cammino in piano non si vede; da terra e sui pendii sì, e allora si aggiunge il risolutore senza strisciamento (MuJoCo, noslip)
-int pv_presa = 0;
-void joi_presa(JoiMotore* s, int giri) { mjOption* o = &((mjModel*)s->m)->opt; o->noslip_iterations = giri; o->noslip_tolerance = 1e-6; }
-void joi_a_terra(JoiMotore* s, int si) { joi_presa(s, si ? 5 : jt_attivo ? pv_presa : 0); s->a_terra = si; if (si) s->caduta = 0; }
+void joi_a_terra(JoiMotore* s, int si) { if (getenv("PV_M")) pv_presa_m = atoi(getenv("PV_M")); s->a_terra = si; suolo_vero(s, 1); if (si) s->caduta = 0; }
 void joi_tetto(JoiMotore* s, const double* tetto) { s->tetto = tetto; }
 
 JoiEsito joi_prova(JoiMotore* s, const JoiEpisodio* e) {

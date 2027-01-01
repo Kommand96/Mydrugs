@@ -41,7 +41,7 @@ struct JoiPensa {
     auto q = [](double z) { return z * z; }; double ez = d->subtree_com[2] - u[11]; bool male_ = false;
     if (f >= JA_GOMITI) costo = q(hypot(x + .25 * vx, y + .25 * vy) / (f < JA_ALTE ? .1 : .05)) + q(u[6] / .25);
     if (f >= JA_ALTE) { costo += q(ez / .08); male_ = e > .12 || u[6] > .33 || fabs(ez) > .16; }
-    if (f >= JA_PIEDE) { double sa = ja_scarto_appoggi(a); costo += q(fmin(sa, .3) / .08); male_ = male_ || sa > .33; }
+    if (f >= JA_PIEDE) { double sa = ja_scarto_appoggi(a); costo += q(fmin(sa, .3) / .08); male_ = male_ || sa > (f == JA_SU ? .16 : .33) || (f == JA_SU && (fabs(ez) > .11 || e > .10)); }
     if (f == JA_MEZZA || f == JA_SU) { double o[2]; ja_piede_davanti(a, o); costo += q(fmax(fabs(o[0] + .33) - .10, 0) / .06) + q(fmax(fabs(o[1] + .20) - .08, 0) / .06); }      // il piede davanti dev'essere davvero davanti
     if (male_) { if (++male > 15) return 0; } else male = 0;
     if (f == JA_FATTO) { joi_a_terra(s, 0); jp_parti(pm, d->qpos); pmc = 1; } return 1; }
@@ -66,9 +66,9 @@ void jr_inizia(JoiPensa* r, const double* qpos, const double* qvel, const double
 // per addestrare fuori dalla pagina: un tentativo solo, senza pensare, e quanto vale (0 perfetto, sopra 1 caduta).  dopo: secondi da reggere nella fase d'arrivo
 static double vota(JoiPensa* r, int n0, int fase, int meta, double dopo, double* durata) {
   int mm = r->meta_; r->meta_ = 99; double somma = 0, ult = 0, pr = 0; int n = 0, bene = 0;
-  for (; n < 2000; n++) { double av, u[12]; if (!r->pmc && r->passo % OGNI == 0) r->punto(NULL, 0); int v = r->avanti(&av); if (v == 0) break; if (r->pmc) pr = JA_FATTO - fase + .004 * r->pmc; else { ja_stato(r->a, u); pr = u[0] - fase + fmin(u[1] / fmax(ja_durata(r->a), .01), 1); } somma += fmin(r->costo, 20); ult = .97 * ult + .03 * fmin(r->costo, 20); if (v == 2) { bene = 1; break; } if (meta <= JA_FATTO && !r->pmc) { ja_stato(r->a, u); if ((int)u[0] >= meta && u[1] >= dopo) { bene = 1; n++; break; } } }
+  for (; n < 2000; n++) { double av, u[12]; if (!r->pmc && r->passo % OGNI == 0) r->punto(NULL, 0); int v = r->avanti(&av); if (v == 0) break; if (r->pmc) pr = JA_FATTO - fase + .02 * r->pmc; else { ja_stato(r->a, u); pr = u[0] - fase + fmin(u[1] / fmax(ja_durata(r->a), .01), 1); } somma += fmin(r->costo, 20); ult = .97 * ult + .03 * fmin(r->costo, 20); if (v == 2) { bene = 1; break; } if (meta <= JA_FATTO && !r->pmc) { ja_stato(r->a, u); if ((int)u[0] >= meta && u[1] >= dopo) { bene = 1; n++; break; } } }
   r->meta_ = mm; if (durata) *durata = .01 * (n + n0); double dove = 0; { double o[2]; ja_piede_davanti(r->a, o); auto q = [](double z) { return fmin(z * z, 2.); }; if (fase <= JA_PIEDE && r->arrivato_()) dove = .15 * (q(fmax(fabs(o[0] + .34) - .05, 0) / .08) + q(fmax(fabs(o[1] + .18) - .06, 0) / .08)); }
-  return dove + (bene ? .02 * somma / (n ? n : 1) + .04 * ult : 1 + 1 / (1 + pr) + .01 * fmin(somma / (n + 1), 20)); }
+  return dove + (bene ? .02 * somma / (n ? n : 1) + .04 * ult : 1 + 1 / (1 + pr) + .03 * fmin(somma / (n + 1), 8)); }
 static void posto(JoiPensa* r, const double* qpos, const double* qvel, const double* act, int fase, double verso) { const mjModel* m = r->m; r->q0.assign(qpos, qpos + m->nq); r->v0.assign(qvel, qvel + m->nv); r->a0.assign(act, act + m->na); r->fase0 = fase; r->verso = verso; r->butta(r->strada, 0); r->butta(r->via, 0); r->butta(r->buona, 0); r->butta(r->rotta, 0); r->parti(); }
 double jr_voto(JoiPensa* r, const double* qpos, const double* qvel, const double* act, int fase, double verso, int meta, double dopo, double* durata) { posto(r, qpos, qvel, act, fase, verso); return vota(r, 0, fase, meta, dopo, durata); }
 // la prima parte, uguale per tutti i tentativi, si fa una volta: fino a poco prima della fase `da`.  Rende quanti prefissi ci sono, 0 se cade
