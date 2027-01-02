@@ -1,4 +1,4 @@
-// Joi 6.9.8 — pose chiave per rialzarsi da in ginocchio, appoggio sulla sinistra e piede destro avanti (l'altra versione è allo specchio).  Fatto da terreno698/strumenti/pose698.py: non modificare a mano.
+// Joi 6.9.8 — pose chiave per rialzarsi da in ginocchio, appoggio sulla sinistra e piede destro avanti (l'altra versione è allo specchio).  Fatto da terreno698/strumenti/alz_esporta.py: non modificare a mano.
 // bacino: angoli x y z (gradi); schiena 3; braccio destro 7, sinistro 7; gamba destra 7, sinistra 7 (gradi); poi, in metri, baricentro, ginocchio sinistro, tallone destro, punta destra, punta sinistra, tallone sinistro
 struct Posa { const char* nome; double becc[3], giu[31], com[3], gin[3], tal_d[3], pun_d[3], pun_s[3], tal_s[3]; };
 static const Posa POSE[] = {
