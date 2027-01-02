@@ -424,6 +424,7 @@ void jp_parti(JoiPmc* x, const double* q0) {
 }
 void jp_cammina(JoiPmc* x, int n, double lungo, double g) { x->vai = false; x->coda.clear(); for (int i = 0; i < n - 1; i++) x->coda.push_back({lungo, g}); x->coda.push_back({0, 0}); }
 int jp_vai(JoiPmc* x, double px, double py, double lungo, double g) { x->vai = true; x->riprese = 0; x->fermati = false; x->dove = {px, py}; x->vlungo = lungo; x->vgira = g; if (x->fase == JF_FERMA || x->fase == JF_CHIUDI) { x->programma_vai(); if (x->coda.empty()) x->vai = false; } return (int)x->coda.size(); }
+int jp_ferma(const JoiPmc* x) { return x->fase == JF_FERMA && x->coda.empty() && !x->vai && x->xe.x * x->xe.x + x->xe.y * x->xe.y < 9e-4; }
 void jp_basta(JoiPmc* x) { if (x->fase == JF_FERMA) { x->coda.clear(); x->vai = false; } else x->fermati = true; }
 void jp_posa(JoiPmc* x, const double* meta, double T) { mju_copy(x->meta, meta, JM_N); x->mT = T; }
 // Raggiungere un punto con una mano (coordinate del mondo): gli angoli del braccio che ce la portano, dalla posa voluta di adesso; il resto del corpo sta fermo.

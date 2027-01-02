@@ -236,6 +236,17 @@ EMSCRIPTEN_KEEPALIVE void jv_pensa(unsigned seme, double secondi) {
 // n passi di pensiero (10 ms l'uno, nella mente).  0 pensa ancora, 1 ha trovato (si può eseguire), -1 non ha trovato
 EMSCRIPTEN_KEEPALIVE int jv_pensa_giro(int n) { return rialzo == 2 ? jr_giro(RI, n) : 0; }
 EMSCRIPTEN_KEEPALIVE double* jv_pensa_conti(void) { if (RI) jr_conti(RI, conti_r); return conti_r; }
+// Gli aiutanti del pensiero: la stessa fisica in altri Web Worker, che cercano partendo dallo stesso corpo a terra ma con idee diverse. Chi trova manda il piano, e il corpo lo esegue
+// stato del corpo che pensa, in un solo blocco: quanti numeri, posizione, velocità, attivazioni, tetto dei muscoli
+static double* BL = NULL; static int blocco_n(void) { return 2 + M->nq + M->nv + M->na + P.nmus; }
+EMSCRIPTEN_KEEPALIVE double* jv_blocco(void) { if (!BL) BL = (double*)calloc(blocco_n(), 8); double* b = BL; b[0] = blocco_n(); if (!RQ) return b; b[1] = EN && fatica; b += 2; mju_copy(b, RQ, M->nq); b += M->nq; mju_copy(b, RV, M->nv); b += M->nv; mju_copy(b, RA, M->na); b += M->na; mju_copy(b, RT, P.nmus); return BL; }
+EMSCRIPTEN_KEEPALIVE int jv_pensa_blocco(unsigned seme, double secondi) {      // nell'aiutante: il blocco è già in jv_blocco()
+  if (!BL || BL[0] != blocco_n() || !jv_a_terra()) return 0; const double* b = BL + 2; mju_copy(RQ, b, M->nq); b += M->nq; mju_copy(RV, b, M->nv); b += M->nv; mju_copy(RA, b, M->na); b += M->na; mju_copy(RT, b, P.nmus);
+  joi_tetto(S, BL[1] ? RT : NULL); jr_inizia(RI, RQ, RV, RA, -1, 0, seme, secondi); rialzo = 2; return 1; }
+static int RPn = 0;
+EMSCRIPTEN_KEEPALIVE double* jv_piano(int n) { if (n <= 0) { RPn = jr_piano(RI, NULL, 0); RP = (double*)realloc(RP, RPn * 8); jr_piano(RI, RP, RPn); } else { RPn = n; RP = (double*)realloc(RP, RPn * 8); } return RP; }      // 0: il piano trovato qui; n: il posto per un piano di n numeri che arriva da un aiutante
+EMSCRIPTEN_KEEPALIVE int jv_piano_n(void) { return RPn; }
+EMSCRIPTEN_KEEPALIVE int jv_esegui_piano(void) { if (rialzo != 2 || RPn < 4) return 0; if (!jr_esegui(RI, RQ, RV, RA, RP, RPn)) return 0; rialzo = 3; return 1; }
 EMSCRIPTEN_KEEPALIVE int jv_esegui(void) { if (rialzo != 2) return 0; int n = jr_piano(RI, NULL, 0); RP = (double*)realloc(RP, n * 8); jr_piano(RI, RP, n); if (!jr_esegui(RI, RQ, RV, RA, RP, n)) return 0; rialzo = 3; return 1; }
 // non ha trovato: il corpo torna com'era prima di pensare, a terra
 EMSCRIPTEN_KEEPALIVE void jv_resta(void) { if (rialzo != 2) return; joi_riparti(S, RQ, RV, RA); ja_inizia(AL); joi_tetto(S, EN && fatica ? je_tetto(EN) : NULL); rialzo = 1; rialzo_n = 0; }

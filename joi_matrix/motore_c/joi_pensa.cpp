@@ -35,7 +35,7 @@ struct JoiPensa {
   // 1 va bene, 2 finito bene, 0 sta cadendo.  av: a che punto della strada è; costo: quanto il corpo è lontano da dove deve (1: al limite di ciò che si recupera)
   int avanti(double* av) {
     int r = joi_passo(s); passo++; mjData* d = joi_dati(s); costo = 0; if (!r) { *av = pmc ? JA_FATTO * 100 + .002 * pmc : 0; return 0; }
-    if (pmc) { *av = JA_FATTO * 100 + .002 * pmc; return ++pmc > 250 ? 2 : 1; }
+    if (pmc) { *av = JA_FATTO * 100 + .002 * pmc; fermo = jp_ferma(pm) ? fermo + 1 : 0; if (++pmc > 1200) return 0; return fermo >= 100 ? 2 : 1; }      // in piedi davvero: ferma e in equilibrio per un secondo
     double u[12]; ja_stato(a, u); int f = (int)u[0]; *av = f * 100 + u[1]; if (u[2] > 0) return 0; if (f >= meta_ && u[1] > .015) return 2;
     double x = d->subtree_com[0] - u[9], y = d->subtree_com[1] - u[10], e = hypot(x, y); if (ip < 0) { for (int i = 0; i < 10; i++) { prima[i][0] = x; prima[i][1] = y; prima[i][2] = d->subtree_com[0]; prima[i][3] = d->subtree_com[1]; } ip = 0; }
     double vx = (x - prima[ip][0]) / .1, vy = (y - prima[ip][1]) / .1; const double vc[2] = {(d->subtree_com[0] - prima[ip][2]) / .1, (d->subtree_com[1] - prima[ip][3]) / .1}; prima[ip][0] = x; prima[ip][1] = y; prima[ip][2] = d->subtree_com[0]; prima[ip][3] = d->subtree_com[1]; ip = (ip + 1) % 10;
@@ -48,7 +48,7 @@ struct JoiPensa {
     if (f == JA_MEZZA || f == JA_SU) { double o[2]; ja_piede_davanti(a, o); costo += q(fmax(fabs(o[0] + .33) - .10, 0) / .06) + q(fmax(fabs(o[1] + .20) - .08, 0) / .06); }      // il piede davanti dev'essere davvero davanti
     if (f == JA_MEZZA || (f == JA_SU && u[1] < .6)) { linea = ja_linea(a, vc); costo += q(fmin(linea, 0) / .03) + (f == JA_SU ? 1 : fmin(1, u[1] / .6)) * q(fmax(linea, 0) / .03); }      // dove il corpo sta andando deve cadere sulla riga fra i due piedi: di fianco non c'è altro che regga
     if (male_) { if (++male > 15) return 0; } else male = 0;
-    if (f == JA_FATTO) { joi_a_terra(s, 0); jp_parti(pm, d->qpos); pmc = 1; } return 1; }
+    if (f == JA_FATTO) { joi_a_terra(s, 0); jp_parti(pm, d->qpos); pmc = 1; fermo = 0; } return 1; }
   bool arrivato_() { double u[12]; ja_stato(a, u); return u[0] >= JA_MEZZA || pmc; }
   // una variante: poche manopole o molte, di poco o di molto; ogni tanto si riparte dai valori di sempre
   Scelta cambia(const Scelta& u0) { static const double S[4] = {.25, .5, 1, 2}; Scelta u = u0; double k = S[(int)(caso.u() * 4)], p = .1 + .5 * caso.u(); bool capo = caso.u() < .3; for (int i = 0; i < NV; i++) { if (capo) u.par[i] = 0; if (caso.u() > p) continue; u.par[i] += caso.n() * k * LEVE[i].s; } for (int i = 0; i < NS; i++) { if (capo) u.viva[i] = 0; if (caso.u() < p) u.viva[i] = .5 * u.viva[i] + caso.n() * k * SV[i]; } return u; }
@@ -58,7 +58,7 @@ struct JoiPensa {
       int n = (int)rotta.size(); if (vale > 1e8 && n > 2 && caso.u() < .5) { double f = caso.u(); int i = n - 2 - (int)(f * f * (n - 1)); if (i < 0) i = 0; prima_u = rotta_u; for (int z = 0; z <= i; z++) { Nodo c = rotta[z]; c.al = ja_copia_di(rotta[z].al); via.push_back(std::move(c)); } da = &via.back(); u = cambia(da->u); }
       else prima_u = u = cambia(vale < 1e8 ? buona_u : caso.u() < .5 && n ? rotta_u : da->u); }
     torna(*da); metti(u); if (!via.empty()) via.back().u = u; somma = ult = lontano = 0; contati = 0; entrato = false; prove++; quale++; }
-  Scelta prima_u;      // la scelta fatta all'inizio del tratto, in questa prova
+  int fermo = 0; Scelta prima_u;      // la scelta fatta all'inizio del tratto, in questa prova
   void tratto(bool daccapo) { quale = daccapo; rotto = 0; vale = 1e9; butta(buona, 0); butta(rotta, 0); inizi.push_back((int)strada.size() - 1); prova(); }
 };
 extern "C" {
@@ -110,5 +110,5 @@ int jr_esegui(JoiPensa* r, const double* qpos, const double* qvel, const double*
 double jr_scarto(const JoiPensa* r) { int ns = mj_stateSize(r->m, mjSTATE_INTEGRATION); std::vector<double> z(ns); mj_getState(r->m, joi_dati(r->s), z.data(), mjSTATE_INTEGRATION); for (const Nodo& n : r->strada) if (n.passo == r->passo) { const double* w = (const double*)n.mot.data(); double m_ = 0; for (int i = 0; i < ns; i++) m_ = fmax(m_, fabs(z[i] - w[i])); return m_; } return -1; }
 int jr_passo(JoiPensa* r) {
   if (!r->pmc && r->passo % OGNI == 0) { r->punto(NULL, 0); const double* p = r->piano.data() + 4 + r->pp * (1 + NV + NS); if (r->pp < r->pn && (int)p[0] == r->passo) { Scelta u; memcpy(u.par, p + 1, sizeof u.par); memcpy(u.viva, p + 1 + NV, sizeof u.viva); r->metti(u); r->pp++; } }
-  double av; int v = r->avanti(&av); if (v == 0) return 0; return r->pmc > 1 ? 2 : 1; }
+  double av; int v = r->avanti(&av); return v; }
 }

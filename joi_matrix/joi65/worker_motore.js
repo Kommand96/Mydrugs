@@ -29,7 +29,7 @@ setInterval(() => {      // da ferma i muscoli recuperano; lo si dice ogni due s
 // Fra un movimento chiesto e l'altro il corpo non sta più fermo in una posa registrata: lo guida il PMC (la pianificazione, con la sua rete neurale) e i muscoli li risolve sempre il maestro CMC.
 // Il bisogno di muoversi cresce regione per regione stando fermi e cala col lavoro fatto dai muscoli; quanto in fretta cresce lo dice il sé (movimento, sonno, attivazione).
 // Il tempo è quello vero: cento passi da 10 ms al secondo. Se il computer non ce la fa il corpo rallenta, non salta.
-const VITA = { ha: false, attiva: false, pausa: false, b: [0.25, 0.25, 0.25, 0.3, 0.3, 0.2, 0.2], voglia: 0.3, vigore: 0.5, prudenza: 1.6, sveglia: 1, da: 0, debito: 0, passi: 0, dal: 0, hz: 0, ms: 0, posa: 0, luogo: [0, 0, 0], mete: [], strada: null, terra: 0, storia: { fatti: 0, cadute: 0 } };
+const VITA = { aiutanti: [], ha: false, attiva: false, pausa: false, b: [0.25, 0.25, 0.25, 0.3, 0.3, 0.2, 0.2], voglia: 0.3, vigore: 0.5, prudenza: 1.6, sveglia: 1, da: 0, debito: 0, passi: 0, dal: 0, hz: 0, ms: 0, posa: 0, luogo: [0, 0, 0], mete: [], strada: null, terra: 0, storia: { fatti: 0, cadute: 0 } };
 const FERMA_W = [6, 6, 5, 12, 2, 0.5, 0.2], TAU = 100, SAZIO = 160;      // watt per regione stando in piedi; secondi perché il bisogno salga; joule che lo dimezzano circa (scelti a mano: LEGGIMI di movimento697)
 const metti = v => { const p = W._jv_posto() >> 3; for (let i = 0; i < v.length; i++) W.HEAPF64[p + i] = v[i]; };
 function vivi(luogo) {      // in piedi, qui; da adesso guida il PMC
@@ -96,16 +96,35 @@ function cade() {
 }
 function pensa() {
   if (performance.now() < (VITA.riprova || 0)) return;      // sta riposando
-  posaVita(); VITA.terra = 2; VITA.semi = (VITA.semi || 0) + 1; VITA.pensaDa = VITA.detto = performance.now(); W._jv_pensa(VITA.semi, PENSA_S); postMessage({ tipo: 'vita', che: 'pensa', provati: 0, prove: 0 }); batti(0);
+  posaVita(); VITA.terra = 2; VITA.semi = (VITA.semi || 0) + 1; VITA.pensaDa = VITA.detto = performance.now(); W._jv_pensa(VITA.semi, PENSA_S); chiediAiuto(); postMessage({ tipo: 'vita', che: 'pensa', provati: 0, prove: 0, aiutanti: VITA.aiutanti.length }); batti(0);
 }
 function ripensa(t0) {
-  let r = 0; while (!r && performance.now() - t0 < 30) r = W._jv_pensa_giro(4); const c = num(W._jv_pensa_conti(), 8), t = performance.now();
-  if (!r) { if (t - VITA.detto > 700) { VITA.detto = t; postMessage({ tipo: 'vita', che: 'pensa', provati: c[0], prove: c[1], fase: Math.floor(c[2] / 100), da: (t - VITA.pensaDa) / 1000 }); } batti(0); return; }
-  VITA.da = t; VITA.debito = 0; if (r > 0 && W._jv_esegui()) { VITA.terra = 3; tEnergia = W._jp_tempo(); postMessage({ tipo: 'vita', che: 'ha_pensato', provati: c[0], prove: c[1], durata: c[3], da: (t - VITA.pensaDa) / 1000 }); batti(0); return; }
-  W._jv_resta(); VITA.terra = 1; VITA.rinunce = (VITA.rinunce || 0) + 1; VITA.riprova = t + 20000; tEnergia = W._jp_tempo(); postMessage({ tipo: 'vita', che: 'non_riesce', volte: VITA.rinunce, prove: c[1], fase: Math.floor(c[2] / 100) }); batti(0);
+  let r = VITA.mio || 0; while (!r && performance.now() - t0 < 30) r = W._jv_pensa_giro(4); VITA.mio = r; const c = num(W._jv_pensa_conti(), 8), t = performance.now(), A = VITA.aiutanti, altri = A.filter(a => a.pensa), tutte = A.reduce((z, a) => z + (a.prove || 0), 0);
+  let piano = r > 0 ? 0 : null; if (piano === null) { const a = A.find(a => a.piano); if (a) { const n = a.piano.length, p = W._jv_piano(n); W.HEAPF64.set(a.piano, p >> 3); piano = a; } }
+  if (piano === null && (!r || altri.length)) { if (t - VITA.detto > 700) { VITA.detto = t; const m = Math.max(c[2], ...A.map(a => a.dove || 0)); postMessage({ tipo: 'vita', che: 'pensa', provati: c[0] + A.reduce((z, a) => z + (a.provati || 0), 0), prove: c[1] + tutte, aiutanti: A.length, fase: Math.floor(m / 100), da: (t - VITA.pensaDa) / 1000 }); } batti(r ? 50 : 0); return; }
+  fermaAiuto(); VITA.mio = 0; VITA.da = t; VITA.debito = 0;
+  if (piano !== null && (piano === 0 ? W._jv_esegui() : W._jv_esegui_piano())) { VITA.terra = 3; tEnergia = W._jp_tempo(); postMessage({ tipo: 'vita', che: 'ha_pensato', provati: c[0], prove: c[1] + tutte, durata: piano ? piano.durata : c[3], da: (t - VITA.pensaDa) / 1000, aiutante: !!piano }); for (const a of A) a.piano = null; batti(0); return; }
+  W._jv_resta(); VITA.terra = 1; VITA.rinunce = (VITA.rinunce || 0) + 1; VITA.riprova = t + 20000; tEnergia = W._jp_tempo(); postMessage({ tipo: 'vita', che: 'non_riesce', volte: VITA.rinunce, prove: c[1] + tutte, fase: Math.floor(c[2] / 100) }); batti(0);
 }
+// gli aiutanti: li crea la pagina (un Web Worker ciascuno, con questo stesso programma) la prima volta che servono, e li chiude quando Joi è in piedi
+function chiediAiuto() {
+  VITA.mio = 0; if (!VITA.aiutanti.length) postMessage({ tipo: 'vita', che: 'serve_aiuto' }); for (const a of VITA.aiutanti) dai(a); }
+function fermaAiuto() { for (const a of VITA.aiutanti) { a.porta.postMessage({ cmd: 'aiuto_basta' }); a.pensa = false; } }
+function dai(a) { const p = W._jv_blocco() >> 3, b = W.HEAPF64.slice(p, p + W.HEAPF64[p]); a.pensa = true; a.piano = null; a.prove = a.provati = a.dove = 0; a.porta.postMessage({ cmd: 'aiuto_pensa', b, seme: VITA.semi * 100 + 1 + VITA.aiutanti.indexOf(a), secondi: PENSA_S, suolo: VITA.ultimoSuolo }); }
+function aiutante(porta) { const a = { porta, pensa: false }; VITA.aiutanti.push(a); porta.onmessage = e => { const m = e.data; Object.assign(a, { prove: m.prove, provati: m.provati, dove: m.dove }); if (m.fine && a.pensa) { a.pensa = false; if (m.piano) { a.piano = m.piano; a.durata = m.durata; } } }; if (VITA.terra === 2) dai(a); }
+// dalla parte dell'aiutante: pensa a pezzi, così sente quando può smettere
+const AIUTO = { porta: null, giro: 0 };
+function aiuta_(m) {
+  if (m.cmd === 'aiuto_basta') { AIUTO.giro++; return; } if (m.cmd !== 'aiuto_pensa') return; const g = ++AIUTO.giro, P_ = AIUTO.porta; if (m.suolo) posaSuolo(m.suolo); else W._jv_terreno(0, 0, 0, 0);
+  const p = W._jv_blocco() >> 3; if (m.b.length !== W.HEAPF64[p] || !W._jv_avvia(0, 0, 0)) { P_.postMessage({ fine: true }); return; } W.HEAPF64.set(m.b, W._jv_blocco() >> 3); if (!W._jv_pensa_blocco(m.seme, m.secondi)) { P_.postMessage({ fine: true }); return; }
+  const canale_ = new MessageChannel(), giro = () => { if (g !== AIUTO.giro) return; const t0 = performance.now(); let r = 0; while (!r && performance.now() - t0 < 200) r = W._jv_pensa_giro(4); const c = num(W._jv_pensa_conti(), 8), o = { prove: c[1], provati: c[0], dove: c[2] }; if (!r) { P_.postMessage(o); canale_.port2.postMessage(0); return; }
+    o.fine = true; if (r > 0) { const q = W._jv_piano(0) >> 3; o.piano = W.HEAPF64.slice(q, q + W._jv_piano_n()); o.durata = c[3]; } P_.postMessage(o); }; canale_.port1.onmessage = giro; giro(); }
+function posaSuolo(m) {
+  for (const k in m.attriti || {}) W._jv_materiale(+k, m.attriti[k][0], m.attriti[k][1] || 0.02);
+  if (m.tipo === 'griglia') { const g = m.g, n = g.nx * g.ny, q = W._malloc(4 * n), t = g.materiali ? W._malloc(n) : 0; W.HEAPU8.set(new Uint8Array(g.quote.buffer, g.quote.byteOffset, 4 * n), q); if (t) W.HEAPU8.set(g.materiali, t); W._jv_griglia(g.nx, g.ny, g.x0, g.y0, g.cella, q, t); W._free(q); if (t) W._free(t); }
+  else W._jv_terreno(m.tipo === 'pendio' ? 1 : 0, (m.gradi || 0) * Math.PI / 180, m.verso || 0, m.materiale || 0); }
 function rialzata() { VITA.terra = 0; VITA.riprova = 0; VITA.storia.rialzate = (VITA.storia.rialzate || 0) + 1; tEnergia = W._jp_tempo(); postMessage({ tipo: 'vita', che: 'rialzata', da: (performance.now() - (VITA.caduta || 0)) / 1000 }); if (VITA.poi) { const q = VITA.poi; VITA.poi = null; onmessage({ data: q }); } }
-function aiuta() { if (!VITA.terra) return; const p = W._jp_xpos() >> 3; if (VITA.terra === 2) W._jv_resta(); vivi([W.HEAPF64[p + 3], W.HEAPF64[p + 4], VITA.luogo[2]]); postMessage({ tipo: 'vita', che: 'rialzata', aiutata: true }); posaVita(); }      // la rimette in piedi chi parla con lei, e lo si dice
+function aiuta() { if (!VITA.terra) return; const p = W._jp_xpos() >> 3; fermaAiuto(); if (VITA.terra === 2) W._jv_resta(); vivi([W.HEAPF64[p + 3], W.HEAPF64[p + 4], VITA.luogo[2]]); postMessage({ tipo: 'vita', che: 'rialzata', aiutata: true }); posaVita(); }      // la rimette in piedi chi parla con lei, e lo si dice
 // Joi 6.9.8: in piano si parte e basta; su un terreno la strada si studia a tratti, da ferma, provando nella mente i prossimi passi (motore_c/joi_strada.h)
 function incammina(via) {
   if (!VITA.suolo) { VITA.strada = null; if (!W._jv_vai(via[0][0], via[0][1], 0, 0)) return 0; VITA.strada = via.slice(); return 1; }
@@ -163,8 +182,12 @@ function ciclo() {
 function torna(caduta) { if (!VITA.ha) return; if (caduta) { VITA.attiva = true; episodio = -2; VITA.da = performance.now(); VITA.terra = 0; cade(); } else vivi(VITA.luogo); }
 onmessage = async ev => {
   const m = ev.data;
-  if (VITA.medita && !['pausa', 'voglia', 'tempi', 'mete', 'energia'].includes(m.cmd)) smettiDiMeditare();      // le si chiede altro mentre studia la strada: il corpo è ancora com'era, e fa quello
+  if (VITA.medita && !['pausa', 'voglia', 'tempi', 'mete', 'energia', 'aiutante', 'aiutanti_via'].includes(m.cmd)) smettiDiMeditare();      // le si chiede altro mentre studia la strada: il corpo è ancora com'era, e fa quello
   try {
+    if (m.cmd === 'aiutante') { aiutante(m.porta); return; } if (m.cmd === 'aiutanti_via') { VITA.aiutanti = []; return; }
+    if (m.cmd === 'aiuto') {      // questo Worker è un aiutante: solo il corpo e la fisica
+      W = await JoiMotoreWasm(); W.FS.mkdir('/dati'); W.FS.writeFile('/dati/joi_cmc.mjb', new Uint8Array(m.mjb)); W.FS.writeFile('/dati/parametri.bin', new Uint8Array(m.parametri)); if (W._jp_carica() <= 0) throw new Error('aiutante: corpo non caricato'); W.FS.unlink('/dati/joi_cmc.mjb');
+      AIUTO.porta = m.porta; m.porta.onmessage = e => aiuta_(e.data); m.porta.postMessage({ pronto: true }); return; }
     if (m.cmd === 'carica') {
       const t0 = performance.now();
       W = await JoiMotoreWasm();
@@ -193,9 +216,7 @@ onmessage = async ev => {
       Object.assign(VITA, m.v);
     } else if (m.cmd === 'tempi') { postMessage({ tipo: 'vita', che: 'tempi', t: tempi(m.azzera) });
     } else if (m.cmd === 'terreno') {          // il suolo cambia: la fisica prende la griglia (o il pendio) e Joi si rimette in piedi dov'è la partenza
-      if (corre) return; if (VITA.terra === 2) W._jv_resta(); VITA.suolo = m.tipo !== 'piano'; VITA.partita = false; for (const k in m.attriti || {}) W._jv_materiale(+k, m.attriti[k][0], m.attriti[k][1] || 0.02);
-      if (m.tipo === 'griglia') { const g = m.g, n = g.nx * g.ny, q = W._malloc(4 * n), t = g.materiali ? W._malloc(n) : 0; W.HEAPU8.set(new Uint8Array(g.quote.buffer, g.quote.byteOffset, 4 * n), q); if (t) W.HEAPU8.set(g.materiali, t); W._jv_griglia(g.nx, g.ny, g.x0, g.y0, g.cella, q, t); W._free(q); if (t) W._free(t); }
-      else W._jv_terreno(m.tipo === 'pendio' ? 1 : 0, (m.gradi || 0) * Math.PI / 180, m.verso || 0, m.materiale || 0);
+      if (corre) return; fermaAiuto(); if (VITA.terra === 2) W._jv_resta(); VITA.suolo = m.tipo !== 'piano'; VITA.partita = false; posaSuolo(m); VITA.ultimoSuolo = m.tipo === 'piano' ? null : m;
       VITA.poi = null; VITA.mete = []; VITA.riposa = 0; VITA.riprova = 0; VITA.chiesto = VITA.scelta = false; vivi(m.luogo || [0, 0, 0]); posaVita();
     } else if (m.cmd === 'mete') { VITA.mete = m.mete;
     } else if (m.cmd === 'vai' || m.cmd === 'cammina' || m.cmd === 'raggiungi' || m.cmd === 'posa') {      // chiesto da chi parla con lei: viene prima della sua scelta

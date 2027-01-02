@@ -28,6 +28,7 @@ mkdir -p wasm
 emcc $F -I"$LAVORO/mujoco_src/include" -c prova_nativa.c -o "$LAVORO/prova.o"
 emcc $F -I"$LAVORO/mujoco_src/include" -c joi_motore.c -o "$LAVORO/motore.o"
 emcc $F -I"$LAVORO/mujoco_src/include" -c joi_tendini.c -o "$LAVORO/tendini.o"
-em++ -O3 -msimd128 -o wasm/prova_wasm.js "$LAVORO/prova.o" "$LAVORO/motore.o" "$LAVORO/tendini.o" "$B"/lib/*.a \
+emcc $F -I"$LAVORO/mujoco_src/include" -c joi_terreno.c -o "$LAVORO/terreno.o"
+em++ -O3 -msimd128 -o wasm/prova_wasm.js "$LAVORO/prova.o" "$LAVORO/motore.o" "$LAVORO/tendini.o" "$LAVORO/terreno.o" "$B"/lib/*.a \
   -sNODERAWFS=1 -sALLOW_MEMORY_GROWTH=1 -sMAXIMUM_MEMORY=4GB -sENVIRONMENT=node -sEXIT_RUNTIME=1
 echo "pronto: node wasm/prova_wasm.js dati; per la pagina: ./compila_wasm_pagina.sh $LAVORO/mujoco_src"
