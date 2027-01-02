@@ -10,13 +10,16 @@ Tutto il resto riportato altrove è «sviluppo»: semi usati per trovare i difet
 
 ## B. In piedi sui pendii
 - 24 prove da 10 s: pendenza a caso fra 0 e 35 gradi, direzione della salita a caso, materiale a caso fra i nove, semi 10200–10223. Si riporta la riuscita per fasce di pendenza (0–15, 15–25, 25–35).
+- Dove il pendio di traverso supera 11 gradi si mette rivolta a monte o a valle (`jv_verso`), come nella pagina: la direzione chiesta quindi può cambiare.
 - Dove l'attrito del materiale è minore della tangente della pendenza nessuno può stare in piedi: queste prove si contano a parte.
 
 ## C. In piedi e in cammino sui sei terreni di prova
 - Sei terreni con forma nuova (semi 10300–10305), 6 prove ciascuno: punto, direzione e meta a caso, 3 s in piedi e poi 1–2 m di strada. Si riportano «in piedi» e «arrivata».
+- Come nella pagina: la strada la sceglie `sentiero698.js` (le mete a cui non c'è una strada percorribile non si estraggono), e Joi la pensa a tratti di sei passi prima di farla (`joi_strada`). Se si mette in piedi a cavallo di uno spigolo può spostarsi fino a 25 cm.
+- C2. 12 camminate pensate di 1,5 m su piani inclinati, pendenza a caso 0–30 gradi, direzione della meta a caso, già voltata verso la meta se il pendio lo permette, semi 10250–10261. Nessun obiettivo prefissato: è una misura del limite.
 
 ## D. Rialzarsi sui terreni
-- 12 cadute sdraiata su prato, riva e pendii di 5 e 10 gradi, semi 10400–10411. Nessun obiettivo prefissato: è una misura del limite.
+- 12 cadute sdraiata su pendii di 5 e 10 gradi, direzione della salita a caso, semi 10400–10411, 900 s di pensiero, un tentativo. Nessun obiettivo prefissato: è una misura del limite.
 
 ## E. Niente peggioramenti in piano
 - 18 episodi lunghi e le misure della 6.9.7 (camminate singole, energia, 100 Hz) con semi 9900–9999: gli stessi numeri o migliori, entro il rumore.

@@ -415,6 +415,7 @@ void jp_parti(JoiPmc* x, const double* q0) {
   if (q0) {      // può partire ovunque e girato comunque: piedi e baricentro si leggono dalla posa
     mju_copy(x->q.data(), q0, m->nq); x->cin(x->q.data()); mju_copy3(cg, k->subtree_com); cg[2] = x->com0[2]; if (jt_attivo) { double g_[2]; cg[2] = k->subtree_com[2] - x->fondo(cg[0], cg[1], g_); }
     for (int l = 0; l < 2; l++) { double R[9]; mju_mulMatMatT(R, k->xmat + 9 * x->calcn[l], x->R0[l], 3, 3, 3); x->yaw[l] = atan2(R[3], R[0]); x->yaw[l] = x->voltato(R); x->pie[l][0] = k->xpos[3 * x->calcn[l]]; x->pie[l][1] = k->xpos[3 * x->calcn[l] + 1]; x->pie[l][2] = x->alta(x->pie[l], x->yaw[l]); }
+    if (fabs(x->yaw[1] - x->yaw[0]) > M_PI) x->yaw[1] = x->yaw[0] + angolo(x->yaw[1] - x->yaw[0]);      // voltata verso ±180°: i due piedi si contano dalla stessa parte, se no al primo passo un piede farebbe un giro intero
   }
   mju_zero(x->qd.data(), m->nv); mju_copy3(x->cr, cg); mju_copy3(x->ci, cg); mju_zero3(x->vi); mju_zero3(x->mom); mju_zero3(x->vr); mju_zero3(x->ar); for (int l = 0; l < 2; l++) { Suolo s_ = x->sotto(x->pie[l], x->yaw[l]); mju_copy3(x->nst[l], s_.n); inclina(s_.n, x->Ts[l]); x->taccho[l] = s_.tacco; x->puntaa[l] = s_.punta; } x->salita = x->traverso = 0; x->aper = jt_attivo ? x->apertura(cg[0], cg[1]) : 0; { double g_[2]; x->ci[2] = x->cro = cg[2] + x->fondo(cg[0], cg[1], g_); } x->cammina_ = x->vcam = 0; x->pc_ok = false; memset(x->cer, 0, sizeof x->cer); x->fase = JF_FERMA; x->fase_T = 1e18; x->tf = 0; x->x = x->sw = x->atterra = -1; x->toccato = false; x->passi = 0; x->primo = 1; x->coda.clear(); x->varianti.clear(); x->iv = 0; x->ora = JoiPmc::Variante(); x->resto = 1 << 30; x->seguito.clear(); x->vai = x->fermati = false; x->fuori_n = x->salvati = 0; x->urgente = x->pareggia = false; x->xmax = 0; x->xe = V2(); x->pr = .5 * (x->centro(x->pie[0], x->yaw[0]) + x->centro(x->pie[1], x->yaw[1])); x->p0 = x->pr; x->xr0 = x->pr; x->pv = x->pr;
   mju_zero(x->meta, JM_N); mju_zero(x->me, JM_N); mju_zero(x->mv, JM_N); mju_zero(x->ma_, JM_N); x->mT = 0; memset(&x->ob, 0, sizeof x->ob); memset(x->corr, 0, sizeof x->corr);
@@ -448,6 +449,13 @@ double jp_raggiungi(JoiPmc* x, int l, const double* punto, double* h) {
   }
   return h[4];
 }
+// dove metterla in piedi: il punto più vicino a q (posa dritta) in cui i due piedi trovano posto, senza spigoli né troppa pendenza sotto una suola sola.  In dxy lo spostamento (al più 25 cm)
+void jp_posto(JoiPmc* x, const double* q, double* dxy) {
+  dxy[0] = dxy[1] = 0; if (jt_attivo != 2) return; std::vector<double> q0(q, q + x->nq); x->cin(q0.data()); const mjData* k = x->k; double p[2][3], y[2], meglio = 1e9;
+  for (int l = 0; l < 2; l++) { double R[9]; mju_mulMatMatT(R, k->xmat + 9 * x->calcn[l], x->R0[l], 3, 3, 3); y[l] = atan2(R[3], R[0]); mju_copy3(p[l], k->xpos + 3 * x->calcn[l]); }
+  for (int i = -10; i <= 10; i++) for (int j = -10; j <= 10; j++) { double dx = .025 * i, dy = .025 * j, c = pow(hypot(dx, dy) / .15, 2), z[2]; if (hypot(dx, dy) > .251) continue;
+    for (int l = 0; l < 2; l++) { double a[3] = {p[l][0] + dx, p[l][1] + dy, 0}; Suolo u = x->sotto(a, y[l]); V2 n_ = gira(-y[l], V2{u.n[0], u.n[1]}); double tl = fabs(atan2(n_.x, u.n[2])), ts = fabs(atan2(n_.y, u.n[2])); c += pow(fmax(tl - .10, 0) / .06, 2) + pow(fmax(ts - .17, 0) / .09, 2) + pow(u.spigoli / .010, 2); z[l] = x->alta(a, y[l]); }
+    c += pow(fmax(fabs(z[0] - z[1]) - .03, 0) / .02, 2); if (c < meglio) { meglio = c; dxy[0] = dx; dxy[1] = dy; } } }
 void jp_in_piedi(JoiPmc* x, double* q) { std::vector<double> q0(q, q + x->nq); double g_[2]; q0[2] += x->fondo(q0[0], q0[1], g_); jp_parti(x, q0.data()); for (int l = 0; l < 2; l++) x->yaw[l] += (l ? 1 : -1) * x->aper; mjData* d = joi_dati(x->s); std::vector<double> a(d->qpos, d->qpos + x->nq), b_(d->qvel, d->qvel + x->nv); x->finto = true; for (int i = 0; i < 150; i++) x->passo(x->p->dt); x->finto = false; mju_copy(q, x->q.data(), x->nq); mju_copy(d->qpos, a.data(), x->nq); mju_copy(d->qvel, b_.data(), x->nv); }
 #ifdef JOI_DIAGNOSI
 void jp_finto(JoiPmc* x, int f) { x->finto = f; }

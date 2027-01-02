@@ -3,7 +3,7 @@
 // Le pendenze che regge dipendono dalla direzione (LIMITI, misurati nelle prove: LEGGIMI di terreno698).
 'use strict';
 const JoiSentiero = (function () {
-  const MU = [1, .75, .8, .6, .7, .4, .5, .7, .3], G = Math.PI / 180, LIMITI = { su: 16, giu: 25, lato: 10, scarto: .07 };
+  const MU = [1, .75, .8, .6, .7, .4, .5, .7, .3], G = Math.PI / 180, LIMITI = { su: 18, giu: 28, lato: 11, scarto: .07 };
   const DIR = []; for (let i = -2; i <= 2; i++) for (let j = -2; j <= 2; j++) if ((i || j) && !(i % 2 === 0 && j % 2 === 0)) DIR.push([i, j]);
   /** g: la griglia di jv_griglia; da, a: [x, y]; torna { via: [[x, y], …], costo } oppure { perche } */
   function via(g, da, a, o = {}) {

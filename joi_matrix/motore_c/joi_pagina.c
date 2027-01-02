@@ -146,11 +146,18 @@ EMSCRIPTEN_KEEPALIVE int jv_pesi(const void* w, int byte, unsigned seme) { if (P
 
 // in piedi, fermo, nel punto (x, y) rivolto verso `giro` (rad); da qui guida il PMC
 enum { TRATTO = 6, PUNTI = 64 }; static JoiStrada* SP = NULL; static struct { int stato, passi, fermo, tratti, n, basta; unsigned seme; double provati, prove, cambiati; } ST; static double strada_[2 * PUNTI]; static double TETTO_T[1024];      // stato: 0 niente, 1 pensa, 2 cammina
+// Su un pendio ripido di traverso non si sta: la caviglia di lato si piega poco (prove: fino a 15 gradi).  La direzione più vicina a `giro` in cui il pendio di lato è al massimo LATO_MAX
+static double LATO_MAX = 11 * M_PI / 180;
+EMSCRIPTEN_KEEPALIVE double jv_verso(double x, double y, double giro) {
+  if (!jt_attivo) return giro; double g[2]; jt_media(x, y, .3, g); double p = hypot(g[0], g[1]), t = tan(LATO_MAX); if (p <= t) return giro;
+  double su = atan2(g[0], -g[1]), d = giro - su; d = atan2(sin(d), cos(d)); double valle = fabs(d) > M_PI / 2, k = asin(t / p); if (valle) d -= copysign(M_PI, d);      // d: quanto è girata rispetto a monte, o a valle se è più vicina
+  double e = mju_clip(d, -k, k); return giro + e - d; }
 EMSCRIPTEN_KEEPALIVE int jv_avvia(double x, double y, double giro) {
   static double* q0 = NULL; if (!PM) { PM = jp_crea(M, &P, S); if (!PM) return 0; q0 = (double*)calloc(M->nq, 8); mju_copy(q0, jp_posa_voluta(PM), M->nq); Q0[0] = q0[0]; Q0[1] = q0[1]; }
   if (ha_episodio) { joi_libera_episodio(&E); ha_episodio = 0; }
+  giro = jv_verso(x, y, giro);
   memset(&E, 0, sizeof E); E.n = 2; E.dt = 1; E.nq = M->nq; E.nv = M->nv; E.Q = (double*)calloc(2 * M->nq, 8); E.QD = (double*)calloc(2 * M->nv, 8); E.QDD = (double*)calloc(2 * M->nv, 8); if (!E.Q || !E.QD || !E.QDD) return 0;
-  double* q = E.Q; mju_copy(q, q0, M->nq); if (giro != 0) { double a[4] = {cos(giro / 2), 0, 0, sin(giro / 2)}, b[4], v[3] = {q0[0], q0[1], q0[2]}; mju_mulQuat(b, a, q0 + 3); mju_copy(q + 3, b, 4); mju_rotVecQuat(q, v, a); } q[0] += x; q[1] += y; joi_guida(S, NULL, NULL); if (jt_attivo) jp_in_piedi(PM, q); mju_copy(E.Q + M->nq, q, M->nq); E.durata = 1e9; ha_episodio = 1; libero = 0;
+  double* q = E.Q; mju_copy(q, q0, M->nq); if (giro != 0) { double a[4] = {cos(giro / 2), 0, 0, sin(giro / 2)}, b[4], v[3] = {q0[0], q0[1], q0[2]}; mju_mulQuat(b, a, q0 + 3); mju_copy(q + 3, b, 4); mju_rotVecQuat(q, v, a); } q[0] += x; q[1] += y; joi_guida(S, NULL, NULL); if (jt_attivo) { double v[2]; jp_posto(PM, q, v); q[0] += v[0]; q[1] += v[1]; jp_in_piedi(PM, q); } mju_copy(E.Q + M->nq, q, M->nq); E.durata = 1e9; ha_episodio = 1; libero = 0;
   joi_guida(S, NULL, NULL); if (!avvia_corpo()) return 0; jp_parti(PM, q); libero = 1; rialzo = 0; if (ferma_n >= FERMA_A) je_continua(EN, FERMA, FERMA_QUOTA); else ferma_n = 0; ST.stato = 0; memset(&MV, 0, sizeof MV); memset(&PE, 0, sizeof PE); memset(POSA, 0, sizeof POSA); return 1;
 }
 // ---------------------------------------------------------------- Joi 6.9.8: il suolo.  Dopo averlo cambiato si richiama jv_avvia, che la mette in piedi alla quota giusta

@@ -5,7 +5,7 @@
 #include "joi_terreno.h"
 static double caso(unsigned* a) { *a += 0x6D2B79F5u; unsigned t = (*a ^ (*a >> 15)) * (1u | *a); t = (t + ((t ^ (t >> 7)) * (61u | t))) ^ t; return ((t ^ (t >> 14)) >> 0) / 4294967296.0; }
 int main(int n, char** v) {
-  if (jp_carica() <= 0) return 1; jp_fatica(0); int s0 = atoi(v[2]), N = atoi(v[3]), inp = 0, arr = 0, rif = 0, pensa = getenv("PENSA") != NULL; double tot = 0, T = n > 4 ? atof(v[4]) : 3, a0 = n > 5 ? atof(v[5]) : 1, a1 = n > 6 ? atof(v[6]) : 2;
+  if (jp_carica() <= 0) return 1; jp_fatica(0); if (getenv("LUNGO")) PASSO_LUNGO = atof(getenv("LUNGO")); int s0 = atoi(v[2]), N = atoi(v[3]), inp = 0, arr = 0, rif = 0, pensa = getenv("PENSA") != NULL; double tot = 0, T = n > 4 ? atof(v[4]) : 3, a0 = n > 5 ? atof(v[5]) : 1, a1 = n > 6 ? atof(v[6]) : 2;
   if (v[1][0] == 'p') { double g, w; int m; if (sscanf(v[1], "p:%lf:%lf:%d", &g, &w, &m) != 3) return 2; if (g > 0) jt_inclinato(g * M_PI / 180, w * M_PI / 180, m); }
   else if (v[1][0] != '0') { FILE* f = fopen(v[1], "rb"); double h[5]; if (!f || fread(h, 8, 5, f) != 5) return 2; int k = (int)(h[0] * h[1]); float* q = malloc(4 * k); unsigned char* m = malloc(k); if (fread(q, 4, k, f) != (size_t)k || fread(m, 1, k, f) != (size_t)k) return 2; fclose(f); jt_griglia((int)h[0], (int)h[1], h[2], h[3], h[4], q, m); }
   FILE* F = strchr(v[2], '.') ? fopen(v[2], "r") : NULL; if (F) s0 = 0;

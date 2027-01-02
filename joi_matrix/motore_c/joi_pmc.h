@@ -26,6 +26,7 @@ double jp_raggiungi(JoiPmc* x, int l, const double* punto, double* h);         /
 // stato: 0 fase, 1 passi fatti, 2 passi in coda, 3-4 baricentro x y, 5 direzione (rad), 6 scarto del DCM adesso (m), 7 massimo dall'avvio,
 //        8-9 centro di pressione voluto, 10 altezza del baricentro meno voluta, 11 posa: tempo che manca, 12-13 piede destro, 14-15 sinistro
 void jp_stato(const JoiPmc* x, double* u);
+void jp_posto(JoiPmc* x, const double* q, double* dxy);          // il posto più vicino in cui metterla in piedi (spostamento in metri)
 void jp_in_piedi(JoiPmc* x, double* q);                  // Joi 6.9.8: q, in piedi in piano nel punto e nella direzione voluti → in piedi lì sul terreno che c'è
 const double* jp_posa_voluta(const JoiPmc* x);           // q di riferimento di adesso
 void jp_cinematica(JoiPmc* x, double T, double* u);      // prova del solo piano, senza fisica

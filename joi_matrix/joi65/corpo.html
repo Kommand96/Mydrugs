@@ -367,7 +367,7 @@ function mostraVitali(v) {
     if (!posaCorr) return;
     const dpr = Math.min(2, devicePixelRatio || 1) * gara.scala, W = Math.max(1, Math.round(tela.clientWidth * dpr)), H = Math.max(1, Math.round(tela.clientHeight * dpr));
     if (tela.width !== W || tela.height !== H) { tela.width = W; tela.height = H; }
-    const pv = preparaPosa(); mira = V3.add(V3.mul(mira, 0.85), V3.mul([pv[0], pv[1], quota || (suolo && suolo.attivo ? pv[2] - 0.05 : Math.max(0.5, pv[2] - 0.05))], 0.15)); if (quota) mira = [pv[0], pv[1], quota];
+    const pv = preparaPosa(); mira = V3.add(V3.mul(mira, 0.85), V3.mul([pv[0], pv[1], quota || (suolo && suolo.attivo ? pv[2] - 0.05 : Math.max(vivo.api.aTerra() ? 0.2 : 0.5, pv[2] - 0.05))], 0.15)); if (quota) mira = [pv[0], pv[1], quota];
     const cam = V3.add(mira, [dist * Math.cos(el) * Math.cos(az), dist * Math.cos(el) * Math.sin(az), dist * Math.sin(el)]);
     const VP = mm4(prospettiva(30 * Math.PI / 180, W / H, 0.05, 40), guardaDa(cam, mira, [0, 0, 1])); camOra = { cam, mira, W, H }; const e = esposizione(pv); espo = espo ? espo * .9 + e * .1 : e;
     gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, W, H); gl.clearColor(0.078, 0.086, 0.10, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
@@ -377,13 +377,14 @@ function mostraVitali(v) {
   // la scena perde definizione e poi fotogrammi, così il motore resta a 100 cicli al secondo e gli occhi non restano in fila. Con una scheda video normale non cambia nulla.
   const gara = { scala: 1, ms: 0, quota: 1, da: 0, fine: 0, n: 0 }; let chiesto = false, inCoda = null;
   function misuraGara(ora) {
-    const g = ora - gara.da; gara.fine = ora; gara.ms = gara.ms ? gara.ms + .3 * (g - gara.ms) : g; if (++gara.n % 4) return; const v = vivo.stato(), lento = v.attiva && v.hz > 0 && v.hz < 97;
+    const g = Math.min(400, ora - gara.da); gara.fine = ora;      // mentre Joi pensa non si disegna: la pausa non è la durata di un fotogramma (6.9.8)
+    gara.ms = gara.ms ? gara.ms + .3 * (g - gara.ms) : g; if (++gara.n % 4) return; const v = vivo.stato(), lento = v.attiva && v.hz > 0 && v.hz < 97;
     if (gara.ms > 70) { if (gara.scala > .35) gara.scala = Math.max(.35, gara.scala * .7); else gara.quota = Math.min(5, gara.quota + (lento ? 1 : 0)); if (gara.quota < 2) gara.quota = 2; }
     else if (gara.ms < 26) { gara.quota = 1; if (gara.scala < 1) gara.scala = Math.min(1, gara.scala * 1.15); }
   }
   const ridisegna = () => { if (chiesto) return; chiesto = true; requestAnimationFrame(() => { chiesto = false; const ora = performance.now();
     if (inCoda) { if (gl.clientWaitSync(inCoda, 0, 0) === gl.TIMEOUT_EXPIRED) { setTimeout(ridisegna, 8); return; } gl.deleteSync(inCoda); inCoda = null; misuraGara(ora); }
-    const attesa = (gara.quota - 1) * gara.ms - (ora - gara.fine); if (attesa > 4) { setTimeout(ridisegna, attesa); return; }
+    const attesa = Math.min(1000, (gara.quota - 1) * gara.ms) - (ora - gara.fine); if (attesa > 4) { setTimeout(ridisegna, attesa); return; }
     disegna(); gara.da = performance.now(); inCoda = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0); gl.flush(); window.__disegnati = (window.__disegnati || 0) + 1; }); };
   addEventListener('resize', ridisegna);
 /*@@movimento697/js/vivo697.js@@*/
