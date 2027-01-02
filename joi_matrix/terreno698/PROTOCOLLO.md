@@ -21,6 +21,8 @@ Tutto il resto riportato altrove è «sviluppo»: semi usati per trovare i difet
 ## D. Rialzarsi sui terreni
 - 12 cadute sdraiata su pendii di 5 e 10 gradi, direzione della salita a caso, semi 10400–10411, 900 s di pensiero, un tentativo. Nessun obiettivo prefissato: è una misura del limite.
 
+- D2 (aggiunta il 2/1/2027 dopo avere letto D, prima di misurarla): 12 cadute vere sui sei terreni di prova con forma nuova (semi dei terreni 10500-10505), due per terreno, spinta di 300-600 N come in A, semi 10500-10511, 900 s di pensiero, un tentativo. Nessun obiettivo prefissato.
+
 ## E. Niente peggioramenti in piano
 - 18 episodi lunghi e le misure della 6.9.7 (camminate singole, energia, 100 Hz) con semi 9900–9999: gli stessi numeri o migliori, entro il rumore.
 - In piano senza terreno il cammino deve dare gli stessi risultati della 6.9.7 passo per passo.

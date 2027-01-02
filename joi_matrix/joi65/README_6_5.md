@@ -831,6 +831,20 @@ Misure, limiti e che cosa è tarato e che cosa è validato: `../movimento697/LEG
 python3 movimento697/strumenti/pagina697.py <pagina 6.9.6> <uscita>      # motori, occhi e reti già compilati nel repository
 ```
 
+## 31. Joi 6.9.8: ogni terreno, e rialzarsi dopo una caduta
+
+Il pavimento piatto diventa un suolo qualunque: una quota e un materiale per ogni punto, letti dalla fisica, dal controllo motorio e dalla pagina. Joi appoggia ogni piede
+con l'inclinazione che trova, cerca un posto senza spigoli, sceglie da dove passare e, prima di camminare, prova nella mente i prossimi sei passi in una copia esatta della sua fisica:
+se cadrebbe cambia dove, quando e come mette i piedi.
+
+Dopo una caduta si lascia andare finché è ferma, poi pensa: prova a mente, una tappa alla volta, come girarsi, mettersi a quattro zampe, in ginocchio e in piedi, tiene ciò che riesce e torna
+indietro quando non riesce. Trovato il modo, lo fa. Se il computer ha più processori, altri Web Worker cercano con lei. Ci vogliono minuti, non secondi.
+In piano, senza terreno, il cammino resta quello della 6.9.7. Misure, limiti e difetti trovati: `../terreno698/LEGGIMI.md`.
+
+```
+python3 terreno698/strumenti/pagina698.py <pagina 6.9.6> <uscita>        # parte dalla 6.9.6, come la 6.9.7
+```
+
 ## Ricostruire
 
 ```
@@ -910,4 +924,5 @@ python3 risposte694/strumenti/pagina694.py Joi_6_9_2_relazione_gpl-3.0.html Joi_
 - Grafo di sinergia (7.0): nella pagina ci sono solo i pesi e le frasi scritte a mano. Etichette e prove su WildChat (Allen AI, ODC-BY 1.0), Multi-Session Chat (MIT), INTIMA (CC BY 4.0), ai-girlfriend-chat-dataset (MIT), MKQA (CC BY-SA 3.0); traduzioni OPUS-MT (CC BY 4.0).
 - Risposte a tema (6.9.4): nella pagina ci sono solo i pesi e le frasi scritte a mano. Addestramento su Persona-Chat (MIT), SODA, Conversation Chronicles, ProsocialDialog e Hannah-Datasets (CC BY 4.0), Mintaka (CC BY 4.0) e MKQA (CC BY-SA 3.0); prove su Multi-Session Chat (MIT); traduzioni OPUS-MT (CC BY 4.0). Emscripten (MIT), parti di musl (MIT) e libc++ (Apache 2.0 con eccezione LLVM) nel modulo compilato.
 - Movimento e occhi (6.9.7): codice scritto per Joi (GPL-3.0); le reti hanno imparato solo da movimenti e stanze simulati qui, senza dati di persone. MuJoCo (Apache-2.0), Emscripten e musl (MIT), libc++ (Apache 2.0 con eccezione LLVM). Le misure umane di confronto vengono da articoli citati; la regressione di Winn è trascritta dal pacchetto R `CVD` (GPL-3).
+- Terreni e rialzarsi (6.9.8): codice scritto per Joi (GPL-3.0). Le idee vengono da articoli, non dal loro codice: predictive sampling (Howell e altri 2022) e Go-Explore (Ecoffet e altri 2021). La modifica a MuJoCo (Apache-2.0) è in `motore_c/mujoco_joi.patch`.
 - Le licenze della parte 6.4 restano quelle del README della 6.4.
