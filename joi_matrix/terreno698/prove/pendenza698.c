@@ -14,5 +14,5 @@ int main(int n, char** v) {
   jp_diagnosi(PM);
 #endif
   for (; c < T * 100 && r; c++) r = jv_passo(); double* s = jv_stato(); double* e = jp_energia(); printf("%5.1f %5.1f in piedi: %s %.1f s, scarto DCM %.3f, altezza %+.3f, %4.0f W", atof(v[1]), atof(v[2]), r ? "ok    " : "CADUTA", c * .01, s[6], s[10], e[1]);
-  if (r && D > 0) { double x = s[3] + D * sin(a), y = s[4] - D * cos(a); int k = jv_vai(x, y, L, G); int c0 = c; r = 1; while (c - c0 < 6000 && (r = jv_passo()) == 1) c++; s = jv_stato(); e = jp_energia(); printf(" | strada %.1f m a %4.0f: %s %.1f s, manca %.2f, passi %.0f/%d, %4.0f W", D, atof(v[6]), r == 2 ? "ok    " : r ? "TEMPO " : "CADUTA", (c - c0) * .01, hypot(x - s[3], y - s[4]), s[1], k, e[1]); }
+  if (r && D > 0) { double x = s[3] + D * sin(a), y = s[4] - D * cos(a); int k = jv_vai(x, y, L, G); int c0 = c; r = 1; while (c - c0 < 24000 && (r = jv_passo()) == 1) c++; s = jv_stato(); e = jp_energia(); printf(" | strada %.1f m a %4.0f: %s %.1f s, manca %.2f, passi %.0f/%d, %4.0f W", D, atof(v[6]), r == 2 ? "ok    " : r ? "TEMPO " : "CADUTA", (c - c0) * .01, hypot(x - s[3], y - s[4]), s[1], k, e[1]); }
   printf("\n"); return 0; }

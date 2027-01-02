@@ -35,10 +35,10 @@ const double AE = 0.09607, AP = 0.1165;              // camminando le braccia si
 const double KF = 0.4874, KY = 0.04481;             // il piede in volo segue il piano nel mondo vero, non rispetto a un bacino che si è spostato: quota corretta di posto e di direzione
 const double ANCA_FERMA = 4;                       // camminando, quanto conta non girare l'anca della gamba d'appoggio: se conta poco il piede ruota in fuori sotto il carico, i talloni si toccano e le gambe si incrociano
 #define PROVA_(n, v) static double n = getenv(#n) ? atof(getenv(#n)) : v;
-PROVA_(PREME, 0) PROVA_(PRESTO, 0) PROVA_(GIN_ARR, .25) PROVA_(GIN_FINE, .3) PROVA_(SCIOLTO, 0) PROVA_(PENDE, .1) PROVA_(PENDE_S, 1.5) PROVA_(PRESTO_DA, .4) PROVA_(ANCA_T, 4) PROVA_(SEGUE_Y, 1) PROVA_(TACCO_DA, 9) PROVA_(TACCO_K, 1) PROVA_(FUORI, .35) PROVA_(GIN_FERMA, .17) PROVA_(ALTO_T, .25) PROVA_(PIEGA_B, .5) PROVA_(PIEGA_T, 1) PROVA_(D_TP, 0) PROVA_(D_TD, 0) PROVA_(D_ALZA, 0) PROVA_(D_LARGA, 0) PROVA_(D_KP, 0) PROVA_(D_PREC, 0) PROVA_(D_KD, 0) PROVA_(D_ROT, 0) PROVA_(D_LU, 0) PROVA_(SALE, .5) PROVA_(TARDI, 0) PROVA_(FUORI_DA, .14)
+PROVA_(PREME, 0) PROVA_(PRESTO, 0) PROVA_(GIN_ARR, .25) PROVA_(GIN_FINE, .3) PROVA_(SCIOLTO, 0) PROVA_(PENDE, .1) PROVA_(PENDE_S, 1.5) PROVA_(PRESTO_DA, .4) PROVA_(ANCA_T, 4) PROVA_(SEGUE_Y, 1) PROVA_(TACCO_DA, 9) PROVA_(TACCO_K, 1) PROVA_(FUORI, .35) PROVA_(GIN_FERMA, .17) PROVA_(ALTO_T, .25) PROVA_(PIEGA_B, .5) PROVA_(PIEGA_T, 1) PROVA_(D_TP, 0) PROVA_(D_TD, 0) PROVA_(D_ALZA, 0) PROVA_(D_LARGA, 0) PROVA_(D_KP, 0) PROVA_(D_PREC, 0) PROVA_(D_KD, 0) PROVA_(D_ROT, 0) PROVA_(D_LU, 0) PROVA_(RIP_MIN, .2) PROVA_(SCEGLIE, 1) PROVA_(TRAV_MAX, .26) PROVA_(SALE, .5) PROVA_(TARDI, 0) PROVA_(FUORI_DA, .14)
 const double LONTANI = 0.09986;                    // distanza minima fra l'asse del piede che scende e quello a terra, m
 // Joi 6.9.8: il suolo sotto un piede: il piano che la suola troverebbe appoggiandosi lì (sui punti più alti), la sua quota sotto il tallone e la rotazione che porta la verticale sulla sua normale
-struct Suolo { double z, n[3], T[9], tacco = 0, punta = 0; };      // tacco: di quanto si alza il tallone (rad) se il pendio sale troppo davanti al piede; punta: 0 appoggio su tutta la suola, 1 sull'avampiede
+struct Suolo { double z, n[3], T[9], tacco = 0, punta = 0;  double spigoli = 0; };      // tacco: di quanto si alza il tallone (rad) se il pendio sale troppo davanti al piede; punta: 0 appoggio su tutta la suola, 1 sull'avampiede
 void inclina(const double* n, double* T) { double x = -n[1], y = n[0], k = 1 / (1 + n[2]), M[9] = {1 - y * y * k, x * y * k, y, x * y * k, 1 - x * x * k, -x, -y, x, n[2]}; memcpy(T, M, sizeof M); }
 struct Tratto { double D; V2 a, b; };
 struct Passo { double lungo, gira; };
@@ -52,7 +52,7 @@ struct Dip { int qa, da, qb, db; double c[5]; };
 #endif
 struct JoiPmc {
   const mjModel* m; const JoiParametri* p; JoiMotore* s; mjData* k; int nq, nv;
-  double par[JP_NPAR], par0[JP_NPAR]; double rip = 0;
+  double par[JP_NPAR], par0[JP_NPAR]; bool adattati = false; double rip = 0;
   int dof[NL], adr[NL]; double lo[NL], hi[NL], nom[NL], riposo[NL]; std::vector<Dip> dip; std::vector<int> ridotto; std::vector<double> coef;
   int calcn[2], toes[2], mano[2], torso, pelvi;
   double R0[2][9], Rt[2][9], torso0[9], pelvi0[9], ball[2][3], com0[3], piede0[2][3], mano0[2][3], terra, massa; V2 oc, asse[2];
@@ -138,10 +138,18 @@ struct JoiPmc {
     Suolo s; if (!jt_attivo) { s.z = 0; s.n[0] = s.n[1] = 0; s.n[2] = 1; inclina(s.n, s.T); return s; }
     static const double X[3] = {-.034, 0, .034}, Y[4] = {.075, .02, -.045, -.10}; double h[12], a = 0, bx = 0, by = 0, qx = 0, qy = 0, my = 0; V2 c = V2{pp[0], pp[1]} + gira(y, oc); int k_ = 0;
     for (double v : Y) my += v / 4; for (double v : Y) for (double u : X) { V2 r = c + gira(y, V2{u, v}); double z = jt_quota(r.x, r.y, 0); h[k_++] = z; a += z / 12; bx += u * z; by += (v - my) * z; qx += u * u; qy += (v - my) * (v - my); }
-    bx /= qx; by /= qy; double su = 0; k_ = 0; for (double v : Y) for (double u : X) su = fmax(su, h[k_++] - a - bx * u - by * (v - my)); a += .5 * su; V2 g_ = gira(y, V2{bx, by}); double k0 = 1 / sqrt(1 + bx * bx + by * by); s.n[0] = -g_.x * k0; s.n[1] = -g_.y * k0; s.n[2] = k0;
+    bx /= qx; by /= qy; double su = 0; k_ = 0; for (double v : Y) for (double u : X) su = fmax(su, h[k_++] - a - bx * u - by * (v - my)); a += .5 * su; s.spigoli = su; V2 g_ = gira(y, V2{bx, by}); double k0 = 1 / sqrt(1 + bx * bx + by * by); s.n[0] = -g_.x * k0; s.n[1] = -g_.y * k0; s.n[2] = k0;
     s.z = a - by * my - g_.x * (c.x - pp[0]) - g_.y * (c.y - pp[1]); inclina(s.n, s.T);
     { V2 av_ = gira(y, V2{0, -1}); double su_ = atan(-(s.n[0] * av_.x + s.n[1] * av_.y) / s.n[2]); s.tacco = lim(TACCO_K * (su_ - TACCO_DA), 0, .42); s.punta = lim(s.tacco / .1, 0, 1); } return s;
   }
+  // dove mettere il piede: attorno al punto previsto si cerca un posto più piano e senza spigoli, come fa chi guarda dove cammina (Joi 6.9.8)
+  void scegli(double* a, double y, int l, const double* altro) const {
+    double meglio = 1e9, b[2] = {a[0], a[1]}; V2 o_ = gira(-y, V2{altro[0], altro[1]} - V2{a[0], a[1]}); double lato = l ? 1 : -1;
+    for (int i = -4; i <= 4; i++) for (int j = -5; j <= 5; j++) {
+      double dx = .02 * i, dy = .02 * j; if (lato * (dx - o_.x) < .13) { if (i) continue; }      // mai addosso all'altro piede
+      V2 r = gira(y, V2{dx, dy}); double p[3] = {a[0] + r.x, a[1] + r.y, a[2]}; Suolo u = sotto(p, y); V2 n_ = gira(-y, V2{u.n[0], u.n[1]}); double tl = fabs(atan2(n_.x, u.n[2])), ts = fabs(atan2(n_.y, u.n[2])), c = pow(dx / .06, 2) + pow(dy / .07, 2) + pow(fmax(tl - .10, 0) / .06, 2) + pow(fmax(ts - .17, 0) / .09, 2) + pow(u.spigoli / .010, 2);
+      if (c < meglio) { meglio = c; b[0] = p[0]; b[1] = p[1]; } }
+    a[0] = b[0]; a[1] = b[1]; }
   double pendio(double px, double py) const { double g_[2]; fondo(px, py, g_); return atan(sqrt(g_[0] * g_[0] + g_[1] * g_[1])); }
   double apertura(double px, double py) const { return FUORI * lim((pendio(px, py) - FUORI_DA) / .17, 0, 1); }      // punte in fuori: caviglia e sottoastragalica si dividono la pendenza
   double aper = 0; V2 cop_[2];
@@ -171,7 +179,7 @@ struct JoiPmc {
       double h = rotta(st, y); V2 c = V2{pp[0], pp[1]} + gira(h, oc + V2{(st ? -1 : 1) * par[JP_LARGA] / 2, 0}), d = dove - c; double dist = sqrt(d.x * d.x + d.y * d.y);
       if (dist < (fase == JF_FERMA && riprese > 0 ? riprese > 3 ? 1e9 : .20 : .10)) break;
       double e = angolo(atan2(d.x, -d.y) - h), sul_posto = fmin(vgira, .11);                       // girare sul posto è più difficile che girare camminando (prove: 0,2 rad a passo riescono solo andando avanti di 10 cm)
-      double L, g; if (fabs(e) > .35) { bool arco = dist > .5; L = arco ? fmin(.12, vlungo) : 0; g = lim(e, arco ? -vgira : -sul_posto, arco ? vgira : sul_posto); } else { g = lim(e, -.6 * vgira, .6 * vgira); L = fmin(vlungo * (1 - fabs(e)), fmax(dist, .05)); }
+      double L, g; if (fabs(e) > .35) { bool arco = dist > (jt_attivo ? fmax(.5, 2.6 * fmin(.12, vlungo) * lim(1 + D_LU * rip / .2, .4, 1.5) / vgira) : .5); L = arco ? fmin(.12, vlungo) : 0; g = lim(e, arco ? -vgira : -sul_posto, arco ? vgira : sul_posto); } else { g = lim(e, -.6 * vgira, .6 * vgira); L = fmin(vlungo * (1 - fabs(e)), fmax(dist, .05)); }
       if (jt_attivo) L *= lim(1 + D_LU * rip / .2, .4, 1.5); Passo s_ = {L, g}; coda.push_back(s_);
       double a[3], ny; arrivo(st, pp, y, s_, a, ny); mju_copy3(pp, a); y = ny; st = 1 - st;
     }
@@ -187,7 +195,7 @@ struct JoiPmc {
     mju_copy3(nst0, nst[sw]); for (int i = 0; i < 5; i++) { vx[i] = b_[i]; vv[i] = lim((b_[i] - a[i]) / p->dt, -1.5, 1.5); va[i] = 0; }
   }
   void adatta() {                            // sui pendii tempi, larghezza e altezza del passo cambiano con la pendenza
-    rip += .5 * (pendio(com[0], com[1]) - rip); double r = rip / .2; par[JP_TP] = par0[JP_TP] + r * D_TP; par[JP_TD] = fmax(par0[JP_TD] + r * D_TD, .08); par[JP_ALZA] = par0[JP_ALZA] + r * D_ALZA; par[JP_LARGA] = par0[JP_LARGA] + r * D_LARGA; par[JP_KPASSO] = fmax(par0[JP_KPASSO] + r * D_KP, 0);
+    rip += .5 * (pendio(com[0], com[1]) - rip); double r = fmax(rip, jt_attivo == 2 ? RIP_MIN : 0) / .2; par[JP_TP] = par0[JP_TP] + r * D_TP; par[JP_TD] = fmax(par0[JP_TD] + r * D_TD, .08); par[JP_ALZA] = par0[JP_ALZA] + r * D_ALZA; par[JP_LARGA] = par0[JP_LARGA] + r * D_LARGA; par[JP_KPASSO] = fmax(par0[JP_KPASSO] + r * D_KP, 0);
     par[JP_PRECISO] = fmax(par0[JP_PRECISO] + r * D_PREC, .3); par[JP_KD] = fmax(par0[JP_KD] + r * D_KD, 0); par[JP_ROTOLA] = fmax(par0[JP_ROTOLA] + r * D_ROT, 0);
   }
   void prossima() {
@@ -199,7 +207,7 @@ struct JoiPmc {
     switch (fase) {
       case JF_FERMA: if (!coda.empty()) { fase = JF_PRONTA; fase_T = .5; } break;                 // il baricentro parte prima dei piedi
       case JF_PRONTA: fase = JF_SPOSTA; fase_T = par[JP_TD0]; x = primo; break;
-      case JF_SPOSTA: { Passo s_ = coda.front(); coda.pop_front(); sw = 1 - x; atterra = -1; toccato = false; arrivo(x, pie[x], yaw[x], s_, arr, ya); mju_copy3(arr0, arr); stacca(); fase = JF_PASSO; fase_T = par[JP_TP]; break; }
+      case JF_SPOSTA: { Passo s_ = coda.front(); coda.pop_front(); sw = 1 - x; atterra = -1; toccato = false; arrivo(x, pie[x], yaw[x], s_, arr, ya); if (jt_attivo == 2 && SCEGLIE > 0) scegli(arr, ya, sw, pie[x]); mju_copy3(arr0, arr); stacca(); fase = JF_PASSO; fase_T = par[JP_TP]; break; }
       case JF_PASSO: passi++; pie[sw][0] = arr[0]; pie[sw][1] = arr[1]; atterra = sw; sw = -1; if (urgente) { urgente = false; pareggia = true; coda.clear(); fase = JF_CHIUDI; fase_T = .6; primo = 1 - x; x = -1; } else if (!coda.empty()) { fase = JF_SPOSTA; fase_T = par[JP_TD]; x = 1 - x; } else { fase = JF_CHIUDI; fase_T = par[JP_TD0]; primo = 1 - x; x = -1; } break;
       default: if (pareggia) { pareggia = false; coda.push_back({0, 0}); fase = JF_PRONTA; fase_T = .5; atterra = -1; break; }      // dopo un passo di salvataggio: ritrovato l'equilibrio, i piedi tornano vicini
         if (vai) riprese++; fase = JF_FERMA; atterra = -1; fase_T = 1e18; x = -1;       // il baricentro prosegue da dove sta andando
@@ -288,7 +296,7 @@ struct JoiPmc {
         double base[3], yy; double hh = rotta(sw, ya); arrivo(x, pie[x], yaw[x], {0, hh - rotta(x, yaw[x])}, base, yy); V2 rel = gira(-hh, V2{arr0[0], arr0[1]} - V2{pie[x][0], pie[x][1]}) + c; double lato = x ? -1 : 1; if (urgente) rel.x += lato * par[JP_LSALVA]; rel.x = lato * lim(lato * rel.x, .125, urgente ? .42 : .32); V2 a = V2{pie[x][0], pie[x][1]} + gira(hh, rel);
         double sv = urgente ? .5 : .15; arr[0] += sv * (a.x - arr[0]); arr[1] += sv * (a.y - arr[1]); separa(arr, ya, pie[x], yaw[x], sw); }
       double giu_ = terra, su_ = terra, dt_[3] = {0, 0, 0}; if (jt_attivo) { arr[2] = giu_ = alta(arr, ya); su_ = giu_; for (int i = 0; i <= 6; i++) { double t = i / 6., px = vx[0] + t * (arr[0] - vx[0]), py = vx[1] + t * (arr[1] - vx[1]); for (double v : {.5, 1.4}) { V2 q1 = V2{px, py} + gira(ya, v * asse[sw]); su_ = fmax(su_, jt_quota(q1.x, q1.y, 0) + terra); } }
-        Suolo s1 = sotto(arr, ya); double t = quint((tf + dt) / (.8 * fase_T)), n[3]; for (int i = 0; i < 3; i++) n[i] = (1 - t) * nst0[i] + t * s1.n[i]; mju_normalize3(n); mju_copy3(nst[sw], n); taccho[sw] = s1.tacco; puntaa[sw] = s1.punta; sposta_tacco(s1.T, ya, s1.tacco, sw, dt_); }
+        Suolo s1 = sotto(arr, ya); double t = quint((tf + dt) / (.8 * fase_T)), n[3]; for (int i = 0; i < 3; i++) n[i] = (1 - t) * nst0[i] + t * s1.n[i]; { V2 z = gira(-ya, V2{n[0], n[1]}); z.x = lim(z.x, -TRAV_MAX, TRAV_MAX); z.y = lim(z.y, -.42, .42); z = gira(ya, z); n[0] = z.x; n[1] = z.y; } mju_normalize3(n); mju_copy3(nst[sw], n); /* mai più storto di quanto la caviglia può fare */ taccho[sw] = s1.tacco; puntaa[sw] = s1.punta; sposta_tacco(s1.T, ya, s1.tacco, sw, dt_); }
       if (!toccato) {
         double r9 = .94 * fase_T - tf; if (!jt_attivo || u > TARDI) { jerk(vx[0], vv[0], va[0], arr[0] + dt_[0], r9, dt); jerk(vx[1], vv[1], va[1], arr[1] + dt_[1], r9, dt); jerk(vx[3], vv[3], va[3], ya, r9, dt); } double th = jt_attivo ? PENDE + PENDE_S * fmax(salita, 0) : 0, su_t = 0;
         if (jt_attivo && u < .42) { jerk(vx[4], vv[4], va[4], th, .42 * fase_T - tf + .02, dt); } else jerk(vx[4], vv[4], va[4], jt_attivo ? taccho[sw] : 0, (jt_attivo ? .9 : .7) * fase_T - tf, dt);      // sui pendii il piede in volo pende dalla caviglia, come nel cammino vero: tenerlo parallelo al suolo vorrebbe la caviglia a fine corsa
@@ -400,7 +408,8 @@ void jp_parti(JoiPmc* x, const double* q0) {
   }
   mju_zero(x->qd.data(), m->nv); mju_copy3(x->cr, cg); mju_copy3(x->ci, cg); mju_zero3(x->vi); mju_zero3(x->mom); mju_zero3(x->vr); mju_zero3(x->ar); for (int l = 0; l < 2; l++) { Suolo s_ = x->sotto(x->pie[l], x->yaw[l]); mju_copy3(x->nst[l], s_.n); inclina(s_.n, x->Ts[l]); x->taccho[l] = s_.tacco; x->puntaa[l] = s_.punta; } x->salita = x->traverso = 0; x->aper = jt_attivo ? x->apertura(cg[0], cg[1]) : 0; { double g_[2]; x->ci[2] = x->cro = cg[2] + x->fondo(cg[0], cg[1], g_); } x->cammina_ = x->vcam = 0; x->pc_ok = false; memset(x->cer, 0, sizeof x->cer); x->fase = JF_FERMA; x->fase_T = 1e18; x->tf = 0; x->x = x->sw = x->atterra = -1; x->toccato = false; x->passi = 0; x->primo = 1; x->coda.clear(); x->vai = x->fermati = false; x->fuori_n = x->salvati = 0; x->urgente = x->pareggia = false; x->xmax = 0; x->xe = V2(); x->pr = .5 * (x->centro(x->pie[0], x->yaw[0]) + x->centro(x->pie[1], x->yaw[1])); x->p0 = x->pr; x->xr0 = x->pr; x->pv = x->pr;
   mju_zero(x->meta, JM_N); mju_zero(x->me, JM_N); mju_zero(x->mv, JM_N); mju_zero(x->ma_, JM_N); x->mT = 0; memset(&x->ob, 0, sizeof x->ob); memset(x->corr, 0, sizeof x->corr);
-  if (jt_attivo) { mju_copy(x->par0, x->par, JP_NPAR); mju_copy3(x->com, cg); x->rip = x->pendio(cg[0], cg[1]); x->adatta(); }
+  if (x->adattati) { mju_copy(x->par, x->par0, JP_NPAR); x->adattati = false; }      // ogni partenza riparte dai tempi di casa: gli adattamenti al pendio non si sommano
+  if (jt_attivo) { mju_copy(x->par0, x->par, JP_NPAR); x->adattati = true; mju_copy3(x->com, cg); x->rip = x->pendio(cg[0], cg[1]); x->adatta(); }
   joi_guida(x->s, guida, x);
 }
 void jp_cammina(JoiPmc* x, int n, double lungo, double g) { x->vai = false; x->coda.clear(); for (int i = 0; i < n - 1; i++) x->coda.push_back({lungo, g}); x->coda.push_back({0, 0}); }
