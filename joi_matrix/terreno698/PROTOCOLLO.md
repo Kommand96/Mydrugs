@@ -23,6 +23,8 @@ Tutto il resto riportato altrove è «sviluppo»: semi usati per trovare i difet
 
 - D2 (aggiunta il 2/1/2027 dopo avere letto D, prima di misurarla): 12 cadute vere sui sei terreni di prova con forma nuova (semi dei terreni 10500-10505), due per terreno, spinta di 300-600 N come in A, semi 10500-10511, 900 s di pensiero, un tentativo. Nessun obiettivo prefissato.
 
+- D3 (aggiunta dopo avere letto D2, 3 su 12 al primo tentativo, prima di misurarla): per le nove cadute di D2 non risolte, fino ad altri tre tentativi con semi del pensiero +500, +1000, +1500, fermandosi al primo che riesce. Quattro tentativi sono un giro di pensiero nella pagina con tre aiutanti.
+
 ## E. Niente peggioramenti in piano
 - 18 episodi lunghi e le misure della 6.9.7 (camminate singole, energia, 100 Hz) con semi 9900–9999: gli stessi numeri o migliori, entro il rumore.
 - In piano senza terreno il cammino deve dare gli stessi risultati della 6.9.7 passo per passo.

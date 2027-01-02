@@ -182,7 +182,7 @@ function ciclo() {
 function torna(caduta) { if (!VITA.ha) return; if (caduta) { VITA.attiva = true; episodio = -2; VITA.da = performance.now(); VITA.terra = 0; cade(); } else vivi(VITA.luogo); }
 onmessage = async ev => {
   const m = ev.data;
-  if (VITA.medita && !['pausa', 'voglia', 'tempi', 'mete', 'energia', 'aiutante', 'aiutanti_via'].includes(m.cmd)) smettiDiMeditare();      // le si chiede altro mentre studia la strada: il corpo è ancora com'era, e fa quello
+  if (VITA.medita && ['terreno', 'vivi', 'vai', 'cammina', 'raggiungi', 'posa', 'basta', 'aiuta', 'avvia', 'spinta', 'fatica', 'carica'].includes(m.cmd)) smettiDiMeditare();      // le si chiede altro mentre studia la strada: il corpo è ancora com'era, e fa quello. Il resto (i ritmi dal corpo fisiologico, ogni secondo) non la distrae
   try {
     if (m.cmd === 'aiutante') { aiutante(m.porta); return; } if (m.cmd === 'aiutanti_via') { VITA.aiutanti = []; return; }
     if (m.cmd === 'aiuto') {      // questo Worker è un aiutante: solo il corpo e la fisica
