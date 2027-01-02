@@ -15,6 +15,7 @@
 #include "joi_previsione.h"
 #include "joi_alzata.h"
 #include "joi_pensa.h"
+#include "joi_strada.h"
 
 static mjModel* M = NULL;
 static JoiParametri P;
@@ -144,12 +145,13 @@ EMSCRIPTEN_KEEPALIVE void jv_rimetti(void) { if (PV) jq_rimetti(PV, punto_); }  
 EMSCRIPTEN_KEEPALIVE int jv_pesi(const void* w, int byte, unsigned seme) { if (PV) jq_libera(PV); PV = jq_crea(w, byte, seme); return PV != NULL; }
 
 // in piedi, fermo, nel punto (x, y) rivolto verso `giro` (rad); da qui guida il PMC
+enum { TRATTO = 6, PUNTI = 64 }; static JoiStrada* SP = NULL; static struct { int stato, passi, fermo, tratti, n; unsigned seme; double provati, prove, cambiati; } ST; static double strada_[2 * PUNTI]; static double TETTO_T[1024];      // stato: 0 niente, 1 pensa, 2 cammina
 EMSCRIPTEN_KEEPALIVE int jv_avvia(double x, double y, double giro) {
   static double* q0 = NULL; if (!PM) { PM = jp_crea(M, &P, S); if (!PM) return 0; q0 = (double*)calloc(M->nq, 8); mju_copy(q0, jp_posa_voluta(PM), M->nq); Q0[0] = q0[0]; Q0[1] = q0[1]; }
   if (ha_episodio) { joi_libera_episodio(&E); ha_episodio = 0; }
   memset(&E, 0, sizeof E); E.n = 2; E.dt = 1; E.nq = M->nq; E.nv = M->nv; E.Q = (double*)calloc(2 * M->nq, 8); E.QD = (double*)calloc(2 * M->nv, 8); E.QDD = (double*)calloc(2 * M->nv, 8); if (!E.Q || !E.QD || !E.QDD) return 0;
   double* q = E.Q; mju_copy(q, q0, M->nq); if (giro != 0) { double a[4] = {cos(giro / 2), 0, 0, sin(giro / 2)}, b[4], v[3] = {q0[0], q0[1], q0[2]}; mju_mulQuat(b, a, q0 + 3); mju_copy(q + 3, b, 4); mju_rotVecQuat(q, v, a); } q[0] += x; q[1] += y; joi_guida(S, NULL, NULL); if (jt_attivo) jp_in_piedi(PM, q); mju_copy(E.Q + M->nq, q, M->nq); E.durata = 1e9; ha_episodio = 1; libero = 0;
-  joi_guida(S, NULL, NULL); if (!avvia_corpo()) return 0; jp_parti(PM, q); libero = 1; rialzo = 0; if (ferma_n >= FERMA_A) je_continua(EN, FERMA, FERMA_QUOTA); else ferma_n = 0; memset(&MV, 0, sizeof MV); memset(&PE, 0, sizeof PE); memset(POSA, 0, sizeof POSA); return 1;
+  joi_guida(S, NULL, NULL); if (!avvia_corpo()) return 0; jp_parti(PM, q); libero = 1; rialzo = 0; if (ferma_n >= FERMA_A) je_continua(EN, FERMA, FERMA_QUOTA); else ferma_n = 0; ST.stato = 0; memset(&MV, 0, sizeof MV); memset(&PE, 0, sizeof PE); memset(POSA, 0, sizeof POSA); return 1;
 }
 // ---------------------------------------------------------------- Joi 6.9.8: il suolo.  Dopo averlo cambiato si richiama jv_avvia, che la mette in piedi alla quota giusta
 // tipo 0: pavimento piatto (come nella 6.9.7); 1: piano inclinato di `pendenza` rad che sale verso `verso` (rad, 0 = +x).  materiale: vedi joi_terreno.h
@@ -175,6 +177,22 @@ EMSCRIPTEN_KEEPALIVE void jv_cammina(int n, double L, double g) { if (!libero) r
 EMSCRIPTEN_KEEPALIVE int jv_vai(double x, double y, double L, double g) { if (!libero) return 0; if (L <= 0) { L = PASSO_LUNGO; g = PASSO_GIRA; }      // L = 0: col passo scelto
   int n = jp_vai(PM, x, y, L, g); if (n) { JoiMovimento m; memset(&m, 0, sizeof m); m.tipo = 1; m.passi = n; m.lungo = L; m.td = jp_par(PM)[JP_TD]; m.tp = jp_par(PM)[JP_TP]; comincia(&m, NULL); } return n; }
 EMSCRIPTEN_KEEPALIVE int jv_prosegui(double x, double y) { return libero ? jp_vai(PM, x, y, PASSO_LUNGO, PASSO_GIRA) : 0; }      // il prossimo punto della strada, senza fermarsi
+// ---- Joi 6.9.8: sul terreno la strada si pensa a tratti (joi_strada.h).  Da ferma prova a mente i prossimi passi; quando ha trovato come farli li fa, si ferma e guarda il tratto dopo ----
+EMSCRIPTEN_KEEPALIVE double* jv_strada_punti(void) { return strada_; }
+static int tratto(int passi) { ST.passi = passi; ST.fermo = 0; if (EN && fatica) { memcpy(TETTO_T, je_tetto(EN), sizeof(double) * P.nmus); joi_tetto(S, TETTO_T); }      // la stanchezza di adesso vale per tutto il tratto: nella mente e nel corpo dev'essere la stessa
+  if (!js_inizia(SP, ST.n, strada_, PASSO_LUNGO, PASSO_GIRA, passi, ++ST.seme, 240. * passi / TRATTO)) { ST.stato = 0; return 0; } ST.stato = 1; return 1; }
+// n punti in jv_strada_punti (x, y): torna 1 se c'è da camminare.  Poi, finché jv_passo torna 6, chiamare jv_strada_giro
+EMSCRIPTEN_KEEPALIVE int jv_strada(int n, unsigned seme) {
+  if (!libero || rialzo || n < 1 || n > PUNTI) return 0; if (!SP) SP = js_crea(PM); memset(&ST, 0, sizeof ST); ST.seme = seme * 1000; ST.n = n; 
+  JoiMovimento m; memset(&m, 0, sizeof m); m.tipo = 1; m.passi = TRATTO; m.lungo = PASSO_LUNGO; m.td = jp_par(PM)[JP_TD]; m.tp = jp_par(PM)[JP_TP]; comincia(&m, NULL); if (!tratto(TRATTO)) { MV.attivo = 0; return 0; } return 1; }
+// pensa per `passi` passi di 10 ms: 0 ancora, 1 ha trovato e parte, -1 da qui non passa (resta ferma dov'è)
+EMSCRIPTEN_KEEPALIVE int jv_strada_giro(int passi) {
+  if (ST.stato != 1) return ST.stato ? 1 : -1; int r = js_giro(SP, passi); if (!r) return 0; double u[6]; js_conti(SP, u); ST.provati += u[0]; ST.prove += u[1];
+  if (r > 0) { ST.cambiati += u[3]; ST.stato = 2; ST.tratti++; return 1; }
+  if (ST.passi > 1) { int p = ST.passi / 2; return tratto(p) ? 0 : -1; }      // un tratto più corto
+  ST.stato = 0; MV.attivo = 0; joi_tetto(S, EN && fatica ? je_tetto(EN) : NULL); return -1; }
+// 0 stato, 1 secondi provati, 2 prove, 3 tratti fatti, 4 passi cambiati, 5 secondi provati in questo tratto, 6 prove in questo tratto
+EMSCRIPTEN_KEEPALIVE double* jv_strada_conti(void) { static double o[8]; double u[6] = {0}; if (SP) js_conti(SP, u); o[0] = ST.stato; o[1] = ST.provati; o[2] = ST.prove; o[3] = ST.tratti; o[4] = ST.cambiati; o[5] = u[0]; o[6] = u[1]; return o; }
 EMSCRIPTEN_KEEPALIVE void jv_basta(void) { if (libero) jp_basta(PM); }
 // la mano l (0 destra, 1 sinistra) verso il punto in posto[0..2]: ritorna la distanza che resterebbe; se sta entro `max` il braccio parte
 EMSCRIPTEN_KEEPALIVE double jv_raggiungi(int l, double T, double max) { if (!libero) return -1; double h[5]; double d = jp_raggiungi(PM, l, punto_, h); if (h[4] <= max) { JoiMovimento m; memset(&m, 0, sizeof m); mju_copy(m.meta, POSA, JM_N); for (int i = 0; i < 4; i++) m.meta[(l ? JM_SX_PIANO : JM_DX_PIANO) + i] = h[i]; m.T = T; comincia(&m, NULL); } (void)d; return h[4]; }
@@ -234,10 +252,15 @@ static void pensa(void) {
 }
 // un passo di 10 ms del corpo libero. 0: è caduta; 1: va; 2: ha appena finito un movimento (vedi jv_esito)
 EMSCRIPTEN_KEEPALIVE int jv_passo(void) {
-  if (!libero) return 0; if (rialzo) return passo_rialzo(); if (PE.attivo) pensa(); int vivo = joi_passo(S); mjData* d = joi_dati(S); if (EN) { je_umana(EN, MV.attivo && MV.m.tipo ? (double)JE_CAMMINO_UMANO / JE_CAMMINO_SUO : 1); je_osserva(EN, d, 0.01); } if (ferma_n < FERMA_A) quieta(d); if (!MV.attivo) return vivo;
+  if (!libero) return 0; if (rialzo) return passo_rialzo(); if (ST.stato == 1) return 6; if (ST.stato == 2) js_passo(SP); if (PE.attivo) pensa(); int vivo = joi_passo(S);      // 6: pensa a dove mettere i piedi (il mondo di Joi aspetta)
+  mjData* d = joi_dati(S); if (EN) { je_umana(EN, MV.attivo && MV.m.tipo ? (double)JE_CAMMINO_UMANO / JE_CAMMINO_SUO : 1); je_osserva(EN, d, 0.01); } if (ferma_n < FERMA_A) quieta(d); if (!MV.attivo) return vivo;
   double u[16]; jp_stato(PM, u); MV.dcm = fmax(MV.dcm, u[6]); const double* qr = jp_posa_voluta(PM); double z = 0; for (int i = 0; i < P.ntrk; i++) { int dof = P.trk[i]; if (dof < 6) continue; int a = M->jnt_qposadr[M->dof_jntid[dof]]; double c = d->qpos[a] - qr[a]; z += c * c; } MV.err += z / (P.ntrk - 6); MV.k++;
-  double t = d->time - MV.t0; int fine = !vivo; if (MV.tipo ? u[0] == JF_FERMA && u[2] == 0 && t > 1 : u[11] <= 0) { if (++MV.tau > 25) fine = 1; } if (t > (jt_attivo ? 600 : 90)) fine = 1; if (!fine) return vivo;
-  double e[JE_USCITE]; je_leggi(EN, e); MV.attivo = 0; double* v = MV.vero; v[0] = !vivo; v[1] = t; v[2] = MV.dcm; v[3] = 57.2958 * sqrt(MV.err / (MV.k + 1)); double T0 = EN0[0], T1 = conti[0] + e[0], dT = fmax(T1 - T0, 1e-3); v[4] = (conti[1] + e[1] * e[0] - EN0[1]) / dT; for (int r = 0; r < JE_REGIONI; r++) v[5 + r] = (conti[15 + r] + e[15 + r] * e[0] - EN0[15 + r]) / dT; v[12] = e[22]; MV.errore = PV ? jq_impara(PV, MV.qui, &MV.m, MV.fat, v) : 0; return vivo ? 2 : 0;
+  double t = d->time - MV.t0; int fine = !vivo;
+#ifdef JOI_DIAGNOSI
+  { void js_confronta(JoiStrada*, int); static int tr = -1; if (ST.stato == 2) { if (tr != ST.tratti) { tr = ST.tratti; js_confronta(SP, 1); } js_confronta(SP, 0); } }
+#endif
+  if (ST.stato == 2) { if (!vivo) ST.stato = 0; else { ST.fermo = u[0] == JF_FERMA && u[2] == 0 ? ST.fermo + 1 : 0; if (ST.fermo <= 60) return 1; ST.n = js_resta(SP, strada_); if (ST.n && ST.tratti < 200 && tratto(TRATTO)) return 1; ST.stato = 0; fine = 1; } joi_tetto(S, EN && fatica ? je_tetto(EN) : NULL); } if (MV.tipo ? u[0] == JF_FERMA && u[2] == 0 && t > 1 : u[11] <= 0) { if (++MV.tau > 25) fine = 1; } if (t > (jt_attivo ? 600 : 90)) fine = 1; if (!fine) return vivo;
+  double e[JE_USCITE]; je_leggi(EN, e); MV.attivo = 0; double* v = MV.vero; v[0] = !vivo; v[1] = t; v[2] = MV.dcm; v[3] = 57.2958 * sqrt(MV.err / (MV.k + 1)); double T0 = EN0[0], T1 = conti[0] + e[0], dT = fmax(T1 - T0, 1e-3); v[4] = (conti[1] + e[1] * e[0] - EN0[1]) / dT; for (int r = 0; r < JE_REGIONI; r++) v[5 + r] = (conti[15 + r] + e[15 + r] * e[0] - EN0[15 + r]) / dT; v[12] = e[22]; MV.errore = PV && !jt_attivo ? jq_impara(PV, MV.qui, &MV.m, MV.fat, v) : 0; return vivo ? 2 : 0;
 }
 // come jp_energia, ma tiene il conto totale (serve a sapere quanto è costato ogni movimento)
 EMSCRIPTEN_KEEPALIVE double* jv_energia(void) { if (!EN) return NULL; je_leggi(EN, energia); conti[0] += energia[0]; conti[1] += energia[1] * energia[0]; for (int r = 0; r < JE_REGIONI; r++) conti[15 + r] += energia[15 + r] * energia[0]; je_azzera_conti(EN); return energia; }

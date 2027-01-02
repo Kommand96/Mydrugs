@@ -1,0 +1,5 @@
+// node strade698.js <tipo> <seme del terreno> <primo seme> <quante> [minima] [massima]: partenze e mete a caso, con la strada scelta da JoiSentiero come nella pagina. GPL-3.0.
+// una riga per prova: seme x y direzione n x1 y1 … xn yn   (n = 0: la meta non si può raggiungere)
+const T = require('../js/terreni698.js'), S = require('../js/sentiero698.js'), [, , t, st, s0, N, d0 = 1, d1 = 2] = process.argv, g = T.griglia(t, +st);
+const caso = a => { a.v = (a.v + 0x6D2B79F5) >>> 0; let t = Math.imul(a.v ^ (a.v >>> 15), 1 | a.v) >>> 0; t = ((t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t) >>> 0; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+for (let i = 0; i < +N; i++) { const s = +s0 + i, a = { v: Math.imul(s, 2654435761) >>> 0 }, x = 4 * (caso(a) - .5), y = 4 * (caso(a) - .5), h = 2 * Math.PI * caso(a), D = +d0 + (d1 - d0) * caso(a), w = 2 * Math.PI * caso(a), r = S.via(g, [x, y], [x + D * Math.cos(w), y + D * Math.sin(w)]), v = r.via || []; console.log([s, x, y, h, v.length, ...v.flat()].join(' ')); }
