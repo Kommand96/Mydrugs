@@ -56,6 +56,37 @@ index 05907f4..1eacf59 100644
    }
  }
  
+diff --git a/src/engine/engine_core_constraint.c b/src/engine/engine_core_constraint.c
+index 8a56338..dc9e60b 100644
+--- a/src/engine/engine_core_constraint.c
++++ b/src/engine/engine_core_constraint.c
+@@ -2032,6 +2032,9 @@ static inline mjtNum implicitFactor(const mjtNum* kbip, mjtNum h) {
+ }
+ 
+ 
++// Joi 6.9.8: if positive, softness of a pyramidal contact, in units of half the elliptic one
++_Thread_local double joi_piramide = 0, joi_duro = 1;
++
+ // compute efc_R, efc_D, efc_KBIP, adjust efc_diagA
+ void mj_makeImpedance(const mjModel* m, mjData* d) {
+   int dim, nefc = d->nefc;
+@@ -2158,6 +2161,16 @@ void mj_makeImpedance(const mjModel* m, mjData* d) {
+         // D0_el = 2*mu^2*D_py    : friction match
+         Rpy = 2*d->contact[id].mu*d->contact[id].mu*R[i];
+ 
++        // Joi 6.9.8: normal match with the elliptic cone used by the physics (any friction)
++        if (joi_piramide > 0 && dim > 2) {
++          mjtNum fri_ = d->contact[id].friction[0];
++          Rpy = joi_piramide*(dim-1)*R[i]/(1 + fri_*fri_)*joi_duro;
++          for (int j=0; j < 2*(dim-1); j++) {
++            KBIP[4*(i+j)] *= joi_duro;
++            KBIP[4*(i+j)+1] *= joi_duro;
++          }
++        }
++
+         // assign Rpy to all pyramidal R
+         for (int j=0; j < 2*(dim-1); j++) {
+           R[i+j] = Rpy;
 diff --git a/src/engine/engine_core_smooth.c b/src/engine/engine_core_smooth.c
 index 05bf212..e388052 100644
 --- a/src/engine/engine_core_smooth.c
