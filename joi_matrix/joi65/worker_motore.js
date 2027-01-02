@@ -33,7 +33,7 @@ const VITA = { ha: false, attiva: false, pausa: false, b: [0.25, 0.25, 0.25, 0.3
 const FERMA_W = [6, 6, 5, 12, 2, 0.5, 0.2], TAU = 100, SAZIO = 160;      // watt per regione stando in piedi; secondi perché il bisogno salga; joule che lo dimezzano circa (scelti a mano: LEGGIMI di movimento697)
 const metti = v => { const p = W._jv_posto() >> 3; for (let i = 0; i < v.length; i++) W.HEAPF64[p + i] = v[i]; };
 function vivi(luogo) {      // in piedi, qui; da adesso guida il PMC
-  if (!VITA.ha || !W._jv_avvia(luogo[0], luogo[1], luogo[2])) return false; VITA.attiva = true; VITA.luogo = luogo; VITA.da = performance.now(); VITA.debito = 0; VITA.strada = null; VITA.terra = 0; episodio = -2; tSim0 = 0; tEnergia = 0; J = 0; W._jp_fisiologia(affatica, recupera); batti(0); return true;
+  if (!VITA.ha || !W._jv_avvia(luogo[0], luogo[1], luogo[2])) return false; VITA.attiva = true; VITA.luogo = luogo; VITA.da = performance.now(); VITA.debito = 0; VITA.strada = null; VITA.medita = null; VITA.partita = false; VITA.terra = 0; episodio = -2; tSim0 = 0; tEnergia = 0; J = 0; W._jp_fisiologia(affatica, recupera); batti(0); return true;
 }
 let batte = false, affatica = 1;
 // quanto dura ogni ciclo di comando (PMC, maestro, riflessi, fisica): gli ultimi 20000, per dire con onestà se regge i 100 Hz
@@ -45,10 +45,11 @@ function batti(ms) { if (batte) return; batte = true; if (ms < 1) subito.port2.p
 function cicloVita() {
   if (!VITA.attiva || corre) return; const t0 = performance.now(); let passati = Math.min(120, t0 - VITA.da); VITA.da = t0; if (VITA.pausa) { batti(200); return; }
   if (VITA.terra === 2) { ripensa(t0); return; }
+  if (VITA.medita) { medita(t0); return; }
   VITA.debito = Math.min(60, VITA.debito + passati); let n = 0;
   while (VITA.debito >= 10 && n < 6) {
     const r = cronometra(W._jv_passo); VITA.debito -= 10; VITA.passi++; n++; const t = W._jp_tempo(); if (t - tEnergia >= 0.5) { tEnergia = t; if (VITA.terra) energiaVita(); else bisogno(); }
-    if (r === 2) finito(); if (r === 0) { cade(); break; } if (r === 4) { pensa(); break; } if (r === 5) rialzata(); if (VITA.strada && VITA.passi % 20 === 0) prosegui();
+    if (r === 2) finito(); if (r === 0) { cade(); break; } if (r === 4) { pensa(); break; } if (r === 5) rialzata(); if (r === 6) { VITA.medita = { da: performance.now(), detto: 0 }; posaVita(); batti(0); return; } if (VITA.strada && VITA.passi % 20 === 0) prosegui();
   }
   const t1 = performance.now(); if (n) VITA.ms += (((t1 - t0) / n) - VITA.ms) * 0.05; if (t1 - VITA.dal > 2000) { VITA.hz = VITA.passi / (t1 - VITA.dal) * 1000; VITA.passi = 0; VITA.dal = t1; }
   if (n && t1 - VITA.posa > (VITA.debito >= 20 ? 40 : 15)) {      // in affanno lo schermo si aggiorna meno spesso, il corpo no
@@ -62,7 +63,7 @@ function energiaVita() {
 }
 function bisogno() {
   const m = energiaVita(); if (!m) return; const s = num(W._jv_stato(), 72), muove = !!s[16];
-  if (muove && VITA.scelta && s[18] && s[51] && !VITA.strada) { const q = VITA.mete.find(z => Math.hypot(z.x - s[52], z.y - s[53]) < 0.01); if (q && q.via) { VITA.strada = q.via.slice(); W._jv_prosegui(VITA.strada[0][0], VITA.strada[0][1]); } }
+  if (muove && VITA.scelta && s[18] && s[51] && !VITA.strada) { const q = VITA.mete.find(z => Math.hypot(z.x - s[52], z.y - s[53]) < 0.01); if (q && q.via) { if (VITA.suolo) { if (!VITA.partita) { VITA.partita = true; incammina(q.via); } } else { VITA.strada = q.via.slice(); W._jv_prosegui(VITA.strada[0][0], VITA.strada[0][1]); } } }
   for (let i = 0; i < REG; i++) { const w = Math.max(0, m.regioni[i] - FERMA_W[i]) * m.dt; VITA.b[i] += (1 - VITA.b[i]) * VITA.sveglia * (0.25 + 1.5 * VITA.voglia) * m.dt / TAU; VITA.b[i] *= Math.exp(-w * [1, 1, 1, 0.8, 2.5, 6, 25][i] / SAZIO); }
   if (!muove && !s[17] && !((VITA.giri = (VITA.giri || 0) + 1) % 8)) VITA.stanca = W._jv_rischio(1.8, 0.8) > 0.15;      // la direbbe stanca anche per una camminata normale?
   if (muove || s[17] || VITA.chiesto) return;
@@ -72,7 +73,7 @@ function bisogno() {
   if (performance.now() < (VITA.aspetta || 0) && !VITA.passeggia) return; VITA.strada = null; let max = Math.max(...VITA.b); if (VITA.passeggia && VITA.sveglia > 0.15) max = 1;      // il sé ha scelto di camminare: si va, finché non sceglie altro
   // si muove quando il bisogno passa la soglia; stanca o assonnata, la soglia sale
   if (max > 0.42 + 0.5 * Math.max(0, m.massima - 0.25) + 0.4 * (1 - VITA.sveglia) && VITA.sveglia > 0.15) { 
-    if (VITA.passeggia && VITA.mete.length) { const q = VITA.mete.map(z => [z.interesse + 0.15 * Math.random(), z]).sort((x, y) => y[0] - x[0])[0][1]; rischio({ strada: q.via }, s); if (W._jv_vai(q.via[0][0], q.via[0][1], 0, 0)) { VITA.strada = q.via.slice(); VITA.scelta = true; VITA.verso = q.nome; return; } }
+    if (VITA.passeggia && VITA.mete.length) { const q = VITA.mete.map(z => [z.interesse + 0.15 * Math.random(), z]).sort((x, y) => y[0] - x[0])[0][1]; rischio({ strada: q.via }, s); if (incammina(q.via)) { VITA.scelta = true; VITA.verso = q.nome; return; } }
     metti(VITA.b); W._jv_decidi(VITA.vigore, VITA.prudenza, 1, 192); VITA.scelta = true;
     for (const q of VITA.mete) W._jv_meta(q.x, q.y, q.strada, q.giro, 0.22, 0.2, q.interesse); }
 }
@@ -83,7 +84,7 @@ function rischio(m, s) {
   return W._jv_rischio(strada, giro);
 }
 function finito() {
-  const s = num(W._jv_stato(), 72); VITA.storia.fatti++; const v = VITA.scelta ? VITA.mete.find(q => Math.hypot(q.x - s[52], q.y - s[53]) < 0.01) : null; postMessage({ tipo: 'vita', che: 'finito', movimento: s.slice(18, 23), previsto: s.slice(23, 36), vero: s.slice(36, 49), sorpresa: s[49], valore: s[50], meta: s[51] && s[18] ? { x: s[52], y: s[53], nome: v && v.nome } : null, sua: !!VITA.scelta, correzione: num(W._jv_correzione(), 28), storia: VITA.storia }); VITA.scelta = false; VITA.chiesto = false; VITA.strada = null;
+  const s = num(W._jv_stato(), 72); VITA.storia.fatti++; const v = VITA.scelta ? VITA.mete.find(q => Math.hypot(q.x - s[52], q.y - s[53]) < 0.01) : null; postMessage({ tipo: 'vita', che: 'finito', movimento: s.slice(18, 23), previsto: s.slice(23, 36), vero: s.slice(36, 49), sorpresa: s[49], valore: s[50], meta: s[51] && s[18] ? { x: s[52], y: s[53], nome: v && v.nome } : null, sua: !!VITA.scelta, correzione: num(W._jv_correzione(), 28), storia: VITA.storia }); VITA.scelta = VITA.partita = false; VITA.chiesto = false; VITA.strada = null;
   if (VITA.poi && !VITA.riposa) { const q = VITA.poi; VITA.poi = null; onmessage({ data: q }); }
 }
 // Joi 6.9.8: caduta, il corpo si lascia andare finché è fermo (terra 1); poi pensa come rialzarsi, provando nella mente la sua stessa fisica mentre il corpo vero sta fermo (2);
@@ -105,6 +106,17 @@ function ripensa(t0) {
 }
 function rialzata() { VITA.terra = 0; VITA.riprova = 0; VITA.storia.rialzate = (VITA.storia.rialzate || 0) + 1; tEnergia = W._jp_tempo(); postMessage({ tipo: 'vita', che: 'rialzata', da: (performance.now() - (VITA.caduta || 0)) / 1000 }); if (VITA.poi) { const q = VITA.poi; VITA.poi = null; onmessage({ data: q }); } }
 function aiuta() { if (!VITA.terra) return; const p = W._jp_xpos() >> 3; if (VITA.terra === 2) W._jv_resta(); vivi([W.HEAPF64[p + 3], W.HEAPF64[p + 4], VITA.luogo[2]]); postMessage({ tipo: 'vita', che: 'rialzata', aiutata: true }); posaVita(); }      // la rimette in piedi chi parla con lei, e lo si dice
+// Joi 6.9.8: in piano si parte e basta; su un terreno la strada si studia a tratti, da ferma, provando nella mente i prossimi passi (motore_c/joi_strada.h)
+function incammina(via) {
+  if (!VITA.suolo) { VITA.strada = null; if (!W._jv_vai(via[0][0], via[0][1], 0, 0)) return 0; VITA.strada = via.slice(); return 1; }
+  const p = W._jv_strada_punti() >> 3, n = Math.min(64, via.length); for (let i = 0; i < n; i++) { W.HEAPF64[p + 2 * i] = via[i][0]; W.HEAPF64[p + 2 * i + 1] = via[i][1]; } VITA.strada = null; VITA.partita = true; return W._jv_strada(n, VITA.passo = (VITA.passo || 0) + 1);
+}
+function medita(t0) {
+  let r = 0; while (!r && performance.now() - t0 < 30) r = W._jv_strada_giro(4); const t = performance.now(), M = VITA.medita;
+  if (!r) { if (t - M.detto > 700) { M.detto = t; const c = num(W._jv_strada_conti(), 8); postMessage({ tipo: 'vita', che: 'studia', provati: c[5], prove: c[6], tratto: c[3] + 1, da: (t - M.da) / 1000 }); } batti(0); return; }
+  VITA.medita = null; VITA.da = t; VITA.debito = 0; if (r < 0) { VITA.scelta = VITA.chiesto = VITA.partita = false; VITA.aspetta = t + 5000; postMessage({ tipo: 'vita', che: 'non_passa', da: (t - M.da) / 1000 }); } else { const c = num(W._jv_strada_conti(), 8); postMessage({ tipo: 'vita', che: 'studiato', prove: c[2], cambiati: c[4], tratto: c[3] }); } batti(0);
+}
+function smettiDiMeditare() { if (!VITA.medita) return; W._jv_strada_annulla(); VITA.medita = null; VITA.scelta = VITA.chiesto = VITA.partita = false; VITA.da = performance.now(); VITA.debito = 0; batti(0); }
 // la strada ha più punti (si gira attorno ai mobili): arrivata vicino a uno, si prosegue verso il prossimo senza fermarsi
 function prosegui() { const s = W._jv_stato() >> 3, x = W.HEAPF64[s + 3], y = W.HEAPF64[s + 4], q = VITA.strada[0]; if (VITA.strada.length > 1 && Math.hypot(q[0] - x, q[1] - y) < 0.38) { VITA.strada.shift(); W._jv_prosegui(VITA.strada[0][0], VITA.strada[0][1]); } }
 const canale = new MessageChannel();
@@ -151,6 +163,7 @@ function ciclo() {
 function torna(caduta) { if (!VITA.ha) return; if (caduta) { VITA.attiva = true; episodio = -2; VITA.da = performance.now(); VITA.terra = 0; cade(); } else vivi(VITA.luogo); }
 onmessage = async ev => {
   const m = ev.data;
+  if (VITA.medita && !['pausa', 'voglia', 'tempi', 'mete', 'energia'].includes(m.cmd)) smettiDiMeditare();      // le si chiede altro mentre studia la strada: il corpo è ancora com'era, e fa quello
   try {
     if (m.cmd === 'carica') {
       const t0 = performance.now();
@@ -180,17 +193,19 @@ onmessage = async ev => {
       Object.assign(VITA, m.v);
     } else if (m.cmd === 'tempi') { postMessage({ tipo: 'vita', che: 'tempi', t: tempi(m.azzera) });
     } else if (m.cmd === 'terreno') {          // il suolo cambia: la fisica prende la griglia (o il pendio) e Joi si rimette in piedi dov'è la partenza
-      if (corre) return; if (VITA.terra === 2) W._jv_resta(); for (const k in m.attriti || {}) W._jv_materiale(+k, m.attriti[k][0], m.attriti[k][1] || 0.02);
+      if (corre) return; if (VITA.terra === 2) W._jv_resta(); VITA.suolo = m.tipo !== 'piano'; VITA.partita = false; for (const k in m.attriti || {}) W._jv_materiale(+k, m.attriti[k][0], m.attriti[k][1] || 0.02);
       if (m.tipo === 'griglia') { const g = m.g, n = g.nx * g.ny, q = W._malloc(4 * n), t = g.materiali ? W._malloc(n) : 0; W.HEAPU8.set(new Uint8Array(g.quote.buffer, g.quote.byteOffset, 4 * n), q); if (t) W.HEAPU8.set(g.materiali, t); W._jv_griglia(g.nx, g.ny, g.x0, g.y0, g.cella, q, t); W._free(q); if (t) W._free(t); }
       else W._jv_terreno(m.tipo === 'pendio' ? 1 : 0, (m.gradi || 0) * Math.PI / 180, m.verso || 0, m.materiale || 0);
       VITA.poi = null; VITA.mete = []; VITA.riposa = 0; VITA.riprova = 0; VITA.chiesto = VITA.scelta = false; vivi(m.luogo || [0, 0, 0]); posaVita();
     } else if (m.cmd === 'mete') { VITA.mete = m.mete;
     } else if (m.cmd === 'vai' || m.cmd === 'cammina' || m.cmd === 'raggiungi' || m.cmd === 'posa') {      // chiesto da chi parla con lei: viene prima della sua scelta
-      if (!VITA.attiva) return; if (VITA.terra) { if (m.cmd === 'vai' || m.cmd === 'cammina') { VITA.poi = m; postMessage({ tipo: 'vita', che: 'comando', cmd: m.cmd, r: 1, terra: true }); } return; } VITA.chiesto = true;      // a terra: prima si rialza, poi fa ciò che le è stato chiesto VITA.scelta = false; let r = 1;
+      if (!VITA.attiva) return; if (VITA.terra) { if (m.cmd === 'vai' || m.cmd === 'cammina') { VITA.poi = m; postMessage({ tipo: 'vita', che: 'comando', cmd: m.cmd, r: 1, terra: true }); } return; }      // a terra: prima si rialza, poi fa ciò che le è stato chiesto
+      VITA.chiesto = true; VITA.scelta = false; let r = 1;
       VITA.riposa = 0; if (m.cmd === 'vai' || m.cmd === 'cammina') { const s = num(W._jv_stato(), 72), p = rischio(m, s); if (p > 0.15 && !m.comunque) {      // la rete sceglie anche il passo
         VITA.poi = m; VITA.riposa = performance.now(); VITA.chiesto = false; postMessage({ tipo: 'vita', che: 'comando', cmd: m.cmd, r, stanca: true }); return; } }
       if (m.cmd === 'vai' || m.cmd === 'cammina') { const s = num(W._jv_stato(), 72); if (!s[64]) { VITA.poi = m; if (!s[16]) { metti(new Array(14).fill(0)); W._jv_posa(1.4); } postMessage({ tipo: 'vita', che: 'comando', cmd: m.cmd, r }); return; } }      // prima si raddrizza, poi cammina
-      if (m.cmd === 'vai') { VITA.strada = m.strada.slice(); r = W._jv_vai(VITA.strada[0][0], VITA.strada[0][1], 0, 0); if (!r) { VITA.strada = null; VITA.chiesto = false; } }
+      if (m.cmd === 'vai') { r = incammina(m.strada); if (!r) VITA.chiesto = false; }
+      else if (m.cmd === 'cammina' && VITA.suolo) { const s = num(W._jv_stato(), 72), d = m.n * (m.L || 0.2), a = s[5] + 0.5 * m.n * (m.g || 0); r = incammina([[s[3] + d * Math.sin(a), s[4] - d * Math.cos(a)]]); if (!r) VITA.chiesto = false; }
       else if (m.cmd === 'cammina') W._jv_cammina(m.n, 0, m.g || 0);
       else if (m.cmd === 'posa') { metti(m.meta); W._jv_posa(m.T || 1.2); }
       else { metti(m.punto); r = W._jv_raggiungi(m.lato, m.T || 1.2, m.max || 0.05); if (!(r >= 0 && r <= (m.max || 0.05))) VITA.chiesto = false; }

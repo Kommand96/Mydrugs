@@ -1,0 +1,2 @@
+# conta.sh <cartella>: il riassunto
+for t in prato colline dune sassi gradini riva; do n=$(ls $1/r_$t*.txt 2>/dev/null | xargs -r grep -l TOTALE | wc -l); [ $n -gt 0 ] && echo "$t: prove $n, in piedi $(cat $1/r_$t*.txt | grep -c "in piedi da"), arrivata $(cat $1/r_$t*.txt | grep -c ": arrivata"), cadute $(cat $1/r_$t*.txt | grep -c "CADUTA in"), non passa $(cat $1/r_$t*.txt | grep -c "NON PASSA"), rifiutate $(cat $1/r_$t*.txt | grep -c rifiutata), pensati $(cat $1/r_$t*.txt | grep pensato | awk '{s+=$2;n++} END{printf "%.0f s in media", s/n}')"; done

@@ -35,8 +35,12 @@ const int NL = sizeof(LIBERE) / sizeof(*LIBERE), N = 6 + NL;
 const double AE = 0.09607, AP = 0.1165;              // camminando le braccia si alzano un poco e oscillano su un piano più esterno: l'avambraccio non tocca la coscia
 const double KF = 0.4874, KY = 0.04481;             // il piede in volo segue il piano nel mondo vero, non rispetto a un bacino che si è spostato: quota corretta di posto e di direzione
 const double ANCA_FERMA = 4;                       // camminando, quanto conta non girare l'anca della gamba d'appoggio: se conta poco il piede ruota in fuori sotto il carico, i talloni si toccano e le gambe si incrociano
-#define PROVA_(n, v) static double n = getenv(#n) ? atof(getenv(#n)) : v;
-PROVA_(PREME, 0) PROVA_(PRESTO, 0) PROVA_(GIN_ARR, .25) PROVA_(GIN_FINE, .3) PROVA_(SCIOLTO, 0) PROVA_(PENDE, .1) PROVA_(PENDE_S, 1.5) PROVA_(PRESTO_DA, .4) PROVA_(ANCA_T, 4) PROVA_(SEGUE_Y, 1) PROVA_(TACCO_DA, 9) PROVA_(TACCO_K, 1) PROVA_(FUORI, .35) PROVA_(GIN_FERMA, .17) PROVA_(ALTO_T, .25) PROVA_(PIEGA_B, .5) PROVA_(PIEGA_T, 1) PROVA_(D_TP, 0) PROVA_(D_TD, 0) PROVA_(D_ALZA, 0) PROVA_(D_LARGA, 0) PROVA_(D_KP, 0) PROVA_(D_PREC, 0) PROVA_(D_KD, 0) PROVA_(D_ROT, 0) PROVA_(D_LU, 0) PROVA_(RIP_MIN, .2) PROVA_(SCEGLIE, 1) PROVA_(SCENDE, 0) PROVA_(TRAV_MAX, .26) PROVA_(SALE, .5) PROVA_(TARDI, 0) PROVA_(FUORI_DA, .14)
+#ifdef JOI_PROVE
+#define PROVA_(n, v) static double n = getenv(#n) ? atof(getenv(#n)) : v;      // solo nei programmi che cercano i valori
+#else
+#define PROVA_(n, v) static const double n = v;
+#endif
+PROVA_(PREME, 0) PROVA_(PRESTO, 0) PROVA_(GIN_ARR, 0.19005) PROVA_(GIN_FINE, 0.22453) PROVA_(SCIOLTO, 0) PROVA_(PENDE, 0.11856) PROVA_(PENDE_S, 2.8295) PROVA_(PRESTO_DA, .4) PROVA_(ANCA_T, 1.7584) PROVA_(SEGUE_Y, 1) PROVA_(TACCO_DA, 9) PROVA_(TACCO_K, 1) PROVA_(FUORI, 0.0) PROVA_(GIN_FERMA, .17) PROVA_(ALTO_T, 0.2966) PROVA_(PIEGA_B, 0.5327) PROVA_(PIEGA_T, 1.934) PROVA_(D_TP, 1.2412) PROVA_(D_TD, 1.4265) PROVA_(D_ALZA, -0.00059646) PROVA_(D_LARGA, 0.0064174) PROVA_(D_KP, 0.13234) PROVA_(D_PREC, 1.4497) PROVA_(D_KD, -0.63659) PROVA_(D_ROT, -0.024402) PROVA_(D_LU, -0.063517) PROVA_(RIP_MIN, .2) PROVA_(SCEGLIE, 1) PROVA_(SCENDE, 0) PROVA_(TRAV_MAX, .26) PROVA_(SALE, 0.38011) PROVA_(TARDI, 0.022765) PROVA_(FUORI_DA, 0.078864)
 const double LONTANI = 0.09986;                    // distanza minima fra l'asse del piede che scende e quello a terra, m
 // Joi 6.9.8: il suolo sotto un piede: il piano che la suola troverebbe appoggiandosi lì (sui punti più alti), la sua quota sotto il tallone e la rotazione che porta la verticale sulla sua normale
 struct Suolo { double z, n[3], T[9], tacco = 0, punta = 0;  double spigoli = 0; };      // tacco: di quanto si alza il tallone (rad) se il pendio sale troppo davanti al piede; punta: 0 appoggio su tutta la suola, 1 sull'avampiede

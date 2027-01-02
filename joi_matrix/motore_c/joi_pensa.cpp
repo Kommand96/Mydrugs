@@ -8,9 +8,9 @@
 namespace {
 // che cosa si può cambiare e di quanto: 'l' in proporzione (logaritmo), 'a' in più o in meno
 struct Leva { const char* n; char t; double s; };
-const Leva LEVE[] = {{"A_KD", 'l', .35}, {"A_WF", 'l', .5}, {"A_WFZ", 'l', .5}, {"A_KZ", 'l', .5}, {"A_WPOS", 'l', .5}, {"A_WROT", 'l', .5}, {"A_PMANO", 'l', .6}, {"A_PBRA", 'l', .5}, {"A_PGAMBA", 'l', .6}, {"A_PARIA", 'l', .6}, {"A_VUOTO", 'l', .8}, {"A_WPM", 'l', .6}, {"A_KMAN", 'l', .4}, {"A_KPIE", 'l', .4},
-  {"A_TCHI", 'l', .3}, {"A_TMAN", 'l', .3}, {"A_TMP", 'l', .3}, {"A_TMD", 'l', .3}, {"A_TMS", 'l', .35}, {"A_TMR", 'l', .5}, {"A_TMZ", 'l', .35}, {"A_TMF", 'l', .35}, {"A_MLASC", 'l', .3}, {"A_TRAC", 'l', .4}, {"A_MPA", 'l', .4}, {"A_MAL", 'l', .4}, {"A_TMPO", 'l', .3}, {"A_CX", 'a', .02}, {"A_CY", 'a', .02}, {"A_MXR", 'a', .03}, {"A_MXL", 'a', .03}, {"A_MYPO", 'a', .05}, {"A_TMV", 'a', .05},
-  {"A_TALTE", 'l', .3}, {"A_MANI", 'l', .2}, {"A_ALTI", 'a', .02}, {"A_INDI", 'a', .03}, {"A_TDRI", 'l', .35}, {"A_INDD", 'a', .02}, {"A_TPESO", 'l', .25}, {"A_TPASSA", 'l', .15}, {"A_TMEZZA", 'l', .3}, {"A_S1", 'a', .012}, {"A_DCM", 'l', .25}, {"A_OLTRE", 'a', .02}, {"A_ANTI", 'a', .015}, {"A_PLAT", 'a', .01},
+const Leva LEVE[] = {{"A_KD", 'l', .35}, {"A_WF", 'l', .5}, {"A_WFZ", 'l', .5}, {"A_KZ", 'l', .5}, {"A_WPOS", 'l', .5}, {"A_WROT", 'l', .5}, {"A_PMANO", 'l', .6}, {"A_PBRA", 'l', .5}, {"A_PGAMBA", 'l', .6}, {"A_PARIA", 'l', .6}, {"A_VUOTO", 'l', .8}, {"A_KPIE", 'l', .4},
+  {"A_TMD", 'l', .3}, {"A_TMZ", 'l', .35}, {"A_TMF", 'l', .35}, {"A_TRAC", 'l', .4}, 
+  {"A_MANI", 'l', .2}, {"A_ALTI", 'a', .02}, {"A_INDI", 'a', .03}, {"A_TDRI", 'l', .35}, {"A_INDD", 'a', .02}, {"A_TPESO", 'l', .25}, {"A_TPASSA", 'l', .15}, {"A_TMEZZA", 'l', .3}, {"A_S1", 'a', .012}, {"A_DCM", 'l', .25}, {"A_OLTRE", 'a', .02}, {"A_ANTI", 'a', .015}, {"A_PLAT", 'a', .01},
   {"A_TSP0", 'l', .35}, {"A_TSP1", 'l', .35}, {"A_TSP2", 'l', .35}, {"A_TSTA", 'l', .35}, {"A_TUNI", 'l', .35}, {"A_DCM2", 'l', .3}, {"A_OLTRE2", 'l', .3}, {"A_S2", 'l', .3}, {"A_PLAT2", 'a', .02}, {"A_ANTI2", 'a', .02}};
 const int NV = sizeof LEVE / sizeof *LEVE, NS = 7, OGNI = 20; const double SV[NS] = {.02, .02, .02, .07, .07, .07, .25};
 struct Scelta { double par[NV], viva[NS]; };
@@ -62,7 +62,11 @@ struct JoiPensa {
   void tratto(bool daccapo) { quale = daccapo; rotto = 0; vale = 1e9; butta(buona, 0); butta(rotta, 0); inizi.push_back((int)strada.size() - 1); prova(); }
 };
 extern "C" {
-JoiPensa* jr_crea(const mjModel* m, JoiMotore* s, JoiAlzata* a, JoiPmc* pm) { JoiPensa* r = new JoiPensa(); r->m = m; { const char* z; if ((z = getenv("BASTA"))) BASTA = atoi(z); if ((z = getenv("MOLTE"))) MOLTE = atoi(z); if ((z = getenv("BENE"))) BENE = atof(z); } r->s = s; r->a = a; r->pm = pm; for (int i = 0; i < NV; i++) { r->leva[i] = -1; for (int j = 0; j < ja_npar(); j++) if (!strcmp(ja_nome(j), LEVE[i].n)) r->leva[i] = j; if (r->leva[i] < 0) { delete r; return NULL; } } r->vergine = ja_copia(a); return r; }
+JoiPensa* jr_crea(const mjModel* m, JoiMotore* s, JoiAlzata* a, JoiPmc* pm) { JoiPensa* r = new JoiPensa(); r->m = m; 
+#ifdef JOI_PROVE
+  { const char* z; if ((z = getenv("BASTA"))) BASTA = atoi(z); if ((z = getenv("MOLTE"))) MOLTE = atoi(z); if ((z = getenv("BENE"))) BENE = atof(z); }
+#endif
+  r->s = s; r->a = a; r->pm = pm; for (int i = 0; i < NV; i++) { r->leva[i] = -1; for (int j = 0; j < ja_npar(); j++) if (!strcmp(ja_nome(j), LEVE[i].n)) r->leva[i] = j; if (r->leva[i] < 0) { delete r; return NULL; } } r->vergine = ja_copia(a); return r; }
 void jr_libera(JoiPensa* r) { r->butta(r->buona, 0); r->butta(r->rotta, 0); r->butta(r->strada, 0); r->butta(r->via, 0); ja_butta(r->vergine); delete r; }
 void jr_inizia(JoiPensa* r, const double* qpos, const double* qvel, const double* act, int fase, double verso, unsigned seme, double secondi) {
   const mjModel* m = r->m; r->q0.assign(qpos, qpos + m->nq); r->v0.assign(qvel, qvel + m->nv); r->a0.assign(act, act + m->na); r->fase0 = fase; r->verso = verso; r->caso.z = seme * 7919ull + 1; r->max_ = (long)(secondi * 100); r->butta(r->strada, 0); r->butta(r->via, 0);

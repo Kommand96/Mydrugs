@@ -42,6 +42,7 @@ int js_inizia(JoiStrada* r, int n, const double* punti, double lungo, double gir
   r->punti.clear(); for (int i = 0; i < n; i++) r->punti.push_back({punti[2 * i], punti[2 * i + 1]}); r->L = lungo; r->G = gira_; r->chiesti = passi;
   if (!jp_vai(x, punti[0], punti[1], lungo, gira_)) { x->seguito.clear(); x->resto = 1 << 30; return 0; }
   r->caso = seme * 0x9E3779B97F4A7C15ull + 1; r->passo = r->male = r->fermo = r->prove = r->di_fila = 0; r->primo_ = 0; r->lontano = -1; r->fatti = 0; r->max_ = (long)(secondi * 100); r->trovato = false; r->via.clear(); r->buona.clear(); r->punto(r->via); r->prove = 1; return 1; }
+void js_annulla(JoiStrada* r) { if (r->via.empty() && r->buona.empty()) return; JoiPmc* x = r->pm; JoiStrada::Nodo z = !r->buona.empty() ? r->buona[0] : r->via[0]; r->torna(z); x->varianti.clear(); x->vai = false; x->coda.clear(); x->seguito.clear(); x->resto = 1 << 30; r->via.clear(); r->buona.clear(); }
 int js_giro(JoiStrada* r, int passi) {
   JoiPmc* x = r->pm; if (r->trovato) return 1;
   for (int k = 0; k < passi; k++) {
@@ -50,7 +51,7 @@ int js_giro(JoiStrada* r, int passi) {
     if (e == 2) { std::vector<JoiPmc::Variante> V = x->varianti; JoiStrada::Nodo z = r->via[0]; r->buona.assign(1, z); r->buona[0].pm.varianti = V; r->torna(r->buona[0]); r->via.clear(); r->trovato = true; return 1; }
     if (r->prove == 1) r->primo_ = r->passo * .01;
     if (r->fatti >= r->max_ || r->di_fila > 60) {      // non c'è riuscita: un tratto più corto, poi si arrende
-      JoiStrada::Nodo z = r->prove > 0 && !r->buona.empty() ? r->buona[0] : r->via[0]; r->torna(z); x->varianti.clear(); x->vai = false; x->coda.clear(); x->seguito.clear(); x->resto = 1 << 30; r->via.clear(); r->buona.clear(); return -1; }
+      js_annulla(r); return -1; }
     if (r->passo * .01 > r->lontano + .25) { if (r->lontano >= 0) r->di_fila = r->di_fila > 8 && r->passo * .01 < r->lontano + 1 ? r->di_fila - 4 : 0; r->lontano = r->passo * .01; r->buona.swap(r->via); r->buona.back().pm.varianti.resize(fmax(r->buona.back().pm.varianti.size(), x->varianti.size())); }
     r->prova();
   } return 0; }

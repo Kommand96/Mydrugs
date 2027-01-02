@@ -682,9 +682,9 @@ static void risolvi_M(const JoiMotore* s, const mjModel* m, const mjData* d, dou
 // La presa dei piedi (Joi 6.9.8).  Il cono d'attrito a piramide dà a ogni direzione solo l'attrito che il risolutore le ha assegnato: sotto una spinta
 // di lato costante un piede scivola piano anche molto sotto il limite.  Rialzandosi (e sui terreni) la fisica usa il cono ellittico, quello vero, e toglie
 // lo scivolamento che resta; il calcolo dei muscoli continua a ragionare sugli spigoli della piramide.
-int pv_presa = 5, pv_presa_m = 1; extern _Thread_local double joi_piramide, joi_duro; double pv_cede = 2, pv_duro = .1, pv_duro_t = 1;
+int pv_presa = 5; extern _Thread_local double joi_piramide, joi_duro; double pv_cede = 2, pv_duro = .1, pv_duro_t = 1;
 static int presa(const JoiMotore* s) { return s->a_terra ? 5 : jt_attivo ? pv_presa : 0; }
-static void suolo_vero(const JoiMotore* s, int si) { mjOption* o = &((mjModel*)s->m)->opt; int g = presa(s); o->noslip_tolerance = 1e-6; o->noslip_iterations = si ? g : pv_presa_m ? g : 0; o->cone = si && g ? mjCONE_ELLIPTIC : mjCONE_PYRAMIDAL; o->impratio = si && g ? 10 : 1; joi_piramide = !si && g ? pv_cede : 0; joi_duro = s->a_terra ? pv_duro_t : pv_duro; }      // il modello interno (piramidale) cede sotto il peso come la fisica (ellittica), con qualunque attrito
+static void suolo_vero(const JoiMotore* s, int si) { mjOption* o = &((mjModel*)s->m)->opt; int g = presa(s); o->noslip_tolerance = 1e-6; o->noslip_iterations = g; o->cone = si && g ? mjCONE_ELLIPTIC : mjCONE_PYRAMIDAL; o->impratio = si && g ? 10 : 1; joi_piramide = !si && g ? pv_cede : 0; joi_duro = s->a_terra ? pv_duro_t : pv_duro; }      // il modello interno (piramidale) cede sotto il peso come la fisica (ellittica), con qualunque attrito
 // di quale piede è il contatto della riga i (0 destro, 1 sinistro, -1 nessuno dei due)
 static int piede_di(const JoiMotore* s, const mjData* d, int i) {
   if (d->efc_type[i] != mjCNSTR_CONTACT_PYRAMIDAL && (d->efc_type[i] != mjCNSTR_CONTACT_ELLIPTIC || i != d->contact[d->efc_id[i]].efc_address)) return -1;
@@ -1065,7 +1065,7 @@ void joi_riparti(JoiMotore* s, const double* qpos, const double* qvel, const dou
   s->ha_rif = 0; s->caduta = 0; riflessi_azzera(s); riflessi_osserva(s, d);
 }
 // l'attrito del simulatore è morbido: sotto una spinta di lato che dura, il piede striscia di centimetri al secondo.  Nel cammino in piano non si vede; da terra e sui pendii sì, e allora si aggiunge il risolutore senza strisciamento (MuJoCo, noslip)
-void joi_a_terra(JoiMotore* s, int si) { if (getenv("PV_M")) pv_presa_m = atoi(getenv("PV_M")); if (getenv("DUROT")) pv_duro_t = atof(getenv("DUROT")); s->a_terra = si; suolo_vero(s, 1); if (si) s->caduta = 0; }
+void joi_a_terra(JoiMotore* s, int si) { s->a_terra = si; suolo_vero(s, 1); if (si) s->caduta = 0; }
 void joi_tetto(JoiMotore* s, const double* tetto) { s->tetto = tetto; }
 
 JoiEsito joi_prova(JoiMotore* s, const JoiEpisodio* e) {
