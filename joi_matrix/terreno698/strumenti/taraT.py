@@ -1,14 +1,14 @@
 # taratura del cammino sui pendii: strategia evolutiva a covarianza diagonale. uso: taraT.py <seme> <generazioni> <uscita.json> [partenza.json]
 import numpy as np, subprocess, sys, os, time, json, re
 from concurrent.futures import ThreadPoolExecutor
-NOMI = [('GIN_ARR',.25,.12,.05,.8),('GIN_FINE',.3,.12,.05,.8),('ALTO_T',.25,.1,.1,.8),('PENDE',.1,.1,0,.5),('PENDE_S',2,1,0,4),('PIEGA_B',.5,.4,-.5,2),('PIEGA_T',1,.6,-.5,3),('ANCA_T',4,2.5,.5,20),('FUORI',.35,.15,0,.8),('FUORI_DA',.14,.05,0,.3),('PRESTO',.1,.25,0,1),
- ('D_TP',0,.08,-.25,.3),('D_TD',0,.05,-.12,.25),('D_ALZA',0,.012,-.02,.06),('D_LARGA',0,.015,-.03,.08),('D_KP',0,.2,-.6,1),('D_PREC',0,.4,-.8,3),('D_KD',0,.15,-.3,.8),('D_ROT',0,.01,-.03,.05),('D_LU',-.1,.15,-.6,.5)]
+NOMI = [('GIN_ARR',.25,.12,.05,.8),('GIN_FINE',.3,.12,.05,.8),('ALTO_T',.25,.1,.1,.8),('PENDE',.05,.07,0,.5),('PENDE_S',1.5,1,0,4),('PIEGA_B',.4,.3,-.5,2),('PIEGA_T',.6,.5,-.5,3),('ANCA_T',4,2.5,.5,20),('FUORI',.35,.15,0,1),('FUORI_DA',.1,.05,0,.3),('SALE',.4,.1,.15,.6),('TARDI',.05,.05,0,.25),
+ ('D_TP',.3,.15,-.25,1),('D_TD',.3,.15,-.12,1),('D_ALZA',0,.012,-.02,.08),('D_LARGA',0,.015,-.05,.08),('D_KP',0,.2,-.6,1),('D_PREC',0,.4,-.8,3),('D_KD',0,.15,-.3,.8),('D_ROT',0,.01,-.03,.05),('D_LU',-.1,.15,-.6,.5)]
 PISTE = [(8,0,0),(12,0,2),(16,0,0),(20,0,0),(10,90,1),(14,-90,0),(12,45,0),(15,-135,2),(6,20,3),(25,180,0)]      # gradi, verso, materiale
 x0 = np.array([n[1] for n in NOMI]); s0 = np.array([n[2] for n in NOMI]); lo = np.array([n[3] for n in NOMI]); hi = np.array([n[4] for n in NOMI]); D = len(NOMI); PROG = os.environ.get('PROG', '/dev/shm/tmp/pendT')
 def corri(a):
     x, (g, v, mt) = a; env = dict(os.environ); env.update({n[0]: f'{u:.5g}' for n, u in zip(NOMI, x)})
     try:
-        t = subprocess.run([PROG, str(g), str(v), str(mt), '.6', '1.2', '0', '.15', '.1'], env=env, capture_output=True, text=True, timeout=90).stdout
+        t = subprocess.run([PROG, str(g), str(v), str(mt), '.3', '.6', '0', '.15', '.1'], env=env, capture_output=True, text=True, timeout=70).stdout
         m = re.search(r'strada .*?: (\w+) +([\d.]+) s, manca ([\d.]+), passi (\d+)/(\d+), +(\d+) W', t)
         if not m: return (0., 0, 2000.)
         ok = m[1] == 'ok'; return (1. if ok else min(1, int(m[4]) / max(int(m[5]), 1)) * .8, ok, float(m[6]))
